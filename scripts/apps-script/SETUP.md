@@ -81,17 +81,25 @@ the script — but keeping it out of the public repo is still polite.
 
 ## 7. Verify
 
-With the dev server running (`npm run dev`), open the browser console
-and run:
+Open the deployment URL in a new browser tab, adding `?action=enrichment`:
 
-```js
-fetch(import.meta.env.VITE_SHEETS_URL + "?action=enrichment")
-  .then(r => r.json())
-  .then(console.log);
-// expect: { ok: true, data: {} }
+```
+https://script.google.com/macros/s/AKf.../exec?action=enrichment
 ```
 
-Then test a write (will prompt for your password through the UI).
+You should see raw JSON: `{"ok":true,"data":{}}`. If so, the backend
+is reachable and the two sheets exist.
+
+Then hit the same URL with `?action=progress` to verify the second
+sheet. Again expect `{"ok":true,"data":{}}`.
+
+Any other response — HTML login page, 404, redirect — means the
+deployment isn't set to "Anyone" access, or one of the sheet tab
+names is mistyped. Fix and redeploy (New version in **Manage
+deployments**).
+
+Writes get tested from the app once you wire the URL into the UI;
+don't try to POST manually (needs the password in the body).
 
 ## Rotating the deployment
 
