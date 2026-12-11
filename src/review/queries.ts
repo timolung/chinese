@@ -45,23 +45,46 @@ export function buildQueue(
   }
 }
 
+export type SectionCounts = {
+  due: number;
+  unseen: number;
+  learning: number;
+  learned: number;
+  total: number;
+};
+
 export function countSection(
   vocab: Vocab[],
   progress: Record<string, ProgressRow>,
   section: string,
   now: Date = new Date(),
-): { due: number; unseen: number; learned: number } {
+): SectionCounts {
   let due = 0;
   let unseen = 0;
+  let learning = 0;
   let learned = 0;
+  let total = 0;
   for (const v of vocab) {
     if (v.section !== section) continue;
+    total++;
     const p = progress[v.id] ?? null;
     if (!p) unseen++;
     else if (p.status === "learned") learned++;
+    else if (p.status === "learning") learning++;
     if (isDue(p, now)) due++;
   }
-  return { due, unseen, learned };
+  return { due, unseen, learning, learned, total };
+}
+
+export function countAllSections(
+  vocab: Vocab[],
+  progress: Record<string, ProgressRow>,
+  sections: string[],
+  now: Date = new Date(),
+): Record<string, SectionCounts> {
+  const out: Record<string, SectionCounts> = {};
+  for (const s of sections) out[s] = countSection(vocab, progress, s, now);
+  return out;
 }
 
 export function countDue(

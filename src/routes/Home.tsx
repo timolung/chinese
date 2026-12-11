@@ -1,48 +1,141 @@
-import { Link } from "react-router-dom";
+// Home dashboard: progress stats + primary action (resume review if
+// anything is due, otherwise learn new).
+
+import { useMemo } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { useVocab } from "../data/useVocab.ts";
+import { useProgress } from "../data/useProgress.ts";
+import { buildQueue, countDue } from "../review/queries.ts";
+import { useSession } from "../review/session.ts";
 
 export function Home() {
   const vocab = useVocab();
-  const count = vocab.length;
-  const byLevel = { 1: 0, 2: 0, 3: 0 } as Record<1 | 2 | 3, number>;
-  for (const v of vocab) byLevel[v.hsk_level]++;
+  const { data: progress } = useProgress();
+  const navigate = useNavigate();
+  const start = useSession((s) => s.start);
+
+  const stats = useMemo(() => {
+    let learned = 0;
+    let learning = 0;
+    let starred = 0;
+    for (const v of vocab) {
+      const p = progress[v.id];
+      if (!p) continue;
+      if (p.status === "learned") learned++;
+      if (p.status === "learning") learning++;
+      if (p.starred) starred++;
+    }
+    return {
+      total: vocab.length,
+      learned,
+      learning,
+      unseen: vocab.length - learned - learning,
+      starred,
+    };
+  }, [vocab, progress]);
+
+  const due = useMemo(() => countDue(vocab, progress), [vocab, progress]);
+
+  function startDue() {
+    const queue = buildQueue(vocab, progress, { kind: "due" });
+    if (queue.length === 0) return;
+    start(queue, { kind: "due" });
+    navigate("/review/session");
+  }
+  function startLearnNew() {
+    const queue = buildQueue(vocab, progress, { kind: "new", limit: 10 });
+    if (queue.length === 0) return;
+    start(queue, { kind: "new", limit: 10 });
+    navigate("/review/session");
+  }
 
   return (
     <div className="space-y-6">
-      <section>
+      <div>
         <h1 className="text-3xl font-semibold tracking-tight">HSK 1–3</h1>
-        <p className="mt-2 text-neutral-400">
-          Personal flashcard set. {count} words loaded
-          {count > 0 ? (
-            <>
-              {" "}
-              — {byLevel[1]} HSK 1, {byLevel[2]} HSK 2, {byLevel[3]} HSK 3.
-            </>
-          ) : (
-            "."
-          )}
+        <p className="mt-1 text-sm text-neutral-400">
+          Personal flashcard set. {stats.total.toLocaleString()} words.
         </p>
+      </div>
+
+      <section className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <StatBox label="Learned" value={stats.learned} tone="emerald" />
+        <StatBox label="Learning" value={stats.learning} tone="amber" />
+        <StatBox label="Unseen" value={stats.unseen} tone="neutral" />
+        <StatBox label="Starred" value={stats.starred} tone="sky" />
       </section>
-      <section className="grid gap-3 sm:grid-cols-2">
+
+      {due.total > 0 ? (
+        <button
+          onClick={startDue}
+          className="w-full rounded-lg bg-emerald-600 px-5 py-4 text-left text-neutral-50 hover:bg-emerald-500"
+        >
+          <div className="text-lg font-semibold">
+            Resume review · {due.total} due
+          </div>
+          <div className="mt-0.5 text-xs text-emerald-100/80">
+            {due.byStatus.learning ?? 0} learning · {due.byStatus.learned ?? 0}{" "}
+            learned
+          </div>
+        </button>
+      ) : (
+        <button
+          onClick={startLearnNew}
+          disabled={stats.unseen === 0}
+          className="w-full rounded-lg bg-neutral-100 px-5 py-4 text-left text-neutral-900 hover:bg-neutral-200 disabled:opacity-40"
+        >
+          <div className="text-lg font-semibold">
+            Learn 10 new · {stats.unseen.toLocaleString()} unseen
+          </div>
+          <div className="mt-0.5 text-xs text-neutral-700">
+            Nothing due right now — introduce new words
+          </div>
+        </button>
+      )}
+
+      <section className="grid gap-2 sm:grid-cols-2">
         <Link
           to="/review"
-          className="rounded-lg border border-neutral-800 bg-neutral-900 p-5 transition hover:border-neutral-700"
+          className="rounded-lg border border-neutral-800 bg-neutral-900 p-4 transition hover:border-neutral-700"
         >
-          <div className="text-lg font-medium">Start review</div>
-          <div className="mt-1 text-sm text-neutral-400">
-            Due cards, spaced repetition.
+          <div className="font-medium">All review modes</div>
+          <div className="mt-0.5 text-sm text-neutral-400">
+            Starred, by section, etc.
           </div>
         </Link>
         <Link
           to="/library"
-          className="rounded-lg border border-neutral-800 bg-neutral-900 p-5 transition hover:border-neutral-700"
+          className="rounded-lg border border-neutral-800 bg-neutral-900 p-4 transition hover:border-neutral-700"
         >
-          <div className="text-lg font-medium">Browse library</div>
-          <div className="mt-1 text-sm text-neutral-400">
-            Filter by level, section, star, status.
+          <div className="font-medium">Library</div>
+          <div className="mt-0.5 text-sm text-neutral-400">
+            Browse, filter, batch-mark known
           </div>
         </Link>
       </section>
+    </div>
+  );
+}
+
+function StatBox({
+  label,
+  value,
+  tone,
+}: {
+  label: string;
+  value: number;
+  tone: "emerald" | "amber" | "sky" | "neutral";
+}) {
+  const toneCls = {
+    emerald: "bg-emerald-950/60 border-emerald-900/70 text-emerald-200",
+    amber: "bg-amber-950/60 border-amber-900/70 text-amber-200",
+    sky: "bg-sky-950/60 border-sky-900/70 text-sky-200",
+    neutral: "bg-neutral-900 border-neutral-800 text-neutral-200",
+  }[tone];
+  return (
+    <div className={`rounded-lg border px-3 py-2 ${toneCls}`}>
+      <div className="text-xs uppercase tracking-wide opacity-70">{label}</div>
+      <div className="text-2xl font-semibold">{value.toLocaleString()}</div>
     </div>
   );
 }
