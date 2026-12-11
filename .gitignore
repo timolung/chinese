@@ -1,7 +1,7 @@
 node_modules
 dist
 .DS_Store
-.env
+# .env IS committed — contains only VITE_ vars that end up in the public bundle anyway
 .env.local
 .env.*.local
 *.log
