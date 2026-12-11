@@ -3,6 +3,7 @@ import { useVocab } from "../data/useVocab.ts";
 import { useEnrichmentEntry } from "../data/useEnrichment.ts";
 import { BreakdownPanel } from "../ui/BreakdownPanel.tsx";
 import { ExamplePanel } from "../ui/ExamplePanel.tsx";
+import { CardActions } from "../ui/CardActions.tsx";
 
 export function WordDetail() {
   const { id } = useParams();
@@ -38,6 +39,7 @@ export function WordDetail() {
           <li key={i}>{e}</li>
         ))}
       </ul>
+      <CardActions id={v.id} />
       <BreakdownPanel breakdown={entry?.breakdown ?? null} />
       <ExamplePanel wordId={v.id} />
     </div>

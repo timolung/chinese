@@ -13,6 +13,7 @@ import { isComplete, useSession } from "../review/session.ts";
 import { applyRating, type Rating } from "../review/sm2.ts";
 import { BreakdownPanel } from "../ui/BreakdownPanel.tsx";
 import { ExamplePanel } from "../ui/ExamplePanel.tsx";
+import { CardActions } from "../ui/CardActions.tsx";
 
 export function ReviewSession() {
   const navigate = useNavigate();
@@ -75,6 +76,7 @@ export function ReviewSession() {
               ))}
             </ul>
           </div>
+          <CardActions id={currentId} />
           <BreakdownPanel breakdown={enriched?.breakdown ?? null} />
           <ExamplePanel wordId={currentId} />
           <RatingRow onRate={rate} />

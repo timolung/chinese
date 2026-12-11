@@ -14,7 +14,7 @@ export type Rating = "again" | "hard" | "good" | "easy";
 
 export const DEFAULT_EASE = 2.5;
 const EASE_MIN = 1.3;
-const GRAD_REPS = 3; // reps to graduate from "learning" to "learned"
+export const GRAD_REPS = 3; // reps to graduate from "learning" to "learned"
 const INITIAL_INTERVAL_FIRST_PASS = 1;
 
 export function createInitial(id: string): ProgressRow {
@@ -122,4 +122,58 @@ export function applyRating(
 export function isDue(row: ProgressRow | null, now: Date = new Date()): boolean {
   if (!row) return false;
   return new Date(row.due).getTime() <= now.getTime();
+}
+
+// Quick-mark a word as "I already know this" — sets status to learned
+// with a comfortable future due date so it doesn't ambush new sessions.
+// Preserves starred.
+export function markLearned(
+  prev: ProgressRow | null,
+  id: string,
+  now: Date = new Date(),
+): ProgressRow {
+  const intervalDays = 30;
+  const due = new Date(now.getTime() + intervalDays * 86400000).toISOString();
+  return {
+    id,
+    starred: prev?.starred ?? false,
+    status: "learned",
+    ease: DEFAULT_EASE,
+    interval_days: intervalDays,
+    reps: GRAD_REPS,
+    due,
+    last_reviewed: now.toISOString(),
+    review_count: (prev?.review_count ?? 0) + 1,
+    correct_count: (prev?.correct_count ?? 0) + 1,
+  };
+}
+
+// Mark back to "unknown" — removes progress tracking so the card is a
+// fresh "new" entry again (will appear in Learn New).
+export function resetToNew(
+  _prev: ProgressRow | null,
+  id: string,
+): ProgressRow {
+  const nowIso = new Date().toISOString();
+  return {
+    id,
+    starred: _prev?.starred ?? false,
+    status: "new",
+    ease: DEFAULT_EASE,
+    interval_days: 0,
+    reps: 0,
+    due: nowIso,
+    last_reviewed: "",
+    review_count: 0,
+    correct_count: 0,
+  };
+}
+
+// Flip the starred flag only; leaves scheduling fields alone.
+export function toggleStarred(
+  prev: ProgressRow | null,
+  id: string,
+): ProgressRow {
+  const base = prev ?? createInitial(id);
+  return { ...base, starred: !base.starred };
 }
