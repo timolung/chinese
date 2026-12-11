@@ -117,7 +117,7 @@ export function VideoPlayer() {
             onClick={closePopupAndResume}
             className="fixed inset-0 z-40 bg-black/40"
           />
-          <WordPopup token={pressedToken} />
+          <WordPopup token={pressedToken} onClose={closePopupAndResume} />
         </>
       )}
     </div>

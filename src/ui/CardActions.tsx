@@ -13,13 +13,14 @@ export function CardActions({ id }: { id: string }) {
   return (
     <div className="flex items-center gap-2">
       <button
-        onClick={() =>
-          updateProgress(id, (prev) => toggleStarred(prev, id))
-        }
+        onClick={(e) => {
+          e.stopPropagation();
+          updateProgress(id, (prev) => toggleStarred(prev, id));
+        }}
         aria-label={starred ? "Unstar" : "Star"}
         aria-pressed={starred}
         className={
-          "rounded border px-3 py-1.5 text-sm transition " +
+          "touch-manipulation rounded border px-3 py-1.5 text-sm transition " +
           (starred
             ? "border-amber-700 bg-amber-900/40 text-amber-200"
             : "border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-neutral-700")
@@ -28,15 +29,16 @@ export function CardActions({ id }: { id: string }) {
         {starred ? "★ Starred" : "☆ Star"}
       </button>
       <button
-        onClick={() =>
+        onClick={(e) => {
+          e.stopPropagation();
           updateProgress(id, (prev) =>
             isLearned ? resetToNew(prev, id) : markLearned(prev, id),
-          )
-        }
+          );
+        }}
         aria-label={isLearned ? "Mark not known" : "Mark known"}
         aria-pressed={isLearned}
         className={
-          "rounded border px-3 py-1.5 text-sm transition " +
+          "touch-manipulation rounded border px-3 py-1.5 text-sm transition " +
           (isLearned
             ? "border-emerald-700 bg-emerald-900/40 text-emerald-200"
             : "border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-neutral-700")

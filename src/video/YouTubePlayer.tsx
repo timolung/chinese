@@ -33,6 +33,10 @@ type Props = {
   autoplay?: boolean;
   muted?: boolean;
   playbackRate?: number;
+  // When true, drop the fixed 16:9 aspect and fill the parent. The
+  // parent must have a bounded height (flex-1 inside a flex-col, or
+  // explicit height). Useful for vertical-video feeds.
+  fill?: boolean;
 };
 
 let apiLoading: Promise<void> | null = null;
@@ -65,6 +69,7 @@ export function YouTubePlayer({
   autoplay = false,
   muted = false,
   playbackRate = 1,
+  fill = false,
 }: Props) {
   const divRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<YTPlayer | null>(null);
@@ -128,7 +133,13 @@ export function YouTubePlayer({
   }, [youtubeId]);
 
   return (
-    <div className="aspect-video overflow-hidden rounded-lg bg-black">
+    <div
+      className={
+        fill
+          ? "h-full w-full overflow-hidden rounded-lg bg-black"
+          : "aspect-video overflow-hidden rounded-lg bg-black"
+      }
+    >
       <div ref={divRef} className="h-full w-full" />
     </div>
   );

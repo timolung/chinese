@@ -94,7 +94,7 @@ export function FeedItem({ entry, active, mount, muted }: Props) {
       className="relative flex h-dvh snap-start snap-always flex-col gap-3 bg-neutral-950 p-3"
       style={{ scrollSnapStop: "always" }}
     >
-      <div className="flex-shrink-0">
+      <div className="flex min-h-0 flex-1 items-center justify-center">
         {mount ? (
           <YouTubePlayer
             youtubeId={entry.youtube_id}
@@ -103,10 +103,11 @@ export function FeedItem({ entry, active, mount, muted }: Props) {
             autoplay={active}
             muted={muted}
             playbackRate={speed}
+            fill
           />
         ) : (
           <div
-            className="aspect-video overflow-hidden rounded-lg bg-black bg-cover bg-center"
+            className="h-full w-full overflow-hidden rounded-lg bg-black bg-cover bg-center"
             style={{
               backgroundImage: `url(https://i.ytimg.com/vi/${entry.youtube_id}/mqdefault.jpg)`,
             }}
@@ -151,7 +152,7 @@ export function FeedItem({ entry, active, mount, muted }: Props) {
             onClick={closePopupAndResume}
             className="fixed inset-0 z-40 bg-black/40"
           />
-          <WordPopup token={pressedToken} />
+          <WordPopup token={pressedToken} onClose={closePopupAndResume} />
         </>
       )}
     </section>

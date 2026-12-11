@@ -6,9 +6,10 @@ import { CardActions } from "../ui/CardActions.tsx";
 
 type Props = {
   token: CaptionToken;
+  onClose?: () => void;
 };
 
-export function WordPopup({ token }: Props) {
+export function WordPopup({ token, onClose }: Props) {
   const vocab = useVocab();
   const v = token.vocab_id
     ? (vocab.find((x) => x.id === token.vocab_id) ?? null)
@@ -17,7 +18,9 @@ export function WordPopup({ token }: Props) {
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center p-3 sm:bottom-4">
-      <div className="pointer-events-auto w-full max-w-md space-y-3 rounded-xl border border-neutral-700 bg-neutral-950/95 p-4 shadow-2xl backdrop-blur">
+      <div
+        onClick={onClose}
+        className="pointer-events-auto w-full max-w-md cursor-pointer space-y-3 rounded-xl border border-neutral-700 bg-neutral-950/95 p-4 shadow-2xl backdrop-blur">
         <div>
           <div className="zh text-5xl">{token.text}</div>
           {v ? (
