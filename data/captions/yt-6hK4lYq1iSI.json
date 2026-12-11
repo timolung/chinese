@@ -1,0 +1,1338 @@
+{
+  "video_id": "yt-6hK4lYq1iSI",
+  "source": "whisper-local",
+  "cues": [
+    {
+      "t_start": 0,
+      "t_end": 3.1,
+      "tokens": [
+        {
+          "text": "你好",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 0
+            },
+            {
+              "ch": "好",
+              "t_start": 0.258
+            }
+          ],
+          "cedict": {
+            "pinyin": "nǐhǎo",
+            "english": [
+              "hello; hi"
+            ]
+          }
+        },
+        {
+          "text": "吗",
+          "vocab_id": "hsk3-1-224",
+          "chars": [
+            {
+              "ch": "吗",
+              "t_start": 0.517
+            }
+          ]
+        },
+        {
+          "text": "佩奇",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "佩",
+              "t_start": 0.775
+            },
+            {
+              "ch": "奇",
+              "t_start": 1.033
+            }
+          ],
+          "cedict": {
+            "pinyin": "Pèiqí",
+            "english": [
+              "Peppa, from Peppa Pig cartoon"
+            ]
+          }
+        },
+        {
+          "text": "今天",
+          "vocab_id": "hsk3-1-178",
+          "chars": [
+            {
+              "ch": "今",
+              "t_start": 1.292
+            },
+            {
+              "ch": "天",
+              "t_start": 1.55
+            }
+          ]
+        },
+        {
+          "text": "感觉",
+          "vocab_id": "hsk3-2-176",
+          "chars": [
+            {
+              "ch": "感",
+              "t_start": 1.808
+            },
+            {
+              "ch": "觉",
+              "t_start": 2.067
+            }
+          ]
+        },
+        {
+          "text": "怎么样",
+          "vocab_id": "hsk3-2-703",
+          "chars": [
+            {
+              "ch": "怎",
+              "t_start": 2.325
+            },
+            {
+              "ch": "么",
+              "t_start": 2.583
+            },
+            {
+              "ch": "样",
+              "t_start": 2.842
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 3.1,
+      "t_end": 4.8,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 3.1
+            }
+          ]
+        },
+        {
+          "text": "觉得",
+          "vocab_id": "hsk3-1-184",
+          "chars": [
+            {
+              "ch": "觉",
+              "t_start": 3.383
+            },
+            {
+              "ch": "得",
+              "t_start": 3.667
+            }
+          ]
+        },
+        {
+          "text": "不太好",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "不",
+              "t_start": 3.95
+            },
+            {
+              "ch": "太",
+              "t_start": 4.233
+            },
+            {
+              "ch": "好",
+              "t_start": 4.517
+            }
+          ],
+          "cedict": {
+            "pinyin": "bùtàihǎo",
+            "english": [
+              "not so good",
+              "not too well"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 4.8,
+      "t_end": 7.1,
+      "tokens": [
+        {
+          "text": "麻烦",
+          "vocab_id": "hsk3-3-467",
+          "chars": [
+            {
+              "ch": "麻",
+              "t_start": 4.8
+            },
+            {
+              "ch": "烦",
+              "t_start": 5.03
+            }
+          ]
+        },
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 5.26
+            }
+          ]
+        },
+        {
+          "text": "先",
+          "vocab_id": "hsk3-1-394",
+          "chars": [
+            {
+              "ch": "先",
+              "t_start": 5.49
+            }
+          ]
+        },
+        {
+          "text": "把",
+          "vocab_id": "hsk3-3-006",
+          "chars": [
+            {
+              "ch": "把",
+              "t_start": 5.72
+            }
+          ]
+        },
+        {
+          "text": "舌头",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "舌",
+              "t_start": 5.95
+            },
+            {
+              "ch": "头",
+              "t_start": 6.18
+            }
+          ],
+          "cedict": {
+            "pinyin": "shétou",
+            "english": [
+              "tongue",
+              "CL:個|个[ge4]",
+              "enemy soldier captured for the purpose of extracting information"
+            ]
+          }
+        },
+        {
+          "text": "伸出",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "伸",
+              "t_start": 6.41
+            },
+            {
+              "ch": "出",
+              "t_start": 6.64
+            }
+          ],
+          "cedict": {
+            "pinyin": "shēnchū",
+            "english": [
+              "to extend"
+            ]
+          }
+        },
+        {
+          "text": "来",
+          "vocab_id": "hsk3-1-202",
+          "chars": [
+            {
+              "ch": "来",
+              "t_start": 6.87
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 9.1,
+      "t_end": 11.1,
+      "tokens": [
+        {
+          "text": "不是",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "不",
+              "t_start": 9.1
+            },
+            {
+              "ch": "是",
+              "t_start": 9.3
+            }
+          ],
+          "cedict": {
+            "pinyin": "bùshì",
+            "english": [
+              "no",
+              "is not",
+              "not"
+            ]
+          }
+        },
+        {
+          "text": "什么",
+          "vocab_id": "hsk3-1-325",
+          "chars": [
+            {
+              "ch": "什",
+              "t_start": 9.5
+            },
+            {
+              "ch": "么",
+              "t_start": 9.7
+            }
+          ]
+        },
+        {
+          "text": "很",
+          "vocab_id": "hsk3-1-144",
+          "chars": [
+            {
+              "ch": "很",
+              "t_start": 9.9
+            }
+          ]
+        },
+        {
+          "text": "严重",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "严",
+              "t_start": 10.1
+            },
+            {
+              "ch": "重",
+              "t_start": 10.3
+            }
+          ],
+          "cedict": {
+            "pinyin": "yánzhòng",
+            "english": [
+              "grave; serious; severe; critical"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 10.5
+            }
+          ]
+        },
+        {
+          "text": "问题",
+          "vocab_id": "hsk3-2-571",
+          "chars": [
+            {
+              "ch": "问",
+              "t_start": 10.7
+            },
+            {
+              "ch": "题",
+              "t_start": 10.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 11.1,
+      "t_end": 13.1,
+      "tokens": [
+        {
+          "text": "佩奇",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "佩",
+              "t_start": 11.1
+            },
+            {
+              "ch": "奇",
+              "t_start": 11.3
+            }
+          ],
+          "cedict": {
+            "pinyin": "Pèiqí",
+            "english": [
+              "Peppa, from Peppa Pig cartoon"
+            ]
+          }
+        },
+        {
+          "text": "只是",
+          "vocab_id": "hsk3-3-907",
+          "chars": [
+            {
+              "ch": "只",
+              "t_start": 11.5
+            },
+            {
+              "ch": "是",
+              "t_start": 11.7
+            }
+          ]
+        },
+        {
+          "text": "得",
+          "vocab_id": "hsk3-2-114",
+          "chars": [
+            {
+              "ch": "得",
+              "t_start": 11.9
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 12.1
+            }
+          ]
+        },
+        {
+          "text": "疹子",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "疹",
+              "t_start": 12.3
+            },
+            {
+              "ch": "子",
+              "t_start": 12.5
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhěnzi",
+            "english": [
+              "rash"
+            ]
+          }
+        },
+        {
+          "text": "而已",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "而",
+              "t_start": 12.7
+            },
+            {
+              "ch": "已",
+              "t_start": 12.9
+            }
+          ],
+          "cedict": {
+            "pinyin": "éryǐ",
+            "english": [
+              "that's all",
+              "nothing more"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 13.1,
+      "t_end": 15.1,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 13.1
+            }
+          ]
+        },
+        {
+          "text": "需要",
+          "vocab_id": "hsk3-3-809",
+          "chars": [
+            {
+              "ch": "需",
+              "t_start": 13.433
+            },
+            {
+              "ch": "要",
+              "t_start": 13.767
+            }
+          ]
+        },
+        {
+          "text": "吃药",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "吃",
+              "t_start": 14.1
+            },
+            {
+              "ch": "药",
+              "t_start": 14.433
+            }
+          ],
+          "cedict": {
+            "pinyin": "chīyào",
+            "english": [
+              "to take medicine"
+            ]
+          }
+        },
+        {
+          "text": "吗",
+          "vocab_id": "hsk3-1-224",
+          "chars": [
+            {
+              "ch": "吗",
+              "t_start": 14.767
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 15.1,
+      "t_end": 17,
+      "tokens": [
+        {
+          "text": "疹子",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "疹",
+              "t_start": 15.1
+            },
+            {
+              "ch": "子",
+              "t_start": 15.29
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhěnzi",
+            "english": [
+              "rash"
+            ]
+          }
+        },
+        {
+          "text": "很快",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "很",
+              "t_start": 15.48
+            },
+            {
+              "ch": "快",
+              "t_start": 15.67
+            }
+          ]
+        },
+        {
+          "text": "就",
+          "vocab_id": "hsk3-1-183",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 15.86
+            }
+          ]
+        },
+        {
+          "text": "会",
+          "vocab_id": "hsk3-2-243",
+          "chars": [
+            {
+              "ch": "会",
+              "t_start": 16.05
+            }
+          ]
+        },
+        {
+          "text": "退下去",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "退",
+              "t_start": 16.24
+            },
+            {
+              "ch": "下",
+              "t_start": 16.43
+            },
+            {
+              "ch": "去",
+              "t_start": 16.62
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 16.81
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 17,
+      "t_end": 18.8,
+      "tokens": [
+        {
+          "text": "但",
+          "vocab_id": "hsk3-2-104",
+          "chars": [
+            {
+              "ch": "但",
+              "t_start": 17
+            }
+          ]
+        },
+        {
+          "text": "如果",
+          "vocab_id": "hsk3-2-464",
+          "chars": [
+            {
+              "ch": "如",
+              "t_start": 17.18
+            },
+            {
+              "ch": "果",
+              "t_start": 17.36
+            }
+          ]
+        },
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 17.54
+            }
+          ]
+        },
+        {
+          "text": "坚持",
+          "vocab_id": "hsk3-3-335",
+          "chars": [
+            {
+              "ch": "坚",
+              "t_start": 17.72
+            },
+            {
+              "ch": "持",
+              "t_start": 17.9
+            }
+          ]
+        },
+        {
+          "text": "要",
+          "vocab_id": "hsk3-1-420",
+          "chars": [
+            {
+              "ch": "要",
+              "t_start": 18.08
+            }
+          ]
+        },
+        {
+          "text": "吃",
+          "vocab_id": "hsk3-1-046",
+          "chars": [
+            {
+              "ch": "吃",
+              "t_start": 18.26
+            }
+          ]
+        },
+        {
+          "text": "的话",
+          "vocab_id": "hsk3-2-116",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 18.44
+            },
+            {
+              "ch": "话",
+              "t_start": 18.62
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 18.8,
+      "t_end": 20.8,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 18.8
+            }
+          ]
+        },
+        {
+          "text": "可以",
+          "vocab_id": "hsk3-2-320",
+          "chars": [
+            {
+              "ch": "可",
+              "t_start": 19
+            },
+            {
+              "ch": "以",
+              "t_start": 19.2
+            }
+          ]
+        },
+        {
+          "text": "给",
+          "vocab_id": "hsk3-1-119",
+          "chars": [
+            {
+              "ch": "给",
+              "t_start": 19.4
+            }
+          ]
+        },
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 19.6
+            }
+          ]
+        },
+        {
+          "text": "开",
+          "vocab_id": "hsk3-1-185",
+          "chars": [
+            {
+              "ch": "开",
+              "t_start": 19.8
+            }
+          ]
+        },
+        {
+          "text": "一点点",
+          "vocab_id": "hsk3-2-654",
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 20
+            },
+            {
+              "ch": "点",
+              "t_start": 20.2
+            },
+            {
+              "ch": "点",
+              "t_start": 20.4
+            }
+          ]
+        },
+        {
+          "text": "药",
+          "vocab_id": "hsk3-2-632",
+          "chars": [
+            {
+              "ch": "药",
+              "t_start": 20.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 20.8,
+      "t_end": 22.6,
+      "tokens": [
+        {
+          "text": "好",
+          "vocab_id": "hsk3-2-212",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 20.8
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 21.16
+            }
+          ]
+        },
+        {
+          "text": "请",
+          "vocab_id": "hsk3-1-293",
+          "chars": [
+            {
+              "ch": "请",
+              "t_start": 21.52
+            }
+          ]
+        },
+        {
+          "text": "开",
+          "vocab_id": "hsk3-1-185",
+          "chars": [
+            {
+              "ch": "开",
+              "t_start": 21.88
+            }
+          ]
+        },
+        {
+          "text": "吧",
+          "vocab_id": "hsk3-1-005",
+          "chars": [
+            {
+              "ch": "吧",
+              "t_start": 22.24
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 22.6,
+      "t_end": 25.7,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 22.6
+            }
+          ]
+        },
+        {
+          "text": "必须",
+          "vocab_id": "hsk3-2-023",
+          "chars": [
+            {
+              "ch": "必",
+              "t_start": 22.821
+            },
+            {
+              "ch": "须",
+              "t_start": 23.043
+            }
+          ]
+        },
+        {
+          "text": "得",
+          "vocab_id": "hsk3-2-114",
+          "chars": [
+            {
+              "ch": "得",
+              "t_start": 23.264
+            }
+          ]
+        },
+        {
+          "text": "提醒",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "提",
+              "t_start": 23.486
+            },
+            {
+              "ch": "醒",
+              "t_start": 23.707
+            }
+          ],
+          "cedict": {
+            "pinyin": "tíxǐng",
+            "english": [
+              "to remind",
+              "to call attention to",
+              "to warn of"
+            ]
+          }
+        },
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 23.929
+            }
+          ]
+        },
+        {
+          "text": "这",
+          "vocab_id": "hsk3-1-461",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 24.15
+            }
+          ]
+        },
+        {
+          "text": "味道",
+          "vocab_id": "hsk3-2-566",
+          "chars": [
+            {
+              "ch": "味",
+              "t_start": 24.371
+            },
+            {
+              "ch": "道",
+              "t_start": 24.593
+            }
+          ]
+        },
+        {
+          "text": "可",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "可",
+              "t_start": 24.814
+            }
+          ],
+          "cedict": {
+            "pinyin": "kě",
+            "english": [
+              "(prefix) can; may; able to; -able",
+              "to approve; to permit",
+              "to suit",
+              "(particle used for emphasis) certainly; very",
+              "but; however"
+            ]
+          }
+        },
+        {
+          "text": "不太好",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "不",
+              "t_start": 25.036
+            },
+            {
+              "ch": "太",
+              "t_start": 25.257
+            },
+            {
+              "ch": "好",
+              "t_start": 25.479
+            }
+          ],
+          "cedict": {
+            "pinyin": "bùtàihǎo",
+            "english": [
+              "not so good",
+              "not too well"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 25.7,
+      "t_end": 27.1,
+      "tokens": [
+        {
+          "text": "请",
+          "vocab_id": "hsk3-1-293",
+          "chars": [
+            {
+              "ch": "请",
+              "t_start": 25.7
+            }
+          ]
+        },
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 25.9
+            }
+          ]
+        },
+        {
+          "text": "把",
+          "vocab_id": "hsk3-3-006",
+          "chars": [
+            {
+              "ch": "把",
+              "t_start": 26.1
+            }
+          ]
+        },
+        {
+          "text": "嘴巴",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "嘴",
+              "t_start": 26.3
+            },
+            {
+              "ch": "巴",
+              "t_start": 26.5
+            }
+          ],
+          "cedict": {
+            "pinyin": "zuǐba",
+            "english": [
+              "mouth (CL:張|张[zhang1])",
+              "slap in the face"
+            ]
+          }
+        },
+        {
+          "text": "张大",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "张",
+              "t_start": 26.7
+            },
+            {
+              "ch": "大",
+              "t_start": 26.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 28.6,
+      "t_end": 31.8,
+      "tokens": [
+        {
+          "text": "天",
+          "vocab_id": "hsk3-1-356",
+          "chars": [
+            {
+              "ch": "天",
+              "t_start": 28.6
+            }
+          ]
+        },
+        {
+          "text": "哪",
+          "vocab_id": "hsk3-1-247",
+          "chars": [
+            {
+              "ch": "哪",
+              "t_start": 29
+            }
+          ]
+        },
+        {
+          "text": "这",
+          "vocab_id": "hsk3-1-461",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 29.4
+            }
+          ]
+        },
+        {
+          "text": "药",
+          "vocab_id": "hsk3-2-632",
+          "chars": [
+            {
+              "ch": "药",
+              "t_start": 29.8
+            }
+          ]
+        },
+        {
+          "text": "太",
+          "vocab_id": "hsk3-1-355",
+          "chars": [
+            {
+              "ch": "太",
+              "t_start": 30.2
+            }
+          ]
+        },
+        {
+          "text": "难吃",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "难",
+              "t_start": 30.6
+            },
+            {
+              "ch": "吃",
+              "t_start": 31
+            }
+          ],
+          "cedict": {
+            "pinyin": "nánchī",
+            "english": [
+              "unpalatable"
+            ]
+          }
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 31.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 31.8,
+      "t_end": 33.8,
+      "tokens": [
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 31.8
+            }
+          ]
+        },
+        {
+          "text": "一口",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 32
+            },
+            {
+              "ch": "口",
+              "t_start": 32.2
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīkǒu",
+            "english": [
+              "readily",
+              "flatly (deny, admit and so on)",
+              "a mouthful",
+              "a bite"
+            ]
+          }
+        },
+        {
+          "text": "就",
+          "vocab_id": "hsk3-1-183",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 32.4
+            }
+          ]
+        },
+        {
+          "text": "把",
+          "vocab_id": "hsk3-3-006",
+          "chars": [
+            {
+              "ch": "把",
+              "t_start": 32.6
+            }
+          ]
+        },
+        {
+          "text": "药",
+          "vocab_id": "hsk3-2-632",
+          "chars": [
+            {
+              "ch": "药",
+              "t_start": 32.8
+            }
+          ]
+        },
+        {
+          "text": "吃",
+          "vocab_id": "hsk3-1-046",
+          "chars": [
+            {
+              "ch": "吃",
+              "t_start": 33
+            }
+          ]
+        },
+        {
+          "text": "下去",
+          "vocab_id": "hsk3-3-768",
+          "chars": [
+            {
+              "ch": "下",
+              "t_start": 33.2
+            },
+            {
+              "ch": "去",
+              "t_start": 33.4
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 33.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 33.8,
+      "t_end": 35.8,
+      "tokens": [
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 33.8
+            }
+          ]
+        },
+        {
+          "text": "真是",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "真",
+              "t_start": 34
+            },
+            {
+              "ch": "是",
+              "t_start": 34.2
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhēnshi",
+            "english": [
+              "indeed; truly",
+              "(coll.) (used to express disapproval, annoyance etc)"
+            ]
+          }
+        },
+        {
+          "text": "个",
+          "vocab_id": "hsk3-1-118",
+          "chars": [
+            {
+              "ch": "个",
+              "t_start": 34.4
+            }
+          ]
+        },
+        {
+          "text": "勇敢",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "勇",
+              "t_start": 34.6
+            },
+            {
+              "ch": "敢",
+              "t_start": 34.8
+            }
+          ],
+          "cedict": {
+            "pinyin": "yǒnggǎn",
+            "english": [
+              "brave; courageous"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 35
+            }
+          ]
+        },
+        {
+          "text": "小家伙",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "小",
+              "t_start": 35.2
+            },
+            {
+              "ch": "家",
+              "t_start": 35.4
+            },
+            {
+              "ch": "伙",
+              "t_start": 35.6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

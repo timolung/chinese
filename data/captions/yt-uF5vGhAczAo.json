@@ -1,0 +1,922 @@
+{
+  "video_id": "yt-uF5vGhAczAo",
+  "source": "whisper-local",
+  "cues": [
+    {
+      "t_start": 0,
+      "t_end": 3,
+      "tokens": [
+        {
+          "text": "自古以来",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "自",
+              "t_start": 0
+            },
+            {
+              "ch": "古",
+              "t_start": 0.429
+            },
+            {
+              "ch": "以",
+              "t_start": 0.857
+            },
+            {
+              "ch": "来",
+              "t_start": 1.286
+            }
+          ],
+          "cedict": {
+            "pinyin": "zìgǔyǐlái",
+            "english": [
+              "since ancient times"
+            ]
+          }
+        },
+        {
+          "text": "传承",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "传",
+              "t_start": 1.714
+            },
+            {
+              "ch": "承",
+              "t_start": 2.143
+            }
+          ],
+          "cedict": {
+            "pinyin": "chuánchéng",
+            "english": [
+              "to pass on (to future generations)",
+              "passed on (from former times)",
+              "a continued tradition",
+              "an inheritance"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 2.571
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 5,
+      "t_end": 7,
+      "tokens": [
+        {
+          "text": "镇",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "镇",
+              "t_start": 5
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhèn",
+            "english": [
+              "to press down",
+              "to calm",
+              "to subdue",
+              "to suppress",
+              "to guard"
+            ]
+          }
+        },
+        {
+          "text": "土",
+          "vocab_id": "hsk3-3-724",
+          "chars": [
+            {
+              "ch": "土",
+              "t_start": 5.5
+            }
+          ]
+        },
+        {
+          "text": "功夫",
+          "vocab_id": "hsk3-3-247",
+          "chars": [
+            {
+              "ch": "功",
+              "t_start": 6
+            },
+            {
+              "ch": "夫",
+              "t_start": 6.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 8,
+      "t_end": 9,
+      "tokens": [
+        {
+          "text": "龙",
+          "vocab_id": "hsk3-3-458",
+          "chars": [
+            {
+              "ch": "龙",
+              "t_start": 8
+            }
+          ]
+        },
+        {
+          "text": "拳",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "拳",
+              "t_start": 8.5
+            }
+          ],
+          "cedict": {
+            "pinyin": "quán",
+            "english": [
+              "fist",
+              "boxing"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 13,
+      "t_end": 14,
+      "tokens": [
+        {
+          "text": "恶",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "恶",
+              "t_start": 13
+            }
+          ],
+          "cedict": {
+            "pinyin": "ě",
+            "english": [
+              "used in 惡心|恶心[e3 xin1]"
+            ]
+          }
+        },
+        {
+          "text": "拳",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "拳",
+              "t_start": 13.5
+            }
+          ],
+          "cedict": {
+            "pinyin": "quán",
+            "english": [
+              "fist",
+              "boxing"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 18,
+      "t_end": 19,
+      "tokens": [
+        {
+          "text": "狂",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "狂",
+              "t_start": 18
+            }
+          ],
+          "cedict": {
+            "pinyin": "kuáng",
+            "english": [
+              "mad",
+              "wild",
+              "violent"
+            ]
+          }
+        },
+        {
+          "text": "狼",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "狼",
+              "t_start": 18.333
+            }
+          ],
+          "cedict": {
+            "pinyin": "láng",
+            "english": [
+              "wolf",
+              "CL:匹[pi3],隻|只[zhi1],條|条[tiao2]"
+            ]
+          }
+        },
+        {
+          "text": "拳",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "拳",
+              "t_start": 18.667
+            }
+          ],
+          "cedict": {
+            "pinyin": "quán",
+            "english": [
+              "fist",
+              "boxing"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 23,
+      "t_end": 24,
+      "tokens": [
+        {
+          "text": "蛇",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "蛇",
+              "t_start": 23
+            }
+          ],
+          "cedict": {
+            "pinyin": "shé",
+            "english": [
+              "variant of 蛇[she2]"
+            ]
+          }
+        },
+        {
+          "text": "拳",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "拳",
+              "t_start": 23.5
+            }
+          ],
+          "cedict": {
+            "pinyin": "quán",
+            "english": [
+              "fist",
+              "boxing"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 30,
+      "t_end": 31,
+      "tokens": [
+        {
+          "text": "狐",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "狐",
+              "t_start": 30
+            }
+          ],
+          "cedict": {
+            "pinyin": "hú",
+            "english": [
+              "fox"
+            ]
+          }
+        },
+        {
+          "text": "拳",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "拳",
+              "t_start": 30.5
+            }
+          ],
+          "cedict": {
+            "pinyin": "quán",
+            "english": [
+              "fist",
+              "boxing"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 43,
+      "t_end": 44,
+      "tokens": [
+        {
+          "text": "不要",
+          "vocab_id": "hsk3-2-035",
+          "chars": [
+            {
+              "ch": "不",
+              "t_start": 43
+            },
+            {
+              "ch": "要",
+              "t_start": 43.167
+            }
+          ]
+        },
+        {
+          "text": "跟",
+          "vocab_id": "hsk3-1-120",
+          "chars": [
+            {
+              "ch": "跟",
+              "t_start": 43.333
+            }
+          ]
+        },
+        {
+          "text": "猴王",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "猴",
+              "t_start": 43.5
+            },
+            {
+              "ch": "王",
+              "t_start": 43.667
+            }
+          ],
+          "cedict": {
+            "pinyin": "Hóuwáng",
+            "english": [
+              "Sun Wukong, the Monkey King, character with supernatural powers in the novel Journey to the West 西遊記|西游记[Xi1 you2 Ji4]"
+            ]
+          }
+        },
+        {
+          "text": "说",
+          "vocab_id": "hsk3-1-346",
+          "chars": [
+            {
+              "ch": "说",
+              "t_start": 43.833
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 49,
+      "t_end": 50,
+      "tokens": [
+        {
+          "text": "雪花",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "雪",
+              "t_start": 49
+            },
+            {
+              "ch": "花",
+              "t_start": 49.2
+            }
+          ],
+          "cedict": {
+            "pinyin": "xuěhuā",
+            "english": [
+              "snowflake"
+            ]
+          }
+        },
+        {
+          "text": "露",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "露",
+              "t_start": 49.4
+            }
+          ],
+          "cedict": {
+            "pinyin": "Lù",
+            "english": [
+              "surname Lu"
+            ]
+          }
+        },
+        {
+          "text": "几手",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "几",
+              "t_start": 49.6
+            },
+            {
+              "ch": "手",
+              "t_start": 49.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 50,
+      "t_end": 51,
+      "tokens": [
+        {
+          "text": "看",
+          "vocab_id": "hsk3-1-189",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 50
+            }
+          ]
+        },
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 50.143
+            }
+          ]
+        },
+        {
+          "text": "有",
+          "vocab_id": "hsk3-1-438",
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 50.286
+            }
+          ]
+        },
+        {
+          "text": "什么",
+          "vocab_id": "hsk3-1-325",
+          "chars": [
+            {
+              "ch": "什",
+              "t_start": 50.429
+            },
+            {
+              "ch": "么",
+              "t_start": 50.571
+            }
+          ]
+        },
+        {
+          "text": "本领",
+          "vocab_id": "hsk3-3-033",
+          "chars": [
+            {
+              "ch": "本",
+              "t_start": 50.714
+            },
+            {
+              "ch": "领",
+              "t_start": 50.857
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 51,
+      "t_end": 52,
+      "tokens": [
+        {
+          "text": "好",
+          "vocab_id": "hsk3-2-212",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 51
+            }
+          ]
+        },
+        {
+          "text": "啊",
+          "vocab_id": "hsk3-2-001",
+          "chars": [
+            {
+              "ch": "啊",
+              "t_start": 51.2
+            }
+          ]
+        },
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 51.4
+            }
+          ]
+        },
+        {
+          "text": "看",
+          "vocab_id": "hsk3-1-189",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 51.6
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 51.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 52,
+      "t_end": 53,
+      "tokens": [
+        {
+          "text": "吃",
+          "vocab_id": "hsk3-1-046",
+          "chars": [
+            {
+              "ch": "吃",
+              "t_start": 52
+            }
+          ]
+        },
+        {
+          "text": "饱饱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "饱",
+              "t_start": 52.333
+            },
+            {
+              "ch": "饱",
+              "t_start": 52.667
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 54,
+      "t_end": 55,
+      "tokens": [
+        {
+          "text": "还",
+          "vocab_id": "hsk3-1-130",
+          "chars": [
+            {
+              "ch": "还",
+              "t_start": 54
+            }
+          ]
+        },
+        {
+          "text": "没有",
+          "vocab_id": "hsk3-1-233",
+          "chars": [
+            {
+              "ch": "没",
+              "t_start": 54.143
+            },
+            {
+              "ch": "有",
+              "t_start": 54.286
+            }
+          ]
+        },
+        {
+          "text": "消化",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "消",
+              "t_start": 54.429
+            },
+            {
+              "ch": "化",
+              "t_start": 54.571
+            }
+          ],
+          "cedict": {
+            "pinyin": "xiāohuà",
+            "english": [
+              "to digest (food)",
+              "(fig.) to absorb (information etc); to assimilate; to process"
+            ]
+          }
+        },
+        {
+          "text": "光光",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "光",
+              "t_start": 54.714
+            },
+            {
+              "ch": "光",
+              "t_start": 54.857
+            }
+          ],
+          "cedict": {
+            "pinyin": "guāngguāng",
+            "english": [
+              "bright",
+              "shiny",
+              "smooth",
+              "naked",
+              "bald"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 55,
+      "t_end": 57,
+      "tokens": [
+        {
+          "text": "所以",
+          "vocab_id": "hsk3-2-507",
+          "chars": [
+            {
+              "ch": "所",
+              "t_start": 55
+            },
+            {
+              "ch": "以",
+              "t_start": 55.182
+            }
+          ]
+        },
+        {
+          "text": "现在",
+          "vocab_id": "hsk3-1-396",
+          "chars": [
+            {
+              "ch": "现",
+              "t_start": 55.364
+            },
+            {
+              "ch": "在",
+              "t_start": 55.545
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 55.727
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 55.909
+            }
+          ]
+        },
+        {
+          "text": "功夫",
+          "vocab_id": "hsk3-3-247",
+          "chars": [
+            {
+              "ch": "功",
+              "t_start": 56.091
+            },
+            {
+              "ch": "夫",
+              "t_start": 56.273
+            }
+          ]
+        },
+        {
+          "text": "可能",
+          "vocab_id": "hsk3-2-317",
+          "chars": [
+            {
+              "ch": "可",
+              "t_start": 56.455
+            },
+            {
+              "ch": "能",
+              "t_start": 56.636
+            }
+          ]
+        },
+        {
+          "text": "会",
+          "vocab_id": "hsk3-2-243",
+          "chars": [
+            {
+              "ch": "会",
+              "t_start": 56.818
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 58,
+      "t_end": 59,
+      "tokens": [
+        {
+          "text": "有点",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 58
+            },
+            {
+              "ch": "点",
+              "t_start": 58.25
+            }
+          ],
+          "cedict": {
+            "pinyin": "yǒudiǎn",
+            "english": [
+              "a little"
+            ]
+          }
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 58.5
+            }
+          ]
+        },
+        {
+          "text": "光",
+          "vocab_id": "hsk3-3-265",
+          "chars": [
+            {
+              "ch": "光",
+              "t_start": 58.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 60,
+      "t_end": 62,
+      "tokens": [
+        {
+          "text": "狂",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "狂",
+              "t_start": 60
+            }
+          ],
+          "cedict": {
+            "pinyin": "kuáng",
+            "english": [
+              "mad",
+              "wild",
+              "violent"
+            ]
+          }
+        },
+        {
+          "text": "狼",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "狼",
+              "t_start": 60.333
+            }
+          ],
+          "cedict": {
+            "pinyin": "láng",
+            "english": [
+              "wolf",
+              "CL:匹[pi3],隻|只[zhi1],條|条[tiao2]"
+            ]
+          }
+        },
+        {
+          "text": "公主",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "公",
+              "t_start": 60.667
+            },
+            {
+              "ch": "主",
+              "t_start": 61
+            }
+          ],
+          "cedict": {
+            "pinyin": "gōngzhǔ",
+            "english": [
+              "princess"
+            ]
+          }
+        },
+        {
+          "text": "熊猫",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "熊",
+              "t_start": 61.333
+            },
+            {
+              "ch": "猫",
+              "t_start": 61.667
+            }
+          ],
+          "cedict": {
+            "pinyin": "xióngmāo",
+            "english": [
+              "panda",
+              "CL:隻|只[zhi1]"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 63,
+      "t_end": 64,
+      "tokens": [
+        {
+          "text": "更酷",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "更",
+              "t_start": 63
+            },
+            {
+              "ch": "酷",
+              "t_start": 63.333
+            }
+          ]
+        },
+        {
+          "text": "吧",
+          "vocab_id": "hsk3-1-005",
+          "chars": [
+            {
+              "ch": "吧",
+              "t_start": 63.667
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

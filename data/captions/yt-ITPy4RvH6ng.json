@@ -1,0 +1,4239 @@
+{
+  "video_id": "yt-ITPy4RvH6ng",
+  "source": "whisper-local",
+  "cues": [
+    {
+      "t_start": 0,
+      "t_end": 5,
+      "tokens": [
+        {
+          "text": "嘿",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "嘿",
+              "t_start": 0
+            }
+          ],
+          "cedict": {
+            "pinyin": "hēi",
+            "english": [
+              "hey"
+            ]
+          }
+        },
+        {
+          "text": "悠悠",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "悠",
+              "t_start": 0.278
+            },
+            {
+              "ch": "悠",
+              "t_start": 0.556
+            }
+          ],
+          "cedict": {
+            "pinyin": "yōuyōu",
+            "english": [
+              "lasting for ages",
+              "long drawn out",
+              "remote in time or space",
+              "unhurried",
+              "a great number (of events)"
+            ]
+          }
+        },
+        {
+          "text": "播报",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "播",
+              "t_start": 0.833
+            },
+            {
+              "ch": "报",
+              "t_start": 1.111
+            }
+          ],
+          "cedict": {
+            "pinyin": "bōbào",
+            "english": [
+              "to announce",
+              "to read (the news)"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 1.389
+            }
+          ]
+        },
+        {
+          "text": "观众",
+          "vocab_id": "hsk3-3-262",
+          "chars": [
+            {
+              "ch": "观",
+              "t_start": 1.667
+            },
+            {
+              "ch": "众",
+              "t_start": 1.944
+            }
+          ]
+        },
+        {
+          "text": "朋友",
+          "vocab_id": "hsk3-1-281",
+          "chars": [
+            {
+              "ch": "朋",
+              "t_start": 2.222
+            },
+            {
+              "ch": "友",
+              "t_start": 2.5
+            }
+          ]
+        },
+        {
+          "text": "们",
+          "vocab_id": "hsk3-1-238",
+          "chars": [
+            {
+              "ch": "们",
+              "t_start": 2.778
+            }
+          ]
+        },
+        {
+          "text": "大家",
+          "vocab_id": "hsk3-2-093",
+          "chars": [
+            {
+              "ch": "大",
+              "t_start": 3.056
+            },
+            {
+              "ch": "家",
+              "t_start": 3.333
+            }
+          ]
+        },
+        {
+          "text": "好",
+          "vocab_id": "hsk3-2-212",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 3.611
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 3.889
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 4.167
+            }
+          ]
+        },
+        {
+          "text": "大",
+          "vocab_id": "hsk3-1-061",
+          "chars": [
+            {
+              "ch": "大",
+              "t_start": 4.444
+            }
+          ]
+        },
+        {
+          "text": "悠",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "悠",
+              "t_start": 4.722
+            }
+          ],
+          "cedict": {
+            "pinyin": "yōu",
+            "english": [
+              "long or drawn out",
+              "remote in time or space",
+              "leisurely",
+              "to swing",
+              "pensive"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 5,
+      "t_end": 9,
+      "tokens": [
+        {
+          "text": "这些",
+          "vocab_id": "hsk3-1-465",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 5
+            },
+            {
+              "ch": "些",
+              "t_start": 5.333
+            }
+          ]
+        },
+        {
+          "text": "年",
+          "vocab_id": "hsk3-1-270",
+          "chars": [
+            {
+              "ch": "年",
+              "t_start": 5.667
+            }
+          ]
+        },
+        {
+          "text": "随着",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "随",
+              "t_start": 6
+            },
+            {
+              "ch": "着",
+              "t_start": 6.333
+            }
+          ],
+          "cedict": {
+            "pinyin": "suízhe",
+            "english": [
+              "along with",
+              "in the wake of",
+              "following"
+            ]
+          }
+        },
+        {
+          "text": "中国",
+          "vocab_id": "hsk3-1-474",
+          "chars": [
+            {
+              "ch": "中",
+              "t_start": 6.667
+            },
+            {
+              "ch": "国",
+              "t_start": 7
+            }
+          ]
+        },
+        {
+          "text": "经济",
+          "vocab_id": "hsk3-3-378",
+          "chars": [
+            {
+              "ch": "经",
+              "t_start": 7.333
+            },
+            {
+              "ch": "济",
+              "t_start": 7.667
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 8
+            }
+          ]
+        },
+        {
+          "text": "发展",
+          "vocab_id": "hsk3-3-176",
+          "chars": [
+            {
+              "ch": "发",
+              "t_start": 8.333
+            },
+            {
+              "ch": "展",
+              "t_start": 8.667
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 9,
+      "t_end": 13,
+      "tokens": [
+        {
+          "text": "大型",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "大",
+              "t_start": 9
+            },
+            {
+              "ch": "型",
+              "t_start": 9.308
+            }
+          ],
+          "cedict": {
+            "pinyin": "dàxíng",
+            "english": [
+              "large",
+              "large-scale"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 9.615
+            }
+          ]
+        },
+        {
+          "text": "主题公园",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "主",
+              "t_start": 9.923
+            },
+            {
+              "ch": "题",
+              "t_start": 10.231
+            },
+            {
+              "ch": "公",
+              "t_start": 10.538
+            },
+            {
+              "ch": "园",
+              "t_start": 10.846
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhǔtígōngyuán",
+            "english": [
+              "theme park"
+            ]
+          }
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 11.154
+            }
+          ]
+        },
+        {
+          "text": "越来越",
+          "vocab_id": "hsk3-2-693",
+          "chars": [
+            {
+              "ch": "越",
+              "t_start": 11.462
+            },
+            {
+              "ch": "来",
+              "t_start": 11.769
+            },
+            {
+              "ch": "越",
+              "t_start": 12.077
+            }
+          ]
+        },
+        {
+          "text": "多",
+          "vocab_id": "hsk3-2-146",
+          "chars": [
+            {
+              "ch": "多",
+              "t_start": 12.385
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 12.692
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 13,
+      "t_end": 17,
+      "tokens": [
+        {
+          "text": "吸引",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "吸",
+              "t_start": 13
+            },
+            {
+              "ch": "引",
+              "t_start": 13.308
+            }
+          ],
+          "cedict": {
+            "pinyin": "xīyǐn",
+            "english": [
+              "to attract; to appeal to; to fascinate"
+            ]
+          }
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 13.615
+            }
+          ]
+        },
+        {
+          "text": "很多",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "很",
+              "t_start": 13.923
+            },
+            {
+              "ch": "多",
+              "t_start": 14.231
+            }
+          ]
+        },
+        {
+          "text": "本地",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "本",
+              "t_start": 14.538
+            },
+            {
+              "ch": "地",
+              "t_start": 14.846
+            }
+          ],
+          "cedict": {
+            "pinyin": "běndì",
+            "english": [
+              "local",
+              "this locality"
+            ]
+          }
+        },
+        {
+          "text": "和",
+          "vocab_id": "hsk3-1-143",
+          "chars": [
+            {
+              "ch": "和",
+              "t_start": 15.154
+            }
+          ]
+        },
+        {
+          "text": "外来",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "外",
+              "t_start": 15.462
+            },
+            {
+              "ch": "来",
+              "t_start": 15.769
+            }
+          ],
+          "cedict": {
+            "pinyin": "wàilái",
+            "english": [
+              "external",
+              "foreign",
+              "outside"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 16.077
+            }
+          ]
+        },
+        {
+          "text": "游客",
+          "vocab_id": "hsk3-2-675",
+          "chars": [
+            {
+              "ch": "游",
+              "t_start": 16.385
+            },
+            {
+              "ch": "客",
+              "t_start": 16.692
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 17,
+      "t_end": 23,
+      "tokens": [
+        {
+          "text": "前不久",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "前",
+              "t_start": 17
+            },
+            {
+              "ch": "不",
+              "t_start": 17.286
+            },
+            {
+              "ch": "久",
+              "t_start": 17.571
+            }
+          ],
+          "cedict": {
+            "pinyin": "qiánbùjiǔ",
+            "english": [
+              "not long ago",
+              "not long before"
+            ]
+          }
+        },
+        {
+          "text": "中国",
+          "vocab_id": "hsk3-1-474",
+          "chars": [
+            {
+              "ch": "中",
+              "t_start": 17.857
+            },
+            {
+              "ch": "国",
+              "t_start": 18.143
+            }
+          ]
+        },
+        {
+          "text": "第一家",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "第",
+              "t_start": 18.429
+            },
+            {
+              "ch": "一",
+              "t_start": 18.714
+            },
+            {
+              "ch": "家",
+              "t_start": 19
+            }
+          ]
+        },
+        {
+          "text": "乐",
+          "vocab_id": "hsk3-3-429",
+          "chars": [
+            {
+              "ch": "乐",
+              "t_start": 19.286
+            }
+          ]
+        },
+        {
+          "text": "高",
+          "vocab_id": "hsk3-1-113",
+          "chars": [
+            {
+              "ch": "高",
+              "t_start": 19.571
+            }
+          ]
+        },
+        {
+          "text": "乐园",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "乐",
+              "t_start": 19.857
+            },
+            {
+              "ch": "园",
+              "t_start": 20.143
+            }
+          ],
+          "cedict": {
+            "pinyin": "lèyuán",
+            "english": [
+              "paradise"
+            ]
+          }
+        },
+        {
+          "text": "度假区",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "度",
+              "t_start": 20.429
+            },
+            {
+              "ch": "假",
+              "t_start": 20.714
+            },
+            {
+              "ch": "区",
+              "t_start": 21
+            }
+          ],
+          "cedict": {
+            "pinyin": "dùjiàqū",
+            "english": [
+              "resort area; tourist zone (in China, typically state-designated for integrated tourism development)"
+            ]
+          }
+        },
+        {
+          "text": "项目",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "项",
+              "t_start": 21.286
+            },
+            {
+              "ch": "目",
+              "t_start": 21.571
+            }
+          ],
+          "cedict": {
+            "pinyin": "xiàngmù",
+            "english": [
+              "item; project; (sports) event"
+            ]
+          }
+        },
+        {
+          "text": "正式",
+          "vocab_id": "hsk3-3-890",
+          "chars": [
+            {
+              "ch": "正",
+              "t_start": 21.857
+            },
+            {
+              "ch": "式",
+              "t_start": 22.143
+            }
+          ]
+        },
+        {
+          "text": "确立",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "确",
+              "t_start": 22.429
+            },
+            {
+              "ch": "立",
+              "t_start": 22.714
+            }
+          ],
+          "cedict": {
+            "pinyin": "quèlì",
+            "english": [
+              "to establish",
+              "to institute"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 23,
+      "t_end": 26,
+      "tokens": [
+        {
+          "text": "落户",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "落",
+              "t_start": 23
+            },
+            {
+              "ch": "户",
+              "t_start": 23.3
+            }
+          ],
+          "cedict": {
+            "pinyin": "luòhù",
+            "english": [
+              "to settle",
+              "to set up home"
+            ]
+          }
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 23.6
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 23.9
+            }
+          ]
+        },
+        {
+          "text": "上海市",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "上",
+              "t_start": 24.2
+            },
+            {
+              "ch": "海",
+              "t_start": 24.5
+            },
+            {
+              "ch": "市",
+              "t_start": 24.8
+            }
+          ],
+          "cedict": {
+            "pinyin": "ShànghǎiShì",
+            "english": [
+              "Shanghai municipality (short name 滬|沪[Hu4])"
+            ]
+          }
+        },
+        {
+          "text": "金山区",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "金",
+              "t_start": 25.1
+            },
+            {
+              "ch": "山",
+              "t_start": 25.4
+            },
+            {
+              "ch": "区",
+              "t_start": 25.7
+            }
+          ],
+          "cedict": {
+            "pinyin": "Jīnshānqū",
+            "english": [
+              "Jinshan suburban district of Shanghai"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 26,
+      "t_end": 32,
+      "tokens": [
+        {
+          "text": "预计",
+          "vocab_id": "hsk3-3-860",
+          "chars": [
+            {
+              "ch": "预",
+              "t_start": 26
+            },
+            {
+              "ch": "计",
+              "t_start": 26.353
+            }
+          ]
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 26.706
+            }
+          ]
+        },
+        {
+          "text": "2",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "2",
+              "t_start": 27.059
+            }
+          ]
+        },
+        {
+          "text": "0",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "0",
+              "t_start": 27.412
+            }
+          ]
+        },
+        {
+          "text": "2",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "2",
+              "t_start": 27.765
+            }
+          ]
+        },
+        {
+          "text": "4",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "4",
+              "t_start": 28.118
+            }
+          ]
+        },
+        {
+          "text": "年",
+          "vocab_id": "hsk3-1-270",
+          "chars": [
+            {
+              "ch": "年",
+              "t_start": 28.471
+            }
+          ]
+        },
+        {
+          "text": "完工",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "完",
+              "t_start": 28.824
+            },
+            {
+              "ch": "工",
+              "t_start": 29.176
+            }
+          ],
+          "cedict": {
+            "pinyin": "wángōng",
+            "english": [
+              "to finish work",
+              "to complete a project"
+            ]
+          }
+        },
+        {
+          "text": "并",
+          "vocab_id": "hsk3-3-050",
+          "chars": [
+            {
+              "ch": "并",
+              "t_start": 29.529
+            }
+          ]
+        },
+        {
+          "text": "开园",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "开",
+              "t_start": 29.882
+            },
+            {
+              "ch": "园",
+              "t_start": 30.235
+            }
+          ]
+        },
+        {
+          "text": "迎接",
+          "vocab_id": "hsk3-3-840",
+          "chars": [
+            {
+              "ch": "迎",
+              "t_start": 30.588
+            },
+            {
+              "ch": "接",
+              "t_start": 30.941
+            }
+          ]
+        },
+        {
+          "text": "客人",
+          "vocab_id": "hsk3-2-323",
+          "chars": [
+            {
+              "ch": "客",
+              "t_start": 31.294
+            },
+            {
+              "ch": "人",
+              "t_start": 31.647
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 32,
+      "t_end": 36,
+      "tokens": [
+        {
+          "text": "作为",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "作",
+              "t_start": 32
+            },
+            {
+              "ch": "为",
+              "t_start": 32.308
+            }
+          ],
+          "cedict": {
+            "pinyin": "zuòwéi",
+            "english": [
+              "one's conduct",
+              "deed",
+              "activity",
+              "accomplishment",
+              "achievement"
+            ]
+          }
+        },
+        {
+          "text": "全球",
+          "vocab_id": "hsk3-3-572",
+          "chars": [
+            {
+              "ch": "全",
+              "t_start": 32.615
+            },
+            {
+              "ch": "球",
+              "t_start": 32.923
+            }
+          ]
+        },
+        {
+          "text": "知名",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "知",
+              "t_start": 33.231
+            },
+            {
+              "ch": "名",
+              "t_start": 33.538
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhīmíng",
+            "english": [
+              "well-known; famous"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 33.846
+            }
+          ]
+        },
+        {
+          "text": "玩具",
+          "vocab_id": "hsk3-3-741",
+          "chars": [
+            {
+              "ch": "玩",
+              "t_start": 34.154
+            },
+            {
+              "ch": "具",
+              "t_start": 34.462
+            }
+          ]
+        },
+        {
+          "text": "品牌",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "品",
+              "t_start": 34.769
+            },
+            {
+              "ch": "牌",
+              "t_start": 35.077
+            }
+          ],
+          "cedict": {
+            "pinyin": "pǐnpái",
+            "english": [
+              "brand; brand name"
+            ]
+          }
+        },
+        {
+          "text": "乐",
+          "vocab_id": "hsk3-3-429",
+          "chars": [
+            {
+              "ch": "乐",
+              "t_start": 35.385
+            }
+          ]
+        },
+        {
+          "text": "高",
+          "vocab_id": "hsk3-1-113",
+          "chars": [
+            {
+              "ch": "高",
+              "t_start": 35.692
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 36,
+      "t_end": 41,
+      "tokens": [
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 36
+            }
+          ]
+        },
+        {
+          "text": "世界各地",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "世",
+              "t_start": 36.313
+            },
+            {
+              "ch": "界",
+              "t_start": 36.625
+            },
+            {
+              "ch": "各",
+              "t_start": 36.938
+            },
+            {
+              "ch": "地",
+              "t_start": 37.25
+            }
+          ],
+          "cedict": {
+            "pinyin": "shìjiègèdì",
+            "english": [
+              "all over the world",
+              "everywhere",
+              "in all parts of the world"
+            ]
+          }
+        },
+        {
+          "text": "已经",
+          "vocab_id": "hsk3-2-645",
+          "chars": [
+            {
+              "ch": "已",
+              "t_start": 37.563
+            },
+            {
+              "ch": "经",
+              "t_start": 37.875
+            }
+          ]
+        },
+        {
+          "text": "开设",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "开",
+              "t_start": 38.188
+            },
+            {
+              "ch": "设",
+              "t_start": 38.5
+            }
+          ],
+          "cedict": {
+            "pinyin": "kāishè",
+            "english": [
+              "to offer (goods or services)",
+              "to open (for business etc)"
+            ]
+          }
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 38.813
+            }
+          ]
+        },
+        {
+          "text": "多家",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "多",
+              "t_start": 39.125
+            },
+            {
+              "ch": "家",
+              "t_start": 39.438
+            }
+          ]
+        },
+        {
+          "text": "乐",
+          "vocab_id": "hsk3-3-429",
+          "chars": [
+            {
+              "ch": "乐",
+              "t_start": 39.75
+            }
+          ]
+        },
+        {
+          "text": "高",
+          "vocab_id": "hsk3-1-113",
+          "chars": [
+            {
+              "ch": "高",
+              "t_start": 40.063
+            }
+          ]
+        },
+        {
+          "text": "乐园",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "乐",
+              "t_start": 40.375
+            },
+            {
+              "ch": "园",
+              "t_start": 40.688
+            }
+          ],
+          "cedict": {
+            "pinyin": "lèyuán",
+            "english": [
+              "paradise"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 41,
+      "t_end": 47,
+      "tokens": [
+        {
+          "text": "而",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "而",
+              "t_start": 41
+            }
+          ],
+          "cedict": {
+            "pinyin": "ér",
+            "english": [
+              "and",
+              "as well as",
+              "and so",
+              "but (not)",
+              "yet (not)"
+            ]
+          }
+        },
+        {
+          "text": "上海",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "上",
+              "t_start": 41.286
+            },
+            {
+              "ch": "海",
+              "t_start": 41.571
+            }
+          ],
+          "cedict": {
+            "pinyin": "Shànghǎi",
+            "english": [
+              "Shanghai municipality (short name 滬|沪[Hu4])"
+            ]
+          }
+        },
+        {
+          "text": "乐",
+          "vocab_id": "hsk3-3-429",
+          "chars": [
+            {
+              "ch": "乐",
+              "t_start": 41.857
+            }
+          ]
+        },
+        {
+          "text": "高",
+          "vocab_id": "hsk3-1-113",
+          "chars": [
+            {
+              "ch": "高",
+              "t_start": 42.143
+            }
+          ]
+        },
+        {
+          "text": "乐园",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "乐",
+              "t_start": 42.429
+            },
+            {
+              "ch": "园",
+              "t_start": 42.714
+            }
+          ],
+          "cedict": {
+            "pinyin": "lèyuán",
+            "english": [
+              "paradise"
+            ]
+          }
+        },
+        {
+          "text": "将",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "将",
+              "t_start": 43
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiāng",
+            "english": [
+              "will",
+              "shall",
+              "to use",
+              "to take",
+              "to checkmate"
+            ]
+          }
+        },
+        {
+          "text": "成为",
+          "vocab_id": "hsk3-2-065",
+          "chars": [
+            {
+              "ch": "成",
+              "t_start": 43.286
+            },
+            {
+              "ch": "为",
+              "t_start": 43.571
+            }
+          ]
+        },
+        {
+          "text": "全球",
+          "vocab_id": "hsk3-3-572",
+          "chars": [
+            {
+              "ch": "全",
+              "t_start": 43.857
+            },
+            {
+              "ch": "球",
+              "t_start": 44.143
+            }
+          ]
+        },
+        {
+          "text": "最大",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "最",
+              "t_start": 44.429
+            },
+            {
+              "ch": "大",
+              "t_start": 44.714
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 45
+            }
+          ]
+        },
+        {
+          "text": "乐",
+          "vocab_id": "hsk3-3-429",
+          "chars": [
+            {
+              "ch": "乐",
+              "t_start": 45.286
+            }
+          ]
+        },
+        {
+          "text": "高",
+          "vocab_id": "hsk3-1-113",
+          "chars": [
+            {
+              "ch": "高",
+              "t_start": 45.571
+            }
+          ]
+        },
+        {
+          "text": "乐园",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "乐",
+              "t_start": 45.857
+            },
+            {
+              "ch": "园",
+              "t_start": 46.143
+            }
+          ],
+          "cedict": {
+            "pinyin": "lèyuán",
+            "english": [
+              "paradise"
+            ]
+          }
+        },
+        {
+          "text": "之一",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "之",
+              "t_start": 46.429
+            },
+            {
+              "ch": "一",
+              "t_start": 46.714
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhīyī",
+            "english": [
+              "one of (sth)",
+              "one out of a multitude",
+              "one (third, quarter, percent etc)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 47,
+      "t_end": 51,
+      "tokens": [
+        {
+          "text": "游客",
+          "vocab_id": "hsk3-2-675",
+          "chars": [
+            {
+              "ch": "游",
+              "t_start": 47
+            },
+            {
+              "ch": "客",
+              "t_start": 47.308
+            }
+          ]
+        },
+        {
+          "text": "可以",
+          "vocab_id": "hsk3-2-320",
+          "chars": [
+            {
+              "ch": "可",
+              "t_start": 47.615
+            },
+            {
+              "ch": "以",
+              "t_start": 47.923
+            }
+          ]
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 48.231
+            }
+          ]
+        },
+        {
+          "text": "乐园",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "乐",
+              "t_start": 48.538
+            },
+            {
+              "ch": "园",
+              "t_start": 48.846
+            }
+          ],
+          "cedict": {
+            "pinyin": "lèyuán",
+            "english": [
+              "paradise"
+            ]
+          }
+        },
+        {
+          "text": "里",
+          "vocab_id": "hsk3-1-210",
+          "chars": [
+            {
+              "ch": "里",
+              "t_start": 49.154
+            }
+          ]
+        },
+        {
+          "text": "体验",
+          "vocab_id": "hsk3-3-700",
+          "chars": [
+            {
+              "ch": "体",
+              "t_start": 49.462
+            },
+            {
+              "ch": "验",
+              "t_start": 49.769
+            }
+          ]
+        },
+        {
+          "text": "到",
+          "vocab_id": "hsk3-1-064",
+          "chars": [
+            {
+              "ch": "到",
+              "t_start": 50.077
+            }
+          ]
+        },
+        {
+          "text": "各种",
+          "vocab_id": "hsk3-3-232",
+          "chars": [
+            {
+              "ch": "各",
+              "t_start": 50.385
+            },
+            {
+              "ch": "种",
+              "t_start": 50.692
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 51,
+      "t_end": 55,
+      "tokens": [
+        {
+          "text": "由",
+          "vocab_id": "hsk3-3-847",
+          "chars": [
+            {
+              "ch": "由",
+              "t_start": 51
+            }
+          ]
+        },
+        {
+          "text": "乐",
+          "vocab_id": "hsk3-3-429",
+          "chars": [
+            {
+              "ch": "乐",
+              "t_start": 51.308
+            }
+          ]
+        },
+        {
+          "text": "高",
+          "vocab_id": "hsk3-1-113",
+          "chars": [
+            {
+              "ch": "高",
+              "t_start": 51.615
+            }
+          ]
+        },
+        {
+          "text": "积木",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "积",
+              "t_start": 51.923
+            },
+            {
+              "ch": "木",
+              "t_start": 52.231
+            }
+          ],
+          "cedict": {
+            "pinyin": "jīmù",
+            "english": [
+              "toy building blocks"
+            ]
+          }
+        },
+        {
+          "text": "为",
+          "vocab_id": "hsk3-3-745",
+          "chars": [
+            {
+              "ch": "为",
+              "t_start": 52.538
+            }
+          ]
+        },
+        {
+          "text": "圆形",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "圆",
+              "t_start": 52.846
+            },
+            {
+              "ch": "形",
+              "t_start": 53.154
+            }
+          ],
+          "cedict": {
+            "pinyin": "yuánxíng",
+            "english": [
+              "round",
+              "circular"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 53.462
+            }
+          ]
+        },
+        {
+          "text": "游乐",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "游",
+              "t_start": 53.769
+            },
+            {
+              "ch": "乐",
+              "t_start": 54.077
+            }
+          ],
+          "cedict": {
+            "pinyin": "yóulè",
+            "english": [
+              "to amuse oneself",
+              "recreation"
+            ]
+          }
+        },
+        {
+          "text": "设施",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "设",
+              "t_start": 54.385
+            },
+            {
+              "ch": "施",
+              "t_start": 54.692
+            }
+          ],
+          "cedict": {
+            "pinyin": "shèshī",
+            "english": [
+              "facilities",
+              "installation"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 55,
+      "t_end": 59,
+      "tokens": [
+        {
+          "text": "这",
+          "vocab_id": "hsk3-1-461",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 55
+            }
+          ]
+        },
+        {
+          "text": "也",
+          "vocab_id": "hsk3-1-422",
+          "chars": [
+            {
+              "ch": "也",
+              "t_start": 55.308
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 55.615
+            }
+          ]
+        },
+        {
+          "text": "上海",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "上",
+              "t_start": 55.923
+            },
+            {
+              "ch": "海",
+              "t_start": 56.231
+            }
+          ],
+          "cedict": {
+            "pinyin": "Shànghǎi",
+            "english": [
+              "Shanghai municipality (short name 滬|沪[Hu4])"
+            ]
+          }
+        },
+        {
+          "text": "这",
+          "vocab_id": "hsk3-1-461",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 56.538
+            }
+          ]
+        },
+        {
+          "text": "座",
+          "vocab_id": "hsk3-2-760",
+          "chars": [
+            {
+              "ch": "座",
+              "t_start": 56.846
+            }
+          ]
+        },
+        {
+          "text": "国际化",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "国",
+              "t_start": 57.154
+            },
+            {
+              "ch": "际",
+              "t_start": 57.462
+            },
+            {
+              "ch": "化",
+              "t_start": 57.769
+            }
+          ],
+          "cedict": {
+            "pinyin": "guójìhuà",
+            "english": [
+              "to internationalize",
+              "internationalization"
+            ]
+          }
+        },
+        {
+          "text": "大都市",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "大",
+              "t_start": 58.077
+            },
+            {
+              "ch": "都",
+              "t_start": 58.385
+            },
+            {
+              "ch": "市",
+              "t_start": 58.692
+            }
+          ],
+          "cedict": {
+            "pinyin": "dàdūshì",
+            "english": [
+              "metropolis",
+              "large city",
+              "megacity"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 59,
+      "t_end": 64,
+      "tokens": [
+        {
+          "text": "即",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "即",
+              "t_start": 59
+            }
+          ],
+          "cedict": {
+            "pinyin": "jí",
+            "english": [
+              "namely",
+              "that is",
+              "i.e.",
+              "prompt",
+              "at once"
+            ]
+          }
+        },
+        {
+          "text": "2",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "2",
+              "t_start": 59.294
+            }
+          ]
+        },
+        {
+          "text": "0",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "0",
+              "t_start": 59.588
+            }
+          ]
+        },
+        {
+          "text": "1",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "1",
+              "t_start": 59.882
+            }
+          ]
+        },
+        {
+          "text": "6",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "6",
+              "t_start": 60.176
+            }
+          ]
+        },
+        {
+          "text": "年",
+          "vocab_id": "hsk3-1-270",
+          "chars": [
+            {
+              "ch": "年",
+              "t_start": 60.471
+            }
+          ]
+        },
+        {
+          "text": "开园",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "开",
+              "t_start": 60.765
+            },
+            {
+              "ch": "园",
+              "t_start": 61.059
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 61.353
+            }
+          ]
+        },
+        {
+          "text": "迪士尼",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "迪",
+              "t_start": 61.647
+            },
+            {
+              "ch": "士",
+              "t_start": 61.941
+            },
+            {
+              "ch": "尼",
+              "t_start": 62.235
+            }
+          ],
+          "cedict": {
+            "pinyin": "Díshìní",
+            "english": [
+              "Disney, American entertainment conglomerate",
+              "Walt Disney (1901–1966), American animator and film producer"
+            ]
+          }
+        },
+        {
+          "text": "主题公园",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "主",
+              "t_start": 62.529
+            },
+            {
+              "ch": "题",
+              "t_start": 62.824
+            },
+            {
+              "ch": "公",
+              "t_start": 63.118
+            },
+            {
+              "ch": "园",
+              "t_start": 63.412
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhǔtígōngyuán",
+            "english": [
+              "theme park"
+            ]
+          }
+        },
+        {
+          "text": "后",
+          "vocab_id": "hsk3-1-145",
+          "chars": [
+            {
+              "ch": "后",
+              "t_start": 63.706
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 64,
+      "t_end": 67,
+      "tokens": [
+        {
+          "text": "第二个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "第",
+              "t_start": 64
+            },
+            {
+              "ch": "二",
+              "t_start": 64.333
+            },
+            {
+              "ch": "个",
+              "t_start": 64.667
+            }
+          ]
+        },
+        {
+          "text": "大型",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "大",
+              "t_start": 65
+            },
+            {
+              "ch": "型",
+              "t_start": 65.333
+            }
+          ],
+          "cedict": {
+            "pinyin": "dàxíng",
+            "english": [
+              "large",
+              "large-scale"
+            ]
+          }
+        },
+        {
+          "text": "主题公园",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "主",
+              "t_start": 65.667
+            },
+            {
+              "ch": "题",
+              "t_start": 66
+            },
+            {
+              "ch": "公",
+              "t_start": 66.333
+            },
+            {
+              "ch": "园",
+              "t_start": 66.667
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhǔtígōngyuán",
+            "english": [
+              "theme park"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 67,
+      "t_end": 75,
+      "tokens": [
+        {
+          "text": "除了",
+          "vocab_id": "hsk3-3-104",
+          "chars": [
+            {
+              "ch": "除",
+              "t_start": 67
+            },
+            {
+              "ch": "了",
+              "t_start": 67.333
+            }
+          ]
+        },
+        {
+          "text": "上海",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "上",
+              "t_start": 67.667
+            },
+            {
+              "ch": "海",
+              "t_start": 68
+            }
+          ],
+          "cedict": {
+            "pinyin": "Shànghǎi",
+            "english": [
+              "Shanghai municipality (short name 滬|沪[Hu4])"
+            ]
+          }
+        },
+        {
+          "text": "北京",
+          "vocab_id": "hsk3-1-021",
+          "chars": [
+            {
+              "ch": "北",
+              "t_start": 68.333
+            },
+            {
+              "ch": "京",
+              "t_start": 68.667
+            }
+          ]
+        },
+        {
+          "text": "也",
+          "vocab_id": "hsk3-1-422",
+          "chars": [
+            {
+              "ch": "也",
+              "t_start": 69
+            }
+          ]
+        },
+        {
+          "text": "将",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "将",
+              "t_start": 69.333
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiāng",
+            "english": [
+              "will",
+              "shall",
+              "to use",
+              "to take",
+              "to checkmate"
+            ]
+          }
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 69.667
+            }
+          ]
+        },
+        {
+          "text": "2",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "2",
+              "t_start": 70
+            }
+          ]
+        },
+        {
+          "text": "0",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "0",
+              "t_start": 70.333
+            }
+          ]
+        },
+        {
+          "text": "2",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "2",
+              "t_start": 70.667
+            }
+          ]
+        },
+        {
+          "text": "1",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "1",
+              "t_start": 71
+            }
+          ]
+        },
+        {
+          "text": "年",
+          "vocab_id": "hsk3-1-270",
+          "chars": [
+            {
+              "ch": "年",
+              "t_start": 71.333
+            }
+          ]
+        },
+        {
+          "text": "迎来",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "迎",
+              "t_start": 71.667
+            },
+            {
+              "ch": "来",
+              "t_start": 72
+            }
+          ],
+          "cedict": {
+            "pinyin": "yínglái",
+            "english": [
+              "to welcome (a visitor or newcomer)",
+              "(fig.) to usher in"
+            ]
+          }
+        },
+        {
+          "text": "环球",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "环",
+              "t_start": 72.333
+            },
+            {
+              "ch": "球",
+              "t_start": 72.667
+            }
+          ],
+          "cedict": {
+            "pinyin": "huánqiú",
+            "english": [
+              "around the world",
+              "worldwide"
+            ]
+          }
+        },
+        {
+          "text": "影城",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "影",
+              "t_start": 73
+            },
+            {
+              "ch": "城",
+              "t_start": 73.333
+            }
+          ]
+        },
+        {
+          "text": "主题公园",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "主",
+              "t_start": 73.667
+            },
+            {
+              "ch": "题",
+              "t_start": 74
+            },
+            {
+              "ch": "公",
+              "t_start": 74.333
+            },
+            {
+              "ch": "园",
+              "t_start": 74.667
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhǔtígōngyuán",
+            "english": [
+              "theme park"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 75,
+      "t_end": 82,
+      "tokens": [
+        {
+          "text": "不但",
+          "vocab_id": "hsk3-2-031",
+          "chars": [
+            {
+              "ch": "不",
+              "t_start": 75
+            },
+            {
+              "ch": "但",
+              "t_start": 75.304
+            }
+          ]
+        },
+        {
+          "text": "精选",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "精",
+              "t_start": 75.609
+            },
+            {
+              "ch": "选",
+              "t_start": 75.913
+            }
+          ],
+          "cedict": {
+            "pinyin": "jīngxuǎn",
+            "english": [
+              "carefully chosen",
+              "handpicked",
+              "best of the bunch",
+              "choice (product)",
+              "concentration (mining)"
+            ]
+          }
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 76.217
+            }
+          ]
+        },
+        {
+          "text": "全世界",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "全",
+              "t_start": 76.522
+            },
+            {
+              "ch": "世",
+              "t_start": 76.826
+            },
+            {
+              "ch": "界",
+              "t_start": 77.13
+            }
+          ],
+          "cedict": {
+            "pinyin": "quánshìjiè",
+            "english": [
+              "worldwide",
+              "entire world"
+            ]
+          }
+        },
+        {
+          "text": "其他",
+          "vocab_id": "hsk3-2-422",
+          "chars": [
+            {
+              "ch": "其",
+              "t_start": 77.435
+            },
+            {
+              "ch": "他",
+              "t_start": 77.739
+            }
+          ]
+        },
+        {
+          "text": "环球",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "环",
+              "t_start": 78.043
+            },
+            {
+              "ch": "球",
+              "t_start": 78.348
+            }
+          ],
+          "cedict": {
+            "pinyin": "huánqiú",
+            "english": [
+              "around the world",
+              "worldwide"
+            ]
+          }
+        },
+        {
+          "text": "影城",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "影",
+              "t_start": 78.652
+            },
+            {
+              "ch": "城",
+              "t_start": 78.957
+            }
+          ]
+        },
+        {
+          "text": "人气",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "人",
+              "t_start": 79.261
+            },
+            {
+              "ch": "气",
+              "t_start": 79.565
+            }
+          ],
+          "cedict": {
+            "pinyin": "rénqì",
+            "english": [
+              "popularity",
+              "presence of people; liveliness"
+            ]
+          }
+        },
+        {
+          "text": "最高",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "最",
+              "t_start": 79.87
+            },
+            {
+              "ch": "高",
+              "t_start": 80.174
+            }
+          ],
+          "cedict": {
+            "pinyin": "zuìgāo",
+            "english": [
+              "tallest",
+              "highest",
+              "supreme (court etc)"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 80.478
+            }
+          ]
+        },
+        {
+          "text": "娱乐",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "娱",
+              "t_start": 80.783
+            },
+            {
+              "ch": "乐",
+              "t_start": 81.087
+            }
+          ],
+          "cedict": {
+            "pinyin": "yúlè",
+            "english": [
+              "to entertain",
+              "to amuse",
+              "entertainment",
+              "recreation",
+              "amusement"
+            ]
+          }
+        },
+        {
+          "text": "设施",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "设",
+              "t_start": 81.391
+            },
+            {
+              "ch": "施",
+              "t_start": 81.696
+            }
+          ],
+          "cedict": {
+            "pinyin": "shèshī",
+            "english": [
+              "facilities",
+              "installation"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 82,
+      "t_end": 87,
+      "tokens": [
+        {
+          "text": "还",
+          "vocab_id": "hsk3-1-130",
+          "chars": [
+            {
+              "ch": "还",
+              "t_start": 82
+            }
+          ]
+        },
+        {
+          "text": "融入",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "融",
+              "t_start": 82.333
+            },
+            {
+              "ch": "入",
+              "t_start": 82.667
+            }
+          ],
+          "cedict": {
+            "pinyin": "róngrù",
+            "english": [
+              "to blend into",
+              "to integrate",
+              "to assimilate",
+              "to merge"
+            ]
+          }
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 83
+            }
+          ]
+        },
+        {
+          "text": "大量",
+          "vocab_id": "hsk3-2-094",
+          "chars": [
+            {
+              "ch": "大",
+              "t_start": 83.333
+            },
+            {
+              "ch": "量",
+              "t_start": 83.667
+            }
+          ]
+        },
+        {
+          "text": "中国",
+          "vocab_id": "hsk3-1-474",
+          "chars": [
+            {
+              "ch": "中",
+              "t_start": 84
+            },
+            {
+              "ch": "国",
+              "t_start": 84.333
+            }
+          ]
+        },
+        {
+          "text": "元素",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "元",
+              "t_start": 84.667
+            },
+            {
+              "ch": "素",
+              "t_start": 85
+            }
+          ],
+          "cedict": {
+            "pinyin": "yuánsù",
+            "english": [
+              "element (key component of sth)",
+              "(chemistry) element",
+              "(math.) element (member of a set)"
+            ]
+          }
+        },
+        {
+          "text": "和",
+          "vocab_id": "hsk3-1-143",
+          "chars": [
+            {
+              "ch": "和",
+              "t_start": 85.333
+            }
+          ]
+        },
+        {
+          "text": "独特",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "独",
+              "t_start": 85.667
+            },
+            {
+              "ch": "特",
+              "t_start": 86
+            }
+          ],
+          "cedict": {
+            "pinyin": "dútè",
+            "english": [
+              "unique; distinctive"
+            ]
+          }
+        },
+        {
+          "text": "体验",
+          "vocab_id": "hsk3-3-700",
+          "chars": [
+            {
+              "ch": "体",
+              "t_start": 86.333
+            },
+            {
+              "ch": "验",
+              "t_start": 86.667
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 87,
+      "t_end": 93,
+      "tokens": [
+        {
+          "text": "除了",
+          "vocab_id": "hsk3-3-104",
+          "chars": [
+            {
+              "ch": "除",
+              "t_start": 87
+            },
+            {
+              "ch": "了",
+              "t_start": 87.273
+            }
+          ]
+        },
+        {
+          "text": "像",
+          "vocab_id": "hsk3-2-594",
+          "chars": [
+            {
+              "ch": "像",
+              "t_start": 87.545
+            }
+          ]
+        },
+        {
+          "text": "乐",
+          "vocab_id": "hsk3-3-429",
+          "chars": [
+            {
+              "ch": "乐",
+              "t_start": 87.818
+            }
+          ]
+        },
+        {
+          "text": "高",
+          "vocab_id": "hsk3-1-113",
+          "chars": [
+            {
+              "ch": "高",
+              "t_start": 88.091
+            }
+          ]
+        },
+        {
+          "text": "乐园",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "乐",
+              "t_start": 88.364
+            },
+            {
+              "ch": "园",
+              "t_start": 88.636
+            }
+          ],
+          "cedict": {
+            "pinyin": "lèyuán",
+            "english": [
+              "paradise"
+            ]
+          }
+        },
+        {
+          "text": "和",
+          "vocab_id": "hsk3-1-143",
+          "chars": [
+            {
+              "ch": "和",
+              "t_start": 88.909
+            }
+          ]
+        },
+        {
+          "text": "迪士尼",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "迪",
+              "t_start": 89.182
+            },
+            {
+              "ch": "士",
+              "t_start": 89.455
+            },
+            {
+              "ch": "尼",
+              "t_start": 89.727
+            }
+          ],
+          "cedict": {
+            "pinyin": "Díshìní",
+            "english": [
+              "Disney, American entertainment conglomerate",
+              "Walt Disney (1901–1966), American animator and film producer"
+            ]
+          }
+        },
+        {
+          "text": "主题公园",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "主",
+              "t_start": 90
+            },
+            {
+              "ch": "题",
+              "t_start": 90.273
+            },
+            {
+              "ch": "公",
+              "t_start": 90.545
+            },
+            {
+              "ch": "园",
+              "t_start": 90.818
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhǔtígōngyuán",
+            "english": [
+              "theme park"
+            ]
+          }
+        },
+        {
+          "text": "这样",
+          "vocab_id": "hsk3-2-715",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 91.091
+            },
+            {
+              "ch": "样",
+              "t_start": 91.364
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 91.636
+            }
+          ]
+        },
+        {
+          "text": "国际品牌",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "国",
+              "t_start": 91.909
+            },
+            {
+              "ch": "际",
+              "t_start": 92.182
+            },
+            {
+              "ch": "品",
+              "t_start": 92.455
+            },
+            {
+              "ch": "牌",
+              "t_start": 92.727
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 93,
+      "t_end": 97,
+      "tokens": [
+        {
+          "text": "中国",
+          "vocab_id": "hsk3-1-474",
+          "chars": [
+            {
+              "ch": "中",
+              "t_start": 93
+            },
+            {
+              "ch": "国",
+              "t_start": 93.308
+            }
+          ]
+        },
+        {
+          "text": "本土",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "本",
+              "t_start": 93.615
+            },
+            {
+              "ch": "土",
+              "t_start": 93.923
+            }
+          ],
+          "cedict": {
+            "pinyin": "běntǔ",
+            "english": [
+              "one's native country",
+              "native",
+              "local",
+              "metropolitan territory"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 94.231
+            }
+          ]
+        },
+        {
+          "text": "主题公园",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "主",
+              "t_start": 94.538
+            },
+            {
+              "ch": "题",
+              "t_start": 94.846
+            },
+            {
+              "ch": "公",
+              "t_start": 95.154
+            },
+            {
+              "ch": "园",
+              "t_start": 95.462
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhǔtígōngyuán",
+            "english": [
+              "theme park"
+            ]
+          }
+        },
+        {
+          "text": "也",
+          "vocab_id": "hsk3-1-422",
+          "chars": [
+            {
+              "ch": "也",
+              "t_start": 95.769
+            }
+          ]
+        },
+        {
+          "text": "有",
+          "vocab_id": "hsk3-1-438",
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 96.077
+            }
+          ]
+        },
+        {
+          "text": "不少",
+          "vocab_id": "hsk3-2-040",
+          "chars": [
+            {
+              "ch": "不",
+              "t_start": 96.385
+            },
+            {
+              "ch": "少",
+              "t_start": 96.692
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 97,
+      "t_end": 102,
+      "tokens": [
+        {
+          "text": "比如",
+          "vocab_id": "hsk3-2-018",
+          "chars": [
+            {
+              "ch": "比",
+              "t_start": 97
+            },
+            {
+              "ch": "如",
+              "t_start": 97.357
+            }
+          ]
+        },
+        {
+          "text": "长龙",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "长",
+              "t_start": 97.714
+            },
+            {
+              "ch": "龙",
+              "t_start": 98.071
+            }
+          ],
+          "cedict": {
+            "pinyin": "chánglóng",
+            "english": [
+              "long queue",
+              "long line (of cars, people etc)"
+            ]
+          }
+        },
+        {
+          "text": "欢乐",
+          "vocab_id": "hsk3-3-301",
+          "chars": [
+            {
+              "ch": "欢",
+              "t_start": 98.429
+            },
+            {
+              "ch": "乐",
+              "t_start": 98.786
+            }
+          ]
+        },
+        {
+          "text": "世界",
+          "vocab_id": "hsk3-3-648",
+          "chars": [
+            {
+              "ch": "世",
+              "t_start": 99.143
+            },
+            {
+              "ch": "界",
+              "t_start": 99.5
+            }
+          ]
+        },
+        {
+          "text": "方",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "方",
+              "t_start": 99.857
+            }
+          ],
+          "cedict": {
+            "pinyin": "Fāng",
+            "english": [
+              "surname Fang"
+            ]
+          }
+        },
+        {
+          "text": "特",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "特",
+              "t_start": 100.214
+            }
+          ],
+          "cedict": {
+            "pinyin": "tè",
+            "english": [
+              "special",
+              "unique",
+              "distinguished",
+              "especially",
+              "unusual"
+            ]
+          }
+        },
+        {
+          "text": "欢乐",
+          "vocab_id": "hsk3-3-301",
+          "chars": [
+            {
+              "ch": "欢",
+              "t_start": 100.571
+            },
+            {
+              "ch": "乐",
+              "t_start": 100.929
+            }
+          ]
+        },
+        {
+          "text": "世界",
+          "vocab_id": "hsk3-3-648",
+          "chars": [
+            {
+              "ch": "世",
+              "t_start": 101.286
+            },
+            {
+              "ch": "界",
+              "t_start": 101.643
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 102,
+      "t_end": 105,
+      "tokens": [
+        {
+          "text": "欢乐谷",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "欢",
+              "t_start": 102
+            },
+            {
+              "ch": "乐",
+              "t_start": 102.333
+            },
+            {
+              "ch": "谷",
+              "t_start": 102.667
+            }
+          ]
+        },
+        {
+          "text": "世界之窗",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "世",
+              "t_start": 103
+            },
+            {
+              "ch": "界",
+              "t_start": 103.333
+            },
+            {
+              "ch": "之",
+              "t_start": 103.667
+            },
+            {
+              "ch": "窗",
+              "t_start": 104
+            }
+          ]
+        },
+        {
+          "text": "等等",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "等",
+              "t_start": 104.333
+            },
+            {
+              "ch": "等",
+              "t_start": 104.667
+            }
+          ],
+          "cedict": {
+            "pinyin": "děngděng",
+            "english": [
+              "et cetera",
+              "and so on ...",
+              "wait a minute!",
+              "hold on!"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 105,
+      "t_end": 110,
+      "tokens": [
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 105
+            }
+          ]
+        },
+        {
+          "text": "全国",
+          "vocab_id": "hsk3-2-450",
+          "chars": [
+            {
+              "ch": "全",
+              "t_start": 105.294
+            },
+            {
+              "ch": "国",
+              "t_start": 105.588
+            }
+          ]
+        },
+        {
+          "text": "很多",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "很",
+              "t_start": 105.882
+            },
+            {
+              "ch": "多",
+              "t_start": 106.176
+            }
+          ]
+        },
+        {
+          "text": "城市",
+          "vocab_id": "hsk3-3-095",
+          "chars": [
+            {
+              "ch": "城",
+              "t_start": 106.471
+            },
+            {
+              "ch": "市",
+              "t_start": 106.765
+            }
+          ]
+        },
+        {
+          "text": "都",
+          "vocab_id": "hsk3-1-088",
+          "chars": [
+            {
+              "ch": "都",
+              "t_start": 107.059
+            }
+          ]
+        },
+        {
+          "text": "可以",
+          "vocab_id": "hsk3-2-320",
+          "chars": [
+            {
+              "ch": "可",
+              "t_start": 107.353
+            },
+            {
+              "ch": "以",
+              "t_start": 107.647
+            }
+          ]
+        },
+        {
+          "text": "见到",
+          "vocab_id": "hsk3-2-261",
+          "chars": [
+            {
+              "ch": "见",
+              "t_start": 107.941
+            },
+            {
+              "ch": "到",
+              "t_start": 108.235
+            }
+          ]
+        },
+        {
+          "text": "他们",
+          "vocab_id": "hsk3-1-352",
+          "chars": [
+            {
+              "ch": "他",
+              "t_start": 108.529
+            },
+            {
+              "ch": "们",
+              "t_start": 108.824
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 109.118
+            }
+          ]
+        },
+        {
+          "text": "身影",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "身",
+              "t_start": 109.412
+            },
+            {
+              "ch": "影",
+              "t_start": 109.706
+            }
+          ],
+          "cedict": {
+            "pinyin": "shēnyǐng",
+            "english": [
+              "silhouette",
+              "figure"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 110,
+      "t_end": 113,
+      "tokens": [
+        {
+          "text": "如果",
+          "vocab_id": "hsk3-2-464",
+          "chars": [
+            {
+              "ch": "如",
+              "t_start": 110
+            },
+            {
+              "ch": "果",
+              "t_start": 110.333
+            }
+          ]
+        },
+        {
+          "text": "您",
+          "vocab_id": "hsk3-1-271",
+          "chars": [
+            {
+              "ch": "您",
+              "t_start": 110.667
+            }
+          ]
+        },
+        {
+          "text": "来到",
+          "vocab_id": "hsk3-1-203",
+          "chars": [
+            {
+              "ch": "来",
+              "t_start": 111
+            },
+            {
+              "ch": "到",
+              "t_start": 111.333
+            }
+          ]
+        },
+        {
+          "text": "中国",
+          "vocab_id": "hsk3-1-474",
+          "chars": [
+            {
+              "ch": "中",
+              "t_start": 111.667
+            },
+            {
+              "ch": "国",
+              "t_start": 112
+            }
+          ]
+        },
+        {
+          "text": "游玩",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "游",
+              "t_start": 112.333
+            },
+            {
+              "ch": "玩",
+              "t_start": 112.667
+            }
+          ],
+          "cedict": {
+            "pinyin": "yóuwán",
+            "english": [
+              "to amuse oneself",
+              "to have fun",
+              "to go sightseeing",
+              "to take a stroll"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 113,
+      "t_end": 118,
+      "tokens": [
+        {
+          "text": "那么",
+          "vocab_id": "hsk3-2-385",
+          "chars": [
+            {
+              "ch": "那",
+              "t_start": 113
+            },
+            {
+              "ch": "么",
+              "t_start": 113.294
+            }
+          ]
+        },
+        {
+          "text": "一定",
+          "vocab_id": "hsk3-2-640",
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 113.588
+            },
+            {
+              "ch": "定",
+              "t_start": 113.882
+            }
+          ]
+        },
+        {
+          "text": "不要",
+          "vocab_id": "hsk3-2-035",
+          "chars": [
+            {
+              "ch": "不",
+              "t_start": 114.176
+            },
+            {
+              "ch": "要",
+              "t_start": 114.471
+            }
+          ]
+        },
+        {
+          "text": "错过",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "错",
+              "t_start": 114.765
+            },
+            {
+              "ch": "过",
+              "t_start": 115.059
+            }
+          ],
+          "cedict": {
+            "pinyin": "cuòguò",
+            "english": [
+              "to miss (train, opportunity etc)"
+            ]
+          }
+        },
+        {
+          "text": "这些",
+          "vocab_id": "hsk3-1-465",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 115.353
+            },
+            {
+              "ch": "些",
+              "t_start": 115.647
+            }
+          ]
+        },
+        {
+          "text": "有趣",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 115.941
+            },
+            {
+              "ch": "趣",
+              "t_start": 116.235
+            }
+          ],
+          "cedict": {
+            "pinyin": "yǒuqù",
+            "english": [
+              "interesting; fascinating; amusing"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 116.529
+            }
+          ]
+        },
+        {
+          "text": "主题公园",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "主",
+              "t_start": 116.824
+            },
+            {
+              "ch": "题",
+              "t_start": 117.118
+            },
+            {
+              "ch": "公",
+              "t_start": 117.412
+            },
+            {
+              "ch": "园",
+              "t_start": 117.706
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhǔtígōngyuán",
+            "english": [
+              "theme park"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 118,
+      "t_end": 122,
+      "tokens": [
+        {
+          "text": "带上",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "带",
+              "t_start": 118
+            },
+            {
+              "ch": "上",
+              "t_start": 118.308
+            }
+          ],
+          "cedict": {
+            "pinyin": "dàishàng",
+            "english": [
+              "to take along with one"
+            ]
+          }
+        },
+        {
+          "text": "朋友",
+          "vocab_id": "hsk3-1-281",
+          "chars": [
+            {
+              "ch": "朋",
+              "t_start": 118.615
+            },
+            {
+              "ch": "友",
+              "t_start": 118.923
+            }
+          ]
+        },
+        {
+          "text": "和",
+          "vocab_id": "hsk3-1-143",
+          "chars": [
+            {
+              "ch": "和",
+              "t_start": 119.231
+            }
+          ]
+        },
+        {
+          "text": "家人",
+          "vocab_id": "hsk3-1-168",
+          "chars": [
+            {
+              "ch": "家",
+              "t_start": 119.538
+            },
+            {
+              "ch": "人",
+              "t_start": 119.846
+            }
+          ]
+        },
+        {
+          "text": "一起",
+          "vocab_id": "hsk3-1-435",
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 120.154
+            },
+            {
+              "ch": "起",
+              "t_start": 120.462
+            }
+          ]
+        },
+        {
+          "text": "去",
+          "vocab_id": "hsk3-1-299",
+          "chars": [
+            {
+              "ch": "去",
+              "t_start": 120.769
+            }
+          ]
+        },
+        {
+          "text": "玩玩",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "玩",
+              "t_start": 121.077
+            },
+            {
+              "ch": "玩",
+              "t_start": 121.385
+            }
+          ]
+        },
+        {
+          "text": "吧",
+          "vocab_id": "hsk3-1-005",
+          "chars": [
+            {
+              "ch": "吧",
+              "t_start": 121.692
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 122,
+      "t_end": 128,
+      "tokens": [
+        {
+          "text": "那么",
+          "vocab_id": "hsk3-2-385",
+          "chars": [
+            {
+              "ch": "那",
+              "t_start": 122
+            },
+            {
+              "ch": "么",
+              "t_start": 122.316
+            }
+          ]
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 122.632
+            }
+          ]
+        },
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 122.947
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 123.263
+            }
+          ]
+        },
+        {
+          "text": "国家",
+          "vocab_id": "hsk3-1-127",
+          "chars": [
+            {
+              "ch": "国",
+              "t_start": 123.579
+            },
+            {
+              "ch": "家",
+              "t_start": 123.895
+            }
+          ]
+        },
+        {
+          "text": "有没有",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 124.211
+            },
+            {
+              "ch": "没",
+              "t_start": 124.526
+            },
+            {
+              "ch": "有",
+              "t_start": 124.842
+            }
+          ],
+          "cedict": {
+            "pinyin": "yǒuméiyǒu",
+            "english": [
+              "(before a noun) Do (you, they etc) have ...?",
+              "Is there a ...?",
+              "(before a verb) Did (you, they etc) (verb, infinitive)?",
+              "Have (you, they etc) (verb, past participle)?"
+            ]
+          }
+        },
+        {
+          "text": "好玩",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 125.158
+            },
+            {
+              "ch": "玩",
+              "t_start": 125.474
+            }
+          ],
+          "cedict": {
+            "pinyin": "hǎowán",
+            "english": [
+              "amusing",
+              "fun",
+              "interesting"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 125.789
+            }
+          ]
+        },
+        {
+          "text": "主题公园",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "主",
+              "t_start": 126.105
+            },
+            {
+              "ch": "题",
+              "t_start": 126.421
+            },
+            {
+              "ch": "公",
+              "t_start": 126.737
+            },
+            {
+              "ch": "园",
+              "t_start": 127.053
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhǔtígōngyuán",
+            "english": [
+              "theme park"
+            ]
+          }
+        },
+        {
+          "text": "呢",
+          "vocab_id": "hsk3-1-266",
+          "chars": [
+            {
+              "ch": "呢",
+              "t_start": 127.368
+            }
+          ]
+        },
+        {
+          "text": "?",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "?",
+              "t_start": 127.684
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 128,
+      "t_end": 131,
+      "tokens": [
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 128
+            }
+          ]
+        },
+        {
+          "text": "最",
+          "vocab_id": "hsk3-1-489",
+          "chars": [
+            {
+              "ch": "最",
+              "t_start": 128.25
+            }
+          ]
+        },
+        {
+          "text": "喜欢",
+          "vocab_id": "hsk3-1-385",
+          "chars": [
+            {
+              "ch": "喜",
+              "t_start": 128.5
+            },
+            {
+              "ch": "欢",
+              "t_start": 128.75
+            }
+          ]
+        },
+        {
+          "text": "哪个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "哪",
+              "t_start": 129
+            },
+            {
+              "ch": "个",
+              "t_start": 129.25
+            }
+          ],
+          "cedict": {
+            "pinyin": "nǎge",
+            "english": [
+              "which",
+              "who"
+            ]
+          }
+        },
+        {
+          "text": "主题公园",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "主",
+              "t_start": 129.5
+            },
+            {
+              "ch": "题",
+              "t_start": 129.75
+            },
+            {
+              "ch": "公",
+              "t_start": 130
+            },
+            {
+              "ch": "园",
+              "t_start": 130.25
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhǔtígōngyuán",
+            "english": [
+              "theme park"
+            ]
+          }
+        },
+        {
+          "text": "呢",
+          "vocab_id": "hsk3-1-266",
+          "chars": [
+            {
+              "ch": "呢",
+              "t_start": 130.5
+            }
+          ]
+        },
+        {
+          "text": "?",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "?",
+              "t_start": 130.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 131,
+      "t_end": 134,
+      "tokens": [
+        {
+          "text": "好",
+          "vocab_id": "hsk3-2-212",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 131
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 131.273
+            }
+          ]
+        },
+        {
+          "text": "今天",
+          "vocab_id": "hsk3-1-178",
+          "chars": [
+            {
+              "ch": "今",
+              "t_start": 131.545
+            },
+            {
+              "ch": "天",
+              "t_start": 131.818
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 132.091
+            }
+          ]
+        },
+        {
+          "text": "播报",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "播",
+              "t_start": 132.364
+            },
+            {
+              "ch": "报",
+              "t_start": 132.636
+            }
+          ],
+          "cedict": {
+            "pinyin": "bōbào",
+            "english": [
+              "to announce",
+              "to read (the news)"
+            ]
+          }
+        },
+        {
+          "text": "就",
+          "vocab_id": "hsk3-1-183",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 132.909
+            }
+          ]
+        },
+        {
+          "text": "到",
+          "vocab_id": "hsk3-1-064",
+          "chars": [
+            {
+              "ch": "到",
+              "t_start": 133.182
+            }
+          ]
+        },
+        {
+          "text": "这里",
+          "vocab_id": "hsk3-1-463",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 133.455
+            },
+            {
+              "ch": "里",
+              "t_start": 133.727
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 134,
+      "t_end": 137,
+      "tokens": [
+        {
+          "text": "希望",
+          "vocab_id": "hsk3-3-764",
+          "chars": [
+            {
+              "ch": "希",
+              "t_start": 134
+            },
+            {
+              "ch": "望",
+              "t_start": 134.25
+            }
+          ]
+        },
+        {
+          "text": "大家",
+          "vocab_id": "hsk3-2-093",
+          "chars": [
+            {
+              "ch": "大",
+              "t_start": 134.5
+            },
+            {
+              "ch": "家",
+              "t_start": 134.75
+            }
+          ]
+        },
+        {
+          "text": "多多",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "多",
+              "t_start": 135
+            },
+            {
+              "ch": "多",
+              "t_start": 135.25
+            }
+          ],
+          "cedict": {
+            "pinyin": "duōduō",
+            "english": [
+              "many",
+              "much",
+              "a lot",
+              "lots and lots",
+              "more"
+            ]
+          }
+        },
+        {
+          "text": "关注",
+          "vocab_id": "hsk3-3-258",
+          "chars": [
+            {
+              "ch": "关",
+              "t_start": 135.5
+            },
+            {
+              "ch": "注",
+              "t_start": 135.75
+            }
+          ]
+        },
+        {
+          "text": "悠悠",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "悠",
+              "t_start": 136
+            },
+            {
+              "ch": "悠",
+              "t_start": 136.25
+            }
+          ],
+          "cedict": {
+            "pinyin": "yōuyōu",
+            "english": [
+              "lasting for ages",
+              "long drawn out",
+              "remote in time or space",
+              "unhurried",
+              "a great number (of events)"
+            ]
+          }
+        },
+        {
+          "text": "播报",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "播",
+              "t_start": 136.5
+            },
+            {
+              "ch": "报",
+              "t_start": 136.75
+            }
+          ],
+          "cedict": {
+            "pinyin": "bōbào",
+            "english": [
+              "to announce",
+              "to read (the news)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 137,
+      "t_end": 140,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 137
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 137.333
+            }
+          ]
+        },
+        {
+          "text": "大",
+          "vocab_id": "hsk3-1-061",
+          "chars": [
+            {
+              "ch": "大",
+              "t_start": 137.667
+            }
+          ]
+        },
+        {
+          "text": "悠",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "悠",
+              "t_start": 138
+            }
+          ],
+          "cedict": {
+            "pinyin": "yōu",
+            "english": [
+              "long or drawn out",
+              "remote in time or space",
+              "leisurely",
+              "to swing",
+              "pensive"
+            ]
+          }
+        },
+        {
+          "text": "我们",
+          "vocab_id": "hsk3-1-378",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 138.333
+            },
+            {
+              "ch": "们",
+              "t_start": 138.667
+            }
+          ]
+        },
+        {
+          "text": "下次",
+          "vocab_id": "hsk3-1-390",
+          "chars": [
+            {
+              "ch": "下",
+              "t_start": 139
+            },
+            {
+              "ch": "次",
+              "t_start": 139.333
+            }
+          ]
+        },
+        {
+          "text": "见",
+          "vocab_id": "hsk3-1-170",
+          "chars": [
+            {
+              "ch": "见",
+              "t_start": 139.667
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

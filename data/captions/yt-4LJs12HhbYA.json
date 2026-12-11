@@ -1,0 +1,7109 @@
+{
+  "video_id": "yt-4LJs12HhbYA",
+  "source": "whisper-local",
+  "cues": [
+    {
+      "t_start": 0,
+      "t_end": 1,
+      "tokens": [
+        {
+          "text": "做",
+          "vocab_id": "hsk3-1-497",
+          "chars": [
+            {
+              "ch": "做",
+              "t_start": 0
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 0.2
+            }
+          ]
+        },
+        {
+          "text": "六道菜",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "六",
+              "t_start": 0.4
+            },
+            {
+              "ch": "道",
+              "t_start": 0.6
+            },
+            {
+              "ch": "菜",
+              "t_start": 0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 1,
+      "t_end": 2.96,
+      "tokens": [
+        {
+          "text": "最",
+          "vocab_id": "hsk3-1-489",
+          "chars": [
+            {
+              "ch": "最",
+              "t_start": 1
+            }
+          ]
+        },
+        {
+          "text": "想",
+          "vocab_id": "hsk3-1-397",
+          "chars": [
+            {
+              "ch": "想",
+              "t_start": 1.196
+            }
+          ]
+        },
+        {
+          "text": "夸",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "夸",
+              "t_start": 1.392
+            }
+          ],
+          "cedict": {
+            "pinyin": "kuā",
+            "english": [
+              "used in transliteration"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 1.588
+            }
+          ]
+        },
+        {
+          "text": "竟然",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "竟",
+              "t_start": 1.784
+            },
+            {
+              "ch": "然",
+              "t_start": 1.98
+            }
+          ],
+          "cedict": {
+            "pinyin": "jìngrán",
+            "english": [
+              "unexpectedly",
+              "to one's surprise",
+              "in spite of everything",
+              "in that crazy way",
+              "actually"
+            ]
+          }
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 2.176
+            }
+          ]
+        },
+        {
+          "text": "这",
+          "vocab_id": "hsk3-1-461",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 2.372
+            }
+          ]
+        },
+        {
+          "text": "碗",
+          "vocab_id": "hsk3-2-557",
+          "chars": [
+            {
+              "ch": "碗",
+              "t_start": 2.568
+            }
+          ]
+        },
+        {
+          "text": "葱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "葱",
+              "t_start": 2.764
+            }
+          ],
+          "cedict": {
+            "pinyin": "cōng",
+            "english": [
+              "scallion",
+              "green onion"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 2.96,
+      "t_end": 4.24,
+      "tokens": [
+        {
+          "text": "最",
+          "vocab_id": "hsk3-1-489",
+          "chars": [
+            {
+              "ch": "最",
+              "t_start": 2.96
+            }
+          ]
+        },
+        {
+          "text": "简单",
+          "vocab_id": "hsk3-3-338",
+          "chars": [
+            {
+              "ch": "简",
+              "t_start": 3.143
+            },
+            {
+              "ch": "单",
+              "t_start": 3.326
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 3.509
+            }
+          ]
+        },
+        {
+          "text": "盐",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "盐",
+              "t_start": 3.691
+            }
+          ],
+          "cedict": {
+            "pinyin": "yán",
+            "english": [
+              "salt",
+              "CL:粒[li4]"
+            ]
+          }
+        },
+        {
+          "text": "葱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "葱",
+              "t_start": 3.874
+            }
+          ],
+          "cedict": {
+            "pinyin": "cōng",
+            "english": [
+              "scallion",
+              "green onion"
+            ]
+          }
+        },
+        {
+          "text": "酱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "酱",
+              "t_start": 4.057
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiàng",
+            "english": [
+              "thick paste of fermented soybean",
+              "marinated in soy paste",
+              "paste",
+              "jam"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 4.24,
+      "t_end": 6.24,
+      "tokens": [
+        {
+          "text": "只",
+          "vocab_id": "hsk3-3-898",
+          "chars": [
+            {
+              "ch": "只",
+              "t_start": 4.24
+            }
+          ]
+        },
+        {
+          "text": "需要",
+          "vocab_id": "hsk3-3-809",
+          "chars": [
+            {
+              "ch": "需",
+              "t_start": 4.526
+            },
+            {
+              "ch": "要",
+              "t_start": 4.811
+            }
+          ]
+        },
+        {
+          "text": "葱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "葱",
+              "t_start": 5.097
+            }
+          ],
+          "cedict": {
+            "pinyin": "cōng",
+            "english": [
+              "scallion",
+              "green onion"
+            ]
+          }
+        },
+        {
+          "text": "盐",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "盐",
+              "t_start": 5.383
+            }
+          ],
+          "cedict": {
+            "pinyin": "yán",
+            "english": [
+              "salt",
+              "CL:粒[li4]"
+            ]
+          }
+        },
+        {
+          "text": "香油",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "香",
+              "t_start": 5.669
+            },
+            {
+              "ch": "油",
+              "t_start": 5.954
+            }
+          ],
+          "cedict": {
+            "pinyin": "xiāngyóu",
+            "english": [
+              "sesame oil",
+              "perfumed oil"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 6.24,
+      "t_end": 7.12,
+      "tokens": [
+        {
+          "text": "三样",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "三",
+              "t_start": 6.24
+            },
+            {
+              "ch": "样",
+              "t_start": 6.46
+            }
+          ]
+        },
+        {
+          "text": "就",
+          "vocab_id": "hsk3-1-183",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 6.68
+            }
+          ]
+        },
+        {
+          "text": "够",
+          "vocab_id": "hsk3-2-195",
+          "chars": [
+            {
+              "ch": "够",
+              "t_start": 6.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 7.12,
+      "t_end": 8.2,
+      "tokens": [
+        {
+          "text": "配",
+          "vocab_id": "hsk3-3-526",
+          "chars": [
+            {
+              "ch": "配",
+              "t_start": 7.12
+            }
+          ]
+        },
+        {
+          "text": "啥",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "啥",
+              "t_start": 7.336
+            }
+          ],
+          "cedict": {
+            "pinyin": "shá",
+            "english": [
+              "dialectal equivalent of 什麼|什么[shen2 me5]",
+              "also pr. [sha4]"
+            ]
+          }
+        },
+        {
+          "text": "都",
+          "vocab_id": "hsk3-1-088",
+          "chars": [
+            {
+              "ch": "都",
+              "t_start": 7.552
+            }
+          ]
+        },
+        {
+          "text": "好吃",
+          "vocab_id": "hsk3-1-137",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 7.768
+            },
+            {
+              "ch": "吃",
+              "t_start": 7.984
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 8.2,
+      "t_end": 9.88,
+      "tokens": [
+        {
+          "text": "葱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "葱",
+              "t_start": 8.2
+            }
+          ],
+          "cedict": {
+            "pinyin": "cōng",
+            "english": [
+              "scallion",
+              "green onion"
+            ]
+          }
+        },
+        {
+          "text": "用",
+          "vocab_id": "hsk3-1-437",
+          "chars": [
+            {
+              "ch": "用",
+              "t_start": 8.41
+            }
+          ]
+        },
+        {
+          "text": "大葱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "大",
+              "t_start": 8.62
+            },
+            {
+              "ch": "葱",
+              "t_start": 8.83
+            }
+          ],
+          "cedict": {
+            "pinyin": "dàcōng",
+            "english": [
+              "leek",
+              "Chinese onion"
+            ]
+          }
+        },
+        {
+          "text": "小葱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "小",
+              "t_start": 9.04
+            },
+            {
+              "ch": "葱",
+              "t_start": 9.25
+            }
+          ],
+          "cedict": {
+            "pinyin": "xiǎocōng",
+            "english": [
+              "green onion; spring onion"
+            ]
+          }
+        },
+        {
+          "text": "都行",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "都",
+              "t_start": 9.46
+            },
+            {
+              "ch": "行",
+              "t_start": 9.67
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 9.88,
+      "t_end": 11.12,
+      "tokens": [
+        {
+          "text": "大",
+          "vocab_id": "hsk3-1-061",
+          "chars": [
+            {
+              "ch": "大",
+              "t_start": 9.88
+            }
+          ]
+        },
+        {
+          "text": "葱白",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "葱",
+              "t_start": 10.057
+            },
+            {
+              "ch": "白",
+              "t_start": 10.234
+            }
+          ],
+          "cedict": {
+            "pinyin": "cōngbái",
+            "english": [
+              "the white part of a green onion or scallion"
+            ]
+          }
+        },
+        {
+          "text": "细细",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "细",
+              "t_start": 10.411
+            },
+            {
+              "ch": "细",
+              "t_start": 10.589
+            }
+          ],
+          "cedict": {
+            "pinyin": "xìxì",
+            "english": [
+              "attentive",
+              "careful"
+            ]
+          }
+        },
+        {
+          "text": "切碎",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "切",
+              "t_start": 10.766
+            },
+            {
+              "ch": "碎",
+              "t_start": 10.943
+            }
+          ],
+          "cedict": {
+            "pinyin": "qiēsuì",
+            "english": [
+              "to chop"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 11.12,
+      "t_end": 12.68,
+      "tokens": [
+        {
+          "text": "这部分",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 11.12
+            },
+            {
+              "ch": "部",
+              "t_start": 11.315
+            },
+            {
+              "ch": "分",
+              "t_start": 11.51
+            }
+          ]
+        },
+        {
+          "text": "清",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "清",
+              "t_start": 11.705
+            }
+          ],
+          "cedict": {
+            "pinyin": "Qīng",
+            "english": [
+              "Qing (Wade-Giles: Ch'ing) dynasty of China (1644–1911)",
+              "surname Qing"
+            ]
+          }
+        },
+        {
+          "text": "甜不辣",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "甜",
+              "t_start": 11.9
+            },
+            {
+              "ch": "不",
+              "t_start": 12.095
+            },
+            {
+              "ch": "辣",
+              "t_start": 12.29
+            }
+          ],
+          "cedict": {
+            "pinyin": "tiánbùlà",
+            "english": [
+              "deep-fried fish cake popular in Taiwan (loanword from Japanese \"tempura\")"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 12.485
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 14.2,
+      "t_end": 15.2,
+      "tokens": [
+        {
+          "text": "大",
+          "vocab_id": "hsk3-1-061",
+          "chars": [
+            {
+              "ch": "大",
+              "t_start": 14.2
+            }
+          ]
+        },
+        {
+          "text": "葱绿",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "葱",
+              "t_start": 14.367
+            },
+            {
+              "ch": "绿",
+              "t_start": 14.533
+            }
+          ],
+          "cedict": {
+            "pinyin": "cōnglǜ",
+            "english": [
+              "verdant"
+            ]
+          }
+        },
+        {
+          "text": "比较",
+          "vocab_id": "hsk3-3-035",
+          "chars": [
+            {
+              "ch": "比",
+              "t_start": 14.7
+            },
+            {
+              "ch": "较",
+              "t_start": 14.867
+            }
+          ]
+        },
+        {
+          "text": "老",
+          "vocab_id": "hsk3-2-337",
+          "chars": [
+            {
+              "ch": "老",
+              "t_start": 15.033
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 15.2,
+      "t_end": 16.4,
+      "tokens": [
+        {
+          "text": "只有",
+          "vocab_id": "hsk3-3-908",
+          "chars": [
+            {
+              "ch": "只",
+              "t_start": 15.2
+            },
+            {
+              "ch": "有",
+              "t_start": 15.35
+            }
+          ]
+        },
+        {
+          "text": "嫩绿",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "嫩",
+              "t_start": 15.5
+            },
+            {
+              "ch": "绿",
+              "t_start": 15.65
+            }
+          ],
+          "cedict": {
+            "pinyin": "nènlǜ",
+            "english": [
+              "tender green; soft green"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 15.8
+            }
+          ]
+        },
+        {
+          "text": "这",
+          "vocab_id": "hsk3-1-461",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 15.95
+            }
+          ]
+        },
+        {
+          "text": "一",
+          "vocab_id": "hsk3-1-424",
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 16.1
+            }
+          ]
+        },
+        {
+          "text": "截",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "截",
+              "t_start": 16.25
+            }
+          ],
+          "cedict": {
+            "pinyin": "jié",
+            "english": [
+              "to cut off (a length)",
+              "to stop",
+              "to intercept",
+              "section",
+              "chunk"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 16.4,
+      "t_end": 17.72,
+      "tokens": [
+        {
+          "text": "小葱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "小",
+              "t_start": 16.4
+            },
+            {
+              "ch": "葱",
+              "t_start": 16.589
+            }
+          ],
+          "cedict": {
+            "pinyin": "xiǎocōng",
+            "english": [
+              "green onion; spring onion"
+            ]
+          }
+        },
+        {
+          "text": "更",
+          "vocab_id": "hsk3-2-185",
+          "chars": [
+            {
+              "ch": "更",
+              "t_start": 16.777
+            }
+          ]
+        },
+        {
+          "text": "辛辣",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "辛",
+              "t_start": 16.966
+            },
+            {
+              "ch": "辣",
+              "t_start": 17.154
+            }
+          ],
+          "cedict": {
+            "pinyin": "xīnlà",
+            "english": [
+              "spicy hot (taste)",
+              "fig. biting (criticism)"
+            ]
+          }
+        },
+        {
+          "text": "一点",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 17.343
+            },
+            {
+              "ch": "点",
+              "t_start": 17.531
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīdiǎn",
+            "english": [
+              "a bit; a little bit",
+              "(used in negative expressions) (not) the least bit",
+              "(after an adjective, used to form the comparative) a bit more, -er",
+              "a point (in a discussion etc)",
+              "(calligraphy) dot stroke (、)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 17.72,
+      "t_end": 19.12,
+      "tokens": [
+        {
+          "text": "也",
+          "vocab_id": "hsk3-1-422",
+          "chars": [
+            {
+              "ch": "也",
+              "t_start": 17.72
+            }
+          ]
+        },
+        {
+          "text": "可以",
+          "vocab_id": "hsk3-2-320",
+          "chars": [
+            {
+              "ch": "可",
+              "t_start": 17.895
+            },
+            {
+              "ch": "以",
+              "t_start": 18.07
+            }
+          ]
+        },
+        {
+          "text": "两种",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "两",
+              "t_start": 18.245
+            },
+            {
+              "ch": "种",
+              "t_start": 18.42
+            }
+          ]
+        },
+        {
+          "text": "葱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "葱",
+              "t_start": 18.595
+            }
+          ],
+          "cedict": {
+            "pinyin": "cōng",
+            "english": [
+              "scallion",
+              "green onion"
+            ]
+          }
+        },
+        {
+          "text": "混",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "混",
+              "t_start": 18.77
+            }
+          ],
+          "cedict": {
+            "pinyin": "hún",
+            "english": [
+              "muddy; turbid (variant of 渾|浑[hun2])",
+              "brainless; foolish (variant of 渾|浑[hun2])",
+              "Taiwan pr. [hun4]"
+            ]
+          }
+        },
+        {
+          "text": "搭",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "搭",
+              "t_start": 18.945
+            }
+          ],
+          "cedict": {
+            "pinyin": "dā",
+            "english": [
+              "to put up",
+              "to build (scaffolding)",
+              "to hang (clothes on a pole)",
+              "to connect",
+              "to join"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 19.12,
+      "t_end": 20.4,
+      "tokens": [
+        {
+          "text": "想",
+          "vocab_id": "hsk3-1-397",
+          "chars": [
+            {
+              "ch": "想",
+              "t_start": 19.12
+            }
+          ]
+        },
+        {
+          "text": "味道",
+          "vocab_id": "hsk3-2-566",
+          "chars": [
+            {
+              "ch": "味",
+              "t_start": 19.303
+            },
+            {
+              "ch": "道",
+              "t_start": 19.486
+            }
+          ]
+        },
+        {
+          "text": "更",
+          "vocab_id": "hsk3-2-185",
+          "chars": [
+            {
+              "ch": "更",
+              "t_start": 19.669
+            }
+          ]
+        },
+        {
+          "text": "丰富",
+          "vocab_id": "hsk3-3-196",
+          "chars": [
+            {
+              "ch": "丰",
+              "t_start": 19.851
+            },
+            {
+              "ch": "富",
+              "t_start": 20.034
+            }
+          ]
+        },
+        {
+          "text": "点",
+          "vocab_id": "hsk3-1-075",
+          "chars": [
+            {
+              "ch": "点",
+              "t_start": 20.217
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 20.4,
+      "t_end": 22.88,
+      "tokens": [
+        {
+          "text": "就",
+          "vocab_id": "hsk3-1-183",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 20.4
+            }
+          ]
+        },
+        {
+          "text": "葱花",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "葱",
+              "t_start": 20.625
+            },
+            {
+              "ch": "花",
+              "t_start": 20.851
+            }
+          ],
+          "cedict": {
+            "pinyin": "cōnghuā",
+            "english": [
+              "chopped green onions"
+            ]
+          }
+        },
+        {
+          "text": "里加",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "里",
+              "t_start": 21.076
+            },
+            {
+              "ch": "加",
+              "t_start": 21.302
+            }
+          ],
+          "cedict": {
+            "pinyin": "Lǐjiā",
+            "english": [
+              "Riga, capital of Latvia"
+            ]
+          }
+        },
+        {
+          "text": "蒜蓉",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "蒜",
+              "t_start": 21.527
+            },
+            {
+              "ch": "蓉",
+              "t_start": 21.753
+            }
+          ],
+          "cedict": {
+            "pinyin": "suànróng",
+            "english": [
+              "thoroughly mashed or minced garlic; garlic paste"
+            ]
+          }
+        },
+        {
+          "text": "盐",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "盐",
+              "t_start": 21.978
+            }
+          ],
+          "cedict": {
+            "pinyin": "yán",
+            "english": [
+              "salt",
+              "CL:粒[li4]"
+            ]
+          }
+        },
+        {
+          "text": "黑胡椒",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "黑",
+              "t_start": 22.204
+            },
+            {
+              "ch": "胡",
+              "t_start": 22.429
+            },
+            {
+              "ch": "椒",
+              "t_start": 22.655
+            }
+          ],
+          "cedict": {
+            "pinyin": "hēihújiāo",
+            "english": [
+              "black pepper"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 22.88,
+      "t_end": 24.72,
+      "tokens": [
+        {
+          "text": "挤",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "挤",
+              "t_start": 22.88
+            }
+          ],
+          "cedict": {
+            "pinyin": "jǐ",
+            "english": [
+              "to crowd in",
+              "to cram in",
+              "to force others aside",
+              "to press",
+              "to squeeze"
+            ]
+          }
+        },
+        {
+          "text": "点",
+          "vocab_id": "hsk3-1-075",
+          "chars": [
+            {
+              "ch": "点",
+              "t_start": 23.064
+            }
+          ]
+        },
+        {
+          "text": "柠檬汁",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "柠",
+              "t_start": 23.248
+            },
+            {
+              "ch": "檬",
+              "t_start": 23.432
+            },
+            {
+              "ch": "汁",
+              "t_start": 23.616
+            }
+          ],
+          "cedict": {
+            "pinyin": "níngméngzhī",
+            "english": [
+              "lemon juice"
+            ]
+          }
+        },
+        {
+          "text": "擦",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "擦",
+              "t_start": 23.8
+            }
+          ],
+          "cedict": {
+            "pinyin": "cā",
+            "english": [
+              "to rub; to scratch",
+              "to wipe; to polish",
+              "to apply (lipstick, lotion etc)",
+              "to brush (past)",
+              "to shred (a vegetable etc)"
+            ]
+          }
+        },
+        {
+          "text": "点",
+          "vocab_id": "hsk3-1-075",
+          "chars": [
+            {
+              "ch": "点",
+              "t_start": 23.984
+            }
+          ]
+        },
+        {
+          "text": "柠檬皮",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "柠",
+              "t_start": 24.168
+            },
+            {
+              "ch": "檬",
+              "t_start": 24.352
+            },
+            {
+              "ch": "皮",
+              "t_start": 24.536
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 24.72,
+      "t_end": 26.44,
+      "tokens": [
+        {
+          "text": "再",
+          "vocab_id": "hsk3-1-450",
+          "chars": [
+            {
+              "ch": "再",
+              "t_start": 24.72
+            }
+          ]
+        },
+        {
+          "text": "来",
+          "vocab_id": "hsk3-1-202",
+          "chars": [
+            {
+              "ch": "来",
+              "t_start": 24.911
+            }
+          ]
+        },
+        {
+          "text": "点",
+          "vocab_id": "hsk3-1-075",
+          "chars": [
+            {
+              "ch": "点",
+              "t_start": 25.102
+            }
+          ]
+        },
+        {
+          "text": "蜂蜜",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "蜂",
+              "t_start": 25.293
+            },
+            {
+              "ch": "蜜",
+              "t_start": 25.484
+            }
+          ],
+          "cedict": {
+            "pinyin": "fēngmì",
+            "english": [
+              "honey"
+            ]
+          }
+        },
+        {
+          "text": "平衡",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "平",
+              "t_start": 25.676
+            },
+            {
+              "ch": "衡",
+              "t_start": 25.867
+            }
+          ],
+          "cedict": {
+            "pinyin": "pínghéng",
+            "english": [
+              "balance",
+              "equilibrium"
+            ]
+          }
+        },
+        {
+          "text": "酸味",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "酸",
+              "t_start": 26.058
+            },
+            {
+              "ch": "味",
+              "t_start": 26.249
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 26.44,
+      "t_end": 29.16,
+      "tokens": [
+        {
+          "text": "详细",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "详",
+              "t_start": 26.44
+            },
+            {
+              "ch": "细",
+              "t_start": 26.634
+            }
+          ],
+          "cedict": {
+            "pinyin": "xiángxì",
+            "english": [
+              "detailed",
+              "in detail",
+              "minute"
+            ]
+          }
+        },
+        {
+          "text": "配方",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "配",
+              "t_start": 26.829
+            },
+            {
+              "ch": "方",
+              "t_start": 27.023
+            }
+          ],
+          "cedict": {
+            "pinyin": "pèifāng",
+            "english": [
+              "prescription",
+              "cooking recipe",
+              "formulation",
+              "completing the square (to solve quadratic equation, math.)"
+            ]
+          }
+        },
+        {
+          "text": "偏",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "偏",
+              "t_start": 27.217
+            }
+          ],
+          "cedict": {
+            "pinyin": "piān",
+            "english": [
+              "to lean",
+              "to slant",
+              "oblique",
+              "prejudiced",
+              "to deviate from average"
+            ]
+          }
+        },
+        {
+          "text": "为",
+          "vocab_id": "hsk3-3-745",
+          "chars": [
+            {
+              "ch": "为",
+              "t_start": 27.411
+            }
+          ]
+        },
+        {
+          "text": "有机",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 27.606
+            },
+            {
+              "ch": "机",
+              "t_start": 27.8
+            }
+          ],
+          "cedict": {
+            "pinyin": "yǒujī",
+            "english": [
+              "organic"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 27.994
+            }
+          ]
+        },
+        {
+          "text": "截图",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "截",
+              "t_start": 28.189
+            },
+            {
+              "ch": "图",
+              "t_start": 28.383
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiétú",
+            "english": [
+              "(computing) screenshot; to take a screenshot"
+            ]
+          }
+        },
+        {
+          "text": "加",
+          "vocab_id": "hsk3-2-253",
+          "chars": [
+            {
+              "ch": "加",
+              "t_start": 28.577
+            }
+          ]
+        },
+        {
+          "text": "香油",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "香",
+              "t_start": 28.771
+            },
+            {
+              "ch": "油",
+              "t_start": 28.966
+            }
+          ],
+          "cedict": {
+            "pinyin": "xiāngyóu",
+            "english": [
+              "sesame oil",
+              "perfumed oil"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 29.16,
+      "t_end": 31.2,
+      "tokens": [
+        {
+          "text": "撒",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "撒",
+              "t_start": 29.16
+            }
+          ],
+          "cedict": {
+            "pinyin": "sā",
+            "english": [
+              "to let go",
+              "to cast",
+              "to let loose",
+              "to discharge",
+              "to give expression to"
+            ]
+          }
+        },
+        {
+          "text": "一把",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 29.364
+            },
+            {
+              "ch": "把",
+              "t_start": 29.568
+            }
+          ]
+        },
+        {
+          "text": "熟",
+          "vocab_id": "hsk3-2-494",
+          "chars": [
+            {
+              "ch": "熟",
+              "t_start": 29.772
+            }
+          ]
+        },
+        {
+          "text": "白芝麻",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "白",
+              "t_start": 29.976
+            },
+            {
+              "ch": "芝",
+              "t_start": 30.18
+            },
+            {
+              "ch": "麻",
+              "t_start": 30.384
+            }
+          ]
+        },
+        {
+          "text": "拌",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "拌",
+              "t_start": 30.588
+            }
+          ],
+          "cedict": {
+            "pinyin": "bàn",
+            "english": [
+              "to mix",
+              "to mix in",
+              "to toss (a salad)"
+            ]
+          }
+        },
+        {
+          "text": "拌匀",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "拌",
+              "t_start": 30.792
+            },
+            {
+              "ch": "匀",
+              "t_start": 30.996
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 31.2,
+      "t_end": 33.92,
+      "tokens": [
+        {
+          "text": "好",
+          "vocab_id": "hsk3-2-212",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 31.2
+            }
+          ]
+        },
+        {
+          "text": "神奇",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "神",
+              "t_start": 31.394
+            },
+            {
+              "ch": "奇",
+              "t_start": 31.589
+            }
+          ],
+          "cedict": {
+            "pinyin": "shénqí",
+            "english": [
+              "magical",
+              "mystical",
+              "miraculous"
+            ]
+          }
+        },
+        {
+          "text": "前面",
+          "vocab_id": "hsk3-3-549",
+          "chars": [
+            {
+              "ch": "前",
+              "t_start": 31.783
+            },
+            {
+              "ch": "面",
+              "t_start": 31.977
+            }
+          ]
+        },
+        {
+          "text": "还",
+          "vocab_id": "hsk3-1-130",
+          "chars": [
+            {
+              "ch": "还",
+              "t_start": 32.171
+            }
+          ]
+        },
+        {
+          "text": "特别",
+          "vocab_id": "hsk3-2-516",
+          "chars": [
+            {
+              "ch": "特",
+              "t_start": 32.366
+            },
+            {
+              "ch": "别",
+              "t_start": 32.56
+            }
+          ]
+        },
+        {
+          "text": "辛辣",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "辛",
+              "t_start": 32.754
+            },
+            {
+              "ch": "辣",
+              "t_start": 32.949
+            }
+          ],
+          "cedict": {
+            "pinyin": "xīnlà",
+            "english": [
+              "spicy hot (taste)",
+              "fig. biting (criticism)"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 33.143
+            }
+          ]
+        },
+        {
+          "text": "葱蒜",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "葱",
+              "t_start": 33.337
+            },
+            {
+              "ch": "蒜",
+              "t_start": 33.531
+            }
+          ]
+        },
+        {
+          "text": "味",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "味",
+              "t_start": 33.726
+            }
+          ],
+          "cedict": {
+            "pinyin": "wèi",
+            "english": [
+              "taste; smell",
+              "(fig.) (bound form) flavor; character; atmosphere",
+              "(TCM) classifier for ingredients of a medicine prescription"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 33.92,
+      "t_end": 35.28,
+      "tokens": [
+        {
+          "text": "只要",
+          "vocab_id": "hsk3-2-724",
+          "chars": [
+            {
+              "ch": "只",
+              "t_start": 33.92
+            },
+            {
+              "ch": "要",
+              "t_start": 34.09
+            }
+          ]
+        },
+        {
+          "text": "一",
+          "vocab_id": "hsk3-1-424",
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 34.26
+            }
+          ]
+        },
+        {
+          "text": "加入",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "加",
+              "t_start": 34.43
+            },
+            {
+              "ch": "入",
+              "t_start": 34.6
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiārù",
+            "english": [
+              "to become a member",
+              "to join",
+              "to mix into",
+              "to participate in",
+              "to add in"
+            ]
+          }
+        },
+        {
+          "text": "芝麻油",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "芝",
+              "t_start": 34.77
+            },
+            {
+              "ch": "麻",
+              "t_start": 34.94
+            },
+            {
+              "ch": "油",
+              "t_start": 35.11
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhīmayóu",
+            "english": [
+              "sesame oil"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 35.28,
+      "t_end": 36.84,
+      "tokens": [
+        {
+          "text": "立刻",
+          "vocab_id": "hsk3-3-441",
+          "chars": [
+            {
+              "ch": "立",
+              "t_start": 35.28
+            },
+            {
+              "ch": "刻",
+              "t_start": 35.453
+            }
+          ]
+        },
+        {
+          "text": "就",
+          "vocab_id": "hsk3-1-183",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 35.627
+            }
+          ]
+        },
+        {
+          "text": "变得",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "变",
+              "t_start": 35.8
+            },
+            {
+              "ch": "得",
+              "t_start": 35.973
+            }
+          ],
+          "cedict": {
+            "pinyin": "biànde",
+            "english": [
+              "to become"
+            ]
+          }
+        },
+        {
+          "text": "很",
+          "vocab_id": "hsk3-1-144",
+          "chars": [
+            {
+              "ch": "很",
+              "t_start": 36.147
+            }
+          ]
+        },
+        {
+          "text": "柔和",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "柔",
+              "t_start": 36.32
+            },
+            {
+              "ch": "和",
+              "t_start": 36.493
+            }
+          ],
+          "cedict": {
+            "pinyin": "róuhé",
+            "english": [
+              "gentle",
+              "soft"
+            ]
+          }
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 36.667
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 36.84,
+      "t_end": 38.32,
+      "tokens": [
+        {
+          "text": "整个",
+          "vocab_id": "hsk3-3-883",
+          "chars": [
+            {
+              "ch": "整",
+              "t_start": 36.84
+            },
+            {
+              "ch": "个",
+              "t_start": 36.988
+            }
+          ]
+        },
+        {
+          "text": "酱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "酱",
+              "t_start": 37.136
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiàng",
+            "english": [
+              "thick paste of fermented soybean",
+              "marinated in soy paste",
+              "paste",
+              "jam"
+            ]
+          }
+        },
+        {
+          "text": "就",
+          "vocab_id": "hsk3-1-183",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 37.284
+            }
+          ]
+        },
+        {
+          "text": "突然",
+          "vocab_id": "hsk3-3-721",
+          "chars": [
+            {
+              "ch": "突",
+              "t_start": 37.432
+            },
+            {
+              "ch": "然",
+              "t_start": 37.58
+            }
+          ]
+        },
+        {
+          "text": "变得",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "变",
+              "t_start": 37.728
+            },
+            {
+              "ch": "得",
+              "t_start": 37.876
+            }
+          ],
+          "cedict": {
+            "pinyin": "biànde",
+            "english": [
+              "to become"
+            ]
+          }
+        },
+        {
+          "text": "很",
+          "vocab_id": "hsk3-1-144",
+          "chars": [
+            {
+              "ch": "很",
+              "t_start": 38.024
+            }
+          ]
+        },
+        {
+          "text": "香",
+          "vocab_id": "hsk3-3-784",
+          "chars": [
+            {
+              "ch": "香",
+              "t_start": 38.172
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 38.32,
+      "t_end": 40.48,
+      "tokens": [
+        {
+          "text": "柠檬",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "柠",
+              "t_start": 38.32
+            },
+            {
+              "ch": "檬",
+              "t_start": 38.536
+            }
+          ],
+          "cedict": {
+            "pinyin": "níngméng",
+            "english": [
+              "lemon"
+            ]
+          }
+        },
+        {
+          "text": "带",
+          "vocab_id": "hsk3-2-101",
+          "chars": [
+            {
+              "ch": "带",
+              "t_start": 38.752
+            }
+          ]
+        },
+        {
+          "text": "点",
+          "vocab_id": "hsk3-1-075",
+          "chars": [
+            {
+              "ch": "点",
+              "t_start": 38.968
+            }
+          ]
+        },
+        {
+          "text": "酸",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "酸",
+              "t_start": 39.184
+            }
+          ],
+          "cedict": {
+            "pinyin": "suān",
+            "english": [
+              "sour",
+              "tart",
+              "sick at heart",
+              "grieved",
+              "sore"
+            ]
+          }
+        },
+        {
+          "text": "蜂蜜",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "蜂",
+              "t_start": 39.4
+            },
+            {
+              "ch": "蜜",
+              "t_start": 39.616
+            }
+          ],
+          "cedict": {
+            "pinyin": "fēngmì",
+            "english": [
+              "honey"
+            ]
+          }
+        },
+        {
+          "text": "带",
+          "vocab_id": "hsk3-2-101",
+          "chars": [
+            {
+              "ch": "带",
+              "t_start": 39.832
+            }
+          ]
+        },
+        {
+          "text": "点",
+          "vocab_id": "hsk3-1-075",
+          "chars": [
+            {
+              "ch": "点",
+              "t_start": 40.048
+            }
+          ]
+        },
+        {
+          "text": "甜",
+          "vocab_id": "hsk3-3-702",
+          "chars": [
+            {
+              "ch": "甜",
+              "t_start": 40.264
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 40.48,
+      "t_end": 42.92,
+      "tokens": [
+        {
+          "text": "味道",
+          "vocab_id": "hsk3-2-566",
+          "chars": [
+            {
+              "ch": "味",
+              "t_start": 40.48
+            },
+            {
+              "ch": "道",
+              "t_start": 40.683
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 40.887
+            }
+          ]
+        },
+        {
+          "text": "层次分明",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "层",
+              "t_start": 41.09
+            },
+            {
+              "ch": "次",
+              "t_start": 41.293
+            },
+            {
+              "ch": "分",
+              "t_start": 41.497
+            },
+            {
+              "ch": "明",
+              "t_start": 41.7
+            }
+          ],
+          "cedict": {
+            "pinyin": "céngcìfēnmíng",
+            "english": [
+              "layered; structured; made up of distinct parts"
+            ]
+          }
+        },
+        {
+          "text": "又",
+          "vocab_id": "hsk3-2-681",
+          "chars": [
+            {
+              "ch": "又",
+              "t_start": 41.903
+            }
+          ]
+        },
+        {
+          "text": "浑然天成",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "浑",
+              "t_start": 42.107
+            },
+            {
+              "ch": "然",
+              "t_start": 42.31
+            },
+            {
+              "ch": "天",
+              "t_start": 42.513
+            },
+            {
+              "ch": "成",
+              "t_start": 42.717
+            }
+          ],
+          "cedict": {
+            "pinyin": "húnrántiānchéng",
+            "english": [
+              "to resemble nature itself",
+              "of the highest quality (idiom)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 42.92,
+      "t_end": 44,
+      "tokens": [
+        {
+          "text": "为了",
+          "vocab_id": "hsk3-3-750",
+          "chars": [
+            {
+              "ch": "为",
+              "t_start": 42.92
+            },
+            {
+              "ch": "了",
+              "t_start": 43.074
+            }
+          ]
+        },
+        {
+          "text": "验证",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "验",
+              "t_start": 43.229
+            },
+            {
+              "ch": "证",
+              "t_start": 43.383
+            }
+          ],
+          "cedict": {
+            "pinyin": "yànzhèng",
+            "english": [
+              "to inspect and verify",
+              "experimental verification",
+              "to validate (a theory)",
+              "to authenticate"
+            ]
+          }
+        },
+        {
+          "text": "这个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 43.537
+            },
+            {
+              "ch": "个",
+              "t_start": 43.691
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhège",
+            "english": [
+              "(pronoun) this",
+              "(adjective) this"
+            ]
+          }
+        },
+        {
+          "text": "酱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "酱",
+              "t_start": 43.846
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiàng",
+            "english": [
+              "thick paste of fermented soybean",
+              "marinated in soy paste",
+              "paste",
+              "jam"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 44,
+      "t_end": 45.72,
+      "tokens": [
+        {
+          "text": "属于",
+          "vocab_id": "hsk3-3-677",
+          "chars": [
+            {
+              "ch": "属",
+              "t_start": 44
+            },
+            {
+              "ch": "于",
+              "t_start": 44.156
+            }
+          ]
+        },
+        {
+          "text": "配",
+          "vocab_id": "hsk3-3-526",
+          "chars": [
+            {
+              "ch": "配",
+              "t_start": 44.313
+            }
+          ]
+        },
+        {
+          "text": "拖鞋",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "拖",
+              "t_start": 44.469
+            },
+            {
+              "ch": "鞋",
+              "t_start": 44.625
+            }
+          ],
+          "cedict": {
+            "pinyin": "tuōxié",
+            "english": [
+              "slippers",
+              "sandals",
+              "flip-flops",
+              "CL:雙|双[shuang1],隻|只[zhi1]"
+            ]
+          }
+        },
+        {
+          "text": "都",
+          "vocab_id": "hsk3-1-088",
+          "chars": [
+            {
+              "ch": "都",
+              "t_start": 44.782
+            }
+          ]
+        },
+        {
+          "text": "好吃",
+          "vocab_id": "hsk3-1-137",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 44.938
+            },
+            {
+              "ch": "吃",
+              "t_start": 45.095
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 45.251
+            }
+          ]
+        },
+        {
+          "text": "那种",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "那",
+              "t_start": 45.407
+            },
+            {
+              "ch": "种",
+              "t_start": 45.564
+            }
+          ],
+          "cedict": {
+            "pinyin": "nàzhǒng",
+            "english": [
+              "that kind of"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 45.72,
+      "t_end": 47.64,
+      "tokens": [
+        {
+          "text": "这次",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 45.72
+            },
+            {
+              "ch": "次",
+              "t_start": 45.88
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 46.04
+            }
+          ]
+        },
+        {
+          "text": "直接",
+          "vocab_id": "hsk3-2-721",
+          "chars": [
+            {
+              "ch": "直",
+              "t_start": 46.2
+            },
+            {
+              "ch": "接",
+              "t_start": 46.36
+            }
+          ]
+        },
+        {
+          "text": "下单",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "下",
+              "t_start": 46.52
+            },
+            {
+              "ch": "单",
+              "t_start": 46.68
+            }
+          ],
+          "cedict": {
+            "pinyin": "xiàdān",
+            "english": [
+              "to place an order; to order"
+            ]
+          }
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 46.84
+            }
+          ]
+        },
+        {
+          "text": "六种",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "六",
+              "t_start": 47
+            },
+            {
+              "ch": "种",
+              "t_start": 47.16
+            }
+          ]
+        },
+        {
+          "text": "食",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "食",
+              "t_start": 47.32
+            }
+          ],
+          "cedict": {
+            "pinyin": "shí",
+            "english": [
+              "to eat",
+              "food",
+              "animal feed",
+              "eclipse"
+            ]
+          }
+        },
+        {
+          "text": "材",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "材",
+              "t_start": 47.48
+            }
+          ],
+          "cedict": {
+            "pinyin": "cái",
+            "english": [
+              "material",
+              "timber",
+              "ability",
+              "aptitude",
+              "a capable individual"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 47.64,
+      "t_end": 49.32,
+      "tokens": [
+        {
+          "text": "先",
+          "vocab_id": "hsk3-1-394",
+          "chars": [
+            {
+              "ch": "先",
+              "t_start": 47.64
+            }
+          ]
+        },
+        {
+          "text": "试",
+          "vocab_id": "hsk3-1-333",
+          "chars": [
+            {
+              "ch": "试",
+              "t_start": 48.06
+            }
+          ]
+        },
+        {
+          "text": "牛排",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "牛",
+              "t_start": 48.48
+            },
+            {
+              "ch": "排",
+              "t_start": 48.9
+            }
+          ],
+          "cedict": {
+            "pinyin": "niúpái",
+            "english": [
+              "steak"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 49.32,
+      "t_end": 50.52,
+      "tokens": [
+        {
+          "text": "两面",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "两",
+              "t_start": 49.32
+            },
+            {
+              "ch": "面",
+              "t_start": 49.52
+            }
+          ],
+          "cedict": {
+            "pinyin": "liǎngmiàn",
+            "english": [
+              "both sides"
+            ]
+          }
+        },
+        {
+          "text": "煎",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "煎",
+              "t_start": 49.72
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiān",
+            "english": [
+              "to pan fry",
+              "to sauté"
+            ]
+          }
+        },
+        {
+          "text": "出",
+          "vocab_id": "hsk3-1-048",
+          "chars": [
+            {
+              "ch": "出",
+              "t_start": 49.92
+            }
+          ]
+        },
+        {
+          "text": "胶",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "胶",
+              "t_start": 50.12
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiāo",
+            "english": [
+              "glue; gum",
+              "to glue; to stick",
+              "(bound form) rubber"
+            ]
+          }
+        },
+        {
+          "text": "壳",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "壳",
+              "t_start": 50.32
+            }
+          ],
+          "cedict": {
+            "pinyin": "qiào",
+            "english": [
+              "variant of 殼|壳[qiao4]"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 50.52,
+      "t_end": 51.64,
+      "tokens": [
+        {
+          "text": "撒",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "撒",
+              "t_start": 50.52
+            }
+          ],
+          "cedict": {
+            "pinyin": "sā",
+            "english": [
+              "to let go",
+              "to cast",
+              "to let loose",
+              "to discharge",
+              "to give expression to"
+            ]
+          }
+        },
+        {
+          "text": "海盐",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "海",
+              "t_start": 50.707
+            },
+            {
+              "ch": "盐",
+              "t_start": 50.893
+            }
+          ],
+          "cedict": {
+            "pinyin": "Hǎiyán",
+            "english": [
+              "see 海鹽縣|海盐县[Hai3 yan2 Xian4]"
+            ]
+          }
+        },
+        {
+          "text": "黑胡椒",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "黑",
+              "t_start": 51.08
+            },
+            {
+              "ch": "胡",
+              "t_start": 51.267
+            },
+            {
+              "ch": "椒",
+              "t_start": 51.453
+            }
+          ],
+          "cedict": {
+            "pinyin": "hēihújiāo",
+            "english": [
+              "black pepper"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 53.76,
+      "t_end": 55,
+      "tokens": [
+        {
+          "text": "出",
+          "vocab_id": "hsk3-1-048",
+          "chars": [
+            {
+              "ch": "出",
+              "t_start": 53.76
+            }
+          ]
+        },
+        {
+          "text": "锅",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "锅",
+              "t_start": 54.07
+            }
+          ],
+          "cedict": {
+            "pinyin": "guō",
+            "english": [
+              "pot; pan; wok; cauldron (CL:口[kou3],隻|只[zhi1])"
+            ]
+          }
+        },
+        {
+          "text": "醒",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "醒",
+              "t_start": 54.38
+            }
+          ],
+          "cedict": {
+            "pinyin": "xǐng",
+            "english": [
+              "to wake up",
+              "to be awake",
+              "to become aware",
+              "to sober up",
+              "to come to"
+            ]
+          }
+        },
+        {
+          "text": "肉",
+          "vocab_id": "hsk3-1-307",
+          "chars": [
+            {
+              "ch": "肉",
+              "t_start": 54.69
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 55,
+      "t_end": 57.16,
+      "tokens": [
+        {
+          "text": "盐",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "盐",
+              "t_start": 55
+            }
+          ],
+          "cedict": {
+            "pinyin": "yán",
+            "english": [
+              "salt",
+              "CL:粒[li4]"
+            ]
+          }
+        },
+        {
+          "text": "葱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "葱",
+              "t_start": 55.18
+            }
+          ],
+          "cedict": {
+            "pinyin": "cōng",
+            "english": [
+              "scallion",
+              "green onion"
+            ]
+          }
+        },
+        {
+          "text": "酱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "酱",
+              "t_start": 55.36
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiàng",
+            "english": [
+              "thick paste of fermented soybean",
+              "marinated in soy paste",
+              "paste",
+              "jam"
+            ]
+          }
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 55.54
+            }
+          ]
+        },
+        {
+          "text": "等",
+          "vocab_id": "hsk3-2-118",
+          "chars": [
+            {
+              "ch": "等",
+              "t_start": 55.72
+            }
+          ]
+        },
+        {
+          "text": "肉",
+          "vocab_id": "hsk3-1-307",
+          "chars": [
+            {
+              "ch": "肉",
+              "t_start": 55.9
+            }
+          ]
+        },
+        {
+          "text": "煎",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "煎",
+              "t_start": 56.08
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiān",
+            "english": [
+              "to pan fry",
+              "to sauté"
+            ]
+          }
+        },
+        {
+          "text": "好",
+          "vocab_id": "hsk3-2-212",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 56.26
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 56.44
+            }
+          ]
+        },
+        {
+          "text": "后",
+          "vocab_id": "hsk3-1-145",
+          "chars": [
+            {
+              "ch": "后",
+              "t_start": 56.62
+            }
+          ]
+        },
+        {
+          "text": "加",
+          "vocab_id": "hsk3-2-253",
+          "chars": [
+            {
+              "ch": "加",
+              "t_start": 56.8
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 56.98
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 57.16,
+      "t_end": 58.56,
+      "tokens": [
+        {
+          "text": "但",
+          "vocab_id": "hsk3-2-104",
+          "chars": [
+            {
+              "ch": "但",
+              "t_start": 57.16
+            }
+          ]
+        },
+        {
+          "text": "如果",
+          "vocab_id": "hsk3-2-464",
+          "chars": [
+            {
+              "ch": "如",
+              "t_start": 57.316
+            },
+            {
+              "ch": "果",
+              "t_start": 57.471
+            }
+          ]
+        },
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 57.627
+            }
+          ]
+        },
+        {
+          "text": "不",
+          "vocab_id": "hsk3-1-034",
+          "chars": [
+            {
+              "ch": "不",
+              "t_start": 57.782
+            }
+          ]
+        },
+        {
+          "text": "喜欢",
+          "vocab_id": "hsk3-1-385",
+          "chars": [
+            {
+              "ch": "喜",
+              "t_start": 57.938
+            },
+            {
+              "ch": "欢",
+              "t_start": 58.093
+            }
+          ]
+        },
+        {
+          "text": "生",
+          "vocab_id": "hsk3-3-623",
+          "chars": [
+            {
+              "ch": "生",
+              "t_start": 58.249
+            }
+          ]
+        },
+        {
+          "text": "葱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "葱",
+              "t_start": 58.404
+            }
+          ],
+          "cedict": {
+            "pinyin": "cōng",
+            "english": [
+              "scallion",
+              "green onion"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 58.56,
+      "t_end": 60.08,
+      "tokens": [
+        {
+          "text": "算",
+          "vocab_id": "hsk3-2-503",
+          "chars": [
+            {
+              "ch": "算",
+              "t_start": 58.56
+            }
+          ]
+        },
+        {
+          "text": "那种",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "那",
+              "t_start": 58.729
+            },
+            {
+              "ch": "种",
+              "t_start": 58.898
+            }
+          ],
+          "cedict": {
+            "pinyin": "nàzhǒng",
+            "english": [
+              "that kind of"
+            ]
+          }
+        },
+        {
+          "text": "太",
+          "vocab_id": "hsk3-1-355",
+          "chars": [
+            {
+              "ch": "太",
+              "t_start": 59.067
+            }
+          ]
+        },
+        {
+          "text": "辛辣",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "辛",
+              "t_start": 59.236
+            },
+            {
+              "ch": "辣",
+              "t_start": 59.404
+            }
+          ],
+          "cedict": {
+            "pinyin": "xīnlà",
+            "english": [
+              "spicy hot (taste)",
+              "fig. biting (criticism)"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 59.573
+            }
+          ]
+        },
+        {
+          "text": "味道",
+          "vocab_id": "hsk3-2-566",
+          "chars": [
+            {
+              "ch": "味",
+              "t_start": 59.742
+            },
+            {
+              "ch": "道",
+              "t_start": 59.911
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 60.08,
+      "t_end": 61.56,
+      "tokens": [
+        {
+          "text": "就",
+          "vocab_id": "hsk3-1-183",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 60.08
+            }
+          ]
+        },
+        {
+          "text": "可以",
+          "vocab_id": "hsk3-2-320",
+          "chars": [
+            {
+              "ch": "可",
+              "t_start": 60.244
+            },
+            {
+              "ch": "以",
+              "t_start": 60.409
+            }
+          ]
+        },
+        {
+          "text": "把",
+          "vocab_id": "hsk3-3-006",
+          "chars": [
+            {
+              "ch": "把",
+              "t_start": 60.573
+            }
+          ]
+        },
+        {
+          "text": "这个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 60.738
+            },
+            {
+              "ch": "个",
+              "t_start": 60.902
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhège",
+            "english": [
+              "(pronoun) this",
+              "(adjective) this"
+            ]
+          }
+        },
+        {
+          "text": "酱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "酱",
+              "t_start": 61.067
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiàng",
+            "english": [
+              "thick paste of fermented soybean",
+              "marinated in soy paste",
+              "paste",
+              "jam"
+            ]
+          }
+        },
+        {
+          "text": "下锅",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "下",
+              "t_start": 61.231
+            },
+            {
+              "ch": "锅",
+              "t_start": 61.396
+            }
+          ],
+          "cedict": {
+            "pinyin": "xiàguō",
+            "english": [
+              "to put into the pot (to cook)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 61.56,
+      "t_end": 63.52,
+      "tokens": [
+        {
+          "text": "用",
+          "vocab_id": "hsk3-1-437",
+          "chars": [
+            {
+              "ch": "用",
+              "t_start": 61.56
+            }
+          ]
+        },
+        {
+          "text": "锅",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "锅",
+              "t_start": 61.723
+            }
+          ],
+          "cedict": {
+            "pinyin": "guō",
+            "english": [
+              "pot; pan; wok; cauldron (CL:口[kou3],隻|只[zhi1])"
+            ]
+          }
+        },
+        {
+          "text": "里",
+          "vocab_id": "hsk3-1-210",
+          "chars": [
+            {
+              "ch": "里",
+              "t_start": 61.887
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 62.05
+            }
+          ]
+        },
+        {
+          "text": "余",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "余",
+              "t_start": 62.213
+            }
+          ],
+          "cedict": {
+            "pinyin": "Yú",
+            "english": [
+              "surname Yu"
+            ]
+          }
+        },
+        {
+          "text": "温",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "温",
+              "t_start": 62.377
+            }
+          ],
+          "cedict": {
+            "pinyin": "Wēn",
+            "english": [
+              "surname Wen"
+            ]
+          }
+        },
+        {
+          "text": "稍微",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "稍",
+              "t_start": 62.54
+            },
+            {
+              "ch": "微",
+              "t_start": 62.703
+            }
+          ],
+          "cedict": {
+            "pinyin": "shāowēi",
+            "english": [
+              "a little bit"
+            ]
+          }
+        },
+        {
+          "text": "加热",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "加",
+              "t_start": 62.867
+            },
+            {
+              "ch": "热",
+              "t_start": 63.03
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiārè",
+            "english": [
+              "to heat"
+            ]
+          }
+        },
+        {
+          "text": "一下",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 63.193
+            },
+            {
+              "ch": "下",
+              "t_start": 63.357
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīxià",
+            "english": [
+              "(after a verb) a bit; a little (indicating brief duration, or softening the tone, or suggesting giving sth a try)",
+              "all at once; suddenly"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 63.52,
+      "t_end": 64.76,
+      "tokens": [
+        {
+          "text": "醒",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "醒",
+              "t_start": 63.52
+            }
+          ],
+          "cedict": {
+            "pinyin": "xǐng",
+            "english": [
+              "to wake up",
+              "to be awake",
+              "to become aware",
+              "to sober up",
+              "to come to"
+            ]
+          }
+        },
+        {
+          "text": "好",
+          "vocab_id": "hsk3-2-212",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 63.727
+            }
+          ]
+        },
+        {
+          "text": "牛排",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "牛",
+              "t_start": 63.933
+            },
+            {
+              "ch": "排",
+              "t_start": 64.14
+            }
+          ],
+          "cedict": {
+            "pinyin": "niúpái",
+            "english": [
+              "steak"
+            ]
+          }
+        },
+        {
+          "text": "切块",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "切",
+              "t_start": 64.347
+            },
+            {
+              "ch": "块",
+              "t_start": 64.553
+            }
+          ],
+          "cedict": {
+            "pinyin": "qiēkuài",
+            "english": [
+              "to cut into pieces"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 64.76,
+      "t_end": 66.76,
+      "tokens": [
+        {
+          "text": "淋",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "淋",
+              "t_start": 64.76
+            }
+          ],
+          "cedict": {
+            "pinyin": "lín",
+            "english": [
+              "to sprinkle",
+              "to drip",
+              "to pour",
+              "to drench"
+            ]
+          }
+        },
+        {
+          "text": "上",
+          "vocab_id": "hsk3-1-312",
+          "chars": [
+            {
+              "ch": "上",
+              "t_start": 64.96
+            }
+          ]
+        },
+        {
+          "text": "盐",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "盐",
+              "t_start": 65.16
+            }
+          ],
+          "cedict": {
+            "pinyin": "yán",
+            "english": [
+              "salt",
+              "CL:粒[li4]"
+            ]
+          }
+        },
+        {
+          "text": "葱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "葱",
+              "t_start": 65.36
+            }
+          ],
+          "cedict": {
+            "pinyin": "cōng",
+            "english": [
+              "scallion",
+              "green onion"
+            ]
+          }
+        },
+        {
+          "text": "酱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "酱",
+              "t_start": 65.56
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiàng",
+            "english": [
+              "thick paste of fermented soybean",
+              "marinated in soy paste",
+              "paste",
+              "jam"
+            ]
+          }
+        },
+        {
+          "text": "就",
+          "vocab_id": "hsk3-1-183",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 65.76
+            }
+          ]
+        },
+        {
+          "text": "能",
+          "vocab_id": "hsk3-1-267",
+          "chars": [
+            {
+              "ch": "能",
+              "t_start": 65.96
+            }
+          ]
+        },
+        {
+          "text": "开",
+          "vocab_id": "hsk3-1-185",
+          "chars": [
+            {
+              "ch": "开",
+              "t_start": 66.16
+            }
+          ]
+        },
+        {
+          "text": "吃",
+          "vocab_id": "hsk3-1-046",
+          "chars": [
+            {
+              "ch": "吃",
+              "t_start": 66.36
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 66.56
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 68.36,
+      "t_end": 69.92,
+      "tokens": [
+        {
+          "text": "松柏",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "松",
+              "t_start": 68.36
+            },
+            {
+              "ch": "柏",
+              "t_start": 68.62
+            }
+          ],
+          "cedict": {
+            "pinyin": "sōngbǎi",
+            "english": [
+              "pine and cypress",
+              "fig. chaste and undefiled",
+              "fig. tomb"
+            ]
+          }
+        },
+        {
+          "text": "肉",
+          "vocab_id": "hsk3-1-307",
+          "chars": [
+            {
+              "ch": "肉",
+              "t_start": 68.88
+            }
+          ]
+        },
+        {
+          "text": "也",
+          "vocab_id": "hsk3-1-422",
+          "chars": [
+            {
+              "ch": "也",
+              "t_start": 69.14
+            }
+          ]
+        },
+        {
+          "text": "可以",
+          "vocab_id": "hsk3-2-320",
+          "chars": [
+            {
+              "ch": "可",
+              "t_start": 69.4
+            },
+            {
+              "ch": "以",
+              "t_start": 69.66
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 69.92,
+      "t_end": 71.96,
+      "tokens": [
+        {
+          "text": "煎",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "煎",
+              "t_start": 69.92
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiān",
+            "english": [
+              "to pan fry",
+              "to sauté"
+            ]
+          }
+        },
+        {
+          "text": "到",
+          "vocab_id": "hsk3-1-064",
+          "chars": [
+            {
+              "ch": "到",
+              "t_start": 70.26
+            }
+          ]
+        },
+        {
+          "text": "两面",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "两",
+              "t_start": 70.6
+            },
+            {
+              "ch": "面",
+              "t_start": 70.94
+            }
+          ],
+          "cedict": {
+            "pinyin": "liǎngmiàn",
+            "english": [
+              "both sides"
+            ]
+          }
+        },
+        {
+          "text": "金黄",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "金",
+              "t_start": 71.28
+            },
+            {
+              "ch": "黄",
+              "t_start": 71.62
+            }
+          ],
+          "cedict": {
+            "pinyin": "jīnhuáng",
+            "english": [
+              "golden yellow; golden"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 71.96,
+      "t_end": 73.16,
+      "tokens": [
+        {
+          "text": "密",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "密",
+              "t_start": 71.96
+            }
+          ],
+          "cedict": {
+            "pinyin": "Mì",
+            "english": [
+              "surname Mi",
+              "name of an ancient state"
+            ]
+          }
+        },
+        {
+          "text": "纹",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "纹",
+              "t_start": 72.16
+            }
+          ],
+          "cedict": {
+            "pinyin": "wén",
+            "english": [
+              "line; trace; mark; pattern; grain (of wood etc)",
+              "to tattoo"
+            ]
+          }
+        },
+        {
+          "text": "剪成",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "剪",
+              "t_start": 72.36
+            },
+            {
+              "ch": "成",
+              "t_start": 72.56
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiǎnchéng",
+            "english": [
+              "cut into"
+            ]
+          }
+        },
+        {
+          "text": "小",
+          "vocab_id": "hsk3-2-595",
+          "chars": [
+            {
+              "ch": "小",
+              "t_start": 72.76
+            }
+          ]
+        },
+        {
+          "text": "块",
+          "vocab_id": "hsk3-1-200",
+          "chars": [
+            {
+              "ch": "块",
+              "t_start": 72.96
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 73.16,
+      "t_end": 74.24,
+      "tokens": [
+        {
+          "text": "泼",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "泼",
+              "t_start": 73.16
+            }
+          ],
+          "cedict": {
+            "pinyin": "pō",
+            "english": [
+              "to splash",
+              "to spill",
+              "rough and coarse",
+              "brutish"
+            ]
+          }
+        },
+        {
+          "text": "一层",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 73.34
+            },
+            {
+              "ch": "层",
+              "t_start": 73.52
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīcéng",
+            "english": [
+              "one layer; one level"
+            ]
+          }
+        },
+        {
+          "text": "盐",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "盐",
+              "t_start": 73.7
+            }
+          ],
+          "cedict": {
+            "pinyin": "yán",
+            "english": [
+              "salt",
+              "CL:粒[li4]"
+            ]
+          }
+        },
+        {
+          "text": "葱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "葱",
+              "t_start": 73.88
+            }
+          ],
+          "cedict": {
+            "pinyin": "cōng",
+            "english": [
+              "scallion",
+              "green onion"
+            ]
+          }
+        },
+        {
+          "text": "酱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "酱",
+              "t_start": 74.06
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiàng",
+            "english": [
+              "thick paste of fermented soybean",
+              "marinated in soy paste",
+              "paste",
+              "jam"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 74.24,
+      "t_end": 75.88,
+      "tokens": [
+        {
+          "text": "微微",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "微",
+              "t_start": 74.24
+            },
+            {
+              "ch": "微",
+              "t_start": 74.422
+            }
+          ],
+          "cedict": {
+            "pinyin": "wēiwēi",
+            "english": [
+              "slight",
+              "faint",
+              "humble"
+            ]
+          }
+        },
+        {
+          "text": "加热",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "加",
+              "t_start": 74.604
+            },
+            {
+              "ch": "热",
+              "t_start": 74.787
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiārè",
+            "english": [
+              "to heat"
+            ]
+          }
+        },
+        {
+          "text": "半分钟",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "半",
+              "t_start": 74.969
+            },
+            {
+              "ch": "分",
+              "t_start": 75.151
+            },
+            {
+              "ch": "钟",
+              "t_start": 75.333
+            }
+          ]
+        },
+        {
+          "text": "出",
+          "vocab_id": "hsk3-1-048",
+          "chars": [
+            {
+              "ch": "出",
+              "t_start": 75.516
+            }
+          ]
+        },
+        {
+          "text": "锅",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "锅",
+              "t_start": 75.698
+            }
+          ],
+          "cedict": {
+            "pinyin": "guō",
+            "english": [
+              "pot; pan; wok; cauldron (CL:口[kou3],隻|只[zhi1])"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 77.84,
+      "t_end": 79.96,
+      "tokens": [
+        {
+          "text": "梅花",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "梅",
+              "t_start": 77.84
+            },
+            {
+              "ch": "花",
+              "t_start": 78.052
+            }
+          ],
+          "cedict": {
+            "pinyin": "méihuā",
+            "english": [
+              "plum blossom",
+              "clubs ♣ (a suit in card games)",
+              "(dialect) wintersweet"
+            ]
+          }
+        },
+        {
+          "text": "肉排",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "肉",
+              "t_start": 78.264
+            },
+            {
+              "ch": "排",
+              "t_start": 78.476
+            }
+          ]
+        },
+        {
+          "text": "先",
+          "vocab_id": "hsk3-1-394",
+          "chars": [
+            {
+              "ch": "先",
+              "t_start": 78.688
+            }
+          ]
+        },
+        {
+          "text": "肉",
+          "vocab_id": "hsk3-1-307",
+          "chars": [
+            {
+              "ch": "肉",
+              "t_start": 78.9
+            }
+          ]
+        },
+        {
+          "text": "垂",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "垂",
+              "t_start": 79.112
+            }
+          ],
+          "cedict": {
+            "pinyin": "chuí",
+            "english": [
+              "to hang (down)",
+              "droop",
+              "dangle",
+              "bend down",
+              "hand down"
+            ]
+          }
+        },
+        {
+          "text": "敲敲",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "敲",
+              "t_start": 79.324
+            },
+            {
+              "ch": "敲",
+              "t_start": 79.536
+            }
+          ]
+        },
+        {
+          "text": "松",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "松",
+              "t_start": 79.748
+            }
+          ],
+          "cedict": {
+            "pinyin": "Sōng",
+            "english": [
+              "surname Song"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 81.4,
+      "t_end": 82.72,
+      "tokens": [
+        {
+          "text": "盐",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "盐",
+              "t_start": 81.4
+            }
+          ],
+          "cedict": {
+            "pinyin": "yán",
+            "english": [
+              "salt",
+              "CL:粒[li4]"
+            ]
+          }
+        },
+        {
+          "text": "黑胡椒",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "黑",
+              "t_start": 81.62
+            },
+            {
+              "ch": "胡",
+              "t_start": 81.84
+            },
+            {
+              "ch": "椒",
+              "t_start": 82.06
+            }
+          ],
+          "cedict": {
+            "pinyin": "hēihújiāo",
+            "english": [
+              "black pepper"
+            ]
+          }
+        },
+        {
+          "text": "略",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "略",
+              "t_start": 82.28
+            }
+          ],
+          "cedict": {
+            "pinyin": "lüè",
+            "english": [
+              "brief; sketchy",
+              "outline; summary",
+              "to omit",
+              "(bound form before a single-character verb) a bit; somewhat; slightly",
+              "plan; strategy"
+            ]
+          }
+        },
+        {
+          "text": "腌",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "腌",
+              "t_start": 82.5
+            }
+          ],
+          "cedict": {
+            "pinyin": "ā",
+            "english": [
+              "used in 腌臢|腌臜[a1 za1]",
+              "Taiwan pr. [ang1]"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 84.44,
+      "t_end": 85.56,
+      "tokens": [
+        {
+          "text": "煎",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "煎",
+              "t_start": 84.44
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiān",
+            "english": [
+              "to pan fry",
+              "to sauté"
+            ]
+          }
+        },
+        {
+          "text": "到",
+          "vocab_id": "hsk3-1-064",
+          "chars": [
+            {
+              "ch": "到",
+              "t_start": 84.627
+            }
+          ]
+        },
+        {
+          "text": "两面",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "两",
+              "t_start": 84.813
+            },
+            {
+              "ch": "面",
+              "t_start": 85
+            }
+          ],
+          "cedict": {
+            "pinyin": "liǎngmiàn",
+            "english": [
+              "both sides"
+            ]
+          }
+        },
+        {
+          "text": "金黄",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "金",
+              "t_start": 85.187
+            },
+            {
+              "ch": "黄",
+              "t_start": 85.373
+            }
+          ],
+          "cedict": {
+            "pinyin": "jīnhuáng",
+            "english": [
+              "golden yellow; golden"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 86.52,
+      "t_end": 87.44,
+      "tokens": [
+        {
+          "text": "剪成",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "剪",
+              "t_start": 86.52
+            },
+            {
+              "ch": "成",
+              "t_start": 86.75
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiǎnchéng",
+            "english": [
+              "cut into"
+            ]
+          }
+        },
+        {
+          "text": "小",
+          "vocab_id": "hsk3-2-595",
+          "chars": [
+            {
+              "ch": "小",
+              "t_start": 86.98
+            }
+          ]
+        },
+        {
+          "text": "块",
+          "vocab_id": "hsk3-1-200",
+          "chars": [
+            {
+              "ch": "块",
+              "t_start": 87.21
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 88.12,
+      "t_end": 88.8,
+      "tokens": [
+        {
+          "text": "铺上",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "铺",
+              "t_start": 88.12
+            },
+            {
+              "ch": "上",
+              "t_start": 88.347
+            }
+          ]
+        },
+        {
+          "text": "酱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "酱",
+              "t_start": 88.573
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiàng",
+            "english": [
+              "thick paste of fermented soybean",
+              "marinated in soy paste",
+              "paste",
+              "jam"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 88.8,
+      "t_end": 90.48,
+      "tokens": [
+        {
+          "text": "其实",
+          "vocab_id": "hsk3-3-543",
+          "chars": [
+            {
+              "ch": "其",
+              "t_start": 88.8
+            },
+            {
+              "ch": "实",
+              "t_start": 88.968
+            }
+          ]
+        },
+        {
+          "text": "盐",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "盐",
+              "t_start": 89.136
+            }
+          ],
+          "cedict": {
+            "pinyin": "yán",
+            "english": [
+              "salt",
+              "CL:粒[li4]"
+            ]
+          }
+        },
+        {
+          "text": "葱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "葱",
+              "t_start": 89.304
+            }
+          ],
+          "cedict": {
+            "pinyin": "cōng",
+            "english": [
+              "scallion",
+              "green onion"
+            ]
+          }
+        },
+        {
+          "text": "配",
+          "vocab_id": "hsk3-3-526",
+          "chars": [
+            {
+              "ch": "配",
+              "t_start": 89.472
+            }
+          ]
+        },
+        {
+          "text": "肉",
+          "vocab_id": "hsk3-1-307",
+          "chars": [
+            {
+              "ch": "肉",
+              "t_start": 89.64
+            }
+          ]
+        },
+        {
+          "text": "这个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 89.808
+            },
+            {
+              "ch": "个",
+              "t_start": 89.976
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhège",
+            "english": [
+              "(pronoun) this",
+              "(adjective) this"
+            ]
+          }
+        },
+        {
+          "text": "吃法",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "吃",
+              "t_start": 90.144
+            },
+            {
+              "ch": "法",
+              "t_start": 90.312
+            }
+          ],
+          "cedict": {
+            "pinyin": "chīfǎ",
+            "english": [
+              "way of eating",
+              "how something is eaten",
+              "how a dish is prepared",
+              "the way a dish is to be cooked"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 90.48,
+      "t_end": 92.28,
+      "tokens": [
+        {
+          "text": "早",
+          "vocab_id": "hsk3-1-454",
+          "chars": [
+            {
+              "ch": "早",
+              "t_start": 90.48
+            }
+          ]
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 90.63
+            }
+          ]
+        },
+        {
+          "text": "奇异",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "奇",
+              "t_start": 90.78
+            },
+            {
+              "ch": "异",
+              "t_start": 90.93
+            }
+          ],
+          "cedict": {
+            "pinyin": "qíyì",
+            "english": [
+              "fantastic",
+              "bizarre",
+              "odd",
+              "exotic",
+              "astonished"
+            ]
+          }
+        },
+        {
+          "text": "药",
+          "vocab_id": "hsk3-2-632",
+          "chars": [
+            {
+              "ch": "药",
+              "t_start": 91.08
+            }
+          ]
+        },
+        {
+          "text": "书",
+          "vocab_id": "hsk3-1-338",
+          "chars": [
+            {
+              "ch": "书",
+              "t_start": 91.23
+            }
+          ]
+        },
+        {
+          "text": "里",
+          "vocab_id": "hsk3-1-210",
+          "chars": [
+            {
+              "ch": "里",
+              "t_start": 91.38
+            }
+          ]
+        },
+        {
+          "text": "就",
+          "vocab_id": "hsk3-1-183",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 91.53
+            }
+          ]
+        },
+        {
+          "text": "有",
+          "vocab_id": "hsk3-1-438",
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 91.68
+            }
+          ]
+        },
+        {
+          "text": "记载",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "记",
+              "t_start": 91.83
+            },
+            {
+              "ch": "载",
+              "t_start": 91.98
+            }
+          ],
+          "cedict": {
+            "pinyin": "jìzǎi",
+            "english": [
+              "to write down",
+              "to record",
+              "written account"
+            ]
+          }
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 92.13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 92.28,
+      "t_end": 93.36,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 92.28
+            }
+          ]
+        },
+        {
+          "text": "试",
+          "vocab_id": "hsk3-1-333",
+          "chars": [
+            {
+              "ch": "试",
+              "t_start": 92.434
+            }
+          ]
+        },
+        {
+          "text": "下来",
+          "vocab_id": "hsk3-3-766",
+          "chars": [
+            {
+              "ch": "下",
+              "t_start": 92.589
+            },
+            {
+              "ch": "来",
+              "t_start": 92.743
+            }
+          ]
+        },
+        {
+          "text": "也",
+          "vocab_id": "hsk3-1-422",
+          "chars": [
+            {
+              "ch": "也",
+              "t_start": 92.897
+            }
+          ]
+        },
+        {
+          "text": "觉得",
+          "vocab_id": "hsk3-1-184",
+          "chars": [
+            {
+              "ch": "觉",
+              "t_start": 93.051
+            },
+            {
+              "ch": "得",
+              "t_start": 93.206
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 93.36,
+      "t_end": 95.36,
+      "tokens": [
+        {
+          "text": "品质",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "品",
+              "t_start": 93.36
+            },
+            {
+              "ch": "质",
+              "t_start": 93.527
+            }
+          ],
+          "cedict": {
+            "pinyin": "pǐnzhì",
+            "english": [
+              "character",
+              "intrinsic quality (of a person)",
+              "quality (of a product or service, or as in \"quality of life\", \"air quality\" etc)"
+            ]
+          }
+        },
+        {
+          "text": "好",
+          "vocab_id": "hsk3-2-212",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 93.693
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 93.86
+            }
+          ]
+        },
+        {
+          "text": "肉",
+          "vocab_id": "hsk3-1-307",
+          "chars": [
+            {
+              "ch": "肉",
+              "t_start": 94.027
+            }
+          ]
+        },
+        {
+          "text": "没",
+          "vocab_id": "hsk3-1-229",
+          "chars": [
+            {
+              "ch": "没",
+              "t_start": 94.193
+            }
+          ]
+        },
+        {
+          "text": "必要",
+          "vocab_id": "hsk3-3-039",
+          "chars": [
+            {
+              "ch": "必",
+              "t_start": 94.36
+            },
+            {
+              "ch": "要",
+              "t_start": 94.527
+            }
+          ]
+        },
+        {
+          "text": "复杂",
+          "vocab_id": "hsk3-3-207",
+          "chars": [
+            {
+              "ch": "复",
+              "t_start": 94.693
+            },
+            {
+              "ch": "杂",
+              "t_start": 94.86
+            }
+          ]
+        },
+        {
+          "text": "调味",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "调",
+              "t_start": 95.027
+            },
+            {
+              "ch": "味",
+              "t_start": 95.193
+            }
+          ],
+          "cedict": {
+            "pinyin": "tiáowèi",
+            "english": [
+              "seasoning",
+              "condiment",
+              "flavoring",
+              "dressing",
+              "essences"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 95.36,
+      "t_end": 96.6,
+      "tokens": [
+        {
+          "text": "配",
+          "vocab_id": "hsk3-3-526",
+          "chars": [
+            {
+              "ch": "配",
+              "t_start": 95.36
+            }
+          ]
+        },
+        {
+          "text": "盐",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "盐",
+              "t_start": 95.567
+            }
+          ],
+          "cedict": {
+            "pinyin": "yán",
+            "english": [
+              "salt",
+              "CL:粒[li4]"
+            ]
+          }
+        },
+        {
+          "text": "葱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "葱",
+              "t_start": 95.773
+            }
+          ],
+          "cedict": {
+            "pinyin": "cōng",
+            "english": [
+              "scallion",
+              "green onion"
+            ]
+          }
+        },
+        {
+          "text": "就",
+          "vocab_id": "hsk3-1-183",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 95.98
+            }
+          ]
+        },
+        {
+          "text": "很",
+          "vocab_id": "hsk3-1-144",
+          "chars": [
+            {
+              "ch": "很",
+              "t_start": 96.187
+            }
+          ]
+        },
+        {
+          "text": "搭",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "搭",
+              "t_start": 96.393
+            }
+          ],
+          "cedict": {
+            "pinyin": "dā",
+            "english": [
+              "to put up",
+              "to build (scaffolding)",
+              "to hang (clothes on a pole)",
+              "to connect",
+              "to join"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 96.6,
+      "t_end": 97.84,
+      "tokens": [
+        {
+          "text": "换成",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "换",
+              "t_start": 96.6
+            },
+            {
+              "ch": "成",
+              "t_start": 96.755
+            }
+          ],
+          "cedict": {
+            "pinyin": "huànchéng",
+            "english": [
+              "to exchange (sth) for (sth else)",
+              "to replace with",
+              "to convert into"
+            ]
+          }
+        },
+        {
+          "text": "鱼",
+          "vocab_id": "hsk3-2-682",
+          "chars": [
+            {
+              "ch": "鱼",
+              "t_start": 96.91
+            }
+          ]
+        },
+        {
+          "text": "柳",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "柳",
+              "t_start": 97.065
+            }
+          ],
+          "cedict": {
+            "pinyin": "Liǔ",
+            "english": [
+              "surname Liu"
+            ]
+          }
+        },
+        {
+          "text": "也",
+          "vocab_id": "hsk3-1-422",
+          "chars": [
+            {
+              "ch": "也",
+              "t_start": 97.22
+            }
+          ]
+        },
+        {
+          "text": "没",
+          "vocab_id": "hsk3-1-229",
+          "chars": [
+            {
+              "ch": "没",
+              "t_start": 97.375
+            }
+          ]
+        },
+        {
+          "text": "问题",
+          "vocab_id": "hsk3-2-571",
+          "chars": [
+            {
+              "ch": "问",
+              "t_start": 97.53
+            },
+            {
+              "ch": "题",
+              "t_start": 97.685
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 97.84,
+      "t_end": 100.04,
+      "tokens": [
+        {
+          "text": "用",
+          "vocab_id": "hsk3-1-437",
+          "chars": [
+            {
+              "ch": "用",
+              "t_start": 97.84
+            }
+          ]
+        },
+        {
+          "text": "盐",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "盐",
+              "t_start": 98.06
+            }
+          ],
+          "cedict": {
+            "pinyin": "yán",
+            "english": [
+              "salt",
+              "CL:粒[li4]"
+            ]
+          }
+        },
+        {
+          "text": "胡椒",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "胡",
+              "t_start": 98.28
+            },
+            {
+              "ch": "椒",
+              "t_start": 98.5
+            }
+          ],
+          "cedict": {
+            "pinyin": "hújiāo",
+            "english": [
+              "pepper"
+            ]
+          }
+        },
+        {
+          "text": "葱姜",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "葱",
+              "t_start": 98.72
+            },
+            {
+              "ch": "姜",
+              "t_start": 98.94
+            }
+          ]
+        },
+        {
+          "text": "黄酒",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "黄",
+              "t_start": 99.16
+            },
+            {
+              "ch": "酒",
+              "t_start": 99.38
+            }
+          ],
+          "cedict": {
+            "pinyin": "huángjiǔ",
+            "english": [
+              "\"yellow wine\" (mulled rice wine, usually served warm)"
+            ]
+          }
+        },
+        {
+          "text": "去腥",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "去",
+              "t_start": 99.6
+            },
+            {
+              "ch": "腥",
+              "t_start": 99.82
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 102.24,
+      "t_end": 102.96,
+      "tokens": [
+        {
+          "text": "煎",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "煎",
+              "t_start": 102.24
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiān",
+            "english": [
+              "to pan fry",
+              "to sauté"
+            ]
+          }
+        },
+        {
+          "text": "好",
+          "vocab_id": "hsk3-2-212",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 102.48
+            }
+          ]
+        },
+        {
+          "text": "后",
+          "vocab_id": "hsk3-1-145",
+          "chars": [
+            {
+              "ch": "后",
+              "t_start": 102.72
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 102.96,
+      "t_end": 105.4,
+      "tokens": [
+        {
+          "text": "盐",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "盐",
+              "t_start": 102.96
+            }
+          ],
+          "cedict": {
+            "pinyin": "yán",
+            "english": [
+              "salt",
+              "CL:粒[li4]"
+            ]
+          }
+        },
+        {
+          "text": "葱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "葱",
+              "t_start": 103.134
+            }
+          ],
+          "cedict": {
+            "pinyin": "cōng",
+            "english": [
+              "scallion",
+              "green onion"
+            ]
+          }
+        },
+        {
+          "text": "酱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "酱",
+              "t_start": 103.309
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiàng",
+            "english": [
+              "thick paste of fermented soybean",
+              "marinated in soy paste",
+              "paste",
+              "jam"
+            ]
+          }
+        },
+        {
+          "text": "单独",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "单",
+              "t_start": 103.483
+            },
+            {
+              "ch": "独",
+              "t_start": 103.657
+            }
+          ],
+          "cedict": {
+            "pinyin": "dāndú",
+            "english": [
+              "alone",
+              "by oneself",
+              "on one's own"
+            ]
+          }
+        },
+        {
+          "text": "稍微",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "稍",
+              "t_start": 103.831
+            },
+            {
+              "ch": "微",
+              "t_start": 104.006
+            }
+          ],
+          "cedict": {
+            "pinyin": "shāowēi",
+            "english": [
+              "a little bit"
+            ]
+          }
+        },
+        {
+          "text": "热",
+          "vocab_id": "hsk3-1-301",
+          "chars": [
+            {
+              "ch": "热",
+              "t_start": 104.18
+            }
+          ]
+        },
+        {
+          "text": "一",
+          "vocab_id": "hsk3-1-424",
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 104.354
+            }
+          ]
+        },
+        {
+          "text": "热",
+          "vocab_id": "hsk3-1-301",
+          "chars": [
+            {
+              "ch": "热",
+              "t_start": 104.529
+            }
+          ]
+        },
+        {
+          "text": "再",
+          "vocab_id": "hsk3-1-450",
+          "chars": [
+            {
+              "ch": "再",
+              "t_start": 104.703
+            }
+          ]
+        },
+        {
+          "text": "浇",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "浇",
+              "t_start": 104.877
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiāo",
+            "english": [
+              "to pour liquid",
+              "to irrigate (using waterwheel)",
+              "to water",
+              "to cast (molten metal)",
+              "to mold"
+            ]
+          }
+        },
+        {
+          "text": "上去",
+          "vocab_id": "hsk3-3-611",
+          "chars": [
+            {
+              "ch": "上",
+              "t_start": 105.051
+            },
+            {
+              "ch": "去",
+              "t_start": 105.226
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 109.52,
+      "t_end": 110.76,
+      "tokens": [
+        {
+          "text": "空气",
+          "vocab_id": "hsk3-2-325",
+          "chars": [
+            {
+              "ch": "空",
+              "t_start": 109.52
+            },
+            {
+              "ch": "气",
+              "t_start": 109.697
+            }
+          ]
+        },
+        {
+          "text": "炸锅",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "炸",
+              "t_start": 109.874
+            },
+            {
+              "ch": "锅",
+              "t_start": 110.051
+            }
+          ],
+          "cedict": {
+            "pinyin": "zháguō",
+            "english": [
+              "fryer"
+            ]
+          }
+        },
+        {
+          "text": "烤鸡",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "烤",
+              "t_start": 110.229
+            },
+            {
+              "ch": "鸡",
+              "t_start": 110.406
+            }
+          ],
+          "cedict": {
+            "pinyin": "kǎojī",
+            "english": [
+              "roast chicken"
+            ]
+          }
+        },
+        {
+          "text": "翅",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "翅",
+              "t_start": 110.583
+            }
+          ],
+          "cedict": {
+            "pinyin": "chì",
+            "english": [
+              "variant of 翅[chi4]"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 110.76,
+      "t_end": 112,
+      "tokens": [
+        {
+          "text": "也",
+          "vocab_id": "hsk3-1-422",
+          "chars": [
+            {
+              "ch": "也",
+              "t_start": 110.76
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 110.967
+            }
+          ]
+        },
+        {
+          "text": "同样",
+          "vocab_id": "hsk3-2-542",
+          "chars": [
+            {
+              "ch": "同",
+              "t_start": 111.173
+            },
+            {
+              "ch": "样",
+              "t_start": 111.38
+            }
+          ]
+        },
+        {
+          "text": "思路",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "思",
+              "t_start": 111.587
+            },
+            {
+              "ch": "路",
+              "t_start": 111.793
+            }
+          ],
+          "cedict": {
+            "pinyin": "sīlù",
+            "english": [
+              "line of thought; way of thinking"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 112,
+      "t_end": 113.68,
+      "tokens": [
+        {
+          "text": "牙签",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "牙",
+              "t_start": 112
+            },
+            {
+              "ch": "签",
+              "t_start": 112.21
+            }
+          ],
+          "cedict": {
+            "pinyin": "yáqiān",
+            "english": [
+              "toothpick"
+            ]
+          }
+        },
+        {
+          "text": "扎",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "扎",
+              "t_start": 112.42
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhā",
+            "english": [
+              "to prick",
+              "to run or stick (a needle etc) into",
+              "mug or jug used for serving beer (loanword from \"jar\")"
+            ]
+          }
+        },
+        {
+          "text": "孔",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "孔",
+              "t_start": 112.63
+            }
+          ],
+          "cedict": {
+            "pinyin": "Kǒng",
+            "english": [
+              "surname Kong"
+            ]
+          }
+        },
+        {
+          "text": "帮助",
+          "vocab_id": "hsk3-2-012",
+          "chars": [
+            {
+              "ch": "帮",
+              "t_start": 112.84
+            },
+            {
+              "ch": "助",
+              "t_start": 113.05
+            }
+          ]
+        },
+        {
+          "text": "入味",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "入",
+              "t_start": 113.26
+            },
+            {
+              "ch": "味",
+              "t_start": 113.47
+            }
+          ],
+          "cedict": {
+            "pinyin": "rùwèi",
+            "english": [
+              "tasty",
+              "to be absorbed in sth",
+              "interesting"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 113.68,
+      "t_end": 114.72,
+      "tokens": [
+        {
+          "text": "简单",
+          "vocab_id": "hsk3-3-338",
+          "chars": [
+            {
+              "ch": "简",
+              "t_start": 113.68
+            },
+            {
+              "ch": "单",
+              "t_start": 113.94
+            }
+          ]
+        },
+        {
+          "text": "腌制",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "腌",
+              "t_start": 114.2
+            },
+            {
+              "ch": "制",
+              "t_start": 114.46
+            }
+          ],
+          "cedict": {
+            "pinyin": "yānzhì",
+            "english": [
+              "marinated",
+              "to make by pickling, salting or curing"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 118.68,
+      "t_end": 120.52,
+      "tokens": [
+        {
+          "text": "烤",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "烤",
+              "t_start": 118.68
+            }
+          ],
+          "cedict": {
+            "pinyin": "kǎo",
+            "english": [
+              "to roast; to grill; to broil; to bake; to toast (bread)",
+              "to warm oneself by a fire"
+            ]
+          }
+        },
+        {
+          "text": "到",
+          "vocab_id": "hsk3-1-064",
+          "chars": [
+            {
+              "ch": "到",
+              "t_start": 118.864
+            }
+          ]
+        },
+        {
+          "text": "表面",
+          "vocab_id": "hsk3-3-046",
+          "chars": [
+            {
+              "ch": "表",
+              "t_start": 119.048
+            },
+            {
+              "ch": "面",
+              "t_start": 119.232
+            }
+          ]
+        },
+        {
+          "text": "焦",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "焦",
+              "t_start": 119.416
+            }
+          ],
+          "cedict": {
+            "pinyin": "Jiāo",
+            "english": [
+              "surname Jiao"
+            ]
+          }
+        },
+        {
+          "text": "香",
+          "vocab_id": "hsk3-3-784",
+          "chars": [
+            {
+              "ch": "香",
+              "t_start": 119.6
+            }
+          ]
+        },
+        {
+          "text": "后",
+          "vocab_id": "hsk3-1-145",
+          "chars": [
+            {
+              "ch": "后",
+              "t_start": 119.784
+            }
+          ]
+        },
+        {
+          "text": "再",
+          "vocab_id": "hsk3-1-450",
+          "chars": [
+            {
+              "ch": "再",
+              "t_start": 119.968
+            }
+          ]
+        },
+        {
+          "text": "加",
+          "vocab_id": "hsk3-2-253",
+          "chars": [
+            {
+              "ch": "加",
+              "t_start": 120.152
+            }
+          ]
+        },
+        {
+          "text": "酱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "酱",
+              "t_start": 120.336
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiàng",
+            "english": [
+              "thick paste of fermented soybean",
+              "marinated in soy paste",
+              "paste",
+              "jam"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 122.24,
+      "t_end": 123.88,
+      "tokens": [
+        {
+          "text": "最后",
+          "vocab_id": "hsk3-1-491",
+          "chars": [
+            {
+              "ch": "最",
+              "t_start": 122.24
+            },
+            {
+              "ch": "后",
+              "t_start": 122.389
+            }
+          ]
+        },
+        {
+          "text": "简单",
+          "vocab_id": "hsk3-3-338",
+          "chars": [
+            {
+              "ch": "简",
+              "t_start": 122.538
+            },
+            {
+              "ch": "单",
+              "t_start": 122.687
+            }
+          ]
+        },
+        {
+          "text": "热",
+          "vocab_id": "hsk3-1-301",
+          "chars": [
+            {
+              "ch": "热",
+              "t_start": 122.836
+            }
+          ]
+        },
+        {
+          "text": "两分钟",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "两",
+              "t_start": 122.985
+            },
+            {
+              "ch": "分",
+              "t_start": 123.135
+            },
+            {
+              "ch": "钟",
+              "t_start": 123.284
+            }
+          ]
+        },
+        {
+          "text": "就",
+          "vocab_id": "hsk3-1-183",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 123.433
+            }
+          ]
+        },
+        {
+          "text": "够",
+          "vocab_id": "hsk3-2-195",
+          "chars": [
+            {
+              "ch": "够",
+              "t_start": 123.582
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 123.731
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 125.96,
+      "t_end": 127.04,
+      "tokens": [
+        {
+          "text": "最后",
+          "vocab_id": "hsk3-1-491",
+          "chars": [
+            {
+              "ch": "最",
+              "t_start": 125.96
+            },
+            {
+              "ch": "后",
+              "t_start": 126.14
+            }
+          ]
+        },
+        {
+          "text": "来",
+          "vocab_id": "hsk3-1-202",
+          "chars": [
+            {
+              "ch": "来",
+              "t_start": 126.32
+            }
+          ]
+        },
+        {
+          "text": "点",
+          "vocab_id": "hsk3-1-075",
+          "chars": [
+            {
+              "ch": "点",
+              "t_start": 126.5
+            }
+          ]
+        },
+        {
+          "text": "素",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "素",
+              "t_start": 126.68
+            }
+          ],
+          "cedict": {
+            "pinyin": "sù",
+            "english": [
+              "raw silk",
+              "white",
+              "plain, unadorned",
+              "vegetarian (food)",
+              "essence"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 126.86
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 127.04,
+      "t_end": 128.44,
+      "tokens": [
+        {
+          "text": "青",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "青",
+              "t_start": 127.04
+            }
+          ],
+          "cedict": {
+            "pinyin": "Qīng",
+            "english": [
+              "short name for Qinghai 青海[Qing1 hai3]"
+            ]
+          }
+        },
+        {
+          "text": "苞",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "苞",
+              "t_start": 127.24
+            }
+          ],
+          "cedict": {
+            "pinyin": "bāo",
+            "english": [
+              "bud",
+              "flower calyx",
+              "luxuriant",
+              "profuse"
+            ]
+          }
+        },
+        {
+          "text": "菇",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "菇",
+              "t_start": 127.44
+            }
+          ],
+          "cedict": {
+            "pinyin": "gū",
+            "english": [
+              "(bound form) mushroom"
+            ]
+          }
+        },
+        {
+          "text": "划",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "划",
+              "t_start": 127.64
+            }
+          ],
+          "cedict": {
+            "pinyin": "huá",
+            "english": [
+              "to row",
+              "to paddle",
+              "profitable",
+              "worth (the effort)",
+              "it pays (to do sth)"
+            ]
+          }
+        },
+        {
+          "text": "点",
+          "vocab_id": "hsk3-1-075",
+          "chars": [
+            {
+              "ch": "点",
+              "t_start": 127.84
+            }
+          ]
+        },
+        {
+          "text": "花",
+          "vocab_id": "hsk3-2-230",
+          "chars": [
+            {
+              "ch": "花",
+              "t_start": 128.04
+            }
+          ]
+        },
+        {
+          "text": "刀",
+          "vocab_id": "hsk3-3-138",
+          "chars": [
+            {
+              "ch": "刀",
+              "t_start": 128.24
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 132.32,
+      "t_end": 133.48,
+      "tokens": [
+        {
+          "text": "空气",
+          "vocab_id": "hsk3-2-325",
+          "chars": [
+            {
+              "ch": "空",
+              "t_start": 132.32
+            },
+            {
+              "ch": "气",
+              "t_start": 132.513
+            }
+          ]
+        },
+        {
+          "text": "炸锅",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "炸",
+              "t_start": 132.707
+            },
+            {
+              "ch": "锅",
+              "t_start": 132.9
+            }
+          ],
+          "cedict": {
+            "pinyin": "zháguō",
+            "english": [
+              "fryer"
+            ]
+          }
+        },
+        {
+          "text": "烤",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "烤",
+              "t_start": 133.093
+            }
+          ],
+          "cedict": {
+            "pinyin": "kǎo",
+            "english": [
+              "to roast; to grill; to broil; to bake; to toast (bread)",
+              "to warm oneself by a fire"
+            ]
+          }
+        },
+        {
+          "text": "好",
+          "vocab_id": "hsk3-2-212",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 133.287
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 133.48,
+      "t_end": 134.64,
+      "tokens": [
+        {
+          "text": "盖",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "盖",
+              "t_start": 133.48
+            }
+          ],
+          "cedict": {
+            "pinyin": "Gě",
+            "english": [
+              "surname Ge"
+            ]
+          }
+        },
+        {
+          "text": "上",
+          "vocab_id": "hsk3-1-312",
+          "chars": [
+            {
+              "ch": "上",
+              "t_start": 133.646
+            }
+          ]
+        },
+        {
+          "text": "一勺",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 133.811
+            },
+            {
+              "ch": "勺",
+              "t_start": 133.977
+            }
+          ]
+        },
+        {
+          "text": "盐",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "盐",
+              "t_start": 134.143
+            }
+          ],
+          "cedict": {
+            "pinyin": "yán",
+            "english": [
+              "salt",
+              "CL:粒[li4]"
+            ]
+          }
+        },
+        {
+          "text": "葱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "葱",
+              "t_start": 134.309
+            }
+          ],
+          "cedict": {
+            "pinyin": "cōng",
+            "english": [
+              "scallion",
+              "green onion"
+            ]
+          }
+        },
+        {
+          "text": "酱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "酱",
+              "t_start": 134.474
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiàng",
+            "english": [
+              "thick paste of fermented soybean",
+              "marinated in soy paste",
+              "paste",
+              "jam"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 136.4,
+      "t_end": 137.12,
+      "tokens": [
+        {
+          "text": "做",
+          "vocab_id": "hsk3-1-497",
+          "chars": [
+            {
+              "ch": "做",
+              "t_start": 136.4
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 136.544
+            }
+          ]
+        },
+        {
+          "text": "这",
+          "vocab_id": "hsk3-1-461",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 136.688
+            }
+          ]
+        },
+        {
+          "text": "碗",
+          "vocab_id": "hsk3-2-557",
+          "chars": [
+            {
+              "ch": "碗",
+              "t_start": 136.832
+            }
+          ]
+        },
+        {
+          "text": "酱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "酱",
+              "t_start": 136.976
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiàng",
+            "english": [
+              "thick paste of fermented soybean",
+              "marinated in soy paste",
+              "paste",
+              "jam"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 137.12,
+      "t_end": 138.56,
+      "tokens": [
+        {
+          "text": "连",
+          "vocab_id": "hsk3-3-443",
+          "chars": [
+            {
+              "ch": "连",
+              "t_start": 137.12
+            }
+          ]
+        },
+        {
+          "text": "蔬菜",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "蔬",
+              "t_start": 137.264
+            },
+            {
+              "ch": "菜",
+              "t_start": 137.408
+            }
+          ],
+          "cedict": {
+            "pinyin": "shūcài",
+            "english": [
+              "vegetables"
+            ]
+          }
+        },
+        {
+          "text": "都",
+          "vocab_id": "hsk3-1-088",
+          "chars": [
+            {
+              "ch": "都",
+              "t_start": 137.552
+            }
+          ]
+        },
+        {
+          "text": "能",
+          "vocab_id": "hsk3-1-267",
+          "chars": [
+            {
+              "ch": "能",
+              "t_start": 137.696
+            }
+          ]
+        },
+        {
+          "text": "一起",
+          "vocab_id": "hsk3-1-435",
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 137.84
+            },
+            {
+              "ch": "起",
+              "t_start": 137.984
+            }
+          ]
+        },
+        {
+          "text": "安排",
+          "vocab_id": "hsk3-3-002",
+          "chars": [
+            {
+              "ch": "安",
+              "t_start": 138.128
+            },
+            {
+              "ch": "排",
+              "t_start": 138.272
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 138.416
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 144.12,
+      "t_end": 145.72,
+      "tokens": [
+        {
+          "text": "今天",
+          "vocab_id": "hsk3-1-178",
+          "chars": [
+            {
+              "ch": "今",
+              "t_start": 144.12
+            },
+            {
+              "ch": "天",
+              "t_start": 144.28
+            }
+          ]
+        },
+        {
+          "text": "试",
+          "vocab_id": "hsk3-1-333",
+          "chars": [
+            {
+              "ch": "试",
+              "t_start": 144.44
+            }
+          ]
+        },
+        {
+          "text": "下来",
+          "vocab_id": "hsk3-3-766",
+          "chars": [
+            {
+              "ch": "下",
+              "t_start": 144.6
+            },
+            {
+              "ch": "来",
+              "t_start": 144.76
+            }
+          ]
+        },
+        {
+          "text": "这个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 144.92
+            },
+            {
+              "ch": "个",
+              "t_start": 145.08
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhège",
+            "english": [
+              "(pronoun) this",
+              "(adjective) this"
+            ]
+          }
+        },
+        {
+          "text": "盐",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "盐",
+              "t_start": 145.24
+            }
+          ],
+          "cedict": {
+            "pinyin": "yán",
+            "english": [
+              "salt",
+              "CL:粒[li4]"
+            ]
+          }
+        },
+        {
+          "text": "葱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "葱",
+              "t_start": 145.4
+            }
+          ],
+          "cedict": {
+            "pinyin": "cōng",
+            "english": [
+              "scallion",
+              "green onion"
+            ]
+          }
+        },
+        {
+          "text": "酱",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "酱",
+              "t_start": 145.56
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiàng",
+            "english": [
+              "thick paste of fermented soybean",
+              "marinated in soy paste",
+              "paste",
+              "jam"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 145.72,
+      "t_end": 146.84,
+      "tokens": [
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 145.72
+            }
+          ]
+        },
+        {
+          "text": "真的",
+          "vocab_id": "hsk3-1-468",
+          "chars": [
+            {
+              "ch": "真",
+              "t_start": 145.88
+            },
+            {
+              "ch": "的",
+              "t_start": 146.04
+            }
+          ]
+        },
+        {
+          "text": "好",
+          "vocab_id": "hsk3-2-212",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 146.2
+            }
+          ]
+        },
+        {
+          "text": "万能",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "万",
+              "t_start": 146.36
+            },
+            {
+              "ch": "能",
+              "t_start": 146.52
+            }
+          ],
+          "cedict": {
+            "pinyin": "wànnéng",
+            "english": [
+              "omnipotent",
+              "all-purpose",
+              "universal"
+            ]
+          }
+        },
+        {
+          "text": "啊",
+          "vocab_id": "hsk3-2-001",
+          "chars": [
+            {
+              "ch": "啊",
+              "t_start": 146.68
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 146.84,
+      "t_end": 149.16,
+      "tokens": [
+        {
+          "text": "不论是",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "不",
+              "t_start": 146.84
+            },
+            {
+              "ch": "论",
+              "t_start": 147.051
+            },
+            {
+              "ch": "是",
+              "t_start": 147.262
+            }
+          ]
+        },
+        {
+          "text": "油香",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "油",
+              "t_start": 147.473
+            },
+            {
+              "ch": "香",
+              "t_start": 147.684
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 147.895
+            }
+          ]
+        },
+        {
+          "text": "松柏",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "松",
+              "t_start": 148.105
+            },
+            {
+              "ch": "柏",
+              "t_start": 148.316
+            }
+          ],
+          "cedict": {
+            "pinyin": "sōngbǎi",
+            "english": [
+              "pine and cypress",
+              "fig. chaste and undefiled",
+              "fig. tomb"
+            ]
+          }
+        },
+        {
+          "text": "肉",
+          "vocab_id": "hsk3-1-307",
+          "chars": [
+            {
+              "ch": "肉",
+              "t_start": 148.527
+            }
+          ]
+        },
+        {
+          "text": "和",
+          "vocab_id": "hsk3-1-143",
+          "chars": [
+            {
+              "ch": "和",
+              "t_start": 148.738
+            }
+          ]
+        },
+        {
+          "text": "牛",
+          "vocab_id": "hsk3-3-511",
+          "chars": [
+            {
+              "ch": "牛",
+              "t_start": 148.949
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 149.16,
+      "t_end": 150.48,
+      "tokens": [
+        {
+          "text": "包括",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "包",
+              "t_start": 149.16
+            },
+            {
+              "ch": "括",
+              "t_start": 149.349
+            }
+          ],
+          "cedict": {
+            "pinyin": "bāokuò",
+            "english": [
+              "to comprise",
+              "to include",
+              "to involve",
+              "to incorporate",
+              "to consist of"
+            ]
+          }
+        },
+        {
+          "text": "清淡",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "清",
+              "t_start": 149.537
+            },
+            {
+              "ch": "淡",
+              "t_start": 149.726
+            }
+          ],
+          "cedict": {
+            "pinyin": "qīngdàn",
+            "english": [
+              "light (of food, not greasy or strongly flavored)",
+              "insipid",
+              "slack (sales)"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 149.914
+            }
+          ]
+        },
+        {
+          "text": "鲈鱼",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "鲈",
+              "t_start": 150.103
+            },
+            {
+              "ch": "鱼",
+              "t_start": 150.291
+            }
+          ],
+          "cedict": {
+            "pinyin": "lúyú",
+            "english": [
+              "bass",
+              "perch"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 150.48,
+      "t_end": 152.32,
+      "tokens": [
+        {
+          "text": "甚至",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "甚",
+              "t_start": 150.48
+            },
+            {
+              "ch": "至",
+              "t_start": 150.684
+            }
+          ],
+          "cedict": {
+            "pinyin": "shènzhì",
+            "english": [
+              "even; so much so that"
+            ]
+          }
+        },
+        {
+          "text": "青",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "青",
+              "t_start": 150.889
+            }
+          ],
+          "cedict": {
+            "pinyin": "Qīng",
+            "english": [
+              "short name for Qinghai 青海[Qing1 hai3]"
+            ]
+          }
+        },
+        {
+          "text": "苞",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "苞",
+              "t_start": 151.093
+            }
+          ],
+          "cedict": {
+            "pinyin": "bāo",
+            "english": [
+              "bud",
+              "flower calyx",
+              "luxuriant",
+              "profuse"
+            ]
+          }
+        },
+        {
+          "text": "菇",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "菇",
+              "t_start": 151.298
+            }
+          ],
+          "cedict": {
+            "pinyin": "gū",
+            "english": [
+              "(bound form) mushroom"
+            ]
+          }
+        },
+        {
+          "text": "这种",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 151.502
+            },
+            {
+              "ch": "种",
+              "t_start": 151.707
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhèzhǒng",
+            "english": [
+              "this kind of"
+            ]
+          }
+        },
+        {
+          "text": "素菜",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "素",
+              "t_start": 151.911
+            },
+            {
+              "ch": "菜",
+              "t_start": 152.116
+            }
+          ],
+          "cedict": {
+            "pinyin": "sùcài",
+            "english": [
+              "vegetable dish"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 152.32,
+      "t_end": 153.68,
+      "tokens": [
+        {
+          "text": "它",
+          "vocab_id": "hsk3-2-509",
+          "chars": [
+            {
+              "ch": "它",
+              "t_start": 152.32
+            }
+          ]
+        },
+        {
+          "text": "搭配",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "搭",
+              "t_start": 152.471
+            },
+            {
+              "ch": "配",
+              "t_start": 152.622
+            }
+          ],
+          "cedict": {
+            "pinyin": "dāpèi",
+            "english": [
+              "to pair up",
+              "to match",
+              "to arrange in pairs",
+              "to add sth into a group"
+            ]
+          }
+        },
+        {
+          "text": "起来",
+          "vocab_id": "hsk3-1-286",
+          "chars": [
+            {
+              "ch": "起",
+              "t_start": 152.773
+            },
+            {
+              "ch": "来",
+              "t_start": 152.924
+            }
+          ]
+        },
+        {
+          "text": "都",
+          "vocab_id": "hsk3-1-088",
+          "chars": [
+            {
+              "ch": "都",
+              "t_start": 153.076
+            }
+          ]
+        },
+        {
+          "text": "很",
+          "vocab_id": "hsk3-1-144",
+          "chars": [
+            {
+              "ch": "很",
+              "t_start": 153.227
+            }
+          ]
+        },
+        {
+          "text": "好吃",
+          "vocab_id": "hsk3-1-137",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 153.378
+            },
+            {
+              "ch": "吃",
+              "t_start": 153.529
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 153.68,
+      "t_end": 155.32,
+      "tokens": [
+        {
+          "text": "名副其实",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "名",
+              "t_start": 153.68
+            },
+            {
+              "ch": "副",
+              "t_start": 153.862
+            },
+            {
+              "ch": "其",
+              "t_start": 154.044
+            },
+            {
+              "ch": "实",
+              "t_start": 154.227
+            }
+          ],
+          "cedict": {
+            "pinyin": "míngfùqíshí",
+            "english": [
+              "not just in name only, but also in reality (idiom)",
+              "aptly named",
+              "worthy of the name"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 154.409
+            }
+          ]
+        },
+        {
+          "text": "万能",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "万",
+              "t_start": 154.591
+            },
+            {
+              "ch": "能",
+              "t_start": 154.773
+            }
+          ],
+          "cedict": {
+            "pinyin": "wànnéng",
+            "english": [
+              "omnipotent",
+              "all-purpose",
+              "universal"
+            ]
+          }
+        },
+        {
+          "text": "酱料",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "酱",
+              "t_start": 154.956
+            },
+            {
+              "ch": "料",
+              "t_start": 155.138
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiàngliào",
+            "english": [
+              "sauce"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 155.32,
+      "t_end": 156.4,
+      "tokens": [
+        {
+          "text": "点",
+          "vocab_id": "hsk3-1-075",
+          "chars": [
+            {
+              "ch": "点",
+              "t_start": 155.32
+            }
+          ]
+        },
+        {
+          "text": "赞",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "赞",
+              "t_start": 155.44
+            }
+          ],
+          "cedict": {
+            "pinyin": "zàn",
+            "english": [
+              "variant of 讚|赞[zan4]"
+            ]
+          }
+        },
+        {
+          "text": "收",
+          "vocab_id": "hsk3-2-488",
+          "chars": [
+            {
+              "ch": "收",
+              "t_start": 155.56
+            }
+          ]
+        },
+        {
+          "text": "房",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "房",
+              "t_start": 155.68
+            }
+          ],
+          "cedict": {
+            "pinyin": "Fáng",
+            "english": [
+              "surname Fang"
+            ]
+          }
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 155.8
+            }
+          ]
+        },
+        {
+          "text": "试试看",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "试",
+              "t_start": 155.92
+            },
+            {
+              "ch": "试",
+              "t_start": 156.04
+            },
+            {
+              "ch": "看",
+              "t_start": 156.16
+            }
+          ],
+          "cedict": {
+            "pinyin": "shìshìkàn",
+            "english": [
+              "to give it a try"
+            ]
+          }
+        },
+        {
+          "text": "吧",
+          "vocab_id": "hsk3-1-005",
+          "chars": [
+            {
+              "ch": "吧",
+              "t_start": 156.28
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
