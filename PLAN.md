@@ -6,7 +6,7 @@ experience than Anki for one user who already knows ~700 words.
 ## Scope
 
 ### MVP — Phase 1: Flashcards
-- Password gate (client-side hash compare; cosmetic only).
+- Site itself is public (no login gate).
 - Vocab pool: HSK 3.0 levels 1–3 (~978 words), seeded from
   [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary).
 - Flashcard review with full SM-2 spaced repetition (fall back to
@@ -145,11 +145,26 @@ id | starred | status | ease | interval_days | reps | due | last_reviewed | revi
 
 ### Auth
 
-- Site login: SHA-256 hash of password committed to
-  `src/config/password.ts`. Client-side compare. Cosmetic.
-- Apps Script: shared token in `X-Site-Token` header. Different from
-  the login password so the public JS bundle doesn't leak a password
-  that could be reused elsewhere.
+No site-level login. Reads of enrichment and progress via Apps Script
+are also public. The only secret is the **write password**:
+
+- SHA-256 hash of the chosen password is stored in Apps Script script
+  properties — **not** committed to the repo or shipped in the bundle.
+- Clients send the raw password over HTTPS in `X-Write-Password`.
+  Apps Script hashes incoming and constant-time compares.
+- The browser prompts once per device. On the first successful write,
+  the raw password is persisted to `localStorage` under
+  `write_password_v1`. Subsequent writes are silent.
+- On a 401, the client clears the cached password and re-prompts
+  (handles password rotation).
+- Apps Script rate-limits failed writes: 5 failures from one IP prefix
+  in 15 minutes trigger a 15-minute lockout (429).
+
+Protection relies on password entropy; use at least 12 random
+characters (or ≥4 random dictionary words, e.g. diceware). Attackers
+can only brute-force by making real POST requests, which the rate
+limit throttles to ~20 attempts/hour — against a ≥60-bit password,
+infeasible.
 
 ## Content generation pipeline (batched)
 
@@ -176,7 +191,8 @@ Owner can pause indefinitely between batches without losing work.
 ## Feasibility and open risks
 
 - **GitHub Pages + public repo:** required for free Pages hosting.
-  Password hash is public. Acknowledged; the gate is cosmetic.
+  No site secrets are stored in the bundle (the write-password hash
+  lives in Apps Script, not the repo).
 - **Apps Script quotas:** 6-min execution limit and ~20k URL fetches/
   day for consumer accounts. For one user these are not a concern.
 - **SM-2:** ~50 lines of code; well-documented algorithm. Simple
