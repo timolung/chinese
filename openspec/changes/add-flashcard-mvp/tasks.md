@@ -69,10 +69,19 @@
       for not-yet-enriched cards
 
 ## 7. library
-- [ ] 7.1 `/library` virtualized table of all words
-- [ ] 7.2 Filters: HSK level, section, starred, status
-- [ ] 7.3 `/word/:id` detail view
-- [ ] 7.4 Star toggle + "mark learned" button
+- [ ] 7.1 `/library` paginated list (page size ~50; prev/next + page
+      jumper). Virtualization optional if pagination is in place.
+- [ ] 7.2 Filters are **combinable (AND)** across all facets:
+      - HSK level (1 / 2 / 3, multi-select)
+      - section (one or more theme tags)
+      - status (new / learning / learned, multi-select)
+      - starred (yes / no / any)
+      Example: tag "time" + HSK 1 shows only HSK 1 words tagged time.
+      Filter state persists in the URL hash so links are shareable.
+- [ ] 7.3 Result count + "clear filters" button visible at all times.
+- [ ] 7.4 `/word/:id` detail view (done in review-UI cut; keep).
+- [ ] 7.5 Star toggle + "mark learned" button on both list rows and
+      the word detail page.
 
 ## 8. Ship
 - [ ] 8.1 Deploy site to `https://timolung.github.io/chinese/`
