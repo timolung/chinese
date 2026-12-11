@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import feedData from "../../data/feed.json";
 import { FeedItem, type FeedEntry } from "../feed/FeedItem.tsx";
 import { useAudioPref } from "../feed/useAudioPref.ts";
@@ -17,28 +17,29 @@ export function Feed() {
   const restoredRef = useRef(false);
   const wrappingRef = useRef(false);
 
-  // Scroll to saved position after first render (before painting so
-  // user doesn't see the jump).
-  useEffect(() => {
+  // Scroll to saved position *before* paint, so the intersection
+  // observer never sees entry 0 as "the active one" and thereby never
+  // clobbers the stored index. useLayoutEffect runs synchronously
+  // after the DOM is updated but before the browser paints.
+  useLayoutEffect(() => {
     if (restoredRef.current) return;
-    if (entries.length === 0) return;
-    if (initialIdx === 0) {
+    if (entries.length === 0) {
       restoredRef.current = true;
       return;
     }
-    const el = containerRef.current;
-    if (!el) return;
-    const target = el.querySelector<HTMLElement>(
-      `[data-feed-idx="${initialIdx}"]`,
-    );
-    if (target) {
-      try {
-        target.scrollIntoView({ block: "start", behavior: "auto" });
-      } catch {
-        // scrollIntoView unsupported — accept default position
+    if (initialIdx > 0) {
+      const el = containerRef.current;
+      const target = el?.querySelector<HTMLElement>(
+        `[data-feed-idx="${initialIdx}"]`,
+      );
+      if (target) {
+        try {
+          target.scrollIntoView({ block: "start", behavior: "auto" });
+        } catch {
+          // scrollIntoView unsupported — accept default position
+        }
       }
     }
-    setActiveIdx(initialIdx);
     restoredRef.current = true;
   }, [initialIdx]);
 
@@ -59,7 +60,12 @@ export function Feed() {
           const idx = rawIdx ? parseInt(rawIdx, 10) : 0;
           if (!Number.isFinite(idx)) continue;
           setActiveIdx(idx);
-          if (!wrappingRef.current) savePosition(idx);
+          // Don't save during the initial restore scroll or the
+          // wrap-to-top scroll — both would overwrite the intended
+          // target index with intermediate values.
+          if (restoredRef.current && !wrappingRef.current) {
+            savePosition(idx);
+          }
         }
       },
       { root: el, threshold: [0.5] },

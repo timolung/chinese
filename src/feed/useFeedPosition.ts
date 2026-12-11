@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 // Persists the owner's current feed scroll position so leaving and
 // coming back resumes where they stopped. If the feed's id list
@@ -32,7 +32,8 @@ function safeRead(): Stored | null {
     return {
       ids_hash: parsed.ids_hash,
       idx: Math.floor(parsed.idx),
-      updated_at: typeof parsed.updated_at === "string" ? parsed.updated_at : "",
+      updated_at:
+        typeof parsed.updated_at === "string" ? parsed.updated_at : "",
     };
   } catch {
     return null;
@@ -62,35 +63,24 @@ function hashIds(ids: readonly string[]): string {
   return `${ids.length}:${ids.join(",")}`;
 }
 
+function computeInitial(ids: readonly string[], idsHash: string): number {
+  if (ids.length === 0) return 0;
+  const stored = safeRead();
+  if (!stored || stored.ids_hash !== idsHash) {
+    if (stored) safeClear();
+    return 0;
+  }
+  return Math.min(Math.max(0, stored.idx), ids.length - 1);
+}
+
 export function useFeedPosition(ids: readonly string[]): {
   initialIdx: number;
   savePosition: (idx: number) => void;
 } {
   const idsHash = useMemo(() => hashIds(ids), [ids]);
-  const didResolveRef = useRef(false);
-  const [initialIdx, setInitialIdx] = useState(0);
-
-  useEffect(() => {
-    if (didResolveRef.current) return;
-    didResolveRef.current = true;
-
-    if (ids.length === 0) {
-      setInitialIdx(0);
-      return;
-    }
-
-    const stored = safeRead();
-    if (!stored || stored.ids_hash !== idsHash) {
-      // Feed was reseeded or no prior state. Reset.
-      if (stored) safeClear();
-      setInitialIdx(0);
-      return;
-    }
-
-    // Clamp to current bounds in case something odd happened.
-    const clamped = Math.min(Math.max(0, stored.idx), ids.length - 1);
-    setInitialIdx(clamped);
-  }, [idsHash, ids.length]);
+  // Lazy useState initializer runs synchronously on first render, so
+  // the value is correct before the IntersectionObserver can clobber it.
+  const [initialIdx] = useState<number>(() => computeInitial(ids, idsHash));
 
   const savePosition = useCallback(
     (idx: number) => {
