@@ -48,15 +48,45 @@ export function ReviewSession() {
     session.advance();
   }
 
+  const progress = queue.length > 0 ? ((index + 1) / queue.length) * 100 : 0;
+  const correctRate =
+    session.reviewed > 0
+      ? Math.round((session.correct / session.reviewed) * 100)
+      : null;
+
+  function exit() {
+    if (session.reviewed === 0 || confirm("End this session?")) {
+      void flushProgressNow();
+      session.reset();
+      navigate("/review");
+    }
+  }
+
   return (
     <div className="flex min-h-[70vh] flex-col">
-      <div className="mb-4 flex items-center justify-between text-xs text-neutral-500">
-        <span>
-          {index + 1} / {queue.length}
-        </span>
-        <span>
-          HSK {card.hsk_level} · {card.section ?? "—"}
-        </span>
+      <div className="mb-3 space-y-2">
+        <div className="flex items-center justify-between gap-3 text-xs text-neutral-400">
+          <button
+            onClick={exit}
+            className="rounded px-2 py-1 text-neutral-400 hover:bg-neutral-800 hover:text-neutral-200"
+            aria-label="Exit session"
+          >
+            ← Exit
+          </button>
+          <span>
+            {index + 1} / {queue.length}
+            {correctRate !== null ? ` · ${correctRate}% correct` : ""}
+          </span>
+          <span>
+            HSK {card.hsk_level} · {card.section ?? "—"}
+          </span>
+        </div>
+        <div className="h-1 w-full overflow-hidden rounded-full bg-neutral-900">
+          <div
+            className="h-full bg-emerald-500 transition-[width] duration-200"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
       </div>
 
       <div
