@@ -1,40 +1,109 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import feedData from "../../data/feed.json";
 import { FeedItem, type FeedEntry } from "../feed/FeedItem.tsx";
 import { useAudioPref } from "../feed/useAudioPref.ts";
+import { useFeedPosition } from "../feed/useFeedPosition.ts";
 import { SpeedButton } from "../video/SpeedButton.tsx";
 
 const entries = feedData as FeedEntry[];
 
 export function Feed() {
-  const [activeIdx, setActiveIdx] = useState(0);
+  const ids = useMemo(() => entries.map((e) => e.id), []);
+  const { initialIdx, savePosition } = useFeedPosition(ids);
+  const [activeIdx, setActiveIdx] = useState(initialIdx);
   const [muted, setMuted, interacted] = useAudioPref();
   const [showUnmutePrompt, setShowUnmutePrompt] = useState(!interacted);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const restoredRef = useRef(false);
+  const wrappingRef = useRef(false);
 
+  // Scroll to saved position after first render (before painting so
+  // user doesn't see the jump).
+  useEffect(() => {
+    if (restoredRef.current) return;
+    if (entries.length === 0) return;
+    if (initialIdx === 0) {
+      restoredRef.current = true;
+      return;
+    }
+    const el = containerRef.current;
+    if (!el) return;
+    const target = el.querySelector<HTMLElement>(
+      `[data-feed-idx="${initialIdx}"]`,
+    );
+    if (target) {
+      try {
+        target.scrollIntoView({ block: "start", behavior: "auto" });
+      } catch {
+        // scrollIntoView unsupported — accept default position
+      }
+    }
+    setActiveIdx(initialIdx);
+    restoredRef.current = true;
+  }, [initialIdx]);
+
+  // Observe which entry is in the viewport.
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
-    const items = Array.from(el.querySelectorAll<HTMLElement>("[data-feed-idx]"));
+    const items = Array.from(
+      el.querySelectorAll<HTMLElement>("[data-feed-idx]"),
+    );
     if (items.length === 0) return;
 
     const obs = new IntersectionObserver(
-      (entriesSeen) => {
-        for (const e of entriesSeen) {
-          if (e.isIntersecting && e.intersectionRatio >= 0.5) {
-            const idx = parseInt(
-              (e.target as HTMLElement).dataset.feedIdx ?? "0",
-              10,
-            );
-            setActiveIdx(idx);
-          }
+      (observed) => {
+        for (const o of observed) {
+          if (!o.isIntersecting || o.intersectionRatio < 0.5) continue;
+          const rawIdx = (o.target as HTMLElement).dataset.feedIdx;
+          const idx = rawIdx ? parseInt(rawIdx, 10) : 0;
+          if (!Number.isFinite(idx)) continue;
+          setActiveIdx(idx);
+          if (!wrappingRef.current) savePosition(idx);
         }
       },
       { root: el, threshold: [0.5] },
     );
     for (const i of items) obs.observe(i);
     return () => obs.disconnect();
-  }, []);
+  }, [savePosition]);
+
+  // Cycle: when the "end sentinel" enters the viewport, smooth-scroll
+  // back to the first entry. Debounced via wrappingRef so one trigger
+  // doesn't retrigger during the return scroll.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const sentinel = el.querySelector<HTMLElement>("[data-feed-end]");
+    if (!sentinel) return;
+
+    const obs = new IntersectionObserver(
+      (observed) => {
+        for (const o of observed) {
+          if (!o.isIntersecting || o.intersectionRatio < 0.5) continue;
+          if (wrappingRef.current) return;
+          wrappingRef.current = true;
+          const first = el.querySelector<HTMLElement>('[data-feed-idx="0"]');
+          if (first) {
+            try {
+              first.scrollIntoView({ block: "start", behavior: "smooth" });
+            } catch {
+              el.scrollTop = 0;
+            }
+          }
+          setActiveIdx(0);
+          savePosition(0);
+          // Release the lock after the scroll settles.
+          window.setTimeout(() => {
+            wrappingRef.current = false;
+          }, 800);
+        }
+      },
+      { root: el, threshold: [0.5] },
+    );
+    obs.observe(sentinel);
+    return () => obs.disconnect();
+  }, [savePosition]);
 
   if (entries.length === 0) {
     return (
@@ -70,9 +139,16 @@ export function Feed() {
             />
           </div>
         ))}
+        {/* End-of-feed sentinel: entering this snaps back to first */}
+        <div
+          data-feed-end
+          className="flex h-dvh snap-start items-center justify-center bg-neutral-950 text-sm text-neutral-500"
+        >
+          Back to the top…
+        </div>
       </div>
 
-      {/* Persistent mute + speed controls */}
+      {/* Persistent mute + speed */}
       <div className="fixed bottom-4 right-4 z-30 flex items-center gap-2">
         <SpeedButton />
         <button
@@ -82,6 +158,11 @@ export function Feed() {
         >
           {muted ? "🔇" : "🔊"}
         </button>
+      </div>
+
+      {/* Position indicator (fixed top-right) */}
+      <div className="fixed right-4 top-16 z-30 rounded-full border border-neutral-700 bg-neutral-900/80 px-3 py-1 text-xs tabular-nums text-neutral-300 backdrop-blur">
+        {activeIdx + 1} / {entries.length}
       </div>
 
       {/* First-visit unmute overlay */}
