@@ -112,6 +112,24 @@ export function Home() {
             Browse, filter, batch-mark known
           </div>
         </Link>
+        <Link
+          to="/video"
+          className="rounded-lg border border-neutral-800 bg-neutral-900 p-4 transition hover:border-neutral-700"
+        >
+          <div className="font-medium">Watch</div>
+          <div className="mt-0.5 text-sm text-neutral-400">
+            Curated library, tap-to-lookup
+          </div>
+        </Link>
+        <Link
+          to="/feed"
+          className="rounded-lg border border-neutral-800 bg-neutral-900 p-4 transition hover:border-neutral-700"
+        >
+          <div className="font-medium">Feed</div>
+          <div className="mt-0.5 text-sm text-neutral-400">
+            Fresh Chinese shorts, auto-curated daily
+          </div>
+        </Link>
       </section>
     </div>
   );

@@ -5,6 +5,9 @@ import { Review } from "./routes/Review.tsx";
 import { ReviewSession } from "./routes/ReviewSession.tsx";
 import { Library } from "./routes/Library.tsx";
 import { WordDetail } from "./routes/WordDetail.tsx";
+import { Video } from "./routes/Video.tsx";
+import { VideoPlayer } from "./routes/VideoPlayer.tsx";
+import { Feed } from "./routes/Feed.tsx";
 import { WriteProvider } from "./data/WriteProvider.tsx";
 
 export function App() {
@@ -18,6 +21,9 @@ export function App() {
             <Route path="/review/session" element={<ReviewSession />} />
             <Route path="/library" element={<Library />} />
             <Route path="/word/:id" element={<WordDetail />} />
+            <Route path="/video" element={<Video />} />
+            <Route path="/video/:id" element={<VideoPlayer />} />
+            <Route path="/feed" element={<Feed />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>

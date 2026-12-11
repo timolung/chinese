@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://timolung.github.io/chinese/data/captions.schema.json",
+  "title": "Video captions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["video_id", "source", "cues"],
+  "properties": {
+    "video_id": { "type": "string", "minLength": 1 },
+    "source": {
+      "type": "string",
+      "enum": ["whisper-local", "youtube-cc", "manual"]
+    },
+    "cues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["t_start", "t_end", "tokens"],
+        "properties": {
+          "t_start": { "type": "number", "minimum": 0 },
+          "t_end": { "type": "number", "minimum": 0 },
+          "tokens": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["text", "vocab_id", "chars"],
+              "properties": {
+                "text": { "type": "string", "minLength": 1 },
+                "vocab_id": { "type": ["string", "null"] },
+                "chars": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["ch", "t_start"],
+                    "properties": {
+                      "ch": { "type": "string", "minLength": 1 },
+                      "t_start": { "type": "number", "minimum": 0 }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

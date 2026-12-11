@@ -1,0 +1,503 @@
+{
+  "video_id": "yt-sZjxGfSTSoQ",
+  "source": "whisper-local",
+  "cues": [
+    {
+      "t_start": 0,
+      "t_end": 2,
+      "tokens": [
+        {
+          "text": "大家",
+          "vocab_id": "hsk3-2-093",
+          "chars": [
+            {
+              "ch": "大",
+              "t_start": 0
+            },
+            {
+              "ch": "家",
+              "t_start": 0.25
+            }
+          ]
+        },
+        {
+          "text": "都",
+          "vocab_id": "hsk3-1-088",
+          "chars": [
+            {
+              "ch": "都",
+              "t_start": 0.5
+            }
+          ]
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 0.75
+            }
+          ]
+        },
+        {
+          "text": "看",
+          "vocab_id": "hsk3-1-189",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 1
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 1.25
+            }
+          ]
+        },
+        {
+          "text": "吗",
+          "vocab_id": "hsk3-1-224",
+          "chars": [
+            {
+              "ch": "吗",
+              "t_start": 1.5
+            }
+          ]
+        },
+        {
+          "text": "?",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "?",
+              "t_start": 1.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 5,
+      "t_end": 7,
+      "tokens": [
+        {
+          "text": "煎饼",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "煎",
+              "t_start": 5
+            },
+            {
+              "ch": "饼",
+              "t_start": 5.167
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiānbǐng",
+            "english": [
+              "jianbing, a savory Chinese crêpe",
+              "pancake",
+              "CL:張|张[zhang1]"
+            ]
+          }
+        },
+        {
+          "text": "要",
+          "vocab_id": "hsk3-1-420",
+          "chars": [
+            {
+              "ch": "要",
+              "t_start": 5.333
+            }
+          ]
+        },
+        {
+          "text": "做",
+          "vocab_id": "hsk3-1-497",
+          "chars": [
+            {
+              "ch": "做",
+              "t_start": 5.5
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 5.667
+            }
+          ]
+        },
+        {
+          "text": "好吃",
+          "vocab_id": "hsk3-1-137",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 5.833
+            },
+            {
+              "ch": "吃",
+              "t_start": 6
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 6.167
+            }
+          ]
+        },
+        {
+          "text": "秘密",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "秘",
+              "t_start": 6.333
+            },
+            {
+              "ch": "密",
+              "t_start": 6.5
+            }
+          ],
+          "cedict": {
+            "pinyin": "mìmì",
+            "english": [
+              "secret; private; confidential; clandestine",
+              "a secret"
+            ]
+          }
+        },
+        {
+          "text": "就是",
+          "vocab_id": "hsk3-3-390",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 6.667
+            },
+            {
+              "ch": "是",
+              "t_start": 6.833
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 7,
+      "t_end": 9,
+      "tokens": [
+        {
+          "text": "一定",
+          "vocab_id": "hsk3-2-640",
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 7
+            },
+            {
+              "ch": "定",
+              "t_start": 7.182
+            }
+          ]
+        },
+        {
+          "text": "要",
+          "vocab_id": "hsk3-1-420",
+          "chars": [
+            {
+              "ch": "要",
+              "t_start": 7.364
+            }
+          ]
+        },
+        {
+          "text": "把",
+          "vocab_id": "hsk3-3-006",
+          "chars": [
+            {
+              "ch": "把",
+              "t_start": 7.545
+            }
+          ]
+        },
+        {
+          "text": "它们",
+          "vocab_id": "hsk3-2-510",
+          "chars": [
+            {
+              "ch": "它",
+              "t_start": 7.727
+            },
+            {
+              "ch": "们",
+              "t_start": 7.909
+            }
+          ]
+        },
+        {
+          "text": "翻",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "翻",
+              "t_start": 8.091
+            }
+          ],
+          "cedict": {
+            "pinyin": "fān",
+            "english": [
+              "to turn over",
+              "to flip over",
+              "to overturn",
+              "to rummage through",
+              "to translate"
+            ]
+          }
+        },
+        {
+          "text": "得",
+          "vocab_id": "hsk3-2-114",
+          "chars": [
+            {
+              "ch": "得",
+              "t_start": 8.273
+            }
+          ]
+        },
+        {
+          "text": "高高的",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "高",
+              "t_start": 8.455
+            },
+            {
+              "ch": "高",
+              "t_start": 8.636
+            },
+            {
+              "ch": "的",
+              "t_start": 8.818
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 11,
+      "t_end": 12,
+      "tokens": [
+        {
+          "text": "一",
+          "vocab_id": "hsk3-1-424",
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 12,
+      "t_end": 13,
+      "tokens": [
+        {
+          "text": "二",
+          "vocab_id": "hsk3-1-097",
+          "chars": [
+            {
+              "ch": "二",
+              "t_start": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 13,
+      "t_end": 14,
+      "tokens": [
+        {
+          "text": "三",
+          "vocab_id": "hsk3-1-308",
+          "chars": [
+            {
+              "ch": "三",
+              "t_start": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 14,
+      "t_end": 16,
+      "tokens": [
+        {
+          "text": "转圈",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "转",
+              "t_start": 14
+            },
+            {
+              "ch": "圈",
+              "t_start": 15
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhuànquān",
+            "english": [
+              "to rotate",
+              "to twirl",
+              "to run around",
+              "to encircle",
+              "rotation"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 20,
+      "t_end": 21,
+      "tokens": [
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 20
+            }
+          ]
+        },
+        {
+          "text": "失败",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "失",
+              "t_start": 20.25
+            },
+            {
+              "ch": "败",
+              "t_start": 20.5
+            }
+          ],
+          "cedict": {
+            "pinyin": "shībài",
+            "english": [
+              "to be defeated",
+              "to lose",
+              "to fail (e.g. experiments)",
+              "failure",
+              "defeat"
+            ]
+          }
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 20.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 22,
+      "t_end": 23.7,
+      "tokens": [
+        {
+          "text": "可能",
+          "vocab_id": "hsk3-2-317",
+          "chars": [
+            {
+              "ch": "可",
+              "t_start": 22
+            },
+            {
+              "ch": "能",
+              "t_start": 22.243
+            }
+          ]
+        },
+        {
+          "text": "有点",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 22.486
+            },
+            {
+              "ch": "点",
+              "t_start": 22.729
+            }
+          ],
+          "cedict": {
+            "pinyin": "yǒudiǎn",
+            "english": [
+              "a little"
+            ]
+          }
+        },
+        {
+          "text": "太",
+          "vocab_id": "hsk3-1-355",
+          "chars": [
+            {
+              "ch": "太",
+              "t_start": 22.971
+            }
+          ]
+        },
+        {
+          "text": "高",
+          "vocab_id": "hsk3-1-113",
+          "chars": [
+            {
+              "ch": "高",
+              "t_start": 23.214
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 23.457
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

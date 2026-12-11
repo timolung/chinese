@@ -9,3 +9,4 @@ dist
 *.tsbuildinfo
 review-*.md
 enrichment-review.md
+data/cedict.json

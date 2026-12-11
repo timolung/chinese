@@ -1,0 +1,63 @@
+import type { CaptionToken } from "./types.ts";
+import { useVocab } from "../data/useVocab.ts";
+import { useEnrichmentEntry } from "../data/useEnrichment.ts";
+import { BreakdownPanel } from "../ui/BreakdownPanel.tsx";
+import { CardActions } from "../ui/CardActions.tsx";
+
+type Props = {
+  token: CaptionToken;
+};
+
+export function WordPopup({ token }: Props) {
+  const vocab = useVocab();
+  const v = token.vocab_id
+    ? (vocab.find((x) => x.id === token.vocab_id) ?? null)
+    : null;
+  const { entry } = useEnrichmentEntry(v?.id);
+
+  return (
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center p-3 sm:bottom-4">
+      <div className="pointer-events-auto w-full max-w-md space-y-3 rounded-xl border border-neutral-700 bg-neutral-950/95 p-4 shadow-2xl backdrop-blur">
+        <div>
+          <div className="zh text-5xl">{token.text}</div>
+          {v ? (
+            <>
+              <div className="mt-1 text-base text-neutral-300">{v.pinyin}</div>
+              <div className="mt-0.5 text-xs text-neutral-500">
+                HSK {v.hsk_level}
+                {v.section ? ` · ${v.section}` : ""}
+              </div>
+            </>
+          ) : token.cedict ? (
+            <>
+              <div className="mt-1 text-base text-neutral-300">
+                {token.cedict.pinyin}
+              </div>
+              <div className="mt-0.5 text-xs text-neutral-500">CEDICT</div>
+            </>
+          ) : (
+            <div className="mt-1 text-xs text-neutral-500">
+              No dictionary entry
+            </div>
+          )}
+        </div>
+        {v && (
+          <ul className="list-disc space-y-0.5 pl-5 text-sm text-neutral-200">
+            {v.english.map((e, i) => (
+              <li key={i}>{e}</li>
+            ))}
+          </ul>
+        )}
+        {!v && token.cedict && (
+          <ul className="list-disc space-y-0.5 pl-5 text-sm text-neutral-200">
+            {token.cedict.english.map((e, i) => (
+              <li key={i}>{e}</li>
+            ))}
+          </ul>
+        )}
+        {v && <CardActions id={v.id} />}
+        {v && <BreakdownPanel breakdown={entry?.breakdown ?? null} />}
+      </div>
+    </div>
+  );
+}
