@@ -92,6 +92,14 @@ async function reconcile(): Promise<void> {
     const normalized = normalizeRow(row as Partial<ProgressRow>);
     next[id] = { ...normalized, id };
   }
+  // Pending writes haven't reached the server yet. If we blindly
+  // overwrite the cache with the fetch result, a tap landing during
+  // the reconcile window gets visually reverted — the "click, then
+  // unclick" bug on Star/Known. Preserve pending writes so the UI
+  // stays consistent with what we're about to push next.
+  for (const [id, row] of pendingWrites) {
+    next[id] = row;
+  }
   cache = next;
   saveLocal(next);
   notify();
