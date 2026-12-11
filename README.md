@@ -22,18 +22,26 @@ npm run dev
 
 ## Data
 
-- `data/vocab.json` — base vocab for HSK 1–3. Regenerate with
+- `data/vocab.json` — 2,227 HSK 3.0 L1–3 entries. Regenerate with
   `node scripts/extract-seed.mjs` (requires sibling checkout of
-  [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary)).
+  [krmanik/HSK-3.0](https://github.com/krmanik/HSK-3.0) at `../HSK-3.0`).
 - `data/sections.json` — fixed theme vocabulary used for section tags.
-- Enrichment (breakdowns + example sentences) and progress (SRS state)
+- `data/sentences.json` — one example sentence per vocab entry,
+  imported from
+  [no7z/hsk-sentences-audio](https://github.com/no7z/hsk-sentences-audio).
+  Regenerate with `node scripts/import-sentences.mjs` (requires
+  sibling checkout at `../hsk-sentences-audio`).
+- Section tags populated once via `node scripts/tag-sections.mjs`
+  (needs `ANTHROPIC_API_KEY` in env).
+- Breakdowns (meaning/sound components, memory hook) and SRS progress
   live in a Google Sheet, not in the repo.
 
 ## Attribution
 
-Base vocab derived from
-[drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary)
-(MIT).
+- Base vocab: [krmanik/HSK-3.0](https://github.com/krmanik/HSK-3.0)
+  (MIT code, CC BY 4.0 corpus).
+- Example sentences: [no7z/hsk-sentences-audio](https://github.com/no7z/hsk-sentences-audio)
+  (MIT code, CC-BY-SA 4.0 data).
 
 ## License
 
