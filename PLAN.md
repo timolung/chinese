@@ -1,0 +1,193 @@
+# Chinese Learning Site — Plan
+
+Personal HSK 3 learning site. Primary feature: a better flashcard
+experience than Anki for one user who already knows ~700 words.
+
+## Scope
+
+### MVP — Phase 1: Flashcards
+- Password gate (client-side hash compare; cosmetic only).
+- Vocab pool: HSK 3.0 levels 1–3 (~978 words), seeded from
+  [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary).
+- Flashcard review with full SM-2 spaced repetition (fall back to
+  simple queue + self-rating if SM-2 implementation stalls).
+- Review modes: all / starred / unlearned / by section.
+- Browse library with filters (level, section, starred, learned).
+- Word detail view with component breakdown and example sentence.
+- Progress state (starred, learned, SRS counters) and enrichment
+  edits persisted to Google Sheets via a Google Apps Script web app.
+
+### Reach — Phase 2: Shorts feed
+- Vertical video player with YouTube Shorts embeds (Instagram Reels'
+  embed API is hostile; not planned).
+- Overlay subtitles (zh + pinyin + en) from a curated list.
+- Translation via DeepL free tier (500k chars/month) for subtitle
+  authoring, not at runtime.
+
+### Reach — Phase 3: Stories
+- Pre-generate short stories from the user's `learned` word list via
+  Claude API, commit as JSON to the repo.
+- Later: on-demand generation via the Apps Script backend.
+
+## Non-goals
+- Multi-user support, accounts, or any real authentication.
+- Mobile apps. The SPA is responsive but web-only.
+- Audio recording / pronunciation grading.
+
+## Architecture
+
+```
+┌──────────────┐     HTTPS       ┌──────────────────────┐
+│    Browser   │ ──────────────▶ │  GitHub Pages (SPA)  │
+│  React + TS  │ ◀────────────── │  built with Vite     │
+└──────┬───────┘                 └──────────────────────┘
+       │
+       │ fetch /data/vocab.json on load (immutable base)
+       ▼
+┌──────────────────────────────────┐
+│  repo: data/vocab.json           │
+│  id, simplified, pinyin,         │
+│  english, hsk_level, section     │
+└──────────────────────────────────┘
+
+       │ fetch enrichment + progress via Apps Script
+       │ Authorization: X-Site-Token
+       ▼
+┌──────────────────────────────────┐
+│  Google Apps Script web app      │
+│  actions: enrichment | progress  │
+│  reads/writes bound sheet        │
+└──────────────┬───────────────────┘
+               │
+               ▼
+┌──────────────────────────────────┐
+│  Google Sheet                    │
+│  ├── enrichment: breakdowns +    │
+│  │   example sentences           │
+│  └── progress:   SRS state       │
+└──────────────────────────────────┘
+```
+
+Local cache: IndexedDB mirrors enrichment + progress.
+Writes are IndexedDB-first, then debounced POST to Apps Script.
+Reads prefer local; reconcile on app load by `updated_at` /
+`last_reviewed` timestamps.
+
+## Tech stack
+
+| Concern         | Choice                                        | Why                                                 |
+| --------------- | --------------------------------------------- | --------------------------------------------------- |
+| Framework       | Vite + React + TypeScript                     | Fast, ubiquitous, easy to deploy static.            |
+| Styling         | Tailwind CSS                                  | No per-component CSS files; good design system.     |
+| Routing         | React Router (hash mode)                      | GitHub Pages doesn't rewrite paths.                 |
+| State           | Zustand                                       | Simple global store for review session + progress.  |
+| Local storage   | IndexedDB via `idb`                           | Offline-first cache for enrichment + progress.      |
+| Remote storage  | Google Sheets                                 | Human-editable; owner already uses sheets.          |
+| Remote API      | Google Apps Script web app                    | No server to run; free; one deploy per spreadsheet. |
+| Hosting         | GitHub Pages + Actions                        | Free, in-platform.                                  |
+| Content gen     | Claude API, batched (150 words per batch)     | Cheap one-time cost; easy to pause and resume.      |
+
+## Data model
+
+### Base vocab — `data/vocab.json`
+
+Immutable content, committed to the repo.
+
+```ts
+type Vocab = {
+  id: string;             // stable, e.g. "hsk3-1-042"
+  simplified: string;     // 吃
+  pinyin: string;         // "chī" (tone-marked)
+  english: string[];      // up to 3 meanings for brevity
+  hsk_level: 1 | 2 | 3;   // from newest-N filter
+  section: string;        // theme tag from data/sections.json
+};
+```
+
+Explicitly dropped from the upstream HSK repo (owner request):
+`traditional`, `frequency`, `pos`, `classifiers`, and alternate
+transcriptions. `frequency` is used during authoring to order the
+generation batches, then discarded.
+
+### Enrichment — Google Sheet `enrichment`
+
+Mutable, generated in batches, hand-editable.
+
+```
+id | breakdown_json | example_zh | example_pinyin | example_en | updated_at
+```
+
+`breakdown_json` is a serialized value of this shape:
+
+```ts
+type Breakdown = {
+  kind: "picto" | "compound-meaning" | "compound-sound" | "uncertain";
+  components?: Array<
+    | { role: "meaning"; glyph: string; gloss: string }
+    | { role: "sound"; glyph: string; pinyin: string;
+        match: "exact" | "approx" | "lost" }
+  >;
+  hook: string;
+  note?: string;
+};
+```
+
+### Progress — Google Sheet `progress`
+
+Mutable, one row per card touched by review.
+
+```
+id | starred | status | ease | interval_days | reps | due | last_reviewed | review_count | correct_count
+```
+
+- `status` ∈ `new | learning | learned`
+- SM-2 fields: `ease` (default 2.5), `interval_days`, `reps`, `due`.
+
+### Auth
+
+- Site login: SHA-256 hash of password committed to
+  `src/config/password.ts`. Client-side compare. Cosmetic.
+- Apps Script: shared token in `X-Site-Token` header. Different from
+  the login password so the public JS bundle doesn't leak a password
+  that could be reused elsewhere.
+
+## Content generation pipeline (batched)
+
+1. `scripts/extract-seed.ts` — reads
+   `../complete-hsk-vocabulary/complete.json`, filters to
+   `newest-1/2/3`, emits `data/vocab.json` with the minimum fields.
+2. `scripts/tag-sections.ts` — Claude pass that assigns one `section`
+   tag per entry from `data/sections.json`. Writes back to
+   `data/vocab.json`.
+3. `scripts/plan-batches.ts` — produces `data/batch-plan.json`
+   (batches of 150, ordered by HSK level then frequency).
+4. `scripts/enrich-batch.ts <N>` — generates `breakdown_json` +
+   example for batch N, POSTs rows to the `enrichment` sheet,
+   appends to `data/enrichment-progress.json`.
+5. Spot-check batch N in the library UI; iterate as needed.
+6. Repeat step 4 for subsequent batches when ready.
+
+Resume: `enrich-batch.ts` reads existing sheet rows and skips
+populated `id`s, so a failed or stopped run is safe to re-invoke.
+
+Credits control: batches of 150 keep each run small (~$0.5–1 est.).
+Owner can pause indefinitely between batches without losing work.
+
+## Feasibility and open risks
+
+- **GitHub Pages + public repo:** required for free Pages hosting.
+  Password hash is public. Acknowledged; the gate is cosmetic.
+- **Apps Script quotas:** 6-min execution limit and ~20k URL fetches/
+  day for consumer accounts. For one user these are not a concern.
+- **SM-2:** ~50 lines of code; well-documented algorithm. Simple
+  fallback behind a feature flag.
+- **Content accuracy:** LLM-generated breakdowns can be wrong. The
+  batch workflow lets you catch issues 150 words at a time.
+- **HSK level ambiguity:** source has three schemas (`newest-N` =
+  HSK 3.0, `new-N` = HSK 2.0, `old-N` = pre-2010). This plan uses
+  `newest-1/2/3`. Switch is a one-line filter.
+
+## Open spec work
+
+Phase 1 is tracked as an OpenSpec change: `add-flashcard-mvp`.
+See `openspec/changes/add-flashcard-mvp/`.

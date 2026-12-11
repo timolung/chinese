@@ -1,0 +1,9866 @@
+[
+  {
+    "id": "hsk3-1-001",
+    "simplified": "的",
+    "pinyin": "de",
+    "english": [
+      "of; ~'s (possessive particle)",
+      "(used after an attribute)",
+      "(used to form a nominal expression)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-002",
+    "simplified": "了",
+    "pinyin": "le",
+    "english": [
+      "(completed action marker)",
+      "(modal particle indicating change of state, situation now)",
+      "(modal particle intensifying preceding clause)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-003",
+    "simplified": "我",
+    "pinyin": "wǒ",
+    "english": [
+      "I; me; my"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-004",
+    "simplified": "是",
+    "pinyin": "shì",
+    "english": [
+      "to be (followed by substantives only)",
+      "correct; right; true",
+      "(respectful acknowledgement of a command) very well"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-005",
+    "simplified": "你",
+    "pinyin": "nǐ",
+    "english": [
+      "you (informal, as opposed to courteous 您)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-006",
+    "simplified": "在",
+    "pinyin": "zài",
+    "english": [
+      "to exist; to be alive",
+      "(of sb or sth) to be (located) at",
+      "(used before a verb to indicate an action in progress)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-007",
+    "simplified": "不",
+    "pinyin": "bù",
+    "english": [
+      "no; not so",
+      "(bound form) not; un-"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-008",
+    "simplified": "有",
+    "pinyin": "yǒu",
+    "english": [
+      "to have; there is",
+      "(bound form) having; with; -ful; -ed; -al (as in 意 intentional)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-009",
+    "simplified": "他",
+    "pinyin": "tā",
+    "english": [
+      "he; him (used for either sex when the sex is unknown or unimportant)",
+      "(used before sb's name for emphasis)",
+      "(used as a meaningless mock object)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-010",
+    "simplified": "这",
+    "pinyin": "zhè",
+    "english": [
+      "(pronoun) this; these",
+      "(bound form) this; the (followed by a noun)",
+      "(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-011",
+    "simplified": "个",
+    "pinyin": "gě",
+    "english": [
+      "used in 自个儿"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-012",
+    "simplified": "和",
+    "pinyin": "hé",
+    "english": [
+      "old variant of 和"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-013",
+    "simplified": "人",
+    "pinyin": "rén",
+    "english": [
+      "person; people"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-014",
+    "simplified": "说",
+    "pinyin": "shuì",
+    "english": [
+      "to persuade"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-015",
+    "simplified": "我们",
+    "pinyin": "wǒ men",
+    "english": [
+      "we",
+      "us",
+      "ourselves"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-016",
+    "simplified": "要",
+    "pinyin": "yāo",
+    "english": [
+      "(bound form) to demand; to coerce"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-017",
+    "simplified": "好",
+    "pinyin": "hǎo",
+    "english": [
+      "good",
+      "appropriate; proper",
+      "all right!"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-018",
+    "simplified": "一",
+    "pinyin": "yī",
+    "english": [
+      "one",
+      "single",
+      "a (article)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-019",
+    "simplified": "会",
+    "pinyin": "huì",
+    "english": [
+      "can; to have the skill; to know how to",
+      "to be likely to; to be sure to",
+      "to meet; to get together"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-020",
+    "simplified": "也",
+    "pinyin": "Yě",
+    "english": [
+      "surname Ye"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-021",
+    "simplified": "都",
+    "pinyin": "Dū",
+    "english": [
+      "surname Du"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-022",
+    "simplified": "对",
+    "pinyin": "duì",
+    "english": [
+      "right; correct",
+      "towards; at; for",
+      "concerning; regarding"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-023",
+    "simplified": "到",
+    "pinyin": "dào",
+    "english": [
+      "to reach; to arrive",
+      "to leave for; to go to",
+      "to (a place); until (a time); up to (a point)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-024",
+    "simplified": "上",
+    "pinyin": "shǎng",
+    "english": [
+      "used in 上声"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-025",
+    "simplified": "来",
+    "pinyin": "lái",
+    "english": [
+      "to come",
+      "(used as a substitute for a more specific verb)",
+      "hither (directional complement for motion toward the speaker, as in 回来)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-026",
+    "simplified": "很",
+    "pinyin": "hěn",
+    "english": [
+      "(adverb of degree)",
+      "quite",
+      "very"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-027",
+    "simplified": "还",
+    "pinyin": "Huán",
+    "english": [
+      "surname Huan"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-028",
+    "simplified": "去",
+    "pinyin": "qù",
+    "english": [
+      "to go",
+      "to go to (a place)",
+      "(of a time etc) last"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-029",
+    "simplified": "她",
+    "pinyin": "tā",
+    "english": [
+      "she"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-030",
+    "simplified": "想",
+    "pinyin": "xiǎng",
+    "english": [
+      "to think (about)",
+      "to think of; to devise",
+      "to think (that); to believe (that)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-031",
+    "simplified": "给",
+    "pinyin": "gěi",
+    "english": [
+      "to",
+      "for",
+      "for the benefit of"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-032",
+    "simplified": "没有",
+    "pinyin": "méi yǒu",
+    "english": [
+      "haven't",
+      "hasn't",
+      "doesn't exist"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-033",
+    "simplified": "能",
+    "pinyin": "Néng",
+    "english": [
+      "surname Neng"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-034",
+    "simplified": "那",
+    "pinyin": "Nā",
+    "english": [
+      "surname Na"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-035",
+    "simplified": "他们",
+    "pinyin": "tā men",
+    "english": [
+      "they"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-036",
+    "simplified": "看",
+    "pinyin": "kān",
+    "english": [
+      "to look after",
+      "to take care of",
+      "to watch"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-037",
+    "simplified": "做",
+    "pinyin": "zuò",
+    "english": [
+      "to make; to produce",
+      "to write; to compose",
+      "to do; to engage in; to hold (a party etc)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-038",
+    "simplified": "什么",
+    "pinyin": "shén me",
+    "english": [
+      "what?",
+      "something",
+      "anything"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-039",
+    "simplified": "吧",
+    "pinyin": "bā",
+    "english": [
+      "bar (loanword) (serving drinks, or providing Internet access etc)",
+      "to puff (on a pipe etc)",
+      "(onom.) bang"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-040",
+    "simplified": "点",
+    "pinyin": "diǎn",
+    "english": [
+      "point",
+      "dot",
+      "drop"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-041",
+    "simplified": "可以",
+    "pinyin": "kě yǐ",
+    "english": [
+      "can",
+      "may",
+      "possible"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-042",
+    "simplified": "大",
+    "pinyin": "dà",
+    "english": [
+      "big; large; great",
+      "older (than another person)",
+      "eldest (as in 姐)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-043",
+    "simplified": "下",
+    "pinyin": "xià",
+    "english": [
+      "down",
+      "downwards",
+      "below"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-044",
+    "simplified": "里",
+    "pinyin": "lǐ",
+    "english": [
+      "variant of 里"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-045",
+    "simplified": "真",
+    "pinyin": "zhēn",
+    "english": [
+      "really",
+      "truly",
+      "indeed"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-046",
+    "simplified": "现在",
+    "pinyin": "xiàn zài",
+    "english": [
+      "now",
+      "at present",
+      "at the moment"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-047",
+    "simplified": "年",
+    "pinyin": "Nián",
+    "english": [
+      "surname Nian"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-048",
+    "simplified": "多",
+    "pinyin": "duō",
+    "english": [
+      "many; much",
+      "too many; in excess",
+      "(after a numeral) ... odd"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-049",
+    "simplified": "两",
+    "pinyin": "liǎng",
+    "english": [
+      "two",
+      "both",
+      "some"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-050",
+    "simplified": "吗",
+    "pinyin": "má",
+    "english": [
+      "(coll.) what?"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-051",
+    "simplified": "天",
+    "pinyin": "tiān",
+    "english": [
+      "day",
+      "sky",
+      "heaven"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-052",
+    "simplified": "太",
+    "pinyin": "tài",
+    "english": [
+      "highest",
+      "greatest",
+      "too (much)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-053",
+    "simplified": "再",
+    "pinyin": "zài",
+    "english": [
+      "again; once more; re-",
+      "second; another",
+      "then (after sth, and not until then)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-054",
+    "simplified": "呢",
+    "pinyin": "ne",
+    "english": [
+      "particle indicating that a previously asked question is to be applied to the preceding word (\"What about ...?\", \"And ...?\")",
+      "particle for inquiring about location (\"Where is ...?\")",
+      "particle signaling a pause, to emphasize the preceding words and allow the listener time to take them on board (\"ok?\", \"are you with me?\")"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-055",
+    "simplified": "只",
+    "pinyin": "zhǐ",
+    "english": [
+      "only",
+      "merely",
+      "just"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-056",
+    "simplified": "小",
+    "pinyin": "xiǎo",
+    "english": [
+      "small",
+      "tiny",
+      "few"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-057",
+    "simplified": "知道",
+    "pinyin": "zhī dào",
+    "english": [
+      "to know; to become aware of",
+      "also pr. [zhī dao]"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-058",
+    "simplified": "时候",
+    "pinyin": "shí hou",
+    "english": [
+      "time",
+      "length of time",
+      "moment"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-059",
+    "simplified": "问题",
+    "pinyin": "wèn tí",
+    "english": [
+      "question",
+      "problem",
+      "issue"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-060",
+    "simplified": "工作",
+    "pinyin": "gōng zuò",
+    "english": [
+      "to work",
+      "(of a machine) to operate",
+      "job"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-061",
+    "simplified": "事",
+    "pinyin": "shì",
+    "english": [
+      "matter",
+      "thing",
+      "item"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-062",
+    "simplified": "它",
+    "pinyin": "tā",
+    "english": [
+      "it"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-063",
+    "simplified": "后",
+    "pinyin": "Hòu",
+    "english": [
+      "surname Hou"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-064",
+    "simplified": "家",
+    "pinyin": "jiā",
+    "english": [
+      "used in 家伙 and 家俱"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-065",
+    "simplified": "你们",
+    "pinyin": "nǐ men",
+    "english": [
+      "you (plural)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-066",
+    "simplified": "前",
+    "pinyin": "qián",
+    "english": [
+      "front",
+      "forward",
+      "ahead"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-067",
+    "simplified": "时间",
+    "pinyin": "shí jiān",
+    "english": [
+      "time",
+      "period"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-068",
+    "simplified": "怎么",
+    "pinyin": "zěn me",
+    "english": [
+      "how?",
+      "what?",
+      "why?"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-069",
+    "simplified": "爱",
+    "pinyin": "ài",
+    "english": [
+      "to love; to be fond of; to like",
+      "affection",
+      "to be inclined (to do sth); to tend to (happen)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-070",
+    "simplified": "这些",
+    "pinyin": "zhè xiē",
+    "english": [
+      "these"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-071",
+    "simplified": "喜欢",
+    "pinyin": "xǐ huan",
+    "english": [
+      "to like; to be fond of"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-072",
+    "simplified": "吃",
+    "pinyin": "chī",
+    "english": [
+      "to eat; to consume",
+      "to eat at (a cafeteria etc)",
+      "to eradicate; to destroy"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-073",
+    "simplified": "谁",
+    "pinyin": "shéi",
+    "english": [
+      "who",
+      "also pr. [shuí]"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-074",
+    "simplified": "新",
+    "pinyin": "Xīn",
+    "english": [
+      "abbr. for Xinjiang 疆 or Singapore 坡",
+      "surname Xin"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-075",
+    "simplified": "找",
+    "pinyin": "zhǎo",
+    "english": [
+      "to try to find",
+      "to look for",
+      "to call on sb"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-076",
+    "simplified": "今天",
+    "pinyin": "jīn tiān",
+    "english": [
+      "today",
+      "at the present",
+      "now"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-077",
+    "simplified": "觉得",
+    "pinyin": "jué de",
+    "english": [
+      "to think that ...; to feel that ...",
+      "to feel (uncomfortable etc)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-078",
+    "simplified": "月",
+    "pinyin": "yuè",
+    "english": [
+      "moon",
+      "month",
+      "monthly"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-079",
+    "simplified": "几",
+    "pinyin": "jī",
+    "english": [
+      "small table"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-080",
+    "simplified": "见",
+    "pinyin": "jiàn",
+    "english": [
+      "to see",
+      "to meet",
+      "to appear (to be sth)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-081",
+    "simplified": "车",
+    "pinyin": "Chē",
+    "english": [
+      "surname Che"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-082",
+    "simplified": "一些",
+    "pinyin": "yī xiē",
+    "english": [
+      "some",
+      "a few",
+      "a little"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-083",
+    "simplified": "大家",
+    "pinyin": "dà jiā",
+    "english": [
+      "everyone",
+      "influential family",
+      "great expert"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-084",
+    "simplified": "听",
+    "pinyin": "yǐn",
+    "english": [
+      "smile (archaic)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-085",
+    "simplified": "非常",
+    "pinyin": "fēi cháng",
+    "english": [
+      "very; really",
+      "unusual; extraordinary"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-086",
+    "simplified": "开",
+    "pinyin": "kāi",
+    "english": [
+      "to open (transitive or intransitive)",
+      "(of ships, vehicles, troops etc) to start",
+      "to turn on; to put in operation; to operate; to run"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-087",
+    "simplified": "叫",
+    "pinyin": "jiào",
+    "english": [
+      "to shout",
+      "to call",
+      "to order"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-088",
+    "simplified": "孩子",
+    "pinyin": "hái zi",
+    "english": [
+      "child"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-089",
+    "simplified": "这里",
+    "pinyin": "zhè lǐ",
+    "english": [
+      "variant of 这里"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-090",
+    "simplified": "请",
+    "pinyin": "qǐng",
+    "english": [
+      "to ask",
+      "to invite",
+      "please (do sth)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-091",
+    "simplified": "钱",
+    "pinyin": "Qián",
+    "english": [
+      "surname Qian"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-092",
+    "simplified": "公司",
+    "pinyin": "gōng sī",
+    "english": [
+      "company; firm; corporation"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-093",
+    "simplified": "不要",
+    "pinyin": "bù yào",
+    "english": [
+      "don't!",
+      "must not"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-094",
+    "simplified": "本",
+    "pinyin": "běn",
+    "english": [
+      "root",
+      "stem",
+      "origin"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-095",
+    "simplified": "回",
+    "pinyin": "huí",
+    "english": [
+      "to circle",
+      "to go back",
+      "to turn around"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-096",
+    "simplified": "东西",
+    "pinyin": "dōng xī",
+    "english": [
+      "east and west"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-097",
+    "simplified": "三",
+    "pinyin": "Sān",
+    "english": [
+      "surname San"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-098",
+    "simplified": "买",
+    "pinyin": "mǎi",
+    "english": [
+      "to buy",
+      "to purchase"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-099",
+    "simplified": "问",
+    "pinyin": "wèn",
+    "english": [
+      "to ask; to inquire"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-100",
+    "simplified": "岁",
+    "pinyin": "suì",
+    "english": [
+      "variant of 岁, year",
+      "years old"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-101",
+    "simplified": "号",
+    "pinyin": "háo",
+    "english": [
+      "roar",
+      "cry"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-102",
+    "simplified": "朋友",
+    "pinyin": "péng you",
+    "english": [
+      "friend"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-103",
+    "simplified": "住",
+    "pinyin": "zhù",
+    "english": [
+      "to live",
+      "to dwell",
+      "to stay"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-104",
+    "simplified": "件",
+    "pinyin": "jiàn",
+    "english": [
+      "item",
+      "component",
+      "classifier for events, things, clothes etc"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-105",
+    "simplified": "那些",
+    "pinyin": "nà xiē",
+    "english": [
+      "those"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-106",
+    "simplified": "水",
+    "pinyin": "Shuǐ",
+    "english": [
+      "surname Shui"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-107",
+    "simplified": "写",
+    "pinyin": "xiě",
+    "english": [
+      "to write"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-108",
+    "simplified": "您",
+    "pinyin": "nín",
+    "english": [
+      "you (courteous, as opposed to informal 你)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-109",
+    "simplified": "电话",
+    "pinyin": "diàn huà",
+    "english": [
+      "telephone",
+      "phone call",
+      "phone number"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-110",
+    "simplified": "女",
+    "pinyin": "nǚ",
+    "english": [
+      "female",
+      "woman",
+      "daughter"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-111",
+    "simplified": "分",
+    "pinyin": "fēn",
+    "english": [
+      "to divide; to separate",
+      "to distribute; to allocate",
+      "to distinguish (good and bad)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-112",
+    "simplified": "小时",
+    "pinyin": "xiǎo shí",
+    "english": [
+      "hour"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-113",
+    "simplified": "有些",
+    "pinyin": "yǒu xiē",
+    "english": [
+      "some",
+      "somewhat"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-114",
+    "simplified": "日",
+    "pinyin": "Rì",
+    "english": [
+      "abbr. for 本, Japan"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-115",
+    "simplified": "玩",
+    "pinyin": "wán",
+    "english": [
+      "to play",
+      "to have fun",
+      "to trifle with"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-116",
+    "simplified": "正在",
+    "pinyin": "zhèng zài",
+    "english": [
+      "just at (that time)",
+      "right in (that place)",
+      "right in the middle of (doing sth)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-117",
+    "simplified": "喝",
+    "pinyin": "hē",
+    "english": [
+      "to drink",
+      "variant of 嗬"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-118",
+    "simplified": "穿",
+    "pinyin": "chuān",
+    "english": [
+      "to wear",
+      "to put on",
+      "to dress"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-119",
+    "simplified": "学校",
+    "pinyin": "xué xiào",
+    "english": [
+      "school"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-120",
+    "simplified": "坐",
+    "pinyin": "Zuò",
+    "english": [
+      "surname Zuo"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-121",
+    "simplified": "早",
+    "pinyin": "zǎo",
+    "english": [
+      "early",
+      "morning",
+      "Good morning!"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-122",
+    "simplified": "们",
+    "pinyin": "men",
+    "english": [
+      "plural marker for pronouns, and nouns referring to individuals"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-123",
+    "simplified": "认识",
+    "pinyin": "rèn shi",
+    "english": [
+      "to know",
+      "to recognize",
+      "to be familiar with"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-124",
+    "simplified": "睡",
+    "pinyin": "shuì",
+    "english": [
+      "to sleep",
+      "to lie down"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-125",
+    "simplified": "分钟",
+    "pinyin": "fēn zhōng",
+    "english": [
+      "minute"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-126",
+    "simplified": "明天",
+    "pinyin": "míng tiān",
+    "english": [
+      "tomorrow"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-127",
+    "simplified": "四",
+    "pinyin": "sì",
+    "english": [
+      "four",
+      "4"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-128",
+    "simplified": "块",
+    "pinyin": "kuài",
+    "english": [
+      "lump; chunk; piece",
+      "classifier for pieces of cloth, cake, soap etc",
+      "(coll.) classifier for money and currency units"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-129",
+    "simplified": "外",
+    "pinyin": "wài",
+    "english": [
+      "outside",
+      "in addition",
+      "foreign"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-130",
+    "simplified": "晚上",
+    "pinyin": "wǎn shang",
+    "english": [
+      "evening",
+      "night",
+      "in the evening"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-131",
+    "simplified": "谢谢",
+    "pinyin": "xiè xie",
+    "english": [
+      "to thank",
+      "thanks",
+      "thank you"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-132",
+    "simplified": "学",
+    "pinyin": "xué",
+    "english": [
+      "to learn",
+      "to study",
+      "to imitate"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-133",
+    "simplified": "多少",
+    "pinyin": "duō shǎo",
+    "english": [
+      "number",
+      "amount",
+      "somewhat"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-134",
+    "simplified": "妈妈",
+    "pinyin": "mā ma",
+    "english": [
+      "mama",
+      "mommy",
+      "mother"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-135",
+    "simplified": "少",
+    "pinyin": "shǎo",
+    "english": [
+      "few",
+      "less",
+      "to lack"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-136",
+    "simplified": "电影",
+    "pinyin": "diàn yǐng",
+    "english": [
+      "movie; film"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-137",
+    "simplified": "哪",
+    "pinyin": "nǎ",
+    "english": [
+      "how",
+      "which"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-138",
+    "simplified": "昨天",
+    "pinyin": "zuó tiān",
+    "english": [
+      "yesterday"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-139",
+    "simplified": "晚",
+    "pinyin": "wǎn",
+    "english": [
+      "evening",
+      "night",
+      "late"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-140",
+    "simplified": "书",
+    "pinyin": "Shū",
+    "english": [
+      "abbr. for 书经"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-141",
+    "simplified": "五",
+    "pinyin": "wǔ",
+    "english": [
+      "five",
+      "5"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-142",
+    "simplified": "先生",
+    "pinyin": "xiān sheng",
+    "english": [
+      "teacher",
+      "gentleman; sir; mister (Mr.)",
+      "husband"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-143",
+    "simplified": "男",
+    "pinyin": "nán",
+    "english": [
+      "male",
+      "Baron, lowest of five orders of nobility 位"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-144",
+    "simplified": "卖",
+    "pinyin": "mài",
+    "english": [
+      "to sell",
+      "to betray",
+      "to spare no effort"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-145",
+    "simplified": "医院",
+    "pinyin": "yī yuàn",
+    "english": [
+      "hospital"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-146",
+    "simplified": "些",
+    "pinyin": "xiē",
+    "english": [
+      "classifier indicating a small amount or small number greater than 1: some, a few, several"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-147",
+    "simplified": "狗",
+    "pinyin": "gǒu",
+    "english": [
+      "dog"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-148",
+    "simplified": "口",
+    "pinyin": "kǒu",
+    "english": [
+      "mouth",
+      "classifier for things with mouths (people, domestic animals, cannons, wells etc)",
+      "classifier for bites or mouthfuls"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-149",
+    "simplified": "学生",
+    "pinyin": "xué sheng",
+    "english": [
+      "student",
+      "schoolchild"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-150",
+    "simplified": "二",
+    "pinyin": "èr",
+    "english": [
+      "two",
+      "2",
+      "(Beijing dialect) stupid"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-151",
+    "simplified": "儿子",
+    "pinyin": "ér zi",
+    "english": [
+      "son"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-152",
+    "simplified": "歌",
+    "pinyin": "gē",
+    "english": [
+      "song",
+      "to sing"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-153",
+    "simplified": "半",
+    "pinyin": "bàn",
+    "english": [
+      "half",
+      "semi-",
+      "incomplete"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-154",
+    "simplified": "中国",
+    "pinyin": "Zhōng guó",
+    "english": [
+      "China"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-155",
+    "simplified": "店",
+    "pinyin": "diàn",
+    "english": [
+      "inn; old-style hotel",
+      "(bound form) shop; store"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-156",
+    "simplified": "元",
+    "pinyin": "Yuán",
+    "english": [
+      "surname Yuan",
+      "the Yuan or Mongol dynasty (1279-1368)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-157",
+    "simplified": "哪里",
+    "pinyin": "nǎ lǐ",
+    "english": [
+      "where?",
+      "somewhere",
+      "anywhere"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-158",
+    "simplified": "那里",
+    "pinyin": "nà li",
+    "english": [
+      "there; that place"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-159",
+    "simplified": "电视",
+    "pinyin": "diàn shì",
+    "english": [
+      "television; TV"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-160",
+    "simplified": "下午",
+    "pinyin": "xià wǔ",
+    "english": [
+      "afternoon",
+      "p.m."
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-161",
+    "simplified": "学习",
+    "pinyin": "xué xí",
+    "english": [
+      "to learn",
+      "to study"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-162",
+    "simplified": "它们",
+    "pinyin": "tā men",
+    "english": [
+      "they (for inanimate objects)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-163",
+    "simplified": "老师",
+    "pinyin": "lǎo shī",
+    "english": [
+      "teacher"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-164",
+    "simplified": "六",
+    "pinyin": "liù",
+    "english": [
+      "six",
+      "6"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-165",
+    "simplified": "边",
+    "pinyin": "biān",
+    "english": [
+      "side",
+      "edge",
+      "margin"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-166",
+    "simplified": "唱",
+    "pinyin": "chàng",
+    "english": [
+      "to sing",
+      "to call loudly",
+      "to chant"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-167",
+    "simplified": "大学",
+    "pinyin": "Dà xué",
+    "english": [
+      "the Great Learning, one of the Four Books 四书 in Confucianism"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-168",
+    "simplified": "病",
+    "pinyin": "bìng",
+    "english": [
+      "illness",
+      "disease",
+      "to fall ill"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-169",
+    "simplified": "医生",
+    "pinyin": "yī shēng",
+    "english": [
+      "doctor"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-170",
+    "simplified": "名字",
+    "pinyin": "míng zi",
+    "english": [
+      "name (of a person or thing)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-171",
+    "simplified": "她们",
+    "pinyin": "tā men",
+    "english": [
+      "they",
+      "them (for females)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-172",
+    "simplified": "今年",
+    "pinyin": "jīn nián",
+    "english": [
+      "this year"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-173",
+    "simplified": "手机",
+    "pinyin": "shǒu jī",
+    "english": [
+      "cell phone",
+      "mobile phone"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-174",
+    "simplified": "忙",
+    "pinyin": "máng",
+    "english": [
+      "busy",
+      "hurriedly",
+      "to hurry"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-175",
+    "simplified": "十",
+    "pinyin": "shí",
+    "english": [
+      "ten",
+      "10"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-176",
+    "simplified": "看见",
+    "pinyin": "kàn jiàn",
+    "english": [
+      "to see",
+      "to catch sight of"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-177",
+    "simplified": "女儿",
+    "pinyin": "nǚ ér",
+    "english": [
+      "daughter"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-178",
+    "simplified": "说话",
+    "pinyin": "shuō huà",
+    "english": [
+      "to speak",
+      "to say",
+      "to talk"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-179",
+    "simplified": "爸爸",
+    "pinyin": "bà ba",
+    "english": [
+      "(coll.) father; dad"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-180",
+    "simplified": "字",
+    "pinyin": "zì",
+    "english": [
+      "letter",
+      "symbol",
+      "character"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-181",
+    "simplified": "漂亮",
+    "pinyin": "piào liang",
+    "english": [
+      "pretty",
+      "beautiful"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-182",
+    "simplified": "高兴",
+    "pinyin": "gāo xìng",
+    "english": [
+      "happy",
+      "glad",
+      "willing (to do sth)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-183",
+    "simplified": "去年",
+    "pinyin": "qù nián",
+    "english": [
+      "last year"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-184",
+    "simplified": "热",
+    "pinyin": "rè",
+    "english": [
+      "to warm up",
+      "to heat up",
+      "hot (of weather)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-185",
+    "simplified": "睡觉",
+    "pinyin": "shuì jiào",
+    "english": [
+      "to go to bed",
+      "to sleep"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-186",
+    "simplified": "电脑",
+    "pinyin": "diàn nǎo",
+    "english": [
+      "computer"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-187",
+    "simplified": "第",
+    "pinyin": "dì",
+    "english": [
+      "(prefix indicating ordinal number, as in 六 \"sixth\")",
+      "(literary) grades in which successful candidates in the imperial examinations were placed",
+      "(old) residence of a high official"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-188",
+    "simplified": "读",
+    "pinyin": "dòu",
+    "english": [
+      "comma",
+      "phrase marked by pause"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-189",
+    "simplified": "冷",
+    "pinyin": "Lěng",
+    "english": [
+      "surname Leng"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-190",
+    "simplified": "飞机",
+    "pinyin": "fēi jī",
+    "english": [
+      "airplane"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-191",
+    "simplified": "早上",
+    "pinyin": "zǎo shang",
+    "english": [
+      "early morning"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-192",
+    "simplified": "猫",
+    "pinyin": "māo",
+    "english": [
+      "cat",
+      "(dialect) to hide oneself",
+      "(coll.) modem"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-193",
+    "simplified": "打电话",
+    "pinyin": "dǎ diàn huà",
+    "english": [
+      "to make a telephone call"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-194",
+    "simplified": "休息",
+    "pinyin": "xiū xi",
+    "english": [
+      "rest",
+      "to rest"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-195",
+    "simplified": "有的",
+    "pinyin": "yǒu de",
+    "english": [
+      "(there are) some (who are...)",
+      "some (exist)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-196",
+    "simplified": "喂",
+    "pinyin": "wéi",
+    "english": [
+      "hello (when answering the phone)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-197",
+    "simplified": "房间",
+    "pinyin": "fáng jiān",
+    "english": [
+      "room"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-198",
+    "simplified": "八",
+    "pinyin": "bā",
+    "english": [
+      "eight; 8"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-199",
+    "simplified": "怎么样",
+    "pinyin": "zěn me yàng",
+    "english": [
+      "how?",
+      "how about?",
+      "how was it?"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-200",
+    "simplified": "七",
+    "pinyin": "qī",
+    "english": [
+      "seven",
+      "7"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-201",
+    "simplified": "菜",
+    "pinyin": "cài",
+    "english": [
+      "dish (type of food)",
+      "vegetable",
+      "cuisine"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-202",
+    "simplified": "衣服",
+    "pinyin": "yī fu",
+    "english": [
+      "clothes"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-203",
+    "simplified": "上班",
+    "pinyin": "shàng bān",
+    "english": [
+      "to go to work",
+      "to be on duty",
+      "to start work"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-204",
+    "simplified": "姐姐",
+    "pinyin": "jiě jie",
+    "english": [
+      "older sister"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-205",
+    "simplified": "课",
+    "pinyin": "kè",
+    "english": [
+      "subject",
+      "course",
+      "class"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-206",
+    "simplified": "国",
+    "pinyin": "Guó",
+    "english": [
+      "surname Guo"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-207",
+    "simplified": "饭",
+    "pinyin": "fàn",
+    "english": [
+      "cooked rice",
+      "meal",
+      "(loanword) fan"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-208",
+    "simplified": "一半",
+    "pinyin": "yī bàn",
+    "english": [
+      "half"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-209",
+    "simplified": "家人",
+    "pinyin": "jiā rén",
+    "english": [
+      "family member",
+      "(old) servant"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-210",
+    "simplified": "对不起",
+    "pinyin": "duì bu qǐ",
+    "english": [
+      "I'm sorry; excuse me; I beg your pardon",
+      "to let (sb) down; to disappoint"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-211",
+    "simplified": "哥哥",
+    "pinyin": "gē ge",
+    "english": [
+      "older brother"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-212",
+    "simplified": "天气",
+    "pinyin": "tiān qì",
+    "english": [
+      "weather"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-213",
+    "simplified": "千",
+    "pinyin": "qiān",
+    "english": [
+      "thousand"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-214",
+    "simplified": "同学",
+    "pinyin": "tóng xué",
+    "english": [
+      "to study at the same school",
+      "fellow student",
+      "classmate"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-215",
+    "simplified": "好看",
+    "pinyin": "hǎo kàn",
+    "english": [
+      "good-looking",
+      "nice-looking",
+      "good (of a movie, book, TV show etc)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-216",
+    "simplified": "茶",
+    "pinyin": "chá",
+    "english": [
+      "tea",
+      "tea plant"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-217",
+    "simplified": "雨",
+    "pinyin": "yǔ",
+    "english": [
+      "rain"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-218",
+    "simplified": "星期",
+    "pinyin": "xīng qī",
+    "english": [
+      "week",
+      "day of the week",
+      "Sunday"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-219",
+    "simplified": "雪",
+    "pinyin": "Xuě",
+    "english": [
+      "surname Xue"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-220",
+    "simplified": "九",
+    "pinyin": "jiǔ",
+    "english": [
+      "nine",
+      "9"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-221",
+    "simplified": "妹妹",
+    "pinyin": "mèi mei",
+    "english": [
+      "younger sister",
+      "young woman"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-222",
+    "simplified": "女士",
+    "pinyin": "nǚ shì",
+    "english": [
+      "lady",
+      "madam",
+      "Miss"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-223",
+    "simplified": "上午",
+    "pinyin": "shàng wǔ",
+    "english": [
+      "morning"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-224",
+    "simplified": "贵",
+    "pinyin": "guì",
+    "english": [
+      "expensive",
+      "noble",
+      "precious"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-225",
+    "simplified": "那边",
+    "pinyin": "nà bian",
+    "english": [
+      "over there",
+      "yonder"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-226",
+    "simplified": "弟弟",
+    "pinyin": "dì di",
+    "english": [
+      "younger brother"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-227",
+    "simplified": "百",
+    "pinyin": "Bǎi",
+    "english": [
+      "surname Bai"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-228",
+    "simplified": "好吃",
+    "pinyin": "hǎo chī",
+    "english": [
+      "tasty",
+      "delicious"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-229",
+    "simplified": "明年",
+    "pinyin": "míng nián",
+    "english": [
+      "next year"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-230",
+    "simplified": "再见",
+    "pinyin": "zài jiàn",
+    "english": [
+      "goodbye",
+      "see you again later"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-231",
+    "simplified": "这儿",
+    "pinyin": "zhè r",
+    "english": [
+      "here"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-232",
+    "simplified": "哪儿",
+    "pinyin": "nǎ r",
+    "english": [
+      "where?",
+      "wherever; anywhere; somewhere",
+      "(used in rhetorical questions) how can ...?; how could ...?"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-233",
+    "simplified": "苹果",
+    "pinyin": "píng guǒ",
+    "english": [
+      "apple"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-234",
+    "simplified": "中午",
+    "pinyin": "zhōng wǔ",
+    "english": [
+      "noon",
+      "midday"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-235",
+    "simplified": "起床",
+    "pinyin": "qǐ chuáng",
+    "english": [
+      "to get out of bed",
+      "to get up"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-236",
+    "simplified": "开车",
+    "pinyin": "kāi chē",
+    "english": [
+      "to drive a car"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-237",
+    "simplified": "出租车",
+    "pinyin": "chū zū chē",
+    "english": [
+      "taxi",
+      "(Tw) rental car"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-238",
+    "simplified": "这边",
+    "pinyin": "zhè biān",
+    "english": [
+      "this side",
+      "here"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-239",
+    "simplified": "火车",
+    "pinyin": "huǒ chē",
+    "english": [
+      "train"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-240",
+    "simplified": "便宜",
+    "pinyin": "biàn yí",
+    "english": [
+      "convenient"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-241",
+    "simplified": "上学",
+    "pinyin": "shàng xué",
+    "english": [
+      "to go to school",
+      "to attend school"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-242",
+    "simplified": "牛奶",
+    "pinyin": "niú nǎi",
+    "english": [
+      "cow's milk"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-243",
+    "simplified": "女朋友",
+    "pinyin": "nǚ péng you",
+    "english": [
+      "girlfriend"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-244",
+    "simplified": "上课",
+    "pinyin": "shàng kè",
+    "english": [
+      "to go to class",
+      "to attend class",
+      "to go to teach a class"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-245",
+    "simplified": "听见",
+    "pinyin": "tīng jiàn",
+    "english": [
+      "to hear"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-246",
+    "simplified": "男朋友",
+    "pinyin": "nán péng you",
+    "english": [
+      "boyfriend"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-247",
+    "simplified": "下班",
+    "pinyin": "xià bān",
+    "english": [
+      "to finish work",
+      "to get off work"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-248",
+    "simplified": "水果",
+    "pinyin": "shuǐ guǒ",
+    "english": [
+      "fruit"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-249",
+    "simplified": "读书",
+    "pinyin": "dú shū",
+    "english": [
+      "to read a book",
+      "to study",
+      "to attend school"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-250",
+    "simplified": "那儿",
+    "pinyin": "nà r",
+    "english": [
+      "there"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-251",
+    "simplified": "商店",
+    "pinyin": "shāng diàn",
+    "english": [
+      "store; shop"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-252",
+    "simplified": "鸡蛋",
+    "pinyin": "jī dàn",
+    "english": [
+      "(chicken) egg",
+      "hen's egg"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-253",
+    "simplified": "没关系",
+    "pinyin": "méi guān xi",
+    "english": [
+      "it doesn't matter"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-254",
+    "simplified": "零",
+    "pinyin": "líng",
+    "english": [
+      "zero",
+      "nought",
+      "zero sign"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-255",
+    "simplified": "桌子",
+    "pinyin": "zhuō zi",
+    "english": [
+      "table",
+      "desk"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-256",
+    "simplified": "白天",
+    "pinyin": "bái tiān",
+    "english": [
+      "daytime",
+      "during the day",
+      "day"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-257",
+    "simplified": "请问",
+    "pinyin": "qǐng wèn",
+    "english": [
+      "Excuse me, may I ask...?"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-258",
+    "simplified": "哪些",
+    "pinyin": "nǎ xiē",
+    "english": [
+      "which ones?",
+      "who?",
+      "what?"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-259",
+    "simplified": "晚饭",
+    "pinyin": "wǎn fàn",
+    "english": [
+      "evening meal",
+      "dinner",
+      "supper"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-260",
+    "simplified": "小学",
+    "pinyin": "xiǎo xué",
+    "english": [
+      "elementary school; primary school"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-261",
+    "simplified": "饭店",
+    "pinyin": "fàn diàn",
+    "english": [
+      "restaurant",
+      "hotel"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-262",
+    "simplified": "中学",
+    "pinyin": "zhōng xué",
+    "english": [
+      "middle school"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-263",
+    "simplified": "面包",
+    "pinyin": "miàn bāo",
+    "english": [
+      "bread"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-264",
+    "simplified": "生病",
+    "pinyin": "shēng bìng",
+    "english": [
+      "to fall ill"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-265",
+    "simplified": "好听",
+    "pinyin": "hǎo tīng",
+    "english": [
+      "pleasant to hear"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-266",
+    "simplified": "大学生",
+    "pinyin": "dà xué shēng",
+    "english": [
+      "university student",
+      "college student"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-267",
+    "simplified": "超市",
+    "pinyin": "chāo shì",
+    "english": [
+      "supermarket (abbr. for 超级市场)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-268",
+    "simplified": "椅子",
+    "pinyin": "yǐ zi",
+    "english": [
+      "chair"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-269",
+    "simplified": "小朋友",
+    "pinyin": "xiǎo péng yǒu",
+    "english": [
+      "child"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-270",
+    "simplified": "午饭",
+    "pinyin": "wǔ fàn",
+    "english": [
+      "lunch"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-271",
+    "simplified": "做饭",
+    "pinyin": "zuò fàn",
+    "english": [
+      "to prepare a meal",
+      "to cook"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-272",
+    "simplified": "下雨",
+    "pinyin": "xià yǔ",
+    "english": [
+      "to rain"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-273",
+    "simplified": "杯子",
+    "pinyin": "bēi zi",
+    "english": [
+      "cup",
+      "glass"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-274",
+    "simplified": "中文",
+    "pinyin": "Zhōng wén",
+    "english": [
+      "Chinese language"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-275",
+    "simplified": "早饭",
+    "pinyin": "zǎo fàn",
+    "english": [
+      "breakfast"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-276",
+    "simplified": "一点儿",
+    "pinyin": "yī diǎn r",
+    "english": [
+      "erhua variant of 一点",
+      "a bit; a little bit",
+      "(used in negative expressions) (not) the least bit"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-277",
+    "simplified": "书店",
+    "pinyin": "shū diàn",
+    "english": [
+      "bookstore"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-278",
+    "simplified": "星期天",
+    "pinyin": "Xīng qī tiān",
+    "english": [
+      "Sunday"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-279",
+    "simplified": "看病",
+    "pinyin": "kàn bìng",
+    "english": [
+      "to visit a doctor",
+      "to see a patient"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-280",
+    "simplified": "电影院",
+    "pinyin": "diàn yǐng yuàn",
+    "english": [
+      "cinema; movie theater"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-281",
+    "simplified": "下课",
+    "pinyin": "xià kè",
+    "english": [
+      "to finish class",
+      "to get out of class",
+      "(fig.) (esp. of a sports coach) to be dismissed"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-282",
+    "simplified": "米饭",
+    "pinyin": "mǐ fàn",
+    "english": [
+      "(cooked) rice"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-283",
+    "simplified": "有点儿",
+    "pinyin": "yǒu diǎn r",
+    "english": [
+      "slightly",
+      "a little",
+      "somewhat"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-284",
+    "simplified": "饺子",
+    "pinyin": "jiǎo zi",
+    "english": [
+      "dumpling",
+      "pot-sticker"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-285",
+    "simplified": "小学生",
+    "pinyin": "xiǎo xué shēng",
+    "english": [
+      "primary school student",
+      "schoolchild",
+      "(fig.) beginner"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-286",
+    "simplified": "外边",
+    "pinyin": "wài bian",
+    "english": [
+      "outside",
+      "outer surface",
+      "abroad"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-287",
+    "simplified": "中学生",
+    "pinyin": "zhōng xué shēng",
+    "english": [
+      "middle-school student",
+      "high school student"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-288",
+    "simplified": "星期日",
+    "pinyin": "Xīng qī rì",
+    "english": [
+      "Sunday"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-289",
+    "simplified": "汉语",
+    "pinyin": "Hàn yǔ",
+    "english": [
+      "Chinese language"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-290",
+    "simplified": "包子",
+    "pinyin": "bāo zi",
+    "english": [
+      "bao (steamed stuffed bun)"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-291",
+    "simplified": "不客气",
+    "pinyin": "bù kè qi",
+    "english": [
+      "you're welcome",
+      "don't mention it",
+      "impolite"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-292",
+    "simplified": "汉字",
+    "pinyin": "hàn zì",
+    "english": [
+      "Chinese character",
+      "Japanese: kanji",
+      "Korean: hanja"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-293",
+    "simplified": "好玩儿",
+    "pinyin": "hǎo wán r",
+    "english": [
+      "erhua variant of 好玩",
+      "amusing",
+      "fun"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-1-294",
+    "simplified": "面条儿",
+    "pinyin": "miàn tiáo r",
+    "english": [
+      "erhua variant of 面条",
+      "noodles"
+    ],
+    "hsk_level": 1
+  },
+  {
+    "id": "hsk3-2-001",
+    "simplified": "就",
+    "pinyin": "jiù",
+    "english": [
+      "(after a suppositional clause) in that case; then",
+      "(after a clause of action) as soon as; immediately after",
+      "(same as 是) merely; nothing else but; simply; just; precisely; exactly"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-002",
+    "simplified": "着",
+    "pinyin": "zhāo",
+    "english": [
+      "(chess) move",
+      "trick",
+      "all right!"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-003",
+    "simplified": "啊",
+    "pinyin": "ā",
+    "english": [
+      "interjection of surprise",
+      "Ah!",
+      "Oh!"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-004",
+    "simplified": "让",
+    "pinyin": "ràng",
+    "english": [
+      "to yield",
+      "to permit",
+      "to let sb do sth"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-005",
+    "simplified": "但",
+    "pinyin": "dàn",
+    "english": [
+      "but; yet; however; still",
+      "merely; only; just"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-006",
+    "simplified": "自己",
+    "pinyin": "zì jǐ",
+    "english": [
+      "oneself",
+      "one's own"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-007",
+    "simplified": "得",
+    "pinyin": "dé",
+    "english": [
+      "to obtain",
+      "to get",
+      "to gain"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-008",
+    "simplified": "过",
+    "pinyin": "Guō",
+    "english": [
+      "surname Guo"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-009",
+    "simplified": "从",
+    "pinyin": "cóng",
+    "english": [
+      "variant of 从"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-010",
+    "simplified": "等",
+    "pinyin": "děng",
+    "english": [
+      "class",
+      "rank",
+      "grade"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-011",
+    "simplified": "出",
+    "pinyin": "chū",
+    "english": [
+      "to go out",
+      "to come out",
+      "to occur"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-012",
+    "simplified": "已经",
+    "pinyin": "yǐ jīng",
+    "english": [
+      "already"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-013",
+    "simplified": "这样",
+    "pinyin": "zhè yàng",
+    "english": [
+      "this kind of",
+      "so",
+      "this way"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-014",
+    "simplified": "最",
+    "pinyin": "zuì",
+    "english": [
+      "variant of 最"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-015",
+    "simplified": "因为",
+    "pinyin": "yīn wèi",
+    "english": [
+      "because",
+      "owing to",
+      "on account of"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-016",
+    "simplified": "次",
+    "pinyin": "cì",
+    "english": [
+      "next in sequence",
+      "second",
+      "the second (day, time etc)"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-017",
+    "simplified": "走",
+    "pinyin": "zǒu",
+    "english": [
+      "to walk",
+      "to go",
+      "to run"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-018",
+    "simplified": "但是",
+    "pinyin": "dàn shì",
+    "english": [
+      "but; however"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-019",
+    "simplified": "时",
+    "pinyin": "shí",
+    "english": [
+      "old variant of 时"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-020",
+    "simplified": "可能",
+    "pinyin": "kě néng",
+    "english": [
+      "might (happen)",
+      "possible",
+      "probable"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-021",
+    "simplified": "地",
+    "pinyin": "de",
+    "english": [
+      "-ly",
+      "structural particle: used before a verb or adjective, linking it to preceding modifying adverbial adjunct"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-022",
+    "simplified": "开始",
+    "pinyin": "kāi shǐ",
+    "english": [
+      "to begin",
+      "beginning",
+      "to start"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-023",
+    "simplified": "跟",
+    "pinyin": "gēn",
+    "english": [
+      "heel",
+      "to follow closely",
+      "to go with"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-024",
+    "simplified": "打",
+    "pinyin": "dá",
+    "english": [
+      "dozen (loanword)"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-025",
+    "simplified": "快",
+    "pinyin": "kuài",
+    "english": [
+      "rapid",
+      "quick",
+      "speed"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-026",
+    "simplified": "比",
+    "pinyin": "Bǐ",
+    "english": [
+      "Belgium",
+      "Belgian",
+      "abbr. for 比利时"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-027",
+    "simplified": "所以",
+    "pinyin": "suǒ yǐ",
+    "english": [
+      "therefore",
+      "as a result",
+      "so"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-028",
+    "simplified": "还是",
+    "pinyin": "hái shi",
+    "english": [
+      "still (as before)",
+      "had better",
+      "unexpectedly"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-029",
+    "simplified": "那么",
+    "pinyin": "nà me",
+    "english": [
+      "like that",
+      "in that way",
+      "or so"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-030",
+    "simplified": "这么",
+    "pinyin": "zhè me",
+    "english": [
+      "so much",
+      "this much",
+      "how much?"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-031",
+    "simplified": "起来",
+    "pinyin": "qǐ lai",
+    "english": [
+      "to stand up",
+      "to get up",
+      "also pr. [qǐ lái]"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-032",
+    "simplified": "一起",
+    "pinyin": "yī qǐ",
+    "english": [
+      "in the same place",
+      "together",
+      "with"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-033",
+    "simplified": "位",
+    "pinyin": "wèi",
+    "english": [
+      "position",
+      "location",
+      "place"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-034",
+    "simplified": "希望",
+    "pinyin": "xī wàng",
+    "english": [
+      "to hope",
+      "a hope; a wish"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-035",
+    "simplified": "手",
+    "pinyin": "shǒu",
+    "english": [
+      "hand",
+      "(formal) to hold",
+      "person engaged in certain types of work"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-036",
+    "simplified": "别",
+    "pinyin": "Bié",
+    "english": [
+      "surname Bie"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-037",
+    "simplified": "名",
+    "pinyin": "míng",
+    "english": [
+      "name",
+      "noun (part of speech)",
+      "place (e.g. among winners)"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-038",
+    "simplified": "长",
+    "pinyin": "cháng",
+    "english": [
+      "length",
+      "long",
+      "forever"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-039",
+    "simplified": "告诉",
+    "pinyin": "gào sù",
+    "english": [
+      "to press charges; to file a complaint"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-040",
+    "simplified": "出来",
+    "pinyin": "chū lái",
+    "english": [
+      "to come out",
+      "to appear",
+      "to arise"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-041",
+    "simplified": "事情",
+    "pinyin": "shì qing",
+    "english": [
+      "affair; matter; thing; business"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-042",
+    "simplified": "条",
+    "pinyin": "tiáo",
+    "english": [
+      "strip",
+      "item",
+      "article"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-043",
+    "simplified": "拿",
+    "pinyin": "ná",
+    "english": [
+      "old variant of 拿"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-044",
+    "simplified": "高",
+    "pinyin": "Gāo",
+    "english": [
+      "surname Gao"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-045",
+    "simplified": "正",
+    "pinyin": "zhēng",
+    "english": [
+      "first month of the lunar year"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-046",
+    "simplified": "为什么",
+    "pinyin": "wèi shén me",
+    "english": [
+      "why?",
+      "for what reason?"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-047",
+    "simplified": "头",
+    "pinyin": "tóu",
+    "english": [
+      "head",
+      "hair style",
+      "the top"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-048",
+    "simplified": "准备",
+    "pinyin": "zhǔn bèi",
+    "english": [
+      "preparation",
+      "to prepare",
+      "to intend"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-049",
+    "simplified": "进",
+    "pinyin": "jìn",
+    "english": [
+      "to go forward",
+      "to advance",
+      "to go in"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-050",
+    "simplified": "每",
+    "pinyin": "měi",
+    "english": [
+      "each",
+      "every"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-051",
+    "simplified": "周",
+    "pinyin": "Zhōu",
+    "english": [
+      "surname Zhou",
+      "Zhou Dynasty (1046-256 BC)"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-052",
+    "simplified": "过去",
+    "pinyin": "guò qù",
+    "english": [
+      "(in the) past",
+      "former",
+      "previous"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-053",
+    "simplified": "送",
+    "pinyin": "sòng",
+    "english": [
+      "to send; to deliver; to transmit",
+      "to give (as a present)",
+      "to see (sb) off"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-054",
+    "simplified": "笑",
+    "pinyin": "xiào",
+    "english": [
+      "old variant of 笑"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-055",
+    "simplified": "不错",
+    "pinyin": "bù cuò",
+    "english": [
+      "correct",
+      "right",
+      "not bad"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-056",
+    "simplified": "帮",
+    "pinyin": "bāng",
+    "english": [
+      "old variant of 帮"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-057",
+    "simplified": "完",
+    "pinyin": "wán",
+    "english": [
+      "to finish",
+      "to be over",
+      "whole"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-058",
+    "simplified": "站",
+    "pinyin": "zhàn",
+    "english": [
+      "station",
+      "to stand",
+      "to halt"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-059",
+    "simplified": "路",
+    "pinyin": "Lù",
+    "english": [
+      "surname Lu"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-060",
+    "simplified": "门",
+    "pinyin": "Mén",
+    "english": [
+      "surname Men"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-061",
+    "simplified": "花",
+    "pinyin": "Huā",
+    "english": [
+      "surname Hua"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-062",
+    "simplified": "虽然",
+    "pinyin": "suī rán",
+    "english": [
+      "although; even though (often used correlatively with 是 or 是 etc)"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-063",
+    "simplified": "回来",
+    "pinyin": "huí lai",
+    "english": [
+      "to return; to come back"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-064",
+    "simplified": "球",
+    "pinyin": "qiú",
+    "english": [
+      "ball",
+      "sphere",
+      "globe"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-065",
+    "simplified": "错",
+    "pinyin": "Cuò",
+    "english": [
+      "surname Cuo"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-066",
+    "simplified": "间",
+    "pinyin": "jiān",
+    "english": [
+      "between",
+      "among",
+      "within a definite time or space"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-067",
+    "simplified": "跑",
+    "pinyin": "páo",
+    "english": [
+      "(of an animal) to paw (the ground)"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-068",
+    "simplified": "万",
+    "pinyin": "mò",
+    "english": [
+      "used in 俟"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-069",
+    "simplified": "动",
+    "pinyin": "dòng",
+    "english": [
+      "(of sth) to move",
+      "to set in movement",
+      "to displace"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-070",
+    "simplified": "面",
+    "pinyin": "miàn",
+    "english": [
+      "face",
+      "side",
+      "surface"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-071",
+    "simplified": "下来",
+    "pinyin": "xià lai",
+    "english": [
+      "to come down",
+      "(completed action marker)",
+      "(after verb of motion, indicates motion down and towards us, also fig.)"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-072",
+    "simplified": "远",
+    "pinyin": "yuǎn",
+    "english": [
+      "far",
+      "distant",
+      "remote"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-073",
+    "simplified": "快乐",
+    "pinyin": "kuài lè",
+    "english": [
+      "happy; joyful"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-074",
+    "simplified": "里面",
+    "pinyin": "lǐ miàn",
+    "english": [
+      "inside",
+      "interior",
+      "also pr. [lǐ mian]"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-075",
+    "simplified": "懂",
+    "pinyin": "dǒng",
+    "english": [
+      "to understand",
+      "to comprehend"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-076",
+    "simplified": "过来",
+    "pinyin": "guò lái",
+    "english": [
+      "to come over",
+      "to manage",
+      "to handle"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-077",
+    "simplified": "记得",
+    "pinyin": "jì de",
+    "english": [
+      "to remember"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-078",
+    "simplified": "药",
+    "pinyin": "yào",
+    "english": [
+      "leaf of the iris",
+      "variant of 药"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-079",
+    "simplified": "身体",
+    "pinyin": "shēn tǐ",
+    "english": [
+      "the body",
+      "one's health",
+      "in person"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-080",
+    "simplified": "包",
+    "pinyin": "Bāo",
+    "english": [
+      "surname Bao"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-081",
+    "simplified": "那样",
+    "pinyin": "nà yàng",
+    "english": [
+      "that kind",
+      "that sort"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-082",
+    "simplified": "往",
+    "pinyin": "wǎng",
+    "english": [
+      "to go (in a direction)",
+      "to",
+      "towards"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-083",
+    "simplified": "楼",
+    "pinyin": "Lóu",
+    "english": [
+      "surname Lou"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-084",
+    "simplified": "飞",
+    "pinyin": "fēi",
+    "english": [
+      "to fly"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-085",
+    "simplified": "介绍",
+    "pinyin": "jiè shào",
+    "english": [
+      "to introduce (sb to sb)",
+      "to give a presentation",
+      "to present (sb for a job etc)"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-086",
+    "simplified": "出去",
+    "pinyin": "chū qù",
+    "english": [
+      "to go out"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-087",
+    "simplified": "眼睛",
+    "pinyin": "yǎn jing",
+    "english": [
+      "eye"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-088",
+    "simplified": "近",
+    "pinyin": "jìn",
+    "english": [
+      "near",
+      "close to",
+      "approximately"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-089",
+    "simplified": "下去",
+    "pinyin": "xià qù",
+    "english": [
+      "to go down",
+      "to descend",
+      "to go on"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-090",
+    "simplified": "离",
+    "pinyin": "chī",
+    "english": [
+      "mythical beast (archaic)"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-091",
+    "simplified": "经常",
+    "pinyin": "jīng cháng",
+    "english": [
+      "frequently; constantly; regularly; often",
+      "day-to-day; everyday; daily"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-092",
+    "simplified": "票",
+    "pinyin": "piào",
+    "english": [
+      "ticket",
+      "ballot",
+      "banknote"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-093",
+    "simplified": "床",
+    "pinyin": "chuáng",
+    "english": [
+      "bed",
+      "couch",
+      "classifier for beds"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-094",
+    "simplified": "教",
+    "pinyin": "Jiào",
+    "english": [
+      "surname Jiao"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-095",
+    "simplified": "意思",
+    "pinyin": "yì si",
+    "english": [
+      "idea",
+      "opinion",
+      "meaning"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-096",
+    "simplified": "忘",
+    "pinyin": "wàng",
+    "english": [
+      "to forget",
+      "to overlook",
+      "to neglect"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-097",
+    "simplified": "画",
+    "pinyin": "huà",
+    "english": [
+      "to draw; to paint",
+      "picture; painting",
+      "to draw (a line) (variant of 划)"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-098",
+    "simplified": "运动",
+    "pinyin": "yùn dòng",
+    "english": [
+      "to move",
+      "to exercise",
+      "sports"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-099",
+    "simplified": "回去",
+    "pinyin": "huí qu",
+    "english": [
+      "to return",
+      "to go back"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-100",
+    "simplified": "妻子",
+    "pinyin": "qī zǐ",
+    "english": [
+      "wife and children"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-101",
+    "simplified": "鱼",
+    "pinyin": "Yú",
+    "english": [
+      "surname Yu"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-102",
+    "simplified": "累",
+    "pinyin": "lěi",
+    "english": [
+      "to accumulate",
+      "to involve or implicate (Taiwan pr. [lèi])",
+      "continuous"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-103",
+    "simplified": "打开",
+    "pinyin": "dǎ kāi",
+    "english": [
+      "to open",
+      "to show (a ticket)",
+      "to turn on"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-104",
+    "simplified": "肉",
+    "pinyin": "ròu",
+    "english": [
+      "meat",
+      "flesh",
+      "pulp (of a fruit)"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-105",
+    "simplified": "班",
+    "pinyin": "Bān",
+    "english": [
+      "surname Ban"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-106",
+    "simplified": "坏",
+    "pinyin": "huài",
+    "english": [
+      "bad",
+      "spoiled",
+      "broken"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-107",
+    "simplified": "笔",
+    "pinyin": "bǐ",
+    "english": [
+      "pen",
+      "pencil",
+      "writing brush"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-108",
+    "simplified": "上面",
+    "pinyin": "shàng miàn",
+    "english": [
+      "on top of",
+      "above-mentioned",
+      "also pr. [shàng mian]"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-109",
+    "simplified": "洗",
+    "pinyin": "xǐ",
+    "english": [
+      "to wash; to bathe",
+      "to develop (photographs)",
+      "to shuffle (cards etc)"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-110",
+    "simplified": "后面",
+    "pinyin": "hòu mian",
+    "english": [
+      "the back; the rear; the last bit",
+      "behind; near the end; at the back",
+      "later; afterwards"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-111",
+    "simplified": "外面",
+    "pinyin": "wài miàn",
+    "english": [
+      "outside (also pr. [wài mian] for this sense)",
+      "surface",
+      "exterior"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-112",
+    "simplified": "丈夫",
+    "pinyin": "zhàng fu",
+    "english": [
+      "husband"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-113",
+    "simplified": "左",
+    "pinyin": "Zuǒ",
+    "english": [
+      "surname Zuo"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-114",
+    "simplified": "下面",
+    "pinyin": "xià miàn",
+    "english": [
+      "below",
+      "under",
+      "next"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-115",
+    "simplified": "右",
+    "pinyin": "yòu",
+    "english": [
+      "(bound form) right; right-hand side",
+      "(bound form) (politics) right of center",
+      "(bound form) (old) west"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-116",
+    "simplified": "生日",
+    "pinyin": "shēng rì",
+    "english": [
+      "birthday"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-117",
+    "simplified": "有时",
+    "pinyin": "yǒu shí",
+    "english": [
+      "sometimes",
+      "now and then"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-118",
+    "simplified": "词",
+    "pinyin": "cí",
+    "english": [
+      "old variant of 词"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-119",
+    "simplified": "鸟",
+    "pinyin": "diǎo",
+    "english": [
+      "variant of 屌",
+      "penis"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-120",
+    "simplified": "进去",
+    "pinyin": "jìn qù",
+    "english": [
+      "to go in"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-121",
+    "simplified": "疼",
+    "pinyin": "téng",
+    "english": [
+      "(it) hurts; sore",
+      "to love dearly"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-122",
+    "simplified": "路上",
+    "pinyin": "lù shang",
+    "english": [
+      "on the road",
+      "on a journey",
+      "road surface"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-123",
+    "simplified": "酒店",
+    "pinyin": "jiǔ diàn",
+    "english": [
+      "wine shop",
+      "pub (public house)",
+      "hotel"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-124",
+    "simplified": "咖啡",
+    "pinyin": "kā fēi",
+    "english": [
+      "coffee (loanword)"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-125",
+    "simplified": "考试",
+    "pinyin": "kǎo shì",
+    "english": [
+      "to take an exam",
+      "exam"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-126",
+    "simplified": "慢",
+    "pinyin": "màn",
+    "english": [
+      "slow"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-127",
+    "simplified": "前面",
+    "pinyin": "qián miàn",
+    "english": [
+      "ahead",
+      "in front",
+      "preceding"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-128",
+    "simplified": "旁边",
+    "pinyin": "páng biān",
+    "english": [
+      "side; adjacent place"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-129",
+    "simplified": "帮忙",
+    "pinyin": "bāng máng",
+    "english": [
+      "to help",
+      "to lend a hand",
+      "to do a favor"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-130",
+    "simplified": "进来",
+    "pinyin": "jìn lái",
+    "english": [
+      "to come in"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-131",
+    "simplified": "颜色",
+    "pinyin": "yán sè",
+    "english": [
+      "color",
+      "countenance",
+      "appearance"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-132",
+    "simplified": "高中",
+    "pinyin": "gāo zhōng",
+    "english": [
+      "senior high school",
+      "abbr. for 高级中学"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-133",
+    "simplified": "考",
+    "pinyin": "kǎo",
+    "english": [
+      "to beat",
+      "to hit",
+      "variant of 考"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-134",
+    "simplified": "上去",
+    "pinyin": "shàng qù",
+    "english": [
+      "to go up"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-135",
+    "simplified": "红色",
+    "pinyin": "hóng sè",
+    "english": [
+      "red (color)",
+      "revolutionary"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-136",
+    "simplified": "游",
+    "pinyin": "Yóu",
+    "english": [
+      "surname You"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-137",
+    "simplified": "一会儿",
+    "pinyin": "yī huì r",
+    "english": [
+      "a moment",
+      "a while",
+      "in a moment"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-138",
+    "simplified": "机场",
+    "pinyin": "jī chǎng",
+    "english": [
+      "airport; airfield",
+      "(slang) service provider for Shadowsocks or similar software for circumventing Internet censorship"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-139",
+    "simplified": "踢",
+    "pinyin": "tī",
+    "english": [
+      "to kick",
+      "to play (e.g. soccer)",
+      "(slang) butch (in a lesbian relationship)"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-140",
+    "simplified": "舒服",
+    "pinyin": "shū fu",
+    "english": [
+      "comfortable",
+      "feeling well"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-141",
+    "simplified": "黑色",
+    "pinyin": "hēi sè",
+    "english": [
+      "black"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-142",
+    "simplified": "绿色",
+    "pinyin": "lǜ sè",
+    "english": [
+      "green"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-143",
+    "simplified": "网上",
+    "pinyin": "wǎng shàng",
+    "english": [
+      "online"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-144",
+    "simplified": "旅游",
+    "pinyin": "lǚ yóu",
+    "english": [
+      "trip",
+      "journey",
+      "tourism"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-145",
+    "simplified": "足球",
+    "pinyin": "zú qiú",
+    "english": [
+      "soccer ball",
+      "a football",
+      "soccer"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-146",
+    "simplified": "白色",
+    "pinyin": "bái sè",
+    "english": [
+      "white",
+      "fig. reactionary",
+      "anti-communist"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-147",
+    "simplified": "题",
+    "pinyin": "Tí",
+    "english": [
+      "surname Ti"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-148",
+    "simplified": "门口",
+    "pinyin": "mén kǒu",
+    "english": [
+      "doorway",
+      "gate"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-149",
+    "simplified": "不好意思",
+    "pinyin": "bù hǎo yì si",
+    "english": [
+      "to feel embarrassed",
+      "to find it embarrassing",
+      "to be sorry (for inconveniencing sb)"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-150",
+    "simplified": "奶奶",
+    "pinyin": "nǎi nai",
+    "english": [
+      "(informal) grandma (paternal grandmother)",
+      "(respectful) mistress of the house",
+      "(coll.) boobies"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-151",
+    "simplified": "右边",
+    "pinyin": "yòu bian",
+    "english": [
+      "right side",
+      "right, to the right"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-152",
+    "simplified": "有意思",
+    "pinyin": "yǒu yì si",
+    "english": [
+      "interesting",
+      "meaningful",
+      "enjoyable"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-153",
+    "simplified": "出门",
+    "pinyin": "chū mén",
+    "english": [
+      "to go out",
+      "to leave home",
+      "to go on a journey"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-154",
+    "simplified": "地铁",
+    "pinyin": "dì tiě",
+    "english": [
+      "underground railway; subway",
+      "subway train"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-155",
+    "simplified": "小时候",
+    "pinyin": "xiǎo shí hou",
+    "english": [
+      "in one's childhood"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-156",
+    "simplified": "爷爷",
+    "pinyin": "yé ye",
+    "english": [
+      "(coll.) father's father",
+      "paternal grandfather"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-157",
+    "simplified": "上来",
+    "pinyin": "shàng lái",
+    "english": [
+      "to come up",
+      "to approach",
+      "(verb complement indicating success)"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-158",
+    "simplified": "姓",
+    "pinyin": "xìng",
+    "english": [
+      "family name",
+      "surname",
+      "to be surnamed"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-159",
+    "simplified": "篮球",
+    "pinyin": "lán qiú",
+    "english": [
+      "basketball"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-160",
+    "simplified": "游泳",
+    "pinyin": "yóu yǒng",
+    "english": [
+      "swimming",
+      "to swim"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-161",
+    "simplified": "裤子",
+    "pinyin": "kù zi",
+    "english": [
+      "variant of 裤子, trousers",
+      "pants"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-162",
+    "simplified": "跳舞",
+    "pinyin": "tiào wǔ",
+    "english": [
+      "to dance"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-163",
+    "simplified": "阴",
+    "pinyin": "Yīn",
+    "english": [
+      "surname Yin"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-164",
+    "simplified": "上网",
+    "pinyin": "shàng wǎng",
+    "english": [
+      "to go online",
+      "to connect to the Internet",
+      "(of a document etc) to be uploaded to the Internet"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-165",
+    "simplified": "商场",
+    "pinyin": "shāng chǎng",
+    "english": [
+      "shopping mall",
+      "shopping center",
+      "department store"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-166",
+    "simplified": "外国",
+    "pinyin": "wài guó",
+    "english": [
+      "foreign (country)"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-167",
+    "simplified": "姓名",
+    "pinyin": "xìng míng",
+    "english": [
+      "surname and given name",
+      "full name"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-168",
+    "simplified": "车站",
+    "pinyin": "chē zhàn",
+    "english": [
+      "rail station",
+      "bus stop"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-169",
+    "simplified": "走路",
+    "pinyin": "zǒu lù",
+    "english": [
+      "to walk",
+      "to go on foot"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-170",
+    "simplified": "左边",
+    "pinyin": "zuǒ bian",
+    "english": [
+      "left",
+      "the left side",
+      "to the left of"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-171",
+    "simplified": "从小",
+    "pinyin": "cóng xiǎo",
+    "english": [
+      "from childhood",
+      "from a young age"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-172",
+    "simplified": "爱好",
+    "pinyin": "ài hào",
+    "english": [
+      "to like; to be fond of; to take pleasure in; to be keen on",
+      "interest; hobby"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-173",
+    "simplified": "教室",
+    "pinyin": "jiào shì",
+    "english": [
+      "classroom"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-174",
+    "simplified": "快要",
+    "pinyin": "kuài yào",
+    "english": [
+      "nearly at the point of (doing sth); about to (do sth)"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-175",
+    "simplified": "门票",
+    "pinyin": "mén piào",
+    "english": [
+      "ticket (for theater, cinema etc)"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-176",
+    "simplified": "机票",
+    "pinyin": "jī piào",
+    "english": [
+      "air ticket",
+      "passenger ticket"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-177",
+    "simplified": "手表",
+    "pinyin": "shǒu biǎo",
+    "english": [
+      "wristwatch"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-178",
+    "simplified": "出国",
+    "pinyin": "chū guó",
+    "english": [
+      "to go abroad; to leave the country"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-179",
+    "simplified": "跑步",
+    "pinyin": "pǎo bù",
+    "english": [
+      "to run",
+      "to jog",
+      "(military) to march at the double"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-180",
+    "simplified": "药店",
+    "pinyin": "yào diàn",
+    "english": [
+      "pharmacy"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-181",
+    "simplified": "晴",
+    "pinyin": "qíng",
+    "english": [
+      "clear",
+      "fine (weather)"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-182",
+    "simplified": "洗手间",
+    "pinyin": "xǐ shǒu jiān",
+    "english": [
+      "toilet",
+      "lavatory",
+      "washroom"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-183",
+    "simplified": "开学",
+    "pinyin": "kāi xué",
+    "english": [
+      "foundation of a University or College",
+      "school opening",
+      "the start of a new term"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-184",
+    "simplified": "个子",
+    "pinyin": "gè zi",
+    "english": [
+      "height",
+      "stature",
+      "build"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-185",
+    "simplified": "没意思",
+    "pinyin": "méi yì si",
+    "english": [
+      "boring",
+      "of no interest"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-186",
+    "simplified": "书包",
+    "pinyin": "shū bāo",
+    "english": [
+      "schoolbag",
+      "satchel",
+      "bookbag"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-187",
+    "simplified": "本子",
+    "pinyin": "běn zi",
+    "english": [
+      "book",
+      "notebook",
+      "Japanese-style self-published comic (esp. an erotic one), aka \"dōjinshi\""
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-188",
+    "simplified": "过年",
+    "pinyin": "guò nián",
+    "english": [
+      "to celebrate the Chinese New Year"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-189",
+    "simplified": "绿茶",
+    "pinyin": "lǜ chá",
+    "english": [
+      "green tea",
+      "(slang) (of a girl) seemingly innocent and charming but actually calculating and manipulative",
+      "a girl who has these qualities"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-190",
+    "simplified": "打车",
+    "pinyin": "dǎ chē",
+    "english": [
+      "to take a taxi (in town)",
+      "to hitch a lift"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-191",
+    "simplified": "饭馆",
+    "pinyin": "fàn guǎn",
+    "english": [
+      "restaurant"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-192",
+    "simplified": "女孩儿",
+    "pinyin": "nǚ hái r",
+    "english": [
+      "erhua variant of 女孩",
+      "girl"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-193",
+    "simplified": "奶茶",
+    "pinyin": "nǎi chá",
+    "english": [
+      "milk tea"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-194",
+    "simplified": "红茶",
+    "pinyin": "hóng chá",
+    "english": [
+      "black tea"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-195",
+    "simplified": "小孩儿",
+    "pinyin": "xiǎo hái r",
+    "english": [
+      "erhua variant of 小孩",
+      "child"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-196",
+    "simplified": "公交车",
+    "pinyin": "gōng jiāo chē",
+    "english": [
+      "public transport vehicle",
+      "town bus"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-2-197",
+    "simplified": "男孩儿",
+    "pinyin": "nán hái r",
+    "english": [
+      "erhua variant of 男孩",
+      "boy"
+    ],
+    "hsk_level": 2
+  },
+  {
+    "id": "hsk3-3-001",
+    "simplified": "把",
+    "pinyin": "bǎ",
+    "english": [
+      "to hold; to grasp",
+      "to hold a baby in position to help it urinate or defecate",
+      "handlebar"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-002",
+    "simplified": "被",
+    "pinyin": "bèi",
+    "english": [
+      "quilt",
+      "to cover (with)",
+      "(literary) to suffer (a misfortune)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-003",
+    "simplified": "为",
+    "pinyin": "wéi",
+    "english": [
+      "as (in the capacity of)",
+      "to take sth as",
+      "to act as"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-004",
+    "simplified": "中",
+    "pinyin": "Zhōng",
+    "english": [
+      "China",
+      "Chinese",
+      "surname Zhong"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-005",
+    "simplified": "用",
+    "pinyin": "yòng",
+    "english": [
+      "to use",
+      "to employ",
+      "to have to"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-006",
+    "simplified": "如果",
+    "pinyin": "rú guǒ",
+    "english": [
+      "if",
+      "in case",
+      "in the event that"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-007",
+    "simplified": "又",
+    "pinyin": "yòu",
+    "english": [
+      "(once) again",
+      "also",
+      "both... and..."
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-008",
+    "simplified": "可",
+    "pinyin": "kě",
+    "english": [
+      "(prefix) can; may; able to; -able",
+      "to approve; to permit",
+      "to suit"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-009",
+    "simplified": "该",
+    "pinyin": "gāi",
+    "english": [
+      "should",
+      "ought to",
+      "probably"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-010",
+    "simplified": "更",
+    "pinyin": "gēng",
+    "english": [
+      "to change or replace",
+      "to experience",
+      "one of the five two-hour periods into which the night was formerly divided"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-011",
+    "simplified": "需要",
+    "pinyin": "xū yào",
+    "english": [
+      "to need; to want; to demand; to require",
+      "needs"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-012",
+    "simplified": "才",
+    "pinyin": "cái",
+    "english": [
+      "ability; talent",
+      "sb of a certain type",
+      "a capable individual"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-013",
+    "simplified": "像",
+    "pinyin": "xiàng",
+    "english": [
+      "to resemble",
+      "to be like",
+      "to look as if"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-014",
+    "simplified": "向",
+    "pinyin": "Xiàng",
+    "english": [
+      "surname Xiang"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-015",
+    "simplified": "认为",
+    "pinyin": "rèn wéi",
+    "english": [
+      "to believe; to think; to consider; to feel"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-016",
+    "simplified": "起",
+    "pinyin": "qǐ",
+    "english": [
+      "to rise",
+      "to raise",
+      "to get up"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-017",
+    "simplified": "应该",
+    "pinyin": "yīng gāi",
+    "english": [
+      "ought to",
+      "should",
+      "must"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-018",
+    "simplified": "带",
+    "pinyin": "dài",
+    "english": [
+      "band",
+      "belt",
+      "girdle"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-019",
+    "simplified": "种",
+    "pinyin": "zhǒng",
+    "english": [
+      "seed",
+      "species",
+      "kind"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-020",
+    "simplified": "发现",
+    "pinyin": "fā xiàn",
+    "english": [
+      "to notice; to become aware of",
+      "to discover; to find; to detect",
+      "a discovery"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-021",
+    "simplified": "一定",
+    "pinyin": "yī dìng",
+    "english": [
+      "surely",
+      "certainly",
+      "necessarily"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-022",
+    "simplified": "生活",
+    "pinyin": "shēng huó",
+    "english": [
+      "to live",
+      "life",
+      "livelihood"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-023",
+    "simplified": "一直",
+    "pinyin": "yī zhí",
+    "english": [
+      "straight (in a straight line)",
+      "continuously; always; all the way through"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-024",
+    "simplified": "发生",
+    "pinyin": "fā shēng",
+    "english": [
+      "to happen; to occur; to take place; to break out"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-025",
+    "simplified": "为了",
+    "pinyin": "wèi le",
+    "english": [
+      "for; for the purpose of; in order to"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-026",
+    "simplified": "一样",
+    "pinyin": "yī yàng",
+    "english": [
+      "same",
+      "like",
+      "equal to"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-027",
+    "simplified": "只是",
+    "pinyin": "zhǐ shì",
+    "english": [
+      "merely; only; just; nothing but",
+      "simply",
+      "but; however"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-028",
+    "simplified": "世界",
+    "pinyin": "shì jiè",
+    "english": [
+      "world"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-029",
+    "simplified": "而且",
+    "pinyin": "ér qiě",
+    "english": [
+      "(not only ...) but also",
+      "moreover",
+      "in addition"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-030",
+    "simplified": "重要",
+    "pinyin": "zhòng yào",
+    "english": [
+      "important",
+      "significant",
+      "major"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-031",
+    "simplified": "必须",
+    "pinyin": "bì xū",
+    "english": [
+      "to have to",
+      "must",
+      "compulsory"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-032",
+    "simplified": "地方",
+    "pinyin": "dì fāng",
+    "english": [
+      "region",
+      "regional (away from the central administration)",
+      "local"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-033",
+    "simplified": "最后",
+    "pinyin": "zuì hòu",
+    "english": [
+      "final",
+      "last",
+      "finally"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-034",
+    "simplified": "老",
+    "pinyin": "lǎo",
+    "english": [
+      "prefix used before the surname of a person or a numeral indicating the order of birth of the children in a family or to indicate affection or familiarity",
+      "old (of people)",
+      "venerable (person)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-035",
+    "simplified": "其他",
+    "pinyin": "qí tā",
+    "english": [
+      "other",
+      "(sth or sb) else",
+      "the rest"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-036",
+    "simplified": "行",
+    "pinyin": "háng",
+    "english": [
+      "row",
+      "line",
+      "commercial firm"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-037",
+    "simplified": "比赛",
+    "pinyin": "bǐ sài",
+    "english": [
+      "competition (sports etc)",
+      "match",
+      "to compete"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-038",
+    "simplified": "然后",
+    "pinyin": "rán hòu",
+    "english": [
+      "then; after that; afterwards"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-039",
+    "simplified": "担心",
+    "pinyin": "dān xīn",
+    "english": [
+      "anxious",
+      "worried",
+      "uneasy"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-040",
+    "simplified": "放",
+    "pinyin": "fàng",
+    "english": [
+      "to put",
+      "to place",
+      "to release"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-041",
+    "simplified": "先",
+    "pinyin": "xiān",
+    "english": [
+      "early",
+      "prior",
+      "former"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-042",
+    "simplified": "或",
+    "pinyin": "huò",
+    "english": [
+      "maybe",
+      "perhaps",
+      "might"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-043",
+    "simplified": "得到",
+    "pinyin": "dé dào",
+    "english": [
+      "to get",
+      "to obtain",
+      "to receive"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-044",
+    "simplified": "张",
+    "pinyin": "Zhāng",
+    "english": [
+      "surname Zhang"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-045",
+    "simplified": "关系",
+    "pinyin": "guān xi",
+    "english": [
+      "relation",
+      "relationship",
+      "to concern"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-046",
+    "simplified": "总",
+    "pinyin": "zǒng",
+    "english": [
+      "general; overall",
+      "to sum up",
+      "in every case; always; invariably"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-047",
+    "simplified": "了解",
+    "pinyin": "liǎo jiě",
+    "english": [
+      "to understand",
+      "to realize",
+      "to find out"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-048",
+    "simplified": "参加",
+    "pinyin": "cān jiā",
+    "english": [
+      "to participate",
+      "to take part",
+      "to join"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-049",
+    "simplified": "国家",
+    "pinyin": "guó jiā",
+    "english": [
+      "country; nation; state"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-050",
+    "simplified": "安全",
+    "pinyin": "ān quán",
+    "english": [
+      "safe; secure",
+      "safety; security"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-051",
+    "simplified": "决定",
+    "pinyin": "jué dìng",
+    "english": [
+      "to decide (to do something)",
+      "to resolve",
+      "decision"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-052",
+    "simplified": "选择",
+    "pinyin": "xuǎn zé",
+    "english": [
+      "to select",
+      "to pick",
+      "choice"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-053",
+    "simplified": "只有",
+    "pinyin": "zhǐ yǒu",
+    "english": [
+      "only have ...",
+      "there is only ...",
+      "(used in combination with 才) it is only if one ... (that one can ...) (Example: 只有通过治疗才能痊愈 \"the only way to cure it is with therapy\")"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-054",
+    "simplified": "或者",
+    "pinyin": "huò zhě",
+    "english": [
+      "or",
+      "possibly; maybe; perhaps"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-055",
+    "simplified": "女人",
+    "pinyin": "nǚ rén",
+    "english": [
+      "woman"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-056",
+    "simplified": "机会",
+    "pinyin": "jī huì",
+    "english": [
+      "opportunity",
+      "chance",
+      "occasion"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-057",
+    "simplified": "受",
+    "pinyin": "shòu",
+    "english": [
+      "to receive",
+      "to accept",
+      "to suffer"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-058",
+    "simplified": "别人",
+    "pinyin": "bié ren",
+    "english": [
+      "other people; others; other person"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-059",
+    "simplified": "发",
+    "pinyin": "fā",
+    "english": [
+      "to send out",
+      "to show (one's feeling)",
+      "to issue"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-060",
+    "simplified": "可是",
+    "pinyin": "kě shì",
+    "english": [
+      "but; however",
+      "(used for emphasis) indeed"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-061",
+    "simplified": "其实",
+    "pinyin": "qí shí",
+    "english": [
+      "actually; in fact; really"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-062",
+    "simplified": "以后",
+    "pinyin": "yǐ hòu",
+    "english": [
+      "after",
+      "later",
+      "afterwards"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-063",
+    "simplified": "要求",
+    "pinyin": "yāo qiú",
+    "english": [
+      "to request",
+      "to require",
+      "requirement"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-064",
+    "simplified": "男人",
+    "pinyin": "nán rén",
+    "english": [
+      "a man",
+      "a male",
+      "men"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-065",
+    "simplified": "信",
+    "pinyin": "xìn",
+    "english": [
+      "letter",
+      "mail",
+      "to trust"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-066",
+    "simplified": "当然",
+    "pinyin": "dāng rán",
+    "english": [
+      "only natural",
+      "as it should be",
+      "certainly"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-067",
+    "simplified": "接",
+    "pinyin": "jiē",
+    "english": [
+      "to receive",
+      "to answer (the phone)",
+      "to meet or welcome sb"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-068",
+    "simplified": "相信",
+    "pinyin": "xiāng xìn",
+    "english": [
+      "to be convinced (that sth is true); to believe; to accept sth as true"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-069",
+    "simplified": "刚",
+    "pinyin": "gāng",
+    "english": [
+      "hard",
+      "firm",
+      "strong"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-070",
+    "simplified": "只要",
+    "pinyin": "zhǐ yào",
+    "english": [
+      "if only",
+      "so long as"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-071",
+    "simplified": "不同",
+    "pinyin": "bù tóng",
+    "english": [
+      "different",
+      "distinct",
+      "not the same"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-072",
+    "simplified": "解决",
+    "pinyin": "jiě jué",
+    "english": [
+      "to solve; to resolve; to settle (a problem)",
+      "to eliminate; to wipe out (an enemy, bandits etc)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-073",
+    "simplified": "干",
+    "pinyin": "gān",
+    "english": [
+      "old variant of 干"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-074",
+    "simplified": "关于",
+    "pinyin": "guān yú",
+    "english": [
+      "pertaining to",
+      "concerning",
+      "with regard to"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-075",
+    "simplified": "完成",
+    "pinyin": "wán chéng",
+    "english": [
+      "to complete; to accomplish"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-076",
+    "simplified": "结束",
+    "pinyin": "jié shù",
+    "english": [
+      "termination",
+      "to finish",
+      "to end"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-077",
+    "simplified": "帮助",
+    "pinyin": "bāng zhù",
+    "english": [
+      "assistance; aid",
+      "to help; to assist"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-078",
+    "simplified": "变",
+    "pinyin": "biàn",
+    "english": [
+      "to change",
+      "to become different",
+      "to transform"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-079",
+    "simplified": "加",
+    "pinyin": "Jiā",
+    "english": [
+      "Canada (abbr. for 大)",
+      "surname Jia"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-080",
+    "simplified": "努力",
+    "pinyin": "nǔ lì",
+    "english": [
+      "to make an effort; to try hard; to strive",
+      "hard-working; conscientious"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-081",
+    "simplified": "有关",
+    "pinyin": "yǒu guān",
+    "english": [
+      "to have sth to do with",
+      "to relate to",
+      "related to"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-082",
+    "simplified": "以前",
+    "pinyin": "yǐ qián",
+    "english": [
+      "before",
+      "formerly",
+      "previous"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-083",
+    "simplified": "办法",
+    "pinyin": "bàn fǎ",
+    "english": [
+      "means",
+      "method",
+      "way (of doing sth)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-084",
+    "simplified": "特别",
+    "pinyin": "tè bié",
+    "english": [
+      "unusual; special",
+      "very; especially; particularly",
+      "expressly; for a specific purpose"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-085",
+    "simplified": "别的",
+    "pinyin": "bié de",
+    "english": [
+      "else",
+      "other"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-086",
+    "simplified": "难",
+    "pinyin": "nán",
+    "english": [
+      "difficult (to...)",
+      "problem",
+      "difficulty"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-087",
+    "simplified": "注意",
+    "pinyin": "zhù yì",
+    "english": [
+      "to take note of; to pay attention to"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-088",
+    "simplified": "讲",
+    "pinyin": "jiǎng",
+    "english": [
+      "to speak",
+      "to explain",
+      "to negotiate"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-089",
+    "simplified": "离开",
+    "pinyin": "lí kāi",
+    "english": [
+      "to depart; to leave"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-090",
+    "simplified": "以为",
+    "pinyin": "yǐ wéi",
+    "english": [
+      "to think (i.e. to take it to be true that ...) (Usually there is an implication that the notion is mistaken – except when expressing one's own current opinion.)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-091",
+    "simplified": "越",
+    "pinyin": "Yuè",
+    "english": [
+      "generic word for peoples or states of south China or south Asia at different historical periods",
+      "abbr. for Vietnam 越南"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-092",
+    "simplified": "方法",
+    "pinyin": "fāng fǎ",
+    "english": [
+      "method",
+      "way",
+      "means"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-093",
+    "simplified": "声",
+    "pinyin": "shēng",
+    "english": [
+      "sound",
+      "voice",
+      "tone"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-094",
+    "simplified": "选",
+    "pinyin": "xuǎn",
+    "english": [
+      "to choose",
+      "to pick",
+      "to select"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-095",
+    "simplified": "城市",
+    "pinyin": "chéng shì",
+    "english": [
+      "city; town"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-096",
+    "simplified": "句",
+    "pinyin": "gōu",
+    "english": [
+      "variant of 勾"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-097",
+    "simplified": "影响",
+    "pinyin": "yǐng xiǎng",
+    "english": [
+      "influence",
+      "effect",
+      "to influence"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-098",
+    "simplified": "游戏",
+    "pinyin": "yóu xì",
+    "english": [
+      "game",
+      "to play"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-099",
+    "simplified": "马",
+    "pinyin": "Mǎ",
+    "english": [
+      "surname Ma",
+      "abbr. for Malaysia 马来西亚"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-100",
+    "simplified": "比较",
+    "pinyin": "bǐ jiào",
+    "english": [
+      "to compare",
+      "to contrast",
+      "comparatively"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-101",
+    "simplified": "最近",
+    "pinyin": "zuì jìn",
+    "english": [
+      "recently",
+      "soon",
+      "nearest"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-102",
+    "simplified": "换",
+    "pinyin": "huàn",
+    "english": [
+      "to exchange",
+      "to change (clothes etc)",
+      "to substitute"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-103",
+    "simplified": "终于",
+    "pinyin": "zhōng yú",
+    "english": [
+      "at last",
+      "in the end",
+      "finally"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-104",
+    "simplified": "子",
+    "pinyin": "zǐ",
+    "english": [
+      "son",
+      "child",
+      "seed"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-105",
+    "simplified": "脸",
+    "pinyin": "liǎn",
+    "english": [
+      "face"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-106",
+    "simplified": "除了",
+    "pinyin": "chú le",
+    "english": [
+      "besides",
+      "apart from (... also...)",
+      "in addition to"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-107",
+    "simplified": "总是",
+    "pinyin": "zǒng shì",
+    "english": [
+      "always"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-108",
+    "simplified": "双",
+    "pinyin": "Shuāng",
+    "english": [
+      "surname Shuang"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-109",
+    "simplified": "来自",
+    "pinyin": "lái zì",
+    "english": [
+      "to come from (a place)",
+      "From: (in email header)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-110",
+    "simplified": "突然",
+    "pinyin": "tū rán",
+    "english": [
+      "sudden; abrupt; unexpected"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-111",
+    "simplified": "段",
+    "pinyin": "Duàn",
+    "english": [
+      "surname Duan"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-112",
+    "simplified": "检查",
+    "pinyin": "jiǎn chá",
+    "english": [
+      "inspection",
+      "to examine",
+      "to inspect"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-113",
+    "simplified": "米",
+    "pinyin": "Mǐ",
+    "english": [
+      "surname Mi"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-114",
+    "simplified": "容易",
+    "pinyin": "róng yì",
+    "english": [
+      "easy; straightforward",
+      "likely; liable to; apt to"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-115",
+    "simplified": "开心",
+    "pinyin": "kāi xīn",
+    "english": [
+      "to feel happy",
+      "to rejoice",
+      "to have a great time"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-116",
+    "simplified": "卡",
+    "pinyin": "kǎ",
+    "english": [
+      "to stop",
+      "to block",
+      "(computing) (coll.) slow"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-117",
+    "simplified": "明白",
+    "pinyin": "míng bai",
+    "english": [
+      "clear",
+      "obvious",
+      "unequivocal"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-118",
+    "simplified": "办",
+    "pinyin": "bàn",
+    "english": [
+      "to do",
+      "to manage",
+      "to handle"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-119",
+    "simplified": "根据",
+    "pinyin": "gēn jù",
+    "english": [
+      "according to",
+      "based on",
+      "basis"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-120",
+    "simplified": "辆",
+    "pinyin": "liàng",
+    "english": [
+      "classifier for vehicles"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-121",
+    "simplified": "刚刚",
+    "pinyin": "gāng gang",
+    "english": [
+      "just recently",
+      "just a moment ago"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-122",
+    "simplified": "简单",
+    "pinyin": "jiǎn dān",
+    "english": [
+      "simple",
+      "not complicated"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-123",
+    "simplified": "服务",
+    "pinyin": "fú wù",
+    "english": [
+      "to serve",
+      "service"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-124",
+    "simplified": "挺",
+    "pinyin": "tǐng",
+    "english": [
+      "straight",
+      "erect",
+      "to stick out (a part of the body)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-125",
+    "simplified": "好像",
+    "pinyin": "hǎo xiàng",
+    "english": [
+      "as if",
+      "to seem like"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-126",
+    "simplified": "愿意",
+    "pinyin": "yuàn yì",
+    "english": [
+      "to wish",
+      "to want",
+      "ready"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-127",
+    "simplified": "音乐",
+    "pinyin": "yīn yuè",
+    "english": [
+      "music"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-128",
+    "simplified": "坚持",
+    "pinyin": "jiān chí",
+    "english": [
+      "to persevere with",
+      "to persist in",
+      "to insist on"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-129",
+    "simplified": "感到",
+    "pinyin": "gǎn dào",
+    "english": [
+      "to feel; to sense; to perceive"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-130",
+    "simplified": "清楚",
+    "pinyin": "qīng chu",
+    "english": [
+      "clear",
+      "distinct",
+      "to understand thoroughly"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-131",
+    "simplified": "照片",
+    "pinyin": "zhào piàn",
+    "english": [
+      "photograph",
+      "picture"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-132",
+    "simplified": "银行",
+    "pinyin": "yín háng",
+    "english": [
+      "bank"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-133",
+    "simplified": "故事",
+    "pinyin": "gù shì",
+    "english": [
+      "old practice"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-134",
+    "simplified": "看来",
+    "pinyin": "kàn lai",
+    "english": [
+      "apparently",
+      "it seems that"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-135",
+    "simplified": "酒",
+    "pinyin": "jiǔ",
+    "english": [
+      "wine (esp. rice wine)",
+      "liquor",
+      "spirits"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-136",
+    "simplified": "欢迎",
+    "pinyin": "huān yíng",
+    "english": [
+      "to welcome",
+      "welcome"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-137",
+    "simplified": "一般",
+    "pinyin": "yī bān",
+    "english": [
+      "same",
+      "ordinary",
+      "so-so"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-138",
+    "simplified": "可爱",
+    "pinyin": "kě ài",
+    "english": [
+      "adorable",
+      "cute",
+      "lovely"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-139",
+    "simplified": "新闻",
+    "pinyin": "xīn wén",
+    "english": [
+      "news"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-140",
+    "simplified": "怎样",
+    "pinyin": "zěn yàng",
+    "english": [
+      "how",
+      "what kind"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-141",
+    "simplified": "收",
+    "pinyin": "shōu",
+    "english": [
+      "to receive",
+      "to accept",
+      "to collect"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-142",
+    "simplified": "声音",
+    "pinyin": "shēng yīn",
+    "english": [
+      "voice",
+      "sound"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-143",
+    "simplified": "马上",
+    "pinyin": "mǎ shàng",
+    "english": [
+      "at once",
+      "right away",
+      "immediately"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-144",
+    "simplified": "变成",
+    "pinyin": "biàn chéng",
+    "english": [
+      "to change into",
+      "to turn into",
+      "to become"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-145",
+    "simplified": "受到",
+    "pinyin": "shòu dào",
+    "english": [
+      "to receive (praise, an education, punishment etc)",
+      "to be ...ed (praised, educated, punished etc)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-146",
+    "simplified": "发展",
+    "pinyin": "fā zhǎn",
+    "english": [
+      "development",
+      "growth",
+      "to develop"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-147",
+    "simplified": "经过",
+    "pinyin": "jīng guò",
+    "english": [
+      "to pass",
+      "to go through",
+      "process"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-148",
+    "simplified": "只能",
+    "pinyin": "zhǐ néng",
+    "english": [
+      "can only",
+      "obliged to do sth",
+      "to have no other choice"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-149",
+    "simplified": "历史",
+    "pinyin": "lì shǐ",
+    "english": [
+      "history"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-150",
+    "simplified": "哭",
+    "pinyin": "kū",
+    "english": [
+      "to cry; to weep"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-151",
+    "simplified": "汽车",
+    "pinyin": "qì chē",
+    "english": [
+      "car",
+      "automobile",
+      "bus"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-152",
+    "simplified": "怕",
+    "pinyin": "Pà",
+    "english": [
+      "surname Pa"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-153",
+    "simplified": "会议",
+    "pinyin": "huì yì",
+    "english": [
+      "meeting",
+      "conference"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-154",
+    "simplified": "试",
+    "pinyin": "shì",
+    "english": [
+      "to test",
+      "to try",
+      "experiment"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-155",
+    "simplified": "面前",
+    "pinyin": "miàn qián",
+    "english": [
+      "in front of",
+      "facing",
+      "(in the) presence (of)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-156",
+    "simplified": "节目",
+    "pinyin": "jié mù",
+    "english": [
+      "program",
+      "item (on a program)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-157",
+    "simplified": "健康",
+    "pinyin": "jiàn kāng",
+    "english": [
+      "health",
+      "healthy"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-158",
+    "simplified": "西",
+    "pinyin": "Xī",
+    "english": [
+      "the West",
+      "abbr. for Spain 牙",
+      "Spanish"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-159",
+    "simplified": "差",
+    "pinyin": "chā",
+    "english": [
+      "difference; discrepancy",
+      "(math.) difference (amount remaining after a subtraction)",
+      "(literary) a little; somewhat; slightly"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-160",
+    "simplified": "结婚",
+    "pinyin": "jié hūn",
+    "english": [
+      "to marry",
+      "to get married"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-161",
+    "simplified": "身边",
+    "pinyin": "shēn biān",
+    "english": [
+      "at one's side",
+      "on hand"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-162",
+    "simplified": "短",
+    "pinyin": "duǎn",
+    "english": [
+      "short",
+      "brief",
+      "to lack"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-163",
+    "simplified": "同意",
+    "pinyin": "tóng yì",
+    "english": [
+      "to agree",
+      "to consent",
+      "to approve"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-164",
+    "simplified": "几乎",
+    "pinyin": "jī hū",
+    "english": [
+      "almost; nearly; practically"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-165",
+    "simplified": "查",
+    "pinyin": "Zhā",
+    "english": [
+      "surname Zha"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-166",
+    "simplified": "不用",
+    "pinyin": "bù yòng",
+    "english": [
+      "need not"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-167",
+    "simplified": "附近",
+    "pinyin": "fù jìn",
+    "english": [
+      "nearby; neighboring",
+      "(in the) vicinity (of); neighborhood"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-168",
+    "simplified": "认真",
+    "pinyin": "rèn zhēn",
+    "english": [
+      "conscientious",
+      "earnest",
+      "serious"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-169",
+    "simplified": "脚",
+    "pinyin": "jiǎo",
+    "english": [
+      "foot",
+      "leg (of an animal or an object)",
+      "base (of an object)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-170",
+    "simplified": "电",
+    "pinyin": "diàn",
+    "english": [
+      "lightning",
+      "electricity",
+      "electric (bound form)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-171",
+    "simplified": "房子",
+    "pinyin": "fáng zi",
+    "english": [
+      "house",
+      "building (single- or two-story)",
+      "apartment"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-172",
+    "simplified": "山",
+    "pinyin": "Shān",
+    "english": [
+      "surname Shan"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-173",
+    "simplified": "主要",
+    "pinyin": "zhǔ yào",
+    "english": [
+      "main",
+      "principal",
+      "major"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-174",
+    "simplified": "市",
+    "pinyin": "shì",
+    "english": [
+      "market",
+      "city"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-175",
+    "simplified": "比如",
+    "pinyin": "bǐ rú",
+    "english": [
+      "for example",
+      "for instance",
+      "such as"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-176",
+    "simplified": "后来",
+    "pinyin": "hòu lái",
+    "english": [
+      "afterwards; later",
+      "newly arrived"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-177",
+    "simplified": "常",
+    "pinyin": "Cháng",
+    "english": [
+      "surname Chang"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-178",
+    "simplified": "嘴",
+    "pinyin": "zuǐ",
+    "english": [
+      "mouth",
+      "beak",
+      "nozzle"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-179",
+    "simplified": "遇到",
+    "pinyin": "yù dào",
+    "english": [
+      "to meet; to run into; to come across"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-180",
+    "simplified": "海",
+    "pinyin": "Hǎi",
+    "english": [
+      "surname Hai"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-181",
+    "simplified": "跳",
+    "pinyin": "tiào",
+    "english": [
+      "to jump",
+      "to hop",
+      "to skip over"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-182",
+    "simplified": "回答",
+    "pinyin": "huí dá",
+    "english": [
+      "to reply; to answer",
+      "reply; answer"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-183",
+    "simplified": "年轻",
+    "pinyin": "nián qīng",
+    "english": [
+      "young"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-184",
+    "simplified": "久",
+    "pinyin": "jiǔ",
+    "english": [
+      "(long) time",
+      "(long) duration of time"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-185",
+    "simplified": "记",
+    "pinyin": "jì",
+    "english": [
+      "to record",
+      "to note",
+      "to memorize"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-186",
+    "simplified": "关注",
+    "pinyin": "guān zhù",
+    "english": [
+      "to pay attention to",
+      "to follow sth closely",
+      "to follow (on social media)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-187",
+    "simplified": "表演",
+    "pinyin": "biǎo yǎn",
+    "english": [
+      "play",
+      "show",
+      "performance"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-188",
+    "simplified": "关",
+    "pinyin": "Guān",
+    "english": [
+      "surname Guan"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-189",
+    "simplified": "牛",
+    "pinyin": "Niú",
+    "english": [
+      "surname Niu"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-190",
+    "simplified": "刚才",
+    "pinyin": "gāng cái",
+    "english": [
+      "just now",
+      "a moment ago"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-191",
+    "simplified": "风",
+    "pinyin": "fēng",
+    "english": [
+      "wind",
+      "news",
+      "style"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-192",
+    "simplified": "办公室",
+    "pinyin": "bàn gōng shì",
+    "english": [
+      "office",
+      "business premises",
+      "bureau"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-193",
+    "simplified": "照",
+    "pinyin": "zhào",
+    "english": [
+      "variant of 照",
+      "to shine",
+      "to illuminate"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-194",
+    "simplified": "环境",
+    "pinyin": "huán jìng",
+    "english": [
+      "environment",
+      "circumstances",
+      "surroundings"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-195",
+    "simplified": "收到",
+    "pinyin": "shōu dào",
+    "english": [
+      "to receive"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-196",
+    "simplified": "方向",
+    "pinyin": "fāng xiàng",
+    "english": [
+      "direction; orientation"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-197",
+    "simplified": "关心",
+    "pinyin": "guān xīn",
+    "english": [
+      "to be concerned about",
+      "to care about"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-198",
+    "simplified": "节",
+    "pinyin": "jiē",
+    "english": [
+      "see 节骨眼"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-199",
+    "simplified": "层",
+    "pinyin": "céng",
+    "english": [
+      "to pile on top of one another",
+      "layer; stratum",
+      "floor (of a building); story"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-200",
+    "simplified": "病人",
+    "pinyin": "bìng rén",
+    "english": [
+      "sick person",
+      "patient",
+      "invalid"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-201",
+    "simplified": "心里",
+    "pinyin": "xīn li",
+    "english": [
+      "chest",
+      "heart",
+      "mind"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-202",
+    "simplified": "腿",
+    "pinyin": "tuǐ",
+    "english": [
+      "leg"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-203",
+    "simplified": "街",
+    "pinyin": "jiē",
+    "english": [
+      "street"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-204",
+    "simplified": "一边",
+    "pinyin": "yī biān",
+    "english": [
+      "one side",
+      "either side",
+      "on the one hand"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-205",
+    "simplified": "鞋",
+    "pinyin": "xié",
+    "english": [
+      "shoe"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-206",
+    "simplified": "习惯",
+    "pinyin": "xí guàn",
+    "english": [
+      "habit",
+      "custom",
+      "usual practice"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-207",
+    "simplified": "变化",
+    "pinyin": "biàn huà",
+    "english": [
+      "(intransitive) to change; to vary",
+      "change; variation"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-208",
+    "simplified": "周末",
+    "pinyin": "zhōu mò",
+    "english": [
+      "weekend"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-209",
+    "simplified": "听说",
+    "pinyin": "tīng shuō",
+    "english": [
+      "to hear (sth said)",
+      "one hears (that)",
+      "hearsay"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-210",
+    "simplified": "直到",
+    "pinyin": "zhí dào",
+    "english": [
+      "until"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-211",
+    "simplified": "毛",
+    "pinyin": "Máo",
+    "english": [
+      "surname Mao"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-212",
+    "simplified": "忘记",
+    "pinyin": "wàng jì",
+    "english": [
+      "to forget"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-213",
+    "simplified": "船",
+    "pinyin": "chuán",
+    "english": [
+      "variant of 船"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-214",
+    "simplified": "养",
+    "pinyin": "yǎng",
+    "english": [
+      "to raise (animals)",
+      "to bring up (children)",
+      "to keep (pets)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-215",
+    "simplified": "鸡",
+    "pinyin": "jī",
+    "english": [
+      "fowl",
+      "chicken",
+      "(slang) prostitute"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-216",
+    "simplified": "遍",
+    "pinyin": "biàn",
+    "english": [
+      "variant of 遍"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-217",
+    "simplified": "打算",
+    "pinyin": "dǎ suàn",
+    "english": [
+      "to plan",
+      "to intend",
+      "to calculate"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-218",
+    "simplified": "室",
+    "pinyin": "Shì",
+    "english": [
+      "surname Shi"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-219",
+    "simplified": "极",
+    "pinyin": "jí",
+    "english": [
+      "extremely",
+      "pole (geography, physics)",
+      "utmost"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-220",
+    "simplified": "咱们",
+    "pinyin": "zán men",
+    "english": [
+      "we or us (including both the speaker and the person(s) spoken to)",
+      "(dialect) I or me",
+      "(dialect) (in a coaxing or familiar way) you"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-221",
+    "simplified": "小心",
+    "pinyin": "xiǎo xīn",
+    "english": [
+      "to be careful",
+      "to take care"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-222",
+    "simplified": "怎么办",
+    "pinyin": "zěn me bàn",
+    "english": [
+      "what's to be done"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-223",
+    "simplified": "动物",
+    "pinyin": "dòng wù",
+    "english": [
+      "animal"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-224",
+    "simplified": "不行",
+    "pinyin": "bù xíng",
+    "english": [
+      "won't do",
+      "be out of the question",
+      "be no good"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-225",
+    "simplified": "饿",
+    "pinyin": "è",
+    "english": [
+      "to be hungry",
+      "hungry",
+      "to starve (sb)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-226",
+    "simplified": "树",
+    "pinyin": "shù",
+    "english": [
+      "tree",
+      "to cultivate",
+      "to set up"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-227",
+    "simplified": "水平",
+    "pinyin": "shuǐ píng",
+    "english": [
+      "level (of achievement etc)",
+      "standard",
+      "horizontal"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-228",
+    "simplified": "借",
+    "pinyin": "jiè",
+    "english": [
+      "to lend",
+      "to borrow",
+      "by means of"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-229",
+    "simplified": "东",
+    "pinyin": "Dōng",
+    "english": [
+      "surname Dong"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-230",
+    "simplified": "头发",
+    "pinyin": "tóu fa",
+    "english": [
+      "hair (on the head)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-231",
+    "simplified": "封",
+    "pinyin": "Fēng",
+    "english": [
+      "surname Feng"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-232",
+    "simplified": "害怕",
+    "pinyin": "hài pà",
+    "english": [
+      "to be afraid",
+      "to be scared"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-233",
+    "simplified": "季",
+    "pinyin": "Jì",
+    "english": [
+      "surname Ji"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-234",
+    "simplified": "大概",
+    "pinyin": "dà gài",
+    "english": [
+      "roughly",
+      "probably",
+      "rough"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-235",
+    "simplified": "蓝",
+    "pinyin": "Lán",
+    "english": [
+      "surname Lan"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-236",
+    "simplified": "纸",
+    "pinyin": "zhǐ",
+    "english": [
+      "variant of 纸"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-237",
+    "simplified": "照顾",
+    "pinyin": "zhào gu",
+    "english": [
+      "to take care of",
+      "to show consideration",
+      "to attend to"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-238",
+    "simplified": "文化",
+    "pinyin": "wén huà",
+    "english": [
+      "culture",
+      "civilization",
+      "cultural"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-239",
+    "simplified": "急",
+    "pinyin": "jí",
+    "english": [
+      "urgent",
+      "pressing",
+      "rapid"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-240",
+    "simplified": "丢",
+    "pinyin": "diū",
+    "english": [
+      "to lose",
+      "to put aside",
+      "to throw"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-241",
+    "simplified": "奇怪",
+    "pinyin": "qí guài",
+    "english": [
+      "strange",
+      "odd",
+      "to marvel"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-242",
+    "simplified": "礼物",
+    "pinyin": "lǐ wù",
+    "english": [
+      "gift; present"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-243",
+    "simplified": "最好",
+    "pinyin": "zuì hǎo",
+    "english": [
+      "best",
+      "(you) had better (do what we suggest)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-244",
+    "simplified": "南",
+    "pinyin": "Nán",
+    "english": [
+      "surname Nan"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-245",
+    "simplified": "出发",
+    "pinyin": "chū fā",
+    "english": [
+      "to set off",
+      "to start (on a journey)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-246",
+    "simplified": "提高",
+    "pinyin": "tí gāo",
+    "english": [
+      "to raise",
+      "to increase",
+      "to improve"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-247",
+    "simplified": "满意",
+    "pinyin": "mǎn yì",
+    "english": [
+      "satisfied",
+      "pleased",
+      "to one's satisfaction"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-248",
+    "simplified": "旧",
+    "pinyin": "jiù",
+    "english": [
+      "old",
+      "opposite: new 新",
+      "former"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-249",
+    "simplified": "司机",
+    "pinyin": "sī jī",
+    "english": [
+      "chauffeur; driver"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-250",
+    "simplified": "北",
+    "pinyin": "běi",
+    "english": [
+      "north",
+      "(classical) to be defeated"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-251",
+    "simplified": "好多",
+    "pinyin": "hǎo duō",
+    "english": [
+      "many",
+      "quite a lot",
+      "much better"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-252",
+    "simplified": "经理",
+    "pinyin": "jīng lǐ",
+    "english": [
+      "manager",
+      "director"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-253",
+    "simplified": "兴趣",
+    "pinyin": "xìng qù",
+    "english": [
+      "interest (desire to know about sth)",
+      "interest (thing in which one is interested); hobby"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-254",
+    "simplified": "员",
+    "pinyin": "yuán",
+    "english": [
+      "person",
+      "employee",
+      "member"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-255",
+    "simplified": "见面",
+    "pinyin": "jiàn miàn",
+    "english": [
+      "to meet; to see each other"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-256",
+    "simplified": "成绩",
+    "pinyin": "chéng jì",
+    "english": [
+      "achievement",
+      "performance records",
+      "grades"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-257",
+    "simplified": "中间",
+    "pinyin": "zhōng jiān",
+    "english": [
+      "the middle; the inside",
+      "in the middle; within; between; among",
+      "during; in the meantime"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-258",
+    "simplified": "女生",
+    "pinyin": "nǚ shēng",
+    "english": [
+      "schoolgirl",
+      "female student",
+      "girl"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-259",
+    "simplified": "聪明",
+    "pinyin": "cōng ming",
+    "english": [
+      "intelligent",
+      "clever",
+      "bright"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-260",
+    "simplified": "地点",
+    "pinyin": "dì diǎn",
+    "english": [
+      "place",
+      "site",
+      "location"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-261",
+    "simplified": "语言",
+    "pinyin": "yǔ yán",
+    "english": [
+      "language"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-262",
+    "simplified": "网站",
+    "pinyin": "wǎng zhàn",
+    "english": [
+      "website",
+      "network station",
+      "node"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-263",
+    "simplified": "灯",
+    "pinyin": "dēng",
+    "english": [
+      "lamp",
+      "light",
+      "lantern"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-264",
+    "simplified": "太阳",
+    "pinyin": "tài yang",
+    "english": [
+      "sun",
+      "abbr. for 太阳穴"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-265",
+    "simplified": "方便",
+    "pinyin": "fāng biàn",
+    "english": [
+      "convenient",
+      "suitable",
+      "to facilitate"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-266",
+    "simplified": "爬",
+    "pinyin": "pá",
+    "english": [
+      "to crawl",
+      "to climb",
+      "to get up or sit up"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-267",
+    "simplified": "差不多",
+    "pinyin": "chà bu duō",
+    "english": [
+      "almost",
+      "nearly",
+      "more or less"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-268",
+    "simplified": "冰",
+    "pinyin": "bīng",
+    "english": [
+      "ice",
+      "to chill sth",
+      "(of an object or substance) to feel cold"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-269",
+    "simplified": "糖",
+    "pinyin": "táng",
+    "english": [
+      "sugar",
+      "sweets",
+      "candy"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-270",
+    "simplified": "以下",
+    "pinyin": "yǐ xià",
+    "english": [
+      "that level or lower",
+      "that amount or less",
+      "the following"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-271",
+    "simplified": "合适",
+    "pinyin": "hé shì",
+    "english": [
+      "suitable",
+      "fitting",
+      "appropriate"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-272",
+    "simplified": "号码",
+    "pinyin": "hào mǎ",
+    "english": [
+      "number"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-273",
+    "simplified": "出生",
+    "pinyin": "chū shēng",
+    "english": [
+      "to be born"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-274",
+    "simplified": "生气",
+    "pinyin": "shēng qì",
+    "english": [
+      "to get angry",
+      "to take offense",
+      "angry"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-275",
+    "simplified": "以上",
+    "pinyin": "yǐ shàng",
+    "english": [
+      "that level or higher",
+      "that amount or more",
+      "the above-mentioned"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-276",
+    "simplified": "名单",
+    "pinyin": "míng dān",
+    "english": [
+      "list of names"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-277",
+    "simplified": "公园",
+    "pinyin": "gōng yuán",
+    "english": [
+      "park (for public recreation)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-278",
+    "simplified": "热情",
+    "pinyin": "rè qíng",
+    "english": [
+      "cordial",
+      "enthusiastic",
+      "passion"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-279",
+    "simplified": "到处",
+    "pinyin": "dào chù",
+    "english": [
+      "everywhere"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-280",
+    "simplified": "的话",
+    "pinyin": "de huà",
+    "english": [
+      "if (coming after a conditional clause)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-281",
+    "simplified": "骑",
+    "pinyin": "jì",
+    "english": [
+      "(Tw) saddle horse",
+      "mounted soldier"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-282",
+    "simplified": "报纸",
+    "pinyin": "bào zhǐ",
+    "english": [
+      "newspaper",
+      "newsprint"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-283",
+    "simplified": "河",
+    "pinyin": "hé",
+    "english": [
+      "river"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-284",
+    "simplified": "搬",
+    "pinyin": "bān",
+    "english": [
+      "to move (i.e. relocate oneself)",
+      "to move (sth relatively heavy or bulky)",
+      "to shift"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-285",
+    "simplified": "练",
+    "pinyin": "liàn",
+    "english": [
+      "to practice",
+      "to train",
+      "to drill"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-286",
+    "simplified": "聊",
+    "pinyin": "liáo",
+    "english": [
+      "to chat",
+      "to depend upon (literary)",
+      "temporarily"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-287",
+    "simplified": "同事",
+    "pinyin": "tóng shì",
+    "english": [
+      "colleague; co-worker"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-288",
+    "simplified": "体育",
+    "pinyin": "tǐ yù",
+    "english": [
+      "sports",
+      "physical education"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-289",
+    "simplified": "大人",
+    "pinyin": "dà ren",
+    "english": [
+      "adult",
+      "grownup",
+      "title of respect toward superiors"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-290",
+    "simplified": "角",
+    "pinyin": "Jué",
+    "english": [
+      "surname Jue"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-291",
+    "simplified": "老人",
+    "pinyin": "lǎo rén",
+    "english": [
+      "old man or woman",
+      "the elderly",
+      "one's aged parents or grandparents"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-292",
+    "simplified": "胖",
+    "pinyin": "pán",
+    "english": [
+      "healthy",
+      "at ease"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-293",
+    "simplified": "页",
+    "pinyin": "xié",
+    "english": [
+      "head"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-294",
+    "simplified": "不见",
+    "pinyin": "bù jiàn",
+    "english": [
+      "not to see",
+      "not to meet",
+      "to have disappeared"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-295",
+    "simplified": "干净",
+    "pinyin": "gān jìng",
+    "english": [
+      "clean",
+      "neat"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-296",
+    "simplified": "放心",
+    "pinyin": "fàng xīn",
+    "english": [
+      "to feel relieved",
+      "to feel reassured",
+      "to be at ease"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-297",
+    "simplified": "草",
+    "pinyin": "cǎo",
+    "english": [
+      "variant of 草"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-298",
+    "simplified": "甜",
+    "pinyin": "tián",
+    "english": [
+      "sweet"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-299",
+    "simplified": "安静",
+    "pinyin": "ān jìng",
+    "english": [
+      "quiet",
+      "peaceful",
+      "calm"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-300",
+    "simplified": "牙",
+    "pinyin": "yá",
+    "english": [
+      "tooth",
+      "ivory"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-301",
+    "simplified": "羊",
+    "pinyin": "Yáng",
+    "english": [
+      "surname Yang"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-302",
+    "simplified": "作业",
+    "pinyin": "zuò yè",
+    "english": [
+      "school assignment",
+      "homework",
+      "work"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-303",
+    "simplified": "瘦",
+    "pinyin": "shòu",
+    "english": [
+      "thin",
+      "to lose weight",
+      "(of clothing) tight"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-304",
+    "simplified": "啤酒",
+    "pinyin": "pí jiǔ",
+    "english": [
+      "beer (loanword)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-305",
+    "simplified": "蛋糕",
+    "pinyin": "dàn gāo",
+    "english": [
+      "cake"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-306",
+    "simplified": "新鲜",
+    "pinyin": "xīn xiān",
+    "english": [
+      "fresh (experience, food etc)",
+      "freshness",
+      "novel"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-307",
+    "simplified": "难过",
+    "pinyin": "nán guò",
+    "english": [
+      "to feel sad",
+      "to feel unwell",
+      "(of life) to be difficult"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-308",
+    "simplified": "不久",
+    "pinyin": "bù jiǔ",
+    "english": [
+      "not long (after)",
+      "before too long",
+      "soon"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-309",
+    "simplified": "客人",
+    "pinyin": "kè rén",
+    "english": [
+      "visitor",
+      "guest",
+      "customer"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-310",
+    "simplified": "常常",
+    "pinyin": "cháng cháng",
+    "english": [
+      "frequently",
+      "often"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-311",
+    "simplified": "平时",
+    "pinyin": "píng shí",
+    "english": [
+      "ordinarily",
+      "in normal times",
+      "in peacetime"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-312",
+    "simplified": "男生",
+    "pinyin": "nán shēng",
+    "english": [
+      "schoolboy",
+      "male student",
+      "boy"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-313",
+    "simplified": "碗",
+    "pinyin": "wǎn",
+    "english": [
+      "variant of 碗"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-314",
+    "simplified": "懂得",
+    "pinyin": "dǒng de",
+    "english": [
+      "to understand; to know; to comprehend"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-315",
+    "simplified": "好久",
+    "pinyin": "hǎo jiǔ",
+    "english": [
+      "quite a while"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-316",
+    "simplified": "夏天",
+    "pinyin": "xià tiān",
+    "english": [
+      "summer"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-317",
+    "simplified": "以外",
+    "pinyin": "yǐ wài",
+    "english": [
+      "apart from",
+      "other than",
+      "except for"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-318",
+    "simplified": "数学",
+    "pinyin": "shù xué",
+    "english": [
+      "mathematics",
+      "mathematical"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-319",
+    "simplified": "刷",
+    "pinyin": "shuā",
+    "english": [
+      "to brush",
+      "to paint",
+      "to daub"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-320",
+    "simplified": "练习",
+    "pinyin": "liàn xí",
+    "english": [
+      "to practice",
+      "exercise",
+      "drill"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-321",
+    "simplified": "新年",
+    "pinyin": "xīn nián",
+    "english": [
+      "New Year"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-322",
+    "simplified": "运动员",
+    "pinyin": "yùn dòng yuán",
+    "english": [
+      "athlete"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-323",
+    "simplified": "姐妹",
+    "pinyin": "jiě mèi",
+    "english": [
+      "sisters",
+      "siblings",
+      "sister (school, city etc)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-324",
+    "simplified": "南方",
+    "pinyin": "nán fāng",
+    "english": [
+      "south",
+      "the southern part of the country",
+      "the South"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-325",
+    "simplified": "尝",
+    "pinyin": "cháng",
+    "english": [
+      "to taste; to try (food)",
+      "to experience",
+      "(literary) ever; once"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-326",
+    "simplified": "对话",
+    "pinyin": "duì huà",
+    "english": [
+      "to talk (with sb)",
+      "dialogue; conversation"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-327",
+    "simplified": "冬天",
+    "pinyin": "dōng tiān",
+    "english": [
+      "winter"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-328",
+    "simplified": "邻居",
+    "pinyin": "lín jū",
+    "english": [
+      "neighbor",
+      "next door"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-329",
+    "simplified": "分开",
+    "pinyin": "fēn kāi",
+    "english": [
+      "to separate",
+      "to part"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-330",
+    "simplified": "校长",
+    "pinyin": "xiào zhǎng",
+    "english": [
+      "(college, university) president",
+      "headmaster"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-331",
+    "simplified": "自行车",
+    "pinyin": "zì xíng chē",
+    "english": [
+      "bicycle; bike"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-332",
+    "simplified": "相机",
+    "pinyin": "xiàng jī",
+    "english": [
+      "camera (abbr. for 照相机)",
+      "at the opportune moment",
+      "as the circumstances allow"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-333",
+    "simplified": "花园",
+    "pinyin": "huā yuán",
+    "english": [
+      "garden"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-334",
+    "simplified": "遇见",
+    "pinyin": "yù jiàn",
+    "english": [
+      "to meet"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-335",
+    "simplified": "夫妻",
+    "pinyin": "fū qī",
+    "english": [
+      "husband and wife; married couple"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-336",
+    "simplified": "耳朵",
+    "pinyin": "ěr duo",
+    "english": [
+      "ear",
+      "handle (on a cup)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-337",
+    "simplified": "饮料",
+    "pinyin": "yǐn liào",
+    "english": [
+      "drink",
+      "beverage"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-338",
+    "simplified": "节日",
+    "pinyin": "jié rì",
+    "english": [
+      "holiday",
+      "festival"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-339",
+    "simplified": "叔叔",
+    "pinyin": "shū shu",
+    "english": [
+      "father's younger brother",
+      "uncle",
+      "Taiwan pr. [shú shu]"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-340",
+    "simplified": "洗澡",
+    "pinyin": "xǐ zǎo",
+    "english": [
+      "to bathe",
+      "to take a shower"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-341",
+    "simplified": "地图",
+    "pinyin": "dì tú",
+    "english": [
+      "map"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-342",
+    "simplified": "晚会",
+    "pinyin": "wǎn huì",
+    "english": [
+      "evening party"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-343",
+    "simplified": "感冒",
+    "pinyin": "gǎn mào",
+    "english": [
+      "to catch cold",
+      "(common) cold",
+      "(coll.) to be interested in (often used in the negative)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-344",
+    "simplified": "大小",
+    "pinyin": "dà xiǎo",
+    "english": [
+      "dimension",
+      "magnitude",
+      "size"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-345",
+    "simplified": "迟到",
+    "pinyin": "chí dào",
+    "english": [
+      "to arrive late"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-346",
+    "simplified": "得分",
+    "pinyin": "dé fēn",
+    "english": [
+      "to score"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-347",
+    "simplified": "刻",
+    "pinyin": "kè",
+    "english": [
+      "quarter (hour)",
+      "moment",
+      "to carve"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-348",
+    "simplified": "锻炼",
+    "pinyin": "duàn liàn",
+    "english": [
+      "to toughen",
+      "to temper",
+      "to engage in physical exercise"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-349",
+    "simplified": "拍照",
+    "pinyin": "pāi zhào",
+    "english": [
+      "to take a picture"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-350",
+    "simplified": "沙发",
+    "pinyin": "shā fā",
+    "english": [
+      "sofa (loanword)",
+      "(Internet slang) the first reply or replier to a forum post"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-351",
+    "simplified": "图书馆",
+    "pinyin": "tú shū guǎn",
+    "english": [
+      "library"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-352",
+    "simplified": "名人",
+    "pinyin": "míng rén",
+    "english": [
+      "personage",
+      "celebrity"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-353",
+    "simplified": "电梯",
+    "pinyin": "diàn tī",
+    "english": [
+      "elevator",
+      "escalator"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-354",
+    "simplified": "刮",
+    "pinyin": "guā",
+    "english": [
+      "to scrape",
+      "to blow",
+      "to shave"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-355",
+    "simplified": "笔记本",
+    "pinyin": "bǐ jì běn",
+    "english": [
+      "notebook (stationery)",
+      "notebook (computing)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-356",
+    "simplified": "矮",
+    "pinyin": "ǎi",
+    "english": [
+      "low",
+      "short (in length)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-357",
+    "simplified": "信用卡",
+    "pinyin": "xìn yòng kǎ",
+    "english": [
+      "credit card"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-358",
+    "simplified": "邮件",
+    "pinyin": "yóu jiàn",
+    "english": [
+      "mail",
+      "post",
+      "email"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-359",
+    "simplified": "不但",
+    "pinyin": "bù dàn",
+    "english": [
+      "not only (... but also ...)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-360",
+    "simplified": "冰箱",
+    "pinyin": "bīng xiāng",
+    "english": [
+      "icebox",
+      "freezer cabinet",
+      "refrigerator"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-361",
+    "simplified": "黄色",
+    "pinyin": "huáng sè",
+    "english": [
+      "yellow (color)",
+      "pornographic"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-362",
+    "simplified": "喜爱",
+    "pinyin": "xǐ ài",
+    "english": [
+      "to like",
+      "to love",
+      "to be fond of"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-363",
+    "simplified": "屋子",
+    "pinyin": "wū zi",
+    "english": [
+      "house",
+      "room"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-364",
+    "simplified": "校园",
+    "pinyin": "xiào yuán",
+    "english": [
+      "campus"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-365",
+    "simplified": "阿姨",
+    "pinyin": "ā yí",
+    "english": [
+      "maternal aunt",
+      "step-mother",
+      "childcare worker"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-366",
+    "simplified": "爱人",
+    "pinyin": "ài ren",
+    "english": [
+      "spouse (PRC)",
+      "lover (non-PRC)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-367",
+    "simplified": "西方",
+    "pinyin": "Xī fāng",
+    "english": [
+      "the West",
+      "the Occident",
+      "Western countries"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-368",
+    "simplified": "开会",
+    "pinyin": "kāi huì",
+    "english": [
+      "to hold a meeting",
+      "to attend a meeting"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-369",
+    "simplified": "春天",
+    "pinyin": "chūn tiān",
+    "english": [
+      "spring (season)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-370",
+    "simplified": "球场",
+    "pinyin": "qiú chǎng",
+    "english": [
+      "stadium",
+      "sports ground",
+      "court"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-371",
+    "simplified": "着急",
+    "pinyin": "zháo jí",
+    "english": [
+      "to worry; to feel anxious",
+      "to feel a sense of urgency; to be in a hurry",
+      "Taiwan pr. [zhāo jí]"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-372",
+    "simplified": "住院",
+    "pinyin": "zhù yuàn",
+    "english": [
+      "to be in hospital",
+      "to be hospitalized"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-373",
+    "simplified": "假期",
+    "pinyin": "jià qī",
+    "english": [
+      "vacation"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-374",
+    "simplified": "游客",
+    "pinyin": "yóu kè",
+    "english": [
+      "traveler",
+      "tourist",
+      "(online gaming) guest player"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-375",
+    "simplified": "扫",
+    "pinyin": "sǎo",
+    "english": [
+      "to sweep"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-376",
+    "simplified": "脏",
+    "pinyin": "zàng",
+    "english": [
+      "viscera",
+      "(anatomy) organ"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-377",
+    "simplified": "季节",
+    "pinyin": "jì jié",
+    "english": [
+      "time",
+      "season",
+      "period"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-378",
+    "simplified": "饱",
+    "pinyin": "bǎo",
+    "english": [
+      "to eat till full",
+      "satisfied"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-379",
+    "simplified": "空调",
+    "pinyin": "kōng tiáo",
+    "english": [
+      "air conditioning",
+      "air conditioner (including units that have a heating mode)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-380",
+    "simplified": "一共",
+    "pinyin": "yī gòng",
+    "english": [
+      "altogether"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-381",
+    "simplified": "月亮",
+    "pinyin": "yuè liang",
+    "english": [
+      "the moon"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-382",
+    "simplified": "公斤",
+    "pinyin": "gōng jīn",
+    "english": [
+      "kilogram (kg)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-383",
+    "simplified": "有用",
+    "pinyin": "yǒu yòng",
+    "english": [
+      "useful"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-384",
+    "simplified": "园",
+    "pinyin": "Yuán",
+    "english": [
+      "surname Yuan"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-385",
+    "simplified": "北方",
+    "pinyin": "běi fāng",
+    "english": [
+      "north",
+      "the northern part a country",
+      "China north of the Yellow River"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-386",
+    "simplified": "行李",
+    "pinyin": "xíng li",
+    "english": [
+      "luggage"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-387",
+    "simplified": "衬衫",
+    "pinyin": "chèn shān",
+    "english": [
+      "shirt",
+      "blouse"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-388",
+    "simplified": "宾馆",
+    "pinyin": "bīn guǎn",
+    "english": [
+      "guesthouse",
+      "lodge",
+      "hotel"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-389",
+    "simplified": "马路",
+    "pinyin": "mǎ lù",
+    "english": [
+      "street",
+      "road"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-390",
+    "simplified": "东方",
+    "pinyin": "Dōng fāng",
+    "english": [
+      "the East",
+      "the Orient",
+      "two-character surname Dongfang"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-391",
+    "simplified": "常见",
+    "pinyin": "cháng jiàn",
+    "english": [
+      "commonly seen",
+      "common",
+      "to see sth frequently"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-392",
+    "simplified": "楼梯",
+    "pinyin": "lóu tī",
+    "english": [
+      "stair",
+      "staircase"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-393",
+    "simplified": "身高",
+    "pinyin": "shēn gāo",
+    "english": [
+      "(a person's) height"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-394",
+    "simplified": "起飞",
+    "pinyin": "qǐ fēi",
+    "english": [
+      "(of an aircraft) to take off"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-395",
+    "simplified": "网球",
+    "pinyin": "wǎng qiú",
+    "english": [
+      "tennis",
+      "tennis ball"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-396",
+    "simplified": "裙子",
+    "pinyin": "qún zi",
+    "english": [
+      "skirt"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-397",
+    "simplified": "香蕉",
+    "pinyin": "xiāng jiāo",
+    "english": [
+      "banana"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-398",
+    "simplified": "大衣",
+    "pinyin": "dà yī",
+    "english": [
+      "overcoat",
+      "topcoat",
+      "cloak"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-399",
+    "simplified": "发烧",
+    "pinyin": "fā shāo",
+    "english": [
+      "to have a high temperature (from illness)",
+      "to have a fever"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-400",
+    "simplified": "箱子",
+    "pinyin": "xiāng zi",
+    "english": [
+      "suitcase",
+      "chest",
+      "box"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-401",
+    "simplified": "学期",
+    "pinyin": "xué qī",
+    "english": [
+      "term",
+      "semester"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-402",
+    "simplified": "路边",
+    "pinyin": "lù biān",
+    "english": [
+      "curb; roadside; wayside"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-403",
+    "simplified": "难题",
+    "pinyin": "nán tí",
+    "english": [
+      "difficult problem"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-404",
+    "simplified": "伞",
+    "pinyin": "sǎn",
+    "english": [
+      "umbrella",
+      "parasol"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-405",
+    "simplified": "放假",
+    "pinyin": "fàng jià",
+    "english": [
+      "to have a holiday or vacation"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-406",
+    "simplified": "路口",
+    "pinyin": "lù kǒu",
+    "english": [
+      "crossing",
+      "intersection (of roads)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-407",
+    "simplified": "有名",
+    "pinyin": "yǒu míng",
+    "english": [
+      "famous",
+      "well-known"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-408",
+    "simplified": "打扫",
+    "pinyin": "dǎ sǎo",
+    "english": [
+      "to clean",
+      "to sweep"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-409",
+    "simplified": "东北",
+    "pinyin": "Dōng běi",
+    "english": [
+      "Northeast China",
+      "Manchuria"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-410",
+    "simplified": "瓶子",
+    "pinyin": "píng zi",
+    "english": [
+      "bottle"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-411",
+    "simplified": "复习",
+    "pinyin": "fù xí",
+    "english": [
+      "to review",
+      "revision"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-412",
+    "simplified": "小区",
+    "pinyin": "xiǎo qū",
+    "english": [
+      "neighborhood",
+      "district"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-413",
+    "simplified": "秋天",
+    "pinyin": "qiū tiān",
+    "english": [
+      "autumn"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-414",
+    "simplified": "护照",
+    "pinyin": "hù zhào",
+    "english": [
+      "passport"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-415",
+    "simplified": "耳机",
+    "pinyin": "ěr jī",
+    "english": [
+      "headphones",
+      "earphones",
+      "telephone receiver"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-416",
+    "simplified": "初中",
+    "pinyin": "chū zhōng",
+    "english": [
+      "junior high school (abbr. for 初级中学)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-417",
+    "simplified": "放学",
+    "pinyin": "fàng xué",
+    "english": [
+      "to dismiss students at the end of the school day"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-418",
+    "simplified": "画家",
+    "pinyin": "huà jiā",
+    "english": [
+      "painter"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-419",
+    "simplified": "西南",
+    "pinyin": "xī nán",
+    "english": [
+      "southwest"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-420",
+    "simplified": "西北",
+    "pinyin": "Xī běi",
+    "english": [
+      "Northwest China (Shaanxi, Gansu, Qinghai, Ningxia, Xinjiang)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-421",
+    "simplified": "卫生间",
+    "pinyin": "wèi shēng jiān",
+    "english": [
+      "bathroom",
+      "toilet",
+      "WC"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-422",
+    "simplified": "出院",
+    "pinyin": "chū yuàn",
+    "english": [
+      "to leave hospital",
+      "to be discharged from hospital"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-423",
+    "simplified": "半天",
+    "pinyin": "bàn tiān",
+    "english": [
+      "half of the day",
+      "a long time",
+      "quite a while"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-424",
+    "simplified": "体育馆",
+    "pinyin": "tǐ yù guǎn",
+    "english": [
+      "gym",
+      "gymnasium",
+      "stadium"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-425",
+    "simplified": "上衣",
+    "pinyin": "shàng yī",
+    "english": [
+      "jacket",
+      "upper outer garment"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-426",
+    "simplified": "菜单",
+    "pinyin": "cài dān",
+    "english": [
+      "menu"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-427",
+    "simplified": "年级",
+    "pinyin": "nián jí",
+    "english": [
+      "grade",
+      "year (in school, college etc)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-428",
+    "simplified": "搬家",
+    "pinyin": "bān jiā",
+    "english": [
+      "to move house; to relocate",
+      "to remove (sth)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-429",
+    "simplified": "笔记",
+    "pinyin": "bǐ jì",
+    "english": [
+      "to take down (in writing)",
+      "notes",
+      "a type of literature consisting mainly of short sketches"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-430",
+    "simplified": "外地",
+    "pinyin": "wài dì",
+    "english": [
+      "parts of the country other than where one is"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-431",
+    "simplified": "休假",
+    "pinyin": "xiū jià",
+    "english": [
+      "to go on vacation; to have a holiday; to take leave"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-432",
+    "simplified": "前天",
+    "pinyin": "qián tiān",
+    "english": [
+      "the day before yesterday"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-433",
+    "simplified": "斤",
+    "pinyin": "jīn",
+    "english": [
+      "catty",
+      "(PRC) weight equal to 500 g",
+      "(Tw) weight equal to 600 g"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-434",
+    "simplified": "过节",
+    "pinyin": "guò jié",
+    "english": [
+      "to celebrate a festival",
+      "after the celebrations (i.e. once the festival is over)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-435",
+    "simplified": "邮箱",
+    "pinyin": "yóu xiāng",
+    "english": [
+      "mailbox",
+      "post office box",
+      "email"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-436",
+    "simplified": "晚点",
+    "pinyin": "wǎn diǎn",
+    "english": [
+      "(of trains etc) late",
+      "delayed",
+      "behind schedule"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-437",
+    "simplified": "照相",
+    "pinyin": "zhào xiàng",
+    "english": [
+      "to take a photograph"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-438",
+    "simplified": "动物园",
+    "pinyin": "dòng wù yuán",
+    "english": [
+      "zoo"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-439",
+    "simplified": "盘子",
+    "pinyin": "pán zi",
+    "english": [
+      "tray",
+      "plate",
+      "dish"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-440",
+    "simplified": "草地",
+    "pinyin": "cǎo dì",
+    "english": [
+      "lawn",
+      "meadow",
+      "sod"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-441",
+    "simplified": "西瓜",
+    "pinyin": "xī guā",
+    "english": [
+      "watermelon"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-442",
+    "simplified": "铅笔",
+    "pinyin": "qiān bǐ",
+    "english": [
+      "(lead) pencil"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-443",
+    "simplified": "认得",
+    "pinyin": "rèn de",
+    "english": [
+      "to recognize",
+      "to remember sth (or sb) on seeing it",
+      "to know"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-444",
+    "simplified": "关机",
+    "pinyin": "guān jī",
+    "english": [
+      "to turn off (a machine or device)",
+      "to finish shooting a film"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-445",
+    "simplified": "短裤",
+    "pinyin": "duǎn kù",
+    "english": [
+      "short pants",
+      "shorts"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-446",
+    "simplified": "后天",
+    "pinyin": "hòu tiān",
+    "english": [
+      "the day after tomorrow",
+      "life after birth (the period in which one develops through experiences, contrasted with 天)",
+      "acquired (not innate or congenital)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-447",
+    "simplified": "渴",
+    "pinyin": "kě",
+    "english": [
+      "thirsty"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-448",
+    "simplified": "常用",
+    "pinyin": "cháng yòng",
+    "english": [
+      "in common usage"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-449",
+    "simplified": "请客",
+    "pinyin": "qǐng kè",
+    "english": [
+      "to give a dinner party",
+      "to entertain guests",
+      "to invite to dinner"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-450",
+    "simplified": "请假",
+    "pinyin": "qǐng jià",
+    "english": [
+      "to request leave of absence"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-451",
+    "simplified": "洗衣机",
+    "pinyin": "xǐ yī jī",
+    "english": [
+      "washing machine; washer"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-452",
+    "simplified": "句子",
+    "pinyin": "jù zi",
+    "english": [
+      "sentence"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-453",
+    "simplified": "班级",
+    "pinyin": "bān jí",
+    "english": [
+      "class (group of students)",
+      "grade (in school)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-454",
+    "simplified": "筷子",
+    "pinyin": "kuài zi",
+    "english": [
+      "chopsticks"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-455",
+    "simplified": "东南",
+    "pinyin": "dōng nán",
+    "english": [
+      "southeast"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-456",
+    "simplified": "难看",
+    "pinyin": "nán kàn",
+    "english": [
+      "ugly",
+      "unsightly"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-457",
+    "simplified": "外语",
+    "pinyin": "wài yǔ",
+    "english": [
+      "foreign language"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-458",
+    "simplified": "一块儿",
+    "pinyin": "yī kuài r",
+    "english": [
+      "erhua variant of 一块",
+      "a piece; a chunk",
+      "(coll.) one yuan; one dollar"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-459",
+    "simplified": "感兴趣",
+    "pinyin": "gǎn xìng qù",
+    "english": [
+      "to be interested"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-460",
+    "simplified": "运动会",
+    "pinyin": "yùn dòng huì",
+    "english": [
+      "sports competition"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-461",
+    "simplified": "开花",
+    "pinyin": "kāi huā",
+    "english": [
+      "to bloom; to blossom; to flower",
+      "(fig.) to burst; to split open",
+      "(fig.) to burst with joy"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-462",
+    "simplified": "四季",
+    "pinyin": "sì jì",
+    "english": [
+      "four seasons, namely: spring 春, summer 夏, autumn 秋 and winter 冬"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-463",
+    "simplified": "开机",
+    "pinyin": "kāi jī",
+    "english": [
+      "to start an engine",
+      "to boot up (a computer)",
+      "to press Ctrl-Alt-Delete"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-464",
+    "simplified": "牙刷",
+    "pinyin": "yá shuā",
+    "english": [
+      "toothbrush"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-465",
+    "simplified": "课本",
+    "pinyin": "kè běn",
+    "english": [
+      "textbook"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-466",
+    "simplified": "矿泉水",
+    "pinyin": "kuàng quán shuǐ",
+    "english": [
+      "mineral water"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-467",
+    "simplified": "做客",
+    "pinyin": "zuò kè",
+    "english": [
+      "to be a guest or visitor"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-468",
+    "simplified": "字典",
+    "pinyin": "zì diǎn",
+    "english": [
+      "Chinese character dictionary (containing entries for single characters, contrasted with a 词典, which has entries for words of one or more characters)",
+      "(coll.) dictionary"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-469",
+    "simplified": "工作日",
+    "pinyin": "gōng zuò rì",
+    "english": [
+      "workday",
+      "working day",
+      "weekday"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-470",
+    "simplified": "黑板",
+    "pinyin": "hēi bǎn",
+    "english": [
+      "blackboard"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-471",
+    "simplified": "留学",
+    "pinyin": "liú xué",
+    "english": [
+      "to study abroad"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-472",
+    "simplified": "勺子",
+    "pinyin": "sháo zi",
+    "english": [
+      "scoop",
+      "ladle"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-473",
+    "simplified": "外卖",
+    "pinyin": "wài mài",
+    "english": [
+      "(of a restaurant) to provide a takeout or home delivery meal",
+      "takeout (business)",
+      "takeout (meal)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-474",
+    "simplified": "方便面",
+    "pinyin": "fāng biàn miàn",
+    "english": [
+      "instant noodles"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-475",
+    "simplified": "羽毛球",
+    "pinyin": "yǔ máo qiú",
+    "english": [
+      "shuttlecock",
+      "badminton"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-476",
+    "simplified": "难听",
+    "pinyin": "nán tīng",
+    "english": [
+      "unpleasant to hear",
+      "coarse",
+      "vulgar"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-477",
+    "simplified": "前年",
+    "pinyin": "qián nián",
+    "english": [
+      "the year before last"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-478",
+    "simplified": "词典",
+    "pinyin": "cí diǎn",
+    "english": [
+      "dictionary",
+      "also written 辞典"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-479",
+    "simplified": "凉快",
+    "pinyin": "liáng kuai",
+    "english": [
+      "nice and cold",
+      "pleasantly cool"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-480",
+    "simplified": "大熊猫",
+    "pinyin": "dà xióng māo",
+    "english": [
+      "giant panda (Ailuropoda melanoleuca)"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-481",
+    "simplified": "雨衣",
+    "pinyin": "yǔ yī",
+    "english": [
+      "raincoat"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-482",
+    "simplified": "留学生",
+    "pinyin": "liú xué shēng",
+    "english": [
+      "student studying abroad",
+      "(foreign) exchange student"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-483",
+    "simplified": "高铁",
+    "pinyin": "gāo tiě",
+    "english": [
+      "high speed rail"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-484",
+    "simplified": "课文",
+    "pinyin": "kè wén",
+    "english": [
+      "text"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-485",
+    "simplified": "后年",
+    "pinyin": "hòu nián",
+    "english": [
+      "the year after next"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-486",
+    "simplified": "聊天儿",
+    "pinyin": "liáo tiān r",
+    "english": [
+      "erhua variant of 聊天",
+      "to chat",
+      "to gossip"
+    ],
+    "hsk_level": 3
+  },
+  {
+    "id": "hsk3-3-487",
+    "simplified": "银行卡",
+    "pinyin": "yín háng kǎ",
+    "english": [
+      "bank card",
+      "ATM card"
+    ],
+    "hsk_level": 3
+  }
+]

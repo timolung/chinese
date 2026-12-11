@@ -1,0 +1,20 @@
+schema: spec-driven
+
+context: |
+  Personal Chinese learning site for one user (owner only).
+  Hosted on GitHub Pages — static SPA, no server at build target.
+  Password gate is cosmetic (client-side hash compare); not real auth.
+  Progress sync lives on a Cloudflare Worker + KV namespace (free tier).
+  Vocab content is seeded from drkameleon/complete-hsk-vocabulary (MIT),
+  filtered to HSK 3.0 levels newest-1, newest-2, newest-3 (~978 words).
+  Enriched content (component breakdown, example sentence) is generated
+  with the Claude API in a pilot batch (~100 words) for human review before
+  the remaining batch is generated.
+  Budget ceiling: $60/month for all third-party services. Prefer free tiers.
+
+rules:
+  proposal:
+    - State what is out of scope explicitly
+    - Call out any third-party service and whether it's free-tier
+  tasks:
+    - Group tasks under capability headings with checkbox lists
