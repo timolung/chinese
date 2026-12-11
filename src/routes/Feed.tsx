@@ -148,8 +148,9 @@ export function Feed() {
         </div>
       </div>
 
-      {/* Persistent mute + speed */}
-      <div className="fixed bottom-4 right-4 z-30 flex items-center gap-2">
+      {/* Persistent mute + speed (top-left so they don't cover the
+          caption strip at the bottom of each feed item) */}
+      <div className="fixed left-4 top-16 z-30 flex items-center gap-2">
         <SpeedButton />
         <button
           onClick={() => setMuted(!muted)}
