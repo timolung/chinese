@@ -17,15 +17,24 @@ experience than Anki for one user who already knows ~700 words.
 - Progress state (starred, learned, SRS counters) and enrichment
   edits persisted to Google Sheets via a Google Apps Script web app.
 
-### Reach — Phase 2: Shorts feed
-- Vertical video player with YouTube Shorts embeds (Instagram Reels'
-  embed API is hostile; not planned).
+### Reach — Phase 2: Reading mode
+- `/read` route with graded readers sourced from
+  [lbm364dl/graded-readers](https://github.com/lbm364dl/graded-readers)
+  (1.4M chars HSK 1–6 graded content, JSON).
+- Tap-a-word popup showing pinyin + meaning + "mark learned" button,
+  shared with the flashcard progress state.
+- No translation API needed — the source corpus already ships English.
+
+### Reach — Phase 3: Shorts feed
+- Vertical video player with YouTube Shorts embeds (**must be in-site
+  on mobile Safari**; Chrome-extension approaches can't run on the
+  owner's iPhone).
 - Overlay subtitles (zh + pinyin + en) from a curated list.
 - Translation via DeepL free tier (500k chars/month) for subtitle
   authoring, not at runtime.
 
-### Reach — Phase 3: Stories
-- Pre-generate short stories from the user's `learned` word list via
+### Reach — Phase 4: Stories
+- Pre-generate short stories from the owner's `learned` word list via
   Claude API, commit as JSON to the repo.
 - Later: on-demand generation via the Apps Script backend.
 
@@ -187,6 +196,20 @@ populated `id`s, so a failed or stopped run is safe to re-invoke.
 
 Credits control: batches of 150 keep each run small (~$0.5–1 est.).
 Owner can pause indefinitely between batches without losing work.
+
+## Fallbacks
+
+If building this site stalls or ends up more work than it's worth,
+the fastest "actually usable on iPhone this week" paths are:
+
+- **Anki iOS** ($25 App Store, OSS) with a community HSK 3.0 deck —
+  no section progression, no breakdowns, but zero build. Good bridge
+  while we build.
+- **Self-host `s-mberli/hsknest`** on Fly.io / Railway free tier.
+  Has FSRS + full HSK 3.0 + 3,000 sentences. AGPL. Lacks the
+  component-breakdown feature that motivated building our own.
+
+These are captured here so future-us doesn't forget the escape hatch.
 
 ## Feasibility and open risks
 
