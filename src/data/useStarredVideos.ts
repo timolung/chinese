@@ -1,3 +1,9 @@
+// Tracks which video entry ids (feed or library) the user has
+// starred. localStorage-only; shared between the /feed star button
+// and the /video gallery that renders starred entries.
+//
+// Separate from vocab/progress stars — those are per-word.
+
 import { useCallback, useEffect, useState } from "react";
 
 const KEY = "feed.starred.v1";
@@ -6,7 +12,9 @@ function read(): Set<string> {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return new Set();
-    return new Set(JSON.parse(raw) as string[]);
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return new Set();
+    return new Set(parsed.filter((x): x is string => typeof x === "string"));
   } catch {
     return new Set();
   }
@@ -16,7 +24,7 @@ function write(set: Set<string>) {
   try {
     localStorage.setItem(KEY, JSON.stringify([...set]));
   } catch {
-    // ignore
+    // quota / private mode — ignore
   }
 }
 
@@ -27,7 +35,7 @@ function notify() {
   for (const s of subs) s();
 }
 
-export function useFeedStars() {
+export function useStarredVideos() {
   const [, forceRender] = useState(0);
 
   useEffect(() => {

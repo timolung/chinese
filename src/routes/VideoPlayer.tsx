@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams, Navigate, Link } from "react-router-dom";
 import videosData from "../../data/videos.json";
+import feedData from "../../data/feed.json";
 import { YouTubePlayer, type PlayerApi } from "../video/YouTubePlayer.tsx";
 import { CurrentCueStrip } from "../video/CurrentCueStrip.tsx";
 import { WordPopup } from "../video/WordPopup.tsx";
@@ -20,10 +21,13 @@ type VideoEntry = {
 };
 
 const videos = videosData as VideoEntry[];
+const feed = feedData as VideoEntry[];
 
 export function VideoPlayer() {
   const { id } = useParams<{ id: string }>();
-  const video = videos.find((v) => v.id === id);
+  // Lookup from either source. Manual imports win on duplicate ids.
+  const video =
+    videos.find((v) => v.id === id) ?? feed.find((v) => v.id === id);
   const { captions, error } = useCaptions(id);
 
   const [currentTime, setCurrentTime] = useState(0);

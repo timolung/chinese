@@ -31,7 +31,7 @@ export function Layout() {
               isActive ? "text-neutral-100" : "hover:text-neutral-200"
             }
           >
-            Watch
+            Saved
           </NavLink>
           <NavLink
             to="/feed"

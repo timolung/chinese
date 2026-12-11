@@ -116,9 +116,9 @@ export function Home() {
           to="/video"
           className="rounded-lg border border-neutral-800 bg-neutral-900 p-4 transition hover:border-neutral-700"
         >
-          <div className="font-medium">Watch</div>
+          <div className="font-medium">Saved</div>
           <div className="mt-0.5 text-sm text-neutral-400">
-            Curated library, tap-to-lookup
+            Videos you starred from Feed
           </div>
         </Link>
         <Link

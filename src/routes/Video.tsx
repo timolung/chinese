@@ -1,6 +1,8 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import videosData from "../../data/videos.json";
+import feedData from "../../data/feed.json";
+import { useStarredVideos } from "../data/useStarredVideos.ts";
 
 type VideoEntry = {
   id: string;
@@ -12,33 +14,48 @@ type VideoEntry = {
   duration_s: number;
 };
 
-const videos = videosData as VideoEntry[];
+const manuallyImported = videosData as VideoEntry[];
+const feed = feedData as VideoEntry[];
 
 export function Video() {
+  const { starred } = useStarredVideos();
+
+  // Starred feed entries + everything manually imported, deduped.
+  // Manually-imported entries win if the same id is in both lists
+  // (the import script sets a cleaner title_en than the feed default).
+  const entries = useMemo(() => {
+    const byId = new Map<string, VideoEntry>();
+    for (const f of feed) {
+      if (starred.has(f.id)) byId.set(f.id, f);
+    }
+    for (const m of manuallyImported) byId.set(m.id, m);
+    return [...byId.values()];
+  }, [starred]);
+
   const bySection = useMemo(() => {
     const map = new Map<string, VideoEntry[]>();
-    for (const v of videos) {
+    for (const v of entries) {
       if (!map.has(v.section)) map.set(v.section, []);
       map.get(v.section)!.push(v);
     }
     return [...map.entries()];
-  }, []);
+  }, [entries]);
 
-  if (videos.length === 0) {
+  if (entries.length === 0) {
     return (
       <div className="space-y-4">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">Watch</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">Saved</h1>
           <p className="mt-1 text-sm text-neutral-400">
-            Chinese shorts with tap-to-lookup.
+            Videos you've starred.
           </p>
         </div>
         <div className="rounded-lg border border-dashed border-neutral-800 bg-neutral-950 p-6 text-sm text-neutral-400">
-          No videos yet. Run{" "}
-          <code className="rounded bg-neutral-900 px-1 py-0.5 text-xs">
-            scripts/import-video.mjs &lt;youtube_url&gt;
-          </code>{" "}
-          to add one.
+          Nothing starred yet. Head to{" "}
+          <Link to="/feed" className="underline">
+            Feed
+          </Link>{" "}
+          and tap ☆ on a video to save it here.
         </div>
       </div>
     );
@@ -47,10 +64,10 @@ export function Video() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-semibold tracking-tight">Watch</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">Saved</h1>
         <p className="mt-1 text-sm text-neutral-400">
-          {videos.length} video{videos.length === 1 ? "" : "s"}. Press and hold
-          a word for pinyin + meaning.
+          {entries.length} video{entries.length === 1 ? "" : "s"}. Press and
+          hold a word for pinyin + meaning.
         </p>
       </div>
       {bySection.map(([section, list]) => (

@@ -5,7 +5,7 @@ import { WordPopup } from "../video/WordPopup.tsx";
 import { useCaptions } from "../video/useCaptions.ts";
 import type { CaptionToken } from "../video/types.ts";
 import { useSpeedPref } from "../video/useSpeedPref.ts";
-import { useFeedStars } from "./useFeedStars.ts";
+import { useStarredVideos } from "../data/useStarredVideos.ts";
 
 export type FeedEntry = {
   id: string;
@@ -31,7 +31,7 @@ export function FeedItem({ entry, active, mount, muted }: Props) {
   const [currentTime, setCurrentTime] = useState(0);
   const [pressedToken, setPressedToken] = useState<CaptionToken | null>(null);
   const playerApi = useRef<PlayerApi | null>(null);
-  const { has, toggle } = useFeedStars();
+  const { has, toggle } = useStarredVideos();
   const [speed] = useSpeedPref();
 
   const handleReady = useCallback(
