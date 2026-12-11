@@ -4,7 +4,6 @@ import { Home } from "./routes/Home.tsx";
 import { Review } from "./routes/Review.tsx";
 import { Library } from "./routes/Library.tsx";
 import { WordDetail } from "./routes/WordDetail.tsx";
-import { SyncCheck } from "./routes/SyncCheck.tsx";
 import { WriteProvider } from "./data/WriteProvider.tsx";
 
 export function App() {
@@ -17,7 +16,6 @@ export function App() {
             <Route path="/review" element={<Review />} />
             <Route path="/library" element={<Library />} />
             <Route path="/word/:id" element={<WordDetail />} />
-            <Route path="/sync-check" element={<SyncCheck />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>

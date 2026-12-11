@@ -1,9 +1,13 @@
 import { Link, useParams } from "react-router-dom";
 import { useVocab } from "../data/useVocab.ts";
+import { useEnrichmentEntry } from "../data/useEnrichment.ts";
+import { BreakdownPanel } from "../ui/BreakdownPanel.tsx";
+import { ExamplePanel } from "../ui/ExamplePanel.tsx";
 
 export function WordDetail() {
   const { id } = useParams();
   const vocab = useVocab();
+  const { entry, reloading } = useEnrichmentEntry(id);
   const v = vocab.find((x) => x.id === id);
   if (!v) {
     return (
@@ -26,6 +30,7 @@ export function WordDetail() {
         <div className="mt-1 text-xs text-neutral-500">
           HSK {v.hsk_level}
           {v.section ? ` · ${v.section}` : ""}
+          {reloading ? " · syncing…" : ""}
         </div>
       </div>
       <ul className="list-disc space-y-1 pl-5 text-neutral-200">
@@ -33,9 +38,8 @@ export function WordDetail() {
           <li key={i}>{e}</li>
         ))}
       </ul>
-      <div className="rounded-lg border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-400">
-        (breakdown pending) · (example pending)
-      </div>
+      <BreakdownPanel breakdown={entry?.breakdown ?? null} />
+      <ExamplePanel wordId={v.id} />
     </div>
   );
 }
