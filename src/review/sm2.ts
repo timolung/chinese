@@ -116,7 +116,10 @@ export function applyRating(
   };
 }
 
+// A card is "due" when it's in the rotation (has a progress row) and
+// its scheduled time has passed. Never-reviewed cards are "new", not
+// "due" — they only enter the rotation after the first rating.
 export function isDue(row: ProgressRow | null, now: Date = new Date()): boolean {
-  if (!row) return true; // never reviewed → always due
+  if (!row) return false;
   return new Date(row.due).getTime() <= now.getTime();
 }

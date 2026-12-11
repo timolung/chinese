@@ -9,6 +9,8 @@ export type ReviewMode =
   | { kind: "starred" }
   | { kind: "section"; section: string };
 
+const SECTION_SESSION_CAP = 20;
+
 export function buildQueue(
   vocab: Vocab[],
   progress: Record<string, ProgressRow>,
@@ -30,12 +32,36 @@ export function buildQueue(
         .filter((v) => isDue(progress[v.id] ?? null, now))
         .map((v) => v.id);
     case "section": {
+      // Due cards in the section first, then unseen, capped so a huge
+      // section (e.g. actions-common with 343 words) doesn't produce
+      // an endless session.
       const scope = vocab.filter((v) => v.section === mode.section);
-      return scope
-        .filter((v) => isDue(progress[v.id] ?? null, now))
+      const due = scope.filter((v) => isDue(progress[v.id] ?? null, now));
+      const unseen = scope.filter((v) => !progress[v.id]);
+      return [...due, ...unseen]
+        .slice(0, SECTION_SESSION_CAP)
         .map((v) => v.id);
     }
   }
+}
+
+export function countSection(
+  vocab: Vocab[],
+  progress: Record<string, ProgressRow>,
+  section: string,
+  now: Date = new Date(),
+): { due: number; unseen: number; learned: number } {
+  let due = 0;
+  let unseen = 0;
+  let learned = 0;
+  for (const v of vocab) {
+    if (v.section !== section) continue;
+    const p = progress[v.id] ?? null;
+    if (!p) unseen++;
+    else if (p.status === "learned") learned++;
+    if (isDue(p, now)) due++;
+  }
+  return { due, unseen, learned };
 }
 
 export function countDue(
