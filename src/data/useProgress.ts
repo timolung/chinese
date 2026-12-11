@@ -4,8 +4,16 @@
 
 import { useEffect, useState } from "react";
 import type { ProgressRow } from "./types.ts";
-import { fetchProgress, hasSheetsUrl, writeProgress } from "./sync.ts";
-import { getCachedPassword } from "./sync.ts";
+import {
+  clearCachedPassword,
+  fetchProgress,
+  getCachedPassword,
+  hasSheetsUrl,
+  setCachedPassword,
+  writeProgress,
+  WriteUnauthorizedError,
+} from "./sync.ts";
+import { promptForPassword } from "./passwordPrompter.ts";
 
 const CACHE_KEY = "progress_cache_v1";
 const FLUSH_DELAY_MS = 1500;
@@ -96,23 +104,40 @@ function scheduleFlush() {
   }, FLUSH_DELAY_MS);
 }
 
+let promptingPassword = false;
+
+async function ensurePassword(): Promise<string | null> {
+  let pw = getCachedPassword();
+  if (pw) return pw;
+  if (promptingPassword) return null;
+  promptingPassword = true;
+  try {
+    pw = await promptForPassword();
+    if (pw) setCachedPassword(pw);
+    return pw;
+  } finally {
+    promptingPassword = false;
+  }
+}
+
 async function flushNow(): Promise<void> {
   flushTimer = null;
   if (pendingWrites.size === 0) return;
   const rows = Array.from(pendingWrites.values());
   pendingWrites = new Map();
-  const pw = getCachedPassword();
+  const pw = await ensurePassword();
   if (!pw) {
-    // Re-queue — caller must prompt for password elsewhere.
     for (const r of rows) pendingWrites.set(r.id, r);
     return;
   }
   try {
     await writeProgress(rows, pw);
   } catch (err) {
-    // Re-queue on failure; next schedule or beforeunload will retry.
     for (const r of rows) {
       if (!pendingWrites.has(r.id)) pendingWrites.set(r.id, r);
+    }
+    if (err instanceof WriteUnauthorizedError) {
+      clearCachedPassword();
     }
     console.warn("progress flush failed", err);
   }
@@ -184,6 +209,11 @@ export function updateProgress(
   cache[id] = next;
   saveLocal(cache);
   pendingWrites.set(id, next);
+  // Prompt eagerly on first dirty write so the modal appears right
+  // after the user's first rating rather than 1.5s later.
+  if (!getCachedPassword()) {
+    void ensurePassword();
+  }
   scheduleFlush();
   notify();
   return next;

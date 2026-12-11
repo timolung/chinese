@@ -71,5 +71,6 @@ export function useWritePassword() {
     onSubmit: (pw: string) => resolvePrompt(pw),
     onCancel: () => resolvePrompt(null),
     withPassword,
+    promptPassword,
   };
 }
