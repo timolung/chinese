@@ -1,0 +1,22 @@
+import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Layout } from "./ui/Layout.tsx";
+import { Home } from "./routes/Home.tsx";
+import { Review } from "./routes/Review.tsx";
+import { Library } from "./routes/Library.tsx";
+import { WordDetail } from "./routes/WordDetail.tsx";
+
+export function App() {
+  return (
+    <HashRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/review" element={<Review />} />
+          <Route path="/library" element={<Library />} />
+          <Route path="/word/:id" element={<WordDetail />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </HashRouter>
+  );
+}
