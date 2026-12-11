@@ -1,4 +1,5 @@
-// Star + known + reset-to-new actions, usable from any card view.
+// Star + known toggles. Both are single buttons that visually flip
+// between filled and empty states — no separate "reset" affordance.
 
 import { updateProgress, useProgress } from "../data/useProgress.ts";
 import { markLearned, resetToNew, toggleStarred } from "../review/sm2.ts";
@@ -16,6 +17,7 @@ export function CardActions({ id }: { id: string }) {
           updateProgress(id, (prev) => toggleStarred(prev, id))
         }
         aria-label={starred ? "Unstar" : "Star"}
+        aria-pressed={starred}
         className={
           "rounded border px-3 py-1.5 text-sm transition " +
           (starred
@@ -25,26 +27,23 @@ export function CardActions({ id }: { id: string }) {
       >
         {starred ? "★ Starred" : "☆ Star"}
       </button>
-      {isLearned ? (
-        <button
-          onClick={() =>
-            updateProgress(id, (prev) => resetToNew(prev, id))
-          }
-          className="rounded border border-neutral-800 bg-neutral-900 px-3 py-1.5 text-sm text-neutral-300 hover:border-neutral-700"
-          title="Reset to unlearned"
-        >
-          ↺ Reset
-        </button>
-      ) : (
-        <button
-          onClick={() =>
-            updateProgress(id, (prev) => markLearned(prev, id))
-          }
-          className="rounded bg-emerald-900/60 px-3 py-1.5 text-sm text-emerald-100 hover:bg-emerald-900/80"
-        >
-          ✓ Known
-        </button>
-      )}
+      <button
+        onClick={() =>
+          updateProgress(id, (prev) =>
+            isLearned ? resetToNew(prev, id) : markLearned(prev, id),
+          )
+        }
+        aria-label={isLearned ? "Mark not known" : "Mark known"}
+        aria-pressed={isLearned}
+        className={
+          "rounded border px-3 py-1.5 text-sm transition " +
+          (isLearned
+            ? "border-emerald-700 bg-emerald-900/40 text-emerald-200"
+            : "border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-neutral-700")
+        }
+      >
+        {isLearned ? "☑ Known" : "☐ Known"}
+      </button>
     </div>
   );
 }

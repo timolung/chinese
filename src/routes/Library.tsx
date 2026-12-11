@@ -293,11 +293,12 @@ function RowActions({
     <div className="flex shrink-0 items-center gap-1">
       <button
         aria-label={starred ? "Unstar" : "Star"}
+        aria-pressed={starred}
         onClick={() =>
           updateProgress(id, (prev) => toggleStarred(prev, id))
         }
         className={
-          "rounded px-2 py-1 text-sm transition " +
+          "rounded px-2 py-1 text-lg transition " +
           (starred
             ? "text-amber-300 hover:bg-neutral-800"
             : "text-neutral-500 hover:bg-neutral-800 hover:text-neutral-200")
@@ -305,27 +306,23 @@ function RowActions({
       >
         {starred ? "★" : "☆"}
       </button>
-      {isLearned ? (
-        <button
-          aria-label="Mark unknown"
-          onClick={() =>
-            updateProgress(id, (prev) => resetToNew(prev, id))
-          }
-          className="rounded px-2 py-1 text-xs text-neutral-400 hover:bg-neutral-800 hover:text-neutral-200"
-          title="Reset to unlearned"
-        >
-          ↺
-        </button>
-      ) : (
-        <button
-          onClick={() =>
-            updateProgress(id, (prev) => markLearned(prev, id))
-          }
-          className="rounded bg-emerald-900/60 px-2 py-1 text-xs text-emerald-100 hover:bg-emerald-900/80"
-        >
-          known
-        </button>
-      )}
+      <button
+        aria-label={isLearned ? "Mark not known" : "Mark known"}
+        aria-pressed={isLearned}
+        onClick={() =>
+          updateProgress(id, (prev) =>
+            isLearned ? resetToNew(prev, id) : markLearned(prev, id),
+          )
+        }
+        className={
+          "rounded px-2 py-1 text-lg transition " +
+          (isLearned
+            ? "text-emerald-400 hover:bg-neutral-800"
+            : "text-neutral-500 hover:bg-neutral-800 hover:text-neutral-200")
+        }
+      >
+        {isLearned ? "☑" : "☐"}
+      </button>
     </div>
   );
 }
