@@ -4,11 +4,13 @@
 // the two surfaces never drift apart.
 //
 // Signal design: known words read like normal body text (full white,
-// no decoration). Words you don't know yet get a subtle amber tint
-// so the eye lands on them without fighting the baseline typography.
-// CEDICT-only words (proper nouns, names) get a dimmer tint — they
-// let you tap for a lookup but aren't part of the HSK learning goal.
-// The currently-tapped token wins an attention-grabbing sky accent.
+// no decoration). In-HSK words you haven't learned yet get a subtle
+// amber tint so the eye lands on them without fighting the baseline
+// typography. CEDICT-only words (proper nouns, names) render as plain
+// text — they're still tappable for a lookup but they can't be marked
+// known, so tinting them would signal "learn this" at something the
+// user can't actually track. The currently-tapped token wins an
+// attention-grabbing sky accent.
 
 import type { ProgressRow } from "../data/types.ts";
 
@@ -38,9 +40,9 @@ export function tokenClass(state: TokenState): string {
     return `${base} bg-amber-500/15 text-neutral-100 hover:bg-amber-500/25`;
   }
   if (state.hasDict) {
-    // Out of HSK but a CEDICT lookup is available — dimmer so it
-    // doesn't compete with the words you're actually tracking.
-    return `${base} bg-amber-500/5 text-neutral-200 hover:bg-amber-500/15`;
+    // Out of HSK but a CEDICT lookup is available. Tappable, but
+    // not part of the learning goal — read it like normal prose.
+    return `${base} text-neutral-100 hover:bg-neutral-800`;
   }
   // No dictionary at all; render as plain prose.
   return `${base} text-neutral-100`;
