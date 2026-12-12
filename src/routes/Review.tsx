@@ -9,6 +9,8 @@ import {
   buildQueue,
   countAllSections,
   countDue,
+  countLearned,
+  countStarred,
   type ReviewMode,
 } from "../review/queries.ts";
 import { isDue, isUnseen } from "../review/sm2.ts";
@@ -41,6 +43,33 @@ export function Review() {
   const sectionCounts = useMemo(
     () => countAllSections(vocab, progress, sections),
     [vocab, progress, sections],
+  );
+  const learnedTotal = useMemo(
+    () => countLearned(vocab, progress),
+    [vocab, progress],
+  );
+  const starredTotal = useMemo(
+    () => countStarred(vocab, progress),
+    [vocab, progress],
+  );
+  const learnedByHsk = useMemo(
+    () => ({
+      1: countLearned(vocab, progress, { hsk_level: 1 }),
+      2: countLearned(vocab, progress, { hsk_level: 2 }),
+      3: countLearned(vocab, progress, { hsk_level: 3 }),
+    }),
+    [vocab, progress],
+  );
+  const learnedBySection = useMemo(() => {
+    const out: Record<string, number> = {};
+    for (const s of sections) {
+      out[s] = countLearned(vocab, progress, { section: s });
+    }
+    return out;
+  }, [vocab, progress, sections]);
+  const sectionsWithLearned = useMemo(
+    () => sections.filter((s) => learnedBySection[s] > 0),
+    [sections, learnedBySection],
   );
 
   // Sort: sections with actionable cards (due + unseen) first, then
@@ -105,6 +134,80 @@ export function Review() {
           disabled={starredDueCount === 0}
           onClick={() => go({ kind: "starred" })}
         />
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-sm font-medium uppercase tracking-wide text-neutral-500">
+          Practice
+        </h2>
+        <p className="text-xs text-neutral-500">
+          Drill without disturbing the SM-2 schedule. Shuffled, capped at
+          20. Only <em>Again</em> demotes a card.
+        </p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <ModeCard
+            title="Review learned words"
+            hint={
+              learnedTotal > 0
+                ? `${learnedTotal.toLocaleString()} learned available`
+                : "Nothing learned yet"
+            }
+            disabled={learnedTotal === 0}
+            onClick={() => go({ kind: "learned" })}
+          />
+          <ModeCard
+            title="Practice all starred"
+            hint={
+              starredTotal > 0
+                ? `${starredTotal} starred cards`
+                : "No starred cards yet"
+            }
+            disabled={starredTotal === 0}
+            onClick={() => go({ kind: "starred-all" })}
+          />
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {[1, 2, 3].map((lvl) => {
+            const n = learnedByHsk[lvl as 1 | 2 | 3];
+            return (
+              <button
+                key={lvl}
+                disabled={n === 0}
+                onClick={() =>
+                  go({ kind: "learned", scope: { hsk_level: lvl as 1 | 2 | 3 } })
+                }
+                className="rounded border border-neutral-800 bg-neutral-900 px-3 py-1.5 text-xs text-neutral-200 transition hover:border-neutral-700 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                HSK {lvl}
+                <span className="ml-1 text-neutral-500">· {n}</span>
+              </button>
+            );
+          })}
+        </div>
+        {sectionsWithLearned.length > 0 ? (
+          <details className="rounded-lg border border-neutral-800 bg-neutral-950">
+            <summary className="cursor-pointer select-none px-3 py-2 text-xs text-neutral-400 hover:text-neutral-200">
+              Review learned by section ({sectionsWithLearned.length})
+            </summary>
+            <ul className="divide-y divide-neutral-900 border-t border-neutral-900">
+              {sectionsWithLearned.map((s) => (
+                <li key={s}>
+                  <button
+                    onClick={() =>
+                      go({ kind: "learned", scope: { section: s } })
+                    }
+                    className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm transition hover:bg-neutral-900"
+                  >
+                    <span className="truncate">{s}</span>
+                    <span className="shrink-0 text-xs text-neutral-500">
+                      {learnedBySection[s]} learned
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ) : null}
       </section>
 
       <section>

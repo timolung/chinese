@@ -11,6 +11,7 @@ import {
 } from "../data/useProgress.ts";
 import { isComplete, useSession } from "../review/session.ts";
 import { applyRating, type Rating } from "../review/sm2.ts";
+import { applyPracticeRating, isPracticeMode } from "../review/practice.ts";
 import { BreakdownPanel } from "../ui/BreakdownPanel.tsx";
 import { ExamplePanel } from "../ui/ExamplePanel.tsx";
 import { CardActions } from "../ui/CardActions.tsx";
@@ -42,8 +43,13 @@ export function ReviewSession() {
   if (!card) return null;
   const enriched = enrichment[currentId];
 
+  const practice = isPracticeMode(session.mode);
   function rate(rating: Rating) {
-    updateProgress(currentId, (prev) => applyRating(prev, currentId, rating));
+    updateProgress(currentId, (prev) =>
+      practice
+        ? applyPracticeRating(prev, currentId, rating)
+        : applyRating(prev, currentId, rating),
+    );
     session.recordRating(rating);
     session.advance();
   }
@@ -76,6 +82,11 @@ export function ReviewSession() {
           <span>
             {index + 1} / {queue.length}
             {correctRate !== null ? ` · ${correctRate}% correct` : ""}
+            {practice ? (
+              <span className="ml-2 rounded bg-sky-900/60 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-sky-200">
+                Practice
+              </span>
+            ) : null}
           </span>
           <span>
             HSK {card.hsk_level} · {card.section ?? "—"}

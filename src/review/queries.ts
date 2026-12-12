@@ -3,13 +3,41 @@
 import type { ProgressRow, Vocab } from "../data/types.ts";
 import { isDue, isUnseen } from "./sm2.ts";
 
+// A "learned" scope lets the user re-practise words they've already
+// graduated without disturbing SM-2 scheduling. Optional `section`
+// and `hsk_level` narrow the scope.
+export type LearnedScope = {
+  section?: string;
+  hsk_level?: 1 | 2 | 3;
+};
+
 export type ReviewMode =
   | { kind: "due" }
   | { kind: "new"; limit: number }
   | { kind: "starred" }
-  | { kind: "section"; section: string };
+  | { kind: "section"; section: string }
+  | { kind: "learned"; scope?: LearnedScope }
+  | { kind: "starred-all" };
 
 const SECTION_SESSION_CAP = 20;
+export const PRACTICE_SESSION_CAP = 20;
+
+// Fisher–Yates shuffle. New array, original untouched.
+function shuffle<T>(arr: readonly T[]): T[] {
+  const out = arr.slice();
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j]!, out[i]!];
+  }
+  return out;
+}
+
+function matchesScope(v: Vocab, scope: LearnedScope | undefined): boolean {
+  if (!scope) return true;
+  if (scope.section && v.section !== scope.section) return false;
+  if (scope.hsk_level && v.hsk_level !== scope.hsk_level) return false;
+  return true;
+}
 
 export function buildQueue(
   vocab: Vocab[],
@@ -42,7 +70,42 @@ export function buildQueue(
         .slice(0, SECTION_SESSION_CAP)
         .map((v) => v.id);
     }
+    case "learned": {
+      const picks = vocab.filter((v) => {
+        const p = progress[v.id];
+        if (p?.status !== "learned") return false;
+        return matchesScope(v, mode.scope);
+      });
+      return shuffle(picks).slice(0, PRACTICE_SESSION_CAP).map((v) => v.id);
+    }
+    case "starred-all": {
+      const picks = vocab.filter((v) => progress[v.id]?.starred);
+      return shuffle(picks).slice(0, PRACTICE_SESSION_CAP).map((v) => v.id);
+    }
   }
+}
+
+export function countLearned(
+  vocab: Vocab[],
+  progress: Record<string, ProgressRow>,
+  scope?: LearnedScope,
+): number {
+  let n = 0;
+  for (const v of vocab) {
+    if (progress[v.id]?.status !== "learned") continue;
+    if (!matchesScope(v, scope)) continue;
+    n++;
+  }
+  return n;
+}
+
+export function countStarred(
+  vocab: Vocab[],
+  progress: Record<string, ProgressRow>,
+): number {
+  let n = 0;
+  for (const v of vocab) if (progress[v.id]?.starred) n++;
+  return n;
 }
 
 export type SectionCounts = {
