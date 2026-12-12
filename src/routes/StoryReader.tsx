@@ -10,6 +10,8 @@ import type { CaptionToken } from "../video/types.ts";
 import { WordPopup } from "../video/WordPopup.tsx";
 import type { Story } from "../stories/types.ts";
 import { useStoriesRead } from "../stories/useStoriesRead.ts";
+import { tokenClass, tokenStateFrom } from "../ui/tokenStyles.ts";
+import type { ProgressRow } from "../data/types.ts";
 
 const storyModules = import.meta.glob<{ default: Story }>(
   "../../data/stories/*.json",
@@ -88,9 +90,7 @@ export function StoryReader() {
               <TokenSpan
                 key={j}
                 token={t}
-                known={
-                  !!t.vocab_id && progress[t.vocab_id]?.status === "learned"
-                }
+                progress={progress}
                 isActive={pressedToken === t}
                 onTap={() => onTokenTap(t)}
               />
@@ -114,21 +114,21 @@ export function StoryReader() {
 
 type TokenSpanProps = {
   token: CaptionToken;
-  known: boolean;
+  progress: Record<string, ProgressRow>;
   isActive: boolean;
   onTap: () => void;
 };
 
-function TokenSpan({ token, known, isActive, onTap }: TokenSpanProps) {
+function TokenSpan({ token, progress, isActive, onTap }: TokenSpanProps) {
   // Punctuation still renders; just not interactive.
   const isPunct =
     (token as CaptionToken & { kind?: "word" | "punct" }).kind === "punct";
   if (isPunct) return <span className="text-neutral-500">{token.text}</span>;
-  const dict = token.vocab_id || token.cedict;
-  if (!dict) {
+  const state = tokenStateFrom(token, progress, isActive);
+  if (!state.hasDict) {
     // Out-of-vocabulary name or obscure word — render as plain
-    // text so the reader can still flow.
-    return <span>{token.text}</span>;
+    // prose so the line still flows.
+    return <span className="text-neutral-100">{token.text}</span>;
   }
   return (
     <button
@@ -137,14 +137,7 @@ function TokenSpan({ token, known, isActive, onTap }: TokenSpanProps) {
         e.stopPropagation();
         onTap();
       }}
-      className={
-        "touch-manipulation rounded px-0.5 transition " +
-        (isActive
-          ? "bg-sky-900/70 text-sky-100"
-          : known
-            ? "opacity-40 hover:opacity-100 hover:bg-neutral-800"
-            : "hover:bg-neutral-800")
-      }
+      className={`touch-manipulation ${tokenClass(state)}`}
     >
       {token.text}
     </button>

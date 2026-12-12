@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import type { Cue, CaptionToken } from "./types.ts";
 import { useProgress } from "../data/useProgress.ts";
+import { tokenClass, tokenStateFrom } from "../ui/tokenStyles.ts";
 
 type Props = {
   cues: Cue[];
@@ -47,9 +48,7 @@ export function CurrentCueStrip({
       }}
     >
       {cue.tokens.map((tok, ti) => {
-        const known =
-          tok.vocab_id && progress[tok.vocab_id]?.status === "learned";
-        const isActive = activeToken === tok;
+        const state = tokenStateFrom(tok, progress, activeToken === tok);
         return (
           <button
             key={ti}
@@ -59,14 +58,7 @@ export function CurrentCueStrip({
               onTokenTap(tok);
             }}
             onContextMenu={(e) => e.preventDefault()}
-            className={
-              "zh rounded px-1 py-0.5 transition " +
-              (isActive
-                ? "bg-amber-900/50 text-amber-100"
-                : known
-                  ? "text-neutral-100 opacity-40"
-                  : "text-neutral-100")
-            }
+            className={`zh ${tokenClass(state)}`}
             style={{
               userSelect: "none",
               WebkitUserSelect: "none",
