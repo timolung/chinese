@@ -1,0 +1,533 @@
+{
+  "video_id": "yt-lgxguySVUeU",
+  "source": "whisper-local",
+  "cues": [
+    {
+      "t_start": 0,
+      "t_end": 2,
+      "tokens": [
+        {
+          "text": "(",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "(",
+              "t_start": 0
+            }
+          ]
+        },
+        {
+          "text": "第一天",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "第",
+              "t_start": 0.4
+            },
+            {
+              "ch": "一",
+              "t_start": 0.8
+            },
+            {
+              "ch": "天",
+              "t_start": 1.2
+            }
+          ]
+        },
+        {
+          "text": ")",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ")",
+              "t_start": 1.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 30,
+      "t_end": 32,
+      "tokens": [
+        {
+          "text": "(",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "(",
+              "t_start": 30
+            }
+          ]
+        },
+        {
+          "text": "最后",
+          "vocab_id": "hsk3-1-491",
+          "chars": [
+            {
+              "ch": "最",
+              "t_start": 30.333
+            },
+            {
+              "ch": "后",
+              "t_start": 30.667
+            }
+          ]
+        },
+        {
+          "text": "一天",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 31
+            },
+            {
+              "ch": "天",
+              "t_start": 31.333
+            }
+          ]
+        },
+        {
+          "text": ")",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ")",
+              "t_start": 31.667
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 43.5,
+      "t_end": 45.5,
+      "tokens": [
+        {
+          "text": "这里",
+          "vocab_id": "hsk3-1-463",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 43.5
+            },
+            {
+              "ch": "里",
+              "t_start": 43.7
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 43.9
+            }
+          ]
+        },
+        {
+          "text": "花",
+          "vocab_id": "hsk3-2-230",
+          "chars": [
+            {
+              "ch": "花",
+              "t_start": 44.1
+            }
+          ]
+        },
+        {
+          "text": "东",
+          "vocab_id": "hsk3-1-083",
+          "chars": [
+            {
+              "ch": "东",
+              "t_start": 44.3
+            }
+          ]
+        },
+        {
+          "text": "镇",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "镇",
+              "t_start": 44.5
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhèn",
+            "english": [
+              "to press down",
+              "to calm",
+              "to subdue",
+              "to suppress",
+              "to guard"
+            ]
+          }
+        },
+        {
+          "text": "古",
+          "vocab_id": "hsk3-3-253",
+          "chars": [
+            {
+              "ch": "古",
+              "t_start": 44.7
+            }
+          ]
+        },
+        {
+          "text": "林园",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "林",
+              "t_start": 44.9
+            },
+            {
+              "ch": "园",
+              "t_start": 45.1
+            }
+          ]
+        },
+        {
+          "text": "耶",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "耶",
+              "t_start": 45.3
+            }
+          ],
+          "cedict": {
+            "pinyin": "yē",
+            "english": [
+              "(phonetic ye)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 45.5,
+      "t_end": 46.3,
+      "tokens": [
+        {
+          "text": "好",
+          "vocab_id": "hsk3-2-212",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 45.5
+            }
+          ]
+        },
+        {
+          "text": "棒",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "棒",
+              "t_start": 45.767
+            }
+          ],
+          "cedict": {
+            "pinyin": "bàng",
+            "english": [
+              "stick",
+              "club",
+              "cudgel",
+              "smart",
+              "capable"
+            ]
+          }
+        },
+        {
+          "text": "喔",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "喔",
+              "t_start": 46.033
+            }
+          ],
+          "cedict": {
+            "pinyin": "ō",
+            "english": [
+              "(interjection) oh; I see (used to indicate realization, understanding)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 46.3,
+      "t_end": 47.1,
+      "tokens": [
+        {
+          "text": "耶",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "耶",
+              "t_start": 46.3
+            }
+          ],
+          "cedict": {
+            "pinyin": "yē",
+            "english": [
+              "(phonetic ye)"
+            ]
+          }
+        },
+        {
+          "text": "~",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "~",
+              "t_start": 46.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 47.1,
+      "t_end": 49.1,
+      "tokens": [
+        {
+          "text": "到",
+          "vocab_id": "hsk3-1-064",
+          "chars": [
+            {
+              "ch": "到",
+              "t_start": 47.1
+            }
+          ]
+        },
+        {
+          "text": "玉",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "玉",
+              "t_start": 47.433
+            }
+          ],
+          "cedict": {
+            "pinyin": "yù",
+            "english": [
+              "jade"
+            ]
+          }
+        },
+        {
+          "text": "璃",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "璃",
+              "t_start": 47.767
+            }
+          ],
+          "cedict": {
+            "pinyin": "lí",
+            "english": [
+              "(phonetic character used in transliteration of foreign names)",
+              "Taiwan pr. [li4]",
+              "variant of 璃[li2]"
+            ]
+          }
+        },
+        {
+          "text": "船",
+          "vocab_id": "hsk3-2-077",
+          "chars": [
+            {
+              "ch": "船",
+              "t_start": 48.1
+            }
+          ]
+        },
+        {
+          "text": "站",
+          "vocab_id": "hsk3-2-706",
+          "chars": [
+            {
+              "ch": "站",
+              "t_start": 48.433
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 48.767
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 49.1,
+      "t_end": 51.1,
+      "tokens": [
+        {
+          "text": "好",
+          "vocab_id": "hsk3-2-212",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 49.1
+            }
+          ]
+        },
+        {
+          "text": "寂寞",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "寂",
+              "t_start": 49.35
+            },
+            {
+              "ch": "寞",
+              "t_start": 49.6
+            }
+          ],
+          "cedict": {
+            "pinyin": "jìmò",
+            "english": [
+              "lonely",
+              "lonesome",
+              "(of a place) quiet",
+              "silent"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 49.85
+            }
+          ]
+        },
+        {
+          "text": "一条",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 50.1
+            },
+            {
+              "ch": "条",
+              "t_start": 50.35
+            }
+          ]
+        },
+        {
+          "text": "路",
+          "vocab_id": "hsk3-1-218",
+          "chars": [
+            {
+              "ch": "路",
+              "t_start": 50.6
+            }
+          ]
+        },
+        {
+          "text": "啊",
+          "vocab_id": "hsk3-2-001",
+          "chars": [
+            {
+              "ch": "啊",
+              "t_start": 50.85
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 51.1,
+      "t_end": 53.1,
+      "tokens": [
+        {
+          "text": "先",
+          "vocab_id": "hsk3-1-394",
+          "chars": [
+            {
+              "ch": "先",
+              "t_start": 51.1
+            }
+          ]
+        },
+        {
+          "text": "走",
+          "vocab_id": "hsk3-1-487",
+          "chars": [
+            {
+              "ch": "走",
+              "t_start": 51.767
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 52.433
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 53.1,
+      "t_end": 55.1,
+      "tokens": [
+        {
+          "text": "掰掰",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "掰",
+              "t_start": 53.1
+            },
+            {
+              "ch": "掰",
+              "t_start": 53.767
+            }
+          ],
+          "cedict": {
+            "pinyin": "bāibāi",
+            "english": [
+              "bye-bye (loanword) (Tw)"
+            ]
+          }
+        },
+        {
+          "text": "~",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "~",
+              "t_start": 54.433
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

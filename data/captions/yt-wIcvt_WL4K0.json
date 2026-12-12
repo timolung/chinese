@@ -1,0 +1,9607 @@
+{
+  "video_id": "yt-wIcvt_WL4K0",
+  "source": "whisper-local",
+  "cues": [
+    {
+      "t_start": 0,
+      "t_end": 1.72,
+      "tokens": [
+        {
+          "text": "Q",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "Q",
+              "t_start": 0
+            }
+          ],
+          "cedict": {
+            "pinyin": "Q",
+            "english": [
+              "cute (loanword)",
+              "(of food) having a pleasant chewiness (like mochi, tapioca pearls, taro balls etc – foods with a springy or gel-like mouthfeel)",
+              "(loanword) to cue sb"
+            ]
+          }
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 0.069
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 0.138
+            }
+          ]
+        },
+        {
+          "text": "c",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "c",
+              "t_start": 0.206
+            }
+          ]
+        },
+        {
+          "text": "k",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "k",
+              "t_start": 0.275
+            }
+          ]
+        },
+        {
+          "text": "C",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "C",
+              "t_start": 0.344
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 0.413
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 0.482
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 0.55
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 0.619
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 0.688
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 0.757
+            }
+          ]
+        },
+        {
+          "text": "g",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "g",
+              "t_start": 0.826
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 0.894
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 0.963
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 1.032
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 1.101
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 1.17
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 1.238
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 1.307
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 1.376
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 1.445
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 1.514
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 1.582
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 1.651
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 1.72,
+      "t_end": 5.88,
+      "tokens": [
+        {
+          "text": "W",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "W",
+              "t_start": 1.72
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 1.796
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 1.871
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 1.947
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 2.023
+            }
+          ]
+        },
+        {
+          "text": "v",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "v",
+              "t_start": 2.098
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 2.174
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 2.249
+            }
+          ]
+        },
+        {
+          "text": "b",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "b",
+              "t_start": 2.325
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 2.401
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 2.476
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 2.552
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 2.628
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 2.703
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 2.779
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 2.855
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 2.93
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 3.006
+            }
+          ]
+        },
+        {
+          "text": "d",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "d",
+              "t_start": 3.081
+            }
+          ]
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 3.157
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 3.233
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 3.308
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 3.384
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 3.46
+            }
+          ]
+        },
+        {
+          "text": "k",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "k",
+              "t_start": 3.535
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 3.611
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 3.687
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 3.762
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 3.838
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 3.913
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 3.989
+            }
+          ]
+        },
+        {
+          "text": "c",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "c",
+              "t_start": 4.065
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 4.14
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 4.216
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 4.292
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 4.367
+            }
+          ]
+        },
+        {
+          "text": "f",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "f",
+              "t_start": 4.443
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 4.519
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 4.594
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 4.67
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 4.745
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 4.821
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 4.897
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 4.972
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 5.048
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 5.124
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 5.199
+            }
+          ]
+        },
+        {
+          "text": "d",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "d",
+              "t_start": 5.275
+            }
+          ]
+        },
+        {
+          "text": "c",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "c",
+              "t_start": 5.351
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 5.426
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 5.502
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 5.577
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 5.653
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 5.729
+            }
+          ]
+        },
+        {
+          "text": ".",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ".",
+              "t_start": 5.804
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 5.88,
+      "t_end": 8.2,
+      "tokens": [
+        {
+          "text": "T",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "T",
+              "t_start": 5.88
+            }
+          ],
+          "cedict": {
+            "pinyin": "T",
+            "english": [
+              "(slang) butch (lesbian stereotype)"
+            ]
+          }
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 5.969
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 6.058
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 6.148
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 6.237
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 6.326
+            }
+          ]
+        },
+        {
+          "text": "c",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "c",
+              "t_start": 6.415
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 6.505
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 6.594
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 6.683
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 6.772
+            }
+          ]
+        },
+        {
+          "text": "d",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "d",
+              "t_start": 6.862
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 6.951
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 7.04
+            }
+          ]
+        },
+        {
+          "text": "d",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "d",
+              "t_start": 7.129
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 7.218
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 7.308
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 7.397
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 7.486
+            }
+          ]
+        },
+        {
+          "text": "c",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "c",
+              "t_start": 7.575
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 7.665
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 7.754
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 7.843
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 7.932
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 8.022
+            }
+          ]
+        },
+        {
+          "text": ".",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ".",
+              "t_start": 8.111
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 8.2,
+      "t_end": 11.4,
+      "tokens": [
+        {
+          "text": "F",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "F",
+              "t_start": 8.2
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 8.28
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 8.36
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 8.44
+            }
+          ]
+        },
+        {
+          "text": "x",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "x",
+              "t_start": 8.52
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 8.6
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 8.68
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 8.76
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 8.84
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 8.92
+            }
+          ]
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 9
+            }
+          ]
+        },
+        {
+          "text": "走走",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "走",
+              "t_start": 9.08
+            },
+            {
+              "ch": "走",
+              "t_start": 9.16
+            }
+          ]
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 9.24
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 9.32
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 9.4
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 9.48
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 9.56
+            }
+          ]
+        },
+        {
+          "text": "k",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "k",
+              "t_start": 9.64
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 9.72
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 9.8
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 9.88
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 9.96
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 10.04
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 10.12
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 10.2
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 10.28
+            }
+          ]
+        },
+        {
+          "text": "w",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "w",
+              "t_start": 10.36
+            }
+          ],
+          "cedict": {
+            "pinyin": "w",
+            "english": [
+              "(Internet slang) ten thousand (abbr. for 萬|万[wan4])"
+            ]
+          }
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 10.44
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 10.52
+            }
+          ]
+        },
+        {
+          "text": "k",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "k",
+              "t_start": 10.6
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 10.68
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 10.76
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 10.84
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 10.92
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 11
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 11.08
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 11.16
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 11.24
+            }
+          ]
+        },
+        {
+          "text": ".",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ".",
+              "t_start": 11.32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 11.4,
+      "t_end": 13.24,
+      "tokens": [
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 11.4
+            }
+          ]
+        },
+        {
+          "text": "想",
+          "vocab_id": "hsk3-1-397",
+          "chars": [
+            {
+              "ch": "想",
+              "t_start": 11.604
+            }
+          ]
+        },
+        {
+          "text": "不想",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "不",
+              "t_start": 11.809
+            },
+            {
+              "ch": "想",
+              "t_start": 12.013
+            }
+          ],
+          "cedict": {
+            "pinyin": "bùxiǎng",
+            "english": [
+              "unexpectedly; to one's surprise"
+            ]
+          }
+        },
+        {
+          "text": "出去",
+          "vocab_id": "hsk3-1-050",
+          "chars": [
+            {
+              "ch": "出",
+              "t_start": 12.218
+            },
+            {
+              "ch": "去",
+              "t_start": 12.422
+            }
+          ]
+        },
+        {
+          "text": "走走",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "走",
+              "t_start": 12.627
+            },
+            {
+              "ch": "走",
+              "t_start": 12.831
+            }
+          ]
+        },
+        {
+          "text": "?",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "?",
+              "t_start": 13.036
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 13.24,
+      "t_end": 16.16,
+      "tokens": [
+        {
+          "text": "看看",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 13.24
+            },
+            {
+              "ch": "看",
+              "t_start": 13.362
+            }
+          ],
+          "cedict": {
+            "pinyin": "kànkan",
+            "english": [
+              "to take a look at",
+              "to examine",
+              "to survey",
+              "(coll.) pretty soon"
+            ]
+          }
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 13.483
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 13.605
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 13.727
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 13.848
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 13.97
+            }
+          ]
+        },
+        {
+          "text": "v",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "v",
+              "t_start": 14.092
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 14.213
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 14.335
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 14.457
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 14.578
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 14.7
+            }
+          ]
+        },
+        {
+          "text": "k",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "k",
+              "t_start": 14.822
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 14.943
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 15.065
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 15.187
+            }
+          ]
+        },
+        {
+          "text": "g",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "g",
+              "t_start": 15.308
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 15.43
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 15.552
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 15.673
+            }
+          ]
+        },
+        {
+          "text": "c",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "c",
+              "t_start": 15.795
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 15.917
+            }
+          ]
+        },
+        {
+          "text": ".",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ".",
+              "t_start": 16.038
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 16.16,
+      "t_end": 19.12,
+      "tokens": [
+        {
+          "text": "你们",
+          "vocab_id": "hsk3-1-269",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 16.16
+            },
+            {
+              "ch": "们",
+              "t_start": 16.489
+            }
+          ]
+        },
+        {
+          "text": "快",
+          "vocab_id": "hsk3-1-201",
+          "chars": [
+            {
+              "ch": "快",
+              "t_start": 16.818
+            }
+          ]
+        },
+        {
+          "text": "过来",
+          "vocab_id": "hsk3-2-205",
+          "chars": [
+            {
+              "ch": "过",
+              "t_start": 17.147
+            },
+            {
+              "ch": "来",
+              "t_start": 17.476
+            }
+          ]
+        },
+        {
+          "text": "看看",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 17.804
+            },
+            {
+              "ch": "看",
+              "t_start": 18.133
+            }
+          ],
+          "cedict": {
+            "pinyin": "kànkan",
+            "english": [
+              "to take a look at",
+              "to examine",
+              "to survey",
+              "(coll.) pretty soon"
+            ]
+          }
+        },
+        {
+          "text": "啊",
+          "vocab_id": "hsk3-2-001",
+          "chars": [
+            {
+              "ch": "啊",
+              "t_start": 18.462
+            }
+          ]
+        },
+        {
+          "text": "!",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "!",
+              "t_start": 18.791
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 19.12,
+      "t_end": 21.68,
+      "tokens": [
+        {
+          "text": "B",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "B",
+              "t_start": 19.12
+            }
+          ],
+          "cedict": {
+            "pinyin": "bī",
+            "english": [
+              "euphemistic variant of 屄[bi1]"
+            ]
+          }
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 19.198
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 19.275
+            }
+          ]
+        },
+        {
+          "text": "w",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "w",
+              "t_start": 19.353
+            }
+          ],
+          "cedict": {
+            "pinyin": "w",
+            "english": [
+              "(Internet slang) ten thousand (abbr. for 萬|万[wan4])"
+            ]
+          }
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 19.43
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 19.508
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 19.585
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 19.663
+            }
+          ]
+        },
+        {
+          "text": "b",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "b",
+              "t_start": 19.741
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 19.818
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 19.896
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 19.973
+            }
+          ]
+        },
+        {
+          "text": "d",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "d",
+              "t_start": 20.051
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 20.128
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 20.206
+            }
+          ]
+        },
+        {
+          "text": "c",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "c",
+              "t_start": 20.284
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 20.361
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 20.439
+            }
+          ]
+        },
+        {
+          "text": "b",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "b",
+              "t_start": 20.516
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 20.594
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 20.672
+            }
+          ]
+        },
+        {
+          "text": "g",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "g",
+              "t_start": 20.749
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 20.827
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 20.904
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 20.982
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 21.059
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 21.137
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 21.215
+            }
+          ]
+        },
+        {
+          "text": "v",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "v",
+              "t_start": 21.292
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 21.37
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 21.447
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 21.525
+            }
+          ]
+        },
+        {
+          "text": "?",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "?",
+              "t_start": 21.602
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 21.68,
+      "t_end": 26.16,
+      "tokens": [
+        {
+          "text": "去",
+          "vocab_id": "hsk3-1-299",
+          "chars": [
+            {
+              "ch": "去",
+              "t_start": 21.68
+            }
+          ]
+        },
+        {
+          "text": "南普陀",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "南",
+              "t_start": 22
+            },
+            {
+              "ch": "普",
+              "t_start": 22.32
+            },
+            {
+              "ch": "陀",
+              "t_start": 22.64
+            }
+          ]
+        },
+        {
+          "text": "拜",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "拜",
+              "t_start": 22.96
+            }
+          ],
+          "cedict": {
+            "pinyin": "bài",
+            "english": [
+              "to bow to; to pay one's respects",
+              "(bound form) to extend greetings (on a specific occasion)",
+              "to make a courtesy call",
+              "(bound form) (of a monarch) to appoint sb to (a position) by performing a ceremony",
+              "to acknowledge sb as one's (master, godfather etc)"
+            ]
+          }
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 23.28
+            }
+          ]
+        },
+        {
+          "text": "拜",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "拜",
+              "t_start": 23.6
+            }
+          ],
+          "cedict": {
+            "pinyin": "bài",
+            "english": [
+              "to bow to; to pay one's respects",
+              "(bound form) to extend greetings (on a specific occasion)",
+              "to make a courtesy call",
+              "(bound form) (of a monarch) to appoint sb to (a position) by performing a ceremony",
+              "to acknowledge sb as one's (master, godfather etc)"
+            ]
+          }
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 23.92
+            }
+          ]
+        },
+        {
+          "text": "海边",
+          "vocab_id": "hsk3-2-210",
+          "chars": [
+            {
+              "ch": "海",
+              "t_start": 24.24
+            },
+            {
+              "ch": "边",
+              "t_start": 24.56
+            }
+          ]
+        },
+        {
+          "text": "走",
+          "vocab_id": "hsk3-1-487",
+          "chars": [
+            {
+              "ch": "走",
+              "t_start": 24.88
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 25.2
+            }
+          ]
+        },
+        {
+          "text": "走",
+          "vocab_id": "hsk3-1-487",
+          "chars": [
+            {
+              "ch": "走",
+              "t_start": 25.52
+            }
+          ]
+        },
+        {
+          "text": "。",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "。",
+              "t_start": 25.84
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 26.16,
+      "t_end": 28.4,
+      "tokens": [
+        {
+          "text": "S",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "S",
+              "t_start": 26.16
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 26.226
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 26.292
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 26.358
+            }
+          ]
+        },
+        {
+          "text": "c",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "c",
+              "t_start": 26.424
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 26.489
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 26.555
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 26.621
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 26.687
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 26.753
+            }
+          ]
+        },
+        {
+          "text": "c",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "c",
+              "t_start": 26.819
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 26.885
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 26.951
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 27.016
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 27.082
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 27.148
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 27.214
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 27.28
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 27.346
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 27.412
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 27.478
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 27.544
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 27.609
+            }
+          ]
+        },
+        {
+          "text": "d",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "d",
+              "t_start": 27.675
+            }
+          ]
+        },
+        {
+          "text": "y",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "y",
+              "t_start": 27.741
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 27.807
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 27.873
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 27.939
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 28.005
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 28.071
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 28.136
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 28.202
+            }
+          ]
+        },
+        {
+          "text": "d",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "d",
+              "t_start": 28.268
+            }
+          ]
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 28.334
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 28.4,
+      "t_end": 31.48,
+      "tokens": [
+        {
+          "text": "y",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "y",
+              "t_start": 28.4
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 28.486
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 28.571
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 28.657
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 28.742
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 28.828
+            }
+          ]
+        },
+        {
+          "text": "\"",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "\"",
+              "t_start": 28.913
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 28.999
+            }
+          ]
+        },
+        {
+          "text": "\"",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "\"",
+              "t_start": 29.084
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 29.17
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 29.256
+            }
+          ]
+        },
+        {
+          "text": "b",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "b",
+              "t_start": 29.341
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 29.427
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 29.512
+            }
+          ]
+        },
+        {
+          "text": "w",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "w",
+              "t_start": 29.598
+            }
+          ],
+          "cedict": {
+            "pinyin": "w",
+            "english": [
+              "(Internet slang) ten thousand (abbr. for 萬|万[wan4])"
+            ]
+          }
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 29.683
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 29.769
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 29.854
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 29.94
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 30.026
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 30.111
+            }
+          ]
+        },
+        {
+          "text": "d",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "d",
+              "t_start": 30.197
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 30.282
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 30.368
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 30.453
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 30.539
+            }
+          ]
+        },
+        {
+          "text": "c",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "c",
+              "t_start": 30.624
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 30.71
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 30.796
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 30.881
+            }
+          ]
+        },
+        {
+          "text": "d",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "d",
+              "t_start": 30.967
+            }
+          ]
+        },
+        {
+          "text": "v",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "v",
+              "t_start": 31.052
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 31.138
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 31.223
+            }
+          ]
+        },
+        {
+          "text": "b",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "b",
+              "t_start": 31.309
+            }
+          ]
+        },
+        {
+          "text": ".",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ".",
+              "t_start": 31.394
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 31.48,
+      "t_end": 34.96,
+      "tokens": [
+        {
+          "text": "H",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "H",
+              "t_start": 31.48
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 31.673
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 31.867
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 32.06
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 32.253
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 32.447
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 32.64
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 32.833
+            }
+          ]
+        },
+        {
+          "text": "y",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "y",
+              "t_start": 33.027
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 33.22
+            }
+          ]
+        },
+        {
+          "text": "去",
+          "vocab_id": "hsk3-1-299",
+          "chars": [
+            {
+              "ch": "去",
+              "t_start": 33.413
+            }
+          ]
+        },
+        {
+          "text": "南普陀",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "南",
+              "t_start": 33.607
+            },
+            {
+              "ch": "普",
+              "t_start": 33.8
+            },
+            {
+              "ch": "陀",
+              "t_start": 33.993
+            }
+          ]
+        },
+        {
+          "text": "拜",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "拜",
+              "t_start": 34.187
+            }
+          ],
+          "cedict": {
+            "pinyin": "bài",
+            "english": [
+              "to bow to; to pay one's respects",
+              "(bound form) to extend greetings (on a specific occasion)",
+              "to make a courtesy call",
+              "(bound form) (of a monarch) to appoint sb to (a position) by performing a ceremony",
+              "to acknowledge sb as one's (master, godfather etc)"
+            ]
+          }
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 34.38
+            }
+          ]
+        },
+        {
+          "text": "拜",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "拜",
+              "t_start": 34.573
+            }
+          ],
+          "cedict": {
+            "pinyin": "bài",
+            "english": [
+              "to bow to; to pay one's respects",
+              "(bound form) to extend greetings (on a specific occasion)",
+              "to make a courtesy call",
+              "(bound form) (of a monarch) to appoint sb to (a position) by performing a ceremony",
+              "to acknowledge sb as one's (master, godfather etc)"
+            ]
+          }
+        },
+        {
+          "text": "。",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "。",
+              "t_start": 34.767
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 34.96,
+      "t_end": 37.12,
+      "tokens": [
+        {
+          "text": "去",
+          "vocab_id": "hsk3-1-299",
+          "chars": [
+            {
+              "ch": "去",
+              "t_start": 34.96
+            }
+          ]
+        },
+        {
+          "text": "南普陀",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "南",
+              "t_start": 35.23
+            },
+            {
+              "ch": "普",
+              "t_start": 35.5
+            },
+            {
+              "ch": "陀",
+              "t_start": 35.77
+            }
+          ]
+        },
+        {
+          "text": "拜",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "拜",
+              "t_start": 36.04
+            }
+          ],
+          "cedict": {
+            "pinyin": "bài",
+            "english": [
+              "to bow to; to pay one's respects",
+              "(bound form) to extend greetings (on a specific occasion)",
+              "to make a courtesy call",
+              "(bound form) (of a monarch) to appoint sb to (a position) by performing a ceremony",
+              "to acknowledge sb as one's (master, godfather etc)"
+            ]
+          }
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 36.31
+            }
+          ]
+        },
+        {
+          "text": "拜",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "拜",
+              "t_start": 36.58
+            }
+          ],
+          "cedict": {
+            "pinyin": "bài",
+            "english": [
+              "to bow to; to pay one's respects",
+              "(bound form) to extend greetings (on a specific occasion)",
+              "to make a courtesy call",
+              "(bound form) (of a monarch) to appoint sb to (a position) by performing a ceremony",
+              "to acknowledge sb as one's (master, godfather etc)"
+            ]
+          }
+        },
+        {
+          "text": "。",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "。",
+              "t_start": 36.85
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 37.12,
+      "t_end": 39.64,
+      "tokens": [
+        {
+          "text": "南普陀",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "南",
+              "t_start": 37.12
+            },
+            {
+              "ch": "普",
+              "t_start": 37.235
+            },
+            {
+              "ch": "陀",
+              "t_start": 37.349
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 37.464
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 37.578
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 37.693
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 37.807
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 37.922
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 38.036
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 38.151
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 38.265
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 38.38
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 38.495
+            }
+          ]
+        },
+        {
+          "text": "f",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "f",
+              "t_start": 38.609
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 38.724
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 38.838
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 38.953
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 39.067
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 39.182
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 39.296
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 39.411
+            }
+          ]
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 39.525
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 39.64,
+      "t_end": 44.4,
+      "tokens": [
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 39.64
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 39.741
+            }
+          ]
+        },
+        {
+          "text": "d",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "d",
+              "t_start": 39.843
+            }
+          ]
+        },
+        {
+          "text": "拜拜",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "拜",
+              "t_start": 39.944
+            },
+            {
+              "ch": "拜",
+              "t_start": 40.045
+            }
+          ],
+          "cedict": {
+            "pinyin": "báibái",
+            "english": [
+              "(loanword) bye-bye",
+              "also pr. [bai1 bai1] etc",
+              "(coll.) to part ways (with sb)",
+              "(fig.) to have nothing further to do (with sb or sth)"
+            ]
+          }
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 40.146
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 40.248
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 40.349
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 40.45
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 40.551
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 40.653
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 40.754
+            }
+          ]
+        },
+        {
+          "text": "y",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "y",
+              "t_start": 40.855
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 40.957
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 41.058
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 41.159
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 41.26
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 41.362
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 41.463
+            }
+          ]
+        },
+        {
+          "text": "y",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "y",
+              "t_start": 41.564
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 41.666
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 41.767
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 41.868
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 41.969
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 42.071
+            }
+          ]
+        },
+        {
+          "text": "c",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "c",
+              "t_start": 42.172
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 42.273
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 42.374
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 42.476
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 42.577
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 42.678
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 42.78
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 42.881
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 42.982
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 43.083
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 43.185
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 43.286
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 43.387
+            }
+          ]
+        },
+        {
+          "text": "c",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "c",
+              "t_start": 43.489
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 43.59
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 43.691
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 43.792
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 43.894
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 43.995
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 44.096
+            }
+          ]
+        },
+        {
+          "text": "y",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "y",
+              "t_start": 44.197
+            }
+          ]
+        },
+        {
+          "text": ".",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ".",
+              "t_start": 44.299
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 44.4,
+      "t_end": 45.2,
+      "tokens": [
+        {
+          "text": "拜拜",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "拜",
+              "t_start": 44.4
+            },
+            {
+              "ch": "拜",
+              "t_start": 44.667
+            }
+          ],
+          "cedict": {
+            "pinyin": "báibái",
+            "english": [
+              "(loanword) bye-bye",
+              "also pr. [bai1 bai1] etc",
+              "(coll.) to part ways (with sb)",
+              "(fig.) to have nothing further to do (with sb or sth)"
+            ]
+          }
+        },
+        {
+          "text": "。",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "。",
+              "t_start": 44.933
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 45.2,
+      "t_end": 47.92,
+      "tokens": [
+        {
+          "text": "S",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "S",
+              "t_start": 45.2
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 45.309
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 45.418
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 45.526
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 45.635
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 45.744
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 45.853
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 45.962
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 46.07
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 46.179
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 46.288
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 46.397
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 46.506
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 46.614
+            }
+          ]
+        },
+        {
+          "text": "w",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "w",
+              "t_start": 46.723
+            }
+          ],
+          "cedict": {
+            "pinyin": "w",
+            "english": [
+              "(Internet slang) ten thousand (abbr. for 萬|万[wan4])"
+            ]
+          }
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 46.832
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 46.941
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 47.05
+            }
+          ]
+        },
+        {
+          "text": "d",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "d",
+              "t_start": 47.158
+            }
+          ]
+        },
+        {
+          "text": "b",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "b",
+              "t_start": 47.267
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 47.376
+            }
+          ]
+        },
+        {
+          "text": "拜",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "拜",
+              "t_start": 47.485
+            }
+          ],
+          "cedict": {
+            "pinyin": "bài",
+            "english": [
+              "to bow to; to pay one's respects",
+              "(bound form) to extend greetings (on a specific occasion)",
+              "to make a courtesy call",
+              "(bound form) (of a monarch) to appoint sb to (a position) by performing a ceremony",
+              "to acknowledge sb as one's (master, godfather etc)"
+            ]
+          }
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 47.594
+            }
+          ]
+        },
+        {
+          "text": "拜",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "拜",
+              "t_start": 47.702
+            }
+          ],
+          "cedict": {
+            "pinyin": "bài",
+            "english": [
+              "to bow to; to pay one's respects",
+              "(bound form) to extend greetings (on a specific occasion)",
+              "to make a courtesy call",
+              "(bound form) (of a monarch) to appoint sb to (a position) by performing a ceremony",
+              "to acknowledge sb as one's (master, godfather etc)"
+            ]
+          }
+        },
+        {
+          "text": "。",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "。",
+              "t_start": 47.811
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 47.92,
+      "t_end": 49.8,
+      "tokens": [
+        {
+          "text": "海边",
+          "vocab_id": "hsk3-2-210",
+          "chars": [
+            {
+              "ch": "海",
+              "t_start": 47.92
+            },
+            {
+              "ch": "边",
+              "t_start": 48.233
+            }
+          ]
+        },
+        {
+          "text": "走",
+          "vocab_id": "hsk3-1-487",
+          "chars": [
+            {
+              "ch": "走",
+              "t_start": 48.547
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 48.86
+            }
+          ]
+        },
+        {
+          "text": "走",
+          "vocab_id": "hsk3-1-487",
+          "chars": [
+            {
+              "ch": "走",
+              "t_start": 49.173
+            }
+          ]
+        },
+        {
+          "text": "。",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "。",
+              "t_start": 49.487
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 49.8,
+      "t_end": 51.32,
+      "tokens": [
+        {
+          "text": "海边",
+          "vocab_id": "hsk3-2-210",
+          "chars": [
+            {
+              "ch": "海",
+              "t_start": 49.8
+            },
+            {
+              "ch": "边",
+              "t_start": 50.053
+            }
+          ]
+        },
+        {
+          "text": "走",
+          "vocab_id": "hsk3-1-487",
+          "chars": [
+            {
+              "ch": "走",
+              "t_start": 50.307
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 50.56
+            }
+          ]
+        },
+        {
+          "text": "走",
+          "vocab_id": "hsk3-1-487",
+          "chars": [
+            {
+              "ch": "走",
+              "t_start": 50.813
+            }
+          ]
+        },
+        {
+          "text": "。",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "。",
+              "t_start": 51.067
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 51.32,
+      "t_end": 55.44,
+      "tokens": [
+        {
+          "text": "海边",
+          "vocab_id": "hsk3-2-210",
+          "chars": [
+            {
+              "ch": "海",
+              "t_start": 51.32
+            },
+            {
+              "ch": "边",
+              "t_start": 51.445
+            }
+          ]
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 51.57
+            }
+          ]
+        },
+        {
+          "text": "b",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "b",
+              "t_start": 51.695
+            }
+          ]
+        },
+        {
+          "text": "y",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "y",
+              "t_start": 51.819
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 51.944
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 52.069
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 52.194
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 52.319
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 52.444
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 52.568
+            }
+          ]
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 52.693
+            }
+          ]
+        },
+        {
+          "text": "走走",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "走",
+              "t_start": 52.818
+            },
+            {
+              "ch": "走",
+              "t_start": 52.943
+            }
+          ]
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 53.068
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 53.193
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 53.318
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 53.442
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 53.567
+            }
+          ]
+        },
+        {
+          "text": "v",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "v",
+              "t_start": 53.692
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 53.817
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 53.942
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 54.067
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 54.192
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 54.316
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 54.441
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 54.566
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 54.691
+            }
+          ]
+        },
+        {
+          "text": "w",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "w",
+              "t_start": 54.816
+            }
+          ],
+          "cedict": {
+            "pinyin": "w",
+            "english": [
+              "(Internet slang) ten thousand (abbr. for 萬|万[wan4])"
+            ]
+          }
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 54.941
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 55.065
+            }
+          ]
+        },
+        {
+          "text": "k",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "k",
+              "t_start": 55.19
+            }
+          ]
+        },
+        {
+          "text": ".",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ".",
+              "t_start": 55.315
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 55.44,
+      "t_end": 57.52,
+      "tokens": [
+        {
+          "text": "S",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "S",
+              "t_start": 55.44
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 55.544
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 55.648
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 55.752
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 55.856
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 55.96
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 56.064
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 56.168
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 56.272
+            }
+          ]
+        },
+        {
+          "text": "w",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "w",
+              "t_start": 56.376
+            }
+          ],
+          "cedict": {
+            "pinyin": "w",
+            "english": [
+              "(Internet slang) ten thousand (abbr. for 萬|万[wan4])"
+            ]
+          }
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 56.48
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 56.584
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 56.688
+            }
+          ]
+        },
+        {
+          "text": "d",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "d",
+              "t_start": 56.792
+            }
+          ]
+        },
+        {
+          "text": "b",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "b",
+              "t_start": 56.896
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 57
+            }
+          ]
+        },
+        {
+          "text": "走",
+          "vocab_id": "hsk3-1-487",
+          "chars": [
+            {
+              "ch": "走",
+              "t_start": 57.104
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 57.208
+            }
+          ]
+        },
+        {
+          "text": "走",
+          "vocab_id": "hsk3-1-487",
+          "chars": [
+            {
+              "ch": "走",
+              "t_start": 57.312
+            }
+          ]
+        },
+        {
+          "text": "。",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "。",
+              "t_start": 57.416
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 57.52,
+      "t_end": 58.76,
+      "tokens": [
+        {
+          "text": "H",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "H",
+              "t_start": 57.52
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 57.579
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 57.638
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 57.697
+            }
+          ]
+        },
+        {
+          "text": "'",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "'",
+              "t_start": 57.756
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 57.815
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 57.874
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 57.933
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 57.992
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 58.051
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 58.11
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 58.17
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 58.229
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 58.288
+            }
+          ]
+        },
+        {
+          "text": "x",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "x",
+              "t_start": 58.347
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 58.406
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 58.465
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 58.524
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 58.583
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 58.642
+            }
+          ]
+        },
+        {
+          "text": ".",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ".",
+              "t_start": 58.701
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 58.76,
+      "t_end": 60.8,
+      "tokens": [
+        {
+          "text": "就",
+          "vocab_id": "hsk3-1-183",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 58.76
+            }
+          ]
+        },
+        {
+          "text": "去",
+          "vocab_id": "hsk3-1-299",
+          "chars": [
+            {
+              "ch": "去",
+              "t_start": 58.964
+            }
+          ]
+        },
+        {
+          "text": "商场",
+          "vocab_id": "hsk3-1-310",
+          "chars": [
+            {
+              "ch": "商",
+              "t_start": 59.168
+            },
+            {
+              "ch": "场",
+              "t_start": 59.372
+            }
+          ]
+        },
+        {
+          "text": "看",
+          "vocab_id": "hsk3-1-189",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 59.576
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 59.78
+            }
+          ]
+        },
+        {
+          "text": "看",
+          "vocab_id": "hsk3-1-189",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 59.984
+            }
+          ]
+        },
+        {
+          "text": "钢琴",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "钢",
+              "t_start": 60.188
+            },
+            {
+              "ch": "琴",
+              "t_start": 60.392
+            }
+          ],
+          "cedict": {
+            "pinyin": "gāngqín",
+            "english": [
+              "piano",
+              "CL:架[jia4],臺|台[tai2]"
+            ]
+          }
+        },
+        {
+          "text": "。",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "。",
+              "t_start": 60.596
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 60.8,
+      "t_end": 62.96,
+      "tokens": [
+        {
+          "text": "去",
+          "vocab_id": "hsk3-1-299",
+          "chars": [
+            {
+              "ch": "去",
+              "t_start": 60.8
+            }
+          ]
+        },
+        {
+          "text": "商场",
+          "vocab_id": "hsk3-1-310",
+          "chars": [
+            {
+              "ch": "商",
+              "t_start": 60.92
+            },
+            {
+              "ch": "场",
+              "t_start": 61.04
+            }
+          ]
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 61.16
+            }
+          ]
+        },
+        {
+          "text": "w",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "w",
+              "t_start": 61.28
+            }
+          ],
+          "cedict": {
+            "pinyin": "w",
+            "english": [
+              "(Internet slang) ten thousand (abbr. for 萬|万[wan4])"
+            ]
+          }
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 61.4
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 61.52
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 61.64
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 61.76
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 61.88
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 62
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 62.12
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 62.24
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 62.36
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 62.48
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 62.6
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 62.72
+            }
+          ]
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 62.84
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 62.96,
+      "t_end": 67.88,
+      "tokens": [
+        {
+          "text": "看",
+          "vocab_id": "hsk3-1-189",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 62.96
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 63.097
+            }
+          ]
+        },
+        {
+          "text": "看",
+          "vocab_id": "hsk3-1-189",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 63.233
+            }
+          ]
+        },
+        {
+          "text": "钢琴",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "钢",
+              "t_start": 63.37
+            },
+            {
+              "ch": "琴",
+              "t_start": 63.507
+            }
+          ],
+          "cedict": {
+            "pinyin": "gāngqín",
+            "english": [
+              "piano",
+              "CL:架[jia4],臺|台[tai2]"
+            ]
+          }
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 63.643
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 63.78
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 63.917
+            }
+          ]
+        },
+        {
+          "text": "d",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "d",
+              "t_start": 64.053
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 64.19
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 64.327
+            }
+          ]
+        },
+        {
+          "text": "d",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "d",
+              "t_start": 64.463
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 64.6
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 64.737
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 64.873
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 65.01
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 65.147
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 65.283
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 65.42
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 65.557
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 65.693
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 65.83
+            }
+          ]
+        },
+        {
+          "text": "k",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "k",
+              "t_start": 65.967
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 66.103
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 66.24
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 66.377
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 66.513
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 66.65
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 66.787
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 66.923
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 67.06
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 67.197
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 67.333
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 67.47
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 67.607
+            }
+          ]
+        },
+        {
+          "text": ".",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ".",
+              "t_start": 67.743
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 67.88,
+      "t_end": 71.88,
+      "tokens": [
+        {
+          "text": "S",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "S",
+              "t_start": 67.88
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 67.954
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 68.028
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 68.102
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 68.176
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 68.25
+            }
+          ]
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 68.324
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 68.399
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 68.473
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 68.547
+            }
+          ]
+        },
+        {
+          "text": "y",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "y",
+              "t_start": 68.621
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 68.695
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 68.769
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 68.843
+            }
+          ]
+        },
+        {
+          "text": "b",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "b",
+              "t_start": 68.917
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 68.991
+            }
+          ]
+        },
+        {
+          "text": "b",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "b",
+              "t_start": 69.065
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 69.139
+            }
+          ]
+        },
+        {
+          "text": "y",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "y",
+              "t_start": 69.213
+            }
+          ]
+        },
+        {
+          "text": "j",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "j",
+              "t_start": 69.287
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 69.361
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 69.436
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 69.51
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 69.584
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 69.658
+            }
+          ]
+        },
+        {
+          "text": "d",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "d",
+              "t_start": 69.732
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 69.806
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 69.88
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 69.954
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 70.028
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 70.102
+            }
+          ]
+        },
+        {
+          "text": "c",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "c",
+              "t_start": 70.176
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 70.25
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 70.324
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 70.399
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 70.473
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 70.547
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 70.621
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 70.695
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 70.769
+            }
+          ]
+        },
+        {
+          "text": "k",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "k",
+              "t_start": 70.843
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 70.917
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 70.991
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 71.065
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 71.139
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 71.213
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 71.287
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 71.361
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 71.436
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 71.51
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 71.584
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 71.658
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 71.732
+            }
+          ]
+        },
+        {
+          "text": ".",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ".",
+              "t_start": 71.806
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 71.88,
+      "t_end": 73.2,
+      "tokens": [
+        {
+          "text": "看",
+          "vocab_id": "hsk3-1-189",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 71.88
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 72.1
+            }
+          ]
+        },
+        {
+          "text": "看",
+          "vocab_id": "hsk3-1-189",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 72.32
+            }
+          ]
+        },
+        {
+          "text": "钢琴",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "钢",
+              "t_start": 72.54
+            },
+            {
+              "ch": "琴",
+              "t_start": 72.76
+            }
+          ],
+          "cedict": {
+            "pinyin": "gāngqín",
+            "english": [
+              "piano",
+              "CL:架[jia4],臺|台[tai2]"
+            ]
+          }
+        },
+        {
+          "text": "。",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "。",
+              "t_start": 72.98
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 73.2,
+      "t_end": 75.2,
+      "tokens": [
+        {
+          "text": "就",
+          "vocab_id": "hsk3-1-183",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 73.2
+            }
+          ]
+        },
+        {
+          "text": "去",
+          "vocab_id": "hsk3-1-299",
+          "chars": [
+            {
+              "ch": "去",
+              "t_start": 73.4
+            }
+          ]
+        },
+        {
+          "text": "商场",
+          "vocab_id": "hsk3-1-310",
+          "chars": [
+            {
+              "ch": "商",
+              "t_start": 73.6
+            },
+            {
+              "ch": "场",
+              "t_start": 73.8
+            }
+          ]
+        },
+        {
+          "text": "看",
+          "vocab_id": "hsk3-1-189",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 74
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 74.2
+            }
+          ]
+        },
+        {
+          "text": "看",
+          "vocab_id": "hsk3-1-189",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 74.4
+            }
+          ]
+        },
+        {
+          "text": "钢琴",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "钢",
+              "t_start": 74.6
+            },
+            {
+              "ch": "琴",
+              "t_start": 74.8
+            }
+          ],
+          "cedict": {
+            "pinyin": "gāngqín",
+            "english": [
+              "piano",
+              "CL:架[jia4],臺|台[tai2]"
+            ]
+          }
+        },
+        {
+          "text": "。",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "。",
+              "t_start": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 75.2,
+      "t_end": 78.08,
+      "tokens": [
+        {
+          "text": "R",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "R",
+              "t_start": 75.2
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 75.282
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 75.365
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 75.447
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 75.529
+            }
+          ]
+        },
+        {
+          "text": "b",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "b",
+              "t_start": 75.611
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 75.694
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 75.776
+            }
+          ]
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 75.858
+            }
+          ]
+        },
+        {
+          "text": "y",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "y",
+              "t_start": 75.941
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 76.023
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 76.105
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 76.187
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 76.27
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 76.352
+            }
+          ]
+        },
+        {
+          "text": "\"",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "\"",
+              "t_start": 76.434
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 76.517
+            }
+          ]
+        },
+        {
+          "text": "\"",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "\"",
+              "t_start": 76.599
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 76.681
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 76.763
+            }
+          ]
+        },
+        {
+          "text": "b",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "b",
+              "t_start": 76.846
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 76.928
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 77.01
+            }
+          ]
+        },
+        {
+          "text": "w",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "w",
+              "t_start": 77.093
+            }
+          ],
+          "cedict": {
+            "pinyin": "w",
+            "english": [
+              "(Internet slang) ten thousand (abbr. for 萬|万[wan4])"
+            ]
+          }
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 77.175
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 77.257
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 77.339
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 77.422
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 77.504
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 77.586
+            }
+          ]
+        },
+        {
+          "text": "v",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "v",
+              "t_start": 77.669
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 77.751
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 77.833
+            }
+          ]
+        },
+        {
+          "text": "b",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "b",
+              "t_start": 77.915
+            }
+          ]
+        },
+        {
+          "text": ".",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ".",
+              "t_start": 77.998
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 78.08,
+      "t_end": 83.56,
+      "tokens": [
+        {
+          "text": "S",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "S",
+              "t_start": 78.08
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 78.283
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 78.486
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 78.689
+            }
+          ]
+        },
+        {
+          "text": "'",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "'",
+              "t_start": 78.892
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 79.095
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 79.298
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 79.501
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 79.704
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 79.907
+            }
+          ]
+        },
+        {
+          "text": "看看",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 80.11
+            },
+            {
+              "ch": "看",
+              "t_start": 80.313
+            }
+          ],
+          "cedict": {
+            "pinyin": "kànkan",
+            "english": [
+              "to take a look at",
+              "to examine",
+              "to survey",
+              "(coll.) pretty soon"
+            ]
+          }
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 80.516
+            }
+          ]
+        },
+        {
+          "text": "钢琴",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "钢",
+              "t_start": 80.719
+            },
+            {
+              "ch": "琴",
+              "t_start": 80.921
+            }
+          ],
+          "cedict": {
+            "pinyin": "gāngqín",
+            "english": [
+              "piano",
+              "CL:架[jia4],臺|台[tai2]"
+            ]
+          }
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 81.124
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 81.327
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 81.53
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 81.733
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 81.936
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 82.139
+            }
+          ]
+        },
+        {
+          "text": "看",
+          "vocab_id": "hsk3-1-189",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 82.342
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 82.545
+            }
+          ]
+        },
+        {
+          "text": "看",
+          "vocab_id": "hsk3-1-189",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 82.748
+            }
+          ]
+        },
+        {
+          "text": "钢琴",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "钢",
+              "t_start": 82.951
+            },
+            {
+              "ch": "琴",
+              "t_start": 83.154
+            }
+          ],
+          "cedict": {
+            "pinyin": "gāngqín",
+            "english": [
+              "piano",
+              "CL:架[jia4],臺|台[tai2]"
+            ]
+          }
+        },
+        {
+          "text": "。",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "。",
+              "t_start": 83.357
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 83.56,
+      "t_end": 86.8,
+      "tokens": [
+        {
+          "text": "B",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "B",
+              "t_start": 83.56
+            }
+          ],
+          "cedict": {
+            "pinyin": "bī",
+            "english": [
+              "euphemistic variant of 屄[bi1]"
+            ]
+          }
+        },
+        {
+          "text": "y",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "y",
+              "t_start": 83.629
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 83.698
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 83.767
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 83.836
+            }
+          ]
+        },
+        {
+          "text": "w",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "w",
+              "t_start": 83.905
+            }
+          ],
+          "cedict": {
+            "pinyin": "w",
+            "english": [
+              "(Internet slang) ten thousand (abbr. for 萬|万[wan4])"
+            ]
+          }
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 83.974
+            }
+          ]
+        },
+        {
+          "text": "y",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "y",
+              "t_start": 84.043
+            }
+          ]
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 84.111
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 84.18
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 84.249
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 84.318
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 84.387
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 84.456
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 84.525
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 84.594
+            }
+          ]
+        },
+        {
+          "text": "I",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "I",
+              "t_start": 84.663
+            }
+          ]
+        },
+        {
+          "text": "'",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "'",
+              "t_start": 84.732
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 84.801
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 84.87
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 84.939
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 85.008
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 85.077
+            }
+          ]
+        },
+        {
+          "text": "g",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "g",
+              "t_start": 85.146
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 85.214
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 85.283
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 85.352
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 85.421
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 85.49
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 85.559
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 85.628
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 85.697
+            }
+          ]
+        },
+        {
+          "text": "g",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "g",
+              "t_start": 85.766
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 85.835
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 85.904
+            }
+          ]
+        },
+        {
+          "text": "g",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "g",
+              "t_start": 85.973
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 86.042
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 86.111
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 86.18
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 86.249
+            }
+          ]
+        },
+        {
+          "text": "y",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "y",
+              "t_start": 86.317
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 86.386
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 86.455
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 86.524
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 86.593
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 86.662
+            }
+          ]
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 86.731
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 86.8,
+      "t_end": 90.68,
+      "tokens": [
+        {
+          "text": "w",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "w",
+              "t_start": 86.8
+            }
+          ],
+          "cedict": {
+            "pinyin": "w",
+            "english": [
+              "(Internet slang) ten thousand (abbr. for 萬|万[wan4])"
+            ]
+          }
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 86.876
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 86.952
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 87.028
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 87.104
+            }
+          ]
+        },
+        {
+          "text": "y",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "y",
+              "t_start": 87.18
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 87.256
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 87.333
+            }
+          ]
+        },
+        {
+          "text": "c",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "c",
+              "t_start": 87.409
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 87.485
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 87.561
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 87.637
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 87.713
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 87.789
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 87.865
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 87.941
+            }
+          ]
+        },
+        {
+          "text": "c",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "c",
+              "t_start": 88.017
+            }
+          ]
+        },
+        {
+          "text": "c",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "c",
+              "t_start": 88.093
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 88.169
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 88.245
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 88.322
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 88.398
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 88.474
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 88.55
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 88.626
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 88.702
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 88.778
+            }
+          ]
+        },
+        {
+          "text": "f",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "f",
+              "t_start": 88.854
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 88.93
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 89.006
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 89.082
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 89.158
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 89.235
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 89.311
+            }
+          ]
+        },
+        {
+          "text": "H",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "H",
+              "t_start": 89.387
+            }
+          ]
+        },
+        {
+          "text": "S",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "S",
+              "t_start": 89.463
+            }
+          ]
+        },
+        {
+          "text": "K",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "K",
+              "t_start": 89.539
+            }
+          ]
+        },
+        {
+          "text": "g",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "g",
+              "t_start": 89.615
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 89.691
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 89.767
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 89.843
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 89.919
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 89.995
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 90.071
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 90.147
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 90.224
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 90.3
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 90.376
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 90.452
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 90.528
+            }
+          ]
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 90.604
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 90.68,
+      "t_end": 94.48,
+      "tokens": [
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 90.68
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 90.766
+            }
+          ]
+        },
+        {
+          "text": "d",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "d",
+              "t_start": 90.853
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 90.939
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 91.025
+            }
+          ]
+        },
+        {
+          "text": "d",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "d",
+              "t_start": 91.112
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 91.198
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 91.285
+            }
+          ]
+        },
+        {
+          "text": "w",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "w",
+              "t_start": 91.371
+            }
+          ],
+          "cedict": {
+            "pinyin": "w",
+            "english": [
+              "(Internet slang) ten thousand (abbr. for 萬|万[wan4])"
+            ]
+          }
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 91.457
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 91.544
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 91.63
+            }
+          ]
+        },
+        {
+          "text": "d",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "d",
+              "t_start": 91.716
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 91.803
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 91.889
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 91.975
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 92.062
+            }
+          ]
+        },
+        {
+          "text": "c",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "c",
+              "t_start": 92.148
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 92.235
+            }
+          ]
+        },
+        {
+          "text": "f",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "f",
+              "t_start": 92.321
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 92.407
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 92.494
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 92.58
+            }
+          ]
+        },
+        {
+          "text": "x",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "x",
+              "t_start": 92.666
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 92.753
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 92.839
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 92.925
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 93.012
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 93.098
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 93.185
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 93.271
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 93.357
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 93.444
+            }
+          ]
+        },
+        {
+          "text": "d",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "d",
+              "t_start": 93.53
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 93.616
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 93.703
+            }
+          ]
+        },
+        {
+          "text": "T",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "T",
+              "t_start": 93.789
+            }
+          ],
+          "cedict": {
+            "pinyin": "T",
+            "english": [
+              "(slang) butch (lesbian stereotype)"
+            ]
+          }
+        },
+        {
+          "text": "V",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "V",
+              "t_start": 93.875
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 93.962
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 94.048
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 94.135
+            }
+          ]
+        },
+        {
+          "text": "w",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "w",
+              "t_start": 94.221
+            }
+          ],
+          "cedict": {
+            "pinyin": "w",
+            "english": [
+              "(Internet slang) ten thousand (abbr. for 萬|万[wan4])"
+            ]
+          }
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 94.307
+            }
+          ]
+        },
+        {
+          "text": ".",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ".",
+              "t_start": 94.394
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 94.48,
+      "t_end": 97.84,
+      "tokens": [
+        {
+          "text": "S",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "S",
+              "t_start": 94.48
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 94.564
+            }
+          ]
+        },
+        {
+          "text": "g",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "g",
+              "t_start": 94.648
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 94.732
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 94.816
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 94.9
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 94.984
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 95.068
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 95.152
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 95.236
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 95.32
+            }
+          ]
+        },
+        {
+          "text": "g",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "g",
+              "t_start": 95.404
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 95.488
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 95.572
+            }
+          ]
+        },
+        {
+          "text": "g",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "g",
+              "t_start": 95.656
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 95.74
+            }
+          ]
+        },
+        {
+          "text": "p",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "p",
+              "t_start": 95.824
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 95.908
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 95.992
+            }
+          ]
+        },
+        {
+          "text": "y",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "y",
+              "t_start": 96.076
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 96.16
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 96.244
+            }
+          ]
+        },
+        {
+          "text": ".",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ".",
+              "t_start": 96.328
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 96.412
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 96.496
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 96.58
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 96.664
+            }
+          ]
+        },
+        {
+          "text": "t",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "t",
+              "t_start": 96.748
+            }
+          ]
+        },
+        {
+          "text": "h",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "h",
+              "t_start": 96.832
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 96.916
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 97
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 97.084
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 97.168
+            }
+          ]
+        },
+        {
+          "text": "k",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "k",
+              "t_start": 97.252
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 97.336
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 97.42
+            }
+          ]
+        },
+        {
+          "text": "b",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "b",
+              "t_start": 97.504
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 97.588
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 97.672
+            }
+          ]
+        },
+        {
+          "text": ".",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ".",
+              "t_start": 97.756
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 97.84,
+      "t_end": 100.32,
+      "tokens": [
+        {
+          "text": "A",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "A",
+              "t_start": 97.84
+            }
+          ],
+          "cedict": {
+            "pinyin": "A",
+            "english": [
+              "(slang) (Tw) to steal"
+            ]
+          }
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 97.905
+            }
+          ]
+        },
+        {
+          "text": "d",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "d",
+              "t_start": 97.971
+            }
+          ]
+        },
+        {
+          "text": "f",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "f",
+              "t_start": 98.036
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 98.101
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 98.166
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 98.232
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 98.297
+            }
+          ]
+        },
+        {
+          "text": "w",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "w",
+              "t_start": 98.362
+            }
+          ],
+          "cedict": {
+            "pinyin": "w",
+            "english": [
+              "(Internet slang) ten thousand (abbr. for 萬|万[wan4])"
+            ]
+          }
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 98.427
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 98.493
+            }
+          ]
+        },
+        {
+          "text": "f",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "f",
+              "t_start": 98.558
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 98.623
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 98.688
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 98.754
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 98.819
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 98.884
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 98.949
+            }
+          ]
+        },
+        {
+          "text": "q",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "q",
+              "t_start": 99.015
+            }
+          ]
+        },
+        {
+          "text": "u",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "u",
+              "t_start": 99.08
+            }
+          ]
+        },
+        {
+          "text": "i",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "i",
+              "t_start": 99.145
+            }
+          ]
+        },
+        {
+          "text": "c",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "c",
+              "t_start": 99.211
+            }
+          ]
+        },
+        {
+          "text": "k",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "k",
+              "t_start": 99.276
+            }
+          ]
+        },
+        {
+          "text": "g",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "g",
+              "t_start": 99.341
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 99.406
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 99.472
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 99.537
+            }
+          ]
+        },
+        {
+          "text": "m",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "m",
+              "t_start": 99.602
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "a",
+              "t_start": 99.667
+            }
+          ]
+        },
+        {
+          "text": "r",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "r",
+              "t_start": 99.733
+            }
+          ]
+        },
+        {
+          "text": "l",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "l",
+              "t_start": 99.798
+            }
+          ]
+        },
+        {
+          "text": "e",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "e",
+              "t_start": 99.863
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 99.928
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 99.994
+            }
+          ]
+        },
+        {
+          "text": "o",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "o",
+              "t_start": 100.059
+            }
+          ]
+        },
+        {
+          "text": "n",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "n",
+              "t_start": 100.124
+            }
+          ]
+        },
+        {
+          "text": "s",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "s",
+              "t_start": 100.189
+            }
+          ]
+        },
+        {
+          "text": ".",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ".",
+              "t_start": 100.255
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

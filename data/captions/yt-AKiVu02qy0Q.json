@@ -1,0 +1,227 @@
+{
+  "video_id": "yt-AKiVu02qy0Q",
+  "source": "whisper-local",
+  "cues": [
+    {
+      "t_start": 0,
+      "t_end": 3.24,
+      "tokens": [
+        {
+          "text": "午安",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "午",
+              "t_start": 0
+            },
+            {
+              "ch": "安",
+              "t_start": 0.135
+            }
+          ],
+          "cedict": {
+            "pinyin": "wǔān",
+            "english": [
+              "Good afternoon!",
+              "Hello (daytime greeting)"
+            ]
+          }
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 0.27
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 0.405
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 0.54
+            }
+          ]
+        },
+        {
+          "text": "许司令",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "许",
+              "t_start": 0.675
+            },
+            {
+              "ch": "司",
+              "t_start": 0.81
+            },
+            {
+              "ch": "令",
+              "t_start": 0.945
+            }
+          ]
+        },
+        {
+          "text": "!",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "!",
+              "t_start": 1.08
+            }
+          ]
+        },
+        {
+          "text": "我们",
+          "vocab_id": "hsk3-1-378",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 1.215
+            },
+            {
+              "ch": "们",
+              "t_start": 1.35
+            }
+          ]
+        },
+        {
+          "text": "今天",
+          "vocab_id": "hsk3-1-178",
+          "chars": [
+            {
+              "ch": "今",
+              "t_start": 1.485
+            },
+            {
+              "ch": "天",
+              "t_start": 1.62
+            }
+          ]
+        },
+        {
+          "text": "要",
+          "vocab_id": "hsk3-1-420",
+          "chars": [
+            {
+              "ch": "要",
+              "t_start": 1.755
+            }
+          ]
+        },
+        {
+          "text": "从",
+          "vocab_id": "hsk3-1-054",
+          "chars": [
+            {
+              "ch": "从",
+              "t_start": 1.89
+            }
+          ]
+        },
+        {
+          "text": "出入",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "出",
+              "t_start": 2.025
+            },
+            {
+              "ch": "入",
+              "t_start": 2.16
+            }
+          ],
+          "cedict": {
+            "pinyin": "chūrù",
+            "english": [
+              "to go out and come in",
+              "entrance and exit",
+              "expenditure and income",
+              "discrepancy",
+              "inconsistent"
+            ]
+          }
+        },
+        {
+          "text": ",",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": ",",
+              "t_start": 2.295
+            }
+          ]
+        },
+        {
+          "text": "走",
+          "vocab_id": "hsk3-1-487",
+          "chars": [
+            {
+              "ch": "走",
+              "t_start": 2.43
+            }
+          ]
+        },
+        {
+          "text": "到",
+          "vocab_id": "hsk3-1-064",
+          "chars": [
+            {
+              "ch": "到",
+              "t_start": 2.565
+            }
+          ]
+        },
+        {
+          "text": "金轮",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "金",
+              "t_start": 2.7
+            },
+            {
+              "ch": "轮",
+              "t_start": 2.835
+            }
+          ]
+        },
+        {
+          "text": "站",
+          "vocab_id": "hsk3-2-706",
+          "chars": [
+            {
+              "ch": "站",
+              "t_start": 2.97
+            }
+          ]
+        },
+        {
+          "text": "!",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "!",
+              "t_start": 3.105
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

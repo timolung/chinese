@@ -1,0 +1,33 @@
+import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Layout } from "./ui/Layout.tsx";
+import { Home } from "./routes/Home.tsx";
+import { Review } from "./routes/Review.tsx";
+import { ReviewSession } from "./routes/ReviewSession.tsx";
+import { Library } from "./routes/Library.tsx";
+import { WordDetail } from "./routes/WordDetail.tsx";
+import { Video } from "./routes/Video.tsx";
+import { VideoPlayer } from "./routes/VideoPlayer.tsx";
+import { Feed } from "./routes/Feed.tsx";
+import { WriteProvider } from "./data/WriteProvider.tsx";
+
+export function App() {
+  return (
+    <WriteProvider>
+      <HashRouter>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/review" element={<Review />} />
+            <Route path="/review/session" element={<ReviewSession />} />
+            <Route path="/library" element={<Library />} />
+            <Route path="/word/:id" element={<WordDetail />} />
+            <Route path="/video" element={<Video />} />
+            <Route path="/video/:id" element={<VideoPlayer />} />
+            <Route path="/feed" element={<Feed />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+        </Routes>
+      </HashRouter>
+    </WriteProvider>
+  );
+}

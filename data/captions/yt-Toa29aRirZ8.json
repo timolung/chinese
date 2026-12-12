@@ -1,0 +1,1289 @@
+{
+  "video_id": "yt-Toa29aRirZ8",
+  "source": "whisper-local",
+  "cues": [
+    {
+      "t_start": 0,
+      "t_end": 3.92,
+      "tokens": [
+        {
+          "text": "佩奇",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "佩",
+              "t_start": 0
+            },
+            {
+              "ch": "奇",
+              "t_start": 0.356
+            }
+          ],
+          "cedict": {
+            "pinyin": "Pèiqí",
+            "english": [
+              "Peppa, from Peppa Pig cartoon"
+            ]
+          }
+        },
+        {
+          "text": "和",
+          "vocab_id": "hsk3-1-143",
+          "chars": [
+            {
+              "ch": "和",
+              "t_start": 0.713
+            }
+          ]
+        },
+        {
+          "text": "乔治",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "乔",
+              "t_start": 1.069
+            },
+            {
+              "ch": "治",
+              "t_start": 1.425
+            }
+          ],
+          "cedict": {
+            "pinyin": "Qiáozhì",
+            "english": [
+              "George (name)"
+            ]
+          }
+        },
+        {
+          "text": "开始",
+          "vocab_id": "hsk3-3-404",
+          "chars": [
+            {
+              "ch": "开",
+              "t_start": 1.782
+            },
+            {
+              "ch": "始",
+              "t_start": 2.138
+            }
+          ]
+        },
+        {
+          "text": "堆雪人",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "堆",
+              "t_start": 2.495
+            },
+            {
+              "ch": "雪",
+              "t_start": 2.851
+            },
+            {
+              "ch": "人",
+              "t_start": 3.207
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 3.564
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 3.92,
+      "t_end": 6.4,
+      "tokens": [
+        {
+          "text": "他们",
+          "vocab_id": "hsk3-1-352",
+          "chars": [
+            {
+              "ch": "他",
+              "t_start": 3.92
+            },
+            {
+              "ch": "们",
+              "t_start": 4.274
+            }
+          ]
+        },
+        {
+          "text": "先",
+          "vocab_id": "hsk3-1-394",
+          "chars": [
+            {
+              "ch": "先",
+              "t_start": 4.629
+            }
+          ]
+        },
+        {
+          "text": "堆",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "堆",
+              "t_start": 4.983
+            }
+          ],
+          "cedict": {
+            "pinyin": "duī",
+            "english": [
+              "to pile up",
+              "to heap up",
+              "a mass",
+              "pile",
+              "heap"
+            ]
+          }
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 5.337
+            }
+          ]
+        },
+        {
+          "text": "身体",
+          "vocab_id": "hsk3-1-324",
+          "chars": [
+            {
+              "ch": "身",
+              "t_start": 5.691
+            },
+            {
+              "ch": "体",
+              "t_start": 6.046
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 6.4,
+      "t_end": 10.24,
+      "tokens": [
+        {
+          "text": "乔治",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "乔",
+              "t_start": 6.4
+            },
+            {
+              "ch": "治",
+              "t_start": 6.72
+            }
+          ],
+          "cedict": {
+            "pinyin": "Qiáozhì",
+            "english": [
+              "George (name)"
+            ]
+          }
+        },
+        {
+          "text": "这个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 7.04
+            },
+            {
+              "ch": "个",
+              "t_start": 7.36
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhège",
+            "english": [
+              "(pronoun) this",
+              "(adjective) this"
+            ]
+          }
+        },
+        {
+          "text": "就是",
+          "vocab_id": "hsk3-3-390",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 7.68
+            },
+            {
+              "ch": "是",
+              "t_start": 8
+            }
+          ]
+        },
+        {
+          "text": "雪人",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "雪",
+              "t_start": 8.32
+            },
+            {
+              "ch": "人",
+              "t_start": 8.64
+            }
+          ],
+          "cedict": {
+            "pinyin": "xuěrén",
+            "english": [
+              "snowman",
+              "yeti"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 8.96
+            }
+          ]
+        },
+        {
+          "text": "身体",
+          "vocab_id": "hsk3-1-324",
+          "chars": [
+            {
+              "ch": "身",
+              "t_start": 9.28
+            },
+            {
+              "ch": "体",
+              "t_start": 9.6
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 9.92
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 10.24,
+      "t_end": 15.24,
+      "tokens": [
+        {
+          "text": "现在",
+          "vocab_id": "hsk3-1-396",
+          "chars": [
+            {
+              "ch": "现",
+              "t_start": 10.24
+            },
+            {
+              "ch": "在",
+              "t_start": 10.74
+            }
+          ]
+        },
+        {
+          "text": "他们",
+          "vocab_id": "hsk3-1-352",
+          "chars": [
+            {
+              "ch": "他",
+              "t_start": 11.24
+            },
+            {
+              "ch": "们",
+              "t_start": 11.74
+            }
+          ]
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 12.24
+            }
+          ]
+        },
+        {
+          "text": "堆雪人",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "堆",
+              "t_start": 12.74
+            },
+            {
+              "ch": "雪",
+              "t_start": 13.24
+            },
+            {
+              "ch": "人",
+              "t_start": 13.74
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 14.24
+            }
+          ]
+        },
+        {
+          "text": "头",
+          "vocab_id": "hsk3-3-718",
+          "chars": [
+            {
+              "ch": "头",
+              "t_start": 14.74
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 15.24,
+      "t_end": 21.92,
+      "tokens": [
+        {
+          "text": "我们",
+          "vocab_id": "hsk3-1-378",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 15.24
+            },
+            {
+              "ch": "们",
+              "t_start": 15.633
+            }
+          ]
+        },
+        {
+          "text": "现在",
+          "vocab_id": "hsk3-1-396",
+          "chars": [
+            {
+              "ch": "现",
+              "t_start": 16.026
+            },
+            {
+              "ch": "在",
+              "t_start": 16.419
+            }
+          ]
+        },
+        {
+          "text": "要",
+          "vocab_id": "hsk3-1-420",
+          "chars": [
+            {
+              "ch": "要",
+              "t_start": 16.812
+            }
+          ]
+        },
+        {
+          "text": "帮",
+          "vocab_id": "hsk3-1-013",
+          "chars": [
+            {
+              "ch": "帮",
+              "t_start": 17.205
+            }
+          ]
+        },
+        {
+          "text": "他",
+          "vocab_id": "hsk3-1-351",
+          "chars": [
+            {
+              "ch": "他",
+              "t_start": 17.598
+            }
+          ]
+        },
+        {
+          "text": "装",
+          "vocab_id": "hsk3-2-741",
+          "chars": [
+            {
+              "ch": "装",
+              "t_start": 17.991
+            }
+          ]
+        },
+        {
+          "text": "胳膊",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "胳",
+              "t_start": 18.384
+            },
+            {
+              "ch": "膊",
+              "t_start": 18.776
+            }
+          ],
+          "cedict": {
+            "pinyin": "gēbo",
+            "english": [
+              "arm",
+              "CL:隻|只[zhi1],條|条[tiao2],雙|双[shuang1]"
+            ]
+          }
+        },
+        {
+          "text": "还有",
+          "vocab_id": "hsk3-1-132",
+          "chars": [
+            {
+              "ch": "还",
+              "t_start": 19.169
+            },
+            {
+              "ch": "有",
+              "t_start": 19.562
+            }
+          ]
+        },
+        {
+          "text": "眼睛",
+          "vocab_id": "hsk3-2-628",
+          "chars": [
+            {
+              "ch": "眼",
+              "t_start": 19.955
+            },
+            {
+              "ch": "睛",
+              "t_start": 20.348
+            }
+          ]
+        },
+        {
+          "text": "和",
+          "vocab_id": "hsk3-1-143",
+          "chars": [
+            {
+              "ch": "和",
+              "t_start": 20.741
+            }
+          ]
+        },
+        {
+          "text": "嘴巴",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "嘴",
+              "t_start": 21.134
+            },
+            {
+              "ch": "巴",
+              "t_start": 21.527
+            }
+          ],
+          "cedict": {
+            "pinyin": "zuǐba",
+            "english": [
+              "mouth (CL:張|张[zhang1])",
+              "slap in the face"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 21.92,
+      "t_end": 25.88,
+      "tokens": [
+        {
+          "text": "乔治",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "乔",
+              "t_start": 21.92
+            },
+            {
+              "ch": "治",
+              "t_start": 22.184
+            }
+          ],
+          "cedict": {
+            "pinyin": "Qiáozhì",
+            "english": [
+              "George (name)"
+            ]
+          }
+        },
+        {
+          "text": "找",
+          "vocab_id": "hsk3-1-459",
+          "chars": [
+            {
+              "ch": "找",
+              "t_start": 22.448
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 22.712
+            }
+          ]
+        },
+        {
+          "text": "两根",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "两",
+              "t_start": 22.976
+            },
+            {
+              "ch": "根",
+              "t_start": 23.24
+            }
+          ]
+        },
+        {
+          "text": "树枝",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "树",
+              "t_start": 23.504
+            },
+            {
+              "ch": "枝",
+              "t_start": 23.768
+            }
+          ],
+          "cedict": {
+            "pinyin": "shùzhī",
+            "english": [
+              "branch",
+              "twig"
+            ]
+          }
+        },
+        {
+          "text": "来",
+          "vocab_id": "hsk3-1-202",
+          "chars": [
+            {
+              "ch": "来",
+              "t_start": 24.032
+            }
+          ]
+        },
+        {
+          "text": "做",
+          "vocab_id": "hsk3-1-497",
+          "chars": [
+            {
+              "ch": "做",
+              "t_start": 24.296
+            }
+          ]
+        },
+        {
+          "text": "雪人",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "雪",
+              "t_start": 24.56
+            },
+            {
+              "ch": "人",
+              "t_start": 24.824
+            }
+          ],
+          "cedict": {
+            "pinyin": "xuěrén",
+            "english": [
+              "snowman",
+              "yeti"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 25.088
+            }
+          ]
+        },
+        {
+          "text": "胳膊",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "胳",
+              "t_start": 25.352
+            },
+            {
+              "ch": "膊",
+              "t_start": 25.616
+            }
+          ],
+          "cedict": {
+            "pinyin": "gēbo",
+            "english": [
+              "arm",
+              "CL:隻|只[zhi1],條|条[tiao2],雙|双[shuang1]"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 25.88,
+      "t_end": 30.56,
+      "tokens": [
+        {
+          "text": "佩奇",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "佩",
+              "t_start": 25.88
+            },
+            {
+              "ch": "奇",
+              "t_start": 26.14
+            }
+          ],
+          "cedict": {
+            "pinyin": "Pèiqí",
+            "english": [
+              "Peppa, from Peppa Pig cartoon"
+            ]
+          }
+        },
+        {
+          "text": "找",
+          "vocab_id": "hsk3-1-459",
+          "chars": [
+            {
+              "ch": "找",
+              "t_start": 26.4
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 26.66
+            }
+          ]
+        },
+        {
+          "text": "几块",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "几",
+              "t_start": 26.92
+            },
+            {
+              "ch": "块",
+              "t_start": 27.18
+            }
+          ]
+        },
+        {
+          "text": "石头",
+          "vocab_id": "hsk3-3-634",
+          "chars": [
+            {
+              "ch": "石",
+              "t_start": 27.44
+            },
+            {
+              "ch": "头",
+              "t_start": 27.7
+            }
+          ]
+        },
+        {
+          "text": "来",
+          "vocab_id": "hsk3-1-202",
+          "chars": [
+            {
+              "ch": "来",
+              "t_start": 27.96
+            }
+          ]
+        },
+        {
+          "text": "做",
+          "vocab_id": "hsk3-1-497",
+          "chars": [
+            {
+              "ch": "做",
+              "t_start": 28.22
+            }
+          ]
+        },
+        {
+          "text": "雪人",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "雪",
+              "t_start": 28.48
+            },
+            {
+              "ch": "人",
+              "t_start": 28.74
+            }
+          ],
+          "cedict": {
+            "pinyin": "xuěrén",
+            "english": [
+              "snowman",
+              "yeti"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 29
+            }
+          ]
+        },
+        {
+          "text": "眼睛",
+          "vocab_id": "hsk3-2-628",
+          "chars": [
+            {
+              "ch": "眼",
+              "t_start": 29.26
+            },
+            {
+              "ch": "睛",
+              "t_start": 29.52
+            }
+          ]
+        },
+        {
+          "text": "和",
+          "vocab_id": "hsk3-1-143",
+          "chars": [
+            {
+              "ch": "和",
+              "t_start": 29.78
+            }
+          ]
+        },
+        {
+          "text": "嘴巴",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "嘴",
+              "t_start": 30.04
+            },
+            {
+              "ch": "巴",
+              "t_start": 30.3
+            }
+          ],
+          "cedict": {
+            "pinyin": "zuǐba",
+            "english": [
+              "mouth (CL:張|张[zhang1])",
+              "slap in the face"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 30.56,
+      "t_end": 33.8,
+      "tokens": [
+        {
+          "text": "这",
+          "vocab_id": "hsk3-1-461",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 30.56
+            }
+          ]
+        },
+        {
+          "text": "就是",
+          "vocab_id": "hsk3-3-390",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 31.023
+            },
+            {
+              "ch": "是",
+              "t_start": 31.486
+            }
+          ]
+        },
+        {
+          "text": "他",
+          "vocab_id": "hsk3-1-351",
+          "chars": [
+            {
+              "ch": "他",
+              "t_start": 31.949
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 32.411
+            }
+          ]
+        },
+        {
+          "text": "脸",
+          "vocab_id": "hsk3-2-348",
+          "chars": [
+            {
+              "ch": "脸",
+              "t_start": 32.874
+            }
+          ]
+        },
+        {
+          "text": "啦",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "啦",
+              "t_start": 33.337
+            }
+          ],
+          "cedict": {
+            "pinyin": "lā",
+            "english": [
+              "(onom.) sound of singing, cheering etc",
+              "(phonetic)",
+              "(dialect) to chat"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 33.8,
+      "t_end": 38.96,
+      "tokens": [
+        {
+          "text": "现在",
+          "vocab_id": "hsk3-1-396",
+          "chars": [
+            {
+              "ch": "现",
+              "t_start": 33.8
+            },
+            {
+              "ch": "在",
+              "t_start": 34.269
+            }
+          ]
+        },
+        {
+          "text": "雪人",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "雪",
+              "t_start": 34.738
+            },
+            {
+              "ch": "人",
+              "t_start": 35.207
+            }
+          ],
+          "cedict": {
+            "pinyin": "xuěrén",
+            "english": [
+              "snowman",
+              "yeti"
+            ]
+          }
+        },
+        {
+          "text": "还",
+          "vocab_id": "hsk3-1-130",
+          "chars": [
+            {
+              "ch": "还",
+              "t_start": 35.676
+            }
+          ]
+        },
+        {
+          "text": "需要",
+          "vocab_id": "hsk3-3-809",
+          "chars": [
+            {
+              "ch": "需",
+              "t_start": 36.145
+            },
+            {
+              "ch": "要",
+              "t_start": 36.615
+            }
+          ]
+        },
+        {
+          "text": "一个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 37.084
+            },
+            {
+              "ch": "个",
+              "t_start": 37.553
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīge",
+            "english": [
+              "a; an; one",
+              "the whole (afternoon, summer vacation etc)"
+            ]
+          }
+        },
+        {
+          "text": "鼻子",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "鼻",
+              "t_start": 38.022
+            },
+            {
+              "ch": "子",
+              "t_start": 38.491
+            }
+          ],
+          "cedict": {
+            "pinyin": "bízi",
+            "english": [
+              "nose",
+              "CL:個|个[ge4],隻|只[zhi1]"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 38.96,
+      "t_end": 44.8,
+      "tokens": [
+        {
+          "text": "佩奇",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "佩",
+              "t_start": 38.96
+            },
+            {
+              "ch": "奇",
+              "t_start": 39.304
+            }
+          ],
+          "cedict": {
+            "pinyin": "Pèiqí",
+            "english": [
+              "Peppa, from Peppa Pig cartoon"
+            ]
+          }
+        },
+        {
+          "text": "找",
+          "vocab_id": "hsk3-1-459",
+          "chars": [
+            {
+              "ch": "找",
+              "t_start": 39.647
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 39.991
+            }
+          ]
+        },
+        {
+          "text": "根",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "根",
+              "t_start": 40.334
+            }
+          ],
+          "cedict": {
+            "pinyin": "gēn",
+            "english": [
+              "root",
+              "basis",
+              "classifier for long slender objects, e.g. cigarettes, guitar strings",
+              "CL:條|条[tiao2]",
+              "radical (chemistry)"
+            ]
+          }
+        },
+        {
+          "text": "胡萝卜",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "胡",
+              "t_start": 40.678
+            },
+            {
+              "ch": "萝",
+              "t_start": 41.021
+            },
+            {
+              "ch": "卜",
+              "t_start": 41.365
+            }
+          ],
+          "cedict": {
+            "pinyin": "húluóbo",
+            "english": [
+              "carrot"
+            ]
+          }
+        },
+        {
+          "text": "用",
+          "vocab_id": "hsk3-1-437",
+          "chars": [
+            {
+              "ch": "用",
+              "t_start": 41.708
+            }
+          ]
+        },
+        {
+          "text": "它",
+          "vocab_id": "hsk3-2-509",
+          "chars": [
+            {
+              "ch": "它",
+              "t_start": 42.052
+            }
+          ]
+        },
+        {
+          "text": "来",
+          "vocab_id": "hsk3-1-202",
+          "chars": [
+            {
+              "ch": "来",
+              "t_start": 42.395
+            }
+          ]
+        },
+        {
+          "text": "做",
+          "vocab_id": "hsk3-1-497",
+          "chars": [
+            {
+              "ch": "做",
+              "t_start": 42.739
+            }
+          ]
+        },
+        {
+          "text": "雪人",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "雪",
+              "t_start": 43.082
+            },
+            {
+              "ch": "人",
+              "t_start": 43.426
+            }
+          ],
+          "cedict": {
+            "pinyin": "xuěrén",
+            "english": [
+              "snowman",
+              "yeti"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 43.769
+            }
+          ]
+        },
+        {
+          "text": "鼻子",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "鼻",
+              "t_start": 44.113
+            },
+            {
+              "ch": "子",
+              "t_start": 44.456
+            }
+          ],
+          "cedict": {
+            "pinyin": "bízi",
+            "english": [
+              "nose",
+              "CL:個|个[ge4],隻|只[zhi1]"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 44.8,
+      "t_end": 47.28,
+      "tokens": [
+        {
+          "text": "雪人",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "雪",
+              "t_start": 44.8
+            },
+            {
+              "ch": "人",
+              "t_start": 45.11
+            }
+          ],
+          "cedict": {
+            "pinyin": "xuěrén",
+            "english": [
+              "snowman",
+              "yeti"
+            ]
+          }
+        },
+        {
+          "text": "看上去",
+          "vocab_id": "hsk3-3-408",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 45.42
+            },
+            {
+              "ch": "上",
+              "t_start": 45.73
+            },
+            {
+              "ch": "去",
+              "t_start": 46.04
+            }
+          ]
+        },
+        {
+          "text": "很",
+          "vocab_id": "hsk3-1-144",
+          "chars": [
+            {
+              "ch": "很",
+              "t_start": 46.35
+            }
+          ]
+        },
+        {
+          "text": "开心",
+          "vocab_id": "hsk3-2-309",
+          "chars": [
+            {
+              "ch": "开",
+              "t_start": 46.66
+            },
+            {
+              "ch": "心",
+              "t_start": 46.97
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

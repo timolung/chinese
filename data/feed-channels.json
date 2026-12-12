@@ -1,0 +1,56 @@
+[
+  {
+    "handle": "@YoyoChinese",
+    "name": "YoYo Chinese",
+    "max_per_refresh": 2,
+    "enabled": true
+  },
+  {
+    "handle": "@MandarinClick",
+    "name": "Mandarin Click",
+    "max_per_refresh": 2,
+    "enabled": true
+  },
+  {
+    "handle": "@DadaMandarinChinese",
+    "name": "Da Da Mandarin Chinese",
+    "max_per_refresh": 2,
+    "enabled": true
+  },
+  {
+    "handle": "@jiayouchinese2023",
+    "name": "Jiayou Chinese",
+    "max_per_refresh": 2,
+    "enabled": true
+  },
+  {
+    "handle": "@ChineseZeroToHero",
+    "name": "Chinese Zero to Hero",
+    "max_per_refresh": 2,
+    "enabled": true
+  },
+  {
+    "handle": "@PeppaPigChineseOfficial",
+    "name": "小猪佩奇 中文官方 (Peppa Pig)",
+    "max_per_refresh": 2,
+    "enabled": true
+  },
+  {
+    "handle": "@DWAtaiwan",
+    "name": "DreamWorks Animation Taiwan",
+    "max_per_refresh": 2,
+    "enabled": true
+  },
+  {
+    "handle": "@AmandaTastes",
+    "name": "Amanda Tastes (曼食慢语)",
+    "max_per_refresh": 2,
+    "enabled": true
+  },
+  {
+    "handle": "@tsaiaga",
+    "name": "Tsai Aga (蔡阿嘎)",
+    "max_per_refresh": 2,
+    "enabled": true
+  }
+]

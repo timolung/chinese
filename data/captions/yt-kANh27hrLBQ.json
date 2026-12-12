@@ -1,0 +1,1402 @@
+{
+  "video_id": "yt-kANh27hrLBQ",
+  "source": "whisper-local",
+  "cues": [
+    {
+      "t_start": 0,
+      "t_end": 2.44,
+      "tokens": [
+        {
+          "text": "我们",
+          "vocab_id": "hsk3-1-378",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 0
+            },
+            {
+              "ch": "们",
+              "t_start": 0.244
+            }
+          ]
+        },
+        {
+          "text": "用",
+          "vocab_id": "hsk3-1-437",
+          "chars": [
+            {
+              "ch": "用",
+              "t_start": 0.488
+            }
+          ]
+        },
+        {
+          "text": "着",
+          "vocab_id": "hsk3-1-466",
+          "chars": [
+            {
+              "ch": "着",
+              "t_start": 0.732
+            }
+          ]
+        },
+        {
+          "text": "望远镜",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "望",
+              "t_start": 0.976
+            },
+            {
+              "ch": "远",
+              "t_start": 1.22
+            },
+            {
+              "ch": "镜",
+              "t_start": 1.464
+            }
+          ],
+          "cedict": {
+            "pinyin": "wàngyuǎnjìng",
+            "english": [
+              "telescope (CL:部[bu4]); binoculars (CL:副[fu4])"
+            ]
+          }
+        },
+        {
+          "text": "看看",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 1.708
+            },
+            {
+              "ch": "看",
+              "t_start": 1.952
+            }
+          ],
+          "cedict": {
+            "pinyin": "kànkan",
+            "english": [
+              "to take a look at",
+              "to examine",
+              "to survey",
+              "(coll.) pretty soon"
+            ]
+          }
+        },
+        {
+          "text": "吧",
+          "vocab_id": "hsk3-1-005",
+          "chars": [
+            {
+              "ch": "吧",
+              "t_start": 2.196
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 4.2,
+      "t_end": 5.88,
+      "tokens": [
+        {
+          "text": "爸爸",
+          "vocab_id": "hsk3-1-004",
+          "chars": [
+            {
+              "ch": "爸",
+              "t_start": 4.2
+            },
+            {
+              "ch": "爸",
+              "t_start": 4.41
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 4.62
+            }
+          ]
+        },
+        {
+          "text": "能",
+          "vocab_id": "hsk3-1-267",
+          "chars": [
+            {
+              "ch": "能",
+              "t_start": 4.83
+            }
+          ]
+        },
+        {
+          "text": "先",
+          "vocab_id": "hsk3-1-394",
+          "chars": [
+            {
+              "ch": "先",
+              "t_start": 5.04
+            }
+          ]
+        },
+        {
+          "text": "看看",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 5.25
+            },
+            {
+              "ch": "看",
+              "t_start": 5.46
+            }
+          ],
+          "cedict": {
+            "pinyin": "kànkan",
+            "english": [
+              "to take a look at",
+              "to examine",
+              "to survey",
+              "(coll.) pretty soon"
+            ]
+          }
+        },
+        {
+          "text": "吗",
+          "vocab_id": "hsk3-1-224",
+          "chars": [
+            {
+              "ch": "吗",
+              "t_start": 5.67
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 5.88,
+      "t_end": 6.64,
+      "tokens": [
+        {
+          "text": "可以",
+          "vocab_id": "hsk3-2-320",
+          "chars": [
+            {
+              "ch": "可",
+              "t_start": 5.88
+            },
+            {
+              "ch": "以",
+              "t_start": 6.26
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 6.64,
+      "t_end": 8.76,
+      "tokens": [
+        {
+          "text": "但是",
+          "vocab_id": "hsk3-2-105",
+          "chars": [
+            {
+              "ch": "但",
+              "t_start": 6.64
+            },
+            {
+              "ch": "是",
+              "t_start": 6.833
+            }
+          ]
+        },
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 7.025
+            }
+          ]
+        },
+        {
+          "text": "看",
+          "vocab_id": "hsk3-1-189",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 7.218
+            }
+          ]
+        },
+        {
+          "text": "完",
+          "vocab_id": "hsk3-2-550",
+          "chars": [
+            {
+              "ch": "完",
+              "t_start": 7.411
+            }
+          ]
+        },
+        {
+          "text": "就",
+          "vocab_id": "hsk3-1-183",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 7.604
+            }
+          ]
+        },
+        {
+          "text": "得",
+          "vocab_id": "hsk3-2-114",
+          "chars": [
+            {
+              "ch": "得",
+              "t_start": 7.796
+            }
+          ]
+        },
+        {
+          "text": "让",
+          "vocab_id": "hsk3-2-456",
+          "chars": [
+            {
+              "ch": "让",
+              "t_start": 7.989
+            }
+          ]
+        },
+        {
+          "text": "乔治",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "乔",
+              "t_start": 8.182
+            },
+            {
+              "ch": "治",
+              "t_start": 8.375
+            }
+          ],
+          "cedict": {
+            "pinyin": "Qiáozhì",
+            "english": [
+              "George (name)"
+            ]
+          }
+        },
+        {
+          "text": "看",
+          "vocab_id": "hsk3-1-189",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 8.567
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 11.12,
+      "t_end": 13.32,
+      "tokens": [
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 11.12
+            }
+          ]
+        },
+        {
+          "text": "望远镜",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "望",
+              "t_start": 11.34
+            },
+            {
+              "ch": "远",
+              "t_start": 11.56
+            },
+            {
+              "ch": "镜",
+              "t_start": 11.78
+            }
+          ],
+          "cedict": {
+            "pinyin": "wàngyuǎnjìng",
+            "english": [
+              "telescope (CL:部[bu4]); binoculars (CL:副[fu4])"
+            ]
+          }
+        },
+        {
+          "text": "里",
+          "vocab_id": "hsk3-1-210",
+          "chars": [
+            {
+              "ch": "里",
+              "t_start": 12
+            }
+          ]
+        },
+        {
+          "text": "看",
+          "vocab_id": "hsk3-1-189",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 12.22
+            }
+          ]
+        },
+        {
+          "text": "得",
+          "vocab_id": "hsk3-2-114",
+          "chars": [
+            {
+              "ch": "得",
+              "t_start": 12.44
+            }
+          ]
+        },
+        {
+          "text": "很",
+          "vocab_id": "hsk3-1-144",
+          "chars": [
+            {
+              "ch": "很",
+              "t_start": 12.66
+            }
+          ]
+        },
+        {
+          "text": "清楚",
+          "vocab_id": "hsk3-2-436",
+          "chars": [
+            {
+              "ch": "清",
+              "t_start": 12.88
+            },
+            {
+              "ch": "楚",
+              "t_start": 13.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 13.68,
+      "t_end": 15.68,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 13.68
+            }
+          ]
+        },
+        {
+          "text": "能",
+          "vocab_id": "hsk3-1-267",
+          "chars": [
+            {
+              "ch": "能",
+              "t_start": 13.902
+            }
+          ]
+        },
+        {
+          "text": "看见",
+          "vocab_id": "hsk3-1-192",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 14.124
+            },
+            {
+              "ch": "见",
+              "t_start": 14.347
+            }
+          ]
+        },
+        {
+          "text": "爷爷",
+          "vocab_id": "hsk3-1-421",
+          "chars": [
+            {
+              "ch": "爷",
+              "t_start": 14.569
+            },
+            {
+              "ch": "爷",
+              "t_start": 14.791
+            }
+          ]
+        },
+        {
+          "text": "和",
+          "vocab_id": "hsk3-1-143",
+          "chars": [
+            {
+              "ch": "和",
+              "t_start": 15.013
+            }
+          ]
+        },
+        {
+          "text": "奶奶",
+          "vocab_id": "hsk3-1-257",
+          "chars": [
+            {
+              "ch": "奶",
+              "t_start": 15.236
+            },
+            {
+              "ch": "奶",
+              "t_start": 15.458
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 16.36,
+      "t_end": 17.6,
+      "tokens": [
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 16.36
+            }
+          ]
+        },
+        {
+          "text": "来看",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "来",
+              "t_start": 16.608
+            },
+            {
+              "ch": "看",
+              "t_start": 16.856
+            }
+          ]
+        },
+        {
+          "text": "乔治",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "乔",
+              "t_start": 17.104
+            },
+            {
+              "ch": "治",
+              "t_start": 17.352
+            }
+          ],
+          "cedict": {
+            "pinyin": "Qiáozhì",
+            "english": [
+              "George (name)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 19.8,
+      "t_end": 20.6,
+      "tokens": [
+        {
+          "text": "爷爷",
+          "vocab_id": "hsk3-1-421",
+          "chars": [
+            {
+              "ch": "爷",
+              "t_start": 19.8
+            },
+            {
+              "ch": "爷",
+              "t_start": 20.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 20.76,
+      "t_end": 21.84,
+      "tokens": [
+        {
+          "text": "奶奶",
+          "vocab_id": "hsk3-1-257",
+          "chars": [
+            {
+              "ch": "奶",
+              "t_start": 20.76
+            },
+            {
+              "ch": "奶",
+              "t_start": 21.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 22.6,
+      "t_end": 25,
+      "tokens": [
+        {
+          "text": "乔治",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "乔",
+              "t_start": 22.6
+            },
+            {
+              "ch": "治",
+              "t_start": 22.818
+            }
+          ],
+          "cedict": {
+            "pinyin": "Qiáozhì",
+            "english": [
+              "George (name)"
+            ]
+          }
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 23.036
+            }
+          ]
+        },
+        {
+          "text": "朝",
+          "vocab_id": "hsk3-3-081",
+          "chars": [
+            {
+              "ch": "朝",
+              "t_start": 23.255
+            }
+          ]
+        },
+        {
+          "text": "爷爷",
+          "vocab_id": "hsk3-1-421",
+          "chars": [
+            {
+              "ch": "爷",
+              "t_start": 23.473
+            },
+            {
+              "ch": "爷",
+              "t_start": 23.691
+            }
+          ]
+        },
+        {
+          "text": "和",
+          "vocab_id": "hsk3-1-143",
+          "chars": [
+            {
+              "ch": "和",
+              "t_start": 23.909
+            }
+          ]
+        },
+        {
+          "text": "奶奶",
+          "vocab_id": "hsk3-1-257",
+          "chars": [
+            {
+              "ch": "奶",
+              "t_start": 24.127
+            },
+            {
+              "ch": "奶",
+              "t_start": 24.345
+            }
+          ]
+        },
+        {
+          "text": "挥手",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "挥",
+              "t_start": 24.564
+            },
+            {
+              "ch": "手",
+              "t_start": 24.782
+            }
+          ],
+          "cedict": {
+            "pinyin": "huīshǒu",
+            "english": [
+              "to wave (one's hand)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 25,
+      "t_end": 26.52,
+      "tokens": [
+        {
+          "text": "别",
+          "vocab_id": "hsk3-1-025",
+          "chars": [
+            {
+              "ch": "别",
+              "t_start": 25
+            }
+          ]
+        },
+        {
+          "text": "挥",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "挥",
+              "t_start": 25.304
+            }
+          ],
+          "cedict": {
+            "pinyin": "huī",
+            "english": [
+              "to wave",
+              "to brandish",
+              "to command",
+              "to conduct",
+              "to scatter"
+            ]
+          }
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 25.608
+            }
+          ]
+        },
+        {
+          "text": "乔治",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "乔",
+              "t_start": 25.912
+            },
+            {
+              "ch": "治",
+              "t_start": 26.216
+            }
+          ],
+          "cedict": {
+            "pinyin": "Qiáozhì",
+            "english": [
+              "George (name)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 26.96,
+      "t_end": 29.16,
+      "tokens": [
+        {
+          "text": "爷爷",
+          "vocab_id": "hsk3-1-421",
+          "chars": [
+            {
+              "ch": "爷",
+              "t_start": 26.96
+            },
+            {
+              "ch": "爷",
+              "t_start": 27.16
+            }
+          ]
+        },
+        {
+          "text": "和",
+          "vocab_id": "hsk3-1-143",
+          "chars": [
+            {
+              "ch": "和",
+              "t_start": 27.36
+            }
+          ]
+        },
+        {
+          "text": "奶奶",
+          "vocab_id": "hsk3-1-257",
+          "chars": [
+            {
+              "ch": "奶",
+              "t_start": 27.56
+            },
+            {
+              "ch": "奶",
+              "t_start": 27.76
+            }
+          ]
+        },
+        {
+          "text": "离",
+          "vocab_id": "hsk3-2-341",
+          "chars": [
+            {
+              "ch": "离",
+              "t_start": 27.96
+            }
+          ]
+        },
+        {
+          "text": "我们",
+          "vocab_id": "hsk3-1-378",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 28.16
+            },
+            {
+              "ch": "们",
+              "t_start": 28.36
+            }
+          ]
+        },
+        {
+          "text": "太",
+          "vocab_id": "hsk3-1-355",
+          "chars": [
+            {
+              "ch": "太",
+              "t_start": 28.56
+            }
+          ]
+        },
+        {
+          "text": "远",
+          "vocab_id": "hsk3-1-448",
+          "chars": [
+            {
+              "ch": "远",
+              "t_start": 28.76
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 28.96
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 29.16,
+      "t_end": 30.84,
+      "tokens": [
+        {
+          "text": "看不到",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 29.16
+            },
+            {
+              "ch": "不",
+              "t_start": 29.4
+            },
+            {
+              "ch": "到",
+              "t_start": 29.64
+            }
+          ]
+        },
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 29.88
+            }
+          ]
+        },
+        {
+          "text": "挥手",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "挥",
+              "t_start": 30.12
+            },
+            {
+              "ch": "手",
+              "t_start": 30.36
+            }
+          ],
+          "cedict": {
+            "pinyin": "huīshǒu",
+            "english": [
+              "to wave (one's hand)"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 30.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 31.08,
+      "t_end": 31.76,
+      "tokens": [
+        {
+          "text": "有",
+          "vocab_id": "hsk3-1-438",
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 31.08
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 31.42
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 31.76,
+      "t_end": 32.96,
+      "tokens": [
+        {
+          "text": "打电话",
+          "vocab_id": "hsk3-1-058",
+          "chars": [
+            {
+              "ch": "打",
+              "t_start": 31.76
+            },
+            {
+              "ch": "电",
+              "t_start": 31.96
+            },
+            {
+              "ch": "话",
+              "t_start": 32.16
+            }
+          ]
+        },
+        {
+          "text": "给",
+          "vocab_id": "hsk3-1-119",
+          "chars": [
+            {
+              "ch": "给",
+              "t_start": 32.36
+            }
+          ]
+        },
+        {
+          "text": "他们",
+          "vocab_id": "hsk3-1-352",
+          "chars": [
+            {
+              "ch": "他",
+              "t_start": 32.56
+            },
+            {
+              "ch": "们",
+              "t_start": 32.76
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 36.32,
+      "t_end": 37.4,
+      "tokens": [
+        {
+          "text": "喂",
+          "vocab_id": "hsk3-2-567",
+          "chars": [
+            {
+              "ch": "喂",
+              "t_start": 36.32
+            }
+          ]
+        },
+        {
+          "text": "你好",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 36.68
+            },
+            {
+              "ch": "好",
+              "t_start": 37.04
+            }
+          ],
+          "cedict": {
+            "pinyin": "nǐhǎo",
+            "english": [
+              "hello; hi"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 37.4,
+      "t_end": 38.36,
+      "tokens": [
+        {
+          "text": "卓",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "卓",
+              "t_start": 37.4
+            }
+          ],
+          "cedict": {
+            "pinyin": "Zhuó",
+            "english": [
+              "surname Zhuo"
+            ]
+          }
+        },
+        {
+          "text": "爷爷",
+          "vocab_id": "hsk3-1-421",
+          "chars": [
+            {
+              "ch": "爷",
+              "t_start": 37.72
+            },
+            {
+              "ch": "爷",
+              "t_start": 38.04
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 38.36,
+      "t_end": 40.32,
+      "tokens": [
+        {
+          "text": "我们",
+          "vocab_id": "hsk3-1-378",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 38.36
+            },
+            {
+              "ch": "们",
+              "t_start": 38.538
+            }
+          ]
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 38.716
+            }
+          ]
+        },
+        {
+          "text": "风",
+          "vocab_id": "hsk3-1-109",
+          "chars": [
+            {
+              "ch": "风",
+              "t_start": 38.895
+            }
+          ]
+        },
+        {
+          "text": "稀",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "稀",
+              "t_start": 39.073
+            }
+          ],
+          "cedict": {
+            "pinyin": "xī",
+            "english": [
+              "sparse; scattered",
+              "rare; uncommon",
+              "diluted; thin; watery",
+              "(bound form) sth liquid or of thin consistency (as in 綠豆稀|绿豆稀[lu : 4 dou4 xi1] \"sweet mung bean soup\")",
+              "(bound form) totally; extremely (used with negative attributes, as in 稀糟[xi1 zao1] \"utterly ruined\")"
+            ]
+          }
+        },
+        {
+          "text": "堡",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "堡",
+              "t_start": 39.251
+            }
+          ],
+          "cedict": {
+            "pinyin": "bǎo",
+            "english": [
+              "(bound form) fortress; stronghold",
+              "(often used to transliterate -berg, -burg etc in place names)",
+              "(bound form) burger (abbr. for 漢堡|汉堡[han4 bao3])"
+            ]
+          }
+        },
+        {
+          "text": "看到",
+          "vocab_id": "hsk3-1-191",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 39.429
+            },
+            {
+              "ch": "到",
+              "t_start": 39.607
+            }
+          ]
+        },
+        {
+          "text": "你们",
+          "vocab_id": "hsk3-1-269",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 39.785
+            },
+            {
+              "ch": "们",
+              "t_start": 39.964
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 40.142
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 40.32,
+      "t_end": 41.8,
+      "tokens": [
+        {
+          "text": "朝",
+          "vocab_id": "hsk3-3-081",
+          "chars": [
+            {
+              "ch": "朝",
+              "t_start": 40.32
+            }
+          ]
+        },
+        {
+          "text": "我们",
+          "vocab_id": "hsk3-1-378",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 40.567
+            },
+            {
+              "ch": "们",
+              "t_start": 40.813
+            }
+          ]
+        },
+        {
+          "text": "挥挥手",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "挥",
+              "t_start": 41.06
+            },
+            {
+              "ch": "挥",
+              "t_start": 41.307
+            },
+            {
+              "ch": "手",
+              "t_start": 41.553
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 42.12,
+      "t_end": 44.4,
+      "tokens": [
+        {
+          "text": "爷爷",
+          "vocab_id": "hsk3-1-421",
+          "chars": [
+            {
+              "ch": "爷",
+              "t_start": 42.12
+            },
+            {
+              "ch": "爷",
+              "t_start": 42.31
+            }
+          ]
+        },
+        {
+          "text": "和",
+          "vocab_id": "hsk3-1-143",
+          "chars": [
+            {
+              "ch": "和",
+              "t_start": 42.5
+            }
+          ]
+        },
+        {
+          "text": "奶奶",
+          "vocab_id": "hsk3-1-257",
+          "chars": [
+            {
+              "ch": "奶",
+              "t_start": 42.69
+            },
+            {
+              "ch": "奶",
+              "t_start": 42.88
+            }
+          ]
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 43.07
+            }
+          ]
+        },
+        {
+          "text": "朝",
+          "vocab_id": "hsk3-3-081",
+          "chars": [
+            {
+              "ch": "朝",
+              "t_start": 43.26
+            }
+          ]
+        },
+        {
+          "text": "我们",
+          "vocab_id": "hsk3-1-378",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 43.45
+            },
+            {
+              "ch": "们",
+              "t_start": 43.64
+            }
+          ]
+        },
+        {
+          "text": "挥手",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "挥",
+              "t_start": 43.83
+            },
+            {
+              "ch": "手",
+              "t_start": 44.02
+            }
+          ],
+          "cedict": {
+            "pinyin": "huīshǒu",
+            "english": [
+              "to wave (one's hand)"
+            ]
+          }
+        },
+        {
+          "text": "呢",
+          "vocab_id": "hsk3-1-266",
+          "chars": [
+            {
+              "ch": "呢",
+              "t_start": 44.21
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 46.04,
+      "t_end": 47.52,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 46.04
+            }
+          ]
+        },
+        {
+          "text": "爱",
+          "vocab_id": "hsk3-1-001",
+          "chars": [
+            {
+              "ch": "爱",
+              "t_start": 46.336
+            }
+          ]
+        },
+        {
+          "text": "风",
+          "vocab_id": "hsk3-1-109",
+          "chars": [
+            {
+              "ch": "风",
+              "t_start": 46.632
+            }
+          ]
+        },
+        {
+          "text": "稀",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "稀",
+              "t_start": 46.928
+            }
+          ],
+          "cedict": {
+            "pinyin": "xī",
+            "english": [
+              "sparse; scattered",
+              "rare; uncommon",
+              "diluted; thin; watery",
+              "(bound form) sth liquid or of thin consistency (as in 綠豆稀|绿豆稀[lu : 4 dou4 xi1] \"sweet mung bean soup\")",
+              "(bound form) totally; extremely (used with negative attributes, as in 稀糟[xi1 zao1] \"utterly ruined\")"
+            ]
+          }
+        },
+        {
+          "text": "堡",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "堡",
+              "t_start": 47.224
+            }
+          ],
+          "cedict": {
+            "pinyin": "bǎo",
+            "english": [
+              "(bound form) fortress; stronghold",
+              "(often used to transliterate -berg, -burg etc in place names)",
+              "(bound form) burger (abbr. for 漢堡|汉堡[han4 bao3])"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

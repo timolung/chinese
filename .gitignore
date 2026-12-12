@@ -1,0 +1,15 @@
+node_modules
+dist
+.DS_Store
+# .env IS committed — contains only VITE_ vars that end up in the public bundle anyway
+.env.local
+.env.*.local
+*.log
+.vite
+*.tsbuildinfo
+review-*.md
+enrichment-review.md
+data/cedict.json
+# Local-only planning/scratch — keep on disk, don't ship
+openspec/
+missing-*.txt

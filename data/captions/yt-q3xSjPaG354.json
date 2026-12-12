@@ -1,0 +1,2010 @@
+{
+  "video_id": "yt-q3xSjPaG354",
+  "source": "whisper-local",
+  "cues": [
+    {
+      "t_start": 0,
+      "t_end": 2.52,
+      "tokens": [
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 0
+            }
+          ]
+        },
+        {
+          "text": "知道",
+          "vocab_id": "hsk3-1-471",
+          "chars": [
+            {
+              "ch": "知",
+              "t_start": 0.229
+            },
+            {
+              "ch": "道",
+              "t_start": 0.458
+            }
+          ]
+        },
+        {
+          "text": "什么",
+          "vocab_id": "hsk3-1-325",
+          "chars": [
+            {
+              "ch": "什",
+              "t_start": 0.687
+            },
+            {
+              "ch": "么",
+              "t_start": 0.916
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 1.145
+            }
+          ]
+        },
+        {
+          "text": "9",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "9",
+              "t_start": 1.375
+            }
+          ]
+        },
+        {
+          "text": "9",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "9",
+              "t_start": 1.604
+            }
+          ]
+        },
+        {
+          "text": "6",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "6",
+              "t_start": 1.833
+            }
+          ]
+        },
+        {
+          "text": "吗",
+          "vocab_id": "hsk3-1-224",
+          "chars": [
+            {
+              "ch": "吗",
+              "t_start": 2.062
+            }
+          ]
+        },
+        {
+          "text": "?",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "?",
+              "t_start": 2.291
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 2.52,
+      "t_end": 3.84,
+      "tokens": [
+        {
+          "text": "早上",
+          "vocab_id": "hsk3-1-456",
+          "chars": [
+            {
+              "ch": "早",
+              "t_start": 2.52
+            },
+            {
+              "ch": "上",
+              "t_start": 2.74
+            }
+          ]
+        },
+        {
+          "text": "9",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "9",
+              "t_start": 2.96
+            }
+          ]
+        },
+        {
+          "text": "点",
+          "vocab_id": "hsk3-1-075",
+          "chars": [
+            {
+              "ch": "点",
+              "t_start": 3.18
+            }
+          ]
+        },
+        {
+          "text": "上班",
+          "vocab_id": "hsk3-1-313",
+          "chars": [
+            {
+              "ch": "上",
+              "t_start": 3.4
+            },
+            {
+              "ch": "班",
+              "t_start": 3.62
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 3.84,
+      "t_end": 5.88,
+      "tokens": [
+        {
+          "text": "晚上",
+          "vocab_id": "hsk3-1-371",
+          "chars": [
+            {
+              "ch": "晚",
+              "t_start": 3.84
+            },
+            {
+              "ch": "上",
+              "t_start": 4.18
+            }
+          ]
+        },
+        {
+          "text": "9",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "9",
+              "t_start": 4.52
+            }
+          ]
+        },
+        {
+          "text": "点",
+          "vocab_id": "hsk3-1-075",
+          "chars": [
+            {
+              "ch": "点",
+              "t_start": 4.86
+            }
+          ]
+        },
+        {
+          "text": "下班",
+          "vocab_id": "hsk3-1-387",
+          "chars": [
+            {
+              "ch": "下",
+              "t_start": 5.2
+            },
+            {
+              "ch": "班",
+              "t_start": 5.54
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 5.88,
+      "t_end": 7.68,
+      "tokens": [
+        {
+          "text": "一周",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 5.88
+            },
+            {
+              "ch": "周",
+              "t_start": 6.18
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīzhōu",
+            "english": [
+              "one week",
+              "all the way around",
+              "a whole cycle"
+            ]
+          }
+        },
+        {
+          "text": "工作",
+          "vocab_id": "hsk3-1-122",
+          "chars": [
+            {
+              "ch": "工",
+              "t_start": 6.48
+            },
+            {
+              "ch": "作",
+              "t_start": 6.78
+            }
+          ]
+        },
+        {
+          "text": "六天",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "六",
+              "t_start": 7.08
+            },
+            {
+              "ch": "天",
+              "t_start": 7.38
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 7.68,
+      "t_end": 8.92,
+      "tokens": [
+        {
+          "text": "这种",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 7.68
+            },
+            {
+              "ch": "种",
+              "t_start": 7.887
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhèzhǒng",
+            "english": [
+              "this kind of"
+            ]
+          }
+        },
+        {
+          "text": "工作",
+          "vocab_id": "hsk3-1-122",
+          "chars": [
+            {
+              "ch": "工",
+              "t_start": 8.093
+            },
+            {
+              "ch": "作",
+              "t_start": 8.3
+            }
+          ]
+        },
+        {
+          "text": "方式",
+          "vocab_id": "hsk3-3-182",
+          "chars": [
+            {
+              "ch": "方",
+              "t_start": 8.507
+            },
+            {
+              "ch": "式",
+              "t_start": 8.713
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 8.92,
+      "t_end": 12.88,
+      "tokens": [
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 8.92
+            }
+          ]
+        },
+        {
+          "text": "中国",
+          "vocab_id": "hsk3-1-474",
+          "chars": [
+            {
+              "ch": "中",
+              "t_start": 9.184
+            },
+            {
+              "ch": "国",
+              "t_start": 9.448
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 9.712
+            }
+          ]
+        },
+        {
+          "text": "一些",
+          "vocab_id": "hsk3-1-436",
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 9.976
+            },
+            {
+              "ch": "些",
+              "t_start": 10.24
+            }
+          ]
+        },
+        {
+          "text": "互联网",
+          "vocab_id": "hsk3-3-294",
+          "chars": [
+            {
+              "ch": "互",
+              "t_start": 10.504
+            },
+            {
+              "ch": "联",
+              "t_start": 10.768
+            },
+            {
+              "ch": "网",
+              "t_start": 11.032
+            }
+          ]
+        },
+        {
+          "text": "公司",
+          "vocab_id": "hsk3-2-192",
+          "chars": [
+            {
+              "ch": "公",
+              "t_start": 11.296
+            },
+            {
+              "ch": "司",
+              "t_start": 11.56
+            }
+          ]
+        },
+        {
+          "text": "特别",
+          "vocab_id": "hsk3-2-516",
+          "chars": [
+            {
+              "ch": "特",
+              "t_start": 11.824
+            },
+            {
+              "ch": "别",
+              "t_start": 12.088
+            }
+          ]
+        },
+        {
+          "text": "常见",
+          "vocab_id": "hsk3-2-056",
+          "chars": [
+            {
+              "ch": "常",
+              "t_start": 12.352
+            },
+            {
+              "ch": "见",
+              "t_start": 12.616
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 12.88,
+      "t_end": 15.72,
+      "tokens": [
+        {
+          "text": "为什么",
+          "vocab_id": "hsk3-2-564",
+          "chars": [
+            {
+              "ch": "为",
+              "t_start": 12.88
+            },
+            {
+              "ch": "什",
+              "t_start": 13.117
+            },
+            {
+              "ch": "么",
+              "t_start": 13.353
+            }
+          ]
+        },
+        {
+          "text": "工作",
+          "vocab_id": "hsk3-1-122",
+          "chars": [
+            {
+              "ch": "工",
+              "t_start": 13.59
+            },
+            {
+              "ch": "作",
+              "t_start": 13.827
+            }
+          ]
+        },
+        {
+          "text": "时间",
+          "vocab_id": "hsk3-1-331",
+          "chars": [
+            {
+              "ch": "时",
+              "t_start": 14.063
+            },
+            {
+              "ch": "间",
+              "t_start": 14.3
+            }
+          ]
+        },
+        {
+          "text": "这么",
+          "vocab_id": "hsk3-2-713",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 14.537
+            },
+            {
+              "ch": "么",
+              "t_start": 14.773
+            }
+          ]
+        },
+        {
+          "text": "长",
+          "vocab_id": "hsk3-2-055",
+          "chars": [
+            {
+              "ch": "长",
+              "t_start": 15.01
+            }
+          ]
+        },
+        {
+          "text": "呢",
+          "vocab_id": "hsk3-1-266",
+          "chars": [
+            {
+              "ch": "呢",
+              "t_start": 15.247
+            }
+          ]
+        },
+        {
+          "text": "?",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "?",
+              "t_start": 15.483
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 15.72,
+      "t_end": 16.24,
+      "tokens": [
+        {
+          "text": "第一",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "第",
+              "t_start": 15.72
+            },
+            {
+              "ch": "一",
+              "t_start": 15.98
+            }
+          ],
+          "cedict": {
+            "pinyin": "dìyī",
+            "english": [
+              "first",
+              "most important; primary; foremost"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 16.24,
+      "t_end": 17.68,
+      "tokens": [
+        {
+          "text": "生活",
+          "vocab_id": "hsk3-2-475",
+          "chars": [
+            {
+              "ch": "生",
+              "t_start": 16.24
+            },
+            {
+              "ch": "活",
+              "t_start": 16.528
+            }
+          ]
+        },
+        {
+          "text": "压力",
+          "vocab_id": "hsk3-3-816",
+          "chars": [
+            {
+              "ch": "压",
+              "t_start": 16.816
+            },
+            {
+              "ch": "力",
+              "t_start": 17.104
+            }
+          ]
+        },
+        {
+          "text": "大",
+          "vocab_id": "hsk3-1-061",
+          "chars": [
+            {
+              "ch": "大",
+              "t_start": 17.392
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 17.68,
+      "t_end": 20.56,
+      "tokens": [
+        {
+          "text": "年轻人",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "年",
+              "t_start": 17.68
+            },
+            {
+              "ch": "轻",
+              "t_start": 18
+            },
+            {
+              "ch": "人",
+              "t_start": 18.32
+            }
+          ],
+          "cedict": {
+            "pinyin": "niánqīngrén",
+            "english": [
+              "young people",
+              "youngster"
+            ]
+          }
+        },
+        {
+          "text": "为了",
+          "vocab_id": "hsk3-3-750",
+          "chars": [
+            {
+              "ch": "为",
+              "t_start": 18.64
+            },
+            {
+              "ch": "了",
+              "t_start": 18.96
+            }
+          ]
+        },
+        {
+          "text": "买房",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "买",
+              "t_start": 19.28
+            },
+            {
+              "ch": "房",
+              "t_start": 19.6
+            }
+          ],
+          "cedict": {
+            "pinyin": "mǎifáng",
+            "english": [
+              "to buy a house"
+            ]
+          }
+        },
+        {
+          "text": "养家",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "养",
+              "t_start": 19.92
+            },
+            {
+              "ch": "家",
+              "t_start": 20.24
+            }
+          ],
+          "cedict": {
+            "pinyin": "yǎngjiā",
+            "english": [
+              "to support a family",
+              "to raise a family"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 20.56,
+      "t_end": 22.32,
+      "tokens": [
+        {
+          "text": "只能",
+          "vocab_id": "hsk3-2-723",
+          "chars": [
+            {
+              "ch": "只",
+              "t_start": 20.56
+            },
+            {
+              "ch": "能",
+              "t_start": 20.853
+            }
+          ]
+        },
+        {
+          "text": "拼命",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "拼",
+              "t_start": 21.147
+            },
+            {
+              "ch": "命",
+              "t_start": 21.44
+            }
+          ],
+          "cedict": {
+            "pinyin": "pīnmìng",
+            "english": [
+              "to do one's utmost; with all one's might; at all costs; (to work or fight) as if one's life depends on it"
+            ]
+          }
+        },
+        {
+          "text": "工作",
+          "vocab_id": "hsk3-1-122",
+          "chars": [
+            {
+              "ch": "工",
+              "t_start": 21.733
+            },
+            {
+              "ch": "作",
+              "t_start": 22.027
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 22.32,
+      "t_end": 22.92,
+      "tokens": [
+        {
+          "text": "第二",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "第",
+              "t_start": 22.32
+            },
+            {
+              "ch": "二",
+              "t_start": 22.62
+            }
+          ],
+          "cedict": {
+            "pinyin": "dìèr",
+            "english": [
+              "second",
+              "number two",
+              "next",
+              "secondary"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 22.92,
+      "t_end": 24.24,
+      "tokens": [
+        {
+          "text": "工作",
+          "vocab_id": "hsk3-1-122",
+          "chars": [
+            {
+              "ch": "工",
+              "t_start": 22.92
+            },
+            {
+              "ch": "作",
+              "t_start": 23.25
+            }
+          ]
+        },
+        {
+          "text": "文化",
+          "vocab_id": "hsk3-3-752",
+          "chars": [
+            {
+              "ch": "文",
+              "t_start": 23.58
+            },
+            {
+              "ch": "化",
+              "t_start": 23.91
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 24.24,
+      "t_end": 26.24,
+      "tokens": [
+        {
+          "text": "大家",
+          "vocab_id": "hsk3-2-093",
+          "chars": [
+            {
+              "ch": "大",
+              "t_start": 24.24
+            },
+            {
+              "ch": "家",
+              "t_start": 24.49
+            }
+          ]
+        },
+        {
+          "text": "都",
+          "vocab_id": "hsk3-1-088",
+          "chars": [
+            {
+              "ch": "都",
+              "t_start": 24.74
+            }
+          ]
+        },
+        {
+          "text": "习惯",
+          "vocab_id": "hsk3-2-579",
+          "chars": [
+            {
+              "ch": "习",
+              "t_start": 24.99
+            },
+            {
+              "ch": "惯",
+              "t_start": 25.24
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 25.49
+            }
+          ]
+        },
+        {
+          "text": "加班",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "加",
+              "t_start": 25.74
+            },
+            {
+              "ch": "班",
+              "t_start": 25.99
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiābān",
+            "english": [
+              "to work overtime"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 26.24,
+      "t_end": 28,
+      "tokens": [
+        {
+          "text": "如果",
+          "vocab_id": "hsk3-2-464",
+          "chars": [
+            {
+              "ch": "如",
+              "t_start": 26.24
+            },
+            {
+              "ch": "果",
+              "t_start": 26.533
+            }
+          ]
+        },
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 26.827
+            }
+          ]
+        },
+        {
+          "text": "不",
+          "vocab_id": "hsk3-1-034",
+          "chars": [
+            {
+              "ch": "不",
+              "t_start": 27.12
+            }
+          ]
+        },
+        {
+          "text": "加班",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "加",
+              "t_start": 27.413
+            },
+            {
+              "ch": "班",
+              "t_start": 27.707
+            }
+          ],
+          "cedict": {
+            "pinyin": "jiābān",
+            "english": [
+              "to work overtime"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 28,
+      "t_end": 30.56,
+      "tokens": [
+        {
+          "text": "同事",
+          "vocab_id": "hsk3-2-541",
+          "chars": [
+            {
+              "ch": "同",
+              "t_start": 28
+            },
+            {
+              "ch": "事",
+              "t_start": 28.366
+            }
+          ]
+        },
+        {
+          "text": "和",
+          "vocab_id": "hsk3-1-143",
+          "chars": [
+            {
+              "ch": "和",
+              "t_start": 28.731
+            }
+          ]
+        },
+        {
+          "text": "老板",
+          "vocab_id": "hsk3-3-426",
+          "chars": [
+            {
+              "ch": "老",
+              "t_start": 29.097
+            },
+            {
+              "ch": "板",
+              "t_start": 29.463
+            }
+          ]
+        },
+        {
+          "text": "会",
+          "vocab_id": "hsk3-2-243",
+          "chars": [
+            {
+              "ch": "会",
+              "t_start": 29.829
+            }
+          ]
+        },
+        {
+          "text": "说",
+          "vocab_id": "hsk3-1-346",
+          "chars": [
+            {
+              "ch": "说",
+              "t_start": 30.194
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 30.56,
+      "t_end": 31.72,
+      "tokens": [
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 30.56
+            }
+          ]
+        },
+        {
+          "text": "不",
+          "vocab_id": "hsk3-1-034",
+          "chars": [
+            {
+              "ch": "不",
+              "t_start": 30.85
+            }
+          ]
+        },
+        {
+          "text": "努力",
+          "vocab_id": "hsk3-2-399",
+          "chars": [
+            {
+              "ch": "努",
+              "t_start": 31.14
+            },
+            {
+              "ch": "力",
+              "t_start": 31.43
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 31.72,
+      "t_end": 33.12,
+      "tokens": [
+        {
+          "text": "没",
+          "vocab_id": "hsk3-1-229",
+          "chars": [
+            {
+              "ch": "没",
+              "t_start": 31.72
+            }
+          ]
+        },
+        {
+          "text": "上进心",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "上",
+              "t_start": 32.07
+            },
+            {
+              "ch": "进",
+              "t_start": 32.42
+            },
+            {
+              "ch": "心",
+              "t_start": 32.77
+            }
+          ],
+          "cedict": {
+            "pinyin": "shàngjìnxīn",
+            "english": [
+              "ambition; desire for self-improvement"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 33.12,
+      "t_end": 35.36,
+      "tokens": [
+        {
+          "text": "最后",
+          "vocab_id": "hsk3-1-491",
+          "chars": [
+            {
+              "ch": "最",
+              "t_start": 33.12
+            },
+            {
+              "ch": "后",
+              "t_start": 33.4
+            }
+          ]
+        },
+        {
+          "text": "就业",
+          "vocab_id": "hsk3-3-391",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 33.68
+            },
+            {
+              "ch": "业",
+              "t_start": 33.96
+            }
+          ]
+        },
+        {
+          "text": "竞争",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "竞",
+              "t_start": 34.24
+            },
+            {
+              "ch": "争",
+              "t_start": 34.52
+            }
+          ],
+          "cedict": {
+            "pinyin": "jìngzhēng",
+            "english": [
+              "to compete",
+              "competition"
+            ]
+          }
+        },
+        {
+          "text": "激烈",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "激",
+              "t_start": 34.8
+            },
+            {
+              "ch": "烈",
+              "t_start": 35.08
+            }
+          ],
+          "cedict": {
+            "pinyin": "jīliè",
+            "english": [
+              "(of competition or fighting) intense",
+              "fierce",
+              "(of pain) acute",
+              "(of an expression of opinion) impassioned",
+              "vehement"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 35.36,
+      "t_end": 37.84,
+      "tokens": [
+        {
+          "text": "现在",
+          "vocab_id": "hsk3-1-396",
+          "chars": [
+            {
+              "ch": "现",
+              "t_start": 35.36
+            },
+            {
+              "ch": "在",
+              "t_start": 35.67
+            }
+          ]
+        },
+        {
+          "text": "找",
+          "vocab_id": "hsk3-1-459",
+          "chars": [
+            {
+              "ch": "找",
+              "t_start": 35.98
+            }
+          ]
+        },
+        {
+          "text": "工作",
+          "vocab_id": "hsk3-1-122",
+          "chars": [
+            {
+              "ch": "工",
+              "t_start": 36.29
+            },
+            {
+              "ch": "作",
+              "t_start": 36.6
+            }
+          ]
+        },
+        {
+          "text": "不",
+          "vocab_id": "hsk3-1-034",
+          "chars": [
+            {
+              "ch": "不",
+              "t_start": 36.91
+            }
+          ]
+        },
+        {
+          "text": "容易",
+          "vocab_id": "hsk3-3-600",
+          "chars": [
+            {
+              "ch": "容",
+              "t_start": 37.22
+            },
+            {
+              "ch": "易",
+              "t_start": 37.53
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 37.84,
+      "t_end": 39.92,
+      "tokens": [
+        {
+          "text": "大家",
+          "vocab_id": "hsk3-2-093",
+          "chars": [
+            {
+              "ch": "大",
+              "t_start": 37.84
+            },
+            {
+              "ch": "家",
+              "t_start": 38.1
+            }
+          ]
+        },
+        {
+          "text": "为了",
+          "vocab_id": "hsk3-3-750",
+          "chars": [
+            {
+              "ch": "为",
+              "t_start": 38.36
+            },
+            {
+              "ch": "了",
+              "t_start": 38.62
+            }
+          ]
+        },
+        {
+          "text": "保住",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "保",
+              "t_start": 38.88
+            },
+            {
+              "ch": "住",
+              "t_start": 39.14
+            }
+          ],
+          "cedict": {
+            "pinyin": "bǎozhù",
+            "english": [
+              "to preserve",
+              "to save"
+            ]
+          }
+        },
+        {
+          "text": "职位",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "职",
+              "t_start": 39.4
+            },
+            {
+              "ch": "位",
+              "t_start": 39.66
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhíwèi",
+            "english": [
+              "position; post; job"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 39.92,
+      "t_end": 41.92,
+      "tokens": [
+        {
+          "text": "只能",
+          "vocab_id": "hsk3-2-723",
+          "chars": [
+            {
+              "ch": "只",
+              "t_start": 39.92
+            },
+            {
+              "ch": "能",
+              "t_start": 40.253
+            }
+          ]
+        },
+        {
+          "text": "加倍努力",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "加",
+              "t_start": 40.587
+            },
+            {
+              "ch": "倍",
+              "t_start": 40.92
+            },
+            {
+              "ch": "努",
+              "t_start": 41.253
+            },
+            {
+              "ch": "力",
+              "t_start": 41.587
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 41.92,
+      "t_end": 42.36,
+      "tokens": [
+        {
+          "text": "哎",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "哎",
+              "t_start": 41.92
+            }
+          ],
+          "cedict": {
+            "pinyin": "āi",
+            "english": [
+              "hey!",
+              "(interjection used to attract attention or to express surprise or disapprobation)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 42.36,
+      "t_end": 45.52,
+      "tokens": [
+        {
+          "text": "现在",
+          "vocab_id": "hsk3-1-396",
+          "chars": [
+            {
+              "ch": "现",
+              "t_start": 42.36
+            },
+            {
+              "ch": "在",
+              "t_start": 42.623
+            }
+          ]
+        },
+        {
+          "text": "年轻人",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "年",
+              "t_start": 42.887
+            },
+            {
+              "ch": "轻",
+              "t_start": 43.15
+            },
+            {
+              "ch": "人",
+              "t_start": 43.413
+            }
+          ],
+          "cedict": {
+            "pinyin": "niánqīngrén",
+            "english": [
+              "young people",
+              "youngster"
+            ]
+          }
+        },
+        {
+          "text": "工作",
+          "vocab_id": "hsk3-1-122",
+          "chars": [
+            {
+              "ch": "工",
+              "t_start": 43.677
+            },
+            {
+              "ch": "作",
+              "t_start": 43.94
+            }
+          ]
+        },
+        {
+          "text": "压力",
+          "vocab_id": "hsk3-3-816",
+          "chars": [
+            {
+              "ch": "压",
+              "t_start": 44.203
+            },
+            {
+              "ch": "力",
+              "t_start": 44.467
+            }
+          ]
+        },
+        {
+          "text": "真的",
+          "vocab_id": "hsk3-1-468",
+          "chars": [
+            {
+              "ch": "真",
+              "t_start": 44.73
+            },
+            {
+              "ch": "的",
+              "t_start": 44.993
+            }
+          ]
+        },
+        {
+          "text": "大",
+          "vocab_id": "hsk3-1-061",
+          "chars": [
+            {
+              "ch": "大",
+              "t_start": 45.257
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 45.52,
+      "t_end": 48.8,
+      "tokens": [
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 45.52
+            }
+          ]
+        },
+        {
+          "text": "觉得",
+          "vocab_id": "hsk3-1-184",
+          "chars": [
+            {
+              "ch": "觉",
+              "t_start": 45.754
+            },
+            {
+              "ch": "得",
+              "t_start": 45.989
+            }
+          ]
+        },
+        {
+          "text": "工作",
+          "vocab_id": "hsk3-1-122",
+          "chars": [
+            {
+              "ch": "工",
+              "t_start": 46.223
+            },
+            {
+              "ch": "作",
+              "t_start": 46.457
+            }
+          ]
+        },
+        {
+          "text": "重要",
+          "vocab_id": "hsk3-1-481",
+          "chars": [
+            {
+              "ch": "重",
+              "t_start": 46.691
+            },
+            {
+              "ch": "要",
+              "t_start": 46.926
+            }
+          ]
+        },
+        {
+          "text": "还是",
+          "vocab_id": "hsk3-1-131",
+          "chars": [
+            {
+              "ch": "还",
+              "t_start": 47.16
+            },
+            {
+              "ch": "是",
+              "t_start": 47.394
+            }
+          ]
+        },
+        {
+          "text": "生活",
+          "vocab_id": "hsk3-2-475",
+          "chars": [
+            {
+              "ch": "生",
+              "t_start": 47.629
+            },
+            {
+              "ch": "活",
+              "t_start": 47.863
+            }
+          ]
+        },
+        {
+          "text": "重要",
+          "vocab_id": "hsk3-1-481",
+          "chars": [
+            {
+              "ch": "重",
+              "t_start": 48.097
+            },
+            {
+              "ch": "要",
+              "t_start": 48.331
+            }
+          ]
+        },
+        {
+          "text": "?",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "?",
+              "t_start": 48.566
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 48.8,
+      "t_end": 50.24,
+      "tokens": [
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 48.8
+            }
+          ]
+        },
+        {
+          "text": "评论",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "评",
+              "t_start": 48.98
+            },
+            {
+              "ch": "论",
+              "t_start": 49.16
+            }
+          ],
+          "cedict": {
+            "pinyin": "pínglùn",
+            "english": [
+              "to comment on",
+              "to discuss",
+              "comment",
+              "commentary",
+              "CL:篇[pian1]"
+            ]
+          }
+        },
+        {
+          "text": "区",
+          "vocab_id": "hsk3-3-566",
+          "chars": [
+            {
+              "ch": "区",
+              "t_start": 49.34
+            }
+          ]
+        },
+        {
+          "text": "告诉",
+          "vocab_id": "hsk3-1-115",
+          "chars": [
+            {
+              "ch": "告",
+              "t_start": 49.52
+            },
+            {
+              "ch": "诉",
+              "t_start": 49.7
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 49.88
+            }
+          ]
+        },
+        {
+          "text": "吧",
+          "vocab_id": "hsk3-1-005",
+          "chars": [
+            {
+              "ch": "吧",
+              "t_start": 50.06
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 58,
+      "t_end": 60,
+      "tokens": [
+        {
+          "text": "M",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "M",
+              "t_start": 58
+            }
+          ]
+        },
+        {
+          "text": "I",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "I",
+              "t_start": 58.071
+            }
+          ]
+        },
+        {
+          "text": "N",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "N",
+              "t_start": 58.143
+            }
+          ]
+        },
+        {
+          "text": "G",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "G",
+              "t_start": 58.214
+            }
+          ]
+        },
+        {
+          "text": "P",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "P",
+              "t_start": 58.286
+            }
+          ],
+          "cedict": {
+            "pinyin": "P",
+            "english": [
+              "(slang) femme (lesbian stereotype)",
+              "to photoshop"
+            ]
+          }
+        },
+        {
+          "text": "A",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "A",
+              "t_start": 58.357
+            }
+          ],
+          "cedict": {
+            "pinyin": "A",
+            "english": [
+              "(slang) (Tw) to steal"
+            ]
+          }
+        },
+        {
+          "text": "O",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "O",
+              "t_start": 58.429
+            }
+          ]
+        },
+        {
+          "text": "C",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "C",
+              "t_start": 58.5
+            }
+          ]
+        },
+        {
+          "text": "A",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "A",
+              "t_start": 58.571
+            }
+          ],
+          "cedict": {
+            "pinyin": "A",
+            "english": [
+              "(slang) (Tw) to steal"
+            ]
+          }
+        },
+        {
+          "text": "N",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "N",
+              "t_start": 58.643
+            }
+          ]
+        },
+        {
+          "text": "A",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "A",
+              "t_start": 58.714
+            }
+          ],
+          "cedict": {
+            "pinyin": "A",
+            "english": [
+              "(slang) (Tw) to steal"
+            ]
+          }
+        },
+        {
+          "text": "D",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "D",
+              "t_start": 58.786
+            }
+          ]
+        },
+        {
+          "text": "A",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "A",
+              "t_start": 58.857
+            }
+          ],
+          "cedict": {
+            "pinyin": "A",
+            "english": [
+              "(slang) (Tw) to steal"
+            ]
+          }
+        },
+        {
+          "text": "|",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "|",
+              "t_start": 58.929
+            }
+          ]
+        },
+        {
+          "text": "M",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "M",
+              "t_start": 59
+            }
+          ]
+        },
+        {
+          "text": "I",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "I",
+              "t_start": 59.071
+            }
+          ]
+        },
+        {
+          "text": "N",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "N",
+              "t_start": 59.143
+            }
+          ]
+        },
+        {
+          "text": "G",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "G",
+              "t_start": 59.214
+            }
+          ]
+        },
+        {
+          "text": "P",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "P",
+              "t_start": 59.286
+            }
+          ],
+          "cedict": {
+            "pinyin": "P",
+            "english": [
+              "(slang) femme (lesbian stereotype)",
+              "to photoshop"
+            ]
+          }
+        },
+        {
+          "text": "A",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "A",
+              "t_start": 59.357
+            }
+          ],
+          "cedict": {
+            "pinyin": "A",
+            "english": [
+              "(slang) (Tw) to steal"
+            ]
+          }
+        },
+        {
+          "text": "O",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "O",
+              "t_start": 59.429
+            }
+          ]
+        },
+        {
+          "text": "T",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "T",
+              "t_start": 59.5
+            }
+          ],
+          "cedict": {
+            "pinyin": "T",
+            "english": [
+              "(slang) butch (lesbian stereotype)"
+            ]
+          }
+        },
+        {
+          "text": "O",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "O",
+              "t_start": 59.571
+            }
+          ]
+        },
+        {
+          "text": "R",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "R",
+              "t_start": 59.643
+            }
+          ]
+        },
+        {
+          "text": "O",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "O",
+              "t_start": 59.714
+            }
+          ]
+        },
+        {
+          "text": "N",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "N",
+              "t_start": 59.786
+            }
+          ]
+        },
+        {
+          "text": "T",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "T",
+              "t_start": 59.857
+            }
+          ],
+          "cedict": {
+            "pinyin": "T",
+            "english": [
+              "(slang) butch (lesbian stereotype)"
+            ]
+          }
+        },
+        {
+          "text": "O",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "O",
+              "t_start": 59.929
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
