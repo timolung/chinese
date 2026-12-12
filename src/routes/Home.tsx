@@ -5,7 +5,7 @@ import { useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useVocab } from "../data/useVocab.ts";
 import { useProgress } from "../data/useProgress.ts";
-import { buildQueue, countDue } from "../review/queries.ts";
+import { buildQueue, countDue, predictedAnchor } from "../review/queries.ts";
 import { useSession } from "../review/session.ts";
 
 export function Home() {
@@ -35,6 +35,10 @@ export function Home() {
   }, [vocab, progress]);
 
   const due = useMemo(() => countDue(vocab, progress), [vocab, progress]);
+  const anchor = useMemo(
+    () => predictedAnchor(vocab, progress),
+    [vocab, progress],
+  );
 
   function startDue() {
     const queue = buildQueue(vocab, progress, { kind: "due" });
@@ -81,14 +85,20 @@ export function Home() {
       ) : (
         <button
           onClick={startLearnNew}
-          disabled={stats.unseen === 0}
+          disabled={anchor === null}
           className="w-full rounded-lg bg-neutral-100 px-5 py-4 text-left text-neutral-900 hover:bg-neutral-200 disabled:opacity-40"
         >
           <div className="text-lg font-semibold">
-            Learn 10 new · {stats.unseen.toLocaleString()} unseen
+            {anchor
+              ? `Learn 10 new · ${anchor.section ?? "mixed"}`
+              : "Nothing new — all learned"}
           </div>
           <div className="mt-0.5 text-xs text-neutral-700">
-            Nothing due right now — introduce new words
+            {anchor
+              ? anchor.section
+                ? `HSK ${anchor.hskLevel} · ${anchor.sectionUnseen} unseen in section`
+                : `HSK ${anchor.hskLevel} · ${stats.unseen.toLocaleString()} total unseen`
+              : "Everything is learned"}
           </div>
         </button>
       )}

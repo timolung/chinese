@@ -51,8 +51,38 @@ export function buildQueue(
         .filter((v) => isDue(progress[v.id] ?? null, now))
         .map((v) => v.id);
     case "new": {
-      const newOnly = vocab.filter((v) => isUnseen(progress[v.id]));
-      return newOnly.slice(0, Math.max(1, mode.limit)).map((v) => v.id);
+      const unseen = vocab.filter((v) => isUnseen(progress[v.id]));
+      if (unseen.length === 0) return [];
+      const limit = Math.max(1, mode.limit);
+      // Anchor: earliest-HSK-level unlearned word in file order.
+      const anchor = unseen[0]!;
+      const picked = new Set<string>();
+      const result: Vocab[] = [];
+      // Phase 1: pack same-section words first, HSK-sorted (vocab is
+      // already HSK-sorted so a straight filter preserves same-level-
+      // first ordering within the section).
+      if (anchor.section) {
+        for (const v of unseen) {
+          if (v.section !== anchor.section) continue;
+          result.push(v);
+          picked.add(v.id);
+          if (result.length >= limit) break;
+        }
+      } else {
+        result.push(anchor);
+        picked.add(anchor.id);
+      }
+      // Phase 2: thin-section fallback — fill with next unlearned
+      // words in file order regardless of section.
+      if (result.length < limit) {
+        for (const v of unseen) {
+          if (picked.has(v.id)) continue;
+          result.push(v);
+          picked.add(v.id);
+          if (result.length >= limit) break;
+        }
+      }
+      return result.map((v) => v.id);
     }
     case "starred":
       return vocab
@@ -106,6 +136,46 @@ export function countStarred(
   let n = 0;
   for (const v of vocab) if (progress[v.id]?.starred) n++;
   return n;
+}
+
+export type AnchorInfo = {
+  id: string;
+  section: string | undefined;
+  hskLevel: 1 | 2 | 3;
+  // Count of unseen words in the anchor's section (across all HSK
+  // levels). Useful for UI copy ("food · 23 unseen in section").
+  sectionUnseen: number;
+};
+
+// The word that will become the first card of the next "learn new"
+// session. Null when nothing is unseen. Keeping this cheap-and-pure
+// so UI can call it inside useMemo.
+export function predictedAnchor(
+  vocab: Vocab[],
+  progress: Record<string, ProgressRow>,
+): AnchorInfo | null {
+  let anchor: Vocab | null = null;
+  for (const v of vocab) {
+    if (isUnseen(progress[v.id])) {
+      anchor = v;
+      break;
+    }
+  }
+  if (!anchor) return null;
+  let sectionUnseen = 0;
+  if (anchor.section) {
+    for (const v of vocab) {
+      if (v.section === anchor.section && isUnseen(progress[v.id])) {
+        sectionUnseen++;
+      }
+    }
+  }
+  return {
+    id: anchor.id,
+    section: anchor.section,
+    hskLevel: anchor.hsk_level,
+    sectionUnseen,
+  };
 }
 
 export type SectionCounts = {

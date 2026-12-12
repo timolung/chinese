@@ -11,6 +11,7 @@ import {
   countDue,
   countLearned,
   countStarred,
+  predictedAnchor,
   type ReviewMode,
 } from "../review/queries.ts";
 import { isDue, isUnseen } from "../review/sm2.ts";
@@ -37,6 +38,10 @@ export function Review() {
   );
   const newCount = useMemo(
     () => vocab.filter((v) => isUnseen(progress[v.id])).length,
+    [vocab, progress],
+  );
+  const anchor = useMemo(
+    () => predictedAnchor(vocab, progress),
     [vocab, progress],
   );
   const sections = (sectionsJson as SectionsDoc).sections;
@@ -115,13 +120,19 @@ export function Review() {
           onClick={() => go({ kind: "due" })}
         />
         <ModeCard
-          title="Learn 10 new"
+          title={
+            anchor
+              ? `Learn 10 new · ${anchor.section ?? "mixed"}`
+              : "Learn 10 new"
+          }
           hint={
-            newCount > 0
-              ? `${newCount.toLocaleString()} unseen available`
+            anchor
+              ? anchor.section
+                ? `HSK ${anchor.hskLevel} · ${anchor.sectionUnseen} in section · ${newCount.toLocaleString()} total`
+                : `HSK ${anchor.hskLevel} · ${newCount.toLocaleString()} unseen`
               : "Every word has been seen"
           }
-          disabled={newCount === 0}
+          disabled={anchor === null}
           onClick={() => go({ kind: "new", limit: 10 })}
         />
         <ModeCard
