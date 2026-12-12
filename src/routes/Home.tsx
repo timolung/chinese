@@ -140,6 +140,15 @@ export function Home() {
             Fresh Chinese shorts, auto-curated daily
           </div>
         </Link>
+        <Link
+          to="/stories"
+          className="rounded-lg border border-neutral-800 bg-neutral-900 p-4 transition hover:border-neutral-700"
+        >
+          <div className="font-medium">Stories</div>
+          <div className="mt-0.5 text-sm text-neutral-400">
+            Graded classical readers, HSK 1–3
+          </div>
+        </Link>
       </section>
     </div>
   );

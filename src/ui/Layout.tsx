@@ -43,6 +43,14 @@ export function Layout() {
             >
               Feed
             </NavLink>
+            <NavLink
+              to="/stories"
+              className={({ isActive }) =>
+                isActive ? "text-neutral-100" : "hover:text-neutral-200"
+              }
+            >
+              Stories
+            </NavLink>
           </nav>
           <SyncButton />
         </div>
