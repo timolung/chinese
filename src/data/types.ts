@@ -45,6 +45,9 @@ export type ProgressRow = {
   last_reviewed: string;
   review_count: number;
   correct_count: number;
+  // ISO timestamp of the most recent write. Optional because pre-
+  // migration sheet rows don't carry it. Used for newest-wins reconcile.
+  updated_at?: string;
 };
 
 export type Progress = Record<string, ProgressRow>;

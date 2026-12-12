@@ -20,11 +20,16 @@ In **`enrichment`** (row 1):
 
 In **`progress`** (row 1):
 
-| A | B | C | D | E | F | G | H | I | J |
-|---|---|---|---|---|---|---|---|---|---|
-| id | starred | status | ease | interval_days | reps | due | last_reviewed | review_count | correct_count |
+| A | B | C | D | E | F | G | H | I | J | K |
+|---|---|---|---|---|---|---|---|---|---|---|
+| id | starred | status | ease | interval_days | reps | due | last_reviewed | review_count | correct_count | updated_at |
 
 Exact column names matter — the script reads them to map fields.
+
+If you set this up before the `updated_at` column was added, add
+`updated_at` in cell **K1** now. The server stamps it on every write
+once the column exists, and the client uses it to resolve
+newest-wins during sync.
 
 ## 3. Bind Apps Script and paste the code
 
@@ -41,10 +46,11 @@ Exact column names matter — the script reads them to map fields.
 2. Scroll to **Script properties**.
 3. Click **Add script property**.
 4. Property: `WRITE_PWD_HASH`
-5. Value: the SHA-256 hex of your write password. For the password
-   `timolearnschinese090926`, the hash is:
-   ```
-   cbba57e9eec6985dc51c905efe17d9fa23266b227e7ea60a5c6ac2c28ffd9d02
+5. Value: the SHA-256 hex of your chosen write password. Compute it
+   locally — never paste the raw password into this repo, chat, or
+   any shared log. One way:
+   ```bash
+   python3 -c "import hashlib,sys; print(hashlib.sha256(sys.stdin.read().rstrip().encode()).hexdigest())" <<< "your-password"
    ```
 6. **Save**.
 

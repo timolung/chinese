@@ -24,8 +24,8 @@ export function WriteProvider({ children }: { children: ReactNode }) {
   } = useWritePassword();
 
   useEffect(() => {
-    registerPasswordPrompter(async () => {
-      const pw = await promptPassword("first-write");
+    registerPasswordPrompter(async (reason, message) => {
+      const pw = await promptPassword(reason ?? "first-write", message);
       if (pw) setCachedPassword(pw);
       return pw;
     });

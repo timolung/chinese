@@ -11,6 +11,7 @@ import {
   countDue,
   type ReviewMode,
 } from "../review/queries.ts";
+import { isDue, isUnseen } from "../review/sm2.ts";
 import { useSession } from "../review/session.ts";
 import sectionsJson from "../../data/sections.json";
 
@@ -28,12 +29,12 @@ export function Review() {
       vocab.filter((v) => {
         const p = progress[v.id];
         if (!p?.starred) return false;
-        return new Date(p.due).getTime() <= Date.now();
+        return isDue(p);
       }).length,
     [vocab, progress],
   );
   const newCount = useMemo(
-    () => vocab.filter((v) => !progress[v.id]).length,
+    () => vocab.filter((v) => isUnseen(progress[v.id])).length,
     [vocab, progress],
   );
   const sections = (sectionsJson as SectionsDoc).sections;
