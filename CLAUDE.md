@@ -25,20 +25,12 @@ feature, keep its code, files, and directories isolated so that:
 - **Static data files** (`data/vocab.json`, `data/sentences.json`,
   `data/sections.json`, `data/captions/*`, `data/feed.json`,
   `data/videos.json`, etc.) are read-mostly and schema-stable. If a
-  new feature needs a new field on an existing data file, propose an
-  OpenSpec change first; don't ad-hoc add fields.
+  new feature needs a new field on an existing data file, flag it
+  before editing; don't ad-hoc add fields.
 
 If you catch yourself editing a file in another feature's folder to
 make your feature work, stop and look for a hook or shared
 component that can bridge instead.
-
-## OpenSpec
-
-- Non-trivial features start with an OpenSpec change under
-  `openspec/changes/<name>/` with `proposal.md`, `tasks.md`, and
-  `specs/<capability>/spec.md`. Smaller tweaks don't need one.
-- Backlog features are proposals with a `**Status:** backlog`
-  header at the top of `proposal.md`.
 
 ## Costs
 

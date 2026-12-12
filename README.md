@@ -2,13 +2,11 @@
 
 Personal Chinese learning site for one user studying HSK 3.
 
-- Primary: SM-2 flashcards for HSK 1–3 (~978 words).
-- Reach: TikTok-style subtitled-shorts feed; AI-generated stories.
+- Primary: SM-2 flashcards for HSK 1–3 (~2,227 words).
+- Also: subtitled Chinese shorts feed (`/feed`), saved videos (`/video`),
+  per-word tap-to-define with CEDICT.
 - Hosted on GitHub Pages. Progress + enrichment sync via a Google
   Apps Script bound to a private Google Sheet.
-
-Plan lives in [`PLAN.md`](./PLAN.md). Spec-driven work is tracked
-via OpenSpec in [`openspec/`](./openspec/).
 
 ## Dev
 

@@ -10,3 +10,6 @@ dist
 review-*.md
 enrichment-review.md
 data/cedict.json
+# Local-only planning/scratch — keep on disk, don't ship
+openspec/
+missing-*.txt
