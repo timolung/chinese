@@ -132,7 +132,7 @@ export function Feed() {
     <>
       <div
         ref={containerRef}
-        className="h-[calc(100dvh-3.75rem)] snap-y snap-mandatory overflow-y-scroll"
+        className="-mx-4 -my-6 h-[calc(100dvh-var(--header-h))] snap-y snap-mandatory overflow-y-scroll"
         style={{ scrollSnapType: "y mandatory" }}
       >
         {entries.map((entry, i) => (
@@ -148,7 +148,7 @@ export function Feed() {
         {/* End-of-feed sentinel: entering this snaps back to first */}
         <div
           data-feed-end
-          className="flex h-dvh snap-start items-center justify-center bg-neutral-950 text-sm text-neutral-500"
+          className="flex h-[calc(100dvh-var(--header-h))] snap-start items-center justify-center bg-neutral-950 text-sm text-neutral-500"
         >
           Back to the top…
         </div>
