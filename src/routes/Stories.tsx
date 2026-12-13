@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import storiesIndex from "../../data/stories.index.json";
 import { StoryCard } from "../stories/StoryCard.tsx";
+import { StoryCardMenu } from "../stories/StoryCardMenu.tsx";
 import { useStoriesRead } from "../stories/useStoriesRead.ts";
 import type { StoryIndexEntry } from "../stories/types.ts";
 
@@ -135,7 +136,9 @@ export function Stories() {
             <ul className="grid gap-2 sm:grid-cols-2">
               {list.map((e) => (
                 <li key={e.id}>
-                  <StoryCard entry={e} read={isRead(e.id)} />
+                  <StoryCardMenu storyId={e.id} read={isRead(e.id)}>
+                    <StoryCard entry={e} read={isRead(e.id)} />
+                  </StoryCardMenu>
                 </li>
               ))}
             </ul>

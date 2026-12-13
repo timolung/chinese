@@ -1,8 +1,8 @@
 import type { CaptionToken } from "./types.ts";
 import { useVocab } from "../data/useVocab.ts";
 import { useEnrichmentEntry } from "../data/useEnrichment.ts";
-import { BreakdownPanel } from "../ui/BreakdownPanel.tsx";
 import { CardActions } from "../ui/CardActions.tsx";
+import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
 
 type Props = {
   token: CaptionToken;
@@ -59,7 +59,12 @@ export function WordPopup({ token, onClose }: Props) {
           </ul>
         )}
         {v && <CardActions id={v.id} />}
-        {v && <BreakdownPanel breakdown={entry?.breakdown ?? null} />}
+        {v && (
+          <BreakdownWithDrillDown
+            word={v.simplified}
+            breakdown={entry?.breakdown ?? null}
+          />
+        )}
       </div>
     </div>
   );

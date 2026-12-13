@@ -10,6 +10,8 @@ import { VideoPlayer } from "./routes/VideoPlayer.tsx";
 import { Feed } from "./routes/Feed.tsx";
 import { Stories } from "./routes/Stories.tsx";
 import { StoryReader } from "./routes/StoryReader.tsx";
+import { WordList } from "./routes/WordList.tsx";
+import { Settings } from "./routes/Settings.tsx";
 import { WriteProvider } from "./data/WriteProvider.tsx";
 
 export function App() {
@@ -17,6 +19,8 @@ export function App() {
     <WriteProvider>
       <HashRouter>
         <Routes>
+          {/* Standalone routes render without the shared nav bar. */}
+          <Route path="/words/:bucket" element={<WordList />} />
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
             <Route path="/review" element={<Review />} />
@@ -28,6 +32,7 @@ export function App() {
             <Route path="/feed" element={<Feed />} />
             <Route path="/stories" element={<Stories />} />
             <Route path="/stories/:id" element={<StoryReader />} />
+            <Route path="/settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>

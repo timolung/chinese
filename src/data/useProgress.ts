@@ -11,6 +11,7 @@ import {
   clearCachedPassword,
   fetchProgress,
   getCachedPassword,
+  getSheetsUrl,
   hasSheetsUrl,
   setCachedPassword,
   writeProgress,
@@ -358,7 +359,7 @@ if (typeof window !== "undefined") {
   // text/plain avoids a preflight that Safari would reject.
   const sendBeaconNow = () => {
     if (pendingWrites.size === 0 && inflightRows.size === 0) return;
-    const url = import.meta.env.VITE_SHEETS_URL as string | undefined;
+    const url = getSheetsUrl();
     const pw = getCachedPassword();
     if (!url || !pw) return;
     const rows = [
@@ -455,6 +456,26 @@ export async function flushProgressNow(): Promise<void> {
 
 export function hasPendingWrites(): boolean {
   return pendingWrites.size > 0 || inflightRows.size > 0;
+}
+
+// Discard in-memory + pending state. Used when the sync target changes
+// (profile override swapped) so stale rows keyed to the previous
+// backend don't get pushed to the new one. Callers should flushNow()
+// before calling this if they want outstanding writes to land at the
+// old target first.
+export function resetProgressCache(): void {
+  cache = {};
+  pendingWrites = new Map();
+  inflightRows = new Map();
+  lastReconcileAt = 0;
+  lastError = null;
+  try {
+    localStorage.removeItem(CACHE_KEY);
+    localStorage.removeItem(PENDING_KEY);
+  } catch {
+    /* ignore */
+  }
+  notify();
 }
 
 // Explicit full sync: flush any pending writes, then fetch and merge.

@@ -1,8 +1,16 @@
+import type { ReactNode } from "react";
 import type { Breakdown } from "../data/types.ts";
 
-type Props = { breakdown: Breakdown | null };
+type Props = {
+  breakdown: Breakdown | null;
+  // Opt-in: wrap each component glyph in a caller-supplied node (used
+  // for the press-and-hold drill-down). Return `null` to leave the
+  // glyph inert and un-styled as a hold target. Signature-additive —
+  // existing callers that omit this render exactly as before.
+  renderDrillDown?: (glyph: string) => ReactNode | null;
+};
 
-export function BreakdownPanel({ breakdown }: Props) {
+export function BreakdownPanel({ breakdown, renderDrillDown }: Props) {
   if (!breakdown) {
     return (
       <div className="rounded-lg border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-500">
@@ -17,9 +25,14 @@ export function BreakdownPanel({ breakdown }: Props) {
       </div>
       {breakdown.components && breakdown.components.length > 0 ? (
         <ul className="space-y-1.5">
-          {breakdown.components.map((c, i) => (
-            <li key={i} className="flex items-baseline gap-3">
+          {breakdown.components.map((c, i) => {
+            const wrap = renderDrillDown?.(c.glyph) ?? null;
+            const glyph = (
               <span className="zh text-2xl">{c.glyph}</span>
+            );
+            return (
+            <li key={i} className="flex items-baseline gap-3">
+              {wrap ? wrap : glyph}
               {c.role === "meaning" ? (
                 <span className="text-sm text-neutral-300">= {c.gloss}</span>
               ) : (
@@ -36,7 +49,8 @@ export function BreakdownPanel({ breakdown }: Props) {
                 </span>
               )}
             </li>
-          ))}
+            );
+          })}
         </ul>
       ) : null}
       {breakdown.hook ? (

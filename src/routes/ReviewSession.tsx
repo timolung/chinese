@@ -12,7 +12,7 @@ import {
 import { isComplete, useSession } from "../review/session.ts";
 import { applyRating, type Rating } from "../review/sm2.ts";
 import { applyPracticeRating, isPracticeMode } from "../review/practice.ts";
-import { BreakdownPanel } from "../ui/BreakdownPanel.tsx";
+import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
 import { ExamplePanel } from "../ui/ExamplePanel.tsx";
 import { CardActions } from "../ui/CardActions.tsx";
 
@@ -109,6 +109,8 @@ export function ReviewSession() {
 
       {flipped ? (
         <div className="mt-4 space-y-4">
+          <CardActions id={currentId} />
+          <RatingRow onRate={rate} />
           <div>
             <div className="text-xl text-neutral-100">{card.pinyin}</div>
             <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-neutral-300">
@@ -117,10 +119,11 @@ export function ReviewSession() {
               ))}
             </ul>
           </div>
-          <CardActions id={currentId} />
-          <BreakdownPanel breakdown={enriched?.breakdown ?? null} />
+          <BreakdownWithDrillDown
+            word={card.simplified}
+            breakdown={enriched?.breakdown ?? null}
+          />
           <ExamplePanel wordId={currentId} />
-          <RatingRow onRate={rate} />
         </div>
       ) : (
         <p className="mt-4 text-center text-sm text-neutral-500">

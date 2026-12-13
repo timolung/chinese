@@ -24,11 +24,13 @@ function pathFor(id: string): string {
 export function StoryReader() {
   const { id } = useParams<{ id: string }>();
   const { data: progress } = useProgress();
-  const { markRead } = useStoriesRead();
+  const { has, markRead, markUnread } = useStoriesRead();
   const [story, setStory] = useState<Story | null>(null);
   const [notFound, setNotFound] = useState(false);
   const [pressedToken, setPressedToken] = useState<CaptionToken | null>(null);
 
+  // Open effect depends on [id], not on map state, so a `markUnread`
+  // on the current story does not re-trigger `markRead` here.
   useEffect(() => {
     if (!id) return;
     const loader = storyModules[pathFor(id)];
@@ -67,9 +69,19 @@ export function StoryReader() {
         <Link to="/stories" className="text-sm text-neutral-400 hover:text-neutral-200">
           ← Stories
         </Link>
-        <span className="text-xs text-neutral-500">
-          HSK {story.hsk_level} · {story.word_count} words
-        </span>
+        <div className="flex items-baseline gap-3 text-xs text-neutral-500">
+          {id && has(id) ? (
+            <button
+              onClick={() => markUnread(id)}
+              className="text-neutral-400 underline decoration-dotted underline-offset-2 hover:text-neutral-200"
+            >
+              Mark unread
+            </button>
+          ) : null}
+          <span>
+            HSK {story.hsk_level} · {story.word_count} words
+          </span>
+        </div>
       </div>
 
       <header className="space-y-1">

@@ -15,6 +15,7 @@ import {
   type ReviewMode,
 } from "../review/queries.ts";
 import { isDue, isUnseen } from "../review/sm2.ts";
+import { endOfLocalDay } from "../review/time.ts";
 import { useSession } from "../review/session.ts";
 import sectionsJson from "../../data/sections.json";
 
@@ -26,16 +27,18 @@ export function Review() {
   const { data: progress } = useProgress();
   const start = useSession((s) => s.start);
 
-  const dueCounts = useMemo(() => countDue(vocab, progress), [vocab, progress]);
-  const starredDueCount = useMemo(
-    () =>
-      vocab.filter((v) => {
-        const p = progress[v.id];
-        if (!p?.starred) return false;
-        return isDue(p);
-      }).length,
+  const dueCounts = useMemo(
+    () => countDue(vocab, progress, endOfLocalDay()),
     [vocab, progress],
   );
+  const starredDueCount = useMemo(() => {
+    const clock = endOfLocalDay();
+    return vocab.filter((v) => {
+      const p = progress[v.id];
+      if (!p?.starred) return false;
+      return isDue(p, clock);
+    }).length;
+  }, [vocab, progress]);
   const newCount = useMemo(
     () => vocab.filter((v) => isUnseen(progress[v.id])).length,
     [vocab, progress],
@@ -46,7 +49,7 @@ export function Review() {
   );
   const sections = (sectionsJson as SectionsDoc).sections;
   const sectionCounts = useMemo(
-    () => countAllSections(vocab, progress, sections),
+    () => countAllSections(vocab, progress, sections, endOfLocalDay()),
     [vocab, progress, sections],
   );
   const learnedTotal = useMemo(
@@ -93,7 +96,13 @@ export function Review() {
   );
 
   function go(mode: ReviewMode) {
-    const queue = buildQueue(vocab, progress, mode);
+    // Due and starred-due queues respect the "today" semantic;
+    // other modes leave the default clock (new Date()) alone.
+    const clock =
+      mode.kind === "due" || mode.kind === "starred"
+        ? endOfLocalDay()
+        : new Date();
+    const queue = buildQueue(vocab, progress, mode, clock);
     if (queue.length === 0) return;
     start(queue, mode);
     navigate("/review/session");

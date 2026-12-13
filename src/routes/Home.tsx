@@ -6,6 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useVocab } from "../data/useVocab.ts";
 import { useProgress } from "../data/useProgress.ts";
 import { buildQueue, countDue, predictedAnchor } from "../review/queries.ts";
+import { endOfLocalDay } from "../review/time.ts";
 import { useSession } from "../review/session.ts";
 
 export function Home() {
@@ -34,14 +35,17 @@ export function Home() {
     };
   }, [vocab, progress]);
 
-  const due = useMemo(() => countDue(vocab, progress), [vocab, progress]);
+  const due = useMemo(
+    () => countDue(vocab, progress, endOfLocalDay()),
+    [vocab, progress],
+  );
   const anchor = useMemo(
     () => predictedAnchor(vocab, progress),
     [vocab, progress],
   );
 
   function startDue() {
-    const queue = buildQueue(vocab, progress, { kind: "due" });
+    const queue = buildQueue(vocab, progress, { kind: "due" }, endOfLocalDay());
     if (queue.length === 0) return;
     start(queue, { kind: "due" });
     navigate("/review/session");
@@ -63,10 +67,10 @@ export function Home() {
       </div>
 
       <section className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <StatBox label="Learned" value={stats.learned} tone="emerald" />
-        <StatBox label="Learning" value={stats.learning} tone="amber" />
-        <StatBox label="Unseen" value={stats.unseen} tone="neutral" />
-        <StatBox label="Starred" value={stats.starred} tone="sky" />
+        <StatBox to="/words/learned" label="Learned" value={stats.learned} tone="emerald" />
+        <StatBox to="/words/learning" label="Learning" value={stats.learning} tone="amber" />
+        <StatBox to="/words/unseen" label="Unseen" value={stats.unseen} tone="neutral" />
+        <StatBox to="/words/starred" label="Starred" value={stats.starred} tone="sky" />
       </section>
 
       {due.total > 0 ? (
@@ -155,24 +159,29 @@ export function Home() {
 }
 
 function StatBox({
+  to,
   label,
   value,
   tone,
 }: {
+  to: string;
   label: string;
   value: number;
   tone: "emerald" | "amber" | "sky" | "neutral";
 }) {
   const toneCls = {
-    emerald: "bg-emerald-950/60 border-emerald-900/70 text-emerald-200",
-    amber: "bg-amber-950/60 border-amber-900/70 text-amber-200",
-    sky: "bg-sky-950/60 border-sky-900/70 text-sky-200",
-    neutral: "bg-neutral-900 border-neutral-800 text-neutral-200",
+    emerald: "bg-emerald-950/60 border-emerald-900/70 text-emerald-200 hover:border-emerald-700",
+    amber: "bg-amber-950/60 border-amber-900/70 text-amber-200 hover:border-amber-700",
+    sky: "bg-sky-950/60 border-sky-900/70 text-sky-200 hover:border-sky-700",
+    neutral: "bg-neutral-900 border-neutral-800 text-neutral-200 hover:border-neutral-700",
   }[tone];
   return (
-    <div className={`rounded-lg border px-3 py-2 ${toneCls}`}>
+    <Link
+      to={to}
+      className={`block rounded-lg border px-3 py-2 transition ${toneCls}`}
+    >
       <div className="text-xs uppercase tracking-wide opacity-70">{label}</div>
       <div className="text-2xl font-semibold">{value.toLocaleString()}</div>
-    </div>
+    </Link>
   );
 }
