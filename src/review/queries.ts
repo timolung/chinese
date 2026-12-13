@@ -14,10 +14,10 @@ export type LearnedScope = {
 export type ReviewMode =
   | { kind: "due" }
   | { kind: "new"; limit: number }
-  | { kind: "starred" }
   | { kind: "section"; section: string }
   | { kind: "learned"; scope?: LearnedScope }
-  | { kind: "starred-all" };
+  | { kind: "starred-all" }
+  | { kind: "learning" };
 
 const SECTION_SESSION_CAP = 20;
 export const PRACTICE_SESSION_CAP = 20;
@@ -44,7 +44,9 @@ export function buildQueue(
   progress: Record<string, ProgressRow>,
   mode: ReviewMode,
   now: Date = new Date(),
+  opts: { limit?: number } = {},
 ): string[] {
+  const practiceLimit = opts.limit ?? PRACTICE_SESSION_CAP;
   switch (mode.kind) {
     case "due":
       return vocab
@@ -84,11 +86,6 @@ export function buildQueue(
       }
       return result.map((v) => v.id);
     }
-    case "starred":
-      return vocab
-        .filter((v) => progress[v.id]?.starred)
-        .filter((v) => isDue(progress[v.id] ?? null, now))
-        .map((v) => v.id);
     case "section": {
       // Due cards in the section first, then unseen, capped so a huge
       // section (e.g. actions-common with 343 words) doesn't produce
@@ -106,11 +103,17 @@ export function buildQueue(
         if (p?.status !== "learned") return false;
         return matchesScope(v, mode.scope);
       });
-      return shuffle(picks).slice(0, PRACTICE_SESSION_CAP).map((v) => v.id);
+      return shuffle(picks).slice(0, practiceLimit).map((v) => v.id);
     }
     case "starred-all": {
       const picks = vocab.filter((v) => progress[v.id]?.starred);
-      return shuffle(picks).slice(0, PRACTICE_SESSION_CAP).map((v) => v.id);
+      return shuffle(picks).slice(0, practiceLimit).map((v) => v.id);
+    }
+    case "learning": {
+      const picks = vocab.filter(
+        (v) => progress[v.id]?.status === "learning",
+      );
+      return shuffle(picks).slice(0, practiceLimit).map((v) => v.id);
     }
   }
 }

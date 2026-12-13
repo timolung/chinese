@@ -16,7 +16,11 @@ import { applyRating, createInitial, type Rating } from "./sm2.ts";
 
 export function isPracticeMode(mode: ReviewMode | null): boolean {
   if (!mode) return false;
-  return mode.kind === "learned" || mode.kind === "starred-all";
+  return (
+    mode.kind === "learned" ||
+    mode.kind === "starred-all" ||
+    mode.kind === "learning"
+  );
 }
 
 export function applyPracticeRating(

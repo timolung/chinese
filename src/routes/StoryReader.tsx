@@ -85,7 +85,19 @@ export function StoryReader() {
       </div>
 
       <header className="space-y-1">
-        <h1 className="text-2xl font-semibold">{story.title_zh}</h1>
+        <h1 className="zh text-2xl font-semibold">
+          {story.title_tokens && story.title_tokens.length > 0
+            ? story.title_tokens.map((t, j) => (
+                <TokenSpan
+                  key={j}
+                  token={t}
+                  progress={progress}
+                  isActive={pressedToken === t}
+                  onTap={() => onTokenTap(t)}
+                />
+              ))
+            : story.title_zh}
+        </h1>
         {story.title_en ? (
           <p className="text-sm text-neutral-400">{story.title_en}</p>
         ) : null}
@@ -95,7 +107,7 @@ export function StoryReader() {
         </p>
       </header>
 
-      <article className="space-y-4 rounded-lg border border-neutral-800 bg-neutral-950 p-4 text-lg leading-relaxed">
+      <article className="space-y-4 rounded-lg border border-neutral-800 bg-neutral-950 p-4 text-2xl leading-relaxed">
         {story.paragraphs.map((para, i) => (
           <p key={i} className="zh">
             {para.tokens.map((t, j) => (
@@ -137,11 +149,9 @@ function TokenSpan({ token, progress, isActive, onTap }: TokenSpanProps) {
     (token as CaptionToken & { kind?: "word" | "punct" }).kind === "punct";
   if (isPunct) return <span className="text-neutral-500">{token.text}</span>;
   const state = tokenStateFrom(token, progress, isActive);
-  if (!state.hasDict) {
-    // Out-of-vocabulary name or obscure word — render as plain
-    // prose so the line still flows.
-    return <span className="text-neutral-100">{token.text}</span>;
-  }
+  // Every non-punct token is tappable, even if the resulting popup
+  // can only say "No dictionary entry." Keeps the tap-target model
+  // consistent across the paragraph.
   return (
     <button
       type="button"

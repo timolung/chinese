@@ -29,5 +29,6 @@ export type Story = StoryIndexEntry & {
     resolvedCedict: number;
     unresolved: number;
   };
+  title_tokens?: CaptionToken[];
   paragraphs: StoryParagraph[];
 };

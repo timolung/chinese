@@ -14,9 +14,11 @@ import {
   predictedAnchor,
   type ReviewMode,
 } from "../review/queries.ts";
-import { isDue, isUnseen } from "../review/sm2.ts";
+import { isUnseen } from "../review/sm2.ts";
 import { endOfLocalDay } from "../review/time.ts";
 import { useSession } from "../review/session.ts";
+import { limitFor, useSessionSize } from "../review/sessionSize.ts";
+import { SessionSizePicker } from "../review/SessionSizePicker.tsx";
 import sectionsJson from "../../data/sections.json";
 
 type SectionsDoc = { sections: string[] };
@@ -31,14 +33,6 @@ export function Review() {
     () => countDue(vocab, progress, endOfLocalDay()),
     [vocab, progress],
   );
-  const starredDueCount = useMemo(() => {
-    const clock = endOfLocalDay();
-    return vocab.filter((v) => {
-      const p = progress[v.id];
-      if (!p?.starred) return false;
-      return isDue(p, clock);
-    }).length;
-  }, [vocab, progress]);
   const newCount = useMemo(
     () => vocab.filter((v) => isUnseen(progress[v.id])).length,
     [vocab, progress],
@@ -60,6 +54,15 @@ export function Review() {
     () => countStarred(vocab, progress),
     [vocab, progress],
   );
+  const learningTotal = useMemo(
+    () =>
+      vocab.filter((v) => progress[v.id]?.status === "learning").length,
+    [vocab, progress],
+  );
+
+  // Shared practice-mode session size (the picker writes this).
+  const { size: practiceSize } = useSessionSize();
+  const practiceLimitN = limitFor(practiceSize);
   const learnedByHsk = useMemo(
     () => ({
       1: countLearned(vocab, progress, { hsk_level: 1 }),
@@ -96,13 +99,18 @@ export function Review() {
   );
 
   function go(mode: ReviewMode) {
-    // Due and starred-due queues respect the "today" semantic;
-    // other modes leave the default clock (new Date()) alone.
-    const clock =
-      mode.kind === "due" || mode.kind === "starred"
-        ? endOfLocalDay()
-        : new Date();
-    const queue = buildQueue(vocab, progress, mode, clock);
+    // Due queue respects the "today" semantic; other modes leave the
+    // default clock (new Date()) alone.
+    const clock = mode.kind === "due" ? endOfLocalDay() : new Date();
+    // Practice modes share one session-size setting; SM-2 modes leave
+    // buildQueue defaults alone.
+    const opts =
+      mode.kind === "learned" ||
+      mode.kind === "starred-all" ||
+      mode.kind === "learning"
+        ? { limit: practiceLimitN }
+        : {};
+    const queue = buildQueue(vocab, progress, mode, clock, opts);
     if (queue.length === 0) return;
     start(queue, mode);
     navigate("/review/session");
@@ -144,25 +152,18 @@ export function Review() {
           disabled={anchor === null}
           onClick={() => go({ kind: "new", limit: 10 })}
         />
-        <ModeCard
-          title="Starred (due)"
-          hint={
-            starredDueCount > 0
-              ? `${starredDueCount} starred cards due`
-              : "No starred cards due"
-          }
-          disabled={starredDueCount === 0}
-          onClick={() => go({ kind: "starred" })}
-        />
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-medium uppercase tracking-wide text-neutral-500">
-          Practice
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-sm font-medium uppercase tracking-wide text-neutral-500">
+            Practice
+          </h2>
+          <SessionSizePicker />
+        </div>
         <p className="text-xs text-neutral-500">
-          Drill without disturbing the SM-2 schedule. Shuffled, capped at
-          20. Only <em>Again</em> demotes a card.
+          Drill without disturbing the SM-2 schedule. Shuffled, capped
+          by the session size above. Only <em>Again</em> demotes.
         </p>
         <div className="grid gap-3 sm:grid-cols-2">
           <ModeCard
@@ -184,6 +185,16 @@ export function Review() {
             }
             disabled={starredTotal === 0}
             onClick={() => go({ kind: "starred-all" })}
+          />
+          <ModeCard
+            title="Review all learning"
+            hint={
+              learningTotal > 0
+                ? `${learningTotal} learning cards`
+                : "No learning cards yet"
+            }
+            disabled={learningTotal === 0}
+            onClick={() => go({ kind: "learning" })}
           />
         </div>
         <div className="flex flex-wrap gap-2">

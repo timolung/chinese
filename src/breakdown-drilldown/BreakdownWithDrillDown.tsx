@@ -1,4 +1,4 @@
-// BreakdownPanel + press-and-hold drill-down + first-session hint.
+// BreakdownPanel + tap-to-toggle drill-down + first-session hint.
 // Drop-in replacement wherever a word's breakdown is shown and the
 // word may have multiple characters (WordPopup, WordDetail,
 // ReviewSession). Single-character words render as a plain
@@ -8,12 +8,11 @@ import { useMemo, useState } from "react";
 import type { Breakdown } from "../data/types.ts";
 import { BreakdownPanel } from "../ui/BreakdownPanel.tsx";
 import { useCharBreakdown } from "./useCharBreakdown.ts";
-import { HoldToDrillDown } from "./HoldToDrillDown.tsx";
 import { CharBreakdownPopup } from "./CharBreakdownPopup.tsx";
 import { useHintSeen } from "./hintSeen.ts";
 
 const DRILLDOWN_TARGET_CLASS =
-  "cursor-help underline decoration-dotted decoration-neutral-500 underline-offset-[6px]";
+  "cursor-pointer underline decoration-dotted decoration-neutral-500 underline-offset-[6px] touch-manipulation";
 
 type Props = {
   word: string;
@@ -23,7 +22,7 @@ type Props = {
 export function BreakdownWithDrillDown({ word, breakdown }: Props) {
   const { lookup } = useCharBreakdown();
   const { seen: hintSeen, markSeen } = useHintSeen();
-  const [heldGlyph, setHeldGlyph] = useState<string | null>(null);
+  const [activeGlyph, setActiveGlyph] = useState<string | null>(null);
 
   const isMultiChar = word.length > 1;
 
@@ -40,32 +39,47 @@ export function BreakdownWithDrillDown({ word, breakdown }: Props) {
     ? (glyph: string) => {
         if (!availableGlyphs.has(glyph)) return null;
         return (
-          <HoldToDrillDown
-            className={DRILLDOWN_TARGET_CLASS}
-            onHoldStart={() => {
-              setHeldGlyph(glyph);
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setActiveGlyph((prev) => (prev === glyph ? null : glyph));
               if (!hintSeen) markSeen();
             }}
-            onHoldEnd={() => setHeldGlyph(null)}
+            className={DRILLDOWN_TARGET_CLASS}
           >
             <span className="zh text-2xl">{glyph}</span>
-          </HoldToDrillDown>
+          </button>
         );
       }
     : undefined;
 
   const showHint = !hintSeen && isMultiChar && availableGlyphs.size > 0;
+  const close = () => setActiveGlyph(null);
 
   return (
     <>
       <BreakdownPanel breakdown={breakdown} renderDrillDown={renderDrillDown} />
       {showHint ? (
         <p className="text-center text-xs text-neutral-500">
-          Hold a character for its own breakdown.
+          Tap a character for its own breakdown.
         </p>
       ) : null}
-      {heldGlyph ? (
-        <CharBreakdownPopup glyph={heldGlyph} lookup={lookup(heldGlyph)} />
+      {activeGlyph ? (
+        <>
+          <div
+            onClick={(e) => {
+              e.stopPropagation();
+              close();
+            }}
+            className="fixed inset-0 z-[55] bg-black/40"
+          />
+          <CharBreakdownPopup
+            glyph={activeGlyph}
+            lookup={lookup(activeGlyph)}
+            onClose={close}
+          />
+        </>
       ) : null}
     </>
   );

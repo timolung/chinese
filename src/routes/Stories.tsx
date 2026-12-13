@@ -1,4 +1,7 @@
 // Stories gallery. Filter by HSK level and section; grouped by book.
+// Filter state lives in sessionStorage so the back button from a
+// story reader restores the previous view, without relying on router
+// history semantics (HashRouter + useSearchParams has edge cases).
 
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -12,10 +15,49 @@ const index = storiesIndex as StoryIndexEntry[];
 
 type HskFilter = "all" | 1 | 2 | 3;
 
+const HSK_KEY = "stories.filter.hsk.v1";
+const SECTION_KEY = "stories.filter.section.v1";
+
+function readHsk(): HskFilter {
+  try {
+    const v = sessionStorage.getItem(HSK_KEY);
+    if (v === "1" || v === "2" || v === "3") return Number(v) as 1 | 2 | 3;
+  } catch {
+    /* ignore */
+  }
+  return "all";
+}
+
+function readSection(): string {
+  try {
+    return sessionStorage.getItem(SECTION_KEY) ?? "all";
+  } catch {
+    return "all";
+  }
+}
+
+function persist(key: string, value: string) {
+  try {
+    if (value === "all") sessionStorage.removeItem(key);
+    else sessionStorage.setItem(key, value);
+  } catch {
+    /* ignore */
+  }
+}
+
 export function Stories() {
   const { has: isRead } = useStoriesRead();
-  const [hsk, setHsk] = useState<HskFilter>("all");
-  const [section, setSection] = useState<string>("all");
+  const [hsk, setHskState] = useState<HskFilter>(readHsk);
+  const [section, setSectionState] = useState<string>(readSection);
+
+  const setHsk = (v: HskFilter) => {
+    setHskState(v);
+    persist(HSK_KEY, String(v));
+  };
+  const setSection = (v: string) => {
+    setSectionState(v);
+    persist(SECTION_KEY, v);
+  };
 
   const sections = useMemo(() => {
     const s = new Set<string>();
