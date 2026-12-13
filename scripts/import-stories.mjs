@@ -170,6 +170,10 @@ function processMarkdownFile({
     const coverage = summarizeCoverage(allTokens);
     const section = inferSection(allTokens, sectionById);
     const id = slugId(bookId, hskLevel, i + 1);
+    // Tokenize the Chinese title so the reader can expose per-word
+    // tap-to-define on the h1. Reuses the prose tokenizer so vocab +
+    // CEDICT resolution behaves identically.
+    const title_tokens = tokenizeChinese(zh);
     // vocab_freq: how many times each in-HSK vocab id appears.
     // Powers runtime known-% coverage without loading the full story.
     const vocab_freq = {};
@@ -185,6 +189,7 @@ function processMarkdownFile({
     stories.push({
       id,
       title_zh: zh,
+      title_tokens,
       title_en: en,
       book_id: bookId,
       book_title_zh: bookMeta.title_zh,
