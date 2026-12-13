@@ -170,6 +170,18 @@ function processMarkdownFile({
     const coverage = summarizeCoverage(allTokens);
     const section = inferSection(allTokens, sectionById);
     const id = slugId(bookId, hskLevel, i + 1);
+    // vocab_freq: how many times each in-HSK vocab id appears.
+    // Powers runtime known-% coverage without loading the full story.
+    const vocab_freq = {};
+    for (const t of allTokens) {
+      if (t.kind !== "word") continue;
+      if (!t.vocab_id) continue;
+      vocab_freq[t.vocab_id] = (vocab_freq[t.vocab_id] ?? 0) + 1;
+    }
+    const coverage_denom = {
+      totalTokens: coverage.totalTokens,
+      resolvedCedict: coverage.resolvedCedict,
+    };
     stories.push({
       id,
       title_zh: zh,
@@ -184,6 +196,8 @@ function processMarkdownFile({
       word_count: words.length,
       out_of_level_pct:
         words.length > 0 ? Number((outOfLevel / words.length).toFixed(4)) : 0,
+      vocab_freq,
+      coverage_denom,
       coverage,
       paragraphs: paraTokens.map((tokens) => ({ tokens })),
     });
