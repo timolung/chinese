@@ -39,7 +39,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg cmake build-essential
           # Nightly: anti-bot bypasses land here weeks before stable.
-          sudo pip install -U --pre "yt-dlp[default]"
+          # --ignore-installed sidesteps PEP 668: Ubuntu's certifi is
+          # dpkg-managed and pip can't uninstall it to upgrade.
+          sudo pip install -U --pre --break-system-packages --ignore-installed "yt-dlp[default]"
           yt-dlp --version
           ffmpeg -version | head -1
 
