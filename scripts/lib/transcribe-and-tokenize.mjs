@@ -63,11 +63,22 @@ export function parseYoutubeId(url) {
   return m ? m[1] : null;
 }
 
+// Shared anti-bot args for every yt-dlp call. These player clients bypass
+// the current po_token requirement that blocks datacenter IPs. yt-dlp
+// cycles through them and uses the first one that returns usable data.
+// If/when YouTube closes this hole, swap the list for the next workaround
+// (nightly yt-dlp release notes usually name the new client of the day).
+export const YT_DLP_EXTRACTOR_ARGS = [
+  "--extractor-args",
+  "youtube:player_client=mweb,ios,tv_simply,web_safari,tv",
+];
+
 export function fetchMetadata(url) {
-  const infoJson = execFileSync("yt-dlp", ["-J", "--no-warnings", url], {
-    encoding: "utf8",
-    maxBuffer: 50 * 1024 * 1024,
-  });
+  const infoJson = execFileSync(
+    "yt-dlp",
+    ["-J", "--no-warnings", ...YT_DLP_EXTRACTOR_ARGS, url],
+    { encoding: "utf8", maxBuffer: 50 * 1024 * 1024 },
+  );
   const info = JSON.parse(infoJson);
   return {
     youtubeId: info.id,
@@ -78,6 +89,12 @@ export function fetchMetadata(url) {
     subtitles: info.subtitles ?? {},
     automaticCaptions: info.automatic_captions ?? {},
   };
+}
+
+// Convenience wrapper so callers outside this file can keep their arg
+// ordering stable when extractor args change.
+export function ytDlpArgs(...rest) {
+  return [...YT_DLP_EXTRACTOR_ARGS, ...rest];
 }
 
 // Pick the best zh* subtitle track from a fetchMetadata() result.
@@ -115,6 +132,7 @@ function downloadAudio(url, youtubeId) {
       `${audioBase}.%(ext)s`,
       "--quiet",
       "--no-warnings",
+      ...YT_DLP_EXTRACTOR_ARGS,
       url,
     ],
     { stdio: ["ignore", "inherit", "inherit"] },

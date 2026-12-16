@@ -11,6 +11,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, unlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { YT_DLP_EXTRACTOR_ARGS } from "./transcribe-and-tokenize.mjs";
 
 // HH:MM:SS.mmm or MM:SS.mmm → milliseconds
 function tsToMs(ts) {
@@ -77,6 +78,7 @@ export function fetchVttSegments(url, youtubeId, pick) {
     "vtt",
     "-o",
     `${base}.%(ext)s`,
+    ...YT_DLP_EXTRACTOR_ARGS,
     url,
   ];
   execFileSync("yt-dlp", args, { stdio: ["ignore", "inherit", "inherit"] });

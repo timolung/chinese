@@ -38,7 +38,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg cmake build-essential
-          sudo pip install -U yt-dlp
+          # Nightly: anti-bot bypasses land here weeks before stable.
+          sudo pip install -U --pre "yt-dlp[default]"
           yt-dlp --version
           ffmpeg -version | head -1
 

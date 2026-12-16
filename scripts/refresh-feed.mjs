@@ -33,6 +33,7 @@ import {
   summarizeCoverage,
   writeCaptions,
   deleteCaptions,
+  YT_DLP_EXTRACTOR_ARGS,
 } from "./lib/transcribe-and-tokenize.mjs";
 import {
   ensureChannelIds,
@@ -153,6 +154,7 @@ function downloadAudio(url, youtubeId) {
       `${audioBase}.%(ext)s`,
       "--quiet",
       "--no-warnings",
+      ...YT_DLP_EXTRACTOR_ARGS,
       url,
     ],
     { stdio: ["ignore", "inherit", "inherit"] },
