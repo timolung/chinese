@@ -10,13 +10,14 @@
 // need to re-run an import pipeline over every story file.
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Navigate, useParams, Link } from "react-router-dom";
+import { Navigate, useNavigate, useParams, Link } from "react-router-dom";
 import { useProgress } from "../data/useProgress.ts";
 import { useVocab } from "../data/useVocab.ts";
 import type { CaptionToken } from "../video/types.ts";
 import { WordPopup } from "../video/WordPopup.tsx";
 import type { Story } from "../stories/types.ts";
 import { useStoriesRead } from "../stories/useStoriesRead.ts";
+import { ReadToggleButton } from "../stories/ReadToggleButton.tsx";
 import { useCedict } from "../stories/useCedict.ts";
 import { getMaxKeyLen } from "../stories/cedictStore.ts";
 import { segment, type RawToken } from "../stories/segmenter.ts";
@@ -49,6 +50,7 @@ function rawParagraphs(story: Story): string[] {
 
 export function StoryReader() {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const { data: progress } = useProgress();
   const vocab = useVocab();
   const { has, markRead, markUnread } = useStoriesRead();
@@ -56,6 +58,7 @@ export function StoryReader() {
   const [story, setStory] = useState<Story | null>(null);
   const [notFound, setNotFound] = useState(false);
   const [pressedToken, setPressedToken] = useState<CaptionToken | null>(null);
+  const isRead = id ? has(id) : false;
 
   useEffect(() => {
     if (!id) return;
@@ -68,12 +71,11 @@ export function StoryReader() {
     loader().then((mod) => {
       if (cancelled) return;
       setStory(mod.default);
-      markRead(id);
     });
     return () => {
       cancelled = true;
     };
-  }, [id, markRead]);
+  }, [id]);
 
   // Vocab headword → entry lookup. Built once per vocab update so
   // paragraph-token rendering is O(1) per token.
@@ -147,28 +149,31 @@ export function StoryReader() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-baseline justify-between gap-3">
+      <div className="flex items-center justify-between gap-3">
         <Link
           to="/stories"
           className="text-sm text-text-muted transition-colors hover:text-accent"
         >
           ← Stories
         </Link>
-        <div className="flex items-baseline gap-3 text-xs text-text-dim">
-          {id && has(id) ? (
-            <button
-              onClick={() => markUnread(id)}
-              className="text-text-muted underline decoration-dotted underline-offset-2 transition-colors hover:text-accent"
-            >
-              Mark unread
-            </button>
-          ) : null}
-          <span>
-            HSK {story.hsk_level} · {story.word_count} words
-            {!cedictReady ? " · loading dictionary…" : ""}
-          </span>
-        </div>
+        <span className="text-xs text-text-dim">
+          HSK {story.hsk_level} · {story.word_count} words
+          {!cedictReady ? " · loading dictionary…" : ""}
+        </span>
       </div>
+
+      <ReadToggleButton
+        read={isRead}
+        onMarkRead={() => {
+          if (!id) return;
+          markRead(id);
+          navigate("/stories");
+        }}
+        onMarkUnread={() => {
+          if (!id) return;
+          markUnread(id);
+        }}
+      />
 
       <header className="space-y-1">
         <h1 className="zh text-3xl font-medium">

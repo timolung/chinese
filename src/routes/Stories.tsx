@@ -22,6 +22,7 @@ const index = storiesIndex as StoryIndexEntry[];
 type HskLevel = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 type HskFilter = "all" | HskLevel;
 type ReadFilter = "all" | "unread" | "read";
+type ReadSort = "recent" | "book";
 
 const HSK_LEVELS: HskLevel[] = [1, 2, 3, 4, 5, 6, 7];
 
@@ -32,6 +33,7 @@ function hskLabel(lvl: HskLevel): string {
 const HSK_KEY = "stories.filter.hsk.v1";
 const SECTION_KEY = "stories.filter.section.v1";
 const READ_KEY = "stories.filter.read.v1";
+const READ_SORT_KEY = "stories.filter.readSort.v1";
 
 function readHsk(): HskFilter {
   try {
@@ -62,6 +64,16 @@ function readReadFilter(): ReadFilter {
   return "unread";
 }
 
+function readReadSort(): ReadSort {
+  try {
+    const v = sessionStorage.getItem(READ_SORT_KEY);
+    if (v === "book") return "book";
+  } catch {
+    /* ignore */
+  }
+  return "recent";
+}
+
 function persist(key: string, value: string) {
   try {
     if (value === "all") sessionStorage.removeItem(key);
@@ -82,12 +94,23 @@ function persistReadFilter(v: ReadFilter) {
   }
 }
 
+function persistReadSort(v: ReadSort) {
+  try {
+    if (v === "recent") sessionStorage.removeItem(READ_SORT_KEY);
+    else sessionStorage.setItem(READ_SORT_KEY, v);
+  } catch {
+    /* ignore */
+  }
+}
+
 export function Stories() {
   const { read, has: isRead } = useStoriesRead();
+  const readTimestamp = (id: string): number => read.get(id) ?? 0;
   const [hsk, setHskState] = useState<HskFilter>(readHsk);
   const [section, setSectionState] = useState<string>(readSection);
   const [readFilter, setReadFilterState] =
     useState<ReadFilter>(readReadFilter);
+  const [readSort, setReadSortState] = useState<ReadSort>(readReadSort);
 
   const setHsk = (v: HskFilter) => {
     setHskState(v);
@@ -100,6 +123,10 @@ export function Stories() {
   const setReadFilter = (v: ReadFilter) => {
     setReadFilterState(v);
     persistReadFilter(v);
+  };
+  const setReadSort = (v: ReadSort) => {
+    setReadSortState(v);
+    persistReadSort(v);
   };
 
   const sections = useMemo(() => {
@@ -165,6 +192,17 @@ export function Stories() {
     );
   }, [filtered]);
 
+  // Read-only view is sorted by most-recently-read (newest first),
+  // flat — ignoring book grouping — so the "what did I just read"
+  // thread is obvious.
+  const recentlyRead = useMemo(() => {
+    if (readFilter !== "read" || readSort !== "recent") return [];
+    return [...filtered].sort(
+      (a, b) => readTimestamp(b.id) - readTimestamp(a.id),
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filtered, readFilter, readSort, read.size]);
+
   return (
     <div className="space-y-5">
       <div>
@@ -219,6 +257,25 @@ export function Stories() {
             ))}
           </select>
         </div>
+        {readFilter === "read" ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] uppercase tracking-wide text-text-dim">
+              Sort
+            </span>
+            <Chip
+              active={readSort === "recent"}
+              onClick={() => setReadSort("recent")}
+              label="Recently read"
+              size="sm"
+            />
+            <Chip
+              active={readSort === "book"}
+              onClick={() => setReadSort("book")}
+              label="By book"
+              size="sm"
+            />
+          </div>
+        ) : null}
         <details className="rounded-md border border-border bg-surface">
           <summary className="cursor-pointer select-none px-3 py-2 text-xs text-text-muted transition-colors hover:text-accent">
             Section filter {section !== "all" ? `· ${section}` : ""}
@@ -243,12 +300,32 @@ export function Stories() {
         </details>
       </div>
 
-      {byBook.length === 0 ? (
+      {filtered.length === 0 ? (
         <div className="rounded-lg border border-dashed border-border bg-surface p-6 text-sm text-text-muted">
           {readFilter === "read"
             ? "No read stories match this filter yet."
             : "No unread stories match this filter."}
         </div>
+      ) : readFilter === "read" && readSort === "recent" ? (
+        <section className="space-y-2">
+          <header className="flex items-baseline justify-between gap-3">
+            <h2 className="truncate font-display text-base font-medium text-text">
+              Recently read
+            </h2>
+            <span className="shrink-0 text-xs text-text-dim">
+              {recentlyRead.length} stories
+            </span>
+          </header>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {recentlyRead.map((e) => (
+              <li key={e.id}>
+                <StoryCardMenu storyId={e.id} read={isRead(e.id)}>
+                  <StoryCard entry={e} read={isRead(e.id)} />
+                </StoryCardMenu>
+              </li>
+            ))}
+          </ul>
+        </section>
       ) : (
         byBook.map(([bookId, list]) => (
           <section key={bookId} className="space-y-2">

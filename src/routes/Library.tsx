@@ -261,6 +261,7 @@ export function Library() {
                 <div className="flex items-baseline justify-between gap-2">
                   <Link
                     to={`/word/${v.id}`}
+                    state={{ fromLibrarySearch: sp.toString() }}
                     className="flex min-w-0 flex-1 items-baseline gap-2"
                   >
                     <span className="zh text-2xl text-text">{v.simplified}</span>
@@ -440,7 +441,7 @@ function HigherLevelSelect({
           : "border-border bg-surface text-text-muted hover:border-accent-border")
       }
     >
-      <option value="none">HSK 4–7+</option>
+      <option value="none">No HSK 4-7+</option>
       {HIGHER_LEVELS.map((n) => (
         <option key={n} value={String(n)}>
           {hskLabel(n)} · {counts[n]}

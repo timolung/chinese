@@ -159,7 +159,7 @@ function RatingRow({ onRate }: { onRate: (r: Rating) => void }) {
       rating: "good",
       label: "Good",
       hint: "next",
-      style: "border-accent-border bg-accent-bg text-accent-fg hover:border-accent",
+      style: "border-[var(--accent)]/50 bg-[var(--accent)]/15 text-[var(--accent)] hover:bg-[var(--accent)]/25",
     },
     {
       rating: "easy",
