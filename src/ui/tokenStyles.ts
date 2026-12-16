@@ -26,26 +26,27 @@ export type TokenState = {
 };
 
 export function tokenClass(state: TokenState): string {
-  const base = "rounded px-0.5 transition";
+  const base = "rounded-sm px-0.5 transition-colors duration-150";
   if (state.isActive) {
-    return `${base} bg-sky-900/70 text-sky-100`;
+    return `${base} bg-accent-bg text-accent-fg`;
   }
   const known = state.status === "learned";
   if (known) {
     // Nothing to signal — read it like normal text.
-    return `${base} text-neutral-100 hover:bg-neutral-800`;
+    return `${base} text-text hover:bg-surface-raised`;
   }
   if (state.inHsk) {
-    // In the HSK goal, not yet learned. Primary tap target.
-    return `${base} bg-amber-500/15 text-neutral-100 hover:bg-amber-500/25`;
+    // In the HSK goal, not yet learned. Primary tap target — warm
+    // sand highlight so the eye lands on learnable words.
+    return `${base} bg-[var(--highlight)]/15 text-text hover:bg-[var(--highlight)]/25`;
   }
   if (state.hasDict) {
     // Out of HSK but a CEDICT lookup is available. Tappable, but
     // not part of the learning goal — read it like normal prose.
-    return `${base} text-neutral-100 hover:bg-neutral-800`;
+    return `${base} text-text hover:bg-surface-raised`;
   }
   // No dictionary at all; render as plain prose.
-  return `${base} text-neutral-100`;
+  return `${base} text-text`;
 }
 
 export function tokenStateFrom(

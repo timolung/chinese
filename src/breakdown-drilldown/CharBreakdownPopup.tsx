@@ -19,31 +19,29 @@ export function CharBreakdownPopup({ glyph, lookup, onClose }: Props) {
           e.stopPropagation();
           onClose?.();
         }}
-        className="pointer-events-auto w-full max-w-sm cursor-pointer space-y-3 rounded-xl border border-neutral-600 bg-neutral-950/95 p-4 shadow-2xl backdrop-blur"
+        className="pointer-events-auto w-full max-w-sm cursor-pointer space-y-3 rounded-lg border border-accent-border bg-surface/95 p-4 shadow-md backdrop-blur"
       >
         <div>
-          <div className="zh text-4xl">{glyph}</div>
+          <div className="zh text-4xl text-text">{glyph}</div>
           {lookup ? (
             <>
-              <div className="mt-1 text-sm text-neutral-300">
+              <div className="mt-1 font-display text-sm text-text-muted">
                 {lookup.pinyin}
               </div>
               {lookup.gloss ? (
-                <div className="mt-0.5 text-xs text-neutral-400">
+                <div className="mt-0.5 text-xs text-text-dim">
                   {lookup.gloss}
                 </div>
               ) : null}
             </>
           ) : (
-            <div className="mt-1 text-xs text-neutral-500">
-              Not in vocab
-            </div>
+            <div className="mt-1 text-xs text-text-dim">Not in vocab</div>
           )}
         </div>
         {lookup?.breakdown ? (
           <BreakdownPanel breakdown={lookup.breakdown} />
         ) : (
-          <div className="rounded-lg border border-neutral-800 bg-neutral-900 p-3 text-xs text-neutral-500">
+          <div className="rounded-md border border-border bg-surface-raised p-3 text-xs text-text-dim">
             (no breakdown)
           </div>
         )}

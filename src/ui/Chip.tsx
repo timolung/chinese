@@ -11,8 +11,8 @@ export function Chip({ label, active, onClick, size = "md" }: Props) {
   const sz =
     size === "sm" ? "px-2.5 py-0.5 text-xs" : "px-3 py-1 text-sm";
   const state = active
-    ? "border-neutral-200 bg-neutral-100 text-neutral-900"
-    : "border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-neutral-700";
+    ? "border-accent bg-accent-bg text-accent-fg"
+    : "border-border bg-surface text-text-muted hover:border-accent-border hover:text-accent";
   return (
     <button onClick={onClick} className={`${base} ${sz} ${state}`}>
       {label}

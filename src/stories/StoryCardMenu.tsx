@@ -30,7 +30,7 @@ export function StoryCardMenu({ storyId, read, children }: Props) {
           e.stopPropagation();
           setOpen((v) => !v);
         }}
-        className="absolute right-1.5 top-1.5 z-10 rounded px-1.5 py-0.5 text-sm text-neutral-400 hover:bg-neutral-800 hover:text-neutral-100"
+        className="absolute right-1.5 top-1.5 z-10 rounded-sm px-1.5 py-0.5 text-sm text-text-muted transition-colors hover:bg-surface-raised hover:text-accent"
       >
         ⋯
       </button>
@@ -44,7 +44,7 @@ export function StoryCardMenu({ storyId, read, children }: Props) {
             }}
             className="fixed inset-0 z-40"
           />
-          <div className="absolute right-1.5 top-8 z-50 overflow-hidden rounded-md border border-neutral-700 bg-neutral-950 text-sm shadow-xl">
+          <div className="absolute right-1.5 top-8 z-50 overflow-hidden rounded-md border border-border bg-surface text-sm shadow-md">
             <button
               type="button"
               onClick={(e) => {
@@ -53,7 +53,7 @@ export function StoryCardMenu({ storyId, read, children }: Props) {
                 markUnread(storyId);
                 setOpen(false);
               }}
-              className="block whitespace-nowrap px-3 py-2 text-left text-neutral-200 hover:bg-neutral-800"
+              className="block whitespace-nowrap px-3 py-2 text-left text-text transition-colors hover:bg-surface-raised hover:text-accent"
             >
               Mark unread
             </button>

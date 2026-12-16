@@ -57,7 +57,7 @@ export function StoryReader() {
   if (notFound) return <Navigate to="/stories" replace />;
   if (!story) {
     return (
-      <div className="flex min-h-[40vh] items-center justify-center text-sm text-neutral-500">
+      <div className="flex min-h-[40vh] items-center justify-center text-sm text-text-dim">
         Loading story…
       </div>
     );
@@ -66,14 +66,17 @@ export function StoryReader() {
   return (
     <div className="space-y-4">
       <div className="flex items-baseline justify-between gap-3">
-        <Link to="/stories" className="text-sm text-neutral-400 hover:text-neutral-200">
+        <Link
+          to="/stories"
+          className="text-sm text-text-muted transition-colors hover:text-accent"
+        >
           ← Stories
         </Link>
-        <div className="flex items-baseline gap-3 text-xs text-neutral-500">
+        <div className="flex items-baseline gap-3 text-xs text-text-dim">
           {id && has(id) ? (
             <button
               onClick={() => markUnread(id)}
-              className="text-neutral-400 underline decoration-dotted underline-offset-2 hover:text-neutral-200"
+              className="text-text-muted underline decoration-dotted underline-offset-2 transition-colors hover:text-accent"
             >
               Mark unread
             </button>
@@ -85,7 +88,7 @@ export function StoryReader() {
       </div>
 
       <header className="space-y-1">
-        <h1 className="zh text-2xl font-semibold">
+        <h1 className="zh text-3xl font-medium">
           {story.title_tokens && story.title_tokens.length > 0
             ? story.title_tokens.map((t, j) => (
                 <TokenSpan
@@ -99,15 +102,17 @@ export function StoryReader() {
             : story.title_zh}
         </h1>
         {story.title_en ? (
-          <p className="text-sm text-neutral-400">{story.title_en}</p>
+          <p className="font-display text-sm italic text-text-muted">
+            {story.title_en}
+          </p>
         ) : null}
-        <p className="text-xs text-neutral-500">
+        <p className="text-xs text-text-dim">
           From {story.book_title_zh}
           {story.book_title_en ? ` · ${story.book_title_en}` : ""}
         </p>
       </header>
 
-      <article className="space-y-4 rounded-lg border border-neutral-800 bg-neutral-950 p-4 text-2xl leading-relaxed">
+      <article className="space-y-4 rounded-lg border border-border bg-surface p-5 text-2xl leading-relaxed text-text">
         {story.paragraphs.map((para, i) => (
           <p key={i} className="zh">
             {para.tokens.map((t, j) => (
@@ -147,7 +152,7 @@ function TokenSpan({ token, progress, isActive, onTap }: TokenSpanProps) {
   // Punctuation still renders; just not interactive.
   const isPunct =
     (token as CaptionToken & { kind?: "word" | "punct" }).kind === "punct";
-  if (isPunct) return <span className="text-neutral-500">{token.text}</span>;
+  if (isPunct) return <span className="text-text-dim">{token.text}</span>;
   const state = tokenStateFrom(token, progress, isActive);
   // Every non-punct token is tappable, even if the resulting popup
   // can only say "No dictionary entry." Keeps the tap-target model

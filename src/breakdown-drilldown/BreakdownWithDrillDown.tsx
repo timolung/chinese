@@ -12,7 +12,7 @@ import { CharBreakdownPopup } from "./CharBreakdownPopup.tsx";
 import { useHintSeen } from "./hintSeen.ts";
 
 const DRILLDOWN_TARGET_CLASS =
-  "cursor-pointer underline decoration-dotted decoration-neutral-500 underline-offset-[6px] touch-manipulation";
+  "cursor-pointer underline decoration-dotted decoration-accent-border underline-offset-[6px] transition-colors hover:decoration-accent touch-manipulation";
 
 type Props = {
   word: string;
@@ -61,7 +61,7 @@ export function BreakdownWithDrillDown({ word, breakdown }: Props) {
     <>
       <BreakdownPanel breakdown={breakdown} renderDrillDown={renderDrillDown} />
       {showHint ? (
-        <p className="text-center text-xs text-neutral-500">
+        <p className="text-center text-xs text-text-dim">
           Tap a character for its own breakdown.
         </p>
       ) : null}

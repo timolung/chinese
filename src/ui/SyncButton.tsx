@@ -54,9 +54,9 @@ function viewFor(status: SyncStatus, now: number): View {
 }
 
 const toneClass = {
-  ok: "text-neutral-400 hover:text-neutral-200",
-  warn: "text-amber-400 hover:text-amber-300",
-  err: "text-red-400 hover:text-red-300",
+  ok: "text-text-muted hover:text-accent",
+  warn: "text-[var(--highlight)] hover:text-[var(--highlight)]",
+  err: "text-[var(--warn)] hover:text-[var(--warn)]",
 };
 
 export function SyncButton() {
@@ -82,7 +82,7 @@ export function SyncButton() {
       aria-label={title}
       disabled={status.syncing}
       className={
-        "whitespace-nowrap rounded px-2 py-1 text-xs transition disabled:opacity-60 " +
+        "whitespace-nowrap rounded-sm px-2 py-1 text-xs transition-colors duration-200 disabled:opacity-60 " +
         toneClass[tone]
       }
     >

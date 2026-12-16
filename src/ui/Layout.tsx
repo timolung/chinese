@@ -27,11 +27,11 @@ export function Layout() {
 
   return (
     <div className="mx-auto flex min-h-full max-w-3xl flex-col">
-      <header className="sticky top-0 z-40 flex h-[var(--header-h)] items-center justify-between gap-3 border-b border-neutral-800 bg-neutral-950/95 px-4 backdrop-blur">
+      <header className="sticky top-0 z-40 flex h-[var(--header-h)] items-center justify-between gap-3 border-b border-border bg-bg/95 px-4 backdrop-blur">
         <NavLink
           to="/"
           onClick={closeMenu}
-          className="flex items-center gap-2 text-lg font-semibold tracking-tight"
+          className="flex items-center gap-2 font-display text-lg font-medium tracking-tight text-text transition-colors duration-200 hover:text-accent"
         >
           <img src="./panda.svg" alt="" className="h-6 w-6" />
           HSK
@@ -39,7 +39,7 @@ export function Layout() {
 
         {/* Desktop nav */}
         <div className="hidden items-center gap-3 md:flex">
-          <nav className="flex gap-4 text-sm text-neutral-400">
+          <nav className="flex gap-4 text-sm text-text-muted">
             {navItems.map((item) => {
               if (item.children) {
                 return (
@@ -55,7 +55,8 @@ export function Layout() {
                   key={item.to}
                   to={item.to}
                   className={({ isActive }) =>
-                    isActive ? "text-neutral-100" : "hover:text-neutral-200"
+                    "transition-colors duration-200 " +
+                    (isActive ? "text-accent" : "hover:text-accent")
                   }
                 >
                   {item.label}
@@ -72,7 +73,7 @@ export function Layout() {
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((v) => !v)}
-          className="flex h-10 w-10 items-center justify-center rounded border border-neutral-800 text-neutral-200 transition-colors duration-200 hover:border-neutral-600 hover:text-white active:scale-95 md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-sm border border-border text-text transition-colors duration-200 hover:border-accent-border hover:text-accent active:scale-95 md:hidden"
         >
           <span className="relative block h-4 w-5">
             <span
@@ -100,7 +101,7 @@ export function Layout() {
         {menuOpen && (
           <div
             key={location.pathname}
-            className="absolute inset-x-0 top-full border-b border-neutral-800 bg-neutral-950 shadow-lg md:hidden"
+            className="absolute inset-x-0 top-full border-b border-border bg-surface shadow-md md:hidden"
           >
             <nav className="flex flex-col">
               {navItems.map((item) => {
@@ -120,17 +121,17 @@ export function Layout() {
                     to={item.to}
                     onClick={closeMenu}
                     className={({ isActive }) =>
-                      "border-t border-neutral-900 px-4 py-3 text-sm " +
+                      "border-t border-border px-4 py-3 text-sm transition-colors " +
                       (isActive
-                        ? "bg-neutral-900 text-neutral-100"
-                        : "text-neutral-300 hover:bg-neutral-900")
+                        ? "bg-surface-raised text-accent"
+                        : "text-text hover:bg-surface-raised hover:text-accent")
                     }
                   >
                     {item.label}
                   </NavLink>
                 );
               })}
-              <div className="border-t border-neutral-900 px-4 py-3">
+              <div className="border-t border-border px-4 py-3">
                 <SyncButton />
               </div>
             </nav>
@@ -238,7 +239,8 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
           to={item.to}
           onClick={onLabelClick}
           className={({ isActive }) =>
-            isActive ? "text-neutral-100" : "hover:text-neutral-200"
+            "transition-colors duration-200 " +
+            (isActive ? "text-accent" : "hover:text-accent")
           }
         >
           {item.label}
@@ -249,14 +251,14 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
           aria-haspopup="menu"
           aria-expanded={open}
           aria-label={`Open ${item.label} submenu`}
-          className="rounded p-0.5 text-neutral-400 hover:text-neutral-200"
+          className="rounded p-0.5 text-text-muted transition-colors duration-200 hover:text-accent"
         >
           <Chevron />
         </button>
         {open ? (
           <div
             role="menu"
-            className="absolute left-0 top-full z-50 mt-1 min-w-[8rem] overflow-hidden rounded border border-neutral-800 bg-neutral-950 shadow-lg"
+            className="absolute left-0 top-full z-50 mt-1 min-w-[8rem] overflow-hidden rounded-md border border-border bg-surface shadow-md"
           >
             {item.children.map((c) => (
               <button
@@ -267,7 +269,7 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
                   onNavigate?.();
                   navigate(c.to);
                 }}
-                className="block w-full px-3 py-2 text-left text-sm text-neutral-300 hover:bg-neutral-900"
+                className="block w-full px-3 py-2 text-left text-sm text-text transition-colors hover:bg-surface-raised hover:text-accent"
               >
                 {c.label}
               </button>
@@ -291,18 +293,18 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
       onPointerCancel={endHold}
       onContextMenu={(e) => e.preventDefault()}
       className={
-        "relative flex select-none items-stretch border-t border-neutral-900 text-sm " +
-        (isFeedActive ? "bg-neutral-900" : "")
+        "relative flex select-none items-stretch border-t border-border text-sm " +
+        (isFeedActive ? "bg-surface-raised" : "")
       }
     >
       <NavLink
         to={item.to}
         onClick={onLabelClick}
         className={({ isActive }) =>
-          "flex-1 px-4 py-3 " +
+          "flex-1 px-4 py-3 transition-colors " +
           (isActive
-            ? "text-neutral-100"
-            : "text-neutral-300 hover:bg-neutral-900")
+            ? "text-accent"
+            : "text-text hover:bg-surface-raised hover:text-accent")
         }
       >
         {item.label}
@@ -313,12 +315,12 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={`Open ${item.label} submenu`}
-        className="flex items-center px-4 text-neutral-400 hover:bg-neutral-900 hover:text-neutral-200"
+        className="flex items-center px-4 text-text-muted transition-colors hover:bg-surface-raised hover:text-accent"
       >
         <Chevron />
       </button>
       {open ? (
-        <div role="menu" className="absolute inset-x-0 top-full z-10 bg-neutral-900">
+        <div role="menu" className="absolute inset-x-0 top-full z-10 bg-surface">
           {item.children.map((c) => (
             <button
               key={c.to}
@@ -328,7 +330,7 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
                 onNavigate?.();
                 navigate(c.to);
               }}
-              className="block w-full border-t border-neutral-800 px-4 py-3 pl-10 text-left text-sm text-neutral-300 hover:bg-neutral-800"
+              className="block w-full border-t border-border px-4 py-3 pl-10 text-left text-sm text-text transition-colors hover:bg-surface-raised hover:text-accent"
             >
               {c.label}
             </button>

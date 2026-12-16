@@ -20,39 +20,39 @@ export function WordPopup({ token, onClose }: Props) {
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center p-3 sm:bottom-4">
       <div
         onClick={onClose}
-        className="pointer-events-auto w-full max-w-md cursor-pointer space-y-3 rounded-xl border border-neutral-700 bg-neutral-950/95 p-4 shadow-2xl backdrop-blur">
+        className="pointer-events-auto w-full max-w-md cursor-pointer space-y-3 rounded-lg border border-border bg-surface/95 p-4 shadow-md backdrop-blur">
         <div>
-          <div className="zh text-5xl">{token.text}</div>
+          <div className="zh text-5xl text-text">{token.text}</div>
           {v ? (
             <>
-              <div className="mt-1 text-base text-neutral-300">{v.pinyin}</div>
-              <div className="mt-0.5 text-xs text-neutral-500">
+              <div className="mt-1 font-display text-base text-text-muted">
+                {v.pinyin}
+              </div>
+              <div className="mt-0.5 text-xs text-text-dim">
                 HSK {v.hsk_level}
                 {v.section ? ` · ${v.section}` : ""}
               </div>
             </>
           ) : token.cedict ? (
             <>
-              <div className="mt-1 text-base text-neutral-300">
+              <div className="mt-1 font-display text-base text-text-muted">
                 {token.cedict.pinyin}
               </div>
-              <div className="mt-0.5 text-xs text-neutral-500">CEDICT</div>
+              <div className="mt-0.5 text-xs text-text-dim">CEDICT</div>
             </>
           ) : (
-            <div className="mt-1 text-xs text-neutral-500">
-              No dictionary entry
-            </div>
+            <div className="mt-1 text-xs text-text-dim">No dictionary entry</div>
           )}
         </div>
         {v && (
-          <ul className="list-disc space-y-0.5 pl-5 text-sm text-neutral-200">
+          <ul className="list-disc space-y-0.5 pl-5 text-sm text-text">
             {v.english.map((e, i) => (
               <li key={i}>{e}</li>
             ))}
           </ul>
         )}
         {!v && token.cedict && (
-          <ul className="list-disc space-y-0.5 pl-5 text-sm text-neutral-200">
+          <ul className="list-disc space-y-0.5 pl-5 text-sm text-text">
             {token.cedict.english.map((e, i) => (
               <li key={i}>{e}</li>
             ))}

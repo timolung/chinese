@@ -13,7 +13,7 @@ export function SessionSizePicker() {
   const { size, setSize } = useSessionSize();
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      <span className="mr-1 text-[11px] uppercase tracking-wide text-neutral-500">
+      <span className="mr-1 text-[11px] uppercase tracking-wide text-text-dim">
         Size
       </span>
       {OPTIONS.map((opt) => {
@@ -27,10 +27,10 @@ export function SessionSizePicker() {
               setSize(opt);
             }}
             className={
-              "rounded border px-2 py-0.5 text-[11px] transition " +
+              "rounded-sm border px-2 py-0.5 text-[11px] transition-colors duration-200 " +
               (active
-                ? "border-neutral-300 bg-neutral-100 text-neutral-900"
-                : "border-neutral-800 bg-neutral-900 text-neutral-200 hover:border-neutral-700")
+                ? "border-accent bg-accent-bg text-accent-fg"
+                : "border-border bg-surface text-text-muted hover:border-accent-border hover:text-accent")
             }
           >
             {label(opt)}

@@ -119,8 +119,10 @@ export function Review() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">Review</h1>
-        <p className="mt-1 text-sm text-neutral-400">
+        <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
+          Review
+        </h1>
+        <p className="mt-2 text-sm text-text-muted">
           Pick a queue. Scheduling is SM-2.
         </p>
       </div>
@@ -156,12 +158,12 @@ export function Review() {
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-sm font-medium uppercase tracking-wide text-neutral-500">
+          <h2 className="text-sm font-medium uppercase tracking-wide text-text-dim">
             Practice
           </h2>
           <SessionSizePicker />
         </div>
-        <p className="text-xs text-neutral-500">
+        <p className="text-xs text-text-dim">
           Drill without disturbing the SM-2 schedule. Shuffled, capped
           by the session size above. Only <em>Again</em> demotes.
         </p>
@@ -207,30 +209,30 @@ export function Review() {
                 onClick={() =>
                   go({ kind: "learned", scope: { hsk_level: lvl as 1 | 2 | 3 } })
                 }
-                className="rounded border border-neutral-800 bg-neutral-900 px-3 py-1.5 text-xs text-neutral-200 transition hover:border-neutral-700 disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-sm border border-border bg-surface px-3 py-1.5 text-xs text-text transition-colors duration-200 hover:border-accent-border hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
               >
                 HSK {lvl}
-                <span className="ml-1 text-neutral-500">· {n}</span>
+                <span className="ml-1 text-text-dim">· {n}</span>
               </button>
             );
           })}
         </div>
         {sectionsWithLearned.length > 0 ? (
-          <details className="rounded-lg border border-neutral-800 bg-neutral-950">
-            <summary className="cursor-pointer select-none px-3 py-2 text-xs text-neutral-400 hover:text-neutral-200">
+          <details className="rounded-md border border-border bg-surface">
+            <summary className="cursor-pointer select-none px-3 py-2 text-xs text-text-muted transition-colors hover:text-accent">
               Review learned by section ({sectionsWithLearned.length})
             </summary>
-            <ul className="divide-y divide-neutral-900 border-t border-neutral-900">
+            <ul className="divide-y divide-border border-t border-border">
               {sectionsWithLearned.map((s) => (
                 <li key={s}>
                   <button
                     onClick={() =>
                       go({ kind: "learned", scope: { section: s } })
                     }
-                    className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm transition hover:bg-neutral-900"
+                    className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm text-text transition-colors hover:bg-surface-raised hover:text-accent"
                   >
                     <span className="truncate">{s}</span>
-                    <span className="shrink-0 text-xs text-neutral-500">
+                    <span className="shrink-0 text-xs text-text-dim">
                       {learnedBySection[s]} learned
                     </span>
                   </button>
@@ -242,10 +244,10 @@ export function Review() {
       </section>
 
       <section>
-        <h2 className="mb-2 text-sm font-medium uppercase tracking-wide text-neutral-500">
+        <h2 className="mb-2 text-sm font-medium uppercase tracking-wide text-text-dim">
           By section
         </h2>
-        <ul className="divide-y divide-neutral-900 overflow-hidden rounded-lg border border-neutral-800">
+        <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface">
           {sortedSections.map((s) => {
             const c = sectionCounts[s];
             const actionable = c.due + c.unseen;
@@ -254,9 +256,11 @@ export function Review() {
                 <button
                   onClick={() => go({ kind: "section", section: s })}
                   disabled={actionable === 0}
-                  className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-neutral-900 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-surface-raised disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  <span className="truncate text-sm font-medium">{s}</span>
+                  <span className="truncate text-sm font-medium text-text">
+                    {s}
+                  </span>
                   <SectionCountsLine c={c} />
                 </button>
               </li>
@@ -283,10 +287,12 @@ function ModeCard({
     <button
       disabled={disabled}
       onClick={onClick}
-      className="rounded-lg border border-neutral-800 bg-neutral-900 p-5 text-left transition hover:border-neutral-700 disabled:cursor-not-allowed disabled:opacity-40"
+      className="group rounded-lg border border-border bg-surface p-5 text-left transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent-border hover:shadow-md active:translate-y-0 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:border-border disabled:hover:shadow-none"
     >
-      <div className="text-lg font-medium">{title}</div>
-      <div className="mt-1 text-sm text-neutral-400">{hint}</div>
+      <div className="font-display text-lg font-medium text-text transition-colors group-enabled:group-hover:text-accent">
+        {title}
+      </div>
+      <div className="mt-1 text-sm text-text-muted">{hint}</div>
     </button>
   );
 }
@@ -305,21 +311,21 @@ function SectionCountsLine({
   return (
     <span className="flex shrink-0 items-center gap-1.5 text-xs">
       {c.due > 0 ? (
-        <span className="rounded bg-emerald-900/50 px-1.5 py-0.5 text-emerald-200">
+        <span className="rounded-sm border border-accent-border bg-accent-bg px-1.5 py-0.5 text-sage-200">
           {c.due} due
         </span>
       ) : null}
       {c.unseen > 0 ? (
-        <span className="rounded bg-neutral-800 px-1.5 py-0.5 text-neutral-300">
+        <span className="rounded-sm bg-surface-raised px-1.5 py-0.5 text-text">
           {c.unseen} new
         </span>
       ) : null}
       {c.learned > 0 && c.due === 0 && c.unseen === 0 ? (
-        <span className="rounded bg-neutral-800/50 px-1.5 py-0.5 text-neutral-500">
+        <span className="rounded-sm bg-surface-raised/60 px-1.5 py-0.5 text-text-dim">
           {c.learned} learned
         </span>
       ) : null}
-      <span className="text-neutral-500">/ {c.total}</span>
+      <span className="text-text-dim">/ {c.total}</span>
     </span>
   );
 }

@@ -60,8 +60,10 @@ export function Home() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-semibold tracking-tight">HSK 1–3</h1>
-        <p className="mt-1 text-sm text-neutral-400">
+        <h1 className="font-display text-4xl font-medium tracking-tight sm:text-5xl">
+          HSK 1–3
+        </h1>
+        <p className="mt-2 text-sm text-text-muted sm:text-base">
           Personal flashcard set. {stats.total.toLocaleString()} words.
         </p>
       </div>
@@ -76,12 +78,12 @@ export function Home() {
       {due.total > 0 ? (
         <button
           onClick={startDue}
-          className="w-full rounded-lg bg-emerald-600 px-5 py-4 text-left text-neutral-50 hover:bg-emerald-500"
+          className="w-full rounded-lg border border-accent-border bg-accent-bg px-5 py-4 text-left text-accent-fg transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent hover:shadow-md active:translate-y-0 active:scale-[0.99]"
         >
-          <div className="text-lg font-semibold">
+          <div className="font-display text-lg font-medium">
             Resume review · {due.total} due
           </div>
-          <div className="mt-0.5 text-xs text-emerald-100/80">
+          <div className="mt-1 text-xs text-sage-200">
             {due.byStatus.learning ?? 0} learning · {due.byStatus.learned ?? 0}{" "}
             learned
           </div>
@@ -90,14 +92,14 @@ export function Home() {
         <button
           onClick={startLearnNew}
           disabled={anchor === null}
-          className="w-full rounded-lg bg-neutral-100 px-5 py-4 text-left text-neutral-900 hover:bg-neutral-200 disabled:opacity-40"
+          className="w-full rounded-lg border border-border bg-surface px-5 py-4 text-left text-text transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent-border hover:shadow-md active:translate-y-0 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:border-border disabled:hover:shadow-none"
         >
-          <div className="text-lg font-semibold">
+          <div className="font-display text-lg font-medium">
             {anchor
               ? `Learn 10 new · ${anchor.section ?? "mixed"}`
               : "Nothing new — all learned"}
           </div>
-          <div className="mt-0.5 text-xs text-neutral-700">
+          <div className="mt-1 text-xs text-text-muted">
             {anchor
               ? anchor.section
                 ? `HSK ${anchor.hskLevel} · ${anchor.sectionUnseen} unseen in section`
@@ -110,46 +112,56 @@ export function Home() {
       <section className="grid gap-2 sm:grid-cols-2">
         <Link
           to="/review"
-          className="rounded-lg border border-neutral-800 bg-neutral-900 p-4 transition hover:border-neutral-700"
+          className="group block rounded-lg border border-border bg-surface p-4 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent-border hover:shadow-md active:translate-y-0 active:scale-[0.99]"
         >
-          <div className="font-medium">All review modes</div>
-          <div className="mt-0.5 text-sm text-neutral-400">
+          <div className="font-display text-base font-medium transition-colors group-hover:text-accent">
+            All review modes
+          </div>
+          <div className="mt-0.5 text-sm text-text-muted">
             Starred, by section, etc.
           </div>
         </Link>
         <Link
           to="/library"
-          className="rounded-lg border border-neutral-800 bg-neutral-900 p-4 transition hover:border-neutral-700"
+          className="group block rounded-lg border border-border bg-surface p-4 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent-border hover:shadow-md active:translate-y-0 active:scale-[0.99]"
         >
-          <div className="font-medium">Library</div>
-          <div className="mt-0.5 text-sm text-neutral-400">
+          <div className="font-display text-base font-medium transition-colors group-hover:text-accent">
+            Library
+          </div>
+          <div className="mt-0.5 text-sm text-text-muted">
             Browse, filter, batch-mark known
           </div>
         </Link>
         <Link
           to="/video"
-          className="rounded-lg border border-neutral-800 bg-neutral-900 p-4 transition hover:border-neutral-700"
+          className="group block rounded-lg border border-border bg-surface p-4 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent-border hover:shadow-md active:translate-y-0 active:scale-[0.99]"
         >
-          <div className="font-medium">Saved</div>
-          <div className="mt-0.5 text-sm text-neutral-400">
+          <div className="font-display text-base font-medium transition-colors group-hover:text-accent">
+            Saved
+          </div>
+          <div className="mt-0.5 text-sm text-text-muted">
             Videos you starred from Feed
           </div>
         </Link>
         <Link
           to="/feed"
-          className="rounded-lg border border-neutral-800 bg-neutral-900 p-4 transition hover:border-neutral-700"
+          className="group block rounded-lg border border-border bg-surface p-4 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent-border hover:shadow-md active:translate-y-0 active:scale-[0.99]"
         >
-          <div className="font-medium">Feed</div>
-          <div className="mt-0.5 text-sm text-neutral-400">
+          <div className="font-display text-base font-medium transition-colors group-hover:text-accent">
+            Feed
+          </div>
+          <div className="mt-0.5 text-sm text-text-muted">
             Fresh Chinese shorts, auto-curated daily
           </div>
         </Link>
         <Link
           to="/stories"
-          className="rounded-lg border border-neutral-800 bg-neutral-900 p-4 transition hover:border-neutral-700"
+          className="group block rounded-lg border border-border bg-surface p-4 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent-border hover:shadow-md active:translate-y-0 active:scale-[0.99]"
         >
-          <div className="font-medium">Stories</div>
-          <div className="mt-0.5 text-sm text-neutral-400">
+          <div className="font-display text-base font-medium transition-colors group-hover:text-accent">
+            Stories
+          </div>
+          <div className="mt-0.5 text-sm text-text-muted">
             Graded classical readers, HSK 1–3
           </div>
         </Link>
@@ -170,18 +182,23 @@ function StatBox({
   tone: "emerald" | "amber" | "sky" | "neutral";
 }) {
   const toneCls = {
-    emerald: "bg-emerald-950/60 border-emerald-900/70 text-emerald-200 hover:border-emerald-700",
-    amber: "bg-amber-950/60 border-amber-900/70 text-amber-200 hover:border-amber-700",
-    sky: "bg-sky-950/60 border-sky-900/70 text-sky-200 hover:border-sky-700",
-    neutral: "bg-neutral-900 border-neutral-800 text-neutral-200 hover:border-neutral-700",
+    emerald:
+      "bg-accent-bg/60 border-accent-border text-sage-200 hover:border-accent",
+    amber:
+      "bg-[#3a2f1f]/50 border-[#5a4a2f] text-[#e0c488] hover:border-[#8a7347]",
+    sky: "bg-[#1f2a3a]/60 border-[#2f3f5a] text-[#9cb3d0] hover:border-[#4f6080]",
+    neutral:
+      "bg-surface border-border text-text hover:border-accent-border",
   }[tone];
   return (
     <Link
       to={to}
-      className={`block rounded-lg border px-3 py-2 transition ${toneCls}`}
+      className={`block rounded-lg border px-3 py-2 transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.99] ${toneCls}`}
     >
       <div className="text-xs uppercase tracking-wide opacity-70">{label}</div>
-      <div className="text-2xl font-semibold">{value.toLocaleString()}</div>
+      <div className="font-display text-2xl font-medium">
+        {value.toLocaleString()}
+      </div>
     </Link>
   );
 }

@@ -32,6 +32,24 @@ If you catch yourself editing a file in another feature's folder to
 make your feature work, stop and look for a hook or shared
 component that can bridge instead.
 
+## KISS and orchestrator-file size
+
+- **Keep it simple.** Prefer the dumbest working solution. No
+  premature abstractions, no defensive layers for cases that can't
+  happen, no reusable framework for a one-off need.
+- **Single-use files are fine.** If a tiny hook or helper has one
+  caller, it can still live in its own file to keep the orchestrator
+  (route component, pipeline entrypoint) small.
+- **Don't let orchestrator files balloon.** Routes under
+  `src/routes/*.tsx` should delegate work to `src/<feature>/*`
+  modules, not grow indefinitely. If a route file passes ~300 lines
+  or starts juggling >3 concerns, extract instead of appending.
+- **Consult before fragile changes.** If a feature's requirements
+  push you toward changing shared signatures, mutating static data
+  schemas, or threading new state through multiple feature folders,
+  stop and flag the design before writing it. Easier to agree on
+  architecture up front than to back out an awkward change.
+
 ## Costs
 
 - **Do not spend Claude API credits** unless the user has explicitly

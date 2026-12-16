@@ -1,0 +1,64 @@
+/* Lung Family Design Tokens — DARK variant (v1)
+   Canonical source: timolung.github.io (copied from commit bbd0e38).
+   Consumers: chinese, cdramas, photo site (copy-first; don't edit in place).
+   If you change values, update the companion files:
+     - design-tokens.light.css  (matching token names, light values)
+     - design-tokens.ts         (raw TS re-exports)
+   See spec at openspec/specs/design-tokens/spec.md (after archive). */
+
+:root {
+  /* Neutrals — warm charcoal */
+  --bg: #0f0d0a;
+  --surface: #1a1714;
+  --surface-raised: #231f1b;
+  --border: #3a332c;
+  --border-hover: #5a4f42;
+  --text: #f2ede4;
+  --text-muted: #b5ac9e;
+  --text-dim: #7a7267;
+
+  /* Sage ramp (shared across variants) */
+  --sage-50: #eff4ee;
+  --sage-200: #c8d4c6;
+  --sage-400: #9bb89a;
+  --sage-600: #7a9179;
+  --sage-800: #415044;
+  --sage-900: #2a3a2d;
+
+  /* Accent aliases — dark variant resolves to mid-light rungs */
+  --accent: var(--sage-400);
+  --accent-hover: var(--sage-200);
+  --accent-active: var(--sage-600);
+  --accent-bg: var(--sage-900);
+  --accent-border: var(--sage-800);
+  --accent-fg: var(--sage-50);
+
+  /* Semantic hues — use sparingly, only for the stated meaning */
+  --warn: #b38089; /* complementary rose: errors / warnings */
+  --info: #8fa3bd; /* analogous slate-blue: informational marks */
+  --highlight: #c2a678; /* triadic warm sand: rare emphasis (today, live) */
+
+  /* Typography */
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", sans-serif;
+  --font-display:
+    "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 500ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Shape */
+  --radius-sm: 0.375rem; /* 6px */
+  --radius-md: 0.625rem; /* 10px */
+  --radius-lg: 1rem; /* 16px */
+
+  /* Shadows — warm near-black, not neutral gray */
+  --shadow-sm: 0 1px 2px 0 rgba(15, 13, 10, 0.4);
+  --shadow-md: 0 4px 12px -2px rgba(15, 13, 10, 0.5);
+  --shadow-lg: 0 12px 32px -8px rgba(15, 13, 10, 0.6);
+}
