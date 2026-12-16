@@ -147,7 +147,7 @@ export function countStarred(
 export type AnchorInfo = {
   id: string;
   section: string | undefined;
-  hskLevel: 1 | 2 | 3;
+  hskLevel: 1 | 2 | 3 | 4 | 5 | 6 | 7;
   // Count of unseen words in the anchor's section (across all HSK
   // levels). Useful for UI copy ("food · 23 unseen in section").
   sectionUnseen: number;
