@@ -82,7 +82,7 @@ export function VideoPlayer() {
     <div className="space-y-3">
       <Link
         to="/video"
-        className="inline-block text-sm text-neutral-400 hover:text-neutral-200"
+        className="inline-block text-sm text-text-muted"
       >
         ← Watch
       </Link>
@@ -93,11 +93,11 @@ export function VideoPlayer() {
         playbackRate={speed}
       />
       {error ? (
-        <div className="rounded-lg border border-red-900 bg-red-950/40 p-3 text-sm text-red-200">
+        <div className="rounded-lg border border-accent-border bg-surface p-3 text-sm text-warn">
           Captions failed to load: {error.message}
         </div>
       ) : !captions ? (
-        <div className="flex min-h-[4.5rem] items-center justify-center rounded-lg border border-neutral-800 bg-neutral-950 p-4 text-sm text-neutral-500">
+        <div className="flex min-h-[4.5rem] items-center justify-center rounded-lg border border-border bg-surface p-4 text-sm text-text-dim">
           Loading captions…
         </div>
       ) : (
@@ -111,7 +111,7 @@ export function VideoPlayer() {
       <div className="flex justify-end">
         <SpeedButton />
       </div>
-      <div className="text-xs text-neutral-500">
+      <div className="text-xs text-text-dim">
         {video.title_zh} · {video.title_en} · HSK {video.hsk_floor}+
       </div>
       {pressedToken && (

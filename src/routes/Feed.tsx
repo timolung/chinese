@@ -114,8 +114,10 @@ export function Feed() {
   if (entries.length === 0) {
     return (
       <div className="space-y-4 p-4">
-        <h1 className="text-3xl font-semibold tracking-tight">Feed</h1>
-        <div className="rounded-lg border border-dashed border-neutral-800 bg-neutral-950 p-6 text-sm text-neutral-400">
+        <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
+          Feed
+        </h1>
+        <div className="rounded-lg border border-dashed border-border bg-surface p-6 text-sm text-text-muted">
           No feed items yet. The daily refresh workflow populates this.
           See <code>.github/workflows/refresh-feed.yml</code>.
         </div>
@@ -148,7 +150,7 @@ export function Feed() {
         {/* End-of-feed sentinel: entering this snaps back to first */}
         <div
           data-feed-end
-          className="flex h-[calc(100dvh-var(--header-h))] snap-start items-center justify-center bg-neutral-950 text-sm text-neutral-500"
+          className="flex h-[calc(100dvh-var(--header-h))] snap-start items-center justify-center bg-bg text-sm text-text-dim"
         >
           Back to the top…
         </div>
@@ -161,14 +163,14 @@ export function Feed() {
         <button
           onClick={() => setMuted(!muted)}
           aria-label={muted ? "Unmute" : "Mute"}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-neutral-700 bg-neutral-900/80 text-xl text-neutral-100 backdrop-blur"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface/80 text-xl text-text backdrop-blur"
         >
           {muted ? "🔇" : "🔊"}
         </button>
       </div>
 
       {/* Position indicator (fixed top-right) */}
-      <div className="fixed right-4 top-16 z-30 rounded-full border border-neutral-700 bg-neutral-900/80 px-3 py-1 text-xs tabular-nums text-neutral-300 backdrop-blur">
+      <div className="fixed right-4 top-16 z-30 rounded-full border border-border bg-surface/80 px-3 py-1 text-xs tabular-nums text-text-muted backdrop-blur">
         {activeIdx + 1} / {entries.length}
       </div>
 
@@ -176,12 +178,12 @@ export function Feed() {
       {showUnmutePrompt && (
         <button
           onClick={handleUnmute}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 text-neutral-100"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 text-text"
         >
-          <div className="flex flex-col items-center gap-2 rounded-lg bg-neutral-900 px-8 py-6 shadow-2xl">
+          <div className="flex flex-col items-center gap-2 rounded-lg border border-border bg-surface px-8 py-6 shadow-2xl">
             <div className="text-4xl">🔈</div>
-            <div className="text-lg">Tap to unmute</div>
-            <div className="text-xs text-neutral-400">
+            <div className="font-display text-lg text-text">Tap to unmute</div>
+            <div className="text-xs text-text-muted">
               (iPhone needs one tap to allow sound)
             </div>
           </div>

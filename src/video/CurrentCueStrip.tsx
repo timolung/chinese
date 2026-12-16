@@ -32,7 +32,7 @@ export function CurrentCueStrip({
 
   if (!cue) {
     return (
-      <div className="flex min-h-[4.5rem] items-center justify-center rounded-lg border border-neutral-800 bg-neutral-950 p-4 text-neutral-600">
+      <div className="flex min-h-[4.5rem] items-center justify-center rounded-lg border border-border bg-surface p-4 text-text-dim">
         &nbsp;
       </div>
     );
@@ -40,7 +40,7 @@ export function CurrentCueStrip({
 
   return (
     <div
-      className="flex min-h-[4.5rem] flex-wrap items-center justify-center gap-1 rounded-lg border border-neutral-800 bg-neutral-950 p-4 text-3xl leading-tight sm:text-4xl"
+      className="flex min-h-[4.5rem] flex-wrap items-center justify-center gap-1 rounded-lg border border-border bg-surface p-4 text-3xl leading-tight sm:text-4xl"
       style={{
         userSelect: "none",
         WebkitUserSelect: "none",

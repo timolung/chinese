@@ -3,54 +3,63 @@
     "handle": "@YoyoChinese",
     "name": "YoYo Chinese",
     "max_per_refresh": 2,
-    "enabled": true
+    "enabled": true,
+    "channel_id": "UCSJyGe2H0C9q6QH0-hH04zw"
   },
   {
     "handle": "@MandarinClick",
     "name": "Mandarin Click",
     "max_per_refresh": 2,
-    "enabled": true
+    "enabled": true,
+    "channel_id": "UCcvTOgUiplI80SPR73ogCEQ"
   },
   {
     "handle": "@DadaMandarinChinese",
     "name": "Da Da Mandarin Chinese",
     "max_per_refresh": 2,
-    "enabled": true
+    "enabled": true,
+    "channel_id": "UCC43Bi-ul5mvrNDafE8pdxg"
   },
   {
     "handle": "@jiayouchinese2023",
     "name": "Jiayou Chinese",
     "max_per_refresh": 2,
-    "enabled": true
+    "enabled": true,
+    "channel_id": "UCfZMbVwy_GS2cols8X4vu_w"
   },
   {
     "handle": "@ChineseZeroToHero",
     "name": "Chinese Zero to Hero",
     "max_per_refresh": 2,
-    "enabled": true
+    "enabled": true,
+    "channel_id": "UCQ3IlLg5VGeydxtswBoyt6A"
   },
   {
     "handle": "@PeppaPigChineseOfficial",
     "name": "小猪佩奇 中文官方 (Peppa Pig)",
     "max_per_refresh": 2,
-    "enabled": true
+    "enabled": true,
+    "channel_id": "UCRi0sw4PDw-C2C7fS9hrx5Q"
   },
   {
     "handle": "@DWAtaiwan",
     "name": "DreamWorks Animation Taiwan",
     "max_per_refresh": 2,
-    "enabled": true
+    "enabled": true,
+    "channel_id": "UCY6Q-PPakNvXZ_OU1A6LFWQ"
   },
   {
     "handle": "@AmandaTastes",
     "name": "Amanda Tastes (曼食慢语)",
     "max_per_refresh": 2,
-    "enabled": true
+    "enabled": true,
+    "channel_id": "UCmXkJ9ReY5hjvYPcnmBwing"
   },
   {
     "handle": "@tsaiaga",
     "name": "Tsai Aga (蔡阿嘎)",
     "max_per_refresh": 2,
-    "enabled": true
+    "enabled": true,
+    "channel_id": "UCPwxSX0DYDMQxCvgfeVDv_g"
   }
 ]

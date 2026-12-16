@@ -23,6 +23,16 @@ import sectionsJson from "../../data/sections.json";
 
 type SectionsDoc = { sections: string[] };
 
+// HSK 3.0 levels; 7 represents the merged "7+" tier. Vocab currently
+// only holds 1–3 but the UI exposes 4–7 so higher-tier practice is
+// one dropdown pick away once data lands.
+type HskLevel = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+const HIGHER_HSK_LEVELS: HskLevel[] = [4, 5, 6, 7];
+
+function hskLabel(lvl: HskLevel): string {
+  return lvl === 7 ? "HSK 7+" : `HSK ${lvl}`;
+}
+
 export function Review() {
   const navigate = useNavigate();
   const vocab = useVocab();
@@ -63,11 +73,15 @@ export function Review() {
   // Shared practice-mode session size (the picker writes this).
   const { size: practiceSize } = useSessionSize();
   const practiceLimitN = limitFor(practiceSize);
-  const learnedByHsk = useMemo(
+  const learnedByHsk = useMemo<Record<HskLevel, number>>(
     () => ({
       1: countLearned(vocab, progress, { hsk_level: 1 }),
       2: countLearned(vocab, progress, { hsk_level: 2 }),
       3: countLearned(vocab, progress, { hsk_level: 3 }),
+      4: countLearned(vocab, progress, { hsk_level: 4 }),
+      5: countLearned(vocab, progress, { hsk_level: 5 }),
+      6: countLearned(vocab, progress, { hsk_level: 6 }),
+      7: countLearned(vocab, progress, { hsk_level: 7 }),
     }),
     [vocab, progress],
   );
@@ -200,14 +214,14 @@ export function Review() {
           />
         </div>
         <div className="flex flex-wrap gap-2">
-          {[1, 2, 3].map((lvl) => {
-            const n = learnedByHsk[lvl as 1 | 2 | 3];
+          {([1, 2, 3] as const).map((lvl) => {
+            const n = learnedByHsk[lvl];
             return (
               <button
                 key={lvl}
                 disabled={n === 0}
                 onClick={() =>
-                  go({ kind: "learned", scope: { hsk_level: lvl as 1 | 2 | 3 } })
+                  go({ kind: "learned", scope: { hsk_level: lvl } })
                 }
                 className="rounded-sm border border-border bg-surface px-3 py-1.5 text-xs text-text transition-colors duration-200 hover:border-accent-border hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
               >
@@ -216,6 +230,29 @@ export function Review() {
               </button>
             );
           })}
+          <select
+            value=""
+            onChange={(e) => {
+              const n = Number(e.target.value);
+              if (Number.isInteger(n) && n >= 4 && n <= 7) {
+                go({ kind: "learned", scope: { hsk_level: n as HskLevel } });
+              }
+              // Reset so re-picking the same option re-triggers go().
+              e.target.value = "";
+            }}
+            className="rounded-sm border border-border bg-surface px-2 py-1.5 text-xs text-text-muted transition-colors hover:border-accent-border"
+          >
+            <option value="">HSK 4–7+</option>
+            {HIGHER_HSK_LEVELS.map((lvl) => (
+              <option
+                key={lvl}
+                value={String(lvl)}
+                disabled={learnedByHsk[lvl] === 0}
+              >
+                {hskLabel(lvl)} · {learnedByHsk[lvl]}
+              </option>
+            ))}
+          </select>
         </div>
         {sectionsWithLearned.length > 0 ? (
           <details className="rounded-md border border-border bg-surface">

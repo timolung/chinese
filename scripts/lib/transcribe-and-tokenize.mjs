@@ -75,7 +75,29 @@ export function fetchMetadata(url) {
     durationS: Math.round(info.duration),
     channel: info.channel ?? null,
     uploaderId: info.uploader_id ?? null,
+    subtitles: info.subtitles ?? {},
+    automaticCaptions: info.automatic_captions ?? {},
   };
+}
+
+// Pick the best zh* subtitle track from a fetchMetadata() result.
+// Returns { lang, auto } or null. Manual > auto; zh-Hans > zh-CN > zh > zh-Hant.
+const SUB_LANG_PRIORITY = ["zh-Hans", "zh-CN", "zh", "zh-Hant", "zh-TW"];
+export function pickZhSubtitle(meta) {
+  for (const auto of [false, true]) {
+    const pool = auto ? meta.automaticCaptions : meta.subtitles;
+    if (!pool) continue;
+    for (const lang of SUB_LANG_PRIORITY) {
+      if (pool[lang] && pool[lang].length > 0) return { lang, auto };
+    }
+    // Any zh-prefixed variant as last resort within this tier
+    for (const lang of Object.keys(pool)) {
+      if (lang.startsWith("zh") && pool[lang].length > 0) {
+        return { lang, auto };
+      }
+    }
+  }
+  return null;
 }
 
 function downloadAudio(url, youtubeId) {
@@ -120,7 +142,7 @@ function runWhisper(audioPath, youtubeId) {
   return { whisperJsonPath, data: out };
 }
 
-function tokenizeSegments(whisperData) {
+export function tokenizeSegments(whisperData) {
   const vocabByText = loadVocabByText();
   const cedict = loadCedict();
   const cues = [];

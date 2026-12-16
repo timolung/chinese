@@ -15,8 +15,18 @@ type SectionsDoc = { sections: string[] };
 
 const PAGE_SIZE = 50;
 
+// HSK 3.0 levels; vocab currently only holds 1–3 but the filter
+// surfaces 4–7 via the dropdown so the UI is ready when higher-tier
+// vocab lands. 7 represents the merged "7+" tier (formerly 7/8/9).
+type HskLevel = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+const HIGHER_LEVELS: HskLevel[] = [4, 5, 6, 7];
+
+function hskLabel(lvl: HskLevel): string {
+  return lvl === 7 ? "HSK 7+" : `HSK ${lvl}`;
+}
+
 type ParsedParams = {
-  hsk: Set<1 | 2 | 3>;
+  hsk: Set<HskLevel>;
   status: Set<"new" | "learning" | "learned">;
   starred: "any" | "yes" | "no";
   section: string | "all";
@@ -24,10 +34,10 @@ type ParsedParams = {
 };
 
 function parseParams(sp: URLSearchParams): ParsedParams {
-  const hsk = new Set<1 | 2 | 3>();
+  const hsk = new Set<HskLevel>();
   for (const v of sp.get("hsk")?.split(",") ?? []) {
     const n = Number(v);
-    if (n === 1 || n === 2 || n === 3) hsk.add(n);
+    if (Number.isInteger(n) && n >= 1 && n <= 7) hsk.add(n as HskLevel);
   }
   const status = new Set<"new" | "learning" | "learned">();
   for (const v of sp.get("status")?.split(",") ?? []) {
@@ -85,15 +95,44 @@ export function Library() {
     });
   }, [vocab, progress, parsed]);
 
+  // Per-HSK counts for the chip labels. Counts respect every active
+  // filter except HSK itself, so each chip shows how many rows would
+  // appear if that level were added to the current selection.
+  const hskCounts = useMemo(() => {
+    const out: Record<HskLevel, number> = {
+      1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0,
+    };
+    for (const v of vocab) {
+      if (parsed.section !== "all" && v.section !== parsed.section) continue;
+      const p = progress[v.id];
+      const status = p?.status ?? "new";
+      if (parsed.status.size && !parsed.status.has(status)) continue;
+      if (parsed.starred === "yes" && !p?.starred) continue;
+      if (parsed.starred === "no" && p?.starred) continue;
+      out[v.hsk_level]++;
+    }
+    return out;
+  }, [vocab, progress, parsed.section, parsed.status, parsed.starred]);
+
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const page = Math.min(parsed.page, totalPages);
   const start = (page - 1) * PAGE_SIZE;
   const pageItems = filtered.slice(start, start + PAGE_SIZE);
 
-  function toggleHsk(lvl: 1 | 2 | 3) {
+  function toggleHsk(lvl: HskLevel) {
     const next = new Set(parsed.hsk);
     if (next.has(lvl)) next.delete(lvl);
     else next.add(lvl);
+    patch({ hsk: next, resetPage: true });
+  }
+
+  // Dropdown holds at most one 4+ pick at a time; selecting replaces
+  // any prior 4+ pick while preserving the 1–3 chip selections.
+  function setHigherHsk(lvl: HskLevel | null) {
+    const next = new Set<HskLevel>(
+      [...parsed.hsk].filter((l) => l < 4) as HskLevel[],
+    );
+    if (lvl !== null) next.add(lvl);
     patch({ hsk: next, resetPage: true });
   }
 
@@ -122,8 +161,10 @@ export function Library() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold">Library</h1>
-        <p className="mt-1 text-sm text-neutral-400">
+        <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
+          Library
+        </h1>
+        <p className="mt-1 text-sm text-text-muted">
           {filtered.length.toLocaleString()} of{" "}
           {vocab.length.toLocaleString()} shown
           {anyFilter() ? (
@@ -141,7 +182,7 @@ export function Library() {
                     }),
                   )
                 }
-                className="underline hover:text-neutral-200"
+                className="underline text-accent"
               >
                 clear filters
               </button>
@@ -152,14 +193,21 @@ export function Library() {
 
       <section className="space-y-3">
         <FilterRow label="HSK">
-          {[1, 2, 3].map((n) => (
+          {([1, 2, 3] as const).map((n) => (
             <Chip
               key={n}
-              label={`HSK ${n}`}
-              active={parsed.hsk.has(n as 1 | 2 | 3)}
-              onClick={() => toggleHsk(n as 1 | 2 | 3)}
+              label={`HSK ${n} · ${hskCounts[n]}`}
+              active={parsed.hsk.has(n)}
+              onClick={() => toggleHsk(n)}
             />
           ))}
+          <HigherLevelSelect
+            selected={
+              [...parsed.hsk].find((l) => l >= 4) as HskLevel | undefined
+            }
+            counts={hskCounts}
+            onChange={setHigherHsk}
+          />
         </FilterRow>
         <FilterRow label="Status">
           {(["new", "learning", "learned"] as const).map((s) => (
@@ -188,7 +236,7 @@ export function Library() {
             onChange={(e) =>
               patch({ section: e.target.value, resetPage: true })
             }
-            className="rounded border border-neutral-800 bg-neutral-900 px-2 py-1 text-sm"
+            className="rounded-sm border border-border bg-surface px-2 py-1 text-sm text-text"
           >
             <option value="all">All sections</option>
             {sections.map((s) => (
@@ -200,9 +248,9 @@ export function Library() {
         </FilterRow>
       </section>
 
-      <ul className="divide-y divide-neutral-900 overflow-hidden rounded-lg border border-neutral-800">
+      <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface">
         {pageItems.length === 0 ? (
-          <li className="px-4 py-8 text-center text-sm text-neutral-500">
+          <li className="px-4 py-8 text-center text-sm text-text-dim">
             No words match these filters.
           </li>
         ) : (
@@ -215,19 +263,19 @@ export function Library() {
                     to={`/word/${v.id}`}
                     className="flex min-w-0 flex-1 items-baseline gap-2"
                   >
-                    <span className="zh text-2xl">{v.simplified}</span>
-                    <span className="truncate text-sm text-neutral-400">
+                    <span className="zh text-2xl text-text">{v.simplified}</span>
+                    <span className="truncate text-sm text-text-muted">
                       {v.pinyin}
                     </span>
                   </Link>
                   <RowActions id={v.id} progress={p} />
                 </div>
-                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-neutral-400">
+                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-text-muted">
                   <span className="truncate">{v.english[0]}</span>
-                  <span className="rounded bg-neutral-800 px-1.5 py-0.5">
+                  <span className="rounded-sm bg-surface-raised px-1.5 py-0.5">
                     HSK {v.hsk_level}
                   </span>
-                  <span className="rounded bg-neutral-800 px-1.5 py-0.5">
+                  <span className="rounded-sm bg-surface-raised px-1.5 py-0.5">
                     {v.section ?? "—"}
                   </span>
                   <StatusBadge status={p?.status ?? "new"} />
@@ -258,7 +306,7 @@ function FilterRow({
 }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="min-w-[4.5rem] text-xs uppercase tracking-wide text-neutral-500">
+      <span className="min-w-[4.5rem] text-xs uppercase tracking-wide text-text-dim">
         {label}
       </span>
       <div className="flex flex-wrap items-center gap-1.5">{children}</div>
@@ -273,11 +321,11 @@ function StatusBadge({
 }) {
   const cls =
     status === "learned"
-      ? "bg-emerald-900/50 text-emerald-200"
+      ? "bg-accent-bg text-sage-200"
       : status === "learning"
-        ? "bg-amber-900/50 text-amber-200"
-        : "bg-neutral-800 text-neutral-400";
-  return <span className={`rounded px-1.5 py-0.5 ${cls}`}>{status}</span>;
+        ? "bg-surface-raised text-highlight"
+        : "bg-surface-raised text-text-muted";
+  return <span className={`rounded-sm px-1.5 py-0.5 ${cls}`}>{status}</span>;
 }
 
 function RowActions({
@@ -298,10 +346,8 @@ function RowActions({
           updateProgress(id, (prev) => toggleStarred(prev, id))
         }
         className={
-          "rounded px-2 py-1 text-lg transition " +
-          (starred
-            ? "text-amber-300 hover:bg-neutral-800"
-            : "text-neutral-500 hover:bg-neutral-800 hover:text-neutral-200")
+          "rounded-sm px-2 py-1 text-lg transition-colors " +
+          (starred ? "text-highlight" : "text-text-dim")
         }
       >
         {starred ? "★" : "☆"}
@@ -315,10 +361,8 @@ function RowActions({
           )
         }
         className={
-          "rounded px-2 py-1 text-lg transition " +
-          (isLearned
-            ? "text-emerald-400 hover:bg-neutral-800"
-            : "text-neutral-500 hover:bg-neutral-800 hover:text-neutral-200")
+          "rounded-sm px-2 py-1 text-lg transition-colors " +
+          (isLearned ? "text-accent" : "text-text-dim")
         }
       >
         {isLearned ? "☑" : "☐"}
@@ -341,11 +385,11 @@ function Pager({
       <button
         onClick={() => onGo(Math.max(1, page - 1))}
         disabled={page === 1}
-        className="rounded border border-neutral-800 px-3 py-1.5 text-neutral-300 disabled:opacity-40"
+        className="rounded-sm border border-border bg-surface px-3 py-1.5 text-text disabled:opacity-40"
       >
         ← prev
       </button>
-      <span className="text-neutral-400">
+      <span className="text-text-muted">
         page{" "}
         <input
           type="number"
@@ -356,17 +400,52 @@ function Pager({
             const n = Number(e.target.value);
             if (!Number.isNaN(n)) onGo(Math.min(totalPages, Math.max(1, n)));
           }}
-          className="w-14 rounded border border-neutral-800 bg-neutral-900 px-2 py-0.5 text-center text-neutral-100"
+          className="w-14 rounded-sm border border-border bg-surface px-2 py-0.5 text-center text-text"
         />{" "}
         / {totalPages}
       </span>
       <button
         onClick={() => onGo(Math.min(totalPages, page + 1))}
         disabled={page === totalPages}
-        className="rounded border border-neutral-800 px-3 py-1.5 text-neutral-300 disabled:opacity-40"
+        className="rounded-sm border border-border bg-surface px-3 py-1.5 text-text disabled:opacity-40"
       >
         next →
       </button>
     </nav>
+  );
+}
+
+function HigherLevelSelect({
+  selected,
+  counts,
+  onChange,
+}: {
+  selected: HskLevel | undefined;
+  counts: Record<HskLevel, number>;
+  onChange: (lvl: HskLevel | null) => void;
+}) {
+  const value = selected ? String(selected) : "none";
+  const active = selected !== undefined;
+  return (
+    <select
+      value={value}
+      onChange={(e) => {
+        const v = e.target.value;
+        onChange(v === "none" ? null : (Number(v) as HskLevel));
+      }}
+      className={
+        "rounded-sm border px-2 py-1 text-xs transition-colors " +
+        (active
+          ? "border-accent bg-accent-bg text-accent-fg"
+          : "border-border bg-surface text-text-muted hover:border-accent-border")
+      }
+    >
+      <option value="none">HSK 4–7+</option>
+      {HIGHER_LEVELS.map((n) => (
+        <option key={n} value={String(n)}>
+          {hskLabel(n)} · {counts[n]}
+        </option>
+      ))}
+    </select>
   );
 }

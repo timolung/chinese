@@ -18,16 +18,16 @@ export function ExamplePanel({ wordId }: { wordId: string }) {
 
   if (!s) {
     return (
-      <div className="rounded-lg border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-500">
+      <div className="rounded-lg border border-border bg-surface p-4 text-sm text-text-dim">
         (example pending)
       </div>
     );
   }
 
   return (
-    <div className="rounded-lg border border-neutral-800 bg-neutral-900 p-4">
+    <div className="rounded-lg border border-border bg-surface p-4">
       <div className="mb-3 flex items-center justify-between">
-        <div className="text-xs uppercase tracking-wide text-neutral-500">
+        <div className="text-xs uppercase tracking-wide text-text-dim">
           Example sentence (HSK {s.hsk_level})
         </div>
         <div className="flex gap-1 text-xs">
@@ -48,12 +48,12 @@ export function ExamplePanel({ wordId }: { wordId: string }) {
           />
         </div>
       </div>
-      <p className="zh text-xl">{s.zh}</p>
+      <p className="zh text-xl text-text">{s.zh}</p>
       {show !== "zh" ? (
-        <p className="mt-2 text-sm text-neutral-300">{s.pinyin}</p>
+        <p className="mt-2 text-sm text-text-muted">{s.pinyin}</p>
       ) : null}
       {show === "all" ? (
-        <p className="mt-2 text-sm text-neutral-400">{s.en}</p>
+        <p className="mt-2 text-sm text-text-dim">{s.en}</p>
       ) : null}
     </div>
   );
@@ -72,10 +72,10 @@ function ToggleBtn({
     <button
       onClick={onClick}
       className={
-        "rounded px-2 py-0.5 " +
+        "rounded-sm px-2 py-0.5 transition-colors " +
         (active
-          ? "bg-neutral-700 text-neutral-100"
-          : "text-neutral-500 hover:text-neutral-300")
+          ? "bg-accent-bg text-accent-fg"
+          : "text-text-dim")
       }
     >
       {label}

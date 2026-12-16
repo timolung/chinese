@@ -92,13 +92,14 @@ jobs:
 
       - name: Commit + push if changed
         run: |
-          if [ -z "$(git status --porcelain data/feed.json data/captions/)" ]; then
+          PATHS="data/feed.json data/captions/ data/feed-blocklist.json data/feed-channels.json"
+          if [ -z "$(git status --porcelain $PATHS)" ]; then
             echo "No feed changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/feed.json data/captions/
+          git add $PATHS
           # Count new caption files added in this diff
           N_NEW=$(git diff --cached --name-only --diff-filter=A -- data/captions/ 2>/dev/null | wc -l | tr -d ' ')
           N_PRUNED=$(git diff --cached --name-only --diff-filter=D -- data/captions/ 2>/dev/null | wc -l | tr -d ' ')
