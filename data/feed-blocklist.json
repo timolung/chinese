@@ -1,1 +1,56 @@
-{}
+{
+  "jr3bjMSEI3E": {
+    "attempts": 3,
+    "first_seen": "2026-12-16T23:25:21.606Z",
+    "reason": "too-long",
+    "last_attempt": "2026-12-16T23:25:21.606Z"
+  },
+  "PPON7EQJMQY": {
+    "attempts": 3,
+    "first_seen": "2026-12-16T23:25:35.477Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2026-12-16T23:25:35.477Z"
+  },
+  "g1SOVk9_smA": {
+    "attempts": 3,
+    "first_seen": "2026-12-16T23:25:52.793Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2026-12-16T23:25:52.793Z"
+  },
+  "0Zaxca2sUGs": {
+    "attempts": 3,
+    "first_seen": "2026-12-16T23:25:53.726Z",
+    "reason": "too-long",
+    "last_attempt": "2026-12-16T23:25:53.726Z"
+  },
+  "2AnGQb-p3qU": {
+    "attempts": 3,
+    "first_seen": "2026-12-16T23:26:09.585Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2026-12-16T23:26:09.585Z"
+  },
+  "QsIZAfU4ysw": {
+    "attempts": 3,
+    "first_seen": "2026-12-16T23:26:10.420Z",
+    "reason": "too-long",
+    "last_attempt": "2026-12-16T23:26:10.420Z"
+  },
+  "2WWOCEMr_ck": {
+    "attempts": 3,
+    "first_seen": "2026-12-16T23:26:11.221Z",
+    "reason": "too-long",
+    "last_attempt": "2026-12-16T23:26:11.221Z"
+  },
+  "JANQjf-s-TI": {
+    "attempts": 3,
+    "first_seen": "2026-12-16T23:26:11.894Z",
+    "reason": "too-long",
+    "last_attempt": "2026-12-16T23:26:11.894Z"
+  },
+  "43Eanv70XPs": {
+    "attempts": 3,
+    "first_seen": "2026-12-16T23:26:12.567Z",
+    "reason": "too-long",
+    "last_attempt": "2026-12-16T23:26:12.567Z"
+  }
+}

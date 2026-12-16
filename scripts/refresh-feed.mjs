@@ -1,23 +1,23 @@
 #!/usr/bin/env node
-// Daily feed refresher. Captions-only — no audio download, no whisper.
+// Feed refresher. Captions-only — no audio download, no whisper.
 //
-// Discovery:  YouTube RSS per channel (no key, no cookie).
-// Candidates: shuffled within channel, round-robin across channels,
-//             with channel order shuffled per run for diversity.
-// Transport:  plain HTTPS GET of the public watch page → extract
-//             ytInitialPlayerResponse → pick a zh caption track →
-//             download VTT from its baseUrl. All different endpoints
-//             from yt-dlp's player API, so GHA datacenter IPs that
-//             are walled off from yt-dlp still reach these.
-// Budget:     stop at 15 imports, 100 attempts, or 35 min wall-clock.
-// Memory:     data/feed-blocklist.json records failures; permanent
-//             skip after 3 attempts.
+// Discovery:   YouTube RSS per channel (no key, no cookie).
+// Candidates:  shuffled within channel, round-robin across channels,
+//              with channel order shuffled per run for diversity.
+// Transcripts: lib/transcript-providers/index.mjs walks a static chain —
+//              free python (youtube-transcript-api) first, then paid
+//              free-tier providers (ScrapeCreators → Supadata → SocialKit)
+//              with per-provider monthly quota tracked in
+//              data/feed-provider-usage.json.
+// Budget:      stop at 15 imports, 100 attempts, or 35 min wall-clock.
+//              Per-video duration capped at MAX_DURATION_S.
+// Memory:      data/feed-blocklist.json records failures; permanent
+//              skip after 3 attempts.
 //
-// Limitations: only works for videos the watch-page HTML lists a zh
-// caption track for. In practice that means channels publishing manual
-// zh captions (DadaMandarin, Jiayou, MandarinClick, etc.). Channels
-// with no captions or English-only tracks silently drop out. Curate
-// data/feed-channels.json accordingly.
+// Limitations: only works for videos some provider can return Chinese
+// captions for. In practice that's channels publishing manual zh captions
+// (DadaMandarin, Jiayou, MandarinClick, etc.). English-only and
+// no-captions uploads silently drop out of the feed.
 //
 // Usage:
 //   node scripts/refresh-feed.mjs [--dry-run] [--channel=@handle]
@@ -36,7 +36,7 @@ import { fetchWatchMetadata } from "./lib/youtube-watch-scrape.mjs";
 import {
   fetchTranscript,
   toWhisperShape,
-} from "./lib/youtube-transcript.mjs";
+} from "./lib/transcript-providers/index.mjs";
 
 const REPO_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const CHANNELS_JSON = join(REPO_ROOT, "data", "feed-channels.json");
@@ -49,7 +49,7 @@ const FEED_CAP = 50;
 const TARGET_IMPORTS = 15;
 const MAX_ATTEMPTS = 100;
 const MAX_WALL_MS = 35 * 60 * 1000;
-const MAX_DURATION_S = 1800;
+const MAX_DURATION_S = 300;
 const BLOCKLIST_RETRY_LIMIT = 3;
 
 function parseArgs(argv) {
@@ -232,7 +232,7 @@ for (const cand of candidates) {
 
   let transcript;
   try {
-    transcript = fetchTranscript(cand.youtubeId);
+    transcript = await fetchTranscript(cand.youtubeId);
   } catch (e) {
     console.log(`  ✗ transcript fetch failed: ${e.message.split("\n")[0]}`);
     recordFailure(blocklist, cand.youtubeId, "transcript-fetch-failed");
@@ -240,15 +240,21 @@ for (const cand of candidates) {
   }
 
   if (!transcript.ok) {
-    // IP block = systemic. Don't poison the blocklist with every
-    // candidate we happened to try while under the block — just stop.
-    if (transcript.reason === "ip-blocked") {
-      console.log(
-        `  ✗ ip-blocked — aborting run; try again later or curate from residential IP`,
-      );
+    // run-exhausted = every provider unavailable (no keys, quotas spent,
+    // python ip-blocked). Abort the run; next cron tick may have quota.
+    if (transcript.reason === "run-exhausted") {
+      const summary = (transcript.attempts ?? [])
+        .map((a) => `${a.name}:${a.reason}`)
+        .join(", ");
+      console.log(`  ✗ all providers unavailable (${summary}) — aborting run`);
       break;
     }
-    console.log(`  ✗ no transcript (${transcript.reason})`);
+    // no-zh-transcript = at least one provider reached YouTube and
+    // confirmed captions missing. Permanent skip for this video.
+    const summary = (transcript.attempts ?? [])
+      .map((a) => `${a.name}:${a.reason}`)
+      .join(", ");
+    console.log(`  ✗ no transcript (${summary})`);
     recordFailure(blocklist, cand.youtubeId, transcript.reason);
     blocklist[cand.youtubeId].attempts = BLOCKLIST_RETRY_LIMIT;
     writeJson(BLOCKLIST_JSON, blocklist);
@@ -270,7 +276,7 @@ for (const cand of candidates) {
   }
 
   const videoId = `yt-${cand.youtubeId}`;
-  const source = `youtube-cc-${transcript.auto ? "auto" : "manual"}-${transcript.lang}`;
+  const source = `${transcript.provider}-${transcript.auto ? "auto" : "manual"}-${transcript.lang}`;
   writeCaptions(videoId, { video_id: videoId, source, cues });
 
   const titleZh = meta.title ?? cand.title;

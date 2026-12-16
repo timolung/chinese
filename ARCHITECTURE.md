@@ -78,6 +78,7 @@ cross-device state through Apps Script to a Google Sheet.
 | `data/feed.json` | `scripts/refresh-feed.mjs` | rolling ~50 recent videos | `/feed` |
 | `data/feed-channels.json` | hand-curated | YouTube channel list + resolved channel_id | refresh-feed |
 | `data/feed-blocklist.json` | `scripts/refresh-feed.mjs` | permafailed video IDs (3-attempt cap) | refresh-feed |
+| `data/feed-provider-usage.json` | `scripts/refresh-feed.mjs` | monthly transcript-provider credit counters | refresh-feed |
 | `data/videos.json` | `scripts/import-video.mjs` | curated/saved library | `/video`, `Library` |
 | `data/captions/<id>.json` | refresh-feed + import-video | tokenized cues per video | `VideoPlayer` |
 | `data/stories/*.json` | `scripts/import-stories.mjs` | graded-reader chapters | `/stories`, `StoryReader` |
@@ -86,17 +87,20 @@ cross-device state through Apps Script to a Google Sheet.
 
 ## Pipelines
 
-### Daily feed refresh (automated, GHA)
+### Feed refresh (automated, GHA cron — every 3 days)
 
 ```mermaid
 sequenceDiagram
   autonumber
-  participant Cron as GHA cron (02:00 CT)
+  participant Cron as GHA cron (02:00 CT, every 3d)
   participant Node as refresh-feed.mjs
   participant RSS as YouTube RSS
   participant Watch as youtube.com/watch
-  participant Py as youtube_transcript.py
-  participant YTAPI as YouTube innertube
+  participant Chain as transcript-providers/index.mjs
+  participant YTAPI as youtube-transcript-api (py)
+  participant SC as ScrapeCreators
+  participant SD as Supadata
+  participant SK as SocialKit
   participant Git as commit + push
 
   Cron->>Node: start
@@ -105,18 +109,45 @@ sequenceDiagram
   loop for each candidate (cap 15 imports / 100 attempts / 35 min)
     Node->>Watch: scrape ytInitialPlayerResponse
     Watch-->>Node: duration + title
-    alt duration > 1800s
+    alt duration > 300s
       Node->>Node: skip + blocklist (too-long)
     else
-      Node->>Py: spawn python3 <id>
-      Py->>YTAPI: youtube-transcript-api
-      YTAPI-->>Py: cues
-      Py-->>Node: JSON
-      Node->>Node: jieba + OpenCC tw→cn + CEDICT lookup<br/>→ data/captions/<id>.json
+      Node->>Chain: fetchTranscript(id)
+      Chain->>YTAPI: try free (python)
+      alt hit
+        YTAPI-->>Chain: cues (0 credits)
+      else miss / ip-blocked
+        Chain->>SC: original_audio=true, cache=7d
+        alt hit
+          SC-->>Chain: cues (1 credit, or 0 if cached/miss)
+        else miss / quota
+          Chain->>SD: lang=zh-Hans
+          alt hit
+            SD-->>Chain: cues (1 credit)
+          else miss / quota
+            Chain->>SK: url param
+            SK-->>Chain: cues (1 credit) or miss
+          end
+        end
+      end
+      Chain-->>Node: {ok, cues, provider} or {run-exhausted}
+      alt run-exhausted
+        Node->>Node: abort run, keep quota for next tick
+      else ok
+        Node->>Node: jieba + OpenCC tw→cn + CEDICT lookup<br/>→ data/captions/<id>.json
+      end
     end
   end
-  Node->>Git: data/feed.json + captions/ + blocklist
+  Node->>Git: feed.json + captions/ + blocklist + provider-usage
 ```
+
+Credit ledger: each adapter reports `creditsUsed` on success, which the
+orchestrator accumulates into `data/feed-provider-usage.json` keyed by
+UTC month. On the first run of a new month the counters auto-reset.
+Monthly caps are compile-time constants in `index.mjs` (ScrapeCreators
+100, Supadata 100, SocialKit 20). Missing env var = silently skip that
+provider; `quota-exhausted` or `bad-key` response = mark exhausted for
+the rest of the month.
 
 ### Manual video import (owner, local Mac)
 

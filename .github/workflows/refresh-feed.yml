@@ -1,14 +1,14 @@
 name: Refresh feed
 
 # Autonomous feed importer. Walks channels in data/feed-channels.json,
-# scrapes the public YouTube watch page for each new video, pulls the
-# zh caption VTT, tokenizes, commits the result.
-# Zero API spend. No yt-dlp. No whisper. No audio download.
+# fetches Chinese captions via the transcript provider chain (free
+# python → ScrapeCreators → Supadata → SocialKit), tokenizes, commits.
+# No yt-dlp. No whisper. No audio download.
 
 on:
   schedule:
-    # 02:00 America/Chicago = 08:00 UTC
-    - cron: "0 8 * * *"
+    # Every 3 days, 02:00 America/Chicago (08:00 UTC)
+    - cron: "0 8 */3 * *"
   workflow_dispatch:
 
 permissions:
@@ -47,11 +47,15 @@ jobs:
           [ -f data/cedict.json ] || node scripts/build-cedict.mjs
 
       - name: Refresh feed
+        env:
+          SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
+          SUPADATA_API_KEY: ${{ secrets.SUPADATA_API_KEY }}
+          SOCIALKIT_API_KEY: ${{ secrets.SOCIALKIT_API_KEY }}
         run: node scripts/refresh-feed.mjs
 
       - name: Commit + push if changed
         run: |
-          PATHS="data/feed.json data/captions/ data/feed-blocklist.json data/feed-channels.json"
+          PATHS="data/feed.json data/captions/ data/feed-blocklist.json data/feed-channels.json data/feed-provider-usage.json"
           if [ -z "$(git status --porcelain $PATHS)" ]; then
             echo "No feed changes."
             exit 0
