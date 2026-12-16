@@ -37,13 +37,14 @@ jobs:
       - name: Install ffmpeg + yt-dlp + build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg cmake build-essential pipx
-          # Nightly yt-dlp: anti-bot bypasses land here weeks before stable.
-          # pipx isolates the install in its own venv so it doesn't collide
-          # with Ubuntu's dpkg-managed certifi (PEP 668).
-          pipx install --pip-args="--pre" "yt-dlp[default]"
-          echo "$HOME/.local/bin" >> $GITHUB_PATH
-          $HOME/.local/bin/yt-dlp --version
+          sudo apt-get install -y ffmpeg cmake build-essential python3-venv
+          # Nightly yt-dlp in an isolated venv to avoid colliding with
+          # Ubuntu's dpkg-managed packages (PEP 668). Anti-bot bypasses
+          # land in nightly weeks before stable.
+          python3 -m venv "$HOME/ytdlp-venv"
+          "$HOME/ytdlp-venv/bin/pip" install -U --pre "yt-dlp[default]"
+          echo "$HOME/ytdlp-venv/bin" >> $GITHUB_PATH
+          "$HOME/ytdlp-venv/bin/yt-dlp" --version
           ffmpeg -version | head -1
 
       - name: Cache whisper.cpp build
