@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // One-shot: downloads CEDICT if not cached, parses it, writes a lean
 // JSON dictionary keyed by simplified text to data/cedict.json.
-// This file is gitignored — it's used ONLY at video-import time on
-// your Mac. Nothing ships to the browser.
+// That file is gitignored. It's regenerated from mdbg.net on each
+// deploy (see .github/workflows/deploy.yml) and shipped as a static
+// asset for client-side word lookup in stories. Also read directly
+// by local import scripts on your Mac.
 
 import { createWriteStream, existsSync, writeFileSync, readFileSync } from "node:fs";
 import { createGunzip } from "node:zlib";
