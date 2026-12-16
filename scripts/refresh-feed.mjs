@@ -1,45 +1,42 @@
 #!/usr/bin/env node
-// Autonomous feed refresher. Runs daily via GH Action (and locally on demand).
+// Daily feed refresher. Captions-only — no audio download, no whisper.
 //
-// Discovery:    YouTube RSS per channel (no key, no cookie) — latest ~15.
-// Candidates:   shuffled within channel, round-robin across channels, with
-//               channel order shuffled per run for day-to-day diversity.
-// Transport:    audio download + whisper.cpp (primary).
-//               VTT grab + jieba (fallback when audio is blocked and zh CC
-//               is published, manual or auto).
-// Budget:       stop at 15 imports, 100 attempts, or 35 wall-clock minutes.
-// Memory:       data/feed-blocklist.json records failures; after 3 attempts
-//               a video is permanently skipped.
+// Discovery:  YouTube RSS per channel (no key, no cookie).
+// Candidates: shuffled within channel, round-robin across channels,
+//             with channel order shuffled per run for diversity.
+// Transport:  plain HTTPS GET of the public watch page → extract
+//             ytInitialPlayerResponse → pick a zh caption track →
+//             download VTT from its baseUrl. All different endpoints
+//             from yt-dlp's player API, so GHA datacenter IPs that
+//             are walled off from yt-dlp still reach these.
+// Budget:     stop at 15 imports, 100 attempts, or 35 min wall-clock.
+// Memory:     data/feed-blocklist.json records failures; permanent
+//             skip after 3 attempts.
+//
+// Limitations: only works for videos the watch-page HTML lists a zh
+// caption track for. In practice that means channels publishing manual
+// zh captions (DadaMandarin, Jiayou, MandarinClick, etc.). Channels
+// with no captions or English-only tracks silently drop out. Curate
+// data/feed-channels.json accordingly.
 //
 // Usage:
 //   node scripts/refresh-feed.mjs [--dry-run] [--channel=@handle]
-//   --dry-run  = list would-process URLs without downloading/transcribing
-//   --channel  = restrict to a single handle (debug)
 
-import {
-  existsSync,
-  readFileSync,
-  writeFileSync,
-  unlinkSync,
-} from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { tmpdir } from "node:os";
-import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import {
-  fetchMetadata,
-  pickZhSubtitle,
   tokenizeSegments,
   summarizeCoverage,
   writeCaptions,
   deleteCaptions,
-  YT_DLP_EXTRACTOR_ARGS,
 } from "./lib/transcribe-and-tokenize.mjs";
+import { ensureChannelIds, discoverChannel } from "./lib/rss-discover.mjs";
+import { fetchWatchMetadata } from "./lib/youtube-watch-scrape.mjs";
 import {
-  ensureChannelIds,
-  discoverChannel,
-} from "./lib/rss-discover.mjs";
-import { fetchVttSegments } from "./lib/vtt-to-segments.mjs";
+  fetchTranscript,
+  toWhisperShape,
+} from "./lib/youtube-transcript.mjs";
 
 const REPO_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const CHANNELS_JSON = join(REPO_ROOT, "data", "feed-channels.json");
@@ -47,17 +44,12 @@ const FEED_JSON = join(REPO_ROOT, "data", "feed.json");
 const VIDEOS_JSON = join(REPO_ROOT, "data", "videos.json");
 const SECTIONS_JSON = join(REPO_ROOT, "data", "sections.json");
 const BLOCKLIST_JSON = join(REPO_ROOT, "data", "feed-blocklist.json");
-const CAPTIONS_DIR = join(REPO_ROOT, "data", "captions");
-const WHISPER_MODEL = join(
-  process.env.HOME || "",
-  ".cache/whisper/ggml-medium.bin",
-);
 
 const FEED_CAP = 50;
 const TARGET_IMPORTS = 15;
 const MAX_ATTEMPTS = 100;
 const MAX_WALL_MS = 35 * 60 * 1000;
-const MAX_DURATION_S = 300;
+const MAX_DURATION_S = 1800;
 const BLOCKLIST_RETRY_LIMIT = 3;
 
 function parseArgs(argv) {
@@ -93,7 +85,6 @@ function shuffle(arr) {
   return a;
 }
 
-// Zip channels[].candidates[] round-robin into one flat list.
 function roundRobin(channelBuckets) {
   const out = [];
   let i = 0;
@@ -136,63 +127,6 @@ function recordFailure(blocklist, youtubeId, reason) {
   writeJson(BLOCKLIST_JSON, blocklist);
 }
 
-// --- audio + whisper path (same shape as before, inlined so we can keep
-// VTT fallback in the same try/catch and clean up on partial failure) ---
-
-function downloadAudio(url, youtubeId) {
-  const audioBase = join(tmpdir(), youtubeId);
-  const audioPath = `${audioBase}.wav`;
-  execFileSync(
-    "yt-dlp",
-    [
-      "-x",
-      "--audio-format",
-      "wav",
-      "--postprocessor-args",
-      "-ar 16000 -ac 1",
-      "-o",
-      `${audioBase}.%(ext)s`,
-      "--quiet",
-      "--no-warnings",
-      ...YT_DLP_EXTRACTOR_ARGS,
-      url,
-    ],
-    { stdio: ["ignore", "inherit", "inherit"] },
-  );
-  if (!existsSync(audioPath)) {
-    throw new Error(`yt-dlp did not produce ${audioPath}`);
-  }
-  return audioPath;
-}
-
-function runWhisper(audioPath, youtubeId) {
-  if (!existsSync(WHISPER_MODEL)) {
-    throw new Error(`Whisper model not found at ${WHISPER_MODEL}`);
-  }
-  const whisperBase = join(tmpdir(), `${youtubeId}-whisper`);
-  execFileSync(
-    "whisper-cli",
-    ["-m", WHISPER_MODEL, "-l", "zh", "-ojf", "-of", whisperBase, audioPath],
-    { stdio: ["ignore", "inherit", "inherit"] },
-  );
-  const whisperJsonPath = `${whisperBase}.json`;
-  const data = JSON.parse(readFileSync(whisperJsonPath, "utf8"));
-  try {
-    unlinkSync(whisperJsonPath);
-  } catch {
-    // tolerated
-  }
-  return data;
-}
-
-function safeUnlink(p) {
-  try {
-    if (p && existsSync(p)) unlinkSync(p);
-  } catch {
-    // tolerated
-  }
-}
-
 // --- main ---
 
 const started = Date.now();
@@ -223,7 +157,6 @@ console.log(
   `[refresh-feed] ${targetChannels.length} channel(s); feed=${feed.length}, known=${knownIds.size}, blocklist=${Object.keys(blocklist).length}`,
 );
 
-// Discover + shuffle within each channel
 const buckets = [];
 for (const ch of targetChannels) {
   let entries;
@@ -241,12 +174,11 @@ for (const ch of targetChannels) {
   });
   const shuffled = shuffle(eligible).map((e) => ({ ...e, channel: ch }));
   console.log(
-    `  [${ch.handle}] ${entries.length} in RSS, ${eligible.length} eligible → ${shuffled.length} candidates`,
+    `  [${ch.handle}] ${entries.length} in RSS, ${eligible.length} eligible`,
   );
   if (shuffled.length > 0) buckets.push(shuffled);
 }
 
-// Round-robin across channels (channel order shuffled per run)
 const candidates = roundRobin(shuffle(buckets));
 console.log(`[refresh-feed] ${candidates.length} candidates in pool`);
 
@@ -256,9 +188,6 @@ if (DRY_RUN) {
       `  [dry-run] ${c.channel.handle} ${c.youtubeId} ${c.title.slice(0, 60)}`,
     );
   }
-  console.log(
-    `[dry-run] (showed first ${Math.min(30, candidates.length)} of ${candidates.length})`,
-  );
   process.exit(0);
 }
 
@@ -275,109 +204,92 @@ for (const cand of candidates) {
     break;
   }
   if (Date.now() >= deadline) {
-    console.log(`[budget] ${MAX_WALL_MS / 60000}min wall-clock — stopping`);
+    console.log(`[budget] wall-clock deadline — stopping`);
     break;
   }
   attempts += 1;
 
-  const url = `https://www.youtube.com/watch?v=${cand.youtubeId}`;
-  const log = (m) => console.log(`  ${m}`);
   console.log(
     `[${attempts}/${MAX_ATTEMPTS}] ${cand.channel.handle} ${cand.youtubeId} ${cand.title.slice(0, 50)}`,
   );
 
-  // 1. metadata (duration + subtitles dict in one yt-dlp call)
   let meta;
   try {
-    meta = fetchMetadata(url);
+    meta = await fetchWatchMetadata(cand.youtubeId);
   } catch (e) {
-    log(`✗ metadata failed: ${e.message.split("\n")[0]}`);
-    recordFailure(blocklist, cand.youtubeId, "metadata-failed");
+    console.log(`  ✗ watch-page fetch failed: ${e.message.split("\n")[0]}`);
+    recordFailure(blocklist, cand.youtubeId, "watch-fetch-failed");
     continue;
   }
-  if (meta.durationS > MAX_DURATION_S) {
-    log(`skip: duration ${meta.durationS}s > ${MAX_DURATION_S}`);
+
+  if (meta.durationS != null && meta.durationS > MAX_DURATION_S) {
+    console.log(`  skip: duration ${meta.durationS}s > ${MAX_DURATION_S}`);
     recordFailure(blocklist, cand.youtubeId, "too-long");
-    // bump attempts to MAX so we don't keep refetching this each day
     blocklist[cand.youtubeId].attempts = BLOCKLIST_RETRY_LIMIT;
     writeJson(BLOCKLIST_JSON, blocklist);
     continue;
   }
 
-  // 2. try whisper (primary); on audio-download failure, try VTT (fallback)
-  let whisperData = null;
-  let source = "whisper-local";
-  let audioPath = null;
-
+  let transcript;
   try {
-    log(`[audio] downloading`);
-    audioPath = downloadAudio(url, cand.youtubeId);
+    transcript = fetchTranscript(cand.youtubeId);
   } catch (e) {
-    log(`audio blocked: ${e.message.split("\n")[0]}`);
-    const pick = pickZhSubtitle(meta);
-    if (!pick) {
-      log(`✗ no zh CC available — permafail`);
-      recordFailure(blocklist, cand.youtubeId, "audio-blocked-no-cc");
-      continue;
-    }
-    try {
-      log(`[vtt] fallback → ${pick.lang} (${pick.auto ? "auto" : "manual"})`);
-      whisperData = fetchVttSegments(url, cand.youtubeId, pick);
-      source = `youtube-cc-${pick.auto ? "auto" : "manual"}-${pick.lang}`;
-    } catch (ve) {
-      log(`✗ VTT fallback failed: ${ve.message.split("\n")[0]}`);
-      recordFailure(blocklist, cand.youtubeId, "audio-blocked-vtt-failed");
-      continue;
-    }
+    console.log(`  ✗ transcript fetch failed: ${e.message.split("\n")[0]}`);
+    recordFailure(blocklist, cand.youtubeId, "transcript-fetch-failed");
+    continue;
   }
 
-  if (!whisperData && audioPath) {
-    try {
-      log(`[whisper] ${meta.durationS}s`);
-      whisperData = runWhisper(audioPath, cand.youtubeId);
-    } catch (e) {
-      log(`✗ whisper failed: ${e.message.split("\n")[0]}`);
-      recordFailure(blocklist, cand.youtubeId, "whisper-failed");
-      safeUnlink(audioPath);
-      continue;
+  if (!transcript.ok) {
+    // IP block = systemic. Don't poison the blocklist with every
+    // candidate we happened to try while under the block — just stop.
+    if (transcript.reason === "ip-blocked") {
+      console.log(
+        `  ✗ ip-blocked — aborting run; try again later or curate from residential IP`,
+      );
+      break;
     }
-    safeUnlink(audioPath);
+    console.log(`  ✗ no transcript (${transcript.reason})`);
+    recordFailure(blocklist, cand.youtubeId, transcript.reason);
+    blocklist[cand.youtubeId].attempts = BLOCKLIST_RETRY_LIMIT;
+    writeJson(BLOCKLIST_JSON, blocklist);
+    continue;
   }
 
-  // 3. tokenize
   let cues;
   try {
-    cues = tokenizeSegments(whisperData);
+    cues = tokenizeSegments(toWhisperShape(transcript.cues));
   } catch (e) {
-    log(`✗ tokenize failed: ${e.message.split("\n")[0]}`);
+    console.log(`  ✗ tokenize failed: ${e.message.split("\n")[0]}`);
     recordFailure(blocklist, cand.youtubeId, "tokenize-failed");
     continue;
   }
   if (cues.length === 0) {
-    log(`✗ empty cues`);
+    console.log(`  ✗ empty cues`);
     recordFailure(blocklist, cand.youtubeId, "empty-cues");
     continue;
   }
 
   const videoId = `yt-${cand.youtubeId}`;
-  const captions = { video_id: videoId, source, cues };
-  writeCaptions(videoId, captions);
+  const source = `youtube-cc-${transcript.auto ? "auto" : "manual"}-${transcript.lang}`;
+  writeCaptions(videoId, { video_id: videoId, source, cues });
 
-  const section = inferSection(cand.title, sections);
+  const titleZh = meta.title ?? cand.title;
+  const section = inferSection(titleZh, sections);
   const cov = summarizeCoverage(cues);
+
   newEntries.push({
     id: videoId,
     youtube_id: cand.youtubeId,
-    title_zh: cand.title,
-    title_en: cand.title,
+    title_zh: titleZh,
+    title_en: titleZh,
     section,
     hsk_floor: 1,
-    duration_s: meta.durationS,
+    duration_s: meta.durationS ?? 0,
     channel_handle: cand.channel.handle,
     imported_at: new Date().toISOString(),
   });
-  log(
-    `✓ via ${source} HSK ${cov.resolvedVocab}/${cov.totalTokens} → section=${section}`,
+  console.log(
+    `  ✓ ${source} HSK ${cov.resolvedVocab}/${cov.totalTokens} → section=${section}`,
   );
 }
 
