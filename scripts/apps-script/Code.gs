@@ -55,6 +55,12 @@ function doPost(e) {
   resetFails_();
 
   const action = (body.action || "").trim();
+  // Serialize writes so overlapping POSTs don't drop appended rows
+  // (two concurrent appends can both read the same lastRow and clobber).
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) {
+    return jsonErr_("busy", "busy");
+  }
   try {
     if (action === "enrichment") {
       const rows = Array.isArray(body.data) ? body.data : [body.data];
@@ -69,6 +75,8 @@ function doPost(e) {
     return jsonErr_("unknown action");
   } catch (err) {
     return jsonErr_(String(err && err.message ? err.message : err));
+  } finally {
+    lock.releaseLock();
   }
 }
 
@@ -95,8 +103,11 @@ function recordFail_() {
 
 function resetFails_() {
   const props = PropertiesService.getScriptProperties();
-  props.deleteProperty(PROP_FAIL_COUNT);
-  props.deleteProperty(PROP_LOCKOUT_UNTIL);
+  // Reading first means we only pay the write cost if there's actually
+  // something to clear. Successful POSTs are the hot path.
+  const stored = props.getProperties();
+  if (stored[PROP_FAIL_COUNT] !== undefined) props.deleteProperty(PROP_FAIL_COUNT);
+  if (stored[PROP_LOCKOUT_UNTIL] !== undefined) props.deleteProperty(PROP_LOCKOUT_UNTIL);
 }
 
 function sha256Hex_(s) {
@@ -147,6 +158,7 @@ function upsertRows_(name, rows) {
   const headers = values[0];
   const idIdx = headers.indexOf("id");
   if (idIdx === -1) throw new Error(name + " sheet missing id column");
+  const updatedAtIdx = headers.indexOf("updated_at");
 
   const idToRow = {};
   for (let i = 1; i < values.length; i++) {
@@ -158,8 +170,21 @@ function upsertRows_(name, rows) {
   const appends = [];
   for (const row of rows) {
     if (!row || !row.id) continue;
-    if (headers.indexOf("updated_at") !== -1 && !row.updated_at) {
+    if (updatedAtIdx !== -1 && !row.updated_at) {
       row.updated_at = now;
+    }
+    // If the sheet already has a row with a strictly newer updated_at,
+    // this incoming write is stale (slower device finally flushed after
+    // a faster write landed). Skip it to preserve the newer state.
+    if (idToRow[row.id] && updatedAtIdx !== -1 && row.updated_at) {
+      const existingUpdatedAt =
+        values[idToRow[row.id] - 1][updatedAtIdx];
+      if (
+        existingUpdatedAt &&
+        new Date(existingUpdatedAt).getTime() > new Date(row.updated_at).getTime()
+      ) {
+        continue;
+      }
     }
     const outRow = headers.map(function (h) {
       if (row[h] !== undefined) return row[h];

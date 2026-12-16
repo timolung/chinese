@@ -3,8 +3,11 @@
 // localStorage.
 
 import type { Enrichment, ProgressRow } from "./types.ts";
+import { getProfileSheetsUrl } from "../settings/useProfile.ts";
 
-const SHEETS_URL = import.meta.env.VITE_SHEETS_URL as string | undefined;
+const DEFAULT_SHEETS_URL = import.meta.env.VITE_SHEETS_URL as
+  | string
+  | undefined;
 const PASSWORD_KEY = "write_password_v1";
 
 type Envelope<T> = { ok: true; data: T } | {
@@ -13,8 +16,16 @@ type Envelope<T> = { ok: true; data: T } | {
   code?: string;
 };
 
+// Profile override > compiled env default > empty (local-only mode).
+// Read at call-time so a Settings save takes effect without reload.
+export function getSheetsUrl(): string {
+  const override = getProfileSheetsUrl();
+  if (override) return override;
+  return DEFAULT_SHEETS_URL ?? "";
+}
+
 export function hasSheetsUrl(): boolean {
-  return typeof SHEETS_URL === "string" && SHEETS_URL.length > 0;
+  return getSheetsUrl().length > 0;
 }
 
 export function getCachedPassword(): string | null {
@@ -42,8 +53,9 @@ export function clearCachedPassword(): void {
 }
 
 async function get<T>(action: "enrichment" | "progress"): Promise<T> {
-  if (!SHEETS_URL) throw new Error("VITE_SHEETS_URL not configured");
-  const url = `${SHEETS_URL}?action=${action}`;
+  const base = getSheetsUrl();
+  if (!base) throw new Error("sync URL not configured");
+  const url = `${base}?action=${action}`;
   const resp = await fetch(url, { redirect: "follow" });
   const body = (await resp.json()) as Envelope<T>;
   if (!body.ok) throw new Error(body.error);
@@ -77,8 +89,9 @@ async function post(
   data: unknown,
   password: string,
 ): Promise<void> {
-  if (!SHEETS_URL) throw new Error("VITE_SHEETS_URL not configured");
-  const resp = await fetch(SHEETS_URL, {
+  const url = getSheetsUrl();
+  if (!url) throw new Error("sync URL not configured");
+  const resp = await fetch(url, {
     method: "POST",
     redirect: "follow",
     body: JSON.stringify({ action, password, data }),

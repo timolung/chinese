@@ -91,7 +91,7 @@ export function FeedItem({ entry, active, mount, muted }: Props) {
 
   return (
     <section
-      className="relative flex h-dvh snap-start snap-always flex-col gap-3 bg-neutral-950 p-3"
+      className="relative flex h-[calc(100dvh-var(--header-h))] snap-start snap-always flex-col gap-3 bg-neutral-950 p-3"
       style={{ scrollSnapStop: "always" }}
     >
       <div className="flex min-h-0 flex-1 items-center justify-center">

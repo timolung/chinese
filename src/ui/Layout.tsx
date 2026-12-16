@@ -1,51 +1,361 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { SyncButton } from "./SyncButton.tsx";
+
+type NavItem = {
+  to: string;
+  label: string;
+  children?: { to: string; label: string }[];
+};
+
+// Tap "Feed" → /feed. Press-and-hold "Feed" → submenu with "Saved".
+const navItems: NavItem[] = [
+  { to: "/review", label: "Review" },
+  { to: "/library", label: "Library" },
+  { to: "/feed", label: "Feed", children: [{ to: "/video", label: "Saved" }] },
+  { to: "/stories", label: "Stories" },
+  { to: "/settings", label: "Settings" },
+];
+
+const HOLD_MS = 450;
 
 export function Layout() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <div className="mx-auto flex min-h-full max-w-3xl flex-col">
-      <header className="flex items-center justify-between border-b border-neutral-800 px-4 py-3">
-        <NavLink to="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
+      <header className="sticky top-0 z-40 flex h-[var(--header-h)] items-center justify-between gap-3 border-b border-border bg-bg/95 px-4 backdrop-blur">
+        <NavLink
+          to="/"
+          onClick={closeMenu}
+          className="flex items-center gap-2 font-display text-lg font-medium tracking-tight text-text transition-colors duration-200 hover:text-accent"
+        >
           <img src="./panda.svg" alt="" className="h-6 w-6" />
           HSK
         </NavLink>
-        <nav className="flex gap-4 text-sm text-neutral-400">
-          <NavLink
-            to="/review"
-            className={({ isActive }) =>
-              isActive ? "text-neutral-100" : "hover:text-neutral-200"
-            }
+
+        {/* Desktop nav */}
+        <div className="hidden items-center gap-3 md:flex">
+          <nav className="flex gap-4 text-sm text-text-muted">
+            {navItems.map((item) => {
+              if (item.children) {
+                return (
+                  <HoldMenuItem
+                    key={item.to}
+                    item={{ ...item, children: item.children }}
+                    variant="desktop"
+                  />
+                );
+              }
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  className={({ isActive }) =>
+                    "transition-colors duration-200 " +
+                    (isActive ? "text-accent" : "hover:text-accent")
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              );
+            })}
+          </nav>
+          <SyncButton />
+        </div>
+
+        {/* Mobile hamburger — three bars morph into an X when open. */}
+        <button
+          type="button"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((v) => !v)}
+          className="flex h-10 w-10 items-center justify-center rounded-sm border border-border text-text transition-colors duration-200 hover:border-accent-border hover:text-accent active:scale-95 md:hidden"
+        >
+          <span className="relative block h-4 w-5">
+            <span
+              className={
+                "absolute left-0 block h-0.5 w-5 bg-current transition-transform duration-200 ease-out " +
+                (menuOpen ? "top-[7px] rotate-45" : "top-0")
+              }
+            />
+            <span
+              className={
+                "absolute left-0 top-[7px] block h-0.5 w-5 bg-current transition-opacity duration-200 ease-out " +
+                (menuOpen ? "opacity-0" : "opacity-100")
+              }
+            />
+            <span
+              className={
+                "absolute left-0 block h-0.5 w-5 bg-current transition-transform duration-200 ease-out " +
+                (menuOpen ? "top-[7px] -rotate-45" : "top-[14px]")
+              }
+            />
+          </span>
+        </button>
+
+        {/* Mobile dropdown */}
+        {menuOpen && (
+          <div
+            key={location.pathname}
+            className="absolute inset-x-0 top-full border-b border-border bg-surface shadow-md md:hidden"
           >
-            Review
-          </NavLink>
-          <NavLink
-            to="/library"
-            className={({ isActive }) =>
-              isActive ? "text-neutral-100" : "hover:text-neutral-200"
-            }
-          >
-            Library
-          </NavLink>
-          <NavLink
-            to="/video"
-            className={({ isActive }) =>
-              isActive ? "text-neutral-100" : "hover:text-neutral-200"
-            }
-          >
-            Saved
-          </NavLink>
-          <NavLink
-            to="/feed"
-            className={({ isActive }) =>
-              isActive ? "text-neutral-100" : "hover:text-neutral-200"
-            }
-          >
-            Feed
-          </NavLink>
-        </nav>
+            <nav className="flex flex-col">
+              {navItems.map((item) => {
+                if (item.children) {
+                  return (
+                    <HoldMenuItem
+                      key={item.to}
+                      item={{ ...item, children: item.children }}
+                      variant="mobile"
+                      onNavigate={closeMenu}
+                    />
+                  );
+                }
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    onClick={closeMenu}
+                    className={({ isActive }) =>
+                      "border-t border-border px-4 py-3 text-sm transition-colors " +
+                      (isActive
+                        ? "bg-surface-raised text-accent"
+                        : "text-text hover:bg-surface-raised hover:text-accent")
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                );
+              })}
+              <div className="border-t border-border px-4 py-3">
+                <SyncButton />
+              </div>
+            </nav>
+          </div>
+        )}
       </header>
       <main className="flex-1 px-4 py-6">
         <Outlet />
       </main>
     </div>
+  );
+}
+
+type HoldMenuItemProps = {
+  item: NavItem & { children: NonNullable<NavItem["children"]> };
+  variant: "desktop" | "mobile";
+  onNavigate?: () => void;
+};
+
+// A nav entry with two ways into the submenu:
+//   - Tap the chevron → open submenu (does not navigate)
+//   - Press-and-hold anywhere on the item → open submenu
+// A plain tap on the label navigates to the item's route.
+function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
+  const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const timerRef = useRef<number | null>(null);
+  const heldRef = useRef(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  const cancelTimer = () => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  };
+
+  const startHold = () => {
+    cancelTimer();
+    heldRef.current = false;
+    timerRef.current = window.setTimeout(() => {
+      heldRef.current = true;
+      setOpen(true);
+    }, HOLD_MS);
+  };
+
+  const endHold = () => {
+    cancelTimer();
+  };
+
+  const onLabelClick = (e: React.MouseEvent) => {
+    // Hold fired — swallow the navigate and keep the submenu open.
+    if (heldRef.current) {
+      e.preventDefault();
+      heldRef.current = false;
+      return;
+    }
+    // Normal tap → navigate.
+    setOpen(false);
+    onNavigate?.();
+  };
+
+  const onChevronClick = (e: React.MouseEvent) => {
+    // The chevron is its own button inside a container that also has
+    // hold handlers. If the hold already fired, no-op (the menu is
+    // already open); otherwise this is a plain tap on the arrow.
+    e.preventDefault();
+    e.stopPropagation();
+    if (heldRef.current) {
+      heldRef.current = false;
+      return;
+    }
+    setOpen((v) => !v);
+  };
+
+  // Dismiss on outside click or route change.
+  useEffect(() => {
+    if (!open) return;
+    const onDocDown = (e: PointerEvent) => {
+      if (!containerRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onDocDown);
+    return () => document.removeEventListener("pointerdown", onDocDown);
+  }, [open]);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => () => cancelTimer(), []);
+
+  if (variant === "desktop") {
+    return (
+      <div
+        ref={containerRef}
+        onPointerDown={startHold}
+        onPointerUp={endHold}
+        onPointerLeave={endHold}
+        onPointerCancel={endHold}
+        onContextMenu={(e) => e.preventDefault()}
+        className="relative inline-flex select-none items-center gap-0.5"
+      >
+        <NavLink
+          to={item.to}
+          onClick={onLabelClick}
+          className={({ isActive }) =>
+            "transition-colors duration-200 " +
+            (isActive ? "text-accent" : "hover:text-accent")
+          }
+        >
+          {item.label}
+        </NavLink>
+        <button
+          type="button"
+          onClick={onChevronClick}
+          aria-haspopup="menu"
+          aria-expanded={open}
+          aria-label={`Open ${item.label} submenu`}
+          className="rounded p-0.5 text-text-muted transition-colors duration-200 hover:text-accent"
+        >
+          <Chevron />
+        </button>
+        {open ? (
+          <div
+            role="menu"
+            className="absolute left-0 top-full z-50 mt-1 min-w-[8rem] overflow-hidden rounded-md border border-border bg-surface shadow-md"
+          >
+            {item.children.map((c) => (
+              <button
+                key={c.to}
+                role="menuitem"
+                onClick={() => {
+                  setOpen(false);
+                  onNavigate?.();
+                  navigate(c.to);
+                }}
+                className="block w-full px-3 py-2 text-left text-sm text-text transition-colors hover:bg-surface-raised hover:text-accent"
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
+  // Mobile. The row is split into a NavLink (navigates on tap) and
+  // a chevron button (opens submenu on tap). Hold anywhere on the row
+  // also opens the submenu.
+  const isFeedActive = location.pathname === item.to;
+  return (
+    <div
+      ref={containerRef}
+      onPointerDown={startHold}
+      onPointerUp={endHold}
+      onPointerLeave={endHold}
+      onPointerCancel={endHold}
+      onContextMenu={(e) => e.preventDefault()}
+      className={
+        "relative flex select-none items-stretch border-t border-border text-sm " +
+        (isFeedActive ? "bg-surface-raised" : "")
+      }
+    >
+      <NavLink
+        to={item.to}
+        onClick={onLabelClick}
+        className={({ isActive }) =>
+          "flex-1 px-4 py-3 transition-colors " +
+          (isActive
+            ? "text-accent"
+            : "text-text hover:bg-surface-raised hover:text-accent")
+        }
+      >
+        {item.label}
+      </NavLink>
+      <button
+        type="button"
+        onClick={onChevronClick}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={`Open ${item.label} submenu`}
+        className="flex items-center px-4 text-text-muted transition-colors hover:bg-surface-raised hover:text-accent"
+      >
+        <Chevron />
+      </button>
+      {open ? (
+        <div role="menu" className="absolute inset-x-0 top-full z-10 bg-surface">
+          {item.children.map((c) => (
+            <button
+              key={c.to}
+              role="menuitem"
+              onClick={() => {
+                setOpen(false);
+                onNavigate?.();
+                navigate(c.to);
+              }}
+              className="block w-full border-t border-border px-4 py-3 pl-10 text-left text-sm text-text transition-colors hover:bg-surface-raised hover:text-accent"
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function Chevron() {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      aria-hidden="true"
+      className="h-3 w-3 shrink-0 opacity-70"
+    >
+      <path
+        d="M3 4.5l3 3 3-3"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }

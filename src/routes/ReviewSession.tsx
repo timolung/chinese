@@ -11,7 +11,8 @@ import {
 } from "../data/useProgress.ts";
 import { isComplete, useSession } from "../review/session.ts";
 import { applyRating, type Rating } from "../review/sm2.ts";
-import { BreakdownPanel } from "../ui/BreakdownPanel.tsx";
+import { applyPracticeRating, isPracticeMode } from "../review/practice.ts";
+import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
 import { ExamplePanel } from "../ui/ExamplePanel.tsx";
 import { CardActions } from "../ui/CardActions.tsx";
 
@@ -42,8 +43,13 @@ export function ReviewSession() {
   if (!card) return null;
   const enriched = enrichment[currentId];
 
+  const practice = isPracticeMode(session.mode);
   function rate(rating: Rating) {
-    updateProgress(currentId, (prev) => applyRating(prev, currentId, rating));
+    updateProgress(currentId, (prev) =>
+      practice
+        ? applyPracticeRating(prev, currentId, rating)
+        : applyRating(prev, currentId, rating),
+    );
     session.recordRating(rating);
     session.advance();
   }
@@ -65,10 +71,10 @@ export function ReviewSession() {
   return (
     <div className="flex min-h-[70vh] flex-col">
       <div className="mb-3 space-y-2">
-        <div className="flex items-center justify-between gap-3 text-xs text-neutral-400">
+        <div className="flex items-center justify-between gap-3 text-xs text-text-muted">
           <button
             onClick={exit}
-            className="rounded px-2 py-1 text-neutral-400 hover:bg-neutral-800 hover:text-neutral-200"
+            className="rounded-sm px-2 py-1 text-text-muted transition-colors hover:bg-surface-raised hover:text-accent"
             aria-label="Exit session"
           >
             ← Exit
@@ -76,14 +82,19 @@ export function ReviewSession() {
           <span>
             {index + 1} / {queue.length}
             {correctRate !== null ? ` · ${correctRate}% correct` : ""}
+            {practice ? (
+              <span className="ml-2 rounded-sm border border-accent-border bg-accent-bg px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-sage-200">
+                Practice
+              </span>
+            ) : null}
           </span>
           <span>
             HSK {card.hsk_level} · {card.section ?? "—"}
           </span>
         </div>
-        <div className="h-1 w-full overflow-hidden rounded-full bg-neutral-900">
+        <div className="h-1 w-full overflow-hidden rounded-full bg-surface">
           <div
-            className="h-full bg-emerald-500 transition-[width] duration-200"
+            className="h-full bg-accent transition-[width] duration-200"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -91,28 +102,33 @@ export function ReviewSession() {
 
       <div
         onClick={() => !flipped && session.flip()}
-        className="flex flex-1 cursor-pointer select-none items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900 p-8"
+        className="flex flex-1 cursor-pointer select-none items-center justify-center rounded-lg border border-border bg-surface p-8 transition-colors duration-200 hover:border-accent-border"
       >
-        <div className="zh text-7xl leading-none">{card.simplified}</div>
+        <div className="zh text-7xl leading-none text-text">{card.simplified}</div>
       </div>
 
       {flipped ? (
         <div className="mt-4 space-y-4">
+          <CardActions id={currentId} />
+          <RatingRow onRate={rate} />
           <div>
-            <div className="text-xl text-neutral-100">{card.pinyin}</div>
-            <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-neutral-300">
+            <div className="font-display text-xl font-medium text-text">
+              {card.pinyin}
+            </div>
+            <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-text-muted">
               {card.english.map((e, i) => (
                 <li key={i}>{e}</li>
               ))}
             </ul>
           </div>
-          <CardActions id={currentId} />
-          <BreakdownPanel breakdown={enriched?.breakdown ?? null} />
+          <BreakdownWithDrillDown
+            word={card.simplified}
+            breakdown={enriched?.breakdown ?? null}
+          />
           <ExamplePanel wordId={currentId} />
-          <RatingRow onRate={rate} />
         </div>
       ) : (
-        <p className="mt-4 text-center text-sm text-neutral-500">
+        <p className="mt-4 text-center text-sm text-text-dim">
           Tap the card to reveal.
         </p>
       )}
@@ -131,25 +147,25 @@ function RatingRow({ onRate }: { onRate: (r: Rating) => void }) {
       rating: "again",
       label: "Again",
       hint: "<1d",
-      style: "bg-red-900/60 text-red-100 hover:bg-red-900/80",
+      style: "border-[var(--warn)]/50 bg-[var(--warn)]/15 text-[var(--warn)] hover:bg-[var(--warn)]/25",
     },
     {
       rating: "hard",
       label: "Hard",
       hint: "soon",
-      style: "bg-amber-900/60 text-amber-100 hover:bg-amber-900/80",
+      style: "border-[var(--highlight)]/50 bg-[var(--highlight)]/15 text-[var(--highlight)] hover:bg-[var(--highlight)]/25",
     },
     {
       rating: "good",
       label: "Good",
       hint: "next",
-      style: "bg-emerald-900/60 text-emerald-100 hover:bg-emerald-900/80",
+      style: "border-accent-border bg-accent-bg text-accent-fg hover:border-accent",
     },
     {
       rating: "easy",
       label: "Easy",
       hint: "later",
-      style: "bg-sky-900/60 text-sky-100 hover:bg-sky-900/80",
+      style: "border-[var(--info)]/50 bg-[var(--info)]/15 text-[var(--info)] hover:bg-[var(--info)]/25",
     },
   ];
   return (
@@ -158,9 +174,9 @@ function RatingRow({ onRate }: { onRate: (r: Rating) => void }) {
         <button
           key={b.rating}
           onClick={() => onRate(b.rating)}
-          className={`rounded-lg px-3 py-3 text-sm font-medium ${b.style}`}
+          className={`rounded-lg border px-3 py-3 text-sm font-medium transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.99] ${b.style}`}
         >
-          <div>{b.label}</div>
+          <div className="font-display">{b.label}</div>
           <div className="text-xs opacity-70">{b.hint}</div>
         </button>
       ))}
@@ -177,8 +193,10 @@ function SessionSummary() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">Session done</h1>
-        <p className="mt-1 text-sm text-neutral-400">
+        <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
+          Session done
+        </h1>
+        <p className="mt-2 text-sm text-text-muted">
           {reviewed} cards reviewed · {accuracy}% correct · {seconds}s
         </p>
       </div>
@@ -188,7 +206,7 @@ function SessionSummary() {
             reset();
             navigate("/review");
           }}
-          className="rounded bg-neutral-100 px-4 py-2 text-sm font-medium text-neutral-900"
+          className="rounded-md border border-accent-border bg-accent-bg px-4 py-2 text-sm font-medium text-accent-fg transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent hover:shadow-md active:translate-y-0 active:scale-[0.99]"
         >
           New session
         </button>
@@ -197,14 +215,12 @@ function SessionSummary() {
             reset();
             navigate("/");
           }}
-          className="rounded border border-neutral-700 px-4 py-2 text-sm text-neutral-300"
+          className="rounded-md border border-border bg-surface px-4 py-2 text-sm text-text transition-colors duration-200 hover:border-accent-border hover:text-accent"
         >
           Home
         </button>
       </div>
-      <p className="text-xs text-neutral-500">
-        Mode: {mode?.kind ?? "—"}
-      </p>
+      <p className="text-xs text-text-dim">Mode: {mode?.kind ?? "—"}</p>
     </div>
   );
 }

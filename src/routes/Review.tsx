@@ -9,9 +9,16 @@ import {
   buildQueue,
   countAllSections,
   countDue,
+  countLearned,
+  countStarred,
+  predictedAnchor,
   type ReviewMode,
 } from "../review/queries.ts";
+import { isUnseen } from "../review/sm2.ts";
+import { endOfLocalDay } from "../review/time.ts";
 import { useSession } from "../review/session.ts";
+import { limitFor, useSessionSize } from "../review/sessionSize.ts";
+import { SessionSizePicker } from "../review/SessionSizePicker.tsx";
 import sectionsJson from "../../data/sections.json";
 
 type SectionsDoc = { sections: string[] };
@@ -22,24 +29,58 @@ export function Review() {
   const { data: progress } = useProgress();
   const start = useSession((s) => s.start);
 
-  const dueCounts = useMemo(() => countDue(vocab, progress), [vocab, progress]);
-  const starredDueCount = useMemo(
-    () =>
-      vocab.filter((v) => {
-        const p = progress[v.id];
-        if (!p?.starred) return false;
-        return new Date(p.due).getTime() <= Date.now();
-      }).length,
+  const dueCounts = useMemo(
+    () => countDue(vocab, progress, endOfLocalDay()),
     [vocab, progress],
   );
   const newCount = useMemo(
-    () => vocab.filter((v) => !progress[v.id]).length,
+    () => vocab.filter((v) => isUnseen(progress[v.id])).length,
+    [vocab, progress],
+  );
+  const anchor = useMemo(
+    () => predictedAnchor(vocab, progress),
     [vocab, progress],
   );
   const sections = (sectionsJson as SectionsDoc).sections;
   const sectionCounts = useMemo(
-    () => countAllSections(vocab, progress, sections),
+    () => countAllSections(vocab, progress, sections, endOfLocalDay()),
     [vocab, progress, sections],
+  );
+  const learnedTotal = useMemo(
+    () => countLearned(vocab, progress),
+    [vocab, progress],
+  );
+  const starredTotal = useMemo(
+    () => countStarred(vocab, progress),
+    [vocab, progress],
+  );
+  const learningTotal = useMemo(
+    () =>
+      vocab.filter((v) => progress[v.id]?.status === "learning").length,
+    [vocab, progress],
+  );
+
+  // Shared practice-mode session size (the picker writes this).
+  const { size: practiceSize } = useSessionSize();
+  const practiceLimitN = limitFor(practiceSize);
+  const learnedByHsk = useMemo(
+    () => ({
+      1: countLearned(vocab, progress, { hsk_level: 1 }),
+      2: countLearned(vocab, progress, { hsk_level: 2 }),
+      3: countLearned(vocab, progress, { hsk_level: 3 }),
+    }),
+    [vocab, progress],
+  );
+  const learnedBySection = useMemo(() => {
+    const out: Record<string, number> = {};
+    for (const s of sections) {
+      out[s] = countLearned(vocab, progress, { section: s });
+    }
+    return out;
+  }, [vocab, progress, sections]);
+  const sectionsWithLearned = useMemo(
+    () => sections.filter((s) => learnedBySection[s] > 0),
+    [sections, learnedBySection],
   );
 
   // Sort: sections with actionable cards (due + unseen) first, then
@@ -58,7 +99,18 @@ export function Review() {
   );
 
   function go(mode: ReviewMode) {
-    const queue = buildQueue(vocab, progress, mode);
+    // Due queue respects the "today" semantic; other modes leave the
+    // default clock (new Date()) alone.
+    const clock = mode.kind === "due" ? endOfLocalDay() : new Date();
+    // Practice modes share one session-size setting; SM-2 modes leave
+    // buildQueue defaults alone.
+    const opts =
+      mode.kind === "learned" ||
+      mode.kind === "starred-all" ||
+      mode.kind === "learning"
+        ? { limit: practiceLimitN }
+        : {};
+    const queue = buildQueue(vocab, progress, mode, clock, opts);
     if (queue.length === 0) return;
     start(queue, mode);
     navigate("/review/session");
@@ -67,8 +119,10 @@ export function Review() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">Review</h1>
-        <p className="mt-1 text-sm text-neutral-400">
+        <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
+          Review
+        </h1>
+        <p className="mt-2 text-sm text-text-muted">
           Pick a queue. Scheduling is SM-2.
         </p>
       </div>
@@ -85,32 +139,115 @@ export function Review() {
           onClick={() => go({ kind: "due" })}
         />
         <ModeCard
-          title="Learn 10 new"
+          title={
+            anchor
+              ? `Learn 10 new · ${anchor.section ?? "mixed"}`
+              : "Learn 10 new"
+          }
           hint={
-            newCount > 0
-              ? `${newCount.toLocaleString()} unseen available`
+            anchor
+              ? anchor.section
+                ? `HSK ${anchor.hskLevel} · ${anchor.sectionUnseen} in section · ${newCount.toLocaleString()} total`
+                : `HSK ${anchor.hskLevel} · ${newCount.toLocaleString()} unseen`
               : "Every word has been seen"
           }
-          disabled={newCount === 0}
+          disabled={anchor === null}
           onClick={() => go({ kind: "new", limit: 10 })}
-        />
-        <ModeCard
-          title="Starred (due)"
-          hint={
-            starredDueCount > 0
-              ? `${starredDueCount} starred cards due`
-              : "No starred cards due"
-          }
-          disabled={starredDueCount === 0}
-          onClick={() => go({ kind: "starred" })}
         />
       </section>
 
+      <section className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-sm font-medium uppercase tracking-wide text-text-dim">
+            Practice
+          </h2>
+          <SessionSizePicker />
+        </div>
+        <p className="text-xs text-text-dim">
+          Drill without disturbing the SM-2 schedule. Shuffled, capped
+          by the session size above. Only <em>Again</em> demotes.
+        </p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <ModeCard
+            title="Review learned words"
+            hint={
+              learnedTotal > 0
+                ? `${learnedTotal.toLocaleString()} learned available`
+                : "Nothing learned yet"
+            }
+            disabled={learnedTotal === 0}
+            onClick={() => go({ kind: "learned" })}
+          />
+          <ModeCard
+            title="Practice all starred"
+            hint={
+              starredTotal > 0
+                ? `${starredTotal} starred cards`
+                : "No starred cards yet"
+            }
+            disabled={starredTotal === 0}
+            onClick={() => go({ kind: "starred-all" })}
+          />
+          <ModeCard
+            title="Review all learning"
+            hint={
+              learningTotal > 0
+                ? `${learningTotal} learning cards`
+                : "No learning cards yet"
+            }
+            disabled={learningTotal === 0}
+            onClick={() => go({ kind: "learning" })}
+          />
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {[1, 2, 3].map((lvl) => {
+            const n = learnedByHsk[lvl as 1 | 2 | 3];
+            return (
+              <button
+                key={lvl}
+                disabled={n === 0}
+                onClick={() =>
+                  go({ kind: "learned", scope: { hsk_level: lvl as 1 | 2 | 3 } })
+                }
+                className="rounded-sm border border-border bg-surface px-3 py-1.5 text-xs text-text transition-colors duration-200 hover:border-accent-border hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                HSK {lvl}
+                <span className="ml-1 text-text-dim">· {n}</span>
+              </button>
+            );
+          })}
+        </div>
+        {sectionsWithLearned.length > 0 ? (
+          <details className="rounded-md border border-border bg-surface">
+            <summary className="cursor-pointer select-none px-3 py-2 text-xs text-text-muted transition-colors hover:text-accent">
+              Review learned by section ({sectionsWithLearned.length})
+            </summary>
+            <ul className="divide-y divide-border border-t border-border">
+              {sectionsWithLearned.map((s) => (
+                <li key={s}>
+                  <button
+                    onClick={() =>
+                      go({ kind: "learned", scope: { section: s } })
+                    }
+                    className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm text-text transition-colors hover:bg-surface-raised hover:text-accent"
+                  >
+                    <span className="truncate">{s}</span>
+                    <span className="shrink-0 text-xs text-text-dim">
+                      {learnedBySection[s]} learned
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ) : null}
+      </section>
+
       <section>
-        <h2 className="mb-2 text-sm font-medium uppercase tracking-wide text-neutral-500">
+        <h2 className="mb-2 text-sm font-medium uppercase tracking-wide text-text-dim">
           By section
         </h2>
-        <ul className="divide-y divide-neutral-900 overflow-hidden rounded-lg border border-neutral-800">
+        <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface">
           {sortedSections.map((s) => {
             const c = sectionCounts[s];
             const actionable = c.due + c.unseen;
@@ -119,9 +256,11 @@ export function Review() {
                 <button
                   onClick={() => go({ kind: "section", section: s })}
                   disabled={actionable === 0}
-                  className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-neutral-900 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-surface-raised disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  <span className="truncate text-sm font-medium">{s}</span>
+                  <span className="truncate text-sm font-medium text-text">
+                    {s}
+                  </span>
                   <SectionCountsLine c={c} />
                 </button>
               </li>
@@ -148,10 +287,12 @@ function ModeCard({
     <button
       disabled={disabled}
       onClick={onClick}
-      className="rounded-lg border border-neutral-800 bg-neutral-900 p-5 text-left transition hover:border-neutral-700 disabled:cursor-not-allowed disabled:opacity-40"
+      className="group rounded-lg border border-border bg-surface p-5 text-left transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent-border hover:shadow-md active:translate-y-0 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:border-border disabled:hover:shadow-none"
     >
-      <div className="text-lg font-medium">{title}</div>
-      <div className="mt-1 text-sm text-neutral-400">{hint}</div>
+      <div className="font-display text-lg font-medium text-text transition-colors group-enabled:group-hover:text-accent">
+        {title}
+      </div>
+      <div className="mt-1 text-sm text-text-muted">{hint}</div>
     </button>
   );
 }
@@ -170,21 +311,21 @@ function SectionCountsLine({
   return (
     <span className="flex shrink-0 items-center gap-1.5 text-xs">
       {c.due > 0 ? (
-        <span className="rounded bg-emerald-900/50 px-1.5 py-0.5 text-emerald-200">
+        <span className="rounded-sm border border-accent-border bg-accent-bg px-1.5 py-0.5 text-sage-200">
           {c.due} due
         </span>
       ) : null}
       {c.unseen > 0 ? (
-        <span className="rounded bg-neutral-800 px-1.5 py-0.5 text-neutral-300">
+        <span className="rounded-sm bg-surface-raised px-1.5 py-0.5 text-text">
           {c.unseen} new
         </span>
       ) : null}
       {c.learned > 0 && c.due === 0 && c.unseen === 0 ? (
-        <span className="rounded bg-neutral-800/50 px-1.5 py-0.5 text-neutral-500">
+        <span className="rounded-sm bg-surface-raised/60 px-1.5 py-0.5 text-text-dim">
           {c.learned} learned
         </span>
       ) : null}
-      <span className="text-neutral-500">/ {c.total}</span>
+      <span className="text-text-dim">/ {c.total}</span>
     </span>
   );
 }

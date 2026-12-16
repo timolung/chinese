@@ -33,10 +33,10 @@ export function CardActions({ id }: { id: string }) {
         aria-label={starred ? "Unstar" : "Star"}
         aria-pressed={starred}
         className={
-          "touch-manipulation rounded border px-3 py-1.5 text-sm transition " +
+          "touch-manipulation rounded-sm border px-3 py-1.5 text-sm transition-colors duration-200 " +
           (starred
-            ? "border-amber-700 bg-amber-900/40 text-amber-200"
-            : "border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-neutral-700")
+            ? "border-[var(--highlight)]/60 bg-[var(--highlight)]/20 text-[var(--highlight)]"
+            : "border-border bg-surface text-text-muted hover:border-accent-border hover:text-accent")
         }
       >
         {starred ? "★ Starred" : "☆ Star"}
@@ -54,10 +54,10 @@ export function CardActions({ id }: { id: string }) {
         aria-label={isLearned ? "Mark not known" : "Mark known"}
         aria-pressed={isLearned}
         className={
-          "touch-manipulation rounded border px-3 py-1.5 text-sm transition " +
+          "touch-manipulation rounded-sm border px-3 py-1.5 text-sm transition-colors duration-200 " +
           (isLearned
-            ? "border-emerald-700 bg-emerald-900/40 text-emerald-200"
-            : "border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-neutral-700")
+            ? "border-accent-border bg-accent-bg text-accent-fg"
+            : "border-border bg-surface text-text-muted hover:border-accent-border hover:text-accent")
         }
       >
         {isLearned ? "☑ Known" : "☐ Known"}

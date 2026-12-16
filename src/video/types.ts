@@ -8,10 +8,13 @@ export type CedictEntry = {
   english: string[];
 };
 
+// `chars` is optional so non-video callers (stories) can reuse the
+// token shape for the WordPopup without supplying per-character
+// timing. Video continues to always set it from the whisper pipeline.
 export type CaptionToken = {
   text: string;
   vocab_id: string | null;
-  chars: CaptionChar[];
+  chars?: CaptionChar[];
   cedict?: CedictEntry;
 };
 

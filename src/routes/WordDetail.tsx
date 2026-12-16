@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { useVocab } from "../data/useVocab.ts";
 import { useEnrichmentEntry } from "../data/useEnrichment.ts";
-import { BreakdownPanel } from "../ui/BreakdownPanel.tsx";
+import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
 import { ExamplePanel } from "../ui/ExamplePanel.tsx";
 import { CardActions } from "../ui/CardActions.tsx";
 
@@ -40,7 +40,10 @@ export function WordDetail() {
         ))}
       </ul>
       <CardActions id={v.id} />
-      <BreakdownPanel breakdown={entry?.breakdown ?? null} />
+      <BreakdownWithDrillDown
+        word={v.simplified}
+        breakdown={entry?.breakdown ?? null}
+      />
       <ExamplePanel wordId={v.id} />
     </div>
   );

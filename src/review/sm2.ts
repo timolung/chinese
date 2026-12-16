@@ -116,12 +116,22 @@ export function applyRating(
   };
 }
 
-// A card is "due" when it's in the rotation (has a progress row) and
-// its scheduled time has passed. Never-reviewed cards are "new", not
-// "due" — they only enter the rotation after the first rating.
+// A card is "due" when it's in the rotation (has a progress row), has
+// been reviewed at least once (status !== "new"), and its scheduled
+// time has passed. Never-reviewed or reset-to-new cards are unseen,
+// not due — they only enter the rotation after the first rating.
 export function isDue(row: ProgressRow | null, now: Date = new Date()): boolean {
   if (!row) return false;
+  if (row.status === "new") return false;
   return new Date(row.due).getTime() <= now.getTime();
+}
+
+// A card is "unseen" when it has no progress row or its row was reset
+// to the "new" status (via resetToNew). Both cases mean the Learn-New
+// queue should offer it.
+export function isUnseen(row: ProgressRow | null | undefined): boolean {
+  if (!row) return true;
+  return row.status === "new";
 }
 
 // Quick-mark a word as "I already know this" — sets status to learned

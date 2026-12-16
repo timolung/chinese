@@ -6,9 +6,10 @@ import {
   WriteLockedOutError,
   WriteUnauthorizedError,
 } from "./sync.ts";
+import type { PromptReason } from "./passwordPrompter.ts";
 
 type Prompt = {
-  reason: "first-write" | "expired";
+  reason: PromptReason;
   resolve: (pw: string | null) => void;
 };
 
@@ -16,10 +17,13 @@ export function useWritePassword() {
   const [prompt, setPrompt] = useState<Prompt | null>(null);
   const [error, setError] = useState<string | undefined>(undefined);
 
+  // When `message` is provided, surface it in the modal instead of
+  // wiping the slate — the common case is a 401 retry where we want
+  // the user to see "that password didn't match" above the input.
   const promptPassword = useCallback(
-    (reason: Prompt["reason"]): Promise<string | null> =>
+    (reason: PromptReason, message?: string): Promise<string | null> =>
       new Promise((resolve) => {
-        setError(undefined);
+        setError(message);
         setPrompt({ reason, resolve });
       }),
     [],
@@ -33,7 +37,6 @@ export function useWritePassword() {
     [prompt],
   );
 
-  // Wrap a write; prompts for password if needed, retries once on 401.
   const withPassword = useCallback(
     async <T>(write: (password: string) => Promise<T>): Promise<T | null> => {
       let password = getCachedPassword();
@@ -48,8 +51,10 @@ export function useWritePassword() {
       } catch (err) {
         if (err instanceof WriteUnauthorizedError) {
           clearCachedPassword();
-          setError("That password didn't match.");
-          const retry = await promptPassword("expired");
+          const retry = await promptPassword(
+            "expired",
+            "That password didn't match.",
+          );
           if (!retry) return null;
           const result = await write(retry);
           setCachedPassword(retry);
