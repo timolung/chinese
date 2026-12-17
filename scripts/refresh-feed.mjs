@@ -10,7 +10,11 @@
 //              with per-provider monthly quota tracked in
 //              data/feed-provider-usage.json.
 // Budget:      stop at 15 imports, 100 attempts, or 35 min wall-clock.
-//              Per-video duration capped at MAX_DURATION_S.
+//              MAX_DURATION_S is a pre-pay gate only: when the watch-
+//              page scrape gives us duration up front we skip over-long
+//              videos for free. If the scrape fails and we fall through
+//              to a paid transcript, we keep whatever comes back — no
+//              point throwing away a credit we've already spent.
 // Memory:      data/feed-blocklist.json records failures; permanent
 //              skip after 3 attempts.
 //
@@ -294,18 +298,11 @@ for (const cand of candidates) {
     continue;
   }
 
-  // Post-transcript duration check — only matters when watch-fetch
-  // failed above (meta is null). Uses the last cue's endMs as an
-  // approximation of video length.
+  // No post-transcript duration gate: MAX_DURATION_S is a pre-pay
+  // filter. Once we've spent a credit, keep whatever came back —
+  // throwing it away would double-charge us on the next run.
   const lastCueEnd = transcript.cues.at(-1)?.to_ms ?? 0;
   const inferredDurationS = Math.round(lastCueEnd / 1000);
-  if (meta?.durationS == null && inferredDurationS > MAX_DURATION_S) {
-    console.log(`  skip: transcript-inferred duration ${inferredDurationS}s > ${MAX_DURATION_S}`);
-    recordFailure(blocklist, cand.youtubeId, "too-long");
-    blocklist[cand.youtubeId].attempts = BLOCKLIST_RETRY_LIMIT;
-    writeJson(BLOCKLIST_JSON, blocklist);
-    continue;
-  }
 
   let cues;
   try {
