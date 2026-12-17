@@ -247,7 +247,12 @@ export function Stories() {
               if (v === "all") setHsk("all");
               else setHsk(Number(v) as HskLevel);
             }}
-            className="rounded-sm border border-border bg-surface px-2 py-1.5 text-xs text-text transition-colors hover:border-accent-border focus:border-accent-border"
+            className={
+              "rounded-sm border px-2 py-1.5 text-xs transition-colors " +
+              (hsk !== "all"
+                ? "border-accent bg-accent-bg text-accent-fg"
+                : "border-border bg-surface text-text-muted hover:border-accent-border focus:border-accent-border")
+            }
           >
             <option value="all">All levels · {readCounts[readFilter]}</option>
             {HSK_LEVELS.map((lvl) => (
