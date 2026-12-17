@@ -70,35 +70,37 @@ export function Settings() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">Settings</h1>
-        <p className="mt-1 text-sm text-neutral-400">
+        <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
+          Settings
+        </h1>
+        <p className="mt-1 text-sm text-text-muted">
           Per-browser preferences. Nothing here leaves this device.
         </p>
       </div>
 
-      <section className="space-y-3 rounded-lg border border-neutral-800 bg-neutral-950 p-4">
+      <section className="space-y-3 rounded-lg border border-border bg-surface p-4">
         <header className="flex items-baseline justify-between gap-3">
-          <h2 className="text-sm font-medium text-neutral-200">
+          <h2 className="text-sm font-medium text-text">
             Sync backend
           </h2>
           <span
             className={
-              "rounded px-1.5 py-0.5 text-[11px] uppercase tracking-wide " +
+              "rounded-sm px-1.5 py-0.5 text-[11px] uppercase tracking-wide " +
               (sourceLabel === "custom"
-                ? "bg-sky-900/60 text-sky-200"
-                : "bg-neutral-800 text-neutral-300")
+                ? "bg-accent-bg text-sage-200"
+                : "bg-surface-raised text-text-muted")
             }
           >
             {sourceLabel}
           </span>
         </header>
-        <p className="text-xs text-neutral-400">
+        <p className="text-xs text-text-muted">
           Paste the endpoint URL of your own sync backend to use your own
           progress store. Leave blank to use the default.
         </p>
         <div className="space-y-1">
-          <label htmlFor="sheetsUrl" className="text-xs text-neutral-500">
-            Currently active: <span className="break-all text-neutral-300">{active || "(none — running local-only)"}</span>
+          <label htmlFor="sheetsUrl" className="text-xs text-text-dim">
+            Currently active: <span className="break-all text-text-muted">{active || "(none — running local-only)"}</span>
           </label>
           <input
             id="sheetsUrl"
@@ -113,13 +115,13 @@ export function Settings() {
               setNotice(null);
             }}
             placeholder="https://script.google.com/..."
-            className="w-full rounded border border-neutral-800 bg-neutral-900 px-3 py-2 text-sm text-neutral-100 placeholder:text-neutral-600"
+            className="w-full rounded-sm border border-border bg-bg px-3 py-2 text-sm text-text placeholder:text-text-dim"
           />
           {error ? (
-            <p className="text-xs text-red-400">{error}</p>
+            <p className="text-xs text-warn">{error}</p>
           ) : null}
           {notice && !error ? (
-            <p className="text-xs text-emerald-400">{notice}</p>
+            <p className="text-xs text-accent">{notice}</p>
           ) : null}
         </div>
         <div className="flex gap-2">
@@ -127,7 +129,7 @@ export function Settings() {
             type="button"
             onClick={handleSave}
             disabled={busy || draft.trim() === override}
-            className="rounded bg-neutral-100 px-3 py-1.5 text-sm font-medium text-neutral-900 disabled:opacity-40"
+            className="rounded-sm bg-accent px-3 py-1.5 text-sm font-medium text-accent-fg disabled:opacity-40"
           >
             {busy ? "Saving…" : "Save"}
           </button>
@@ -135,15 +137,15 @@ export function Settings() {
             type="button"
             onClick={handleClear}
             disabled={busy || override.length === 0}
-            className="rounded border border-neutral-700 px-3 py-1.5 text-sm text-neutral-300 disabled:opacity-40"
+            className="rounded-sm border border-border px-3 py-1.5 text-sm text-text disabled:opacity-40"
           >
             Clear and use default
           </button>
         </div>
       </section>
 
-      <div className="pt-2 text-xs text-neutral-500">
-        <Link to="/" className="underline hover:text-neutral-300">
+      <div className="pt-2 text-xs text-text-dim">
+        <Link to="/" className="text-text-muted underline">
           ← Home
         </Link>
       </div>

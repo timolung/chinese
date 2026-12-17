@@ -1,27 +1,55 @@
 #!/usr/bin/env node
-// Extract HSK 3.0 levels 1-3 from krmanik/HSK-3.0 TSV files.
-// Emits data/vocab.json with: id, simplified, pinyin, english, hsk_level.
+// Extract HSK 3.0 levels 1-6 plus the merged 7-9 band from
+// krmanik/HSK-3.0 TSV files. Emits data/vocab.json with:
+// id, simplified, pinyin, english, hsk_level.
 // Expects sibling checkout of krmanik/HSK-3.0 at ../HSK-3.0.
+//
+// HSK 3.0 publishes 7, 8, 9 as a single "advanced" band in one TSV;
+// we store those entries as hsk_level: 7 and leave it to UI to label
+// the bucket "HSK 7-9".
+//
+// Re-runs preserve `section` tags on existing ids. Newly-extracted ids
+// (e.g. HSK 4-6 on a first run) land without a section; tag them later
+// with scripts/tag-sections.mjs (uses Claude Haiku — costs money).
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SOURCE_DIR = path.resolve(
-  __dirname,
-  "..",
-  "..",
-  "HSK-3.0",
-  "Scripts and data",
-  "tsv",
-);
+// HSK-3.0 lives either next to the gh-pages repo or next to its parent
+// (Documents/). HSK_3_DIR env var wins if set.
+const CANDIDATE_DIRS = [
+  process.env.HSK_3_DIR,
+  path.resolve(__dirname, "..", "..", "HSK-3.0", "Scripts and data", "tsv"),
+  path.resolve(
+    __dirname,
+    "..",
+    "..",
+    "..",
+    "HSK-3.0",
+    "Scripts and data",
+    "tsv",
+  ),
+].filter(Boolean);
+const SOURCE_DIR = CANDIDATE_DIRS.find((d) => fs.existsSync(d));
 const OUT = path.resolve(__dirname, "..", "data", "vocab.json");
 
-const LEVEL_FILES = { 1: "HSK 1.tsv", 2: "HSK 2.tsv", 3: "HSK 3.tsv" };
+const LEVEL_FILES = {
+  1: "HSK 1.tsv",
+  2: "HSK 2.tsv",
+  3: "HSK 3.tsv",
+  4: "HSK 4.tsv",
+  5: "HSK 5.tsv",
+  6: "HSK 6.tsv",
+  // Level 7 holds the merged 7/8/9 band (one TSV upstream).
+  7: "HSK 7-9.tsv",
+};
 
-if (!fs.existsSync(SOURCE_DIR)) {
-  console.error(`Source dir not found: ${SOURCE_DIR}`);
+if (!SOURCE_DIR) {
+  console.error("HSK-3.0 source dir not found. Tried:");
+  for (const d of CANDIDATE_DIRS) console.error(`  ${d}`);
+  console.error("Set HSK_3_DIR to override.");
   process.exit(1);
 }
 
@@ -33,6 +61,18 @@ function splitDef(def) {
     .map((s) => s.trim())
     .filter(Boolean)
     .slice(0, 3);
+}
+
+// Preserve section tags from a prior vocab.json (expensive to recompute —
+// scripts/tag-sections.mjs classifies with Claude Haiku).
+const priorSections = new Map();
+if (fs.existsSync(OUT)) {
+  try {
+    const prior = JSON.parse(fs.readFileSync(OUT, "utf8"));
+    for (const v of prior) if (v.section) priorSections.set(v.id, v.section);
+  } catch {
+    /* fresh write is fine */
+  }
 }
 
 const out = [];
@@ -50,16 +90,24 @@ for (const [levelStr, file] of Object.entries(LEVEL_FILES)) {
     if (english.length === 0) continue;
     index += 1;
     const id = `hsk3-${level}-${String(index).padStart(3, "0")}`;
-    out.push({ id, simplified, pinyin, english, hsk_level: level });
+    const entry = { id, simplified, pinyin, english, hsk_level: level };
+    const section = priorSections.get(id);
+    if (section) entry.section = section;
+    out.push(entry);
   }
 }
 
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + "\n");
 
-const byLevel = { 1: 0, 2: 0, 3: 0 };
-for (const e of out) byLevel[e.hsk_level]++;
+const byLevel = {};
+let untagged = 0;
+for (const e of out) {
+  byLevel[e.hsk_level] = (byLevel[e.hsk_level] ?? 0) + 1;
+  if (!e.section) untagged++;
+}
 console.log(`Wrote ${out.length} entries to ${path.relative(process.cwd(), OUT)}`);
-console.log(`  HSK 1: ${byLevel[1]}`);
-console.log(`  HSK 2: ${byLevel[2]}`);
-console.log(`  HSK 3: ${byLevel[3]}`);
+for (const level of Object.keys(LEVEL_FILES)) {
+  console.log(`  HSK ${level}: ${byLevel[level] ?? 0}`);
+}
+console.log(`  untagged (no section): ${untagged}`);

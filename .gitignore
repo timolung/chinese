@@ -13,3 +13,4 @@ data/cedict.json
 # Local-only planning/scratch — keep on disk, don't ship
 openspec/
 missing-*.txt
+vocab-export*.tsv

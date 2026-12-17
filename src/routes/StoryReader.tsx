@@ -1,17 +1,28 @@
-// Story reader. Fetches data/stories/<id>.json lazily, renders
-// paragraphs with each word as a tap target. Tap opens the shared
-// WordPopup; tap the same word again (or the backdrop) closes it.
-// Known words are dimmed.
+// Story reader. Fetches data/stories/<id>.json lazily, derives raw
+// text from the story (either `paragraphs_raw` if the story was
+// authored dynamically, or by joining pre-tokenized tokens for
+// legacy stories), segments client-side against vocab + CEDICT, and
+// resolves gloss/vocab metadata at render time.
+//
+// "At render time" is the point of this architecture: when a new
+// HSK word is added to vocab.json later, every existing story that
+// contains that word picks up the richer card automatically — no
+// need to re-run an import pipeline over every story file.
 
-import { useCallback, useEffect, useState } from "react";
-import { Navigate, useParams, Link } from "react-router-dom";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Navigate, useNavigate, useParams, Link } from "react-router-dom";
 import { useProgress } from "../data/useProgress.ts";
+import { useVocab } from "../data/useVocab.ts";
 import type { CaptionToken } from "../video/types.ts";
 import { WordPopup } from "../video/WordPopup.tsx";
 import type { Story } from "../stories/types.ts";
 import { useStoriesRead } from "../stories/useStoriesRead.ts";
+import { ReadToggleButton } from "../stories/ReadToggleButton.tsx";
+import { useCedict } from "../stories/useCedict.ts";
+import { getMaxKeyLen } from "../stories/cedictStore.ts";
+import { segment, type RawToken } from "../stories/segmenter.ts";
 import { tokenClass, tokenStateFrom } from "../ui/tokenStyles.ts";
-import type { ProgressRow } from "../data/types.ts";
+import type { ProgressRow, Vocab } from "../data/types.ts";
 
 const storyModules = import.meta.glob<{ default: Story }>(
   "../../data/stories/*.json",
@@ -21,16 +32,34 @@ function pathFor(id: string): string {
   return `../../data/stories/${id}.json`;
 }
 
+// Legacy stories bake tokens; new stories ship raw strings. Either
+// way we need a flat string per paragraph for the segmenter.
+function rawTitle(story: Story): string {
+  if (story.title_raw) return story.title_raw;
+  if (story.title_tokens)
+    return story.title_tokens.map((t) => t.text).join("");
+  return story.title_zh;
+}
+
+function rawParagraphs(story: Story): string[] {
+  if (story.paragraphs_raw) return story.paragraphs_raw;
+  if (story.paragraphs)
+    return story.paragraphs.map((p) => p.tokens.map((t) => t.text).join(""));
+  return [];
+}
+
 export function StoryReader() {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const { data: progress } = useProgress();
+  const vocab = useVocab();
   const { has, markRead, markUnread } = useStoriesRead();
+  const { ready: cedictReady, lookup: cedictLookup } = useCedict();
   const [story, setStory] = useState<Story | null>(null);
   const [notFound, setNotFound] = useState(false);
   const [pressedToken, setPressedToken] = useState<CaptionToken | null>(null);
+  const isRead = id ? has(id) : false;
 
-  // Open effect depends on [id], not on map state, so a `markUnread`
-  // on the current story does not re-trigger `markRead` here.
   useEffect(() => {
     if (!id) return;
     const loader = storyModules[pathFor(id)];
@@ -42,12 +71,67 @@ export function StoryReader() {
     loader().then((mod) => {
       if (cancelled) return;
       setStory(mod.default);
-      markRead(id);
     });
     return () => {
       cancelled = true;
     };
-  }, [id, markRead]);
+  }, [id]);
+
+  // Vocab headword → entry lookup. Built once per vocab update so
+  // paragraph-token rendering is O(1) per token.
+  const vocabByHeadword = useMemo(() => {
+    const m = new Map<string, Vocab>();
+    for (const v of vocab) m.set(v.simplified, v);
+    return m;
+  }, [vocab]);
+
+  // Segmenter dictionary: union of vocab headwords and (once loaded)
+  // CEDICT keys. Changing this re-segments paragraphs on next memo.
+  const dict = useMemo(() => {
+    let maxLen = 1;
+    for (const v of vocab) if (v.simplified.length > maxLen) maxLen = v.simplified.length;
+    const cedictMax = cedictReady ? getMaxKeyLen() : 0;
+    if (cedictMax > maxLen) maxLen = cedictMax;
+    return {
+      has: (w: string) =>
+        vocabByHeadword.has(w) || (cedictReady && cedictLookup(w) !== null),
+      maxLen,
+    };
+  }, [vocab, vocabByHeadword, cedictReady, cedictLookup]);
+
+  // Raw text, segmented. Memoized so resolved tokens below have
+  // stable identities across renders, which the pressedToken ===
+  // check relies on.
+  type DisplayToken = CaptionToken & { kind: "word" | "punct" };
+  function resolve(raw: RawToken): DisplayToken {
+    if (raw.kind === "punct") {
+      return { text: raw.text, vocab_id: null, kind: "punct" };
+    }
+    const v = vocabByHeadword.get(raw.text);
+    const cedict = v ? undefined : (cedictLookup(raw.text) ?? undefined);
+    return {
+      text: raw.text,
+      vocab_id: v ? v.id : null,
+      cedict,
+      kind: "word",
+    };
+  }
+
+  const titleTokens: DisplayToken[] = useMemo(
+    () => (story ? segment(rawTitle(story), dict).map(resolve) : []),
+    // `dict` folds in vocab + cedict identity; re-memo covers token
+    // resolution too since resolve closes over the same inputs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [story, dict],
+  );
+  const paragraphTokens: DisplayToken[][] = useMemo(
+    () =>
+      story
+        ? rawParagraphs(story).map((p) => segment(p, dict).map(resolve))
+        : [],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [story, dict],
+  );
 
   const closePopup = useCallback(() => setPressedToken(null), []);
   const onTokenTap = useCallback((token: CaptionToken) => {
@@ -65,41 +149,43 @@ export function StoryReader() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-baseline justify-between gap-3">
+      <div className="flex items-center justify-between gap-3">
         <Link
           to="/stories"
           className="text-sm text-text-muted transition-colors hover:text-accent"
         >
           ← Stories
         </Link>
-        <div className="flex items-baseline gap-3 text-xs text-text-dim">
-          {id && has(id) ? (
-            <button
-              onClick={() => markUnread(id)}
-              className="text-text-muted underline decoration-dotted underline-offset-2 transition-colors hover:text-accent"
-            >
-              Mark unread
-            </button>
-          ) : null}
-          <span>
-            HSK {story.hsk_level} · {story.word_count} words
-          </span>
-        </div>
+        <span className="text-xs text-text-dim">
+          HSK {story.hsk_level} · {story.word_count} words
+          {!cedictReady ? " · loading dictionary…" : ""}
+        </span>
       </div>
+
+      <ReadToggleButton
+        read={isRead}
+        onMarkRead={() => {
+          if (!id) return;
+          markRead(id);
+          navigate("/stories");
+        }}
+        onMarkUnread={() => {
+          if (!id) return;
+          markUnread(id);
+        }}
+      />
 
       <header className="space-y-1">
         <h1 className="zh text-3xl font-medium">
-          {story.title_tokens && story.title_tokens.length > 0
-            ? story.title_tokens.map((t, j) => (
-                <TokenSpan
-                  key={j}
-                  token={t}
-                  progress={progress}
-                  isActive={pressedToken === t}
-                  onTap={() => onTokenTap(t)}
-                />
-              ))
-            : story.title_zh}
+          {titleTokens.map((t, j) => (
+            <TokenSpan
+              key={j}
+              token={t}
+              progress={progress}
+              isActive={pressedToken === t}
+              onTap={() => onTokenTap(t)}
+            />
+          ))}
         </h1>
         {story.title_en ? (
           <p className="font-display text-sm italic text-text-muted">
@@ -113,9 +199,9 @@ export function StoryReader() {
       </header>
 
       <article className="space-y-4 rounded-lg border border-border bg-surface p-5 text-2xl leading-relaxed text-text">
-        {story.paragraphs.map((para, i) => (
+        {paragraphTokens.map((tokens, i) => (
           <p key={i} className="zh">
-            {para.tokens.map((t, j) => (
+            {tokens.map((t, j) => (
               <TokenSpan
                 key={j}
                 token={t}
@@ -142,21 +228,16 @@ export function StoryReader() {
 }
 
 type TokenSpanProps = {
-  token: CaptionToken;
+  token: CaptionToken & { kind: "word" | "punct" };
   progress: Record<string, ProgressRow>;
   isActive: boolean;
   onTap: () => void;
 };
 
 function TokenSpan({ token, progress, isActive, onTap }: TokenSpanProps) {
-  // Punctuation still renders; just not interactive.
-  const isPunct =
-    (token as CaptionToken & { kind?: "word" | "punct" }).kind === "punct";
-  if (isPunct) return <span className="text-text-dim">{token.text}</span>;
+  if (token.kind === "punct")
+    return <span className="text-text-dim">{token.text}</span>;
   const state = tokenStateFrom(token, progress, isActive);
-  // Every non-punct token is tappable, even if the resulting popup
-  // can only say "No dictionary entry." Keeps the tap-target model
-  // consistent across the paragraph.
   return (
     <button
       type="button"

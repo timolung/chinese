@@ -8,7 +8,10 @@ import { isDue, isUnseen } from "./sm2.ts";
 // and `hsk_level` narrow the scope.
 export type LearnedScope = {
   section?: string;
-  hsk_level?: 1 | 2 | 3;
+  // HSK 3.0 levels; vocab currently holds 1–3 but the scope accepts
+  // 4–7 so the Review UI can offer higher-tier practice ahead of
+  // data landing. 7 represents the merged "7+" tier.
+  hsk_level?: 1 | 2 | 3 | 4 | 5 | 6 | 7;
 };
 
 export type ReviewMode =
@@ -144,7 +147,7 @@ export function countStarred(
 export type AnchorInfo = {
   id: string;
   section: string | undefined;
-  hskLevel: 1 | 2 | 3;
+  hskLevel: 1 | 2 | 3 | 4 | 5 | 6 | 7;
   // Count of unseen words in the anchor's section (across all HSK
   // levels). Useful for UI copy ("food · 23 unseen in section").
   sectionUnseen: number;

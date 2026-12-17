@@ -8,6 +8,9 @@ Personal Chinese learning site for one user studying HSK 3.
 - Hosted on GitHub Pages. Progress + enrichment sync via a Google
   Apps Script bound to a private Google Sheet.
 
+See [`ARCHITECTURE.md`](./ARCHITECTURE.md) for a map of the pipelines,
+static data files, frontend layout, and the Sheets backend.
+
 ## Dev
 
 Requires Node 22+ (see `.nvmrc`).

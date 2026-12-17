@@ -41,22 +41,21 @@ export function WordListView({ bucket, items, progress }: Props) {
   return (
     <div className="mx-auto max-w-3xl space-y-4 px-4 py-6">
       <header className="flex items-baseline justify-between gap-3">
-        <Link
-          to="/"
-          className="text-sm text-neutral-400 hover:text-neutral-200"
-        >
+        <Link to="/" className="text-sm text-text-muted">
           ← Home
         </Link>
-        <span className="text-xs text-neutral-500 tabular-nums">
+        <span className="text-xs text-text-dim tabular-nums">
           {items.length.toLocaleString()} total
         </span>
       </header>
 
-      <h1 className="text-2xl font-semibold">{BUCKET_LABELS[bucket]}</h1>
+      <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
+        {BUCKET_LABELS[bucket]}
+      </h1>
 
-      <ul className="divide-y divide-neutral-900 overflow-hidden rounded-lg border border-neutral-800">
+      <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface">
         {rows.length === 0 ? (
-          <li className="px-4 py-8 text-center text-sm text-neutral-500">
+          <li className="px-4 py-8 text-center text-sm text-text-dim">
             Nothing here yet.
           </li>
         ) : (
@@ -67,28 +66,28 @@ export function WordListView({ bucket, items, progress }: Props) {
               <li key={v.id}>
                 <Link
                   to={`/word/${v.id}`}
-                  className="flex items-baseline justify-between gap-3 px-3 py-3 hover:bg-neutral-900 sm:px-4"
+                  className="flex items-baseline justify-between gap-3 px-3 py-3 active:bg-surface-raised sm:px-4"
                 >
                   <div className="flex min-w-0 flex-1 items-baseline gap-2">
-                    <span className="zh text-2xl">{v.simplified}</span>
-                    <span className="truncate text-sm text-neutral-400">
+                    <span className="zh text-2xl text-text">{v.simplified}</span>
+                    <span className="truncate text-sm text-text-muted">
                       {v.pinyin}
                     </span>
-                    <span className="truncate text-xs text-neutral-500">
+                    <span className="truncate text-xs text-text-dim">
                       {v.english[0]}
                     </span>
                   </div>
-                  <div className="flex shrink-0 items-center gap-1.5 text-[11px] text-neutral-400">
-                    <span className="rounded bg-neutral-800 px-1.5 py-0.5">
+                  <div className="flex shrink-0 items-center gap-1.5 text-[11px] text-text-muted">
+                    <span className="rounded-sm bg-surface-raised px-1.5 py-0.5">
                       HSK {v.hsk_level}
                     </span>
                     {sLabel ? (
-                      <span className="rounded bg-neutral-800 px-1.5 py-0.5">
+                      <span className="rounded-sm bg-surface-raised px-1.5 py-0.5">
                         {sLabel}
                       </span>
                     ) : null}
                     {p?.starred ? (
-                      <span className="text-amber-300">★</span>
+                      <span className="text-highlight">★</span>
                     ) : null}
                   </div>
                 </Link>
@@ -99,21 +98,21 @@ export function WordListView({ bucket, items, progress }: Props) {
       </ul>
 
       {totalPages > 1 ? (
-        <nav className="flex items-center justify-between text-sm text-neutral-300">
+        <nav className="flex items-center justify-between text-sm text-text">
           <button
             onClick={() => goto(page - 1)}
             disabled={page <= 1}
-            className="rounded border border-neutral-800 bg-neutral-900 px-3 py-1.5 disabled:opacity-40"
+            className="rounded-sm border border-border bg-surface px-3 py-1.5 disabled:opacity-40"
           >
             ← Prev
           </button>
-          <span className="text-xs text-neutral-500 tabular-nums">
+          <span className="text-xs text-text-dim tabular-nums">
             Page {page} / {totalPages}
           </span>
           <button
             onClick={() => goto(page + 1)}
             disabled={page >= totalPages}
-            className="rounded border border-neutral-800 bg-neutral-900 px-3 py-1.5 disabled:opacity-40"
+            className="rounded-sm border border-border bg-surface px-3 py-1.5 disabled:opacity-40"
           >
             Next →
           </button>

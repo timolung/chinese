@@ -1,45 +1,73 @@
 #!/usr/bin/env node
-// Autonomous feed refresher. Runs daily via GH Action (and locally on
-// demand). For each enabled channel in data/feed-channels.json:
-//   - list recent videos from /shorts and /videos tabs via yt-dlp
-//   - keep only duration <= 300s
-//   - skip anything already in feed.json or videos.json
-//   - take up to max_per_refresh newest NEW videos
-//   - run shared transcribe+tokenize pipeline
-//   - append to feed.json with section inferred from title
-// Then prune feed.json to 50 entries; delete pruned captions unless
-// also in videos.json.
+// Feed refresher. Captions-only — no audio download, no whisper.
+//
+// Discovery:   YouTube RSS per channel (no key, no cookie).
+// Candidates:  shuffled within channel, round-robin across channels,
+//              with channel order shuffled per run for diversity.
+// Transcripts: lib/transcript-providers/index.mjs walks a static chain —
+//              free python (youtube-transcript-api) first, then paid
+//              free-tier providers (ScrapeCreators → Supadata → SocialKit)
+//              with per-provider monthly quota tracked in
+//              data/feed-provider-usage.json.
+// Budget:      stop at 15 imports, 100 attempts, or 35 min wall-clock.
+//              MAX_DURATION_S is a pre-pay gate only: when the watch-
+//              page scrape gives us duration up front we skip over-long
+//              videos for free. If the scrape fails and we fall through
+//              to a paid transcript, we keep whatever comes back — no
+//              point throwing away a credit we've already spent.
+// Memory:      data/feed-blocklist.json records failures; permanent
+//              skip after 3 attempts.
+//
+// Limitations: only works for videos some provider can return Chinese
+// captions for. In practice that's channels publishing manual zh captions
+// (DadaMandarin, Jiayou, MandarinClick, etc.). English-only and
+// no-captions uploads silently drop out of the feed.
 //
 // Usage:
 //   node scripts/refresh-feed.mjs [--dry-run] [--channel=@handle]
-//   --dry-run  = list would-import URLs without running whisper
-//   --channel  = restrict to a single handle (debug)
 
-import { execFileSync } from "node:child_process";
-import {
-  existsSync,
-  readFileSync,
-  writeFileSync,
-  unlinkSync,
-} from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  transcribeAndTokenize,
+  tokenizeSegments,
+  summarizeCoverage,
   writeCaptions,
   deleteCaptions,
 } from "./lib/transcribe-and-tokenize.mjs";
+import { ensureChannelIds, discoverChannel } from "./lib/rss-discover.mjs";
+import { fetchWatchMetadata } from "./lib/youtube-watch-scrape.mjs";
+import {
+  fetchTranscript,
+  toWhisperShape,
+} from "./lib/transcript-providers/index.mjs";
 
 const REPO_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const CHANNELS_JSON = join(REPO_ROOT, "data", "feed-channels.json");
 const FEED_JSON = join(REPO_ROOT, "data", "feed.json");
 const VIDEOS_JSON = join(REPO_ROOT, "data", "videos.json");
 const SECTIONS_JSON = join(REPO_ROOT, "data", "sections.json");
-const CAPTIONS_DIR = join(REPO_ROOT, "data", "captions");
+const BLOCKLIST_JSON = join(REPO_ROOT, "data", "feed-blocklist.json");
 
 const FEED_CAP = 50;
+// Belt-and-suspenders safety floor — pruning will never drop the feed
+// below this many entries, even if the FEED_CAP is lowered later or
+// the sliding-window logic changes.
+const MIN_FEED_SIZE = 15;
+const TARGET_IMPORTS = 15;
+const MAX_ATTEMPTS = 100;
+const MAX_WALL_MS = 35 * 60 * 1000;
 const MAX_DURATION_S = 300;
-const LIST_DEPTH = 10; // peek this many latest per tab before filtering
+const BLOCKLIST_RETRY_LIMIT = 3;
+// Blocklist entries older than this get dropped at the start of each run.
+// Lets videos re-enter the candidate pool when YouTube later adds captions
+// or our adapter improves. 100d ≈ 33 refresh cycles at the 3d cadence.
+const BLOCKLIST_TTL_DAYS = 100;
+// Sliding window: any entry imported less than this many days ago is
+// protected from eviction even if the feed goes over FEED_CAP. At the
+// every-3-day cron cadence this guarantees ≥4 refresh cycles of visibility.
+const MIN_RETENTION_DAYS = 14;
+const MIN_RETENTION_MS = MIN_RETENTION_DAYS * 24 * 60 * 60 * 1000;
 
 function parseArgs(argv) {
   const opts = {};
@@ -65,38 +93,30 @@ function writeJson(path, value) {
   writeFileSync(path, JSON.stringify(value, null, 2) + "\n");
 }
 
-function listChannelTab(handle, tab) {
-  // yt-dlp --flat-playlist emits NDJSON entries with id, title, duration.
-  // Shorts tab sometimes returns durations; videos tab reliably does.
-  const url = `https://www.youtube.com/${handle}/${tab}`;
-  let out;
-  try {
-    out = execFileSync(
-      "yt-dlp",
-      [
-        "--flat-playlist",
-        "--no-warnings",
-        "--playlist-end",
-        String(LIST_DEPTH),
-        "--print",
-        "%(id)s\t%(duration)s\t%(title).200s",
-        url,
-      ],
-      { encoding: "utf8", maxBuffer: 20 * 1024 * 1024 },
-    );
-  } catch (e) {
-    console.log(`  [${handle}/${tab}] skipped: ${e.message.split("\n")[0]}`);
-    return [];
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
   }
-  const lines = out.split("\n").filter(Boolean);
-  const entries = [];
-  for (const line of lines) {
-    const [id, durRaw, ...titleParts] = line.split("\t");
-    const title = titleParts.join("\t");
-    const duration = durRaw && durRaw !== "NA" ? Number(durRaw) : null;
-    entries.push({ youtubeId: id, duration, title });
+  return a;
+}
+
+function roundRobin(channelBuckets) {
+  const out = [];
+  let i = 0;
+  while (true) {
+    let drained = true;
+    for (const bucket of channelBuckets) {
+      if (i < bucket.length) {
+        out.push(bucket[i]);
+        drained = false;
+      }
+    }
+    if (drained) break;
+    i++;
   }
-  return entries;
+  return out;
 }
 
 function inferSection(title, sections) {
@@ -104,123 +124,246 @@ function inferSection(title, sections) {
   for (const s of sections) {
     const slug = s.toLowerCase();
     if (t.includes(slug)) return s;
-    // Dash-free variant (e.g. "actions-motion" → "motion")
-    const bareTail = slug.split("-").pop();
-    if (bareTail && bareTail.length >= 4 && t.includes(bareTail)) return s;
+    const tail = slug.split("-").pop();
+    if (tail && tail.length >= 4 && t.includes(tail)) return s;
   }
   return "feed";
 }
 
-// --- MAIN ---
+function recordFailure(blocklist, youtubeId, reason) {
+  const now = new Date().toISOString();
+  const prior = blocklist[youtubeId] ?? {
+    attempts: 0,
+    first_seen: now,
+    reason,
+  };
+  prior.attempts += 1;
+  prior.last_attempt = now;
+  prior.reason = reason;
+  blocklist[youtubeId] = prior;
+  writeJson(BLOCKLIST_JSON, blocklist);
+}
 
-const channels = readJson(CHANNELS_JSON, []);
+// --- main ---
+
+const started = Date.now();
+const deadline = started + MAX_WALL_MS;
+
+let channels = readJson(CHANNELS_JSON, []);
 const feed = readJson(FEED_JSON, []);
 const videos = readJson(VIDEOS_JSON, []);
 const sectionsMeta = readJson(SECTIONS_JSON, { sections: [] });
 const sections = sectionsMeta.sections ?? [];
+const blocklist = readJson(BLOCKLIST_JSON, {});
+
+{
+  const cutoff = Date.now() - BLOCKLIST_TTL_DAYS * 24 * 60 * 60 * 1000;
+  let expired = 0;
+  for (const [id, entry] of Object.entries(blocklist)) {
+    const ts = new Date(entry.last_attempt ?? entry.first_seen ?? 0).getTime();
+    if (ts && ts < cutoff) {
+      delete blocklist[id];
+      expired++;
+    }
+  }
+  if (expired > 0) {
+    console.log(`[refresh-feed] expired ${expired} blocklist entry/entries older than ${BLOCKLIST_TTL_DAYS}d`);
+    writeJson(BLOCKLIST_JSON, blocklist);
+  }
+}
+
+console.log("[refresh-feed] bootstrapping channel ids (if needed)");
+channels = await ensureChannelIds(channels, CHANNELS_JSON);
+
+const targetChannels = (
+  ONLY_CHANNEL
+    ? channels.filter((c) => c.handle === ONLY_CHANNEL)
+    : channels.filter((c) => c.enabled !== false)
+).filter((c) => c.channel_id);
 
 const knownIds = new Set([
   ...feed.map((f) => f.youtube_id),
   ...videos.map((v) => v.youtube_id),
 ]);
 
-const targetChannels = ONLY_CHANNEL
-  ? channels.filter((c) => c.handle === ONLY_CHANNEL)
-  : channels.filter((c) => c.enabled !== false);
-
 console.log(
-  `[refresh-feed] ${targetChannels.length} channel(s); feed has ${feed.length}, known ids: ${knownIds.size}`,
+  `[refresh-feed] ${targetChannels.length} channel(s); feed=${feed.length}, known=${knownIds.size}, blocklist=${Object.keys(blocklist).length}`,
 );
 
-const candidates = [];
-
+const buckets = [];
 for (const ch of targetChannels) {
-  console.log(`[channel] ${ch.handle} (${ch.name}) max=${ch.max_per_refresh}`);
-  // Walk /shorts first (short-form), then /videos as backup
-  const seen = new Set();
-  const perChannel = [];
-  for (const tab of ["shorts", "videos"]) {
-    for (const ent of listChannelTab(ch.handle, tab)) {
-      if (seen.has(ent.youtubeId)) continue;
-      seen.add(ent.youtubeId);
-      if (knownIds.has(ent.youtubeId)) continue;
-      if (ent.duration != null && ent.duration > MAX_DURATION_S) continue;
-      perChannel.push({ ...ent, channel: ch });
-      if (perChannel.length >= ch.max_per_refresh) break;
-    }
-    if (perChannel.length >= ch.max_per_refresh) break;
-  }
-  if (perChannel.length === 0) {
-    console.log(`  (no new eligible videos)`);
+  let entries;
+  try {
+    entries = await discoverChannel(ch);
+  } catch (e) {
+    console.log(`  [${ch.handle}] RSS failed: ${e.message}`);
     continue;
   }
-  for (const c of perChannel) {
-    console.log(
-      `  → ${c.youtubeId} (${c.duration ?? "?"}s) ${c.title.slice(0, 60)}`,
-    );
-    candidates.push(c);
-  }
+  const eligible = entries.filter((e) => {
+    if (knownIds.has(e.youtubeId)) return false;
+    const b = blocklist[e.youtubeId];
+    if (b && b.attempts >= BLOCKLIST_RETRY_LIMIT) return false;
+    return true;
+  });
+  const shuffled = shuffle(eligible).map((e) => ({ ...e, channel: ch }));
+  console.log(
+    `  [${ch.handle}] ${entries.length} in RSS, ${eligible.length} eligible`,
+  );
+  if (shuffled.length > 0) buckets.push(shuffled);
 }
+
+const candidates = roundRobin(shuffle(buckets));
+console.log(`[refresh-feed] ${candidates.length} candidates in pool`);
 
 if (DRY_RUN) {
-  console.log(`[dry-run] would import ${candidates.length}, exiting`);
-  process.exit(0);
-}
-
-if (candidates.length === 0) {
-  console.log("[done] no new videos");
+  for (const c of candidates.slice(0, 30)) {
+    console.log(
+      `  [dry-run] ${c.channel.handle} ${c.youtubeId} ${c.title.slice(0, 60)}`,
+    );
+  }
   process.exit(0);
 }
 
 const newEntries = [];
-for (const c of candidates) {
-  const url = `https://www.youtube.com/watch?v=${c.youtubeId}`;
-  try {
-    console.log(`[import] ${c.youtubeId}`);
-    const result = await transcribeAndTokenize(url, {
-      log: (m) => console.log(`  ${m}`),
-    });
-    // Gate again on duration from yt-dlp metadata (sometimes
-    // --flat-playlist reports NA)
-    if (result.durationS > MAX_DURATION_S) {
-      console.log(
-        `  skipped: real duration ${result.durationS}s > ${MAX_DURATION_S}`,
-      );
-      continue;
-    }
-    writeCaptions(result.videoId, result.captions);
-    const section = inferSection(result.titleZh, sections);
-    const entry = {
-      id: result.videoId,
-      youtube_id: result.youtubeId,
-      title_zh: result.titleZh,
-      title_en: result.titleZh, // placeholder; owner can hand-edit
-      section,
-      hsk_floor: 1,
-      duration_s: result.durationS,
-      channel_handle: c.channel.handle,
-      imported_at: new Date().toISOString(),
-    };
-    newEntries.push(entry);
-    console.log(
-      `  ✓ ${result.videoId} section=${section} HSK ${result.coverage.resolvedVocab}/${result.coverage.totalTokens}`,
-    );
-  } catch (e) {
-    console.log(`  ✗ ${c.youtubeId} failed: ${e.message.split("\n")[0]}`);
+let attempts = 0;
+
+for (const cand of candidates) {
+  if (newEntries.length >= TARGET_IMPORTS) {
+    console.log(`[budget] reached ${TARGET_IMPORTS} imports — stopping`);
+    break;
   }
+  if (attempts >= MAX_ATTEMPTS) {
+    console.log(`[budget] reached ${MAX_ATTEMPTS} attempts — stopping`);
+    break;
+  }
+  if (Date.now() >= deadline) {
+    console.log(`[budget] wall-clock deadline — stopping`);
+    break;
+  }
+  attempts += 1;
+
+  console.log(
+    `[${attempts}/${MAX_ATTEMPTS}] ${cand.channel.handle} ${cand.youtubeId} ${cand.title.slice(0, 50)}`,
+  );
+
+  // Watch-page scrape gives us duration + title up front, which lets us
+  // skip over-long videos without paying a transcript credit. When
+  // YouTube rate-limits the GHA runner (429), we fall through without
+  // that info and do a post-transcript duration check instead. That
+  // costs 1 credit per too-long video (small penalty) but unblocks the
+  // whole pipeline when YouTube's bot wall goes up.
+  let meta = null;
+  try {
+    meta = await fetchWatchMetadata(cand.youtubeId);
+  } catch (e) {
+    console.log(`  ⚠ watch-page fetch failed (${e.message.split("\n")[0]}) — continuing without duration check`);
+  }
+
+  if (meta?.durationS != null && meta.durationS > MAX_DURATION_S) {
+    console.log(`  skip: duration ${meta.durationS}s > ${MAX_DURATION_S}`);
+    recordFailure(blocklist, cand.youtubeId, "too-long");
+    blocklist[cand.youtubeId].attempts = BLOCKLIST_RETRY_LIMIT;
+    writeJson(BLOCKLIST_JSON, blocklist);
+    continue;
+  }
+
+  let transcript;
+  try {
+    transcript = await fetchTranscript(cand.youtubeId);
+  } catch (e) {
+    console.log(`  ✗ transcript fetch failed: ${e.message.split("\n")[0]}`);
+    recordFailure(blocklist, cand.youtubeId, "transcript-fetch-failed");
+    continue;
+  }
+
+  if (!transcript.ok) {
+    // run-exhausted = every provider unavailable (no keys, quotas spent,
+    // python ip-blocked). Abort the run; next cron tick may have quota.
+    if (transcript.reason === "run-exhausted") {
+      const summary = (transcript.attempts ?? [])
+        .map((a) => `${a.name}:${a.reason}`)
+        .join(", ");
+      console.log(`  ✗ all providers unavailable (${summary}) — aborting run`);
+      break;
+    }
+    // no-zh-transcript = at least one provider reached YouTube and
+    // confirmed captions missing. Permanent skip for this video.
+    const summary = (transcript.attempts ?? [])
+      .map((a) => `${a.name}:${a.reason}`)
+      .join(", ");
+    console.log(`  ✗ no transcript (${summary})`);
+    recordFailure(blocklist, cand.youtubeId, transcript.reason);
+    blocklist[cand.youtubeId].attempts = BLOCKLIST_RETRY_LIMIT;
+    writeJson(BLOCKLIST_JSON, blocklist);
+    continue;
+  }
+
+  // No post-transcript duration gate: MAX_DURATION_S is a pre-pay
+  // filter. Once we've spent a credit, keep whatever came back —
+  // throwing it away would double-charge us on the next run.
+  const lastCueEnd = transcript.cues.at(-1)?.to_ms ?? 0;
+  const inferredDurationS = Math.round(lastCueEnd / 1000);
+
+  let cues;
+  try {
+    cues = tokenizeSegments(toWhisperShape(transcript.cues));
+  } catch (e) {
+    console.log(`  ✗ tokenize failed: ${e.message.split("\n")[0]}`);
+    recordFailure(blocklist, cand.youtubeId, "tokenize-failed");
+    continue;
+  }
+  if (cues.length === 0) {
+    console.log(`  ✗ empty cues`);
+    recordFailure(blocklist, cand.youtubeId, "empty-cues");
+    continue;
+  }
+
+  const videoId = `yt-${cand.youtubeId}`;
+  const source = `${transcript.provider}-${transcript.auto ? "auto" : "manual"}-${transcript.lang}`;
+  writeCaptions(videoId, { video_id: videoId, source, cues });
+
+  const titleZh = meta?.title ?? cand.title;
+  const section = inferSection(titleZh, sections);
+  const cov = summarizeCoverage(cues);
+
+  newEntries.push({
+    id: videoId,
+    youtube_id: cand.youtubeId,
+    title_zh: titleZh,
+    title_en: titleZh,
+    section,
+    hsk_floor: 1,
+    duration_s: meta?.durationS ?? inferredDurationS,
+    channel_handle: cand.channel.handle,
+    imported_at: new Date().toISOString(),
+  });
+  console.log(
+    `  ✓ ${source} HSK ${cov.resolvedVocab}/${cov.totalTokens} → section=${section}`,
+  );
 }
 
 if (newEntries.length === 0) {
-  console.log("[done] nothing imported (all candidates failed)");
+  console.log("[done] no imports");
   process.exit(0);
 }
 
-// Prepend new entries (newest-first) and cap
 const combined = [...newEntries, ...feed];
-const kept = combined.slice(0, FEED_CAP);
-const pruned = combined.slice(FEED_CAP);
+// Sliding-window eviction: entries younger than MIN_RETENTION_DAYS are
+// always kept. Older entries fill the remaining slots up to FEED_CAP,
+// newest-first; anything past that is pruned. Captions for pruned items
+// are deleted unless the owner has saved them to data/videos.json.
+const now = Date.now();
+const isProtected = (e) => {
+  const ts = e.imported_at ? new Date(e.imported_at).getTime() : 0;
+  return now - ts < MIN_RETENTION_MS;
+};
+const protectedEntries = combined.filter(isProtected);
+const olderEntries = combined.filter((e) => !isProtected(e));
+const effectiveCap = Math.max(FEED_CAP, MIN_FEED_SIZE);
+const slotsLeft = Math.max(0, effectiveCap - protectedEntries.length);
+const kept = [...protectedEntries, ...olderEntries.slice(0, slotsLeft)];
+const pruned = olderEntries.slice(slotsLeft);
 
-// Delete captions for pruned entries not referenced by library
 const libraryIds = new Set(videos.map((v) => v.id));
 for (const p of pruned) {
   if (libraryIds.has(p.id)) continue;
@@ -230,5 +373,5 @@ for (const p of pruned) {
 writeJson(FEED_JSON, kept);
 
 console.log(
-  `[done] imported ${newEntries.length}, feed=${kept.length}, pruned ${pruned.length}`,
+  `[done] ${newEntries.length} imported, ${attempts} attempts, feed=${kept.length} (${protectedEntries.length} protected), pruned=${pruned.length}, elapsed=${Math.round((Date.now() - started) / 1000)}s`,
 );

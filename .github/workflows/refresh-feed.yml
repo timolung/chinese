@@ -1,19 +1,21 @@
 name: Refresh feed
 
-# Autonomous importer. Walks channels in data/feed-channels.json,
-# transcribes new videos with whisper.cpp, commits the new captions
-# plus updated feed.json. Zero API spend.
-#
-# Model (~1.4GB) and whisper.cpp build are cached between runs.
+# Autonomous feed importer. Walks channels in data/feed-channels.json,
+# fetches Chinese captions via the transcript provider chain (free
+# python → ScrapeCreators → Supadata → SocialKit), tokenizes, commits.
+# No yt-dlp. No whisper. No audio download.
 
 on:
   schedule:
-    # 02:00 America/Chicago = 08:00 UTC
-    - cron: "0 8 * * *"
+    # Every 3 days, 02:00 America/Chicago (08:00 UTC)
+    - cron: "0 8 */3 * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  # Needed for the "Trigger deploy" step to call workflow_dispatch —
+  # a contents:write-only token gets HTTP 403 on that endpoint.
+  actions: write
 
 concurrency:
   group: refresh-feed
@@ -34,52 +36,12 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
-      - name: Install ffmpeg + yt-dlp + build tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg cmake build-essential
-          sudo pip install -U yt-dlp
-          yt-dlp --version
-          ffmpeg -version | head -1
-
-      - name: Cache whisper.cpp build
-        id: cache-whisper-build
-        uses: actions/cache@v4
+      - uses: actions/setup-python@v5
         with:
-          path: ~/.local/opt/whisper.cpp
-          key: whisper-cpp-v1-${{ runner.os }}
+          python-version: "3.12"
 
-      - name: Build whisper.cpp (if cache miss)
-        if: steps.cache-whisper-build.outputs.cache-hit != 'true'
-        run: |
-          mkdir -p $HOME/.local/opt
-          git clone --depth=1 https://github.com/ggml-org/whisper.cpp.git $HOME/.local/opt/whisper.cpp
-          cd $HOME/.local/opt/whisper.cpp
-          cmake -B build -DCMAKE_BUILD_TYPE=Release
-          cmake --build build --config Release -j
-
-      - name: Add whisper-cli to PATH
-        run: |
-          echo "$HOME/.local/opt/whisper.cpp/build/bin" >> $GITHUB_PATH
-          $HOME/.local/opt/whisper.cpp/build/bin/whisper-cli --help > /dev/null
-
-      - name: Cache whisper medium model
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/whisper
-          key: whisper-ggml-medium-v1
-
-      - name: Download whisper medium model (if cache miss)
-        run: |
-          mkdir -p ~/.cache/whisper
-          if [ ! -f ~/.cache/whisper/ggml-medium.bin ]; then
-            echo "Downloading model (~1.4GB)..."
-            curl -L --fail --silent -o ~/.cache/whisper/ggml-medium.bin \
-              https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-medium.bin
-          else
-            echo "Model already cached."
-          fi
-          ls -lh ~/.cache/whisper/ggml-medium.bin
+      - name: Install youtube-transcript-api
+        run: pip install --user youtube-transcript-api
 
       - run: npm ci
 
@@ -88,19 +50,46 @@ jobs:
           [ -f data/cedict.json ] || node scripts/build-cedict.mjs
 
       - name: Refresh feed
+        env:
+          SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
+          SUPADATA_API_KEY: ${{ secrets.SUPADATA_API_KEY }}
+          SOCIALKIT_API_KEY: ${{ secrets.SOCIALKIT_API_KEY }}
         run: node scripts/refresh-feed.mjs
 
       - name: Commit + push if changed
+        id: commit
         run: |
-          if [ -z "$(git status --porcelain data/feed.json data/captions/)" ]; then
+          PATHS="data/feed.json data/captions/ data/feed-blocklist.json data/feed-channels.json data/feed-provider-usage.json"
+          if [ -z "$(git status --porcelain $PATHS)" ]; then
             echo "No feed changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/feed.json data/captions/
-          # Count new caption files added in this diff
+          git add $PATHS
           N_NEW=$(git diff --cached --name-only --diff-filter=A -- data/captions/ 2>/dev/null | wc -l | tr -d ' ')
           N_PRUNED=$(git diff --cached --name-only --diff-filter=D -- data/captions/ 2>/dev/null | wc -l | tr -d ' ')
           git commit -m "feed: refresh (+${N_NEW} / -${N_PRUNED})"
-          git push
+          # Rebase onto any pushes that landed during the run (common when
+          # a manual push coincides with the cron). Retry push a couple
+          # times to survive quick racing pushes.
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "push rejected on attempt $i, retrying..."
+            sleep 3
+          done
+          echo "::error::push failed after 3 attempts — work this run would be lost"
+          exit 1
+
+      # GITHUB_TOKEN pushes don't trigger other workflows, so manually
+      # dispatch deploy when this run committed anything.
+      - name: Trigger deploy
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main

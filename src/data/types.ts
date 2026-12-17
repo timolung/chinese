@@ -3,7 +3,7 @@ export type Vocab = {
   simplified: string;
   pinyin: string;
   english: string[];
-  hsk_level: 1 | 2 | 3;
+  hsk_level: 1 | 2 | 3 | 4 | 5 | 6 | 7;
   section?: string;
 };
 

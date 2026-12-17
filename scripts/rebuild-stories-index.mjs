@@ -1,0 +1,86 @@
+#!/usr/bin/env node
+// Rebuild data/stories.index.json from the contents of data/stories/*.
+//
+// Author workflow: drop a file at data/stories/<id>.json with
+//   { id, title_zh, title_en, book_id, book_title_zh, book_title_en,
+//     hsk_level, section, source, source_ref, title_raw, paragraphs_raw }
+// Then `npm run build` (or `npm run dev`) — this script runs
+// automatically via the pre-hook and refreshes the index.
+//
+// Legacy stories (with pre-tokenized `paragraphs`/`title_tokens`) are
+// handled by reconstructing their raw text, so the script works as a
+// one-shot migration too.
+
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { tokenizeChinese } from "./lib/tokenize-chinese.mjs";
+
+const REPO_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
+const STORIES_DIR = join(REPO_ROOT, "data", "stories");
+const INDEX_PATH = join(REPO_ROOT, "data", "stories.index.json");
+
+function rawTitle(story) {
+  if (typeof story.title_raw === "string") return story.title_raw;
+  if (Array.isArray(story.title_tokens))
+    return story.title_tokens.map((t) => t.text).join("");
+  return story.title_zh ?? "";
+}
+
+function rawParagraphs(story) {
+  if (Array.isArray(story.paragraphs_raw)) return story.paragraphs_raw;
+  if (Array.isArray(story.paragraphs))
+    return story.paragraphs.map((p) =>
+      p.tokens.map((t) => t.text).join(""),
+    );
+  return [];
+}
+
+function indexEntry(story) {
+  const paragraphs = rawParagraphs(story);
+  const tokens = tokenizeChinese(paragraphs.join("\n"));
+  const words = tokens.filter((t) => t.kind === "word");
+  const word_count = words.length;
+  // "Out of level" = outside the HSK goal (vocab.json). CEDICT-only
+  // matches still count as out-of-level: they aren't tracked by SM-2
+  // and the user can't mark them known.
+  const outOfLevel = words.filter((t) => !t.vocab_id).length;
+  const out_of_level_pct = word_count > 0 ? outOfLevel / word_count : 0;
+
+  return {
+    id: story.id,
+    title_zh: story.title_zh,
+    title_en: story.title_en ?? null,
+    book_id: story.book_id,
+    book_title_zh: story.book_title_zh,
+    book_title_en: story.book_title_en ?? null,
+    hsk_level: story.hsk_level,
+    section: story.section,
+    source: story.source,
+    source_ref: story.source_ref,
+    word_count,
+    out_of_level_pct: Math.round(out_of_level_pct * 10000) / 10000,
+  };
+}
+
+function main() {
+  const files = readdirSync(STORIES_DIR)
+    .filter((f) => f.endsWith(".json"))
+    .sort();
+  const entries = [];
+  const started = Date.now();
+  for (const f of files) {
+    const story = JSON.parse(readFileSync(join(STORIES_DIR, f), "utf8"));
+    if (!story.id) {
+      console.warn(`skip ${f}: missing id`);
+      continue;
+    }
+    entries.push(indexEntry(story));
+  }
+  entries.sort((a, b) => a.id.localeCompare(b.id));
+  writeFileSync(INDEX_PATH, JSON.stringify(entries, null, 2) + "\n");
+  const ms = Date.now() - started;
+  console.log(`stories.index: ${entries.length} entries · ${ms}ms`);
+}
+
+main();

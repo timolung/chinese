@@ -24,6 +24,8 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - name: Build CEDICT (gitignored, needed by stories bundle)
+        run: node scripts/build-cedict.mjs
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

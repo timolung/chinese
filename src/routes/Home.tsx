@@ -68,13 +68,6 @@ export function Home() {
         </p>
       </div>
 
-      <section className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <StatBox to="/words/learned" label="Learned" value={stats.learned} tone="emerald" />
-        <StatBox to="/words/learning" label="Learning" value={stats.learning} tone="amber" />
-        <StatBox to="/words/unseen" label="Unseen" value={stats.unseen} tone="neutral" />
-        <StatBox to="/words/starred" label="Starred" value={stats.starred} tone="sky" />
-      </section>
-
       {due.total > 0 ? (
         <button
           onClick={startDue}
@@ -109,18 +102,26 @@ export function Home() {
         </button>
       )}
 
+      <Link
+        to="/review"
+        className="group block w-full rounded-lg border border-border bg-surface px-5 py-4 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent-border hover:shadow-md active:translate-y-0 active:scale-[0.99]"
+      >
+        <div className="font-display text-lg font-medium transition-colors group-hover:text-accent">
+          All review modes
+        </div>
+        <div className="mt-1 text-xs text-text-muted">
+          Starred, by section, practice learned, etc.
+        </div>
+      </Link>
+
+      <section className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <StatBox to="/words/learned" label="Learned" value={stats.learned} tone="emerald" />
+        <StatBox to="/words/learning" label="Learning" value={stats.learning} tone="amber" />
+        <StatBox to="/words/unseen" label="Unseen" value={stats.unseen} tone="neutral" />
+        <StatBox to="/words/starred" label="Starred" value={stats.starred} tone="sky" />
+      </section>
+
       <section className="grid gap-2 sm:grid-cols-2">
-        <Link
-          to="/review"
-          className="group block rounded-lg border border-border bg-surface p-4 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent-border hover:shadow-md active:translate-y-0 active:scale-[0.99]"
-        >
-          <div className="font-display text-base font-medium transition-colors group-hover:text-accent">
-            All review modes
-          </div>
-          <div className="mt-0.5 text-sm text-text-muted">
-            Starred, by section, etc.
-          </div>
-        </Link>
         <Link
           to="/library"
           className="group block rounded-lg border border-border bg-surface p-4 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent-border hover:shadow-md active:translate-y-0 active:scale-[0.99]"

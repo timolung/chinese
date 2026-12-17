@@ -91,7 +91,7 @@ export function FeedItem({ entry, active, mount, muted }: Props) {
 
   return (
     <section
-      className="relative flex h-[calc(100dvh-var(--header-h))] snap-start snap-always flex-col gap-3 bg-neutral-950 p-3"
+      className="relative flex h-[calc(100dvh-var(--header-h))] snap-start snap-always flex-col gap-3 bg-bg p-3"
       style={{ scrollSnapStop: "always" }}
     >
       <div className="flex min-h-0 flex-1 items-center justify-center">
@@ -122,14 +122,14 @@ export function FeedItem({ entry, active, mount, muted }: Props) {
           onTokenTap={handleTokenTap}
         />
       ) : (
-        <div className="flex min-h-[4.5rem] items-center justify-center rounded-lg border border-neutral-800 bg-neutral-950 p-4 text-sm text-neutral-500">
+        <div className="flex min-h-[4.5rem] items-center justify-center rounded-lg border border-border bg-surface p-4 text-sm text-text-dim">
           {mount ? "Loading captions…" : "·"}
         </div>
       )}
-      <div className="flex items-center justify-between gap-2 text-xs text-neutral-400">
+      <div className="flex items-center justify-between gap-2 text-xs text-text-muted">
         <div className="min-w-0 flex-1 truncate">
-          <div className="truncate text-neutral-200">{entry.title_zh}</div>
-          <div className="truncate text-neutral-500">
+          <div className="truncate text-text">{entry.title_zh}</div>
+          <div className="truncate text-text-dim">
             {entry.channel_handle ?? ""} · {entry.section}
           </div>
         </div>
@@ -137,10 +137,10 @@ export function FeedItem({ entry, active, mount, muted }: Props) {
           onClick={() => toggle(entry.id)}
           aria-label={starred ? "Unstar" : "Star"}
           className={
-            "shrink-0 rounded border px-3 py-2 text-base transition " +
+            "shrink-0 rounded-sm border px-3 py-2 text-base transition-colors " +
             (starred
-              ? "border-amber-700 bg-amber-900/40 text-amber-200"
-              : "border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-neutral-700")
+              ? "border-accent-border bg-accent-bg text-highlight"
+              : "border-border bg-surface text-text-muted")
           }
         >
           {starred ? "★" : "☆"}

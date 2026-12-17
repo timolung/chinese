@@ -25,8 +25,13 @@ export function CharBreakdownPopup({ glyph, lookup, onClose }: Props) {
           <div className="zh text-4xl text-text">{glyph}</div>
           {lookup ? (
             <>
-              <div className="mt-1 font-display text-sm text-text-muted">
-                {lookup.pinyin}
+              <div className="mt-1 flex items-center gap-2">
+                <span className="font-display text-sm text-text-muted">
+                  {lookup.pinyin}
+                </span>
+                <span className="rounded-sm bg-surface-raised px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-text-dim">
+                  HSK {lookup.vocab.hsk_level}
+                </span>
               </div>
               {lookup.gloss ? (
                 <div className="mt-0.5 text-xs text-text-dim">
