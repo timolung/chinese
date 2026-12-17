@@ -91,13 +91,6 @@
     "channel_id": "UCI_EXjUIOC1caoKECKrOT7Q"
   },
   {
-    "handle": "@ComprehensibleChinese",
-    "name": "Comprehensible Chinese",
-    "max_per_refresh": 2,
-    "enabled": true,
-    "channel_id": "UCsl1lX__xQ2IGf8c9r6xH8A"
-  },
-  {
     "handle": "@shuoshuochinese",
     "name": "Shuoshuo Chinese",
     "max_per_refresh": 2,
