@@ -46,6 +46,10 @@ const SECTIONS_JSON = join(REPO_ROOT, "data", "sections.json");
 const BLOCKLIST_JSON = join(REPO_ROOT, "data", "feed-blocklist.json");
 
 const FEED_CAP = 50;
+// Belt-and-suspenders safety floor — pruning will never drop the feed
+// below this many entries, even if the FEED_CAP is lowered later or
+// the sliding-window logic changes.
+const MIN_FEED_SIZE = 15;
 const TARGET_IMPORTS = 15;
 const MAX_ATTEMPTS = 100;
 const MAX_WALL_MS = 35 * 60 * 1000;
@@ -321,7 +325,8 @@ const isProtected = (e) => {
 };
 const protectedEntries = combined.filter(isProtected);
 const olderEntries = combined.filter((e) => !isProtected(e));
-const slotsLeft = Math.max(0, FEED_CAP - protectedEntries.length);
+const effectiveCap = Math.max(FEED_CAP, MIN_FEED_SIZE);
+const slotsLeft = Math.max(0, effectiveCap - protectedEntries.length);
 const kept = [...protectedEntries, ...olderEntries.slice(0, slotsLeft)];
 const pruned = olderEntries.slice(slotsLeft);
 
