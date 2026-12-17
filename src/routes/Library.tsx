@@ -238,6 +238,7 @@ export function Library() {
               label={`HSK ${n} · ${hskCounts[n]}`}
               active={parsed.hsk.has(n)}
               onClick={() => toggleHsk(n)}
+              size="sm"
             />
           ))}
           <HigherLevelSelect
@@ -275,7 +276,12 @@ export function Library() {
             onChange={(e) =>
               patch({ section: e.target.value, resetPage: true })
             }
-            className="rounded-sm border border-border bg-surface px-2 py-1 text-sm text-text"
+            className={
+              "rounded-sm border px-2 py-1 text-xs transition-colors " +
+              (parsed.section !== "all"
+                ? "border-accent bg-accent-bg text-accent-fg"
+                : "border-border bg-surface text-text-muted hover:border-accent-border")
+            }
           >
             <option value="all">All sections</option>
             {sections.map((s) => (
@@ -480,7 +486,7 @@ function HigherLevelSelect({
           : "border-border bg-surface text-text-muted hover:border-accent-border")
       }
     >
-      <option value="none">No HSK 4-7+</option>
+      <option value="none">Levels+</option>
       {HIGHER_LEVELS.map((n) => (
         <option key={n} value={String(n)}>
           {hskLabel(n)} · {counts[n]}
