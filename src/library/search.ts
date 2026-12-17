@@ -1,7 +1,12 @@
 import type { Vocab } from "../data/types";
 
 function normalize(s: string): string {
-  return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  return s
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[‘’′]/g, "'")
+    .replace(/[“”″]/g, '"')
+    .toLowerCase();
 }
 
 function stripSpaces(s: string): string {
