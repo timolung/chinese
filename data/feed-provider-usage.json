@@ -1,1 +1,10 @@
-{}
+{
+  "socialkit": {
+    "month": "2026-12",
+    "count": 20
+  },
+  "supadata": {
+    "month": "2026-12",
+    "count": 100
+  }
+}

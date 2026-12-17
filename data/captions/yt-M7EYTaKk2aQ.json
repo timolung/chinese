@@ -1,0 +1,8652 @@
+{
+  "video_id": "yt-M7EYTaKk2aQ",
+  "source": "supadata-manual-zh",
+  "cues": [
+    {
+      "t_start": 0.3,
+      "t_end": 1.7,
+      "tokens": [
+        {
+          "text": "早上好",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "早",
+              "t_start": 0.3
+            },
+            {
+              "ch": "上",
+              "t_start": 0.767
+            },
+            {
+              "ch": "好",
+              "t_start": 1.233
+            }
+          ],
+          "cedict": {
+            "pinyin": "zǎoshanghǎo",
+            "english": [
+              "Good morning!"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 2.133,
+      "t_end": 10.033,
+      "tokens": [
+        {
+          "text": "今天",
+          "vocab_id": "hsk3-1-178",
+          "chars": [
+            {
+              "ch": "今",
+              "t_start": 2.133
+            },
+            {
+              "ch": "天",
+              "t_start": 2.627
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 3.12
+            }
+          ]
+        },
+        {
+          "text": "要",
+          "vocab_id": "hsk3-4-855",
+          "chars": [
+            {
+              "ch": "要",
+              "t_start": 3.614
+            }
+          ]
+        },
+        {
+          "text": "去",
+          "vocab_id": "hsk3-1-299",
+          "chars": [
+            {
+              "ch": "去",
+              "t_start": 4.108
+            }
+          ]
+        },
+        {
+          "text": "一个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 4.602
+            },
+            {
+              "ch": "个",
+              "t_start": 5.095
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīge",
+            "english": [
+              "a; an; one",
+              "the whole (afternoon, summer vacation etc)"
+            ]
+          }
+        },
+        {
+          "text": "环境",
+          "vocab_id": "hsk3-3-304",
+          "chars": [
+            {
+              "ch": "环",
+              "t_start": 5.589
+            },
+            {
+              "ch": "境",
+              "t_start": 6.083
+            }
+          ]
+        },
+        {
+          "text": "很",
+          "vocab_id": "hsk3-1-144",
+          "chars": [
+            {
+              "ch": "很",
+              "t_start": 6.577
+            }
+          ]
+        },
+        {
+          "text": "好",
+          "vocab_id": "hsk3-4-316",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 7.071
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 7.564
+            }
+          ]
+        },
+        {
+          "text": "地方",
+          "vocab_id": "hsk3-4-180",
+          "chars": [
+            {
+              "ch": "地",
+              "t_start": 8.058
+            },
+            {
+              "ch": "方",
+              "t_start": 8.552
+            }
+          ]
+        },
+        {
+          "text": "办公",
+          "vocab_id": "hsk3-6-009",
+          "chars": [
+            {
+              "ch": "办",
+              "t_start": 9.046
+            },
+            {
+              "ch": "公",
+              "t_start": 9.539
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 10.7,
+      "t_end": 15.733,
+      "tokens": [
+        {
+          "text": "这",
+          "vocab_id": "hsk3-1-461",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 10.7
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 11.203
+            }
+          ]
+        },
+        {
+          "text": "一个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 11.707
+            },
+            {
+              "ch": "个",
+              "t_start": 12.21
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīge",
+            "english": [
+              "a; an; one",
+              "the whole (afternoon, summer vacation etc)"
+            ]
+          }
+        },
+        {
+          "text": "有点",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 12.713
+            },
+            {
+              "ch": "点",
+              "t_start": 13.216
+            }
+          ],
+          "cedict": {
+            "pinyin": "yǒudiǎn",
+            "english": [
+              "a little"
+            ]
+          }
+        },
+        {
+          "text": "特别",
+          "vocab_id": "hsk3-2-516",
+          "chars": [
+            {
+              "ch": "特",
+              "t_start": 13.72
+            },
+            {
+              "ch": "别",
+              "t_start": 14.223
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 14.726
+            }
+          ]
+        },
+        {
+          "text": "店",
+          "vocab_id": "hsk3-2-126",
+          "chars": [
+            {
+              "ch": "店",
+              "t_start": 15.23
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 16.366,
+      "t_end": 20.833,
+      "tokens": [
+        {
+          "text": "我会",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 16.366
+            },
+            {
+              "ch": "会",
+              "t_start": 16.862
+            }
+          ]
+        },
+        {
+          "text": "用",
+          "vocab_id": "hsk3-1-437",
+          "chars": [
+            {
+              "ch": "用",
+              "t_start": 17.359
+            }
+          ]
+        },
+        {
+          "text": "很",
+          "vocab_id": "hsk3-1-144",
+          "chars": [
+            {
+              "ch": "很",
+              "t_start": 17.855
+            }
+          ]
+        },
+        {
+          "text": "简单",
+          "vocab_id": "hsk3-3-338",
+          "chars": [
+            {
+              "ch": "简",
+              "t_start": 18.351
+            },
+            {
+              "ch": "单",
+              "t_start": 18.848
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 19.344
+            }
+          ]
+        },
+        {
+          "text": "中文",
+          "vocab_id": "hsk3-1-476",
+          "chars": [
+            {
+              "ch": "中",
+              "t_start": 19.84
+            },
+            {
+              "ch": "文",
+              "t_start": 20.337
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 21.233,
+      "t_end": 27.5,
+      "tokens": [
+        {
+          "text": "带",
+          "vocab_id": "hsk3-2-101",
+          "chars": [
+            {
+              "ch": "带",
+              "t_start": 21.233
+            }
+          ]
+        },
+        {
+          "text": "你们",
+          "vocab_id": "hsk3-1-269",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 21.755
+            },
+            {
+              "ch": "们",
+              "t_start": 22.277
+            }
+          ]
+        },
+        {
+          "text": "看看",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 22.8
+            },
+            {
+              "ch": "看",
+              "t_start": 23.322
+            }
+          ],
+          "cedict": {
+            "pinyin": "kànkan",
+            "english": [
+              "to take a look at",
+              "to examine",
+              "to survey",
+              "(coll.) pretty soon"
+            ]
+          }
+        },
+        {
+          "text": "今天",
+          "vocab_id": "hsk3-1-178",
+          "chars": [
+            {
+              "ch": "今",
+              "t_start": 23.844
+            },
+            {
+              "ch": "天",
+              "t_start": 24.367
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 24.889
+            }
+          ]
+        },
+        {
+          "text": "去",
+          "vocab_id": "hsk3-1-299",
+          "chars": [
+            {
+              "ch": "去",
+              "t_start": 25.411
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 25.933
+            }
+          ]
+        },
+        {
+          "text": "哪里",
+          "vocab_id": "hsk3-1-248",
+          "chars": [
+            {
+              "ch": "哪",
+              "t_start": 26.456
+            },
+            {
+              "ch": "里",
+              "t_start": 26.978
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 27.933,
+      "t_end": 29.966,
+      "tokens": [
+        {
+          "text": "做",
+          "vocab_id": "hsk3-1-497",
+          "chars": [
+            {
+              "ch": "做",
+              "t_start": 27.933
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 28.441
+            }
+          ]
+        },
+        {
+          "text": "什么",
+          "vocab_id": "hsk3-1-325",
+          "chars": [
+            {
+              "ch": "什",
+              "t_start": 28.95
+            },
+            {
+              "ch": "么",
+              "t_start": 29.458
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 33.166,
+      "t_end": 36.833,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 33.166
+            }
+          ]
+        },
+        {
+          "text": "已经",
+          "vocab_id": "hsk3-2-645",
+          "chars": [
+            {
+              "ch": "已",
+              "t_start": 33.69
+            },
+            {
+              "ch": "经",
+              "t_start": 34.214
+            }
+          ]
+        },
+        {
+          "text": "到",
+          "vocab_id": "hsk3-1-064",
+          "chars": [
+            {
+              "ch": "到",
+              "t_start": 34.738
+            }
+          ]
+        },
+        {
+          "text": "店里",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "店",
+              "t_start": 35.261
+            },
+            {
+              "ch": "里",
+              "t_start": 35.785
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 36.309
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 39.066,
+      "t_end": 43.366,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 39.066
+            }
+          ]
+        },
+        {
+          "text": "准备",
+          "vocab_id": "hsk3-1-483",
+          "chars": [
+            {
+              "ch": "准",
+              "t_start": 39.544
+            },
+            {
+              "ch": "备",
+              "t_start": 40.022
+            }
+          ]
+        },
+        {
+          "text": "先",
+          "vocab_id": "hsk3-1-394",
+          "chars": [
+            {
+              "ch": "先",
+              "t_start": 40.499
+            }
+          ]
+        },
+        {
+          "text": "点",
+          "vocab_id": "hsk3-1-075",
+          "chars": [
+            {
+              "ch": "点",
+              "t_start": 40.977
+            }
+          ]
+        },
+        {
+          "text": "一杯",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 41.455
+            },
+            {
+              "ch": "杯",
+              "t_start": 41.933
+            }
+          ]
+        },
+        {
+          "text": "咖啡",
+          "vocab_id": "hsk3-3-401",
+          "chars": [
+            {
+              "ch": "咖",
+              "t_start": 42.41
+            },
+            {
+              "ch": "啡",
+              "t_start": 42.888
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 46.666,
+      "t_end": 50.333,
+      "tokens": [
+        {
+          "text": "这",
+          "vocab_id": "hsk3-1-461",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 46.666
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 47.124
+            }
+          ]
+        },
+        {
+          "text": "店里",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "店",
+              "t_start": 47.583
+            },
+            {
+              "ch": "里",
+              "t_start": 48.041
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 48.499
+            }
+          ]
+        },
+        {
+          "text": "二维码",
+          "vocab_id": "hsk3-5-222",
+          "chars": [
+            {
+              "ch": "二",
+              "t_start": 48.958
+            },
+            {
+              "ch": "维",
+              "t_start": 49.416
+            },
+            {
+              "ch": "码",
+              "t_start": 49.875
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 51.7,
+      "t_end": 55.233,
+      "tokens": [
+        {
+          "text": "用",
+          "vocab_id": "hsk3-1-437",
+          "chars": [
+            {
+              "ch": "用",
+              "t_start": 51.7
+            }
+          ]
+        },
+        {
+          "text": "微",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "微",
+              "t_start": 52.205
+            }
+          ],
+          "cedict": {
+            "pinyin": "Wēi",
+            "english": [
+              "surname Wei",
+              "ancient Chinese state near present-day Chongqing",
+              "Taiwan pr. [Wei2]"
+            ]
+          }
+        },
+        {
+          "text": "信",
+          "vocab_id": "hsk3-3-793",
+          "chars": [
+            {
+              "ch": "信",
+              "t_start": 52.709
+            }
+          ]
+        },
+        {
+          "text": "扫",
+          "vocab_id": "hsk3-4-605",
+          "chars": [
+            {
+              "ch": "扫",
+              "t_start": 53.214
+            }
+          ]
+        },
+        {
+          "text": "二维码",
+          "vocab_id": "hsk3-5-222",
+          "chars": [
+            {
+              "ch": "二",
+              "t_start": 53.719
+            },
+            {
+              "ch": "维",
+              "t_start": 54.224
+            },
+            {
+              "ch": "码",
+              "t_start": 54.728
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 57.166,
+      "t_end": 58.3,
+      "tokens": [
+        {
+          "text": "开始",
+          "vocab_id": "hsk3-3-404",
+          "chars": [
+            {
+              "ch": "开",
+              "t_start": 57.166
+            },
+            {
+              "ch": "始",
+              "t_start": 57.45
+            }
+          ]
+        },
+        {
+          "text": "点",
+          "vocab_id": "hsk3-1-075",
+          "chars": [
+            {
+              "ch": "点",
+              "t_start": 57.733
+            }
+          ]
+        },
+        {
+          "text": "单",
+          "vocab_id": "hsk3-4-161",
+          "chars": [
+            {
+              "ch": "单",
+              "t_start": 58.016
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 63.766,
+      "t_end": 69.666,
+      "tokens": [
+        {
+          "text": "现在",
+          "vocab_id": "hsk3-1-396",
+          "chars": [
+            {
+              "ch": "现",
+              "t_start": 63.766
+            },
+            {
+              "ch": "在",
+              "t_start": 64.258
+            }
+          ]
+        },
+        {
+          "text": "可以",
+          "vocab_id": "hsk3-2-320",
+          "chars": [
+            {
+              "ch": "可",
+              "t_start": 64.749
+            },
+            {
+              "ch": "以",
+              "t_start": 65.241
+            }
+          ]
+        },
+        {
+          "text": "看到",
+          "vocab_id": "hsk3-1-191",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 65.733
+            },
+            {
+              "ch": "到",
+              "t_start": 66.224
+            }
+          ]
+        },
+        {
+          "text": "这家",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 66.716
+            },
+            {
+              "ch": "家",
+              "t_start": 67.208
+            }
+          ]
+        },
+        {
+          "text": "店",
+          "vocab_id": "hsk3-2-126",
+          "chars": [
+            {
+              "ch": "店",
+              "t_start": 67.699
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 68.191
+            }
+          ]
+        },
+        {
+          "text": "菜单",
+          "vocab_id": "hsk3-2-047",
+          "chars": [
+            {
+              "ch": "菜",
+              "t_start": 68.683
+            },
+            {
+              "ch": "单",
+              "t_start": 69.174
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 71.233,
+      "t_end": 74,
+      "tokens": [
+        {
+          "text": "可以",
+          "vocab_id": "hsk3-2-320",
+          "chars": [
+            {
+              "ch": "可",
+              "t_start": 71.233
+            },
+            {
+              "ch": "以",
+              "t_start": 71.694
+            }
+          ]
+        },
+        {
+          "text": "看",
+          "vocab_id": "hsk3-6-497",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 72.155
+            }
+          ]
+        },
+        {
+          "text": "图片",
+          "vocab_id": "hsk3-2-545",
+          "chars": [
+            {
+              "ch": "图",
+              "t_start": 72.617
+            },
+            {
+              "ch": "片",
+              "t_start": 73.078
+            }
+          ]
+        },
+        {
+          "text": "选",
+          "vocab_id": "hsk3-2-623",
+          "chars": [
+            {
+              "ch": "选",
+              "t_start": 73.539
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 75.133,
+      "t_end": 76.833,
+      "tokens": [
+        {
+          "text": "有",
+          "vocab_id": "hsk3-1-438",
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 75.133
+            }
+          ]
+        },
+        {
+          "text": "吃",
+          "vocab_id": "hsk3-1-046",
+          "chars": [
+            {
+              "ch": "吃",
+              "t_start": 75.7
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 76.266
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 77.3,
+      "t_end": 79.133,
+      "tokens": [
+        {
+          "text": "也",
+          "vocab_id": "hsk3-1-422",
+          "chars": [
+            {
+              "ch": "也",
+              "t_start": 77.3
+            }
+          ]
+        },
+        {
+          "text": "有",
+          "vocab_id": "hsk3-1-438",
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 77.758
+            }
+          ]
+        },
+        {
+          "text": "喝",
+          "vocab_id": "hsk3-1-142",
+          "chars": [
+            {
+              "ch": "喝",
+              "t_start": 78.216
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 78.675
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 79.8,
+      "t_end": 81.133,
+      "tokens": [
+        {
+          "text": "什么",
+          "vocab_id": "hsk3-1-325",
+          "chars": [
+            {
+              "ch": "什",
+              "t_start": 79.8
+            },
+            {
+              "ch": "么",
+              "t_start": 80.133
+            }
+          ]
+        },
+        {
+          "text": "都",
+          "vocab_id": "hsk3-1-088",
+          "chars": [
+            {
+              "ch": "都",
+              "t_start": 80.466
+            }
+          ]
+        },
+        {
+          "text": "有",
+          "vocab_id": "hsk3-1-438",
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 80.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 81.9,
+      "t_end": 85.8,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 81.9
+            }
+          ]
+        },
+        {
+          "text": "点",
+          "vocab_id": "hsk3-1-075",
+          "chars": [
+            {
+              "ch": "点",
+              "t_start": 82.388
+            }
+          ]
+        },
+        {
+          "text": "一个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 82.875
+            },
+            {
+              "ch": "个",
+              "t_start": 83.362
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīge",
+            "english": [
+              "a; an; one",
+              "the whole (afternoon, summer vacation etc)"
+            ]
+          }
+        },
+        {
+          "text": "黄油",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "黄",
+              "t_start": 83.85
+            },
+            {
+              "ch": "油",
+              "t_start": 84.338
+            }
+          ],
+          "cedict": {
+            "pinyin": "huángyóu",
+            "english": [
+              "butter",
+              "CL:盒[he2]"
+            ]
+          }
+        },
+        {
+          "text": "拿",
+          "vocab_id": "hsk3-1-246",
+          "chars": [
+            {
+              "ch": "拿",
+              "t_start": 84.825
+            }
+          ]
+        },
+        {
+          "text": "铁",
+          "vocab_id": "hsk3-3-708",
+          "chars": [
+            {
+              "ch": "铁",
+              "t_start": 85.313
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 89.466,
+      "t_end": 91.333,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 89.466
+            }
+          ]
+        },
+        {
+          "text": "要",
+          "vocab_id": "hsk3-4-855",
+          "chars": [
+            {
+              "ch": "要",
+              "t_start": 89.933
+            }
+          ]
+        },
+        {
+          "text": "热",
+          "vocab_id": "hsk3-1-301",
+          "chars": [
+            {
+              "ch": "热",
+              "t_start": 90.399
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 90.866
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 97.8,
+      "t_end": 100.266,
+      "tokens": [
+        {
+          "text": "加入",
+          "vocab_id": "hsk3-4-370",
+          "chars": [
+            {
+              "ch": "加",
+              "t_start": 97.8
+            },
+            {
+              "ch": "入",
+              "t_start": 98.293
+            }
+          ]
+        },
+        {
+          "text": "购物车",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "购",
+              "t_start": 98.786
+            },
+            {
+              "ch": "物",
+              "t_start": 99.28
+            },
+            {
+              "ch": "车",
+              "t_start": 99.773
+            }
+          ],
+          "cedict": {
+            "pinyin": "gòuwùchē",
+            "english": [
+              "shopping cart"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 100.6,
+      "t_end": 101.7,
+      "tokens": [
+        {
+          "text": "点",
+          "vocab_id": "hsk3-1-075",
+          "chars": [
+            {
+              "ch": "点",
+              "t_start": 100.6
+            }
+          ]
+        },
+        {
+          "text": "一下",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 100.967
+            },
+            {
+              "ch": "下",
+              "t_start": 101.333
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīxià",
+            "english": [
+              "(after a verb) a bit; a little (indicating brief duration, or softening the tone, or suggesting giving sth a try)",
+              "all at once; suddenly"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 105.833,
+      "t_end": 109.333,
+      "tokens": [
+        {
+          "text": "然后",
+          "vocab_id": "hsk3-2-455",
+          "chars": [
+            {
+              "ch": "然",
+              "t_start": 105.833
+            },
+            {
+              "ch": "后",
+              "t_start": 106.416
+            }
+          ]
+        },
+        {
+          "text": "点选",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "点",
+              "t_start": 107
+            },
+            {
+              "ch": "选",
+              "t_start": 107.583
+            }
+          ],
+          "cedict": {
+            "pinyin": "diǎnxuǎn",
+            "english": [
+              "to select",
+              "(computing) to click on (one of several options)",
+              "to navigate to (a webpage)"
+            ]
+          }
+        },
+        {
+          "text": "好",
+          "vocab_id": "hsk3-4-316",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 108.166
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 108.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 112.366,
+      "t_end": 113.666,
+      "tokens": [
+        {
+          "text": "确认",
+          "vocab_id": "hsk3-4-592",
+          "chars": [
+            {
+              "ch": "确",
+              "t_start": 112.366
+            },
+            {
+              "ch": "认",
+              "t_start": 112.691
+            }
+          ]
+        },
+        {
+          "text": "一下",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 113.016
+            },
+            {
+              "ch": "下",
+              "t_start": 113.341
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīxià",
+            "english": [
+              "(after a verb) a bit; a little (indicating brief duration, or softening the tone, or suggesting giving sth a try)",
+              "all at once; suddenly"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 114.633,
+      "t_end": 118.4,
+      "tokens": [
+        {
+          "text": "没有",
+          "vocab_id": "hsk3-1-233",
+          "chars": [
+            {
+              "ch": "没",
+              "t_start": 114.633
+            },
+            {
+              "ch": "有",
+              "t_start": 115.104
+            }
+          ]
+        },
+        {
+          "text": "问题",
+          "vocab_id": "hsk3-2-571",
+          "chars": [
+            {
+              "ch": "问",
+              "t_start": 115.575
+            },
+            {
+              "ch": "题",
+              "t_start": 116.046
+            }
+          ]
+        },
+        {
+          "text": "就",
+          "vocab_id": "hsk3-1-183",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 116.517
+            }
+          ]
+        },
+        {
+          "text": "下单",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "下",
+              "t_start": 116.987
+            },
+            {
+              "ch": "单",
+              "t_start": 117.458
+            }
+          ],
+          "cedict": {
+            "pinyin": "xiàdān",
+            "english": [
+              "to place an order; to order"
+            ]
+          }
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 117.929
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 119.433,
+      "t_end": 121.366,
+      "tokens": [
+        {
+          "text": "好",
+          "vocab_id": "hsk3-4-316",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 119.433
+            }
+          ]
+        },
+        {
+          "text": "没",
+          "vocab_id": "hsk3-1-229",
+          "chars": [
+            {
+              "ch": "没",
+              "t_start": 119.916
+            }
+          ]
+        },
+        {
+          "text": "问题",
+          "vocab_id": "hsk3-2-571",
+          "chars": [
+            {
+              "ch": "问",
+              "t_start": 120.4
+            },
+            {
+              "ch": "题",
+              "t_start": 120.883
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 122.3,
+      "t_end": 124.033,
+      "tokens": [
+        {
+          "text": "确认",
+          "vocab_id": "hsk3-4-592",
+          "chars": [
+            {
+              "ch": "确",
+              "t_start": 122.3
+            },
+            {
+              "ch": "认",
+              "t_start": 122.733
+            }
+          ]
+        },
+        {
+          "text": "下单",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "下",
+              "t_start": 123.166
+            },
+            {
+              "ch": "单",
+              "t_start": 123.6
+            }
+          ],
+          "cedict": {
+            "pinyin": "xiàdān",
+            "english": [
+              "to place an order; to order"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 126.166,
+      "t_end": 127.366,
+      "tokens": [
+        {
+          "text": "最后",
+          "vocab_id": "hsk3-1-491",
+          "chars": [
+            {
+              "ch": "最",
+              "t_start": 126.166
+            },
+            {
+              "ch": "后",
+              "t_start": 126.766
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 129.8,
+      "t_end": 131.566,
+      "tokens": [
+        {
+          "text": "微",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "微",
+              "t_start": 129.8
+            }
+          ],
+          "cedict": {
+            "pinyin": "Wēi",
+            "english": [
+              "surname Wei",
+              "ancient Chinese state near present-day Chongqing",
+              "Taiwan pr. [Wei2]"
+            ]
+          }
+        },
+        {
+          "text": "信",
+          "vocab_id": "hsk3-3-793",
+          "chars": [
+            {
+              "ch": "信",
+              "t_start": 130.242
+            }
+          ]
+        },
+        {
+          "text": "支付",
+          "vocab_id": "hsk3-3-897",
+          "chars": [
+            {
+              "ch": "支",
+              "t_start": 130.683
+            },
+            {
+              "ch": "付",
+              "t_start": 131.125
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 134.366,
+      "t_end": 136.966,
+      "tokens": [
+        {
+          "text": "好",
+          "vocab_id": "hsk3-4-316",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 134.366
+            }
+          ]
+        },
+        {
+          "text": "咖啡",
+          "vocab_id": "hsk3-3-401",
+          "chars": [
+            {
+              "ch": "咖",
+              "t_start": 134.799
+            },
+            {
+              "ch": "啡",
+              "t_start": 135.233
+            }
+          ]
+        },
+        {
+          "text": "点",
+          "vocab_id": "hsk3-1-075",
+          "chars": [
+            {
+              "ch": "点",
+              "t_start": 135.666
+            }
+          ]
+        },
+        {
+          "text": "好",
+          "vocab_id": "hsk3-4-316",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 136.099
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 136.533
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 139.566,
+      "t_end": 141.633,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 139.566
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 139.911
+            }
+          ]
+        },
+        {
+          "text": "咖啡",
+          "vocab_id": "hsk3-3-401",
+          "chars": [
+            {
+              "ch": "咖",
+              "t_start": 140.255
+            },
+            {
+              "ch": "啡",
+              "t_start": 140.6
+            }
+          ]
+        },
+        {
+          "text": "来",
+          "vocab_id": "hsk3-1-202",
+          "chars": [
+            {
+              "ch": "来",
+              "t_start": 140.944
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 141.288
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 145.833,
+      "t_end": 146.633,
+      "tokens": [
+        {
+          "text": "谢谢",
+          "vocab_id": "hsk3-1-407",
+          "chars": [
+            {
+              "ch": "谢",
+              "t_start": 145.833
+            },
+            {
+              "ch": "谢",
+              "t_start": 146.233
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 147.633,
+      "t_end": 152.6,
+      "tokens": [
+        {
+          "text": "这",
+          "vocab_id": "hsk3-1-461",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 147.633
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 148.085
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 148.536
+            }
+          ]
+        },
+        {
+          "text": "刚才",
+          "vocab_id": "hsk3-2-180",
+          "chars": [
+            {
+              "ch": "刚",
+              "t_start": 148.988
+            },
+            {
+              "ch": "才",
+              "t_start": 149.439
+            }
+          ]
+        },
+        {
+          "text": "点",
+          "vocab_id": "hsk3-1-075",
+          "chars": [
+            {
+              "ch": "点",
+              "t_start": 149.891
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 150.342
+            }
+          ]
+        },
+        {
+          "text": "黄油",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "黄",
+              "t_start": 150.794
+            },
+            {
+              "ch": "油",
+              "t_start": 151.245
+            }
+          ],
+          "cedict": {
+            "pinyin": "huángyóu",
+            "english": [
+              "butter",
+              "CL:盒[he2]"
+            ]
+          }
+        },
+        {
+          "text": "拿",
+          "vocab_id": "hsk3-1-246",
+          "chars": [
+            {
+              "ch": "拿",
+              "t_start": 151.697
+            }
+          ]
+        },
+        {
+          "text": "铁",
+          "vocab_id": "hsk3-3-708",
+          "chars": [
+            {
+              "ch": "铁",
+              "t_start": 152.148
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 161,
+      "t_end": 167.1,
+      "tokens": [
+        {
+          "text": "对",
+          "vocab_id": "hsk3-2-143",
+          "chars": [
+            {
+              "ch": "对",
+              "t_start": 161
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 161.436
+            }
+          ]
+        },
+        {
+          "text": "刚才",
+          "vocab_id": "hsk3-2-180",
+          "chars": [
+            {
+              "ch": "刚",
+              "t_start": 161.871
+            },
+            {
+              "ch": "才",
+              "t_start": 162.307
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 162.743
+            }
+          ]
+        },
+        {
+          "text": "换",
+          "vocab_id": "hsk3-2-238",
+          "chars": [
+            {
+              "ch": "换",
+              "t_start": 163.179
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 163.614
+            }
+          ]
+        },
+        {
+          "text": "一个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 164.05
+            },
+            {
+              "ch": "个",
+              "t_start": 164.486
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīge",
+            "english": [
+              "a; an; one",
+              "the whole (afternoon, summer vacation etc)"
+            ]
+          }
+        },
+        {
+          "text": "靠窗",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "靠",
+              "t_start": 164.921
+            },
+            {
+              "ch": "窗",
+              "t_start": 165.357
+            }
+          ],
+          "cedict": {
+            "pinyin": "kàochuāng",
+            "english": [
+              "by the window (referring to seats on a plane etc)"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 165.793
+            }
+          ]
+        },
+        {
+          "text": "座位",
+          "vocab_id": "hsk3-2-761",
+          "chars": [
+            {
+              "ch": "座",
+              "t_start": 166.229
+            },
+            {
+              "ch": "位",
+              "t_start": 166.664
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 169.1,
+      "t_end": 173.6,
+      "tokens": [
+        {
+          "text": "给",
+          "vocab_id": "hsk3-1-119",
+          "chars": [
+            {
+              "ch": "给",
+              "t_start": 169.1
+            }
+          ]
+        },
+        {
+          "text": "你们",
+          "vocab_id": "hsk3-1-269",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 169.509
+            },
+            {
+              "ch": "们",
+              "t_start": 169.918
+            }
+          ]
+        },
+        {
+          "text": "看看",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 170.327
+            },
+            {
+              "ch": "看",
+              "t_start": 170.736
+            }
+          ],
+          "cedict": {
+            "pinyin": "kànkan",
+            "english": [
+              "to take a look at",
+              "to examine",
+              "to survey",
+              "(coll.) pretty soon"
+            ]
+          }
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 171.145
+            }
+          ]
+        },
+        {
+          "text": "现在",
+          "vocab_id": "hsk3-1-396",
+          "chars": [
+            {
+              "ch": "现",
+              "t_start": 171.555
+            },
+            {
+              "ch": "在",
+              "t_start": 171.964
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 172.373
+            }
+          ]
+        },
+        {
+          "text": "座位",
+          "vocab_id": "hsk3-2-761",
+          "chars": [
+            {
+              "ch": "座",
+              "t_start": 172.782
+            },
+            {
+              "ch": "位",
+              "t_start": 173.191
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 174.633,
+      "t_end": 178.4,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 174.633
+            }
+          ]
+        },
+        {
+          "text": "面前",
+          "vocab_id": "hsk3-2-375",
+          "chars": [
+            {
+              "ch": "面",
+              "t_start": 175.104
+            },
+            {
+              "ch": "前",
+              "t_start": 175.575
+            }
+          ]
+        },
+        {
+          "text": "有",
+          "vocab_id": "hsk3-1-438",
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 176.046
+            }
+          ]
+        },
+        {
+          "text": "一张",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 176.517
+            },
+            {
+              "ch": "张",
+              "t_start": 176.987
+            }
+          ]
+        },
+        {
+          "text": "桌子",
+          "vocab_id": "hsk3-1-484",
+          "chars": [
+            {
+              "ch": "桌",
+              "t_start": 177.458
+            },
+            {
+              "ch": "子",
+              "t_start": 177.929
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 179.7,
+      "t_end": 183.433,
+      "tokens": [
+        {
+          "text": "对面",
+          "vocab_id": "hsk3-2-145",
+          "chars": [
+            {
+              "ch": "对",
+              "t_start": 179.7
+            },
+            {
+              "ch": "面",
+              "t_start": 180.167
+            }
+          ]
+        },
+        {
+          "text": "有",
+          "vocab_id": "hsk3-1-438",
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 180.633
+            }
+          ]
+        },
+        {
+          "text": "一个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 181.1
+            },
+            {
+              "ch": "个",
+              "t_start": 181.566
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīge",
+            "english": [
+              "a; an; one",
+              "the whole (afternoon, summer vacation etc)"
+            ]
+          }
+        },
+        {
+          "text": "小",
+          "vocab_id": "hsk3-2-595",
+          "chars": [
+            {
+              "ch": "小",
+              "t_start": 182.033
+            }
+          ]
+        },
+        {
+          "text": "沙发",
+          "vocab_id": "hsk3-3-603",
+          "chars": [
+            {
+              "ch": "沙",
+              "t_start": 182.5
+            },
+            {
+              "ch": "发",
+              "t_start": 182.966
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 186.933,
+      "t_end": 189.333,
+      "tokens": [
+        {
+          "text": "左边",
+          "vocab_id": "hsk3-1-494",
+          "chars": [
+            {
+              "ch": "左",
+              "t_start": 186.933
+            },
+            {
+              "ch": "边",
+              "t_start": 187.413
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 187.893
+            }
+          ]
+        },
+        {
+          "text": "窗户",
+          "vocab_id": "hsk3-4-115",
+          "chars": [
+            {
+              "ch": "窗",
+              "t_start": 188.373
+            },
+            {
+              "ch": "户",
+              "t_start": 188.853
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 190.133,
+      "t_end": 193.733,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 190.133
+            }
+          ]
+        },
+        {
+          "text": "坐在",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "坐",
+              "t_start": 190.647
+            },
+            {
+              "ch": "在",
+              "t_start": 191.162
+            }
+          ]
+        },
+        {
+          "text": "窗户",
+          "vocab_id": "hsk3-4-115",
+          "chars": [
+            {
+              "ch": "窗",
+              "t_start": 191.676
+            },
+            {
+              "ch": "户",
+              "t_start": 192.19
+            }
+          ]
+        },
+        {
+          "text": "旁边",
+          "vocab_id": "hsk3-1-279",
+          "chars": [
+            {
+              "ch": "旁",
+              "t_start": 192.704
+            },
+            {
+              "ch": "边",
+              "t_start": 193.219
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 195.033,
+      "t_end": 199.7,
+      "tokens": [
+        {
+          "text": "这",
+          "vocab_id": "hsk3-1-461",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 195.033
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 195.552
+            }
+          ]
+        },
+        {
+          "text": "一个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 196.07
+            },
+            {
+              "ch": "个",
+              "t_start": 196.589
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīge",
+            "english": [
+              "a; an; one",
+              "the whole (afternoon, summer vacation etc)"
+            ]
+          }
+        },
+        {
+          "text": "靠窗",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "靠",
+              "t_start": 197.107
+            },
+            {
+              "ch": "窗",
+              "t_start": 197.626
+            }
+          ],
+          "cedict": {
+            "pinyin": "kàochuāng",
+            "english": [
+              "by the window (referring to seats on a plane etc)"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 198.144
+            }
+          ]
+        },
+        {
+          "text": "座位",
+          "vocab_id": "hsk3-2-761",
+          "chars": [
+            {
+              "ch": "座",
+              "t_start": 198.663
+            },
+            {
+              "ch": "位",
+              "t_start": 199.181
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 201.233,
+      "t_end": 205.4,
+      "tokens": [
+        {
+          "text": "窗户",
+          "vocab_id": "hsk3-4-115",
+          "chars": [
+            {
+              "ch": "窗",
+              "t_start": 201.233
+            },
+            {
+              "ch": "户",
+              "t_start": 201.828
+            }
+          ]
+        },
+        {
+          "text": "外面",
+          "vocab_id": "hsk3-3-736",
+          "chars": [
+            {
+              "ch": "外",
+              "t_start": 202.424
+            },
+            {
+              "ch": "面",
+              "t_start": 203.019
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 203.614
+            }
+          ]
+        },
+        {
+          "text": "窗外",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "窗",
+              "t_start": 204.209
+            },
+            {
+              "ch": "外",
+              "t_start": 204.805
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 207,
+      "t_end": 212.4,
+      "tokens": [
+        {
+          "text": "窗外",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "窗",
+              "t_start": 207
+            },
+            {
+              "ch": "外",
+              "t_start": 207.54
+            }
+          ]
+        },
+        {
+          "text": "有",
+          "vocab_id": "hsk3-1-438",
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 208.08
+            }
+          ]
+        },
+        {
+          "text": "很多",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "很",
+              "t_start": 208.62
+            },
+            {
+              "ch": "多",
+              "t_start": 209.16
+            }
+          ]
+        },
+        {
+          "text": "漂亮",
+          "vocab_id": "hsk3-2-412",
+          "chars": [
+            {
+              "ch": "漂",
+              "t_start": 209.7
+            },
+            {
+              "ch": "亮",
+              "t_start": 210.24
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 210.78
+            }
+          ]
+        },
+        {
+          "text": "树叶",
+          "vocab_id": "hsk3-4-664",
+          "chars": [
+            {
+              "ch": "树",
+              "t_start": 211.32
+            },
+            {
+              "ch": "叶",
+              "t_start": 211.86
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 217.333,
+      "t_end": 221.233,
+      "tokens": [
+        {
+          "text": "桌子",
+          "vocab_id": "hsk3-1-484",
+          "chars": [
+            {
+              "ch": "桌",
+              "t_start": 217.333
+            },
+            {
+              "ch": "子",
+              "t_start": 217.766
+            }
+          ]
+        },
+        {
+          "text": "上",
+          "vocab_id": "hsk3-1-312",
+          "chars": [
+            {
+              "ch": "上",
+              "t_start": 218.2
+            }
+          ]
+        },
+        {
+          "text": "还有",
+          "vocab_id": "hsk3-1-132",
+          "chars": [
+            {
+              "ch": "还",
+              "t_start": 218.633
+            },
+            {
+              "ch": "有",
+              "t_start": 219.066
+            }
+          ]
+        },
+        {
+          "text": "一盏",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 219.5
+            },
+            {
+              "ch": "盏",
+              "t_start": 219.933
+            }
+          ]
+        },
+        {
+          "text": "台灯",
+          "vocab_id": "hsk3-6-777",
+          "chars": [
+            {
+              "ch": "台",
+              "t_start": 220.366
+            },
+            {
+              "ch": "灯",
+              "t_start": 220.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 226.266,
+      "t_end": 227.133,
+      "tokens": [
+        {
+          "text": "好",
+          "vocab_id": "hsk3-4-316",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 226.266
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 226.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 227.333,
+      "t_end": 229.866,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 227.333
+            }
+          ]
+        },
+        {
+          "text": "要",
+          "vocab_id": "hsk3-4-855",
+          "chars": [
+            {
+              "ch": "要",
+              "t_start": 227.695
+            }
+          ]
+        },
+        {
+          "text": "开始",
+          "vocab_id": "hsk3-3-404",
+          "chars": [
+            {
+              "ch": "开",
+              "t_start": 228.057
+            },
+            {
+              "ch": "始",
+              "t_start": 228.419
+            }
+          ]
+        },
+        {
+          "text": "工作",
+          "vocab_id": "hsk3-1-122",
+          "chars": [
+            {
+              "ch": "工",
+              "t_start": 228.78
+            },
+            {
+              "ch": "作",
+              "t_start": 229.142
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 229.504
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 230.833,
+      "t_end": 233.933,
+      "tokens": [
+        {
+          "text": "先",
+          "vocab_id": "hsk3-1-394",
+          "chars": [
+            {
+              "ch": "先",
+              "t_start": 230.833
+            }
+          ]
+        },
+        {
+          "text": "把",
+          "vocab_id": "hsk3-3-006",
+          "chars": [
+            {
+              "ch": "把",
+              "t_start": 231.276
+            }
+          ]
+        },
+        {
+          "text": "电脑",
+          "vocab_id": "hsk3-1-078",
+          "chars": [
+            {
+              "ch": "电",
+              "t_start": 231.719
+            },
+            {
+              "ch": "脑",
+              "t_start": 232.162
+            }
+          ]
+        },
+        {
+          "text": "拿",
+          "vocab_id": "hsk3-1-246",
+          "chars": [
+            {
+              "ch": "拿",
+              "t_start": 232.604
+            }
+          ]
+        },
+        {
+          "text": "出来",
+          "vocab_id": "hsk3-1-049",
+          "chars": [
+            {
+              "ch": "出",
+              "t_start": 233.047
+            },
+            {
+              "ch": "来",
+              "t_start": 233.49
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 237.266,
+      "t_end": 241.7,
+      "tokens": [
+        {
+          "text": "最近",
+          "vocab_id": "hsk3-2-755",
+          "chars": [
+            {
+              "ch": "最",
+              "t_start": 237.266
+            },
+            {
+              "ch": "近",
+              "t_start": 237.709
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 238.153
+            }
+          ]
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 238.596
+            }
+          ]
+        },
+        {
+          "text": "做",
+          "vocab_id": "hsk3-1-497",
+          "chars": [
+            {
+              "ch": "做",
+              "t_start": 239.04
+            }
+          ]
+        },
+        {
+          "text": "自己",
+          "vocab_id": "hsk3-2-743",
+          "chars": [
+            {
+              "ch": "自",
+              "t_start": 239.483
+            },
+            {
+              "ch": "己",
+              "t_start": 239.926
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 240.37
+            }
+          ]
+        },
+        {
+          "text": "网站",
+          "vocab_id": "hsk3-2-561",
+          "chars": [
+            {
+              "ch": "网",
+              "t_start": 240.813
+            },
+            {
+              "ch": "站",
+              "t_start": 241.257
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 242.6,
+      "t_end": 247.366,
+      "tokens": [
+        {
+          "text": "这",
+          "vocab_id": "hsk3-1-461",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 242.6
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 243.033
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 243.467
+            }
+          ]
+        },
+        {
+          "text": "第一次",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "第",
+              "t_start": 243.9
+            },
+            {
+              "ch": "一",
+              "t_start": 244.333
+            },
+            {
+              "ch": "次",
+              "t_start": 244.766
+            }
+          ],
+          "cedict": {
+            "pinyin": "dìyīcì",
+            "english": [
+              "the first time; for the first time"
+            ]
+          }
+        },
+        {
+          "text": "自己",
+          "vocab_id": "hsk3-2-743",
+          "chars": [
+            {
+              "ch": "自",
+              "t_start": 245.2
+            },
+            {
+              "ch": "己",
+              "t_start": 245.633
+            }
+          ]
+        },
+        {
+          "text": "做",
+          "vocab_id": "hsk3-1-497",
+          "chars": [
+            {
+              "ch": "做",
+              "t_start": 246.066
+            }
+          ]
+        },
+        {
+          "text": "网站",
+          "vocab_id": "hsk3-2-561",
+          "chars": [
+            {
+              "ch": "网",
+              "t_start": 246.499
+            },
+            {
+              "ch": "站",
+              "t_start": 246.933
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 247.866,
+      "t_end": 250.566,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 247.866
+            }
+          ]
+        },
+        {
+          "text": "觉得很有",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "觉",
+              "t_start": 248.252
+            },
+            {
+              "ch": "得",
+              "t_start": 248.637
+            },
+            {
+              "ch": "很",
+              "t_start": 249.023
+            },
+            {
+              "ch": "有",
+              "t_start": 249.409
+            }
+          ]
+        },
+        {
+          "text": "意思",
+          "vocab_id": "hsk3-2-659",
+          "chars": [
+            {
+              "ch": "意",
+              "t_start": 249.795
+            },
+            {
+              "ch": "思",
+              "t_start": 250.18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 260.433,
+      "t_end": 263.5,
+      "tokens": [
+        {
+          "text": "现在",
+          "vocab_id": "hsk3-1-396",
+          "chars": [
+            {
+              "ch": "现",
+              "t_start": 260.433
+            },
+            {
+              "ch": "在",
+              "t_start": 260.871
+            }
+          ]
+        },
+        {
+          "text": "咖啡",
+          "vocab_id": "hsk3-3-401",
+          "chars": [
+            {
+              "ch": "咖",
+              "t_start": 261.309
+            },
+            {
+              "ch": "啡",
+              "t_start": 261.747
+            }
+          ]
+        },
+        {
+          "text": "喝完",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "喝",
+              "t_start": 262.186
+            },
+            {
+              "ch": "完",
+              "t_start": 262.624
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 263.062
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 263.966,
+      "t_end": 267.466,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 263.966
+            }
+          ]
+        },
+        {
+          "text": "也",
+          "vocab_id": "hsk3-1-422",
+          "chars": [
+            {
+              "ch": "也",
+              "t_start": 264.355
+            }
+          ]
+        },
+        {
+          "text": "工作",
+          "vocab_id": "hsk3-1-122",
+          "chars": [
+            {
+              "ch": "工",
+              "t_start": 264.744
+            },
+            {
+              "ch": "作",
+              "t_start": 265.133
+            }
+          ]
+        },
+        {
+          "text": "半个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "半",
+              "t_start": 265.522
+            },
+            {
+              "ch": "个",
+              "t_start": 265.91
+            }
+          ],
+          "cedict": {
+            "pinyin": "bànge",
+            "english": [
+              "half of sth"
+            ]
+          }
+        },
+        {
+          "text": "小时",
+          "vocab_id": "hsk3-1-402",
+          "chars": [
+            {
+              "ch": "小",
+              "t_start": 266.299
+            },
+            {
+              "ch": "时",
+              "t_start": 266.688
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 267.077
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 267.933,
+      "t_end": 270.766,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 267.933
+            }
+          ]
+        },
+        {
+          "text": "准备",
+          "vocab_id": "hsk3-1-483",
+          "chars": [
+            {
+              "ch": "准",
+              "t_start": 268.338
+            },
+            {
+              "ch": "备",
+              "t_start": 268.742
+            }
+          ]
+        },
+        {
+          "text": "休息",
+          "vocab_id": "hsk3-1-414",
+          "chars": [
+            {
+              "ch": "休",
+              "t_start": 269.147
+            },
+            {
+              "ch": "息",
+              "t_start": 269.552
+            }
+          ]
+        },
+        {
+          "text": "一下",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 269.957
+            },
+            {
+              "ch": "下",
+              "t_start": 270.361
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīxià",
+            "english": [
+              "(after a verb) a bit; a little (indicating brief duration, or softening the tone, or suggesting giving sth a try)",
+              "all at once; suddenly"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 271.366,
+      "t_end": 274.433,
+      "tokens": [
+        {
+          "text": "带",
+          "vocab_id": "hsk3-2-101",
+          "chars": [
+            {
+              "ch": "带",
+              "t_start": 271.366
+            }
+          ]
+        },
+        {
+          "text": "你们",
+          "vocab_id": "hsk3-1-269",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 271.749
+            },
+            {
+              "ch": "们",
+              "t_start": 272.133
+            }
+          ]
+        },
+        {
+          "text": "看看",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 272.516
+            },
+            {
+              "ch": "看",
+              "t_start": 272.899
+            }
+          ],
+          "cedict": {
+            "pinyin": "kànkan",
+            "english": [
+              "to take a look at",
+              "to examine",
+              "to survey",
+              "(coll.) pretty soon"
+            ]
+          }
+        },
+        {
+          "text": "这个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 273.283
+            },
+            {
+              "ch": "个",
+              "t_start": 273.666
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhège",
+            "english": [
+              "(pronoun) this",
+              "(adjective) this"
+            ]
+          }
+        },
+        {
+          "text": "店",
+          "vocab_id": "hsk3-2-126",
+          "chars": [
+            {
+              "ch": "店",
+              "t_start": 274.05
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 275.466,
+      "t_end": 277.466,
+      "tokens": [
+        {
+          "text": "顺便",
+          "vocab_id": "hsk3-7-3858",
+          "chars": [
+            {
+              "ch": "顺",
+              "t_start": 275.466
+            },
+            {
+              "ch": "便",
+              "t_start": 275.866
+            }
+          ]
+        },
+        {
+          "text": "走",
+          "vocab_id": "hsk3-1-487",
+          "chars": [
+            {
+              "ch": "走",
+              "t_start": 276.266
+            }
+          ]
+        },
+        {
+          "text": "一",
+          "vocab_id": "hsk3-1-424",
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 276.666
+            }
+          ]
+        },
+        {
+          "text": "走",
+          "vocab_id": "hsk3-1-487",
+          "chars": [
+            {
+              "ch": "走",
+              "t_start": 277.066
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 280.4,
+      "t_end": 283.766,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 280.4
+            }
+          ]
+        },
+        {
+          "text": "现在",
+          "vocab_id": "hsk3-1-396",
+          "chars": [
+            {
+              "ch": "现",
+              "t_start": 280.961
+            },
+            {
+              "ch": "在",
+              "t_start": 281.522
+            }
+          ]
+        },
+        {
+          "text": "出来",
+          "vocab_id": "hsk3-1-049",
+          "chars": [
+            {
+              "ch": "出",
+              "t_start": 282.083
+            },
+            {
+              "ch": "来",
+              "t_start": 282.644
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 283.205
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 285.1,
+      "t_end": 288.366,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 285.1
+            }
+          ]
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 285.753
+            }
+          ]
+        },
+        {
+          "text": "店",
+          "vocab_id": "hsk3-2-126",
+          "chars": [
+            {
+              "ch": "店",
+              "t_start": 286.406
+            }
+          ]
+        },
+        {
+          "text": "外面",
+          "vocab_id": "hsk3-3-736",
+          "chars": [
+            {
+              "ch": "外",
+              "t_start": 287.06
+            },
+            {
+              "ch": "面",
+              "t_start": 287.713
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 289.233,
+      "t_end": 294.1,
+      "tokens": [
+        {
+          "text": "刚才",
+          "vocab_id": "hsk3-2-180",
+          "chars": [
+            {
+              "ch": "刚",
+              "t_start": 289.233
+            },
+            {
+              "ch": "才",
+              "t_start": 289.72
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 290.206
+            }
+          ]
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 290.693
+            }
+          ]
+        },
+        {
+          "text": "这个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 291.18
+            },
+            {
+              "ch": "个",
+              "t_start": 291.667
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhège",
+            "english": [
+              "(pronoun) this",
+              "(adjective) this"
+            ]
+          }
+        },
+        {
+          "text": "店",
+          "vocab_id": "hsk3-2-126",
+          "chars": [
+            {
+              "ch": "店",
+              "t_start": 292.153
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 292.64
+            }
+          ]
+        },
+        {
+          "text": "二楼",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "二",
+              "t_start": 293.127
+            },
+            {
+              "ch": "楼",
+              "t_start": 293.613
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 295.1,
+      "t_end": 298.833,
+      "tokens": [
+        {
+          "text": "因为",
+          "vocab_id": "hsk3-2-660",
+          "chars": [
+            {
+              "ch": "因",
+              "t_start": 295.1
+            },
+            {
+              "ch": "为",
+              "t_start": 295.567
+            }
+          ]
+        },
+        {
+          "text": "店里",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "店",
+              "t_start": 296.033
+            },
+            {
+              "ch": "里",
+              "t_start": 296.5
+            }
+          ]
+        },
+        {
+          "text": "太安静",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "太",
+              "t_start": 296.966
+            },
+            {
+              "ch": "安",
+              "t_start": 297.433
+            },
+            {
+              "ch": "静",
+              "t_start": 297.9
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 298.366
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 299.033,
+      "t_end": 301.766,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 299.033
+            }
+          ]
+        },
+        {
+          "text": "怕",
+          "vocab_id": "hsk3-3-517",
+          "chars": [
+            {
+              "ch": "怕",
+              "t_start": 299.489
+            }
+          ]
+        },
+        {
+          "text": "打扰",
+          "vocab_id": "hsk3-5-157",
+          "chars": [
+            {
+              "ch": "打",
+              "t_start": 299.944
+            },
+            {
+              "ch": "扰",
+              "t_start": 300.399
+            }
+          ]
+        },
+        {
+          "text": "别人",
+          "vocab_id": "hsk3-1-027",
+          "chars": [
+            {
+              "ch": "别",
+              "t_start": 300.855
+            },
+            {
+              "ch": "人",
+              "t_start": 301.311
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 301.966,
+      "t_end": 305.8,
+      "tokens": [
+        {
+          "text": "所以",
+          "vocab_id": "hsk3-2-507",
+          "chars": [
+            {
+              "ch": "所",
+              "t_start": 301.966
+            },
+            {
+              "ch": "以",
+              "t_start": 302.514
+            }
+          ]
+        },
+        {
+          "text": "不",
+          "vocab_id": "hsk3-1-034",
+          "chars": [
+            {
+              "ch": "不",
+              "t_start": 303.061
+            }
+          ]
+        },
+        {
+          "text": "方便",
+          "vocab_id": "hsk3-2-155",
+          "chars": [
+            {
+              "ch": "方",
+              "t_start": 303.609
+            },
+            {
+              "ch": "便",
+              "t_start": 304.157
+            }
+          ]
+        },
+        {
+          "text": "说话",
+          "vocab_id": "hsk3-1-347",
+          "chars": [
+            {
+              "ch": "说",
+              "t_start": 304.705
+            },
+            {
+              "ch": "话",
+              "t_start": 305.252
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 306.866,
+      "t_end": 309.966,
+      "tokens": [
+        {
+          "text": "趁现在",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "趁",
+              "t_start": 306.866
+            },
+            {
+              "ch": "现",
+              "t_start": 307.383
+            },
+            {
+              "ch": "在",
+              "t_start": 307.899
+            }
+          ]
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 308.416
+            }
+          ]
+        },
+        {
+          "text": "外面",
+          "vocab_id": "hsk3-3-736",
+          "chars": [
+            {
+              "ch": "外",
+              "t_start": 308.933
+            },
+            {
+              "ch": "面",
+              "t_start": 309.449
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 310.2,
+      "t_end": 317.7,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 310.2
+            }
+          ]
+        },
+        {
+          "text": "想",
+          "vocab_id": "hsk3-1-397",
+          "chars": [
+            {
+              "ch": "想",
+              "t_start": 310.7
+            }
+          ]
+        },
+        {
+          "text": "跟",
+          "vocab_id": "hsk3-1-120",
+          "chars": [
+            {
+              "ch": "跟",
+              "t_start": 311.2
+            }
+          ]
+        },
+        {
+          "text": "你们",
+          "vocab_id": "hsk3-1-269",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 311.7
+            },
+            {
+              "ch": "们",
+              "t_start": 312.2
+            }
+          ]
+        },
+        {
+          "text": "聊聊",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "聊",
+              "t_start": 312.7
+            },
+            {
+              "ch": "聊",
+              "t_start": 313.2
+            }
+          ]
+        },
+        {
+          "text": "办公",
+          "vocab_id": "hsk3-6-009",
+          "chars": [
+            {
+              "ch": "办",
+              "t_start": 313.7
+            },
+            {
+              "ch": "公",
+              "t_start": 314.2
+            }
+          ]
+        },
+        {
+          "text": "和",
+          "vocab_id": "hsk3-1-143",
+          "chars": [
+            {
+              "ch": "和",
+              "t_start": 314.7
+            }
+          ]
+        },
+        {
+          "text": "工作",
+          "vocab_id": "hsk3-1-122",
+          "chars": [
+            {
+              "ch": "工",
+              "t_start": 315.2
+            },
+            {
+              "ch": "作",
+              "t_start": 315.7
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 316.2
+            }
+          ]
+        },
+        {
+          "text": "区别",
+          "vocab_id": "hsk3-3-567",
+          "chars": [
+            {
+              "ch": "区",
+              "t_start": 316.7
+            },
+            {
+              "ch": "别",
+              "t_start": 317.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 319.5,
+      "t_end": 325.1,
+      "tokens": [
+        {
+          "text": "如果",
+          "vocab_id": "hsk3-2-464",
+          "chars": [
+            {
+              "ch": "如",
+              "t_start": 319.5
+            },
+            {
+              "ch": "果",
+              "t_start": 320.009
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 320.518
+            }
+          ]
+        },
+        {
+          "text": "说",
+          "vocab_id": "hsk3-1-346",
+          "chars": [
+            {
+              "ch": "说",
+              "t_start": 321.027
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 321.536
+            }
+          ]
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 322.045
+            }
+          ]
+        },
+        {
+          "text": "咖啡店",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "咖",
+              "t_start": 322.555
+            },
+            {
+              "ch": "啡",
+              "t_start": 323.064
+            },
+            {
+              "ch": "店",
+              "t_start": 323.573
+            }
+          ],
+          "cedict": {
+            "pinyin": "kāfēidiàn",
+            "english": [
+              "café",
+              "coffee shop"
+            ]
+          }
+        },
+        {
+          "text": "工作",
+          "vocab_id": "hsk3-1-122",
+          "chars": [
+            {
+              "ch": "工",
+              "t_start": 324.082
+            },
+            {
+              "ch": "作",
+              "t_start": 324.591
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 325.3,
+      "t_end": 331.233,
+      "tokens": [
+        {
+          "text": "意思",
+          "vocab_id": "hsk3-2-659",
+          "chars": [
+            {
+              "ch": "意",
+              "t_start": 325.3
+            },
+            {
+              "ch": "思",
+              "t_start": 325.794
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 326.289
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 326.783
+            }
+          ]
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 327.278
+            }
+          ]
+        },
+        {
+          "text": "这家",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 327.772
+            },
+            {
+              "ch": "家",
+              "t_start": 328.267
+            }
+          ]
+        },
+        {
+          "text": "咖啡店",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "咖",
+              "t_start": 328.761
+            },
+            {
+              "ch": "啡",
+              "t_start": 329.255
+            },
+            {
+              "ch": "店",
+              "t_start": 329.75
+            }
+          ],
+          "cedict": {
+            "pinyin": "kāfēidiàn",
+            "english": [
+              "café",
+              "coffee shop"
+            ]
+          }
+        },
+        {
+          "text": "上班",
+          "vocab_id": "hsk3-1-313",
+          "chars": [
+            {
+              "ch": "上",
+              "t_start": 330.244
+            },
+            {
+              "ch": "班",
+              "t_start": 330.739
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 331.666,
+      "t_end": 332.466,
+      "tokens": [
+        {
+          "text": "比如",
+          "vocab_id": "hsk3-2-018",
+          "chars": [
+            {
+              "ch": "比",
+              "t_start": 331.666
+            },
+            {
+              "ch": "如",
+              "t_start": 332.066
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 332.833,
+      "t_end": 335.5,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 332.833
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 333.366
+            }
+          ]
+        },
+        {
+          "text": "咖啡师",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "咖",
+              "t_start": 333.9
+            },
+            {
+              "ch": "啡",
+              "t_start": 334.433
+            },
+            {
+              "ch": "师",
+              "t_start": 334.967
+            }
+          ],
+          "cedict": {
+            "pinyin": "kāfēishī",
+            "english": [
+              "barista"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 336.033,
+      "t_end": 338.466,
+      "tokens": [
+        {
+          "text": "或者",
+          "vocab_id": "hsk3-2-246",
+          "chars": [
+            {
+              "ch": "或",
+              "t_start": 336.033
+            },
+            {
+              "ch": "者",
+              "t_start": 336.52
+            }
+          ]
+        },
+        {
+          "text": "服务员",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "服",
+              "t_start": 337.006
+            },
+            {
+              "ch": "务",
+              "t_start": 337.493
+            },
+            {
+              "ch": "员",
+              "t_start": 337.979
+            }
+          ],
+          "cedict": {
+            "pinyin": "fúwùyuán",
+            "english": [
+              "waiter",
+              "waitress",
+              "attendant",
+              "customer service personnel",
+              "CL:個|个[ge4],位[wei4]"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 339.066,
+      "t_end": 345.8,
+      "tokens": [
+        {
+          "text": "但",
+          "vocab_id": "hsk3-2-104",
+          "chars": [
+            {
+              "ch": "但",
+              "t_start": 339.066
+            }
+          ]
+        },
+        {
+          "text": "如果",
+          "vocab_id": "hsk3-2-464",
+          "chars": [
+            {
+              "ch": "如",
+              "t_start": 339.627
+            },
+            {
+              "ch": "果",
+              "t_start": 340.188
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 340.75
+            }
+          ]
+        },
+        {
+          "text": "说",
+          "vocab_id": "hsk3-1-346",
+          "chars": [
+            {
+              "ch": "说",
+              "t_start": 341.311
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 341.872
+            }
+          ]
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 342.433
+            }
+          ]
+        },
+        {
+          "text": "咖啡店",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "咖",
+              "t_start": 342.994
+            },
+            {
+              "ch": "啡",
+              "t_start": 343.555
+            },
+            {
+              "ch": "店",
+              "t_start": 344.116
+            }
+          ],
+          "cedict": {
+            "pinyin": "kāfēidiàn",
+            "english": [
+              "café",
+              "coffee shop"
+            ]
+          }
+        },
+        {
+          "text": "办公",
+          "vocab_id": "hsk3-6-009",
+          "chars": [
+            {
+              "ch": "办",
+              "t_start": 344.678
+            },
+            {
+              "ch": "公",
+              "t_start": 345.239
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 347,
+      "t_end": 351.266,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 347
+            }
+          ]
+        },
+        {
+          "text": "不",
+          "vocab_id": "hsk3-1-034",
+          "chars": [
+            {
+              "ch": "不",
+              "t_start": 347.609
+            }
+          ]
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 348.219
+            }
+          ]
+        },
+        {
+          "text": "这里",
+          "vocab_id": "hsk3-1-463",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 348.828
+            },
+            {
+              "ch": "里",
+              "t_start": 349.438
+            }
+          ]
+        },
+        {
+          "text": "上班",
+          "vocab_id": "hsk3-1-313",
+          "chars": [
+            {
+              "ch": "上",
+              "t_start": 350.047
+            },
+            {
+              "ch": "班",
+              "t_start": 350.657
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 351.6,
+      "t_end": 357.7,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 351.6
+            }
+          ]
+        },
+        {
+          "text": "只是",
+          "vocab_id": "hsk3-3-907",
+          "chars": [
+            {
+              "ch": "只",
+              "t_start": 352.108
+            },
+            {
+              "ch": "是",
+              "t_start": 352.617
+            }
+          ]
+        },
+        {
+          "text": "把",
+          "vocab_id": "hsk3-3-006",
+          "chars": [
+            {
+              "ch": "把",
+              "t_start": 353.125
+            }
+          ]
+        },
+        {
+          "text": "工作",
+          "vocab_id": "hsk3-1-122",
+          "chars": [
+            {
+              "ch": "工",
+              "t_start": 353.633
+            },
+            {
+              "ch": "作",
+              "t_start": 354.142
+            }
+          ]
+        },
+        {
+          "text": "带到",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "带",
+              "t_start": 354.65
+            },
+            {
+              "ch": "到",
+              "t_start": 355.158
+            }
+          ]
+        },
+        {
+          "text": "这里",
+          "vocab_id": "hsk3-1-463",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 355.667
+            },
+            {
+              "ch": "里",
+              "t_start": 356.175
+            }
+          ]
+        },
+        {
+          "text": "来",
+          "vocab_id": "hsk3-1-202",
+          "chars": [
+            {
+              "ch": "来",
+              "t_start": 356.683
+            }
+          ]
+        },
+        {
+          "text": "做",
+          "vocab_id": "hsk3-1-497",
+          "chars": [
+            {
+              "ch": "做",
+              "t_start": 357.192
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 359.133,
+      "t_end": 360.1,
+      "tokens": [
+        {
+          "text": "看看",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 359.133
+            },
+            {
+              "ch": "看",
+              "t_start": 359.616
+            }
+          ],
+          "cedict": {
+            "pinyin": "kànkan",
+            "english": [
+              "to take a look at",
+              "to examine",
+              "to survey",
+              "(coll.) pretty soon"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 360.533,
+      "t_end": 364.066,
+      "tokens": [
+        {
+          "text": "外面",
+          "vocab_id": "hsk3-3-736",
+          "chars": [
+            {
+              "ch": "外",
+              "t_start": 360.533
+            },
+            {
+              "ch": "面",
+              "t_start": 360.975
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 361.416
+            }
+          ]
+        },
+        {
+          "text": "环境",
+          "vocab_id": "hsk3-3-304",
+          "chars": [
+            {
+              "ch": "环",
+              "t_start": 361.858
+            },
+            {
+              "ch": "境",
+              "t_start": 362.299
+            }
+          ]
+        },
+        {
+          "text": "也",
+          "vocab_id": "hsk3-1-422",
+          "chars": [
+            {
+              "ch": "也",
+              "t_start": 362.741
+            }
+          ]
+        },
+        {
+          "text": "很",
+          "vocab_id": "hsk3-1-144",
+          "chars": [
+            {
+              "ch": "很",
+              "t_start": 363.183
+            }
+          ]
+        },
+        {
+          "text": "好",
+          "vocab_id": "hsk3-4-316",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 363.624
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 364.866,
+      "t_end": 369.533,
+      "tokens": [
+        {
+          "text": "店",
+          "vocab_id": "hsk3-2-126",
+          "chars": [
+            {
+              "ch": "店",
+              "t_start": 364.866
+            }
+          ]
+        },
+        {
+          "text": "旁边",
+          "vocab_id": "hsk3-1-279",
+          "chars": [
+            {
+              "ch": "旁",
+              "t_start": 365.385
+            },
+            {
+              "ch": "边",
+              "t_start": 365.903
+            }
+          ]
+        },
+        {
+          "text": "有",
+          "vocab_id": "hsk3-1-438",
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 366.422
+            }
+          ]
+        },
+        {
+          "text": "一座",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 366.94
+            },
+            {
+              "ch": "座",
+              "t_start": 367.459
+            }
+          ]
+        },
+        {
+          "text": "小石桥",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "小",
+              "t_start": 367.977
+            },
+            {
+              "ch": "石",
+              "t_start": 368.496
+            },
+            {
+              "ch": "桥",
+              "t_start": 369.014
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 371.1,
+      "t_end": 373.8,
+      "tokens": [
+        {
+          "text": "还有",
+          "vocab_id": "hsk3-1-132",
+          "chars": [
+            {
+              "ch": "还",
+              "t_start": 371.1
+            },
+            {
+              "ch": "有",
+              "t_start": 371.55
+            }
+          ]
+        },
+        {
+          "text": "很多",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "很",
+              "t_start": 372
+            },
+            {
+              "ch": "多",
+              "t_start": 372.45
+            }
+          ]
+        },
+        {
+          "text": "绿",
+          "vocab_id": "hsk3-2-367",
+          "chars": [
+            {
+              "ch": "绿",
+              "t_start": 372.9
+            }
+          ]
+        },
+        {
+          "text": "植",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "植",
+              "t_start": 373.35
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhí",
+            "english": [
+              "to plant"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 381.733,
+      "t_end": 385.2,
+      "tokens": [
+        {
+          "text": "这里",
+          "vocab_id": "hsk3-1-463",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 381.733
+            },
+            {
+              "ch": "里",
+              "t_start": 382.166
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 382.6
+            }
+          ]
+        },
+        {
+          "text": "水",
+          "vocab_id": "hsk3-1-342",
+          "chars": [
+            {
+              "ch": "水",
+              "t_start": 383.033
+            }
+          ]
+        },
+        {
+          "text": "也",
+          "vocab_id": "hsk3-1-422",
+          "chars": [
+            {
+              "ch": "也",
+              "t_start": 383.466
+            }
+          ]
+        },
+        {
+          "text": "很",
+          "vocab_id": "hsk3-1-144",
+          "chars": [
+            {
+              "ch": "很",
+              "t_start": 383.9
+            }
+          ]
+        },
+        {
+          "text": "干净",
+          "vocab_id": "hsk3-1-111",
+          "chars": [
+            {
+              "ch": "干",
+              "t_start": 384.333
+            },
+            {
+              "ch": "净",
+              "t_start": 384.767
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 392.466,
+      "t_end": 394.733,
+      "tokens": [
+        {
+          "text": "我们",
+          "vocab_id": "hsk3-1-378",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 392.466
+            },
+            {
+              "ch": "们",
+              "t_start": 392.79
+            }
+          ]
+        },
+        {
+          "text": "进去",
+          "vocab_id": "hsk3-1-181",
+          "chars": [
+            {
+              "ch": "进",
+              "t_start": 393.114
+            },
+            {
+              "ch": "去",
+              "t_start": 393.438
+            }
+          ]
+        },
+        {
+          "text": "看看",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 393.761
+            },
+            {
+              "ch": "看",
+              "t_start": 394.085
+            }
+          ],
+          "cedict": {
+            "pinyin": "kànkan",
+            "english": [
+              "to take a look at",
+              "to examine",
+              "to survey",
+              "(coll.) pretty soon"
+            ]
+          }
+        },
+        {
+          "text": "吧",
+          "vocab_id": "hsk3-1-005",
+          "chars": [
+            {
+              "ch": "吧",
+              "t_start": 394.409
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 399.466,
+      "t_end": 401.933,
+      "tokens": [
+        {
+          "text": "从",
+          "vocab_id": "hsk3-1-054",
+          "chars": [
+            {
+              "ch": "从",
+              "t_start": 399.466
+            }
+          ]
+        },
+        {
+          "text": "这个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 399.877
+            },
+            {
+              "ch": "个",
+              "t_start": 400.288
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhège",
+            "english": [
+              "(pronoun) this",
+              "(adjective) this"
+            ]
+          }
+        },
+        {
+          "text": "门",
+          "vocab_id": "hsk3-1-235",
+          "chars": [
+            {
+              "ch": "门",
+              "t_start": 400.7
+            }
+          ]
+        },
+        {
+          "text": "进去",
+          "vocab_id": "hsk3-1-181",
+          "chars": [
+            {
+              "ch": "进",
+              "t_start": 401.111
+            },
+            {
+              "ch": "去",
+              "t_start": 401.522
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 407.933,
+      "t_end": 412.4,
+      "tokens": [
+        {
+          "text": "这边",
+          "vocab_id": "hsk3-1-462",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 407.933
+            },
+            {
+              "ch": "边",
+              "t_start": 408.429
+            }
+          ]
+        },
+        {
+          "text": "进来",
+          "vocab_id": "hsk3-1-180",
+          "chars": [
+            {
+              "ch": "进",
+              "t_start": 408.926
+            },
+            {
+              "ch": "来",
+              "t_start": 409.422
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 409.918
+            }
+          ]
+        },
+        {
+          "text": "卖",
+          "vocab_id": "hsk3-2-369",
+          "chars": [
+            {
+              "ch": "卖",
+              "t_start": 410.415
+            }
+          ]
+        },
+        {
+          "text": "衣服",
+          "vocab_id": "hsk3-1-425",
+          "chars": [
+            {
+              "ch": "衣",
+              "t_start": 410.911
+            },
+            {
+              "ch": "服",
+              "t_start": 411.407
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 411.904
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 418.3,
+      "t_end": 423.5,
+      "tokens": [
+        {
+          "text": "所以",
+          "vocab_id": "hsk3-2-507",
+          "chars": [
+            {
+              "ch": "所",
+              "t_start": 418.3
+            },
+            {
+              "ch": "以",
+              "t_start": 418.82
+            }
+          ]
+        },
+        {
+          "text": "这个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 419.34
+            },
+            {
+              "ch": "个",
+              "t_start": 419.86
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhège",
+            "english": [
+              "(pronoun) this",
+              "(adjective) this"
+            ]
+          }
+        },
+        {
+          "text": "店",
+          "vocab_id": "hsk3-2-126",
+          "chars": [
+            {
+              "ch": "店",
+              "t_start": 420.38
+            }
+          ]
+        },
+        {
+          "text": "不",
+          "vocab_id": "hsk3-1-034",
+          "chars": [
+            {
+              "ch": "不",
+              "t_start": 420.9
+            }
+          ]
+        },
+        {
+          "text": "只有",
+          "vocab_id": "hsk3-3-908",
+          "chars": [
+            {
+              "ch": "只",
+              "t_start": 421.42
+            },
+            {
+              "ch": "有",
+              "t_start": 421.94
+            }
+          ]
+        },
+        {
+          "text": "咖啡",
+          "vocab_id": "hsk3-3-401",
+          "chars": [
+            {
+              "ch": "咖",
+              "t_start": 422.46
+            },
+            {
+              "ch": "啡",
+              "t_start": 422.98
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 424.466,
+      "t_end": 428.033,
+      "tokens": [
+        {
+          "text": "还有",
+          "vocab_id": "hsk3-1-132",
+          "chars": [
+            {
+              "ch": "还",
+              "t_start": 424.466
+            },
+            {
+              "ch": "有",
+              "t_start": 424.976
+            }
+          ]
+        },
+        {
+          "text": "漂亮",
+          "vocab_id": "hsk3-2-412",
+          "chars": [
+            {
+              "ch": "漂",
+              "t_start": 425.485
+            },
+            {
+              "ch": "亮",
+              "t_start": 425.995
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 426.504
+            }
+          ]
+        },
+        {
+          "text": "衣服",
+          "vocab_id": "hsk3-1-425",
+          "chars": [
+            {
+              "ch": "衣",
+              "t_start": 427.014
+            },
+            {
+              "ch": "服",
+              "t_start": 427.523
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 431.3,
+      "t_end": 432.233,
+      "tokens": [
+        {
+          "text": "好看",
+          "vocab_id": "hsk3-1-138",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 431.3
+            },
+            {
+              "ch": "看",
+              "t_start": 431.767
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 445,
+      "t_end": 448.466,
+      "tokens": [
+        {
+          "text": "我们",
+          "vocab_id": "hsk3-1-378",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 445
+            },
+            {
+              "ch": "们",
+              "t_start": 445.433
+            }
+          ]
+        },
+        {
+          "text": "继续",
+          "vocab_id": "hsk3-3-324",
+          "chars": [
+            {
+              "ch": "继",
+              "t_start": 445.866
+            },
+            {
+              "ch": "续",
+              "t_start": 446.3
+            }
+          ]
+        },
+        {
+          "text": "往里面",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "往",
+              "t_start": 446.733
+            },
+            {
+              "ch": "里",
+              "t_start": 447.166
+            },
+            {
+              "ch": "面",
+              "t_start": 447.6
+            }
+          ]
+        },
+        {
+          "text": "走",
+          "vocab_id": "hsk3-1-487",
+          "chars": [
+            {
+              "ch": "走",
+              "t_start": 448.033
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 454.866,
+      "t_end": 457.8,
+      "tokens": [
+        {
+          "text": "这边",
+          "vocab_id": "hsk3-1-462",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 454.866
+            },
+            {
+              "ch": "边",
+              "t_start": 455.233
+            }
+          ]
+        },
+        {
+          "text": "还有",
+          "vocab_id": "hsk3-1-132",
+          "chars": [
+            {
+              "ch": "还",
+              "t_start": 455.599
+            },
+            {
+              "ch": "有",
+              "t_start": 455.966
+            }
+          ]
+        },
+        {
+          "text": "一些",
+          "vocab_id": "hsk3-1-436",
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 456.333
+            },
+            {
+              "ch": "些",
+              "t_start": 456.7
+            }
+          ]
+        },
+        {
+          "text": "饰品",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "饰",
+              "t_start": 457.067
+            },
+            {
+              "ch": "品",
+              "t_start": 457.433
+            }
+          ],
+          "cedict": {
+            "pinyin": "shìpǐn",
+            "english": [
+              "ornament",
+              "item of jewelry",
+              "accessory"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 470.7,
+      "t_end": 473.666,
+      "tokens": [
+        {
+          "text": "这",
+          "vocab_id": "hsk3-1-461",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 470.7
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 471.124
+            }
+          ]
+        },
+        {
+          "text": "另外",
+          "vocab_id": "hsk3-3-455",
+          "chars": [
+            {
+              "ch": "另",
+              "t_start": 471.547
+            },
+            {
+              "ch": "外",
+              "t_start": 471.971
+            }
+          ]
+        },
+        {
+          "text": "一个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 472.395
+            },
+            {
+              "ch": "个",
+              "t_start": 472.819
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīge",
+            "english": [
+              "a; an; one",
+              "the whole (afternoon, summer vacation etc)"
+            ]
+          }
+        },
+        {
+          "text": "门",
+          "vocab_id": "hsk3-1-235",
+          "chars": [
+            {
+              "ch": "门",
+              "t_start": 473.242
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 477.166,
+      "t_end": 478.566,
+      "tokens": [
+        {
+          "text": "哇",
+          "vocab_id": "hsk3-6-829",
+          "chars": [
+            {
+              "ch": "哇",
+              "t_start": 477.166
+            }
+          ]
+        },
+        {
+          "text": "好",
+          "vocab_id": "hsk3-4-316",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 477.516
+            }
+          ]
+        },
+        {
+          "text": "漂亮",
+          "vocab_id": "hsk3-2-412",
+          "chars": [
+            {
+              "ch": "漂",
+              "t_start": 477.866
+            },
+            {
+              "ch": "亮",
+              "t_start": 478.216
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 481.333,
+      "t_end": 487.1,
+      "tokens": [
+        {
+          "text": "这边",
+          "vocab_id": "hsk3-1-462",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 481.333
+            },
+            {
+              "ch": "边",
+              "t_start": 481.814
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 482.294
+            }
+          ]
+        },
+        {
+          "text": "喝咖啡",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "喝",
+              "t_start": 482.775
+            },
+            {
+              "ch": "咖",
+              "t_start": 483.255
+            },
+            {
+              "ch": "啡",
+              "t_start": 483.736
+            }
+          ]
+        },
+        {
+          "text": "吃",
+          "vocab_id": "hsk3-1-046",
+          "chars": [
+            {
+              "ch": "吃",
+              "t_start": 484.216
+            }
+          ]
+        },
+        {
+          "text": "东西",
+          "vocab_id": "hsk3-1-085",
+          "chars": [
+            {
+              "ch": "东",
+              "t_start": 484.697
+            },
+            {
+              "ch": "西",
+              "t_start": 485.178
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 485.658
+            }
+          ]
+        },
+        {
+          "text": "地方",
+          "vocab_id": "hsk3-4-180",
+          "chars": [
+            {
+              "ch": "地",
+              "t_start": 486.139
+            },
+            {
+              "ch": "方",
+              "t_start": 486.619
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 489.433,
+      "t_end": 493.8,
+      "tokens": [
+        {
+          "text": "欸",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "欸",
+              "t_start": 489.433
+            }
+          ],
+          "cedict": {
+            "pinyin": "āi",
+            "english": [
+              "(indicating response)",
+              "(sadly sighing)",
+              "also pr. [ei4]"
+            ]
+          }
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 489.83
+            }
+          ]
+        },
+        {
+          "text": "发现",
+          "vocab_id": "hsk3-2-153",
+          "chars": [
+            {
+              "ch": "发",
+              "t_start": 490.227
+            },
+            {
+              "ch": "现",
+              "t_start": 490.624
+            }
+          ]
+        },
+        {
+          "text": "大家",
+          "vocab_id": "hsk3-2-093",
+          "chars": [
+            {
+              "ch": "大",
+              "t_start": 491.021
+            },
+            {
+              "ch": "家",
+              "t_start": 491.418
+            }
+          ]
+        },
+        {
+          "text": "都",
+          "vocab_id": "hsk3-1-088",
+          "chars": [
+            {
+              "ch": "都",
+              "t_start": 491.815
+            }
+          ]
+        },
+        {
+          "text": "带",
+          "vocab_id": "hsk3-2-101",
+          "chars": [
+            {
+              "ch": "带",
+              "t_start": 492.212
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 492.609
+            }
+          ]
+        },
+        {
+          "text": "电脑",
+          "vocab_id": "hsk3-1-078",
+          "chars": [
+            {
+              "ch": "电",
+              "t_start": 493.006
+            },
+            {
+              "ch": "脑",
+              "t_start": 493.403
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 494.8,
+      "t_end": 498.366,
+      "tokens": [
+        {
+          "text": "都",
+          "vocab_id": "hsk3-1-088",
+          "chars": [
+            {
+              "ch": "都",
+              "t_start": 494.8
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 495.309
+            }
+          ]
+        },
+        {
+          "text": "来",
+          "vocab_id": "hsk3-1-202",
+          "chars": [
+            {
+              "ch": "来",
+              "t_start": 495.819
+            }
+          ]
+        },
+        {
+          "text": "办公",
+          "vocab_id": "hsk3-6-009",
+          "chars": [
+            {
+              "ch": "办",
+              "t_start": 496.328
+            },
+            {
+              "ch": "公",
+              "t_start": 496.838
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 497.347
+            }
+          ]
+        },
+        {
+          "text": "吗",
+          "vocab_id": "hsk3-1-224",
+          "chars": [
+            {
+              "ch": "吗",
+              "t_start": 497.857
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 502.966,
+      "t_end": 504.766,
+      "tokens": [
+        {
+          "text": "这边",
+          "vocab_id": "hsk3-1-462",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 502.966
+            },
+            {
+              "ch": "边",
+              "t_start": 503.266
+            }
+          ]
+        },
+        {
+          "text": "也",
+          "vocab_id": "hsk3-1-422",
+          "chars": [
+            {
+              "ch": "也",
+              "t_start": 503.566
+            }
+          ]
+        },
+        {
+          "text": "很漂亮",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "很",
+              "t_start": 503.866
+            },
+            {
+              "ch": "漂",
+              "t_start": 504.166
+            },
+            {
+              "ch": "亮",
+              "t_start": 504.466
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 511.7,
+      "t_end": 513.9,
+      "tokens": [
+        {
+          "text": "一楼",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 511.7
+            },
+            {
+              "ch": "楼",
+              "t_start": 512.14
+            }
+          ]
+        },
+        {
+          "text": "逛",
+          "vocab_id": "hsk3-4-294",
+          "chars": [
+            {
+              "ch": "逛",
+              "t_start": 512.58
+            }
+          ]
+        },
+        {
+          "text": "完",
+          "vocab_id": "hsk3-2-550",
+          "chars": [
+            {
+              "ch": "完",
+              "t_start": 513.02
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 513.46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 515.533,
+      "t_end": 519.9,
+      "tokens": [
+        {
+          "text": "现在",
+          "vocab_id": "hsk3-1-396",
+          "chars": [
+            {
+              "ch": "现",
+              "t_start": 515.533
+            },
+            {
+              "ch": "在",
+              "t_start": 515.97
+            }
+          ]
+        },
+        {
+          "text": "我们",
+          "vocab_id": "hsk3-1-378",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 516.406
+            },
+            {
+              "ch": "们",
+              "t_start": 516.843
+            }
+          ]
+        },
+        {
+          "text": "去",
+          "vocab_id": "hsk3-1-299",
+          "chars": [
+            {
+              "ch": "去",
+              "t_start": 517.28
+            }
+          ]
+        },
+        {
+          "text": "二楼",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "二",
+              "t_start": 517.716
+            },
+            {
+              "ch": "楼",
+              "t_start": 518.153
+            }
+          ]
+        },
+        {
+          "text": "看看",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 518.59
+            },
+            {
+              "ch": "看",
+              "t_start": 519.027
+            }
+          ],
+          "cedict": {
+            "pinyin": "kànkan",
+            "english": [
+              "to take a look at",
+              "to examine",
+              "to survey",
+              "(coll.) pretty soon"
+            ]
+          }
+        },
+        {
+          "text": "吧",
+          "vocab_id": "hsk3-1-005",
+          "chars": [
+            {
+              "ch": "吧",
+              "t_start": 519.463
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 521.466,
+      "t_end": 524.933,
+      "tokens": [
+        {
+          "text": "从",
+          "vocab_id": "hsk3-1-054",
+          "chars": [
+            {
+              "ch": "从",
+              "t_start": 521.466
+            }
+          ]
+        },
+        {
+          "text": "这个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 521.961
+            },
+            {
+              "ch": "个",
+              "t_start": 522.457
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhège",
+            "english": [
+              "(pronoun) this",
+              "(adjective) this"
+            ]
+          }
+        },
+        {
+          "text": "楼梯",
+          "vocab_id": "hsk3-4-487",
+          "chars": [
+            {
+              "ch": "楼",
+              "t_start": 522.952
+            },
+            {
+              "ch": "梯",
+              "t_start": 523.447
+            }
+          ]
+        },
+        {
+          "text": "上去",
+          "vocab_id": "hsk3-3-611",
+          "chars": [
+            {
+              "ch": "上",
+              "t_start": 523.942
+            },
+            {
+              "ch": "去",
+              "t_start": 524.438
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 536.033,
+      "t_end": 541.4,
+      "tokens": [
+        {
+          "text": "二楼",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "二",
+              "t_start": 536.033
+            },
+            {
+              "ch": "楼",
+              "t_start": 536.57
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 537.106
+            }
+          ]
+        },
+        {
+          "text": "看书",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 537.643
+            },
+            {
+              "ch": "书",
+              "t_start": 538.18
+            }
+          ],
+          "cedict": {
+            "pinyin": "kànshū",
+            "english": [
+              "to read (books); to study"
+            ]
+          }
+        },
+        {
+          "text": "学习",
+          "vocab_id": "hsk3-1-417",
+          "chars": [
+            {
+              "ch": "学",
+              "t_start": 538.716
+            },
+            {
+              "ch": "习",
+              "t_start": 539.253
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 539.79
+            }
+          ]
+        },
+        {
+          "text": "地方",
+          "vocab_id": "hsk3-4-180",
+          "chars": [
+            {
+              "ch": "地",
+              "t_start": 540.327
+            },
+            {
+              "ch": "方",
+              "t_start": 540.863
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 542.033,
+      "t_end": 544.466,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 542.033
+            }
+          ]
+        },
+        {
+          "text": "得",
+          "vocab_id": "hsk3-4-171",
+          "chars": [
+            {
+              "ch": "得",
+              "t_start": 542.381
+            }
+          ]
+        },
+        {
+          "text": "小声",
+          "vocab_id": "hsk3-2-596",
+          "chars": [
+            {
+              "ch": "小",
+              "t_start": 542.728
+            },
+            {
+              "ch": "声",
+              "t_start": 543.076
+            }
+          ]
+        },
+        {
+          "text": "一点儿",
+          "vocab_id": "hsk3-1-434",
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 543.423
+            },
+            {
+              "ch": "点",
+              "t_start": 543.771
+            },
+            {
+              "ch": "儿",
+              "t_start": 544.118
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 553.266,
+      "t_end": 558.233,
+      "tokens": [
+        {
+          "text": "这",
+          "vocab_id": "hsk3-1-461",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 553.266
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 553.763
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 554.259
+            }
+          ]
+        },
+        {
+          "text": "刚才",
+          "vocab_id": "hsk3-2-180",
+          "chars": [
+            {
+              "ch": "刚",
+              "t_start": 554.756
+            },
+            {
+              "ch": "才",
+              "t_start": 555.253
+            }
+          ]
+        },
+        {
+          "text": "办公",
+          "vocab_id": "hsk3-6-009",
+          "chars": [
+            {
+              "ch": "办",
+              "t_start": 555.749
+            },
+            {
+              "ch": "公",
+              "t_start": 556.246
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 556.743
+            }
+          ]
+        },
+        {
+          "text": "地方",
+          "vocab_id": "hsk3-4-180",
+          "chars": [
+            {
+              "ch": "地",
+              "t_start": 557.24
+            },
+            {
+              "ch": "方",
+              "t_start": 557.736
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 558.9,
+      "t_end": 562.7,
+      "tokens": [
+        {
+          "text": "现在",
+          "vocab_id": "hsk3-1-396",
+          "chars": [
+            {
+              "ch": "现",
+              "t_start": 558.9
+            },
+            {
+              "ch": "在",
+              "t_start": 559.443
+            }
+          ]
+        },
+        {
+          "text": "已经",
+          "vocab_id": "hsk3-2-645",
+          "chars": [
+            {
+              "ch": "已",
+              "t_start": 559.986
+            },
+            {
+              "ch": "经",
+              "t_start": 560.529
+            }
+          ]
+        },
+        {
+          "text": "坐满",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "坐",
+              "t_start": 561.071
+            },
+            {
+              "ch": "满",
+              "t_start": 561.614
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 562.157
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 563.866,
+      "t_end": 567.566,
+      "tokens": [
+        {
+          "text": "每个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "每",
+              "t_start": 563.866
+            },
+            {
+              "ch": "个",
+              "t_start": 564.328
+            }
+          ],
+          "cedict": {
+            "pinyin": "měige",
+            "english": [
+              "each; every"
+            ]
+          }
+        },
+        {
+          "text": "座位",
+          "vocab_id": "hsk3-2-761",
+          "chars": [
+            {
+              "ch": "座",
+              "t_start": 564.791
+            },
+            {
+              "ch": "位",
+              "t_start": 565.254
+            }
+          ]
+        },
+        {
+          "text": "都",
+          "vocab_id": "hsk3-1-088",
+          "chars": [
+            {
+              "ch": "都",
+              "t_start": 565.716
+            }
+          ]
+        },
+        {
+          "text": "有人",
+          "vocab_id": "hsk3-2-678",
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 566.178
+            },
+            {
+              "ch": "人",
+              "t_start": 566.641
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 567.104
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 568.333,
+      "t_end": 569.5,
+      "tokens": [
+        {
+          "text": "坐满",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "坐",
+              "t_start": 568.333
+            },
+            {
+              "ch": "满",
+              "t_start": 568.722
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 569.111
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 571.266,
+      "t_end": 573.1,
+      "tokens": [
+        {
+          "text": "看",
+          "vocab_id": "hsk3-6-497",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 571.266
+            }
+          ]
+        },
+        {
+          "text": "一下",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 571.633
+            },
+            {
+              "ch": "下",
+              "t_start": 572
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīxià",
+            "english": [
+              "(after a verb) a bit; a little (indicating brief duration, or softening the tone, or suggesting giving sth a try)",
+              "all at once; suddenly"
+            ]
+          }
+        },
+        {
+          "text": "左边",
+          "vocab_id": "hsk3-1-494",
+          "chars": [
+            {
+              "ch": "左",
+              "t_start": 572.366
+            },
+            {
+              "ch": "边",
+              "t_start": 572.733
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 575.8,
+      "t_end": 578.9,
+      "tokens": [
+        {
+          "text": "这边",
+          "vocab_id": "hsk3-1-462",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 575.8
+            },
+            {
+              "ch": "边",
+              "t_start": 576.243
+            }
+          ]
+        },
+        {
+          "text": "有",
+          "vocab_id": "hsk3-1-438",
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 576.686
+            }
+          ]
+        },
+        {
+          "text": "很多",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "很",
+              "t_start": 577.129
+            },
+            {
+              "ch": "多",
+              "t_start": 577.571
+            }
+          ]
+        },
+        {
+          "text": "书架",
+          "vocab_id": "hsk3-3-672",
+          "chars": [
+            {
+              "ch": "书",
+              "t_start": 578.014
+            },
+            {
+              "ch": "架",
+              "t_start": 578.457
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 581.066,
+      "t_end": 585.366,
+      "tokens": [
+        {
+          "text": "因为",
+          "vocab_id": "hsk3-2-660",
+          "chars": [
+            {
+              "ch": "因",
+              "t_start": 581.066
+            },
+            {
+              "ch": "为",
+              "t_start": 581.544
+            }
+          ]
+        },
+        {
+          "text": "二楼",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "二",
+              "t_start": 582.022
+            },
+            {
+              "ch": "楼",
+              "t_start": 582.499
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 582.977
+            }
+          ]
+        },
+        {
+          "text": "环境",
+          "vocab_id": "hsk3-3-304",
+          "chars": [
+            {
+              "ch": "环",
+              "t_start": 583.455
+            },
+            {
+              "ch": "境",
+              "t_start": 583.933
+            }
+          ]
+        },
+        {
+          "text": "很",
+          "vocab_id": "hsk3-1-144",
+          "chars": [
+            {
+              "ch": "很",
+              "t_start": 584.41
+            }
+          ]
+        },
+        {
+          "text": "好",
+          "vocab_id": "hsk3-4-316",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 584.888
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 586.033,
+      "t_end": 592.533,
+      "tokens": [
+        {
+          "text": "所以",
+          "vocab_id": "hsk3-2-507",
+          "chars": [
+            {
+              "ch": "所",
+              "t_start": 586.033
+            },
+            {
+              "ch": "以",
+              "t_start": 586.533
+            }
+          ]
+        },
+        {
+          "text": "平时",
+          "vocab_id": "hsk3-2-417",
+          "chars": [
+            {
+              "ch": "平",
+              "t_start": 587.033
+            },
+            {
+              "ch": "时",
+              "t_start": 587.533
+            }
+          ]
+        },
+        {
+          "text": "有人",
+          "vocab_id": "hsk3-2-678",
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 588.033
+            },
+            {
+              "ch": "人",
+              "t_start": 588.533
+            }
+          ]
+        },
+        {
+          "text": "喜欢",
+          "vocab_id": "hsk3-1-385",
+          "chars": [
+            {
+              "ch": "喜",
+              "t_start": 589.033
+            },
+            {
+              "ch": "欢",
+              "t_start": 589.533
+            }
+          ]
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 590.033
+            }
+          ]
+        },
+        {
+          "text": "这里",
+          "vocab_id": "hsk3-1-463",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 590.533
+            },
+            {
+              "ch": "里",
+              "t_start": 591.033
+            }
+          ]
+        },
+        {
+          "text": "拍照",
+          "vocab_id": "hsk3-4-542",
+          "chars": [
+            {
+              "ch": "拍",
+              "t_start": 591.533
+            },
+            {
+              "ch": "照",
+              "t_start": 592.033
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 595.3,
+      "t_end": 598.466,
+      "tokens": [
+        {
+          "text": "左边",
+          "vocab_id": "hsk3-1-494",
+          "chars": [
+            {
+              "ch": "左",
+              "t_start": 595.3
+            },
+            {
+              "ch": "边",
+              "t_start": 595.752
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 596.205
+            }
+          ]
+        },
+        {
+          "text": "高",
+          "vocab_id": "hsk3-1-113",
+          "chars": [
+            {
+              "ch": "高",
+              "t_start": 596.657
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 597.109
+            }
+          ]
+        },
+        {
+          "text": "书架",
+          "vocab_id": "hsk3-3-672",
+          "chars": [
+            {
+              "ch": "书",
+              "t_start": 597.561
+            },
+            {
+              "ch": "架",
+              "t_start": 598.014
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 600.733,
+      "t_end": 604.433,
+      "tokens": [
+        {
+          "text": "右边",
+          "vocab_id": "hsk3-1-445",
+          "chars": [
+            {
+              "ch": "右",
+              "t_start": 600.733
+            },
+            {
+              "ch": "边",
+              "t_start": 601.262
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 601.79
+            }
+          ]
+        },
+        {
+          "text": "矮",
+          "vocab_id": "hsk3-4-003",
+          "chars": [
+            {
+              "ch": "矮",
+              "t_start": 602.319
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 602.847
+            }
+          ]
+        },
+        {
+          "text": "书架",
+          "vocab_id": "hsk3-3-672",
+          "chars": [
+            {
+              "ch": "书",
+              "t_start": 603.376
+            },
+            {
+              "ch": "架",
+              "t_start": 603.904
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 609.833,
+      "t_end": 612.1,
+      "tokens": [
+        {
+          "text": "还有",
+          "vocab_id": "hsk3-1-132",
+          "chars": [
+            {
+              "ch": "还",
+              "t_start": 609.833
+            },
+            {
+              "ch": "有",
+              "t_start": 610.286
+            }
+          ]
+        },
+        {
+          "text": "小",
+          "vocab_id": "hsk3-2-595",
+          "chars": [
+            {
+              "ch": "小",
+              "t_start": 610.74
+            }
+          ]
+        },
+        {
+          "text": "凳子",
+          "vocab_id": "hsk3-7-803",
+          "chars": [
+            {
+              "ch": "凳",
+              "t_start": 611.193
+            },
+            {
+              "ch": "子",
+              "t_start": 611.647
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 613.8,
+      "t_end": 618.366,
+      "tokens": [
+        {
+          "text": "这",
+          "vocab_id": "hsk3-1-461",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 613.8
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 614.371
+            }
+          ]
+        },
+        {
+          "text": "很矮",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "很",
+              "t_start": 614.941
+            },
+            {
+              "ch": "矮",
+              "t_start": 615.512
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 616.083
+            }
+          ]
+        },
+        {
+          "text": "小",
+          "vocab_id": "hsk3-2-595",
+          "chars": [
+            {
+              "ch": "小",
+              "t_start": 616.654
+            }
+          ]
+        },
+        {
+          "text": "凳子",
+          "vocab_id": "hsk3-7-803",
+          "chars": [
+            {
+              "ch": "凳",
+              "t_start": 617.225
+            },
+            {
+              "ch": "子",
+              "t_start": 617.795
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 620.733,
+      "t_end": 625.933,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 620.733
+            }
+          ]
+        },
+        {
+          "text": "走",
+          "vocab_id": "hsk3-1-487",
+          "chars": [
+            {
+              "ch": "走",
+              "t_start": 621.166
+            }
+          ]
+        },
+        {
+          "text": "过来",
+          "vocab_id": "hsk3-2-205",
+          "chars": [
+            {
+              "ch": "过",
+              "t_start": 621.6
+            },
+            {
+              "ch": "来",
+              "t_start": 622.033
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 622.466
+            }
+          ]
+        },
+        {
+          "text": "这个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 622.9
+            },
+            {
+              "ch": "个",
+              "t_start": 623.333
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhège",
+            "english": [
+              "(pronoun) this",
+              "(adjective) this"
+            ]
+          }
+        },
+        {
+          "text": "地方",
+          "vocab_id": "hsk3-4-180",
+          "chars": [
+            {
+              "ch": "地",
+              "t_start": 623.766
+            },
+            {
+              "ch": "方",
+              "t_start": 624.2
+            }
+          ]
+        },
+        {
+          "text": "叫",
+          "vocab_id": "hsk3-3-352",
+          "chars": [
+            {
+              "ch": "叫",
+              "t_start": 624.633
+            }
+          ]
+        },
+        {
+          "text": "过",
+          "vocab_id": "hsk3-2-208",
+          "chars": [
+            {
+              "ch": "过",
+              "t_start": 625.066
+            }
+          ]
+        },
+        {
+          "text": "道",
+          "vocab_id": "hsk3-2-111",
+          "chars": [
+            {
+              "ch": "道",
+              "t_start": 625.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 627.433,
+      "t_end": 630.9,
+      "tokens": [
+        {
+          "text": "又",
+          "vocab_id": "hsk3-2-681",
+          "chars": [
+            {
+              "ch": "又",
+              "t_start": 627.433
+            }
+          ]
+        },
+        {
+          "text": "长",
+          "vocab_id": "hsk3-6-1038",
+          "chars": [
+            {
+              "ch": "长",
+              "t_start": 627.928
+            }
+          ]
+        },
+        {
+          "text": "又",
+          "vocab_id": "hsk3-2-681",
+          "chars": [
+            {
+              "ch": "又",
+              "t_start": 628.424
+            }
+          ]
+        },
+        {
+          "text": "窄",
+          "vocab_id": "hsk3-7-5214",
+          "chars": [
+            {
+              "ch": "窄",
+              "t_start": 628.919
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 629.414
+            }
+          ]
+        },
+        {
+          "text": "过",
+          "vocab_id": "hsk3-2-208",
+          "chars": [
+            {
+              "ch": "过",
+              "t_start": 629.909
+            }
+          ]
+        },
+        {
+          "text": "道",
+          "vocab_id": "hsk3-2-111",
+          "chars": [
+            {
+              "ch": "道",
+              "t_start": 630.405
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 642.1,
+      "t_end": 645.7,
+      "tokens": [
+        {
+          "text": "这边",
+          "vocab_id": "hsk3-1-462",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 642.1
+            },
+            {
+              "ch": "边",
+              "t_start": 642.55
+            }
+          ]
+        },
+        {
+          "text": "也",
+          "vocab_id": "hsk3-1-422",
+          "chars": [
+            {
+              "ch": "也",
+              "t_start": 643
+            }
+          ]
+        },
+        {
+          "text": "有",
+          "vocab_id": "hsk3-1-438",
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 643.45
+            }
+          ]
+        },
+        {
+          "text": "一",
+          "vocab_id": "hsk3-1-424",
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 643.9
+            }
+          ]
+        },
+        {
+          "text": "排座位",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "排",
+              "t_start": 644.35
+            },
+            {
+              "ch": "座",
+              "t_start": 644.8
+            },
+            {
+              "ch": "位",
+              "t_start": 645.25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 647.266,
+      "t_end": 652.3,
+      "tokens": [
+        {
+          "text": "这些",
+          "vocab_id": "hsk3-1-465",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 647.266
+            },
+            {
+              "ch": "些",
+              "t_start": 647.825
+            }
+          ]
+        },
+        {
+          "text": "都",
+          "vocab_id": "hsk3-1-088",
+          "chars": [
+            {
+              "ch": "都",
+              "t_start": 648.385
+            }
+          ]
+        },
+        {
+          "text": "是",
+          "vocab_id": "hsk3-1-334",
+          "chars": [
+            {
+              "ch": "是",
+              "t_start": 648.944
+            }
+          ]
+        },
+        {
+          "text": "靠窗",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "靠",
+              "t_start": 649.503
+            },
+            {
+              "ch": "窗",
+              "t_start": 650.063
+            }
+          ],
+          "cedict": {
+            "pinyin": "kàochuāng",
+            "english": [
+              "by the window (referring to seats on a plane etc)"
+            ]
+          }
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 650.622
+            }
+          ]
+        },
+        {
+          "text": "座位",
+          "vocab_id": "hsk3-2-761",
+          "chars": [
+            {
+              "ch": "座",
+              "t_start": 651.181
+            },
+            {
+              "ch": "位",
+              "t_start": 651.741
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 657.1,
+      "t_end": 660.833,
+      "tokens": [
+        {
+          "text": "旁边",
+          "vocab_id": "hsk3-1-279",
+          "chars": [
+            {
+              "ch": "旁",
+              "t_start": 657.1
+            },
+            {
+              "ch": "边",
+              "t_start": 657.567
+            }
+          ]
+        },
+        {
+          "text": "有",
+          "vocab_id": "hsk3-1-438",
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 658.033
+            }
+          ]
+        },
+        {
+          "text": "一个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 658.5
+            },
+            {
+              "ch": "个",
+              "t_start": 658.966
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīge",
+            "english": [
+              "a; an; one",
+              "the whole (afternoon, summer vacation etc)"
+            ]
+          }
+        },
+        {
+          "text": "小房间",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "小",
+              "t_start": 659.433
+            },
+            {
+              "ch": "房",
+              "t_start": 659.9
+            },
+            {
+              "ch": "间",
+              "t_start": 660.366
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 666.6,
+      "t_end": 670.566,
+      "tokens": [
+        {
+          "text": "这里",
+          "vocab_id": "hsk3-1-463",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 666.6
+            },
+            {
+              "ch": "里",
+              "t_start": 667.041
+            }
+          ]
+        },
+        {
+          "text": "像是",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "像",
+              "t_start": 667.481
+            },
+            {
+              "ch": "是",
+              "t_start": 667.922
+            }
+          ]
+        },
+        {
+          "text": "一个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 668.363
+            },
+            {
+              "ch": "个",
+              "t_start": 668.803
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīge",
+            "english": [
+              "a; an; one",
+              "the whole (afternoon, summer vacation etc)"
+            ]
+          }
+        },
+        {
+          "text": "学习室",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "学",
+              "t_start": 669.244
+            },
+            {
+              "ch": "习",
+              "t_start": 669.685
+            },
+            {
+              "ch": "室",
+              "t_start": 670.125
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 672.1,
+      "t_end": 675.9,
+      "tokens": [
+        {
+          "text": "现在",
+          "vocab_id": "hsk3-1-396",
+          "chars": [
+            {
+              "ch": "现",
+              "t_start": 672.1
+            },
+            {
+              "ch": "在",
+              "t_start": 672.643
+            }
+          ]
+        },
+        {
+          "text": "里面",
+          "vocab_id": "hsk3-3-434",
+          "chars": [
+            {
+              "ch": "里",
+              "t_start": 673.186
+            },
+            {
+              "ch": "面",
+              "t_start": 673.729
+            }
+          ]
+        },
+        {
+          "text": "没有",
+          "vocab_id": "hsk3-1-233",
+          "chars": [
+            {
+              "ch": "没",
+              "t_start": 674.271
+            },
+            {
+              "ch": "有",
+              "t_start": 674.814
+            }
+          ]
+        },
+        {
+          "text": "人",
+          "vocab_id": "hsk3-1-302",
+          "chars": [
+            {
+              "ch": "人",
+              "t_start": 675.357
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 681.866,
+      "t_end": 685.266,
+      "tokens": [
+        {
+          "text": "好",
+          "vocab_id": "hsk3-4-316",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 681.866
+            }
+          ]
+        },
+        {
+          "text": "现在",
+          "vocab_id": "hsk3-1-396",
+          "chars": [
+            {
+              "ch": "现",
+              "t_start": 682.352
+            },
+            {
+              "ch": "在",
+              "t_start": 682.837
+            }
+          ]
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 683.323
+            }
+          ]
+        },
+        {
+          "text": "出来",
+          "vocab_id": "hsk3-1-049",
+          "chars": [
+            {
+              "ch": "出",
+              "t_start": 683.809
+            },
+            {
+              "ch": "来",
+              "t_start": 684.295
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 684.78
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 691.933,
+      "t_end": 697.8,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 691.933
+            }
+          ]
+        },
+        {
+          "text": "带",
+          "vocab_id": "hsk3-2-101",
+          "chars": [
+            {
+              "ch": "带",
+              "t_start": 692.466
+            }
+          ]
+        },
+        {
+          "text": "你们",
+          "vocab_id": "hsk3-1-269",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 693
+            },
+            {
+              "ch": "们",
+              "t_start": 693.533
+            }
+          ]
+        },
+        {
+          "text": "去",
+          "vocab_id": "hsk3-1-299",
+          "chars": [
+            {
+              "ch": "去",
+              "t_start": 694.066
+            }
+          ]
+        },
+        {
+          "text": "看",
+          "vocab_id": "hsk3-6-497",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 694.6
+            }
+          ]
+        },
+        {
+          "text": "一个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 695.133
+            },
+            {
+              "ch": "个",
+              "t_start": 695.667
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīge",
+            "english": [
+              "a; an; one",
+              "the whole (afternoon, summer vacation etc)"
+            ]
+          }
+        },
+        {
+          "text": "小",
+          "vocab_id": "hsk3-2-595",
+          "chars": [
+            {
+              "ch": "小",
+              "t_start": 696.2
+            }
+          ]
+        },
+        {
+          "text": "阳台",
+          "vocab_id": "hsk3-4-850",
+          "chars": [
+            {
+              "ch": "阳",
+              "t_start": 696.733
+            },
+            {
+              "ch": "台",
+              "t_start": 697.267
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 708.166,
+      "t_end": 711.1,
+      "tokens": [
+        {
+          "text": "这个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 708.166
+            },
+            {
+              "ch": "个",
+              "t_start": 708.585
+            }
+          ],
+          "cedict": {
+            "pinyin": "zhège",
+            "english": [
+              "(pronoun) this",
+              "(adjective) this"
+            ]
+          }
+        },
+        {
+          "text": "阳台",
+          "vocab_id": "hsk3-4-850",
+          "chars": [
+            {
+              "ch": "阳",
+              "t_start": 709.004
+            },
+            {
+              "ch": "台",
+              "t_start": 709.423
+            }
+          ]
+        },
+        {
+          "text": "好",
+          "vocab_id": "hsk3-4-316",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 709.843
+            }
+          ]
+        },
+        {
+          "text": "迷你",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "迷",
+              "t_start": 710.262
+            },
+            {
+              "ch": "你",
+              "t_start": 710.681
+            }
+          ],
+          "cedict": {
+            "pinyin": "mínǐ",
+            "english": [
+              "(loanword) mini-; miniature; very small"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_start": 715.5,
+      "t_end": 718.7,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 715.5
+            }
+          ]
+        },
+        {
+          "text": "喜欢",
+          "vocab_id": "hsk3-1-385",
+          "chars": [
+            {
+              "ch": "喜",
+              "t_start": 715.957
+            },
+            {
+              "ch": "欢",
+              "t_start": 716.414
+            }
+          ]
+        },
+        {
+          "text": "这些",
+          "vocab_id": "hsk3-1-465",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 716.871
+            },
+            {
+              "ch": "些",
+              "t_start": 717.329
+            }
+          ]
+        },
+        {
+          "text": "树叶",
+          "vocab_id": "hsk3-4-664",
+          "chars": [
+            {
+              "ch": "树",
+              "t_start": 717.786
+            },
+            {
+              "ch": "叶",
+              "t_start": 718.243
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 720.366,
+      "t_end": 721.2,
+      "tokens": [
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 720.366
+            }
+          ]
+        },
+        {
+          "text": "看",
+          "vocab_id": "hsk3-6-497",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 720.783
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 721.7,
+      "t_end": 722.666,
+      "tokens": [
+        {
+          "text": "好",
+          "vocab_id": "hsk3-4-316",
+          "chars": [
+            {
+              "ch": "好",
+              "t_start": 721.7
+            }
+          ]
+        },
+        {
+          "text": "长",
+          "vocab_id": "hsk3-6-1038",
+          "chars": [
+            {
+              "ch": "长",
+              "t_start": 722.183
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 728.7,
+      "t_end": 731.333,
+      "tokens": [
+        {
+          "text": "还好",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "还",
+              "t_start": 728.7
+            },
+            {
+              "ch": "好",
+              "t_start": 729.139
+            }
+          ],
+          "cedict": {
+            "pinyin": "háihǎo",
+            "english": [
+              "not bad; pretty good",
+              "fortunately; luckily"
+            ]
+          }
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 729.578
+            }
+          ]
+        },
+        {
+          "text": "来得早",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "来",
+              "t_start": 730.016
+            },
+            {
+              "ch": "得",
+              "t_start": 730.455
+            },
+            {
+              "ch": "早",
+              "t_start": 730.894
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 731.9,
+      "t_end": 736.333,
+      "tokens": [
+        {
+          "text": "这里",
+          "vocab_id": "hsk3-1-463",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 731.9
+            },
+            {
+              "ch": "里",
+              "t_start": 732.393
+            }
+          ]
+        },
+        {
+          "text": "还",
+          "vocab_id": "hsk3-1-130",
+          "chars": [
+            {
+              "ch": "还",
+              "t_start": 732.885
+            }
+          ]
+        },
+        {
+          "text": "一个",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 733.378
+            },
+            {
+              "ch": "个",
+              "t_start": 733.87
+            }
+          ],
+          "cedict": {
+            "pinyin": "yīge",
+            "english": [
+              "a; an; one",
+              "the whole (afternoon, summer vacation etc)"
+            ]
+          }
+        },
+        {
+          "text": "人",
+          "vocab_id": "hsk3-1-302",
+          "chars": [
+            {
+              "ch": "人",
+              "t_start": 734.363
+            }
+          ]
+        },
+        {
+          "text": "也",
+          "vocab_id": "hsk3-1-422",
+          "chars": [
+            {
+              "ch": "也",
+              "t_start": 734.855
+            }
+          ]
+        },
+        {
+          "text": "没有",
+          "vocab_id": "hsk3-1-233",
+          "chars": [
+            {
+              "ch": "没",
+              "t_start": 735.348
+            },
+            {
+              "ch": "有",
+              "t_start": 735.84
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 738.766,
+      "t_end": 741.166,
+      "tokens": [
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 738.766
+            }
+          ]
+        },
+        {
+          "text": "看",
+          "vocab_id": "hsk3-6-497",
+          "chars": [
+            {
+              "ch": "看",
+              "t_start": 739.166
+            }
+          ]
+        },
+        {
+          "text": "这些",
+          "vocab_id": "hsk3-1-465",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 739.566
+            },
+            {
+              "ch": "些",
+              "t_start": 739.966
+            }
+          ]
+        },
+        {
+          "text": "树叶",
+          "vocab_id": "hsk3-4-664",
+          "chars": [
+            {
+              "ch": "树",
+              "t_start": 740.366
+            },
+            {
+              "ch": "叶",
+              "t_start": 740.766
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 742.066,
+      "t_end": 745.033,
+      "tokens": [
+        {
+          "text": "有的是",
+          "vocab_id": "hsk3-3-855",
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 742.066
+            },
+            {
+              "ch": "的",
+              "t_start": 742.561
+            },
+            {
+              "ch": "是",
+              "t_start": 743.055
+            }
+          ]
+        },
+        {
+          "text": "绿色",
+          "vocab_id": "hsk3-2-368",
+          "chars": [
+            {
+              "ch": "绿",
+              "t_start": 743.55
+            },
+            {
+              "ch": "色",
+              "t_start": 744.044
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 744.538
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 745.633,
+      "t_end": 748.666,
+      "tokens": [
+        {
+          "text": "有的是",
+          "vocab_id": "hsk3-3-855",
+          "chars": [
+            {
+              "ch": "有",
+              "t_start": 745.633
+            },
+            {
+              "ch": "的",
+              "t_start": 746.139
+            },
+            {
+              "ch": "是",
+              "t_start": 746.644
+            }
+          ]
+        },
+        {
+          "text": "红色",
+          "vocab_id": "hsk3-2-225",
+          "chars": [
+            {
+              "ch": "红",
+              "t_start": 747.149
+            },
+            {
+              "ch": "色",
+              "t_start": 747.655
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 748.161
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 754.966,
+      "t_end": 759.7,
+      "tokens": [
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 754.966
+            }
+          ]
+        },
+        {
+          "text": "准备",
+          "vocab_id": "hsk3-1-483",
+          "chars": [
+            {
+              "ch": "准",
+              "t_start": 755.492
+            },
+            {
+              "ch": "备",
+              "t_start": 756.018
+            }
+          ]
+        },
+        {
+          "text": "回",
+          "vocab_id": "hsk3-2-241",
+          "chars": [
+            {
+              "ch": "回",
+              "t_start": 756.544
+            }
+          ]
+        },
+        {
+          "text": "座位",
+          "vocab_id": "hsk3-2-761",
+          "chars": [
+            {
+              "ch": "座",
+              "t_start": 757.07
+            },
+            {
+              "ch": "位",
+              "t_start": 757.596
+            }
+          ]
+        },
+        {
+          "text": "工作",
+          "vocab_id": "hsk3-1-122",
+          "chars": [
+            {
+              "ch": "工",
+              "t_start": 758.122
+            },
+            {
+              "ch": "作",
+              "t_start": 758.648
+            }
+          ]
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 759.174
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 760.3,
+      "t_end": 765.1,
+      "tokens": [
+        {
+          "text": "我会",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 760.3
+            },
+            {
+              "ch": "会",
+              "t_start": 760.833
+            }
+          ]
+        },
+        {
+          "text": "在",
+          "vocab_id": "hsk3-1-452",
+          "chars": [
+            {
+              "ch": "在",
+              "t_start": 761.367
+            }
+          ]
+        },
+        {
+          "text": "这里",
+          "vocab_id": "hsk3-1-463",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 761.9
+            },
+            {
+              "ch": "里",
+              "t_start": 762.433
+            }
+          ]
+        },
+        {
+          "text": "待",
+          "vocab_id": "hsk3-7-730",
+          "chars": [
+            {
+              "ch": "待",
+              "t_start": 762.967
+            }
+          ]
+        },
+        {
+          "text": "到",
+          "vocab_id": "hsk3-1-064",
+          "chars": [
+            {
+              "ch": "到",
+              "t_start": 763.5
+            }
+          ]
+        },
+        {
+          "text": "下午",
+          "vocab_id": "hsk3-1-392",
+          "chars": [
+            {
+              "ch": "下",
+              "t_start": 764.033
+            },
+            {
+              "ch": "午",
+              "t_start": 764.567
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 768.966,
+      "t_end": 773.6,
+      "tokens": [
+        {
+          "text": "今天",
+          "vocab_id": "hsk3-1-178",
+          "chars": [
+            {
+              "ch": "今",
+              "t_start": 768.966
+            },
+            {
+              "ch": "天",
+              "t_start": 769.387
+            }
+          ]
+        },
+        {
+          "text": "的",
+          "vocab_id": "hsk3-1-067",
+          "chars": [
+            {
+              "ch": "的",
+              "t_start": 769.809
+            }
+          ]
+        },
+        {
+          "text": "视频",
+          "vocab_id": "hsk3-5-690",
+          "chars": [
+            {
+              "ch": "视",
+              "t_start": 770.23
+            },
+            {
+              "ch": "频",
+              "t_start": 770.651
+            }
+          ]
+        },
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 771.072
+            }
+          ]
+        },
+        {
+          "text": "都",
+          "vocab_id": "hsk3-1-088",
+          "chars": [
+            {
+              "ch": "都",
+              "t_start": 771.494
+            }
+          ]
+        },
+        {
+          "text": "听懂",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "听",
+              "t_start": 771.915
+            },
+            {
+              "ch": "懂",
+              "t_start": 772.336
+            }
+          ],
+          "cedict": {
+            "pinyin": "tīngdǒng",
+            "english": [
+              "to understand (on hearing)",
+              "to catch (what is spoken)"
+            ]
+          }
+        },
+        {
+          "text": "了",
+          "vocab_id": "hsk3-3-451",
+          "chars": [
+            {
+              "ch": "了",
+              "t_start": 772.757
+            }
+          ]
+        },
+        {
+          "text": "吗",
+          "vocab_id": "hsk3-1-224",
+          "chars": [
+            {
+              "ch": "吗",
+              "t_start": 773.179
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 774,
+      "t_end": 777.2,
+      "tokens": [
+        {
+          "text": "你",
+          "vocab_id": "hsk3-1-268",
+          "chars": [
+            {
+              "ch": "你",
+              "t_start": 774
+            }
+          ]
+        },
+        {
+          "text": "可以",
+          "vocab_id": "hsk3-2-320",
+          "chars": [
+            {
+              "ch": "可",
+              "t_start": 774.457
+            },
+            {
+              "ch": "以",
+              "t_start": 774.914
+            }
+          ]
+        },
+        {
+          "text": "多",
+          "vocab_id": "hsk3-2-146",
+          "chars": [
+            {
+              "ch": "多",
+              "t_start": 775.371
+            }
+          ]
+        },
+        {
+          "text": "听",
+          "vocab_id": "hsk3-1-358",
+          "chars": [
+            {
+              "ch": "听",
+              "t_start": 775.829
+            }
+          ]
+        },
+        {
+          "text": "几遍",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "几",
+              "t_start": 776.286
+            },
+            {
+              "ch": "遍",
+              "t_start": 776.743
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 777.7,
+      "t_end": 782.233,
+      "tokens": [
+        {
+          "text": "也",
+          "vocab_id": "hsk3-1-422",
+          "chars": [
+            {
+              "ch": "也",
+              "t_start": 777.7
+            }
+          ]
+        },
+        {
+          "text": "可以",
+          "vocab_id": "hsk3-2-320",
+          "chars": [
+            {
+              "ch": "可",
+              "t_start": 778.112
+            },
+            {
+              "ch": "以",
+              "t_start": 778.524
+            }
+          ]
+        },
+        {
+          "text": "跟着",
+          "vocab_id": null,
+          "chars": [
+            {
+              "ch": "跟",
+              "t_start": 778.936
+            },
+            {
+              "ch": "着",
+              "t_start": 779.348
+            }
+          ],
+          "cedict": {
+            "pinyin": "gēnzhe",
+            "english": [
+              "to follow after",
+              "immediately afterwards"
+            ]
+          }
+        },
+        {
+          "text": "我",
+          "vocab_id": "hsk3-1-377",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 779.76
+            }
+          ]
+        },
+        {
+          "text": "一起",
+          "vocab_id": "hsk3-1-435",
+          "chars": [
+            {
+              "ch": "一",
+              "t_start": 780.173
+            },
+            {
+              "ch": "起",
+              "t_start": 780.585
+            }
+          ]
+        },
+        {
+          "text": "大声",
+          "vocab_id": "hsk3-2-097",
+          "chars": [
+            {
+              "ch": "大",
+              "t_start": 780.997
+            },
+            {
+              "ch": "声",
+              "t_start": 781.409
+            }
+          ]
+        },
+        {
+          "text": "说",
+          "vocab_id": "hsk3-1-346",
+          "chars": [
+            {
+              "ch": "说",
+              "t_start": 781.821
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 782.7,
+      "t_end": 785.6,
+      "tokens": [
+        {
+          "text": "那",
+          "vocab_id": "hsk3-2-383",
+          "chars": [
+            {
+              "ch": "那",
+              "t_start": 782.7
+            }
+          ]
+        },
+        {
+          "text": "今天",
+          "vocab_id": "hsk3-1-178",
+          "chars": [
+            {
+              "ch": "今",
+              "t_start": 783.114
+            },
+            {
+              "ch": "天",
+              "t_start": 783.529
+            }
+          ]
+        },
+        {
+          "text": "就",
+          "vocab_id": "hsk3-1-183",
+          "chars": [
+            {
+              "ch": "就",
+              "t_start": 783.943
+            }
+          ]
+        },
+        {
+          "text": "到",
+          "vocab_id": "hsk3-1-064",
+          "chars": [
+            {
+              "ch": "到",
+              "t_start": 784.357
+            }
+          ]
+        },
+        {
+          "text": "这里",
+          "vocab_id": "hsk3-1-463",
+          "chars": [
+            {
+              "ch": "这",
+              "t_start": 784.771
+            },
+            {
+              "ch": "里",
+              "t_start": 785.186
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t_start": 785.766,
+      "t_end": 788.4,
+      "tokens": [
+        {
+          "text": "我们",
+          "vocab_id": "hsk3-1-378",
+          "chars": [
+            {
+              "ch": "我",
+              "t_start": 785.766
+            },
+            {
+              "ch": "们",
+              "t_start": 786.205
+            }
+          ]
+        },
+        {
+          "text": "下次",
+          "vocab_id": "hsk3-1-390",
+          "chars": [
+            {
+              "ch": "下",
+              "t_start": 786.644
+            },
+            {
+              "ch": "次",
+              "t_start": 787.083
+            }
+          ]
+        },
+        {
+          "text": "再见",
+          "vocab_id": "hsk3-1-451",
+          "chars": [
+            {
+              "ch": "再",
+              "t_start": 787.522
+            },
+            {
+              "ch": "见",
+              "t_start": 787.961
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
