@@ -14,10 +14,12 @@ import { StorySummary } from "./routes/StorySummary.tsx";
 import { WordList } from "./routes/WordList.tsx";
 import { Settings } from "./routes/Settings.tsx";
 import { WriteProvider } from "./data/WriteProvider.tsx";
+import { SpeechToast } from "./speech/SpeechToast.tsx";
 
 export function App() {
   return (
     <WriteProvider>
+      <SpeechToast />
       <HashRouter>
         <Routes>
           {/* Standalone routes render without the shared nav bar. */}
