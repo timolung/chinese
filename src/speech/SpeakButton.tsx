@@ -13,14 +13,18 @@ const sizeClass: Record<NonNullable<Props["size"]>, string> = {
   lg: "h-11 w-11 text-lg",
 };
 
-// Two taps on the same button within this window are read as "I didn't
-// hear the first one" — iOS has no API to tell us the ringer is muted,
-// so we infer from the user's retry behaviour.
+// Three consecutive taps on the same button within this window read
+// as "I didn't hear it" — iOS exposes no API for the silent switch,
+// so we infer from retry behaviour.
 const REPEAT_HINT_MS = 3000;
+const TAPS_TO_HINT = 3;
 
 export function SpeakButton({ text, size = "md", label }: Props) {
+  const [playing, setPlaying] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const lastTapAt = useRef(0);
+  const streak = useRef(0);
+  const hintAlreadyShown = useRef(false);
   if (!isSpeechAvailable()) return null;
 
   function handleClick(e: React.MouseEvent) {
@@ -28,8 +32,17 @@ export function SpeakButton({ text, size = "md", label }: Props) {
     const now = Date.now();
     const quickRepeat = now - lastTapAt.current < REPEAT_HINT_MS;
     lastTapAt.current = now;
-    setShowHint(quickRepeat);
-    speak(text);
+    streak.current = quickRepeat ? streak.current + 1 : 1;
+    if (showHint) {
+      setShowHint(false);
+    } else if (streak.current >= TAPS_TO_HINT && !hintAlreadyShown.current) {
+      setShowHint(true);
+      hintAlreadyShown.current = true;
+    }
+    speak(text, {
+      onStart: () => setPlaying(true),
+      onEnd: () => setPlaying(false),
+    });
   }
 
   return (
@@ -38,9 +51,14 @@ export function SpeakButton({ text, size = "md", label }: Props) {
         type="button"
         onClick={handleClick}
         aria-label={label ?? `Play pronunciation of ${text}`}
+        aria-pressed={playing}
         className={
-          "inline-flex touch-manipulation items-center justify-center rounded-full border border-border bg-surface text-text-muted transition-colors duration-200 hover:border-accent-border hover:text-accent active:scale-95 " +
-          sizeClass[size]
+          "inline-flex touch-manipulation items-center justify-center rounded-full border transition-all duration-150 active:scale-90 " +
+          sizeClass[size] +
+          " " +
+          (playing
+            ? "border-accent bg-accent text-accent-fg shadow-[0_0_0_4px_var(--accent-bg)]"
+            : "border-border bg-surface text-text-muted hover:border-accent-border hover:text-accent")
         }
       >
         <SpeakerIcon />

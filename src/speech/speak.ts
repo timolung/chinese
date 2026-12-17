@@ -1,7 +1,13 @@
 // Mandarin TTS via window.speechSynthesis. Universally available and
 // uses the OS voice (Siri on iOS, Google TTS on Android). On iOS the
-// silent/ringer switch mutes this — we detect that case and let the
-// caller surface a hint.
+// silent/ringer switch mutes this — there is no programmatic signal
+// that distinguishes muted from unmuted, so SpeakButton surfaces a
+// retry hint instead.
+
+export type SpeakOpts = {
+  onStart?: () => void;
+  onEnd?: () => void;
+};
 
 let cachedVoice: SpeechSynthesisVoice | null | undefined = undefined;
 
@@ -22,21 +28,20 @@ if (typeof window !== "undefined" && "speechSynthesis" in window) {
   });
 }
 
-function stopAll(): void {
-  if (typeof window !== "undefined" && "speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
-}
-
-export function speak(text: string): void {
+export function speak(text: string, opts?: SpeakOpts): void {
   if (typeof window === "undefined") return;
   if (!("speechSynthesis" in window)) return;
-  stopAll();
+  window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "zh-CN";
   u.rate = 0.85;
   const voice = pickVoice();
   if (voice) u.voice = voice;
+  if (opts?.onStart) u.onstart = () => opts.onStart?.();
+  if (opts?.onEnd) {
+    u.onend = () => opts.onEnd?.();
+    u.onerror = () => opts.onEnd?.();
+  }
   window.speechSynthesis.speak(u);
 }
 
