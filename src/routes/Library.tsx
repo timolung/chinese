@@ -6,6 +6,7 @@ import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useVocab } from "../data/useVocab.ts";
 import { updateProgress, useProgress } from "../data/useProgress.ts";
+import { matchesQuery, scoreQuery } from "../library/search.ts";
 import { markLearned, resetToNew, toggleStarred } from "../review/sm2.ts";
 import { Chip } from "../ui/Chip.tsx";
 import sectionsJson from "../../data/sections.json";
@@ -26,6 +27,7 @@ function hskLabel(lvl: HskLevel): string {
 }
 
 type ParsedParams = {
+  q: string;
   hsk: Set<HskLevel>;
   status: Set<"new" | "learning" | "learned">;
   starred: "any" | "yes" | "no";
@@ -34,6 +36,7 @@ type ParsedParams = {
 };
 
 function parseParams(sp: URLSearchParams): ParsedParams {
+  const q = sp.get("q") ?? "";
   const hsk = new Set<HskLevel>();
   for (const v of sp.get("hsk")?.split(",") ?? []) {
     const n = Number(v);
@@ -48,11 +51,13 @@ function parseParams(sp: URLSearchParams): ParsedParams {
     starredRaw === "yes" || starredRaw === "no" ? starredRaw : "any";
   const section = sp.get("section") ?? "all";
   const page = Math.max(1, Number(sp.get("page") ?? "1") || 1);
-  return { hsk, status, starred, section, page };
+  return { q, hsk, status, starred, section, page };
 }
 
 function writeParams(sp: URLSearchParams, p: ParsedParams): URLSearchParams {
   const next = new URLSearchParams(sp);
+  if (p.q) next.set("q", p.q);
+  else next.delete("q");
   if (p.hsk.size) next.set("hsk", [...p.hsk].sort().join(","));
   else next.delete("hsk");
   if (p.status.size) next.set("status", [...p.status].sort().join(","));
@@ -83,7 +88,7 @@ export function Library() {
   }
 
   const filtered = useMemo(() => {
-    return vocab.filter((v) => {
+    const list = vocab.filter((v) => {
       if (parsed.hsk.size && !parsed.hsk.has(v.hsk_level)) return false;
       if (parsed.section !== "all" && v.section !== parsed.section) return false;
       const p = progress[v.id];
@@ -91,8 +96,14 @@ export function Library() {
       if (parsed.status.size && !parsed.status.has(status)) return false;
       if (parsed.starred === "yes" && !p?.starred) return false;
       if (parsed.starred === "no" && p?.starred) return false;
+      if (!matchesQuery(v, parsed.q)) return false;
       return true;
     });
+    if (!parsed.q) return list;
+    return list
+      .map((v) => ({ v, s: scoreQuery(v, parsed.q) }))
+      .sort((a, b) => b.s - a.s)
+      .map((x) => x.v);
   }, [vocab, progress, parsed]);
 
   // Per-HSK counts for the chip labels. Counts respect every active
@@ -109,10 +120,11 @@ export function Library() {
       if (parsed.status.size && !parsed.status.has(status)) continue;
       if (parsed.starred === "yes" && !p?.starred) continue;
       if (parsed.starred === "no" && p?.starred) continue;
+      if (!matchesQuery(v, parsed.q)) continue;
       out[v.hsk_level]++;
     }
     return out;
-  }, [vocab, progress, parsed.section, parsed.status, parsed.starred]);
+  }, [vocab, progress, parsed.q, parsed.section, parsed.status, parsed.starred]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const page = Math.min(parsed.page, totalPages);
@@ -151,6 +163,7 @@ export function Library() {
 
   function anyFilter(): boolean {
     return (
+      parsed.q !== "" ||
       parsed.hsk.size > 0 ||
       parsed.status.size > 0 ||
       parsed.starred !== "any" ||
@@ -174,6 +187,7 @@ export function Library() {
                 onClick={() =>
                   setSp(
                     writeParams(sp, {
+                      q: "",
                       hsk: new Set(),
                       status: new Set(),
                       starred: "any",
@@ -192,6 +206,15 @@ export function Library() {
       </div>
 
       <section className="space-y-3">
+        <FilterRow label="Search">
+          <input
+            type="search"
+            value={parsed.q}
+            onChange={(e) => patch({ q: e.target.value, resetPage: true })}
+            placeholder="hanzi, pinyin, or English"
+            className="w-full max-w-xs rounded-sm border border-border bg-surface px-2 py-1 text-sm text-text placeholder:text-text-dim"
+          />
+        </FilterRow>
         <FilterRow label="HSK">
           {([1, 2, 3] as const).map((n) => (
             <Chip
