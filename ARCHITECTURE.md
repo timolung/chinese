@@ -75,7 +75,7 @@ cross-device state through Apps Script to a Google Sheet.
 | `data/vocab.json` | `scripts/extract-seed.mjs` | ~2,200 HSK 1–3 entries | app (vocab lookup, review) |
 | `data/sentences.json` | `scripts/import-sentences.mjs` | one example sentence per vocab | `WordDetail`, review |
 | `data/sections.json` | hand-curated | theme tags (food, work, etc.) | feed section inference |
-| `data/feed.json` | `scripts/refresh-feed.mjs` | rolling ~50 recent videos | `/feed` |
+| `data/feed.json` | `scripts/refresh-feed.mjs` | rolling ~50 recent videos (sliding 14-day window overrides cap for young entries) | `/feed` |
 | `data/feed-channels.json` | hand-curated | YouTube channel list + resolved channel_id | refresh-feed |
 | `data/feed-blocklist.json` | `scripts/refresh-feed.mjs` | permafailed video IDs (3-attempt cap) | refresh-feed |
 | `data/feed-provider-usage.json` | `scripts/refresh-feed.mjs` | monthly transcript-provider credit counters | refresh-feed |
@@ -138,8 +138,16 @@ sequenceDiagram
       end
     end
   end
-  Node->>Git: feed.json + captions/ + blocklist + provider-usage
+  Node->>Git: pull --rebase; commit; push (3x retry)
+  Git->>Git: gh workflow run deploy.yml --ref main
 ```
+
+Push etiquette: the step rebases onto any pushes that landed during the
+run and retries the push a few times, so a race with a human push
+doesn't drop ~15 captions' worth of imported work. Deploy is then
+dispatched explicitly — the `GITHUB_TOKEN` push wouldn't otherwise
+trigger it (GitHub blocks `GITHUB_TOKEN` events from starting other
+workflows, excepting `workflow_dispatch` / `repository_dispatch`).
 
 Credit ledger: each adapter reports `creditsUsed` on success, which the
 orchestrator accumulates into `data/feed-provider-usage.json` keyed by
@@ -285,7 +293,8 @@ Setup for new devices: `scripts/apps-script/SETUP.md`.
 
 - `.github/workflows/deploy.yml` — runs on every push to `main`,
   builds (`npm run build`) and publishes `dist/` to GitHub Pages.
-- `.github/workflows/refresh-feed.yml` — runs daily on cron,
+- `.github/workflows/refresh-feed.yml` — runs every 3 days on cron,
   executes `refresh-feed.mjs`, commits `data/feed.json`
-  + `data/captions/` + bookkeeping back to `main`. That commit
-  then triggers `deploy.yml` automatically.
+  + `data/captions/` + bookkeeping back to `main`, then explicitly
+  dispatches `deploy.yml` via `gh workflow run` (the bot's
+  `GITHUB_TOKEN` push wouldn't otherwise trigger it).

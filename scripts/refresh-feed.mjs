@@ -51,6 +51,11 @@ const MAX_ATTEMPTS = 100;
 const MAX_WALL_MS = 35 * 60 * 1000;
 const MAX_DURATION_S = 300;
 const BLOCKLIST_RETRY_LIMIT = 3;
+// Sliding window: any entry imported less than this many days ago is
+// protected from eviction even if the feed goes over FEED_CAP. At the
+// every-3-day cron cadence this guarantees ≥4 refresh cycles of visibility.
+const MIN_RETENTION_DAYS = 14;
+const MIN_RETENTION_MS = MIN_RETENTION_DAYS * 24 * 60 * 60 * 1000;
 
 function parseArgs(argv) {
   const opts = {};
@@ -305,8 +310,20 @@ if (newEntries.length === 0) {
 }
 
 const combined = [...newEntries, ...feed];
-const kept = combined.slice(0, FEED_CAP);
-const pruned = combined.slice(FEED_CAP);
+// Sliding-window eviction: entries younger than MIN_RETENTION_DAYS are
+// always kept. Older entries fill the remaining slots up to FEED_CAP,
+// newest-first; anything past that is pruned. Captions for pruned items
+// are deleted unless the owner has saved them to data/videos.json.
+const now = Date.now();
+const isProtected = (e) => {
+  const ts = e.imported_at ? new Date(e.imported_at).getTime() : 0;
+  return now - ts < MIN_RETENTION_MS;
+};
+const protectedEntries = combined.filter(isProtected);
+const olderEntries = combined.filter((e) => !isProtected(e));
+const slotsLeft = Math.max(0, FEED_CAP - protectedEntries.length);
+const kept = [...protectedEntries, ...olderEntries.slice(0, slotsLeft)];
+const pruned = olderEntries.slice(slotsLeft);
 
 const libraryIds = new Set(videos.map((v) => v.id));
 for (const p of pruned) {
@@ -317,5 +334,5 @@ for (const p of pruned) {
 writeJson(FEED_JSON, kept);
 
 console.log(
-  `[done] ${newEntries.length} imported, ${attempts} attempts, feed=${kept.length}, pruned=${pruned.length}, elapsed=${Math.round((Date.now() - started) / 1000)}s`,
+  `[done] ${newEntries.length} imported, ${attempts} attempts, feed=${kept.length} (${protectedEntries.length} protected), pruned=${pruned.length}, elapsed=${Math.round((Date.now() - started) / 1000)}s`,
 );

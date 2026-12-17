@@ -43,6 +43,11 @@ const PROVIDERS = [
   { name: "socialkit", fn: trySocialKit, cap: 20, envVar: "SOCIALKIT_API_KEY" },
 ];
 
+// Providers that returned a transient error (429, ip-block) within this
+// process invocation. Skipped for the rest of the run, not persisted —
+// the ledger tracks real quota consumption separately, via creditsUsed.
+const runSkip = new Set();
+
 // Reasons that mean "YouTube responded, this video genuinely has no
 // zh captions" — i.e. per-video failures that should blocklist the video.
 const LEGIT_MISS_REASONS = new Set([
@@ -64,6 +69,10 @@ export async function fetchTranscript(youtubeId) {
       attempts.push({ name: p.name, reason: "quota-exhausted" });
       continue;
     }
+    if (runSkip.has(p.name)) {
+      attempts.push({ name: p.name, reason: "run-skip" });
+      continue;
+    }
 
     let result;
     try {
@@ -78,9 +87,16 @@ export async function fetchTranscript(youtubeId) {
       saveUsage(usage);
     }
 
-    if (result.reason === "bad-key" || result.reason === "quota-exhausted") {
+    // bad-key is persistent — a bad key won't fix itself mid-month.
+    // quota-exhausted (429) might be rate-limit or real exhaustion;
+    // we can't tell, so only skip for the rest of this run. Real
+    // monthly spend is tracked via creditsUsed, which will eventually
+    // hit the cap and trigger canCall() to skip persistently.
+    if (result.reason === "bad-key") {
       markExhausted(usage, p.name, p.cap);
       saveUsage(usage);
+    } else if (result.reason === "quota-exhausted") {
+      runSkip.add(p.name);
     }
 
     attempts.push({ name: p.name, ok: !!result.ok, reason: result.reason });

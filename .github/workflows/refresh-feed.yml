@@ -13,6 +13,9 @@ on:
 
 permissions:
   contents: write
+  # Needed for the "Trigger deploy" step to call workflow_dispatch —
+  # a contents:write-only token gets HTTP 403 on that endpoint.
+  actions: write
 
 concurrency:
   group: refresh-feed
