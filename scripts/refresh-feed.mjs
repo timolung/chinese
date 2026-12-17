@@ -55,6 +55,10 @@ const MAX_ATTEMPTS = 100;
 const MAX_WALL_MS = 35 * 60 * 1000;
 const MAX_DURATION_S = 300;
 const BLOCKLIST_RETRY_LIMIT = 3;
+// Blocklist entries older than this get dropped at the start of each run.
+// Lets videos re-enter the candidate pool when YouTube later adds captions
+// or our adapter improves. 100d ≈ 33 refresh cycles at the 3d cadence.
+const BLOCKLIST_TTL_DAYS = 100;
 // Sliding window: any entry imported less than this many days ago is
 // protected from eviction even if the feed goes over FEED_CAP. At the
 // every-3-day cron cadence this guarantees ≥4 refresh cycles of visibility.
@@ -147,6 +151,22 @@ const videos = readJson(VIDEOS_JSON, []);
 const sectionsMeta = readJson(SECTIONS_JSON, { sections: [] });
 const sections = sectionsMeta.sections ?? [];
 const blocklist = readJson(BLOCKLIST_JSON, {});
+
+{
+  const cutoff = Date.now() - BLOCKLIST_TTL_DAYS * 24 * 60 * 60 * 1000;
+  let expired = 0;
+  for (const [id, entry] of Object.entries(blocklist)) {
+    const ts = new Date(entry.last_attempt ?? entry.first_seen ?? 0).getTime();
+    if (ts && ts < cutoff) {
+      delete blocklist[id];
+      expired++;
+    }
+  }
+  if (expired > 0) {
+    console.log(`[refresh-feed] expired ${expired} blocklist entry/entries older than ${BLOCKLIST_TTL_DAYS}d`);
+    writeJson(BLOCKLIST_JSON, blocklist);
+  }
+}
 
 console.log("[refresh-feed] bootstrapping channel ids (if needed)");
 channels = await ensureChannelIds(channels, CHANNELS_JSON);
