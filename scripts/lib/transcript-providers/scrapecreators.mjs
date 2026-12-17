@@ -56,15 +56,20 @@ async function callOnce(youtubeId, extra, key) {
     return { ok: false, reason: "bad-response" };
   }
 
+  // SC charges 1 credit whenever it actually returns a transcript, 0
+  // when captions are missing or the response is a cache hit. Capture
+  // the real charge so a non-Chinese miss still debits the ledger.
+  const creditsUsed = body.cached ? 0 : Number(body.credits_charged) || 0;
+
   if (!Array.isArray(body.transcript) || body.transcript.length === 0) {
-    return { ok: false, reason: "no-zh-transcript", creditsUsed: 0 };
+    return { ok: false, reason: "no-zh-transcript", creditsUsed };
   }
 
   // Guard: SC's language field is a human-readable name ("Chinese",
   // "Chinese (Simplified)", "English", ...). Reject non-Chinese so we
   // don't ship English captions as Chinese on mislabeled uploads.
   if (!isZhLangName(body.language)) {
-    return { ok: false, reason: "no-zh-transcript", creditsUsed: 0 };
+    return { ok: false, reason: "no-zh-transcript", creditsUsed };
   }
 
   const cues = body.transcript
@@ -74,8 +79,6 @@ async function callOnce(youtubeId, extra, key) {
       to_ms: Number(s.endMs),
       text: s.text,
     }));
-
-  const creditsUsed = body.cached ? 0 : Number(body.credits_charged) || 1;
 
   return {
     ok: true,
