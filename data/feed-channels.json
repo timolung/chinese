@@ -61,5 +61,41 @@
     "max_per_refresh": 2,
     "enabled": true,
     "channel_id": "UCPwxSX0DYDMQxCvgfeVDv_g"
+  },
+  {
+    "handle": "@MandarinCorner",
+    "name": "Mandarin Corner",
+    "max_per_refresh": 2,
+    "enabled": true
+  },
+  {
+    "handle": "@MandarinBlueprint",
+    "name": "Mandarin Blueprint",
+    "max_per_refresh": 2,
+    "enabled": true
+  },
+  {
+    "handle": "@LittleFoxChinese",
+    "name": "Little Fox Chinese",
+    "max_per_refresh": 2,
+    "enabled": true
+  },
+  {
+    "handle": "@ChineseWithJessie",
+    "name": "Chinese with Jessie",
+    "max_per_refresh": 2,
+    "enabled": true
+  },
+  {
+    "handle": "@ComprehensibleChinese",
+    "name": "Comprehensible Chinese",
+    "max_per_refresh": 2,
+    "enabled": true
+  },
+  {
+    "handle": "@shuoshuochinese",
+    "name": "Shuoshuo Chinese",
+    "max_per_refresh": 2,
+    "enabled": true
   }
 ]
