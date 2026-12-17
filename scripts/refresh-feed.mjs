@@ -242,16 +242,20 @@ for (const cand of candidates) {
     `[${attempts}/${MAX_ATTEMPTS}] ${cand.channel.handle} ${cand.youtubeId} ${cand.title.slice(0, 50)}`,
   );
 
-  let meta;
+  // Watch-page scrape gives us duration + title up front, which lets us
+  // skip over-long videos without paying a transcript credit. When
+  // YouTube rate-limits the GHA runner (429), we fall through without
+  // that info and do a post-transcript duration check instead. That
+  // costs 1 credit per too-long video (small penalty) but unblocks the
+  // whole pipeline when YouTube's bot wall goes up.
+  let meta = null;
   try {
     meta = await fetchWatchMetadata(cand.youtubeId);
   } catch (e) {
-    console.log(`  ✗ watch-page fetch failed: ${e.message.split("\n")[0]}`);
-    recordFailure(blocklist, cand.youtubeId, "watch-fetch-failed");
-    continue;
+    console.log(`  ⚠ watch-page fetch failed (${e.message.split("\n")[0]}) — continuing without duration check`);
   }
 
-  if (meta.durationS != null && meta.durationS > MAX_DURATION_S) {
+  if (meta?.durationS != null && meta.durationS > MAX_DURATION_S) {
     console.log(`  skip: duration ${meta.durationS}s > ${MAX_DURATION_S}`);
     recordFailure(blocklist, cand.youtubeId, "too-long");
     blocklist[cand.youtubeId].attempts = BLOCKLIST_RETRY_LIMIT;
@@ -290,6 +294,19 @@ for (const cand of candidates) {
     continue;
   }
 
+  // Post-transcript duration check — only matters when watch-fetch
+  // failed above (meta is null). Uses the last cue's endMs as an
+  // approximation of video length.
+  const lastCueEnd = transcript.cues.at(-1)?.to_ms ?? 0;
+  const inferredDurationS = Math.round(lastCueEnd / 1000);
+  if (meta?.durationS == null && inferredDurationS > MAX_DURATION_S) {
+    console.log(`  skip: transcript-inferred duration ${inferredDurationS}s > ${MAX_DURATION_S}`);
+    recordFailure(blocklist, cand.youtubeId, "too-long");
+    blocklist[cand.youtubeId].attempts = BLOCKLIST_RETRY_LIMIT;
+    writeJson(BLOCKLIST_JSON, blocklist);
+    continue;
+  }
+
   let cues;
   try {
     cues = tokenizeSegments(toWhisperShape(transcript.cues));
@@ -308,7 +325,7 @@ for (const cand of candidates) {
   const source = `${transcript.provider}-${transcript.auto ? "auto" : "manual"}-${transcript.lang}`;
   writeCaptions(videoId, { video_id: videoId, source, cues });
 
-  const titleZh = meta.title ?? cand.title;
+  const titleZh = meta?.title ?? cand.title;
   const section = inferSection(titleZh, sections);
   const cov = summarizeCoverage(cues);
 
@@ -319,7 +336,7 @@ for (const cand of candidates) {
     title_en: titleZh,
     section,
     hsk_floor: 1,
-    duration_s: meta.durationS ?? 0,
+    duration_s: meta?.durationS ?? inferredDurationS,
     channel_handle: cand.channel.handle,
     imported_at: new Date().toISOString(),
   });
