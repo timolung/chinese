@@ -25,6 +25,12 @@ from youtube_transcript_api import (
 )
 from youtube_transcript_api._errors import IpBlocked, RequestBlocked
 
+# Newer library versions add classes like VideoUnplayable and AgeRestricted
+# that mean "YouTube won't let us fetch this specific video" — same bucket
+# as VideoUnavailable for our purposes. Import defensively so older versions
+# still work.
+_UNAVAILABLE_NAMES = {"VideoUnplayable", "AgeRestricted"}
+
 LANGS = ["zh-Hans", "zh-CN", "zh", "zh-Hant", "zh-TW"]
 
 # A realistic browser UA makes datacenter IPs (GitHub Actions) look less
@@ -113,6 +119,12 @@ def main():
         result = fetch(sys.argv[1])
         print(json.dumps(result, ensure_ascii=False))
     except Exception as e:  # noqa: BLE001
+        # Catch the "this video is specifically unprocessable" family by
+        # class name so the orchestrator treats them as a legitimate miss
+        # (blocklist 3-strike) instead of a transient python-error.
+        if type(e).__name__ in _UNAVAILABLE_NAMES:
+            print(json.dumps({"ok": False, "reason": "video-unavailable"}))
+            return
         print(f"UNEXPECTED: {type(e).__name__}: {e}", file=sys.stderr)
         print(json.dumps({"ok": False, "reason": "exception"}))
         sys.exit(1)
