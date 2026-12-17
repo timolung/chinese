@@ -4,21 +4,21 @@
 //   Params:  url (required), language, original_audio, cache_max_age
 // Pricing:  1 credit per returned transcript, 0 credits on miss or cache hit.
 //
-// Strategy (all free when they miss, so cheap to cascade):
-//   1. original_audio=true     — YouTube's "original spoken language" track
-//      (covers channels where YouTube has reliably identified the audio as
-//      Chinese, like DadaMandarin and Jiayou).
-//   2. language=zh-Hans        — for channels where YouTube hasn't identified
-//      the original audio (e.g. Peppa Pig Chinese dubs, DW Taiwan).
-//   3. language=zh-Hant        — Taiwan / Hong Kong traditional-caption uploads
-//      (jieba handles tw→cn via OpenCC downstream).
-// At most one branch returns ok; any 1-credit charge lands on the one that
-// actually produces cues. Misses are 0 credits per ScrapeCreators pricing.
+// Strategy — ask for a specific Chinese track first. Per SC's docs, a
+// language-specific request returns null (0 credits) when that language
+// isn't present, so these calls act as a free pre-check. We deliberately
+// avoid `original_audio=true`: it returns whatever track YouTube flagged
+// as the original (often English on mislabeled uploads), charging 1
+// credit even when the captions turn out not to be Chinese.
+//   1. language=zh-Hans  — Simplified Chinese (mainland channels)
+//   2. language=zh-Hant  — Traditional Chinese (Taiwan / Hong Kong);
+//                          downstream jieba+OpenCC handles tw→cn.
+// At most one branch returns ok; the first hit wins and the rest short-
+// circuit, so a video with Chinese captions costs exactly 1 credit.
 
 const ENDPOINT = "https://api.scrapecreators.com/v1/youtube/video/transcript";
 const BASE_PARAMS = { cache_max_age: "7d" };
 const LANG_ATTEMPTS = [
-  { original_audio: "true" },
   { language: "zh-Hans" },
   { language: "zh-Hant" },
 ];
