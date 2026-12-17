@@ -4,6 +4,7 @@ import { useEnrichmentEntry } from "../data/useEnrichment.ts";
 import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
 import { ExamplePanel } from "../ui/ExamplePanel.tsx";
 import { CardActions } from "../ui/CardActions.tsx";
+import { SpeakButton } from "../speech/SpeakButton.tsx";
 
 export function WordDetail() {
   const { id } = useParams();
@@ -33,7 +34,10 @@ export function WordDetail() {
         ← Library
       </Link>
       <div>
-        <div className="zh text-6xl text-text">{v.simplified}</div>
+        <div className="flex items-center gap-3">
+          <div className="zh text-6xl text-text">{v.simplified}</div>
+          <SpeakButton text={v.simplified} size="lg" />
+        </div>
         <div className="mt-2 font-display text-xl text-text-muted">{v.pinyin}</div>
         <div className="mt-1 text-xs text-text-dim">
           HSK {v.hsk_level}

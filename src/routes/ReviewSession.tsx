@@ -15,6 +15,7 @@ import { applyPracticeRating, isPracticeMode } from "../review/practice.ts";
 import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
 import { ExamplePanel } from "../ui/ExamplePanel.tsx";
 import { CardActions } from "../ui/CardActions.tsx";
+import { SpeakButton } from "../speech/SpeakButton.tsx";
 
 export function ReviewSession() {
   const navigate = useNavigate();
@@ -109,7 +110,10 @@ export function ReviewSession() {
 
       {flipped ? (
         <div className="mt-4 space-y-4">
-          <CardActions id={currentId} />
+          <div className="flex items-center gap-2">
+            <CardActions id={currentId} />
+            <SpeakButton text={card.simplified} size="md" />
+          </div>
           <RatingRow onRate={rate} />
           <div>
             <div className="font-display text-xl font-medium text-text">

@@ -1,7 +1,9 @@
-// Settings. Right now a single setting: the per-browser override for
-// the sync backend URL. Saving a different URL flushes pending writes
-// to the previous target, clears the cached password, and drops the
-// in-memory progress cache — see useProfile for the mechanics.
+// Settings. Per-browser preferences: sound backend, sync backend URL,
+// and setup notes for users bringing their own backend.
+//
+// Saving a different sync URL flushes pending writes to the previous
+// target, clears the cached password, and drops the in-memory
+// progress cache — see useProfile for the mechanics.
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -17,6 +19,9 @@ function isValidUrl(input: string): boolean {
   }
 }
 
+const BACKEND_TEMPLATE_URL =
+  "https://docs.google.com/spreadsheets/d/16nwWRbFlkDiuLfUH8KJnMlvUxc9TZi3HDdZGjOw-3fk/edit?usp=sharing";
+
 export function Settings() {
   const { sheetsUrl: override, setSheetsUrl, clear } = useProfile();
   const [draft, setDraft] = useState(override);
@@ -24,8 +29,6 @@ export function Settings() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
-  // Keep the draft in sync when the stored override changes from
-  // another tab or route.
   useEffect(() => {
     setDraft(override);
   }, [override]);
@@ -80,9 +83,7 @@ export function Settings() {
 
       <section className="space-y-3 rounded-lg border border-border bg-surface p-4">
         <header className="flex items-baseline justify-between gap-3">
-          <h2 className="text-sm font-medium text-text">
-            Sync backend
-          </h2>
+          <h2 className="text-sm font-medium text-text">Sync backend</h2>
           <span
             className={
               "rounded-sm px-1.5 py-0.5 text-[11px] uppercase tracking-wide " +
@@ -142,6 +143,29 @@ export function Settings() {
             Clear and use default
           </button>
         </div>
+      </section>
+
+      <section className="space-y-2 rounded-lg border border-border bg-surface p-4">
+        <h2 className="text-sm font-medium text-text">
+          Set up your own backend
+        </h2>
+        <p className="text-xs text-text-muted">
+          Copy the template Sheet, deploy it as a Web App from the Apps Script
+          editor (Extensions → Apps Script → Deploy → New deployment →
+          Execute as "Me", access "Anyone"), then paste the resulting
+          <code className="mx-1 rounded-sm bg-surface-raised px-1 py-0.5 text-[11px] text-text">
+            /exec
+          </code>
+          URL above.
+        </p>
+        <a
+          href={BACKEND_TEMPLATE_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-block text-xs text-accent underline"
+        >
+          Open template Sheet →
+        </a>
       </section>
 
       <div className="pt-2 text-xs text-text-dim">

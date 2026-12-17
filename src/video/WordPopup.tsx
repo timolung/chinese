@@ -3,6 +3,7 @@ import { useVocab } from "../data/useVocab.ts";
 import { useEnrichmentEntry } from "../data/useEnrichment.ts";
 import { CardActions } from "../ui/CardActions.tsx";
 import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
+import { SpeakButton } from "../speech/SpeakButton.tsx";
 
 type Props = {
   token: CaptionToken;
@@ -22,7 +23,10 @@ export function WordPopup({ token, onClose }: Props) {
         onClick={onClose}
         className="pointer-events-auto w-full max-w-md cursor-pointer space-y-3 rounded-lg border border-border bg-surface/95 p-4 shadow-md backdrop-blur">
         <div>
-          <div className="zh text-5xl text-text">{token.text}</div>
+          <div className="flex items-center gap-3">
+            <div className="zh text-5xl text-text">{token.text}</div>
+            <SpeakButton text={token.text} size="md" />
+          </div>
           {v ? (
             <>
               <div className="mt-1 font-display text-base text-text-muted">

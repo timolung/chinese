@@ -11,7 +11,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Navigate, useNavigate, useParams, Link } from "react-router-dom";
-import { useProgress } from "../data/useProgress.ts";
+import { updateProgress, useProgress } from "../data/useProgress.ts";
 import { useVocab } from "../data/useVocab.ts";
 import type { CaptionToken } from "../video/types.ts";
 import { WordPopup } from "../video/WordPopup.tsx";
@@ -21,6 +21,10 @@ import { ReadToggleButton } from "../stories/ReadToggleButton.tsx";
 import { useCedict } from "../stories/useCedict.ts";
 import { getMaxKeyLen } from "../stories/cedictStore.ts";
 import { segment, type RawToken } from "../stories/segmenter.ts";
+import {
+  incrementCountersForStory,
+  uniqueWordsInStory,
+} from "../stories/useStorySeenCounter.ts";
 import { tokenClass, tokenStateFrom } from "../ui/tokenStyles.ts";
 import type { ProgressRow, Vocab } from "../data/types.ts";
 
@@ -162,19 +166,6 @@ export function StoryReader() {
         </span>
       </div>
 
-      <ReadToggleButton
-        read={isRead}
-        onMarkRead={() => {
-          if (!id) return;
-          markRead(id);
-          navigate("/stories");
-        }}
-        onMarkUnread={() => {
-          if (!id) return;
-          markUnread(id);
-        }}
-      />
-
       <header className="space-y-1">
         <h1 className="zh text-3xl font-medium">
           {titleTokens.map((t, j) => (
@@ -213,6 +204,26 @@ export function StoryReader() {
           </p>
         ))}
       </article>
+
+      <ReadToggleButton
+        read={isRead}
+        onMarkRead={() => {
+          if (!id || !story) return;
+          markRead(id);
+          const words = uniqueWordsInStory(story, dict);
+          incrementCountersForStory({
+            storyId: id,
+            words,
+            vocabByHeadword,
+            update: updateProgress,
+          });
+          navigate(`/stories/${id}/summary`);
+        }}
+        onMarkUnread={() => {
+          if (!id) return;
+          markUnread(id);
+        }}
+      />
 
       {pressedToken ? (
         <>

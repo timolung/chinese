@@ -48,6 +48,14 @@ export type ProgressRow = {
   // ISO timestamp of the most recent write. Optional because pre-
   // migration sheet rows don't carry it. Used for newest-wins reconcile.
   updated_at?: string;
+  // Number of distinct stories the owner has marked read that contain
+  // this word. Drives the summary page's new/familiar classification.
+  // Optional — pre-migration rows hydrate as undefined (not 0) so
+  // existing vocab isn't falsely bucketed as "seen zero times".
+  story_seen_count?: number;
+  // ISO timestamp of the most recent story read that contributed to
+  // story_seen_count for this word.
+  story_last_seen?: string;
 };
 
 export type Progress = Record<string, ProgressRow>;

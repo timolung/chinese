@@ -10,6 +10,7 @@ import { VideoPlayer } from "./routes/VideoPlayer.tsx";
 import { Feed } from "./routes/Feed.tsx";
 import { Stories } from "./routes/Stories.tsx";
 import { StoryReader } from "./routes/StoryReader.tsx";
+import { StorySummary } from "./routes/StorySummary.tsx";
 import { WordList } from "./routes/WordList.tsx";
 import { Settings } from "./routes/Settings.tsx";
 import { WriteProvider } from "./data/WriteProvider.tsx";
@@ -32,6 +33,7 @@ export function App() {
             <Route path="/feed" element={<Feed />} />
             <Route path="/stories" element={<Stories />} />
             <Route path="/stories/:id" element={<StoryReader />} />
+            <Route path="/stories/:id/summary" element={<StorySummary />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
