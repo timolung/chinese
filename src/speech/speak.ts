@@ -32,6 +32,8 @@ export function speak(text: string, opts?: SpeakOpts): void {
   if (typeof window === "undefined") return;
   if (!("speechSynthesis" in window)) return;
   unlockSilentSwitch();
+  // Newest sound wins: let other players (sentence recordings) stop.
+  window.dispatchEvent(new Event("app:speak-start"));
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "zh-CN";

@@ -89,7 +89,9 @@ export function SentencePracticeSession() {
     session.answer(
       grade,
       picked,
-      grade === "wrong" ? requeueItem(ctx!, item) : null,
+      grade === "wrong"
+        ? requeueItem(ctx!, item, session.deck?.type === "mix")
+        : null,
     );
   }
 

@@ -44,8 +44,8 @@ export function PracticeSetup() {
   const [type, setType] = useState<TypeChoice>("mix");
 
   const available = useMemo(
-    () => (ctx ? deckWordIds(ctx, modeFor(deckKey)).length : 0),
-    [ctx, deckKey],
+    () => (ctx ? deckWordIds(ctx, modeFor(deckKey), type).length : 0),
+    [ctx, deckKey, type],
   );
 
   function go() {

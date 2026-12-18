@@ -4,6 +4,7 @@ import type { ProgressRow, Vocab } from "../data/types.ts";
 import type { Corpus } from "../sentences/corpusStore.ts";
 import type { Sentence } from "../sentences/types.ts";
 import { pickDecoys } from "./decoys.ts";
+import { chooseBlanks } from "./blanks.ts";
 import { glossWords, pickDistractors } from "./distractors.ts";
 import { pickSentence } from "./pickSentence.ts";
 import { shuffle } from "./rng.ts";
@@ -66,17 +67,28 @@ export function makeItem(
       attempt,
     };
     if (type === "fill") {
-      const ds = pickDistractors({
-        target: v,
-        vocab: ctx.vocab,
-        k: 3,
-        exclude: new Set(s.tok),
-        avoidGloss: glossWords(v),
+      const blanks = chooseBlanks({
+        sentence: s,
+        target: v.simplified,
+        progress: ctx.progress,
+        vocabByHeadword: ctx.vocabByHeadword,
         rng: ctx.rng,
       });
-      if (ds.length < 3) continue;
+      const answers = blanks.map((i) => ctx.vocabByHeadword.get(s.tok[i]) ?? v);
+      // 1 blank: 3 distractors (4 choices). 2 blanks: 2 each (6 choices).
+      const per = blanks.length === 1 ? 3 : 2;
+      const exclude = new Set(s.tok);
+      const avoidGloss = new Set(answers.flatMap((a) => [...glossWords(a)]));
+      const ds: Vocab[] = [];
+      for (const a of answers) {
+        const got = pickDistractors({ target: a, vocab: ctx.vocab, k: per, exclude, avoidGloss, rng: ctx.rng });
+        for (const d of got) exclude.add(d.simplified);
+        ds.push(...got);
+      }
+      if (ds.length < per * answers.length) continue;
+      item.blanks = blanks;
       item.choices = shuffle(
-        [v.simplified, ...ds.map((d) => d.simplified)],
+        [...answers.map((a) => a.simplified), ...ds.map((d) => d.simplified)],
         ctx.rng,
       );
     } else if (type === "order") {
@@ -117,7 +129,9 @@ export function buildItems(
     const status = ctx.progress[id]?.status;
     const pref = preferredType(choice, status, learnedIndex);
     if (choice === "mix" && status === "learned") learnedIndex++;
-    const item = makeItem(ctx, id, fallbackOrder(pref), 1);
+    // Only Mix may switch types; an explicit choice skips unusable words.
+    const types = choice === "mix" ? fallbackOrder(pref) : [pref];
+    const item = makeItem(ctx, id, types, 1);
     if (item) items.push(item);
   }
   return items;
@@ -125,8 +139,14 @@ export function buildItems(
 
 // Re-queue a missed item once: same word, different sentence; prefer the
 // same type, then fill-in.
-export function requeueItem(ctx: BuildCtx, item: Item): Item | null {
+export function requeueItem(
+  ctx: BuildCtx,
+  item: Item,
+  allowTypeSwitch = true,
+): Item | null {
   if (item.attempt !== 1) return null;
-  const types = [...new Set<ExerciseType>([item.type, "fill"])];
+  const types = allowTypeSwitch
+    ? [...new Set<ExerciseType>([item.type, "fill"])]
+    : [item.type];
   return makeItem(ctx, item.wordId, types, 2, new Set([item.sentenceId]));
 }

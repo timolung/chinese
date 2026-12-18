@@ -217,6 +217,16 @@ describe("buildItems", () => {
     expect(["order", "translate"]).toContain(items[1].type);
   });
 
+  it("explicit type never falls back to another type", () => {
+    const rid = byHead.get("认识")!.id;
+    // 认识's sentences are too long for translate only if >16 chars; force
+    // a miss by making the context unknown (translate allows 0 unknown).
+    const items = buildItems(ctx({ [rid]: row("learned") }), [rid], "translate", 1);
+    expect(items).toHaveLength(0);
+    const mix = buildItems(ctx({ [rid]: row("learned") }), [rid], "mix", 1);
+    expect(mix.length).toBe(1);
+  });
+
   it("order tiles include decoys and never the original order", () => {
     const rid = byHead.get("认识")!.id;
     const [item] = buildItems(ctx(allLearned), [rid], "order", 1);
@@ -248,5 +258,44 @@ describe("shouldRecordMiss", () => {
     expect(shouldRecordMiss(item, "close", "learned")).toBe(false);
     expect(shouldRecordMiss(item, "correct", "learned")).toBe(false);
     expect(shouldRecordMiss({ ...item, attempt: 2 }, "wrong", "learned")).toBe(false);
+  });
+});
+
+import { chooseBlanks, gradeBlanks } from "./blanks.ts";
+
+describe("blanks", () => {
+  const long = S("long", ["我", "很", "喜欢", "学习", "认识", "你"]);
+  it("short sentences get one blank", () => {
+    const s = S("s", ["我", "认识", "你"]);
+    for (let seed = 1; seed < 20; seed++)
+      expect(
+        chooseBlanks({ sentence: s, target: "认识", progress: allLearned, vocabByHeadword: byHead, rng: seeded(seed) }),
+      ).toEqual([1]);
+  });
+
+  it("second blank is a known, non-target word; sorted", () => {
+    let sawTwo = false;
+    for (let seed = 1; seed < 40; seed++) {
+      const b = chooseBlanks({ sentence: long, target: "认识", progress: allLearned, vocabByHeadword: byHead, rng: seeded(seed) });
+      expect(b).toContain(4);
+      if (b.length === 2) {
+        sawTwo = true;
+        expect(b[0]).toBeLessThan(b[1]);
+      }
+    }
+    expect(sawTwo).toBe(true);
+  });
+
+  it("no second blank when nothing else is known", () => {
+    for (let seed = 1; seed < 20; seed++)
+      expect(
+        chooseBlanks({ sentence: long, target: "认识", progress: {}, vocabByHeadword: byHead, rng: seeded(seed) }),
+      ).toEqual([4]);
+  });
+
+  it("grades: all right, target right only = close, target wrong", () => {
+    expect(gradeBlanks(["很", "认识"], ["很", "认识"], "认识")).toBe("correct");
+    expect(gradeBlanks(["很", "认识"], ["都", "认识"], "认识")).toBe("close");
+    expect(gradeBlanks(["很", "认识"], ["很", "知道"], "认识")).toBe("wrong");
   });
 });

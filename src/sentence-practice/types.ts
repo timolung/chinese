@@ -12,7 +12,10 @@ export type Item = {
   sentenceId: string;
   attempt: 1 | 2;
   // Precomputed at build time so re-renders don't reshuffle.
-  choices?: string[]; // fill: 4 options incl. word
+  choices?: string[]; // fill: options incl. every blank's answer
+  // fill: indices into sentence.tok that are blanked, ascending. The
+  // target's index is always included; a second known word may be too.
+  blanks?: number[];
   tiles?: Tile[]; // order: shuffled real + decoy tiles
 };
 
@@ -20,6 +23,7 @@ export type Item = {
 // wrong: auto-wrong or "Missed".
 export type Grade = "correct" | "close" | "wrong";
 
+// picked: the chosen word (fill: per blank, joined with "|").
 export type Result = { item: Item; grade: Grade; picked?: string };
 
 export type Deck = { mode: ReviewMode; type: TypeChoice };
