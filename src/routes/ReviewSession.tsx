@@ -22,6 +22,7 @@ import { ReviewCard } from "../review/ReviewCard.tsx";
 import { SessionRecap } from "../review/SessionRecap.tsx";
 import { SentencesButton } from "../word-card/SentencesButton.tsx";
 import { WordStats } from "../ui/WordStats.tsx";
+import { autoSpeak } from "../speech/autoSpeak.ts";
 
 export function ReviewSession() {
   const navigate = useNavigate();
@@ -110,7 +111,10 @@ export function ReviewSession() {
       <ReviewCard
         card={card}
         flipped={flipped}
-        onFlip={() => session.flip()}
+        onFlip={() => {
+          session.flip();
+          autoSpeak("flashcards", card.simplified);
+        }}
       />
 
       {flipped ? (

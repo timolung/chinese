@@ -9,6 +9,7 @@ import { updateProgress, useProgress } from "../data/useProgress.ts";
 import { matchesQuery, scoreQuery } from "../library/search.ts";
 import { SearchInput } from "../library/SearchInput.tsx";
 import { LibraryTabs } from "../ui/LibraryTabs.tsx";
+import { autoSpeak } from "../speech/autoSpeak.ts";
 import { markLearned, resetToNew, toggleStarred } from "../review/sm2.ts";
 import { Chip } from "../ui/Chip.tsx";
 import sectionsJson from "../../data/sections.json";
@@ -321,6 +322,7 @@ export function Library() {
                   <Link
                     to={`/word/${v.id}`}
                     state={{ fromLibrarySearch: sp.toString() }}
+                    onClick={() => autoSpeak("library", v.simplified)}
                     className="flex min-w-0 flex-1 items-baseline gap-2"
                   >
                     <span className="zh text-2xl text-text">{v.simplified}</span>

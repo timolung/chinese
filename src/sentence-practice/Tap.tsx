@@ -3,6 +3,7 @@
 
 import { useMemo, type ReactNode } from "react";
 import { useVocab } from "../data/useVocab.ts";
+import { autoSpeak } from "../speech/autoSpeak.ts";
 
 export function useIsVocab(): (word: string) => boolean {
   const vocab = useVocab();
@@ -37,6 +38,7 @@ export function Tap({
       onClick={(e) => {
         e.stopPropagation();
         onWordTap(word);
+        autoSpeak("sentenceWords", word);
       }}
       className={
         "rounded-sm transition-colors hover:bg-surface-raised " +

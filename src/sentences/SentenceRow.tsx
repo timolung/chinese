@@ -5,6 +5,7 @@
 import { useState } from "react";
 import { segmentSentence } from "./segments.ts";
 import { SentencePlayButton } from "./SentencePlayButton.tsx";
+import { autoSpeak } from "../speech/autoSpeak.ts";
 import type { Sentence } from "./types.ts";
 
 type Props = {
@@ -37,7 +38,10 @@ export function SentenceRow({
             <button
               key={i}
               type="button"
-              onClick={() => onTokenTap(seg.text)}
+              onClick={() => {
+                onTokenTap(seg.text);
+                autoSpeak("sentenceWords", seg.text);
+              }}
               className={
                 "rounded-sm transition-colors hover:bg-surface-raised " +
                 (seg.text === target

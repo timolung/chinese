@@ -26,6 +26,7 @@ import {
   uniqueWordsInStory,
 } from "../stories/useStorySeenCounter.ts";
 import { tokenClass, tokenStateFrom } from "../ui/tokenStyles.ts";
+import { autoSpeak } from "../speech/autoSpeak.ts";
 import type { ProgressRow, Vocab } from "../data/types.ts";
 
 const storyModules = import.meta.glob<{ default: Story }>(
@@ -140,6 +141,7 @@ export function StoryReader() {
   const closePopup = useCallback(() => setPressedToken(null), []);
   const onTokenTap = useCallback((token: CaptionToken) => {
     setPressedToken((prev) => (prev === token ? null : token));
+    autoSpeak("stories", token.text);
   }, []);
 
   if (notFound) return <Navigate to="/stories" replace />;

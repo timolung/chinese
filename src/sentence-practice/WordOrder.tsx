@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { HintButton, nextHint, shortGloss, type HintLevel } from "./HintButton.tsx";
 import { useDragReorder } from "./useDragReorder.ts";
+import { autoSpeak } from "../speech/autoSpeak.ts";
 import { isCorrectOrder } from "./grading.ts";
 import type { ExerciseProps } from "./exerciseProps.ts";
 import { useUnfamiliar } from "./useUnfamiliar.ts";
@@ -93,7 +94,10 @@ export function WordOrder({ item, sentence, result, onAnswer }: ExerciseProps) {
           <button
             key={i}
             disabled={used.has(i) || !!result}
-            onClick={() => setPlaced([...placed, i])}
+            onClick={() => {
+              setPlaced([...placed, i]);
+              autoSpeak("sentenceWords", t.text);
+            }}
             className={
               tileCls +
               (used.has(i)

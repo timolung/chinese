@@ -6,6 +6,7 @@ import type { Sentence } from "../sentences/types.ts";
 import type { Result } from "./types.ts";
 import { segmentSentence } from "../sentences/segments.ts";
 import { Tap, useIsVocab } from "./Tap.tsx";
+import { getSoundOn } from "../settings/useSoundPref.ts";
 
 const TITLE = {
   fill: "Fill in the blank",
@@ -97,6 +98,7 @@ export function ExerciseShell({
               key={sentence.id}
               sentence={sentence}
               srcRef={srcRef}
+              autoPlay={getSoundOn("practiceAnswers")}
               className="h-9 w-9 shrink-0 rounded-full text-base"
             />
           </div>

@@ -6,6 +6,7 @@
 // progress cache — see useProfile for the mechanics.
 
 import { useEffect, useState } from "react";
+import { SoundSetting } from "../settings/SoundSetting.tsx";
 import { Link } from "react-router-dom";
 import { useProfile } from "../settings/useProfile.ts";
 import {
@@ -86,52 +87,7 @@ export function Settings() {
         </p>
       </div>
 
-      <section className="space-y-3 rounded-lg border border-border bg-surface p-4">
-        <header className="flex items-baseline justify-between gap-3">
-          <h2 className="text-sm font-medium text-text">Review</h2>
-          <span
-            className={
-              "rounded-sm px-1.5 py-0.5 text-[11px] uppercase tracking-wide " +
-              (showFrontHints
-                ? "bg-accent-bg text-sage-200"
-                : "bg-surface-raised text-text-muted")
-            }
-          >
-            {showFrontHints ? "on" : "off"}
-          </span>
-        </header>
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0 flex-1 space-y-1">
-            <p className="text-sm text-text">Front-of-card hints</p>
-            <p className="text-xs text-text-muted">
-              Show a sound button and a pinyin peek on the card before you
-              flip it. Turn off for a bare character.
-            </p>
-          </div>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={showFrontHints}
-            aria-label="Toggle front-of-card hints"
-            onClick={() => setShowFrontHints(!showFrontHints)}
-            className={
-              "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors duration-150 " +
-              (showFrontHints
-                ? "border-accent-border bg-accent-bg"
-                : "border-border bg-surface-raised")
-            }
-          >
-            <span
-              className={
-                "inline-block h-4 w-4 transform rounded-full transition-transform duration-150 " +
-                (showFrontHints
-                  ? "translate-x-6 bg-accent"
-                  : "translate-x-1 bg-text-muted")
-              }
-            />
-          </button>
-        </div>
-      </section>
+      <SoundSetting />
 
       <section className="space-y-3 rounded-lg border border-border bg-surface p-4">
         <header className="flex items-baseline justify-between gap-3">
@@ -193,6 +149,53 @@ export function Settings() {
             className="rounded-sm border border-border px-3 py-1.5 text-sm text-text disabled:opacity-40"
           >
             Clear and use default
+          </button>
+        </div>
+      </section>
+
+      <section className="space-y-3 rounded-lg border border-border bg-surface p-4">
+        <header className="flex items-baseline justify-between gap-3">
+          <h2 className="text-sm font-medium text-text">Review</h2>
+          <span
+            className={
+              "rounded-sm px-1.5 py-0.5 text-[11px] uppercase tracking-wide " +
+              (showFrontHints
+                ? "bg-accent-bg text-sage-200"
+                : "bg-surface-raised text-text-muted")
+            }
+          >
+            {showFrontHints ? "on" : "off"}
+          </span>
+        </header>
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0 flex-1 space-y-1">
+            <p className="text-sm text-text">Front-of-card hints</p>
+            <p className="text-xs text-text-muted">
+              Show a sound button and a pinyin peek on the card before you
+              flip it. Turn off for a bare character.
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={showFrontHints}
+            aria-label="Toggle front-of-card hints"
+            onClick={() => setShowFrontHints(!showFrontHints)}
+            className={
+              "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors duration-150 " +
+              (showFrontHints
+                ? "border-accent-border bg-accent-bg"
+                : "border-border bg-surface-raised")
+            }
+          >
+            <span
+              className={
+                "inline-block h-4 w-4 transform rounded-full transition-transform duration-150 " +
+                (showFrontHints
+                  ? "translate-x-6 bg-accent"
+                  : "translate-x-1 bg-text-muted")
+              }
+            />
           </button>
         </div>
       </section>
