@@ -58,7 +58,7 @@ const MIN_FEED_SIZE = 15;
 const TARGET_IMPORTS = 15;
 const MAX_ATTEMPTS = 100;
 const MAX_WALL_MS = 35 * 60 * 1000;
-const MAX_DURATION_S = 300;
+const MAX_DURATION_S = 900;
 const BLOCKLIST_RETRY_LIMIT = 3;
 // Blocklist entries older than this get dropped at the start of each run.
 // Lets videos re-enter the candidate pool when YouTube later adds captions
