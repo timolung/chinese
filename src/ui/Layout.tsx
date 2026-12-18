@@ -40,9 +40,8 @@ export function Layout() {
     }, PANDA_HOP_MS);
   };
 
-  const pokePanda = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
+  const pokePanda = () => {
+    closeMenu();
     triggerHop();
   };
 
@@ -57,10 +56,10 @@ export function Layout() {
     <div className="mx-auto flex min-h-full max-w-3xl flex-col">
       <header className="sticky top-0 z-40 flex h-[var(--header-h)] items-center justify-between gap-3 border-b border-border bg-bg/95 px-4 backdrop-blur">
         <div className="flex items-center gap-2 font-display text-lg font-medium tracking-tight">
-          <button
-            type="button"
+          <NavLink
+            to="/"
             onClick={pokePanda}
-            aria-label="Poke the panda"
+            aria-label="Home"
             className="-m-1 inline-flex items-center justify-center rounded-full p-1 focus:outline-none focus-visible:outline-none"
           >
             <img
@@ -74,7 +73,7 @@ export function Layout() {
                   : "")
               }
             />
-          </button>
+          </NavLink>
           <NavLink
             to="/"
             onClick={() => {
