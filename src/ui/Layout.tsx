@@ -81,10 +81,7 @@ export function Layout() {
               closeMenu();
               triggerHop();
             }}
-            className={
-              "transition-colors duration-500 " +
-              (pandaBoing ? "text-accent" : "text-text hover:text-accent")
-            }
+            className="text-text transition-colors duration-200 hover:text-accent"
           >
             HSK
           </NavLink>

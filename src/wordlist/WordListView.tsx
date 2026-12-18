@@ -30,6 +30,9 @@ export function WordListView({ bucket, items, progress }: Props) {
   const page = Math.min(rawPage, totalPages);
   const start = (page - 1) * PAGE_SIZE;
   const rows = items.slice(start, start + PAGE_SIZE);
+  const backHref =
+    page > 1 ? `/words/${bucket}?p=${page}` : `/words/${bucket}`;
+  const backLabel = BUCKET_LABELS[bucket];
 
   function goto(n: number) {
     const next = new URLSearchParams(sp);
@@ -66,6 +69,7 @@ export function WordListView({ bucket, items, progress }: Props) {
               <li key={v.id}>
                 <Link
                   to={`/word/${v.id}`}
+                  state={{ back: { href: backHref, label: backLabel } }}
                   className="flex items-baseline justify-between gap-3 px-3 py-3 active:bg-surface-raised sm:px-4"
                 >
                   <div className="flex min-w-0 flex-1 items-baseline gap-2">

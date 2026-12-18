@@ -95,22 +95,12 @@ select.text-accent-fg {
   border-radius: 4px;
 }
 
-/* Header panda roll — tap it and it loops along a small circle
-   while spinning a full turn. */
+/* Header panda roll — tap it and it spins a full turn in place. */
 @keyframes panda-roll {
   0% {
-    transform: translate(0, 0) rotate(0);
-  }
-  25% {
-    transform: translate(7px, -5px) rotate(90deg);
-  }
-  50% {
-    transform: translate(0, -9px) rotate(180deg);
-  }
-  75% {
-    transform: translate(-7px, -5px) rotate(270deg);
+    transform: rotate(0);
   }
   100% {
-    transform: translate(0, 0) rotate(360deg);
+    transform: rotate(360deg);
   }
 }

@@ -12,19 +12,27 @@ export function WordDetail() {
   const vocab = useVocab();
   const { entry, reloading } = useEnrichmentEntry(id);
   const location = useLocation();
-  const fromLibrarySearch =
-    (location.state as { fromLibrarySearch?: string } | null)
-      ?.fromLibrarySearch ?? "";
-  const libraryHref = fromLibrarySearch
-    ? `/library?${fromLibrarySearch}`
-    : "/library";
+  const state = location.state as
+    | {
+        fromLibrarySearch?: string;
+        back?: { href: string; label: string };
+      }
+    | null;
+  const fromLibrarySearch = state?.fromLibrarySearch ?? "";
+  const back = state?.back;
+  const backHref = back
+    ? back.href
+    : fromLibrarySearch
+      ? `/library?${fromLibrarySearch}`
+      : "/library";
+  const backLabel = back ? back.label : "Library";
   const v = vocab.find((x) => x.id === id);
   if (!v) {
     return (
       <div className="space-y-2">
         <p className="text-text-muted">Not found.</p>
-        <Link to={libraryHref} className="text-sm text-accent underline">
-          Back to library
+        <Link to={backHref} className="text-sm text-accent underline">
+          Back to {backLabel.toLowerCase()}
         </Link>
       </div>
     );
@@ -32,10 +40,10 @@ export function WordDetail() {
   return (
     <div className="space-y-6">
       <Link
-        to={libraryHref}
+        to={backHref}
         className="-mx-2 inline-block rounded-sm px-2 py-1 text-sm text-text-muted"
       >
-        ← Library
+        ← {backLabel}
       </Link>
       <div>
         <div className="flex items-center gap-3">
