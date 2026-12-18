@@ -1,7 +1,9 @@
 // End-of-session recap: frozen timer, accuracy, words hardest first.
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import type { Corpus } from "../sentences/corpusStore.ts";
+import { RecapSentence } from "./RecapSentence.tsx";
+import { useIsVocab } from "./Tap.tsx";
 import type { Grade, Result } from "./types.ts";
 
 const SEVERITY: Record<Grade, number> = { wrong: 2, close: 1, correct: 0 };
@@ -19,6 +21,8 @@ export function Recap({
   finishedAt,
   corpus,
   onWordTap,
+  onTokenTap,
+  unknownIn,
   onNewRound,
   onDone,
 }: {
@@ -27,6 +31,8 @@ export function Recap({
   finishedAt: number | null;
   corpus: Corpus;
   onWordTap: (word: string, wordId: string) => void;
+  onTokenTap: (word: string) => void; // word tapped inside the sentence popup
+  unknownIn: (sentenceId: string, target: string) => number;
   onNewRound: () => void;
   onDone: () => void;
 }) {
@@ -58,6 +64,10 @@ export function Recap({
         a.first - b.first,
     );
   }, [results]);
+
+  const isVocab = useIsVocab();
+  const [open, setOpen] = useState<Row | null>(null);
+  const openSentence = open ? corpus.byId.get(open.sentenceId) : undefined;
 
   const seconds = Math.round(((finishedAt ?? Date.now()) - startedAt) / 1000);
   const firstTries = results.filter((r) => r.item.attempt === 1);
@@ -95,10 +105,10 @@ export function Recap({
         {rows.map((r) => {
           const [label, cls] = LABEL[r.worst];
           return (
-            <li key={r.wordId}>
+            <li key={r.wordId} className="flex items-stretch">
               <button
                 onClick={() => onWordTap(r.word, r.wordId)}
-                className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-surface-raised"
+                className="flex min-w-0 flex-1 items-center justify-between gap-3 py-3 pl-4 pr-2 text-left hover:bg-surface-raised"
               >
                 <div className="min-w-0">
                   <div className="zh text-xl font-medium">{r.word}</div>
@@ -115,10 +125,28 @@ export function Recap({
                   ) : null}
                 </div>
               </button>
+              <button
+                onClick={() => setOpen(r)}
+                aria-label="Show sentence"
+                className="shrink-0 border-l border-border px-3 text-xs text-text-muted hover:bg-surface-raised hover:text-accent"
+              >
+                Sentence
+              </button>
             </li>
           );
         })}
       </ul>
+      {open && openSentence ? (
+        <RecapSentence
+          sentence={openSentence}
+          srcRef={corpus.srcRef}
+          target={open.word}
+          unknown={unknownIn(open.sentenceId, open.word)}
+          isVocab={isVocab}
+          onTokenTap={onTokenTap}
+          onClose={() => setOpen(null)}
+        />
+      ) : null}
     </div>
   );
 }

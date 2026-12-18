@@ -21,6 +21,7 @@ import { useBuildCtx } from "../sentence-practice/useBuildCtx.ts";
 import { isExactTranslation } from "../sentence-practice/grading.ts";
 import { recordMiss } from "../sentence-practice/recordMiss.ts";
 import type { Grade } from "../sentence-practice/types.ts";
+import { unknownCount } from "../sentences/rank.ts";
 
 const EXERCISE = { fill: FillIn, order: WordOrder, translate: Translate };
 
@@ -54,6 +55,12 @@ export function SentencePracticeSession() {
           finishedAt={session.finishedAt}
           corpus={ctx.corpus}
           onWordTap={(word, wordId) => setPopup({ text: word, vocab_id: wordId })}
+          onTokenTap={(word) =>
+            setPopup({ text: word, vocab_id: ctx.vocabByHeadword.get(word)?.id ?? null })
+          }
+          unknownIn={(id, target) =>
+            unknownCount(ctx.corpus.byId.get(id)!, target, ctx.progress, ctx.vocabByHeadword)
+          }
           onNewRound={() => {
             const items = buildDeck(ctx, session.deck!, limitFor(size));
             if (items.length) session.start(session.deck!, items);
