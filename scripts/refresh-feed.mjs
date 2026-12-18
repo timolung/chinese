@@ -37,6 +37,7 @@ import {
 } from "./lib/transcribe-and-tokenize.mjs";
 import { ensureChannelIds, discoverChannel } from "./lib/rss-discover.mjs";
 import { fetchWatchMetadata } from "./lib/youtube-watch-scrape.mjs";
+import { fetchDurations } from "./lib/youtube-duration.mjs";
 import {
   fetchTranscript,
   toWhisperShape,
@@ -212,8 +213,51 @@ for (const ch of targetChannels) {
   if (shuffled.length > 0) buckets.push(shuffled);
 }
 
-const candidates = roundRobin(shuffle(buckets));
+let candidates = roundRobin(shuffle(buckets));
 console.log(`[refresh-feed] ${candidates.length} candidates in pool`);
+
+// Pre-filter by duration using the YouTube Data API v3 when a key is
+// present. One batched call per ≤50 IDs, 1 quota unit each (10k/day
+// free). Cheaper and bot-wall-proof compared to scraping the watch
+// page per candidate. Over-long videos get blocklisted here so they
+// never cost a transcript credit. When the key is missing or the API
+// errors, we fall through to the per-candidate watch-page scrape
+// below — existing behavior.
+if (process.env.YOUTUBE_API_KEY && candidates.length > 0) {
+  const durationsByVideoId = new Map();
+  try {
+    const got = await fetchDurations(candidates.map((c) => c.youtubeId));
+    for (const [id, s] of got) durationsByVideoId.set(id, s);
+    console.log(
+      `[duration-prefilter] resolved ${got.size}/${candidates.length} via YouTube API`,
+    );
+  } catch (e) {
+    console.log(
+      `[duration-prefilter] API call failed (${e.message.split("\n")[0]}) — falling back to per-candidate watch-page scrape`,
+    );
+  }
+  if (durationsByVideoId.size > 0) {
+    const before = candidates.length;
+    const kept = [];
+    let tooLong = 0;
+    for (const cand of candidates) {
+      const s = durationsByVideoId.get(cand.youtubeId);
+      if (s != null && s > MAX_DURATION_S) {
+        tooLong += 1;
+        recordFailure(blocklist, cand.youtubeId, "too-long");
+        blocklist[cand.youtubeId].attempts = BLOCKLIST_RETRY_LIMIT;
+        continue;
+      }
+      cand.prefilteredDurationS = s ?? null;
+      kept.push(cand);
+    }
+    if (tooLong > 0) writeJson(BLOCKLIST_JSON, blocklist);
+    candidates = kept;
+    console.log(
+      `[duration-prefilter] dropped ${tooLong} over-${MAX_DURATION_S}s videos; ${candidates.length}/${before} candidates remain`,
+    );
+  }
+}
 
 if (DRY_RUN) {
   for (const c of candidates.slice(0, 30)) {
@@ -333,7 +377,8 @@ for (const cand of candidates) {
     title_en: titleZh,
     section,
     hsk_floor: 1,
-    duration_s: meta?.durationS ?? inferredDurationS,
+    duration_s:
+      meta?.durationS ?? cand.prefilteredDurationS ?? inferredDurationS,
     channel_handle: cand.channel.handle,
     imported_at: new Date().toISOString(),
   });
