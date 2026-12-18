@@ -6,6 +6,15 @@ import type { Sentence } from "./types.ts";
 
 let current: HTMLAudioElement | null = null;
 
+// Stop whatever sentence audio is playing (recording or speech fallback).
+export function stopSentence(): void {
+  const a = current;
+  current = null; // so a pending error can't trigger the speech fallback
+  a?.pause();
+  if (typeof window !== "undefined" && "speechSynthesis" in window)
+    window.speechSynthesis.cancel();
+}
+
 export function audioUrl(srcRef: string, id: string): string {
   return `https://cdn.jsdelivr.net/gh/no7z/hsk-sentences-audio@${srcRef}/dist/audio/${id}.mp3`;
 }

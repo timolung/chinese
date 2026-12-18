@@ -3,11 +3,15 @@
 
 import { useState } from "react";
 import { segmentSentence } from "../sentences/segments.ts";
+import { SentencePlayButton } from "../sentences/SentencePlayButton.tsx";
+import { getSoundOn } from "../settings/useSoundPref.ts";
+import { Tap, useIsVocab } from "./Tap.tsx";
 import { isExactTranslation, matchedTokens } from "./grading.ts";
 import type { ExerciseProps } from "./exerciseProps.ts";
 import type { Grade } from "./types.ts";
 
-export function Translate({ sentence, result, onAnswer }: ExerciseProps) {
+export function Translate({ sentence, result, onAnswer, srcRef, onWordTap }: ExerciseProps) {
+  const isVocab = useIsVocab();
   const [text, setText] = useState("");
   const [checked, setChecked] = useState(false);
 
@@ -47,22 +51,35 @@ export function Translate({ sentence, result, onAnswer }: ExerciseProps) {
       ) : null}
       {showCompare && result?.grade !== "correct" ? (
         <div className="space-y-1 rounded-lg border border-border bg-surface p-3">
-          <div className="text-xs uppercase tracking-wide text-text-dim">
-            Reference
+          <div className="flex items-center justify-between">
+            <span className="text-xs uppercase tracking-wide text-text-dim">
+              Reference
+            </span>
+            {srcRef ? (
+              <SentencePlayButton
+                sentence={sentence}
+                srcRef={srcRef}
+                autoPlay={getSoundOn("practiceAnswers")}
+                className="h-8 w-8 rounded-full text-sm"
+              />
+            ) : null}
           </div>
           <p className="zh text-xl">
-            {segmentSentence(sentence).map((seg, i) => (
-              <span
-                key={i}
-                className={
-                  seg.kind === "token" && hits.has(seg.text)
-                    ? "text-[var(--accent)]"
-                    : "text-text"
-                }
-              >
-                {seg.text}
-              </span>
-            ))}
+            {segmentSentence(sentence).map((seg, i) =>
+              seg.kind === "token" ? (
+                <Tap
+                  key={i}
+                  word={seg.text}
+                  onWordTap={onWordTap}
+                  isVocab={isVocab}
+                  className={hits.has(seg.text) ? "text-[var(--accent)]" : "text-text"}
+                />
+              ) : (
+                <span key={i} className="text-text">
+                  {seg.text}
+                </span>
+              ),
+            )}
           </p>
         </div>
       ) : null}

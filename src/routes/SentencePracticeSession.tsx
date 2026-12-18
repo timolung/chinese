@@ -18,6 +18,7 @@ import {
   usePracticeSession,
 } from "../sentence-practice/store.ts";
 import { useBuildCtx } from "../sentence-practice/useBuildCtx.ts";
+import { isExactTranslation } from "../sentence-practice/grading.ts";
 import { recordMiss } from "../sentence-practice/recordMiss.ts";
 import type { Grade } from "../sentence-practice/types.ts";
 
@@ -106,6 +107,11 @@ export function SentencePracticeSession() {
         if (session.results.length === 0 || confirm("End this round?")) backToSetup();
       }}
       onWordTap={onWordTap}
+      autoPlayReveal={
+        // Translate plays in its reference box unless it was an exact match.
+        item.type !== "translate" ||
+        isExactTranslation(result?.picked ?? "", sentence.zh)
+      }
     >
       <Exercise
         key={session.index}
@@ -114,6 +120,7 @@ export function SentencePracticeSession() {
         result={result}
         onAnswer={onAnswer}
         onWordTap={onWordTap}
+        srcRef={ctx.corpus.srcRef}
       />
       {popup ? (
         <>

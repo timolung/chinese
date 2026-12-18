@@ -7,6 +7,7 @@ import type { Result } from "./types.ts";
 import { segmentSentence } from "../sentences/segments.ts";
 import { Tap, useIsVocab } from "./Tap.tsx";
 import { getSoundOn } from "../settings/useSoundPref.ts";
+import { stopSentence } from "../sentences/playSentence.ts";
 
 const TITLE = {
   fill: "Fill in the blank",
@@ -25,6 +26,7 @@ export function ExerciseShell({
   onNext,
   onExit,
   onWordTap,
+  autoPlayReveal = true,
   children,
 }: {
   position: number;
@@ -37,6 +39,9 @@ export function ExerciseShell({
   onNext: () => void;
   onExit: () => void;
   onWordTap?: (word: string) => void;
+  // False when the exercise already auto-played the sentence (translate
+  // reference box), so the reveal doesn't play it twice.
+  autoPlayReveal?: boolean;
   children: ReactNode;
 }) {
   const revealRef = useRef<HTMLDivElement>(null);
@@ -56,7 +61,10 @@ export function ExerciseShell({
       <div className="space-y-2">
         <div className="flex items-center justify-between text-xs text-text-muted">
           <button
-            onClick={onExit}
+            onClick={() => {
+              stopSentence();
+              onExit();
+            }}
             className="rounded-sm px-2 py-1 hover:bg-surface-raised hover:text-accent"
           >
             ← Exit
@@ -98,7 +106,7 @@ export function ExerciseShell({
               key={sentence.id}
               sentence={sentence}
               srcRef={srcRef}
-              autoPlay={getSoundOn("practiceAnswers")}
+              autoPlay={autoPlayReveal && getSoundOn("practiceAnswers")}
               className="h-9 w-9 shrink-0 rounded-full text-base"
             />
           </div>
@@ -114,7 +122,10 @@ export function ExerciseShell({
             style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom))" }}
           >
             <button
-              onClick={onNext}
+              onClick={() => {
+                stopSentence(); // cut off any audio still playing
+                onNext();
+              }}
               className="w-full rounded-md border border-accent-border bg-accent-bg py-3 text-sm font-medium text-accent-fg"
             >
               Next
