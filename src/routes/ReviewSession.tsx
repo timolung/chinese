@@ -205,14 +205,17 @@ function RatingRow({ onRate }: { onRate: (r: Rating) => void }) {
 
 function SessionSummary() {
   const navigate = useNavigate();
-  const { reviewed, correct, mode, startedAt, log } = useSession();
+  const { reviewed, correct, mode, startedAt, finishedAt, log } =
+    useSession();
   const reset = useSession((s) => s.reset);
   const vocab = useVocab();
   const vocabById = useMemo(
     () => Object.fromEntries(vocab.map((v) => [v.id, v])),
     [vocab],
   );
-  const seconds = Math.round((Date.now() - startedAt) / 1000);
+  const seconds = Math.round(
+    ((finishedAt ?? Date.now()) - startedAt) / 1000,
+  );
   const accuracy = reviewed > 0 ? Math.round((correct / reviewed) * 100) : 0;
   return (
     <div className="space-y-6">

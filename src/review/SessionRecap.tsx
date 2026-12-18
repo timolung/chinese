@@ -24,6 +24,14 @@ const RATING_STYLE: Record<Rating, string> = {
   easy: "border-[var(--info)]/50 bg-[var(--info)]/15 text-[var(--info)]",
 };
 
+// Higher = harder. Used to sort the recap hardest-first.
+const RATING_SEVERITY: Record<Rating, number> = {
+  again: 3,
+  hard: 2,
+  good: 1,
+  easy: 0,
+};
+
 const RATING_LABEL: Record<Rating, string> = {
   again: "Again",
   hard: "Hard",
@@ -42,13 +50,28 @@ export function SessionRecap({
     const first = new Map<string, number>();
     const attempts = new Map<string, number>();
     const final = new Map<string, Rating>();
+    const fails = new Map<string, number>();
+    const worst = new Map<string, number>();
     log.forEach((e, i) => {
       if (!first.has(e.id)) first.set(e.id, i);
       attempts.set(e.id, (attempts.get(e.id) ?? 0) + 1);
       final.set(e.id, e.rating);
+      if (e.rating === "again") fails.set(e.id, (fails.get(e.id) ?? 0) + 1);
+      worst.set(
+        e.id,
+        Math.max(worst.get(e.id) ?? 0, RATING_SEVERITY[e.rating]),
+      );
     });
+    // Hardest first: most "again"s, then worst rating, then final
+    // rating, then original order.
     return Array.from(first.entries())
-      .sort((a, b) => a[1] - b[1])
+      .sort(
+        ([a, ai], [b, bi]) =>
+          (fails.get(b) ?? 0) - (fails.get(a) ?? 0) ||
+          worst.get(b)! - worst.get(a)! ||
+          RATING_SEVERITY[final.get(b)!] - RATING_SEVERITY[final.get(a)!] ||
+          ai - bi,
+      )
       .map(([id]) => {
         const v = vocabById[id];
         if (!v) return null;

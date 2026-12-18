@@ -79,7 +79,12 @@ export function StorySummary() {
 
   const words: SummaryWord[] = useMemo(() => {
     if (!story) return [];
-    const surfaces = uniqueWordsInStory(story, dict);
+    // CEDICT stays in the segmenter dict so multi-char non-HSK words
+    // don't get split into HSK single chars, but only HSK (vocab-backed)
+    // words are shown in the summary.
+    const surfaces = uniqueWordsInStory(story, dict).filter((w) =>
+      vocabByHeadword.has(w),
+    );
     return deriveSummaryWords({
       surfaces,
       vocabByHeadword,
