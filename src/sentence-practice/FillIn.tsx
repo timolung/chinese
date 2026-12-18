@@ -2,15 +2,17 @@
 
 import { useState } from "react";
 import { useVocab } from "../data/useVocab.ts";
-import { HintButton } from "./HintButton.tsx";
+import { HintButton, nextHint, shortGloss, type HintLevel } from "./HintButton.tsx";
 import { segmentSentence } from "../sentences/segments.ts";
 import type { ExerciseProps } from "./exerciseProps.ts";
 import { useUnfamiliar } from "./useUnfamiliar.ts";
+import { Tap, useIsVocab } from "./Tap.tsx";
 
-export function FillIn({ item, sentence, result, onAnswer }: ExerciseProps) {
+export function FillIn({ item, sentence, result, onAnswer, onWordTap }: ExerciseProps) {
+  const isVocab = useIsVocab();
   const vocab = useVocab();
   const unfamiliar = useUnfamiliar();
-  const [hint, setHint] = useState(false);
+  const [hint, setHint] = useState<HintLevel>(0);
   const hintable = new Set(
     sentence.tok.filter((t) => t !== item.word && unfamiliar(t)),
   );
@@ -23,7 +25,7 @@ export function FillIn({ item, sentence, result, onAnswer }: ExerciseProps) {
   return (
     <div className="space-y-5">
       <div className="flex justify-end">
-        <HintButton on={hint} count={hintable.size} onToggle={() => setHint(!hint)} />
+        <HintButton level={hint} count={hintable.size} onCycle={() => setHint(nextHint(hint))} />
       </div>
       <p className="zh text-2xl leading-relaxed text-text">
         {segmentSentence(sentence).map((seg, i) =>
@@ -39,15 +41,28 @@ export function FillIn({ item, sentence, result, onAnswer }: ExerciseProps) {
                     : "border-[var(--warn)] text-[var(--warn)]")
               }
             >
-              {result ? item.word : "＿"}
+              {result ? (
+                <Tap word={item.word} onWordTap={onWordTap} isVocab={isVocab} underline={false} />
+              ) : (
+                "＿"
+              )}
             </span>
-          ) : hint && seg.kind === "token" && hintable.has(seg.text) ? (
-            <ruby key={i}>
+          ) : hint > 0 && seg.kind === "token" && hintable.has(seg.text) ? (
+            <Tap key={i} word={seg.text} onWordTap={onWordTap} isVocab={isVocab}>
+            <ruby>
               {seg.text}
               <rt className="font-display text-[0.45em] text-text-dim">
                 {unfamiliar(seg.text)!.pinyin}
+                {hint === 2 ? (
+                  <span className="block max-w-[10em] whitespace-normal font-sans leading-tight text-text-dim">
+                    {shortGloss(unfamiliar(seg.text)!)}
+                  </span>
+                ) : null}
               </rt>
             </ruby>
+            </Tap>
+          ) : seg.kind === "token" ? (
+            <Tap key={i} word={seg.text} onWordTap={onWordTap} isVocab={isVocab} />
           ) : (
             <span key={i}>{seg.text}</span>
           ),
@@ -65,8 +80,11 @@ export function FillIn({ item, sentence, result, onAnswer }: ExerciseProps) {
           return (
             <button
               key={c}
-              disabled={!!result}
-              onClick={() => onAnswer(c === item.word ? "correct" : "wrong", c)}
+              onClick={() =>
+                result
+                  ? onWordTap?.(c) // after answering, choices open their word card
+                  : onAnswer(c === item.word ? "correct" : "wrong", c)
+              }
               className={
                 "zh rounded-lg border px-3 py-3 text-xl transition-colors " +
                 {

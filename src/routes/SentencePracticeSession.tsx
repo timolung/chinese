@@ -80,6 +80,9 @@ export function SentencePracticeSession() {
   const result = isAnswered(session) ? session.results[session.index] : null;
   const Exercise = EXERCISE[item.type];
 
+  const onWordTap = (word: string) =>
+    setPopup({ text: word, vocab_id: ctx.vocabByHeadword.get(word)?.id ?? null });
+
   function onAnswer(grade: Grade, picked?: string) {
     recordMiss(item, grade);
     session.answer(
@@ -102,6 +105,7 @@ export function SentencePracticeSession() {
       onExit={() => {
         if (session.results.length === 0 || confirm("End this round?")) backToSetup();
       }}
+      onWordTap={onWordTap}
     >
       <Exercise
         key={session.index}
@@ -109,7 +113,14 @@ export function SentencePracticeSession() {
         sentence={sentence}
         result={result}
         onAnswer={onAnswer}
+        onWordTap={onWordTap}
       />
+      {popup ? (
+        <>
+          <div onClick={() => setPopup(null)} className="fixed inset-0 z-40 bg-black/40" />
+          <WordPopup token={popup} onClose={() => setPopup(null)} />
+        </>
+      ) : null}
     </ExerciseShell>
   );
 }

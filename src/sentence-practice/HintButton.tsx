@@ -1,28 +1,51 @@
-// Toggle that reveals pinyin over unfamiliar context words.
+// Three-step hint for unfamiliar context words:
+// 0 off → 1 pinyin (green outline, "Show eng") → 2 pinyin + English
+// (green fill, "Hide hint") → back to 0.
+
+import type { Vocab } from "../data/types.ts";
+
+export type HintLevel = 0 | 1 | 2;
+
+export const nextHint = (l: HintLevel): HintLevel => ((l + 1) % 3) as HintLevel;
+
+// Short English gloss for under-word display: the first definition with
+// parenthetical notes and anything after ";" dropped. Never truncated
+// mid-word; callers let it wrap.
+export function shortGloss(v: Vocab): string {
+  const first = v.english[0] ?? "";
+  const core = first
+    .replace(/\s*\([^)]*\)/g, "") // (notes)
+    .replace(/\s*\[[^\]]*\]/g, "") // [pin1 yin1] refs
+    .replace(/[\p{Script=Han}|]+/gu, "") // embedded hanzi refs
+    .split(/[;:]/)[0]
+    .replace(/[\s,]+$/, "")
+    .trim();
+  return core || first;
+}
+
+const STYLE: Record<HintLevel, string> = {
+  0: "border-border text-text-dim hover:text-accent",
+  1: "border-accent text-accent",
+  2: "border-accent-border bg-accent-bg text-accent-fg",
+};
 
 export function HintButton({
-  on,
+  level,
   count,
-  onToggle,
+  onCycle,
 }: {
-  on: boolean;
+  level: HintLevel;
   count: number;
-  onToggle: () => void;
+  onCycle: () => void;
 }) {
   if (count === 0) return null;
   return (
     <button
       type="button"
-      onClick={onToggle}
-      aria-pressed={on}
-      className={
-        "rounded-sm border px-2 py-0.5 text-xs transition-colors " +
-        (on
-          ? "border-accent-border bg-accent-bg text-accent-fg"
-          : "border-border text-text-dim hover:text-accent")
-      }
+      onClick={onCycle}
+      className={"rounded-sm border px-2 py-0.5 text-xs transition-colors " + STYLE[level]}
     >
-      {on ? "Hide hint" : `Hint (${count})`}
+      {level === 0 ? `Hint (${count})` : level === 1 ? "Show eng" : "Hide hint"}
     </button>
   );
 }

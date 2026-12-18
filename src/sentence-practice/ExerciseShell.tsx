@@ -4,6 +4,8 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { SentencePlayButton } from "../sentences/SentencePlayButton.tsx";
 import type { Sentence } from "../sentences/types.ts";
 import type { Result } from "./types.ts";
+import { segmentSentence } from "../sentences/segments.ts";
+import { Tap, useIsVocab } from "./Tap.tsx";
 
 const TITLE = {
   fill: "Fill in the blank",
@@ -21,6 +23,7 @@ export function ExerciseShell({
   result,
   onNext,
   onExit,
+  onWordTap,
   children,
 }: {
   position: number;
@@ -32,9 +35,11 @@ export function ExerciseShell({
   result: Result | null;
   onNext: () => void;
   onExit: () => void;
+  onWordTap?: (word: string) => void;
   children: ReactNode;
 }) {
   const revealRef = useRef<HTMLDivElement>(null);
+  const isVocab = useIsVocab();
   // Tall exercises (word order) can push the reveal under the fixed Next
   // bar; bring it into view once answered.
   // Each new exercise starts at the top (route doesn't change between items).
@@ -79,7 +84,15 @@ export function ExerciseShell({
           className="scroll-mb-32 space-y-1 rounded-lg border border-border bg-surface p-4"
         >
           <div className="flex items-start justify-between gap-3">
-            <p className="zh text-xl text-text">{sentence.zh}</p>
+            <p className="zh text-xl text-text">
+              {segmentSentence(sentence).map((seg, i) =>
+                seg.kind === "token" ? (
+                  <Tap key={i} word={seg.text} onWordTap={onWordTap} isVocab={isVocab} />
+                ) : (
+                  <span key={i}>{seg.text}</span>
+                ),
+              )}
+            </p>
             <SentencePlayButton
               key={sentence.id}
               sentence={sentence}

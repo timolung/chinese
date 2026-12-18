@@ -40,7 +40,9 @@ export function SentenceRow({
               onClick={() => onTokenTap(seg.text)}
               className={
                 "rounded-sm transition-colors hover:bg-surface-raised " +
-                (seg.text === target ? "text-accent underline underline-offset-4" : "")
+                (seg.text === target
+                  ? "text-accent underline underline-offset-4"
+                  : "underline decoration-text-dim/50 decoration-dotted underline-offset-[6px]")
               }
             >
               {seg.text}

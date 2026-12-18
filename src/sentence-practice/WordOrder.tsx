@@ -1,7 +1,7 @@
 // Build the sentence from shuffled tiles; decoy tiles must be left out.
 
 import { useState } from "react";
-import { HintButton } from "./HintButton.tsx";
+import { HintButton, nextHint, shortGloss, type HintLevel } from "./HintButton.tsx";
 import { useDragReorder } from "./useDragReorder.ts";
 import { isCorrectOrder } from "./grading.ts";
 import type { ExerciseProps } from "./exerciseProps.ts";
@@ -16,7 +16,7 @@ export function WordOrder({ item, sentence, result, onAnswer }: ExerciseProps) {
     setPlaced(placed.filter((_, p) => p !== pos)),
   );
   const unfamiliar = useUnfamiliar();
-  const [hint, setHint] = useState(false);
+  const [hint, setHint] = useState<HintLevel>(0);
   const hintCount = new Set(
     tiles.filter((t) => t.text !== item.word && unfamiliar(t.text)).map((t) => t.text),
   ).size;
@@ -24,11 +24,16 @@ export function WordOrder({ item, sentence, result, onAnswer }: ExerciseProps) {
   // reveals which tiles are real), only while Hint is on.
   const label = (i: number) => {
     const t = tiles[i];
-    const v = hint && t.text !== item.word ? unfamiliar(t.text) : null;
+    const v = hint > 0 && t.text !== item.word ? unfamiliar(t.text) : null;
     return v ? (
       <span className="flex flex-col items-center leading-tight">
         {t.text}
         <span className="font-display text-[0.5em] opacity-60">{v.pinyin}</span>
+        {hint === 2 ? (
+          <span className="max-w-[8em] whitespace-normal text-center font-sans text-[0.45em] leading-tight opacity-60">
+            {shortGloss(v)}
+          </span>
+        ) : null}
       </span>
     ) : (
       t.text
@@ -52,7 +57,7 @@ export function WordOrder({ item, sentence, result, onAnswer }: ExerciseProps) {
         ) : (
           <p className="text-sm text-text-muted">Use all the words.</p>
         )}
-        <HintButton on={hint} count={hintCount} onToggle={() => setHint(!hint)} />
+        <HintButton level={hint} count={hintCount} onCycle={() => setHint(nextHint(hint))} />
       </div>
       <div
         className={

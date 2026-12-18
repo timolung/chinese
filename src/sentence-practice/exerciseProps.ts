@@ -6,4 +6,6 @@ export type ExerciseProps = {
   sentence: Sentence;
   result: Result | null; // set once answered
   onAnswer: (grade: Grade, picked?: string) => void;
+  // Open the word card for a word in the sentence.
+  onWordTap?: (word: string) => void;
 };
