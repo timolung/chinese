@@ -7,7 +7,7 @@ import type { Vocab } from "../data/types.ts";
 import type { RatingEvent } from "./session.ts";
 import type { Rating } from "./sm2.ts";
 import type { CaptionToken } from "../video/types.ts";
-import { WordPopup } from "../video/WordPopup.tsx";
+import { WordPopup } from "../word-card/WordPopup.tsx";
 
 type Row = {
   id: string;

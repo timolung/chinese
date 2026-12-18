@@ -14,7 +14,7 @@ import { Navigate, useNavigate, useParams, Link } from "react-router-dom";
 import { updateProgress, useProgress } from "../data/useProgress.ts";
 import { useVocab } from "../data/useVocab.ts";
 import type { CaptionToken } from "../video/types.ts";
-import { WordPopup } from "../video/WordPopup.tsx";
+import { WordPopup } from "../word-card/WordPopup.tsx";
 import type { Story } from "../stories/types.ts";
 import { useStoriesRead } from "../stories/useStoriesRead.ts";
 import { ReadToggleButton } from "../stories/ReadToggleButton.tsx";

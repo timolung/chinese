@@ -220,6 +220,19 @@ export function Settings() {
         </a>
       </section>
 
+      <p className="text-xs text-text-dim">
+        Example sentences and audio from{" "}
+        <a
+          href="https://github.com/no7z/hsk-sentences-audio"
+          target="_blank"
+          rel="noreferrer"
+          className="underline"
+        >
+          no7z/hsk-sentences-audio
+        </a>{" "}
+        (CC-BY-SA 4.0).
+      </p>
+
       <div className="pt-2 text-xs text-text-dim">
         <Link to="/" className="text-text-muted underline">
           ← Home

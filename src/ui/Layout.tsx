@@ -11,8 +11,16 @@ type NavItem = {
 // Tap "Feed" → /feed. Press-and-hold "Feed" → submenu with "Saved".
 const navItems: NavItem[] = [
   { to: "/", label: "Home" },
-  { to: "/review", label: "Review" },
-  { to: "/library", label: "Library" },
+  {
+    to: "/review",
+    label: "Review",
+    children: [{ to: "/review/sentences", label: "Sentences" }],
+  },
+  {
+    to: "/library",
+    label: "Library",
+    children: [{ to: "/library/grammar", label: "Grammar" }],
+  },
   { to: "/feed", label: "Feed", children: [{ to: "/video", label: "Saved" }] },
   { to: "/stories", label: "Stories" },
   { to: "/settings", label: "Settings" },
@@ -28,7 +36,29 @@ export function Layout() {
   const pandaTimer = useRef<number | null>(null);
   const location = useLocation();
 
+  const headerRef = useRef<HTMLElement | null>(null);
+
   const closeMenu = () => setMenuOpen(false);
+
+  // Mobile menu: dismiss on any tap outside the header or any scroll.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onDown = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setMenuOpen(false);
+    };
+    const onScroll = () => setMenuOpen(false);
+    const onTouchMove = (e: TouchEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    window.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("scroll", onScroll, { capture: true });
+      window.removeEventListener("touchmove", onTouchMove);
+    };
+  }, [menuOpen]);
 
   const triggerHop = () => {
     if (pandaTimer.current !== null) window.clearTimeout(pandaTimer.current);
@@ -54,7 +84,7 @@ export function Layout() {
 
   return (
     <div className="mx-auto flex min-h-full max-w-3xl flex-col">
-      <header className="sticky top-0 z-40 flex h-[var(--header-h)] items-center justify-between gap-3 border-b border-border bg-bg/95 px-4 backdrop-blur">
+      <header ref={headerRef} className="sticky top-0 z-40 flex h-[var(--header-h)] items-center justify-between gap-3 border-b border-border bg-bg/95 px-4 backdrop-blur">
         <div className="flex items-center gap-2 font-display text-lg font-medium tracking-tight">
           <NavLink
             to="/"

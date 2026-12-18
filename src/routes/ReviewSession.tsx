@@ -15,10 +15,13 @@ import { applyPracticeRating, isPracticeMode } from "../review/practice.ts";
 import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
 import { ExamplePanel } from "../ui/ExamplePanel.tsx";
 import { CardActions } from "../ui/CardActions.tsx";
-import { PosBadge } from "../ui/PosBadge.tsx";
-import { SpeakButton } from "../speech/SpeakButton.tsx";
+import { WordHeader } from "../ui/WordHeader.tsx";
+import { WordGlosses } from "../ui/WordGlosses.tsx";
+import { vocabMeta } from "../ui/vocabMeta.ts";
 import { ReviewCard } from "../review/ReviewCard.tsx";
 import { SessionRecap } from "../review/SessionRecap.tsx";
+import { SentencesButton } from "../word-card/SentencesButton.tsx";
+import { WordStats } from "../ui/WordStats.tsx";
 
 export function ReviewSession() {
   const navigate = useNavigate();
@@ -112,28 +115,27 @@ export function ReviewSession() {
 
       {flipped ? (
         <div className="mt-4 space-y-4 pb-40">
-          <div className="flex items-center gap-2">
-            <CardActions id={currentId} />
-            <SpeakButton text={card.simplified} size="md" />
-          </div>
-          <div>
-            <div className="flex items-baseline gap-2">
-              <span className="font-display text-xl font-medium text-text">
-                {card.pinyin}
-              </span>
-              {card.pos ? <PosBadge pos={card.pos} /> : null}
-            </div>
-            <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-text-muted">
-              {card.english.map((e, i) => (
-                <li key={i}>{e}</li>
-              ))}
-            </ul>
-          </div>
+          <WordHeader
+            text={card.simplified}
+            pinyin={card.pinyin}
+            pos={card.pos}
+            meta={vocabMeta(card)}
+            size="lg"
+            showGlyph={false}
+          />
+          <WordGlosses english={card.english} size="lg" />
+          <CardActions id={currentId} />
           <BreakdownWithDrillDown
             word={card.simplified}
             breakdown={enriched?.breakdown ?? null}
           />
           <ExamplePanel wordId={currentId} />
+          <SentencesButton
+            key={currentId}
+            id={currentId}
+            word={card.simplified}
+          />
+          <WordStats id={currentId} />
         </div>
       ) : (
         <p className="mt-4 text-center text-sm text-text-dim">

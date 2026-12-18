@@ -1,0 +1,115 @@
+// Sentence practice session: thin orchestrator over sentence-practice/*.
+
+import { useEffect, useState } from "react";
+import { flushProgressNow } from "../data/useProgress.ts";
+import { Navigate, useNavigate } from "react-router-dom";
+import { limitFor, useSessionSize } from "../review/sessionSize.ts";
+import { WordPopup, type WordPopupToken } from "../word-card/WordPopup.tsx";
+import { requeueItem } from "../sentence-practice/buildItems.ts";
+import { buildDeck } from "../sentence-practice/deck.ts";
+import { ExerciseShell } from "../sentence-practice/ExerciseShell.tsx";
+import { FillIn } from "../sentence-practice/FillIn.tsx";
+import { Recap } from "../sentence-practice/Recap.tsx";
+import { Translate } from "../sentence-practice/Translate.tsx";
+import { WordOrder } from "../sentence-practice/WordOrder.tsx";
+import {
+  isAnswered,
+  isDone,
+  usePracticeSession,
+} from "../sentence-practice/store.ts";
+import { useBuildCtx } from "../sentence-practice/useBuildCtx.ts";
+import { recordMiss } from "../sentence-practice/recordMiss.ts";
+import type { Grade } from "../sentence-practice/types.ts";
+
+const EXERCISE = { fill: FillIn, order: WordOrder, translate: Translate };
+
+export function SentencePracticeSession() {
+  const navigate = useNavigate();
+  const session = usePracticeSession();
+  const ctx = useBuildCtx();
+  const { size } = useSessionSize();
+  const [popup, setPopup] = useState<WordPopupToken | null>(null);
+  const done = isDone(session);
+  // Push any miss-driven flashcard updates as soon as the round ends.
+  useEffect(() => {
+    if (done) void flushProgressNow();
+  }, [done]);
+
+  if (session.items.length === 0) return <Navigate to="/review/sentences" replace />;
+  if (!ctx) return <p className="text-sm text-text-dim">Loading sentences…</p>;
+
+  const backToSetup = () => {
+    void flushProgressNow();
+    session.reset();
+    navigate("/review/sentences");
+  };
+
+  if (done) {
+    return (
+      <>
+        <Recap
+          results={session.results}
+          startedAt={session.startedAt}
+          finishedAt={session.finishedAt}
+          corpus={ctx.corpus}
+          onWordTap={(word, wordId) => setPopup({ text: word, vocab_id: wordId })}
+          onNewRound={() => {
+            const items = buildDeck(ctx, session.deck!, limitFor(size));
+            if (items.length) session.start(session.deck!, items);
+            else backToSetup();
+          }}
+          onDone={backToSetup}
+        />
+        {popup ? (
+          <>
+            <div onClick={() => setPopup(null)} className="fixed inset-0 z-40 bg-black/40" />
+            <WordPopup token={popup} onClose={() => setPopup(null)} />
+          </>
+        ) : null}
+      </>
+    );
+  }
+
+  const item = session.items[session.index];
+  const sentence = ctx.corpus.byId.get(item.sentenceId);
+  if (!sentence) {
+    // Corpus changed under a running session; skip the item.
+    session.next();
+    return null;
+  }
+  const result = isAnswered(session) ? session.results[session.index] : null;
+  const Exercise = EXERCISE[item.type];
+
+  function onAnswer(grade: Grade, picked?: string) {
+    recordMiss(item, grade);
+    session.answer(
+      grade,
+      picked,
+      grade === "wrong" ? requeueItem(ctx!, item) : null,
+    );
+  }
+
+  return (
+    <ExerciseShell
+      position={session.index + 1}
+      total={session.items.length}
+      type={item.type}
+      retry={item.attempt === 2}
+      sentence={sentence}
+      srcRef={ctx.corpus.srcRef}
+      result={result}
+      onNext={session.next}
+      onExit={() => {
+        if (session.results.length === 0 || confirm("End this round?")) backToSetup();
+      }}
+    >
+      <Exercise
+        key={session.index}
+        item={item}
+        sentence={sentence}
+        result={result}
+        onAnswer={onAnswer}
+      />
+    </ExerciseShell>
+  );
+}

@@ -10,7 +10,7 @@ import { useProgress } from "../data/useProgress.ts";
 import { useVocab } from "../data/useVocab.ts";
 import type { Vocab } from "../data/types.ts";
 import type { CaptionToken } from "../video/types.ts";
-import { WordPopup } from "../video/WordPopup.tsx";
+import { WordPopup } from "../word-card/WordPopup.tsx";
 import type { Story } from "../stories/types.ts";
 import { useCedict } from "../stories/useCedict.ts";
 import { getMaxKeyLen } from "../stories/cedictStore.ts";

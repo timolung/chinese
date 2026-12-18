@@ -1,11 +1,11 @@
-// Home dashboard: progress stats + primary action (resume review if
-// anything is due, otherwise learn new).
+// Home dashboard: progress stats + primary actions (resume review if
+// anything is due, sentence practice, all flashcard modes).
 
 import { useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useVocab } from "../data/useVocab.ts";
 import { useProgress } from "../data/useProgress.ts";
-import { buildQueue, countDue, predictedAnchor } from "../review/queries.ts";
+import { buildQueue, countDue } from "../review/queries.ts";
 import { endOfLocalDay } from "../review/time.ts";
 import { useSession } from "../review/session.ts";
 
@@ -39,21 +39,11 @@ export function Home() {
     () => countDue(vocab, progress, endOfLocalDay()),
     [vocab, progress],
   );
-  const anchor = useMemo(
-    () => predictedAnchor(vocab, progress),
-    [vocab, progress],
-  );
 
   function startDue() {
     const queue = buildQueue(vocab, progress, { kind: "due" }, endOfLocalDay());
     if (queue.length === 0) return;
     start(queue, { kind: "due" });
-    navigate("/review/session");
-  }
-  function startLearnNew() {
-    const queue = buildQueue(vocab, progress, { kind: "new", limit: 10 });
-    if (queue.length === 0) return;
-    start(queue, { kind: "new", limit: 10 });
     navigate("/review/session");
   }
 
@@ -81,36 +71,29 @@ export function Home() {
             learned
           </div>
         </button>
-      ) : (
-        <button
-          onClick={startLearnNew}
-          disabled={anchor === null}
-          className="w-full rounded-lg border border-border bg-surface px-5 py-4 text-left text-text transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent-border hover:shadow-md active:translate-y-0 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:border-border disabled:hover:shadow-none"
-        >
-          <div className="font-display text-lg font-medium">
-            {anchor
-              ? `Learn 10 new · ${anchor.section ?? "mixed"}`
-              : "Nothing new — all learned"}
-          </div>
-          <div className="mt-1 text-xs text-text-muted">
-            {anchor
-              ? anchor.section
-                ? `HSK ${anchor.hskLevel} · ${anchor.sectionUnseen} unseen in section`
-                : `HSK ${anchor.hskLevel} · ${stats.unseen.toLocaleString()} total unseen`
-              : "Everything is learned"}
-          </div>
-        </button>
-      )}
+      ) : null}
+
+      <Link
+        to="/review/sentences"
+        className="group block w-full rounded-lg border border-border bg-surface px-5 py-4 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent-border hover:shadow-md active:translate-y-0 active:scale-[0.99]"
+      >
+        <div className="font-display text-lg font-medium transition-colors group-hover:text-accent">
+          Sentence practice
+        </div>
+        <div className="mt-1 text-xs text-text-muted">
+          Fill in the blank, word order, translate.
+        </div>
+      </Link>
 
       <Link
         to="/review"
         className="group block w-full rounded-lg border border-border bg-surface px-5 py-4 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent-border hover:shadow-md active:translate-y-0 active:scale-[0.99]"
       >
         <div className="font-display text-lg font-medium transition-colors group-hover:text-accent">
-          All review modes
+          All flashcard modes
         </div>
         <div className="mt-1 text-xs text-text-muted">
-          Starred, by section, practice learned, etc.
+          Learn new, starred, by section, practice learned, etc.
         </div>
       </Link>
 

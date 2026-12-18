@@ -35,7 +35,7 @@ export function SpeakButton({ text, size = "md", label }: Props) {
     streak.current = quickRepeat ? streak.current + 1 : 1;
     if (streak.current >= TAPS_TO_HINT && !hintAlreadyShown.current) {
       hintAlreadyShown.current = true;
-      emitSpeechToast("No sound? Flip silent switch or turn up the volume.");
+      emitSpeechToast("Can't hear it? Turn up the volume.");
     }
     speak(text, {
       onStart: () => setPlaying(true),
@@ -63,7 +63,7 @@ export function SpeakButton({ text, size = "md", label }: Props) {
   );
 }
 
-function SpeakerIcon() {
+export function SpeakerIcon() {
   return (
     <svg
       viewBox="0 0 24 24"

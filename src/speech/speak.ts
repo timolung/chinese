@@ -1,8 +1,8 @@
 // Mandarin TTS via window.speechSynthesis. Universally available and
-// uses the OS voice (Siri on iOS, Google TTS on Android). On iOS the
-// silent/ringer switch mutes this — there is no programmatic signal
-// that distinguishes muted from unmuted, so SpeakButton surfaces a
-// retry hint instead.
+// uses the OS voice (Siri on iOS, Google TTS on Android). The iOS
+// silent switch is bypassed via silentSwitchUnlock.ts.
+
+import { unlockSilentSwitch } from "./silentSwitchUnlock.ts";
 
 export type SpeakOpts = {
   onStart?: () => void;
@@ -31,6 +31,7 @@ if (typeof window !== "undefined" && "speechSynthesis" in window) {
 export function speak(text: string, opts?: SpeakOpts): void {
   if (typeof window === "undefined") return;
   if (!("speechSynthesis" in window)) return;
+  unlockSilentSwitch();
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "zh-CN";

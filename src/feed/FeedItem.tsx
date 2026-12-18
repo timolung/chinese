@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { YouTubePlayer, type PlayerApi } from "../video/YouTubePlayer.tsx";
 import { CurrentCueStrip } from "../video/CurrentCueStrip.tsx";
-import { WordPopup } from "../video/WordPopup.tsx";
+import { WordPopup } from "../word-card/WordPopup.tsx";
 import { useCaptions } from "../video/useCaptions.ts";
 import type { CaptionToken } from "../video/types.ts";
 import { useSpeedPref } from "../video/useSpeedPref.ts";

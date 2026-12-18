@@ -8,6 +8,7 @@ import { useVocab } from "../data/useVocab.ts";
 import { updateProgress, useProgress } from "../data/useProgress.ts";
 import { matchesQuery, scoreQuery } from "../library/search.ts";
 import { SearchInput } from "../library/SearchInput.tsx";
+import { LibraryTabs } from "../ui/LibraryTabs.tsx";
 import { markLearned, resetToNew, toggleStarred } from "../review/sm2.ts";
 import { Chip } from "../ui/Chip.tsx";
 import sectionsJson from "../../data/sections.json";
@@ -200,6 +201,7 @@ export function Library() {
 
   return (
     <div className="space-y-5">
+      <LibraryTabs />
       <div>
         <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
           Library

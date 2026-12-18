@@ -1,0 +1,136 @@
+// Pick a word deck and exercise type, then start a sentence session.
+
+import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import sectionsJson from "../../data/sections.json";
+import type { ReviewMode } from "../review/queries.ts";
+import { limitFor, useSessionSize } from "../review/sessionSize.ts";
+import { SessionSizePicker } from "../review/SessionSizePicker.tsx";
+import { buildDeck, deckWordIds } from "./deck.ts";
+import { usePracticeSession } from "./store.ts";
+import { useBuildCtx } from "./useBuildCtx.ts";
+import type { TypeChoice } from "./types.ts";
+
+const sections = (sectionsJson as { sections: string[] }).sections;
+
+type DeckKey = "due" | "learning" | "learned" | "starred" | `section:${string}`;
+
+function modeFor(key: DeckKey): ReviewMode {
+  if (key.startsWith("section:"))
+    return { kind: "section", section: key.slice(8) };
+  if (key === "starred") return { kind: "starred-all" };
+  return { kind: key as "due" | "learning" | "learned" };
+}
+
+const TYPES: Array<{ key: TypeChoice; label: string; hint: string }> = [
+  { key: "mix", label: "Mix", hint: "by how well you know each word" },
+  { key: "fill", label: "Fill-in", hint: "pick the missing word" },
+  { key: "order", label: "Word order", hint: "build the sentence, skip decoys" },
+  { key: "translate", label: "Translate", hint: "type the Chinese" },
+];
+
+const pill = (on: boolean) =>
+  "rounded-full border px-3 py-1 text-sm transition-colors " +
+  (on
+    ? "border-accent-border bg-accent-bg text-accent-fg"
+    : "border-border text-text-muted hover:text-accent");
+
+export function PracticeSetup() {
+  const navigate = useNavigate();
+  const ctx = useBuildCtx();
+  const { size } = useSessionSize();
+  const start = usePracticeSession((s) => s.start);
+  const [deckKey, setDeckKey] = useState<DeckKey>("learning");
+  const [type, setType] = useState<TypeChoice>("mix");
+
+  const available = useMemo(
+    () => (ctx ? deckWordIds(ctx, modeFor(deckKey)).length : 0),
+    [ctx, deckKey],
+  );
+
+  function go() {
+    if (!ctx) return;
+    const deck = { mode: modeFor(deckKey), type };
+    const items = buildDeck(ctx, deck, limitFor(size));
+    if (items.length === 0) return;
+    start(deck, items);
+    navigate("/review/sentences/session");
+  }
+
+  const decks: Array<[DeckKey, string]> = [
+    ["learning", "Learning"],
+    ["due", "Due"],
+    ["learned", "Learned"],
+    ["starred", "Starred"],
+  ];
+
+  return (
+    <div className="space-y-6">
+      <section className="space-y-2">
+        <h2 className="text-sm font-medium uppercase tracking-wide text-text-dim">
+          Words
+        </h2>
+        <div className="flex flex-wrap gap-2">
+          {decks.map(([k, label]) => (
+            <button key={k} className={pill(deckKey === k)} onClick={() => setDeckKey(k)}>
+              {label}
+            </button>
+          ))}
+          <select
+            value={deckKey.startsWith("section:") ? deckKey : ""}
+            onChange={(e) => e.target.value && setDeckKey(e.target.value as DeckKey)}
+            className={pill(deckKey.startsWith("section:")) + " bg-transparent"}
+          >
+            <option value="">Section…</option>
+            {sections.map((s) => (
+              <option key={s} value={`section:${s}`}>
+                {s}
+              </option>
+            ))}
+          </select>
+        </div>
+        <p className="text-xs text-text-dim">
+          {ctx ? `${available} words with sentences` : "Loading sentences…"}
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-sm font-medium uppercase tracking-wide text-text-dim">
+          Exercise
+        </h2>
+        <div className="grid grid-cols-2 gap-2">
+          {TYPES.map((t) => (
+            <button
+              key={t.key}
+              onClick={() => setType(t.key)}
+              className={
+                "rounded-lg border px-3 py-2 text-left transition-colors " +
+                (type === t.key
+                  ? "border-accent-border bg-accent-bg"
+                  : "border-border bg-surface hover:border-accent-border")
+              }
+            >
+              <div className="text-sm font-medium text-text">{t.label}</div>
+              <div className="text-xs text-text-dim">{t.hint}</div>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-sm font-medium uppercase tracking-wide text-text-dim">
+          Session size
+        </h2>
+        <SessionSizePicker />
+      </section>
+
+      <button
+        onClick={go}
+        disabled={!ctx || available === 0}
+        className="w-full rounded-md border border-accent-border bg-accent-bg px-4 py-3 text-sm font-medium text-accent-fg transition disabled:opacity-40"
+      >
+        {ctx && available === 0 ? "No words with sentences in this deck" : "Start"}
+      </button>
+    </div>
+  );
+}
