@@ -10,6 +10,7 @@ type NavItem = {
 
 // Tap "Feed" → /feed. Press-and-hold "Feed" → submenu with "Saved".
 const navItems: NavItem[] = [
+  { to: "/", label: "Home" },
   { to: "/review", label: "Review" },
   { to: "/library", label: "Library" },
   { to: "/feed", label: "Feed", children: [{ to: "/video", label: "Saved" }] },
@@ -18,24 +19,76 @@ const navItems: NavItem[] = [
 ];
 
 const HOLD_MS = 450;
+const PANDA_HOP_MS = 500;
 
 export function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [pandaBoing, setPandaBoing] = useState(false);
+  const [pandaNonce, setPandaNonce] = useState(0);
+  const pandaTimer = useRef<number | null>(null);
   const location = useLocation();
 
   const closeMenu = () => setMenuOpen(false);
 
+  const triggerHop = () => {
+    if (pandaTimer.current !== null) window.clearTimeout(pandaTimer.current);
+    setPandaBoing(true);
+    setPandaNonce((n) => n + 1);
+    pandaTimer.current = window.setTimeout(() => {
+      setPandaBoing(false);
+      pandaTimer.current = null;
+    }, PANDA_HOP_MS);
+  };
+
+  const pokePanda = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    triggerHop();
+  };
+
+  useEffect(
+    () => () => {
+      if (pandaTimer.current !== null) window.clearTimeout(pandaTimer.current);
+    },
+    [],
+  );
+
   return (
     <div className="mx-auto flex min-h-full max-w-3xl flex-col">
       <header className="sticky top-0 z-40 flex h-[var(--header-h)] items-center justify-between gap-3 border-b border-border bg-bg/95 px-4 backdrop-blur">
-        <NavLink
-          to="/"
-          onClick={closeMenu}
-          className="flex items-center gap-2 font-display text-lg font-medium tracking-tight text-text transition-colors duration-200 hover:text-accent"
-        >
-          <img src="./panda.svg" alt="" className="h-6 w-6" />
-          HSK
-        </NavLink>
+        <div className="flex items-center gap-2 font-display text-lg font-medium tracking-tight">
+          <button
+            type="button"
+            onClick={pokePanda}
+            aria-label="Poke the panda"
+            className="-m-1 inline-flex items-center justify-center rounded-full p-1 focus:outline-none focus-visible:outline-none"
+          >
+            <img
+              key={pandaNonce}
+              src="./panda.svg"
+              alt=""
+              className={
+                "h-6 w-6 " +
+                (pandaBoing
+                  ? "[animation:panda-roll_0.5s_cubic-bezier(0.22,1,0.36,1)]"
+                  : "")
+              }
+            />
+          </button>
+          <NavLink
+            to="/"
+            onClick={() => {
+              closeMenu();
+              triggerHop();
+            }}
+            className={
+              "transition-colors duration-500 " +
+              (pandaBoing ? "text-accent" : "text-text hover:text-accent")
+            }
+          >
+            HSK
+          </NavLink>
+        </div>
 
         {/* Desktop nav */}
         <div className="hidden items-center gap-3 md:flex">

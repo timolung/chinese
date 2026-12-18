@@ -300,6 +300,10 @@ for (const v of vocab) {
   }
 
   // Write back fields (overwrite the derived ones; leave section/etc alone).
+  // Strip CEDICT classifier markers (CL:個|个[ge4]) that leak through
+  // when parseGloss doesn't recognize them (e.g. CEDICT backfill path,
+  // or TSV-fallback for words not in the TSV).
+  parsed.english = parsed.english.filter((g) => !/^CL:/.test(g));
   v.english = parsed.english.length ? parsed.english : v.english;
   if (pos) {
     v.pos = pos;

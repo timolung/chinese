@@ -5,6 +5,8 @@ import { create } from "zustand";
 import type { Rating } from "./sm2.ts";
 import type { ReviewMode } from "./queries.ts";
 
+export type RatingEvent = { id: string; rating: Rating };
+
 export type SessionState = {
   mode: ReviewMode | null;
   queue: string[]; // vocab ids
@@ -15,6 +17,9 @@ export type SessionState = {
   startedAt: number;
   // Cards re-queued by "again" go to the end of the current session.
   relapses: Set<string>;
+  // Every rating event, in order. A card with an "again" appears
+  // multiple times; the last entry per id is its final outcome.
+  log: RatingEvent[];
 };
 
 type Actions = {
@@ -35,6 +40,7 @@ export const useSession = create<SessionState & Actions>((set, get) => ({
   correct: 0,
   startedAt: 0,
   relapses: new Set(),
+  log: [],
 
   start(queue, mode) {
     set({
@@ -46,6 +52,7 @@ export const useSession = create<SessionState & Actions>((set, get) => ({
       correct: 0,
       startedAt: Date.now(),
       relapses: new Set(),
+      log: [],
     });
   },
 
@@ -54,7 +61,7 @@ export const useSession = create<SessionState & Actions>((set, get) => ({
   },
 
   recordRating(rating) {
-    const { reviewed, correct, queue, index, relapses } = get();
+    const { reviewed, correct, queue, index, relapses, log } = get();
     const id = queue[index];
     const nextRelapses = new Set(relapses);
     if (rating === "again") nextRelapses.add(id);
@@ -62,6 +69,7 @@ export const useSession = create<SessionState & Actions>((set, get) => ({
       reviewed: reviewed + 1,
       correct: correct + (rating !== "again" ? 1 : 0),
       relapses: nextRelapses,
+      log: [...log, { id, rating }],
     });
   },
 
@@ -100,6 +108,7 @@ export const useSession = create<SessionState & Actions>((set, get) => ({
       correct: 0,
       startedAt: 0,
       relapses: new Set(),
+      log: [],
     });
   },
 }));

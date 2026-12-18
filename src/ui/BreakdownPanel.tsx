@@ -21,7 +21,7 @@ export function BreakdownPanel({ breakdown, renderDrillDown }: Props) {
   return (
     <div className="rounded-md border border-border bg-surface-raised p-4">
       <div className="mb-2 flex items-center gap-2 text-xs uppercase tracking-wide text-text-dim">
-        <span>{kindLabel(breakdown.kind)}</span>
+        <span>breakdown</span>
       </div>
       {breakdown.components && breakdown.components.length > 0 ? (
         <ul className="space-y-1.5">
@@ -61,19 +61,6 @@ export function BreakdownPanel({ breakdown, renderDrillDown }: Props) {
       ) : null}
     </div>
   );
-}
-
-function kindLabel(k: Breakdown["kind"]): string {
-  switch (k) {
-    case "picto":
-      return "pictograph / ideograph";
-    case "compound-meaning":
-      return "meaning + meaning";
-    case "compound-sound":
-      return "meaning + sound";
-    case "uncertain":
-      return "uncertain etymology";
-  }
 }
 
 function matchClass(m: "exact" | "approx" | "lost"): string {

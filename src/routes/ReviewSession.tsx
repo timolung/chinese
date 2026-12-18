@@ -18,6 +18,7 @@ import { CardActions } from "../ui/CardActions.tsx";
 import { PosBadge } from "../ui/PosBadge.tsx";
 import { SpeakButton } from "../speech/SpeakButton.tsx";
 import { ReviewCard } from "../review/ReviewCard.tsx";
+import { SessionRecap } from "../review/SessionRecap.tsx";
 
 export function ReviewSession() {
   const navigate = useNavigate();
@@ -110,12 +111,11 @@ export function ReviewSession() {
       />
 
       {flipped ? (
-        <div className="mt-4 space-y-4">
+        <div className="mt-4 space-y-4 pb-40">
           <div className="flex items-center gap-2">
             <CardActions id={currentId} />
             <SpeakButton text={card.simplified} size="md" />
           </div>
-          <RatingRow onRate={rate} />
           <div>
             <div className="flex items-baseline gap-2">
               <span className="font-display text-xl font-medium text-text">
@@ -140,6 +140,17 @@ export function ReviewSession() {
           Tap the card to reveal.
         </p>
       )}
+
+      {flipped ? (
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-bg/95 backdrop-blur">
+          <div
+            className="mx-auto max-w-3xl px-4 pt-6 pb-6"
+            style={{ paddingBottom: "calc(1.5rem + env(safe-area-inset-bottom))" }}
+          >
+            <RatingRow onRate={rate} />
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -194,8 +205,13 @@ function RatingRow({ onRate }: { onRate: (r: Rating) => void }) {
 
 function SessionSummary() {
   const navigate = useNavigate();
-  const { reviewed, correct, mode, startedAt } = useSession();
+  const { reviewed, correct, mode, startedAt, log } = useSession();
   const reset = useSession((s) => s.reset);
+  const vocab = useVocab();
+  const vocabById = useMemo(
+    () => Object.fromEntries(vocab.map((v) => [v.id, v])),
+    [vocab],
+  );
   const seconds = Math.round((Date.now() - startedAt) / 1000);
   const accuracy = reviewed > 0 ? Math.round((correct / reviewed) * 100) : 0;
   return (
@@ -228,6 +244,7 @@ function SessionSummary() {
           Home
         </button>
       </div>
+      <SessionRecap log={log} vocabById={vocabById} />
       <p className="text-xs text-text-dim">Mode: {mode?.kind ?? "—"}</p>
     </div>
   );

@@ -408,7 +408,6 @@
     "english": [
       "disease",
       "illness",
-      "CL:場|场[chang2]",
       "to fall ill",
       "defect"
     ],
@@ -527,8 +526,7 @@
     "pinyin": "chá",
     "english": [
       "tea",
-      "tea plant",
-      "CL:杯[bei1],壺|壶[hu2]"
+      "tea plant"
     ],
     "hsk_level": 1,
     "section": "drinks",
@@ -651,8 +649,7 @@
     "english": [
       "station",
       "rail station",
-      "bus stop",
-      "CL:處|处[chu4],個|个[ge4]"
+      "bus stop"
     ],
     "hsk_level": 1,
     "section": "places",
@@ -991,8 +988,10 @@
     "simplified": "等",
     "pinyin": "děng",
     "english": [
-      "and so on",
-      "etc"
+      "to wait; to wait for",
+      "and so on; etc.",
+      "class; rank; grade",
+      "equal to; same as"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -1049,8 +1048,7 @@
     "simplified": "地图",
     "pinyin": "dìtú",
     "english": [
-      "map",
-      "CL:張|张[zhang1],本[ben3]"
+      "map"
     ],
     "hsk_level": 1,
     "section": "travel",
@@ -2547,8 +2545,7 @@
     "english": [
       "meet",
       "see",
-      "to meet; to see each other",
-      "CL:次[ci4]"
+      "to meet; to see each other"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -2930,8 +2927,7 @@
     "simplified": "课文",
     "pinyin": "kè wén",
     "english": [
-      "text",
-      "CL:篇[pian1]"
+      "text"
     ],
     "hsk_level": 1,
     "section": "school",
@@ -4802,8 +4798,7 @@
     "simplified": "生日",
     "pinyin": "shēngrì",
     "english": [
-      "birthday",
-      "CL:個|个[ge4]"
+      "birthday"
     ],
     "hsk_level": 1,
     "section": "time",
@@ -4987,8 +4982,7 @@
     "simplified": "书店",
     "pinyin": "shūdiàn",
     "english": [
-      "bookstore",
-      "CL:家[jia1]"
+      "bookstore"
     ],
     "hsk_level": 1,
     "section": "shopping",
@@ -5325,8 +5319,7 @@
     "simplified": "图书馆",
     "pinyin": "túshūguǎn",
     "english": [
-      "library",
-      "CL:家[jia1],個|个[ge4]"
+      "library"
     ],
     "hsk_level": 1,
     "section": "places",
@@ -5994,8 +5987,7 @@
     "simplified": "新年",
     "pinyin": "xīn nián",
     "english": [
-      "New Year",
-      "CL:個|个[ge4]"
+      "New Year"
     ],
     "hsk_level": 1,
     "section": "time",
@@ -6013,7 +6005,6 @@
     "english": [
       "Sunday",
       "week",
-      "CL:個|个[ge4]",
       "day of the week"
     ],
     "hsk_level": 1,
@@ -6552,8 +6543,7 @@
     "simplified": "雨",
     "pinyin": "yǔ",
     "english": [
-      "rain",
-      "CL:陣|阵[zhen4],場|场[chang2]"
+      "rain"
     ],
     "hsk_level": 1,
     "section": "weather",
@@ -6593,8 +6583,7 @@
     "english": [
       "moon",
       "month",
-      "monthly",
-      "CL:個|个[ge4],輪|轮[lun2]"
+      "monthly"
     ],
     "hsk_level": 1,
     "section": "time",
@@ -7003,8 +6992,7 @@
     "pinyin": "zhōng wǔ",
     "english": [
       "noon",
-      "midday",
-      "CL:個|个[ge4]"
+      "midday"
     ],
     "hsk_level": 1,
     "section": "time",
@@ -8316,7 +8304,6 @@
     "english": [
       "export",
       "an exit",
-      "CL:個|个[ge4]",
       "to speak",
       "to export"
     ],
@@ -9024,8 +9011,10 @@
     "simplified": "等",
     "pinyin": "děng",
     "english": [
-      "and so on",
-      "etc"
+      "to wait; to wait for",
+      "and so on; etc.",
+      "class; rank; grade",
+      "equal to; same as"
     ],
     "hsk_level": 2,
     "section": "function-words",
@@ -9364,8 +9353,7 @@
     "english": [
       "squadron",
       "team",
-      "group",
-      "CL:個|个[ge4]"
+      "group"
     ],
     "hsk_level": 2,
     "section": "classifiers",
@@ -9552,8 +9540,7 @@
     "simplified": "饭馆",
     "pinyin": "fàn guǎn",
     "english": [
-      "restaurant",
-      "CL:家[jia1]"
+      "restaurant"
     ],
     "hsk_level": 2,
     "section": "places",
@@ -10021,8 +10008,7 @@
     "pinyin": "gōng gòng qì chē",
     "english": [
       "bus",
-      "班[ban1]",
-      "CL:輛|辆[liang4],班[ban1]"
+      "班[ban1]"
     ],
     "hsk_level": 2,
     "section": "transport",
@@ -10141,8 +10127,7 @@
     "simplified": "狗",
     "pinyin": "gǒu",
     "english": [
-      "dog",
-      "CL:隻|只[zhi1],條|条[tiao2]"
+      "dog"
     ],
     "hsk_level": 2,
     "section": "animals",
@@ -10647,8 +10632,7 @@
     "simplified": "护照",
     "pinyin": "hùzhào",
     "english": [
-      "passport",
-      "CL:本[ben3],個|个[ge4]"
+      "passport"
     ],
     "hsk_level": 2,
     "section": "travel",
@@ -11777,8 +11761,7 @@
     "simplified": "句子",
     "pinyin": "jùzi",
     "english": [
-      "sentence",
-      "CL:個|个[ge4]"
+      "sentence"
     ],
     "hsk_level": 2,
     "section": "communication",
@@ -12220,8 +12203,7 @@
     "simplified": "篮球",
     "pinyin": "lánqiú",
     "english": [
-      "basketball",
-      "CL:個|个[ge4],隻|只[zhi1]"
+      "basketball"
     ],
     "hsk_level": 2,
     "section": "sports",
@@ -13223,8 +13205,7 @@
     "simplified": "排球",
     "pinyin": "páiqiú",
     "english": [
-      "volleyball",
-      "CL:個|个[ge4]"
+      "volleyball"
     ],
     "hsk_level": 2,
     "section": "sports",
@@ -13423,8 +13404,7 @@
     "simplified": "瓶子",
     "pinyin": "píng zi",
     "english": [
-      "bottle",
-      "CL:個|个[ge4]"
+      "bottle"
     ],
     "hsk_level": 2,
     "section": "home",
@@ -13737,8 +13717,7 @@
     "simplified": "秋天",
     "pinyin": "qiū tiān",
     "english": [
-      "autumn",
-      "CL:個|个[ge4]"
+      "autumn"
     ],
     "hsk_level": 2,
     "section": "time",
@@ -14485,8 +14464,7 @@
     "simplified": "手表",
     "pinyin": "shǒubiǎo",
     "english": [
-      "wristwatch",
-      "CL:塊|块[kuai4],隻|只[zhi1],個|个[ge4]"
+      "wristwatch"
     ],
     "hsk_level": 2,
     "section": "home",
@@ -15770,8 +15748,7 @@
       "habit",
       "custom",
       "usual practice",
-      "to be used to",
-      "CL:個|个[ge4]"
+      "to be used to"
     ],
     "hsk_level": 2,
     "section": "adjectives-quality",
@@ -15852,8 +15829,7 @@
     "simplified": "夏天",
     "pinyin": "xià tiān",
     "english": [
-      "summer",
-      "CL:個|个[ge4]"
+      "summer"
     ],
     "hsk_level": 2,
     "section": "time",
@@ -17002,8 +16978,7 @@
     "simplified": "音乐",
     "pinyin": "yīnyuè",
     "english": [
-      "music",
-      "CL:張|张[zhang1],曲[qu3],段[duan4]"
+      "music"
     ],
     "hsk_level": 2,
     "section": "entertainment",
@@ -18347,8 +18322,7 @@
     "english": [
       "composition",
       "to write an essay",
-      "composition (student essay)",
-      "CL:篇[pian1]"
+      "composition (student essay)"
     ],
     "hsk_level": 2,
     "section": "school",
@@ -18408,8 +18382,7 @@
     "simplified": "座位",
     "pinyin": "zuò wèi",
     "english": [
-      "seat",
-      "CL:個|个[ge4]"
+      "seat"
     ],
     "hsk_level": 2,
     "section": "places",
@@ -19678,8 +19651,7 @@
     "pinyin": "chèn shān",
     "english": [
       "shirt",
-      "blouse",
-      "CL:件[jian4]"
+      "blouse"
     ],
     "hsk_level": 3,
     "section": "clothing",
@@ -19695,8 +19667,7 @@
     "simplified": "衬衣",
     "pinyin": "chèn yī",
     "english": [
-      "shirt",
-      "CL:件[jian4]"
+      "shirt"
     ],
     "hsk_level": 3,
     "section": "clothing",
@@ -20972,8 +20943,7 @@
     "english": [
       "invention",
       "to invent",
-      "an invention",
-      "CL:個|个[ge4]"
+      "an invention"
     ],
     "hsk_level": 3,
     "section": "work",
@@ -21619,7 +21589,6 @@
       "catch cold",
       "to catch cold",
       "(common) cold",
-      "CL:場|场[chang2],次[ci4]",
       "(coll.) to be interested in (often used in the negative)"
     ],
     "hsk_level": 3,
@@ -23787,8 +23756,7 @@
     "simplified": "金牌",
     "pinyin": "jīnpái",
     "english": [
-      "gold medal",
-      "CL:枚[mei2]"
+      "gold medal"
     ],
     "hsk_level": 3,
     "section": "sports",
@@ -24811,7 +24779,6 @@
     "pinyin": "lǐlùn",
     "english": [
       "theory",
-      "CL:個|个[ge4]",
       "to argue",
       "to take notice of"
     ],
@@ -28178,8 +28145,7 @@
     "simplified": "收音机",
     "pinyin": "shoū yīn jī",
     "english": [
-      "radio",
-      "CL:臺|台[tai2]"
+      "radio"
     ],
     "hsk_level": 3,
     "section": "technology",
@@ -28210,8 +28176,7 @@
     "simplified": "手指",
     "pinyin": "shǒuzhǐ",
     "english": [
-      "finger",
-      "CL:個|个[ge4],隻|只[zhi1]"
+      "finger"
     ],
     "hsk_level": 3,
     "section": "body",
@@ -28276,8 +28241,7 @@
     "simplified": "书架",
     "pinyin": "shū jià",
     "english": [
-      "bookshelf",
-      "CL:個|个[ge4]"
+      "bookshelf"
     ],
     "hsk_level": 3,
     "section": "home",
@@ -29565,8 +29529,7 @@
     "pinyin": "wūzi5",
     "english": [
       "room",
-      "house",
-      "CL:間|间[jian1]"
+      "house"
     ],
     "hsk_level": 3,
     "section": "home",
@@ -30395,8 +30358,7 @@
     "english": [
       "training",
       "to train",
-      "to drill",
-      "CL:個|个[ge4]"
+      "to drill"
     ],
     "hsk_level": 3,
     "section": "actions-common",
@@ -33192,8 +33154,7 @@
       "argue",
       "debate",
       "argument",
-      "to argue over",
-      "CL:場|场[chang3],次[ci4]"
+      "to argue over"
     ],
     "hsk_level": 4,
     "pos": "n",
@@ -33259,7 +33220,6 @@
     "pinyin": "bīng",
     "english": [
       "ice",
-      "CL:塊|块[kuai4]",
       "to chill sth",
       "(of an object or substance) to feel cold",
       "(of a person) cold"
@@ -34081,7 +34041,6 @@
     "english": [
       "export",
       "an exit",
-      "CL:個|个[ge4]",
       "to speak",
       "to export"
     ],
@@ -36317,7 +36276,6 @@
       "root",
       "basis",
       "classifier for long slender objects, e.g. cigarettes, guitar strings",
-      "CL:條|条[tiao2]",
       "radical (chemistry)"
     ],
     "hsk_level": 4,
@@ -37105,8 +37063,7 @@
     "simplified": "黄瓜",
     "pinyin": "huáng guā",
     "english": [
-      "cucumber",
-      "CL:條|条[tiao2]"
+      "cucumber"
     ],
     "hsk_level": 4,
     "pos": "n",
@@ -37587,8 +37544,7 @@
     "english": [
       "season",
       "time",
-      "period",
-      "CL:個|个[ge4]"
+      "period"
     ],
     "hsk_level": 4,
     "pos": "n",
@@ -38004,8 +37960,7 @@
       "lesson",
       "moral",
       "to provide guidance; to lecture sb; to upbraid",
-      "a talking-to; a bitter lesson",
-      "CL:番[fan1],頓|顿[dun4]"
+      "a talking-to; a bitter lesson"
     ],
     "hsk_level": 4,
     "pos": "v",
@@ -39368,8 +39323,7 @@
     "pinyin": "lún zi",
     "english": [
       "wheel",
-      "(derog.) Falun Gong practitioner",
-      "CL:個|个[ge4]"
+      "(derog.) Falun Gong practitioner"
     ],
     "hsk_level": 4,
     "pos": "n",
@@ -39870,8 +39824,7 @@
       "head",
       "skull",
       "brains",
-      "mental capability",
-      "CL:顆|颗[ke1],個|个[ge4]"
+      "mental capability"
     ],
     "hsk_level": 4,
     "pos": "n",
@@ -40942,8 +40895,7 @@
     "simplified": "闪电",
     "pinyin": "shǎn diàn",
     "english": [
-      "lightning",
-      "CL:道[dao4]"
+      "lightning"
     ],
     "hsk_level": 4,
     "pos": "v",
@@ -41504,8 +41456,7 @@
     "english": [
       "operation",
       "(surgical) operation",
-      "surgery",
-      "CL:個|个[ge4]"
+      "surgery"
     ],
     "hsk_level": 4,
     "pos": "n",
@@ -41726,8 +41677,7 @@
     "pinyin": "shuā zi",
     "english": [
       "brush",
-      "scrub",
-      "CL:把[ba3]"
+      "scrub"
     ],
     "hsk_level": 4,
     "pos": "n",
@@ -42718,7 +42668,6 @@
     "pinyin": "wéixiào",
     "english": [
       "smile",
-      "CL:個|个[ge4],絲|丝[si1]",
       "to smile"
     ],
     "hsk_level": 4,
@@ -42740,8 +42689,7 @@
     "pinyin": "wéi jīn",
     "english": [
       "scarf",
-      "shawl",
-      "CL:條|条[tiao2]"
+      "shawl"
     ],
     "hsk_level": 4,
     "pos": "n",
@@ -43790,7 +43738,6 @@
     "english": [
       "brothers",
       "younger brother",
-      "CL:個|个[ge4]",
       "I, me (humble term used by men in public speech)",
       "brotherly"
     ],
@@ -43954,8 +43901,7 @@
     "simplified": "牙刷",
     "pinyin": "yá shuā",
     "english": [
-      "toothbrush",
-      "CL:把[ba3]"
+      "toothbrush"
     ],
     "hsk_level": 4,
     "pos": "v",
@@ -44120,8 +44066,7 @@
     "simplified": "盐",
     "pinyin": "yán",
     "english": [
-      "salt",
-      "CL:粒[li4]"
+      "salt"
     ],
     "hsk_level": 4,
     "pos": "n",
@@ -44747,8 +44692,7 @@
     "simplified": "邮局",
     "pinyin": "yóujú",
     "english": [
-      "post office",
-      "CL:家[jia1],個|个[ge4]"
+      "post office"
     ],
     "hsk_level": 4,
     "pos": "n",
@@ -44864,8 +44808,7 @@
     "pinyin": "yù mǐ",
     "english": [
       "corn",
-      "maize",
-      "CL:粒[li4]"
+      "maize"
     ],
     "hsk_level": 4,
     "pos": "n",
@@ -45247,8 +45190,7 @@
     "english": [
       "war",
       "warfare",
-      "war; conflict",
-      "CL:場|场[chang2],次[ci4]"
+      "war; conflict"
     ],
     "hsk_level": 4,
     "pos": "n",
@@ -46431,8 +46373,7 @@
     "simplified": "悲剧",
     "pinyin": "bēijù",
     "english": [
-      "tragedy",
-      "CL:齣|出[chu1]"
+      "tragedy"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -48510,7 +48451,6 @@
       "loan",
       "credit",
       "a loan",
-      "CL:筆|笔[bi3]",
       "to provide a loan (e.g. bank)"
     ],
     "hsk_level": 5,
@@ -49396,8 +49336,7 @@
     "english": [
       "analyze",
       "to analyze",
-      "analysis",
-      "CL:個|个[ge4]"
+      "analysis"
     ],
     "hsk_level": 5,
     "pos": "v",
@@ -49609,7 +49548,6 @@
     "pinyin": "gǎigé",
     "english": [
       "reform",
-      "CL:次[ci4],種|种[zhong3],項|项[xiang4]",
       "to reform"
     ],
     "hsk_level": 5,
@@ -49760,8 +49698,7 @@
     "simplified": "高原",
     "pinyin": "gāo yuán",
     "english": [
-      "plateau",
-      "CL:片[pian4]"
+      "plateau"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -50499,8 +50436,7 @@
     "simplified": "猴",
     "pinyin": "hoú",
     "english": [
-      "monkey",
-      "CL:隻|只[zhi1]"
+      "monkey"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -50557,8 +50493,7 @@
     "simplified": "虎",
     "pinyin": "hǔ",
     "english": [
-      "tiger",
-      "CL:隻|只[zhi1]"
+      "tiger"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -50814,8 +50749,7 @@
     "english": [
       "talk",
       "talks",
-      "discussions",
-      "CL:次[ci4]"
+      "discussions"
     ],
     "hsk_level": 5,
     "pos": "v",
@@ -50870,8 +50804,7 @@
     "simplified": "火腿",
     "pinyin": "huǒ tuǐ",
     "english": [
-      "ham",
-      "CL:個|个[ge4]"
+      "ham"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -52350,8 +52283,7 @@
       "work",
       "labor",
       "toil",
-      "physical labor",
-      "CL:次[ci4]"
+      "physical labor"
     ],
     "hsk_level": 5,
     "pos": "v",
@@ -52362,8 +52294,7 @@
     "simplified": "梨",
     "pinyin": "lí",
     "english": [
-      "pear",
-      "CL:個|个[ge4]"
+      "pear"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -52627,8 +52558,7 @@
     "simplified": "领带",
     "pinyin": "lǐng dài",
     "english": [
-      "necktie",
-      "CL:條|条[tiao2]"
+      "necktie"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -52861,8 +52791,7 @@
     "pinyin": "méi",
     "english": [
       "firing",
-      "coal",
-      "CL:塊|块[kuai4]"
+      "coal"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -53262,8 +53191,7 @@
     "english": [
       "summer",
       "age",
-      "(a person's) age",
-      "CL:把[ba3],個|个[ge4]"
+      "(a person's) age"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -54756,8 +54684,7 @@
     "simplified": "沙漠",
     "pinyin": "shāmò",
     "english": [
-      "desert",
-      "CL:個|个[ge4]"
+      "desert"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -54805,8 +54732,7 @@
     "simplified": "扇子",
     "pinyin": "shàn zi",
     "english": [
-      "fan",
-      "CL:把[ba3]"
+      "fan"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -55800,8 +55726,7 @@
     "simplified": "水库",
     "pinyin": "shuǐkù",
     "english": [
-      "reservoir",
-      "CL:座[zuo4]"
+      "reservoir"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -56038,7 +55963,6 @@
     "english": [
       "loss",
       "damage",
-      "CL:個|个[ge4]",
       "to lose",
       "to suffer damage"
     ],
@@ -56205,8 +56129,7 @@
     "simplified": "桃树",
     "pinyin": "táo shù",
     "english": [
-      "peach tree",
-      "CL:株[zhu1]"
+      "peach tree"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -57261,8 +57184,7 @@
     "simplified": "香肠",
     "pinyin": "xiāng cháng",
     "english": [
-      "sausage",
-      "CL:根[gen1]"
+      "sausage"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -57292,8 +57214,7 @@
       "enjoy",
       "to enjoy",
       "to live it up",
-      "pleasure",
-      "CL:種|种[zhong3]"
+      "pleasure"
     ],
     "hsk_level": 5,
     "pos": "v",
@@ -57460,8 +57381,7 @@
     "english": [
       "agreement",
       "pact",
-      "protocol",
-      "CL:項|项[xiang4]"
+      "protocol"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -57935,8 +57855,7 @@
     "english": [
       "invite",
       "to invite",
-      "invitation",
-      "CL:個|个[ge4]"
+      "invitation"
     ],
     "hsk_level": 5,
     "pos": "v",
@@ -64079,8 +63998,7 @@
     "simplified": "肺",
     "pinyin": "fèi",
     "english": [
-      "lung",
-      "CL:個|个[ge4]"
+      "lung"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -65006,8 +64924,7 @@
     "simplified": "官司",
     "pinyin": "guān si",
     "english": [
-      "lawsuit",
-      "CL:場|场[chang2]"
+      "lawsuit"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -65167,8 +65084,7 @@
     "simplified": "果树",
     "pinyin": "guǒ shù",
     "english": [
-      "fruit tree",
-      "CL:棵[ke1]"
+      "fruit tree"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -65657,8 +65573,7 @@
     "simplified": "皇帝",
     "pinyin": "huángdì",
     "english": [
-      "emperor",
-      "CL:個|个[ge4]"
+      "emperor"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -65804,8 +65719,7 @@
     "simplified": "火箭",
     "pinyin": "huǒ jiàn",
     "english": [
-      "rocket",
-      "CL:枚[mei2]"
+      "rocket"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -68303,8 +68217,7 @@
     "simplified": "墨水",
     "pinyin": "mò shuǐ",
     "english": [
-      "ink",
-      "CL:瓶[ping2]"
+      "ink"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -70462,8 +70375,7 @@
     "simplified": "水泥",
     "pinyin": "shuǐní",
     "english": [
-      "cement",
-      "CL:袋[dai4]"
+      "cement"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -72110,8 +72022,7 @@
     "simplified": "小麦",
     "pinyin": "xiǎo mài",
     "english": [
-      "wheat",
-      "CL:粒[li4]"
+      "wheat"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -72534,8 +72445,7 @@
     "pinyin": "xuǎnjǔ",
     "english": [
       "election",
-      "to elect",
-      "CL:次[ci4],個|个[ge4]"
+      "to elect"
     ],
     "hsk_level": 6,
     "pos": "v",
@@ -73306,8 +73216,7 @@
     "simplified": "英雄",
     "pinyin": "yīngxióng",
     "english": [
-      "hero",
-      "CL:個|个[ge4]"
+      "hero"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -73616,8 +73525,7 @@
     "simplified": "雨衣",
     "pinyin": "yǔ yī",
     "english": [
-      "raincoat",
-      "CL:件[jian4]"
+      "raincoat"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -74655,8 +74563,7 @@
     "pinyin": "zhǐ tou",
     "english": [
       "finger",
-      "toe",
-      "CL:個|个[ge4]"
+      "toe"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -74948,8 +74855,7 @@
     "simplified": "柱子",
     "pinyin": "zhù zi",
     "english": [
-      "pillar",
-      "CL:根[gen1]"
+      "pillar"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -78323,8 +78229,7 @@
     "simplified": "别墅",
     "pinyin": "biéshù",
     "english": [
-      "villa",
-      "CL:幢[zhuang4],座[zuo4]"
+      "villa"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -78439,8 +78344,7 @@
     "english": [
       "iceberg",
       "ice-covered mountain",
-      "(fig.) a backer one cannot rely on for long",
-      "CL:座[zuo4]"
+      "(fig.) a backer one cannot rely on for long"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -78731,8 +78635,7 @@
     "pinyin": "bózi5",
     "english": [
       "cervix",
-      "neck",
-      "CL:個|个[ge4]"
+      "neck"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -79699,8 +79602,7 @@
     "simplified": "彩虹",
     "pinyin": "cǎi hóng",
     "english": [
-      "rainbow",
-      "CL:道[dao4]"
+      "rainbow"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -79913,8 +79815,7 @@
     "simplified": "苍蝇",
     "pinyin": "cāng ying",
     "english": [
-      "housefly",
-      "CL:隻|只[zhi1]"
+      "housefly"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -80105,8 +80006,7 @@
     "pinyin": "cèyàn",
     "english": [
       "test",
-      "to test",
-      "CL:次[ci4],個|个[ge4]"
+      "to test"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -80858,8 +80758,7 @@
     "simplified": "车间",
     "pinyin": "chē jiān",
     "english": [
-      "workshop",
-      "CL:個|个[ge4]"
+      "workshop"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -80910,8 +80809,7 @@
     "simplified": "车厢",
     "pinyin": "chē xiāng",
     "english": [
-      "carriage",
-      "CL:節|节[jie2]"
+      "carriage"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -80938,8 +80836,7 @@
     "simplified": "车轴",
     "pinyin": "chē zhoú",
     "english": [
-      "axle",
-      "CL:根[gen1]"
+      "axle"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -82070,8 +81967,7 @@
     "pinyin": "chōuxiàng",
     "english": [
       "abstract",
-      "abstraction",
-      "CL:種|种[zhong3]"
+      "abstraction"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -83296,8 +83192,7 @@
     "simplified": "锤子",
     "pinyin": "chuí zi",
     "english": [
-      "hammer",
-      "CL:把[ba3]"
+      "hammer"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -84714,8 +84609,7 @@
     "simplified": "大雁",
     "pinyin": "dà yàn",
     "english": [
-      "wild goose",
-      "CL:隻|只[zhi1]"
+      "wild goose"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -87533,8 +87427,7 @@
     "pinyin": "doù zi",
     "english": [
       "bean",
-      "pea",
-      "CL:顆|颗[ke1]"
+      "pea"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -90927,8 +90820,7 @@
     "pinyin": "fǔ zi",
     "english": [
       "axe",
-      "hatchet",
-      "CL:把[ba3]"
+      "hatchet"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -97513,8 +97405,7 @@
     "simplified": "花瓣",
     "pinyin": "huā bàn",
     "english": [
-      "petal",
-      "CL:片[pian4]"
+      "petal"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -99043,8 +98934,7 @@
     "pinyin": "huǒ jù",
     "english": [
       "a torch",
-      "(flaming) torch",
-      "CL:把[ba3]"
+      "(flaming) torch"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -101674,8 +101564,7 @@
     "english": [
       "award",
       "prize",
-      "award; prize",
-      "CL:項|项[xiang4]"
+      "award; prize"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -102225,8 +102114,7 @@
     "simplified": "教科书",
     "pinyin": "jiàokēshū",
     "english": [
-      "textbook",
-      "CL:本[ben3]"
+      "textbook"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -103472,8 +103360,7 @@
     "pinyin": "jīng",
     "english": [
       "stalk",
-      "stem",
-      "CL:條|条[tiao2]"
+      "stem"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -104386,8 +104273,7 @@
     "simplified": "救护车",
     "pinyin": "jiù hù chē",
     "english": [
-      "ambulance",
-      "CL:輛|辆[liang4]"
+      "ambulance"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -104925,8 +104811,7 @@
     "simplified": "剧院",
     "pinyin": "jùyuàn",
     "english": [
-      "theater",
-      "CL:家[jia1],座[zuo4]"
+      "theater"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -106066,8 +105951,7 @@
     "simplified": "咳嗽",
     "pinyin": "ké sou",
     "english": [
-      "to cough",
-      "CL:陣|阵[zhen4]"
+      "to cough"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -107252,8 +107136,7 @@
     "simplified": "筐",
     "pinyin": "kuāng",
     "english": [
-      "basket",
-      "CL:隻|只[zhi1]"
+      "basket"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -107618,8 +107501,7 @@
     "simplified": "蜡烛",
     "pinyin": "làzhú",
     "english": [
-      "candle",
-      "CL:根[gen1],支[zhi1]"
+      "candle"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -111657,8 +111539,7 @@
     "pinyin": "méimáo",
     "english": [
       "eyebrow",
-      "brow",
-      "CL:根[gen1]"
+      "brow"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -115214,8 +115095,7 @@
     "english": [
       "criticize",
       "to criticize",
-      "critique",
-      "CL:個|个[ge4]"
+      "critique"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -119514,8 +119394,7 @@
     "pinyin": "rè qì",
     "english": [
       "steam",
-      "heat",
-      "CL:股[gu3]"
+      "heat"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -120665,8 +120544,7 @@
     "pinyin": "sǎng zi",
     "english": [
       "throat",
-      "voice",
-      "CL:把[ba3]"
+      "voice"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -120836,8 +120714,7 @@
     "english": [
       "sandy beach",
       "beach",
-      "sandy shore",
-      "CL:片[pian4]"
+      "sandy shore"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -123781,8 +123658,7 @@
     "simplified": "收据",
     "pinyin": "shoū jù",
     "english": [
-      "receipt",
-      "CL:張|张[zhang1]"
+      "receipt"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -123940,8 +123816,7 @@
     "simplified": "手枪",
     "pinyin": "shǒuqiāng",
     "english": [
-      "pistol",
-      "CL:把[ba3]"
+      "pistol"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -124422,8 +124297,7 @@
     "simplified": "梳子",
     "pinyin": "shū zi",
     "english": [
-      "comb",
-      "CL:把[ba3]"
+      "comb"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -124875,8 +124749,7 @@
     "simplified": "双胞胎",
     "pinyin": "shuāng bāo tāi",
     "english": [
-      "twin",
-      "CL:對|对[dui4]"
+      "twin"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -124982,8 +124855,7 @@
     "pinyin": "shuǐ dào",
     "english": [
       "rice",
-      "paddy",
-      "CL:株[zhu1]"
+      "paddy"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -127111,7 +126983,6 @@
     "english": [
       "(main) hall",
       "large room for a specific purpose",
-      "CL:間|间[jian1]",
       "relationship between cousins etc on the paternal side of a family",
       "of the same clan"
     ],
@@ -127124,8 +126995,7 @@
     "simplified": "糖果",
     "pinyin": "táng guǒ",
     "english": [
-      "candy",
-      "CL:粒[li4]"
+      "candy"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -132161,8 +132031,7 @@
     "english": [
       "(soft) rime",
       "fog",
-      "mist",
-      "CL:場|场[chang2],陣|阵[zhen4]"
+      "mist"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -133042,8 +132911,7 @@
     "pinyin": "xiānwéi",
     "english": [
       "fiber",
-      "staple",
-      "CL:種|种[zhong3]"
+      "staple"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -133922,8 +133790,7 @@
     "simplified": "项链",
     "pinyin": "xiàng liàn",
     "english": [
-      "necklace",
-      "CL:條|条[tiao2]"
+      "necklace"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -136657,8 +136524,7 @@
     "simplified": "牙膏",
     "pinyin": "yá gāo",
     "english": [
-      "toothpaste",
-      "CL:管[guan3]"
+      "toothpaste"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -137793,8 +137659,7 @@
     "simplified": "钥匙",
     "pinyin": "yàoshi5",
     "english": [
-      "key",
-      "CL:把[ba3]"
+      "key"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -137986,8 +137851,7 @@
     "simplified": "夜晚",
     "pinyin": "yè wǎn",
     "english": [
-      "night",
-      "CL:個|个[ge4]"
+      "night"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -139557,8 +139421,7 @@
     "pinyin": "yǐnqíng",
     "english": [
       "engine",
-      "engine (loanword)",
-      "CL:臺|台[tai2]"
+      "engine (loanword)"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -140045,8 +139908,7 @@
     "simplified": "硬币",
     "pinyin": "yìng bì",
     "english": [
-      "coin",
-      "CL:枚[mei2]"
+      "coin"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -142039,8 +141901,7 @@
     "simplified": "杂技",
     "pinyin": "zá jì",
     "english": [
-      "acrobatics",
-      "CL:場|场[chang3]"
+      "acrobatics"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -142988,8 +142849,7 @@
     "pinyin": "zhàng peng",
     "english": [
       "tent",
-      "座[zuo4]",
-      "CL:頂|顶[ding3],座[zuo4]"
+      "座[zuo4]"
     ],
     "hsk_level": 7,
     "pos": "n",

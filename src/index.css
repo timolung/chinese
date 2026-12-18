@@ -94,3 +94,23 @@ select.text-accent-fg {
   outline-offset: 2px;
   border-radius: 4px;
 }
+
+/* Header panda roll — tap it and it loops along a small circle
+   while spinning a full turn. */
+@keyframes panda-roll {
+  0% {
+    transform: translate(0, 0) rotate(0);
+  }
+  25% {
+    transform: translate(7px, -5px) rotate(90deg);
+  }
+  50% {
+    transform: translate(0, -9px) rotate(180deg);
+  }
+  75% {
+    transform: translate(-7px, -5px) rotate(270deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+}
