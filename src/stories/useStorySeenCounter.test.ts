@@ -152,3 +152,21 @@ describe("incrementCountersForStory: first-time semantics", () => {
     assert.equal(next.reps, 1);
   });
 });
+
+describe("incrementCountersForStory: read on another device", () => {
+  it("skips counting and records the story as counted", () => {
+    const { update, calls } = captureUpdates();
+    const counted = new Set<string>();
+    const result = incrementCountersForStory({
+      storyId: "s9",
+      words: ["你好"],
+      vocabByHeadword: new Map(),
+      update,
+      countedSet: counted,
+      readBeforeElsewhere: true,
+    });
+    assert.equal(result.alreadyCounted, true);
+    assert.equal(calls.length, 0);
+    assert.ok(counted.has("s9"));
+  });
+});

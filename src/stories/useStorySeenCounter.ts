@@ -123,10 +123,17 @@ export function incrementCountersForStory(args: {
   update: ProgressUpdater;
   now?: Date;
   countedSet?: Set<string>;
+  // True when the story already had a synced read row before this mark
+  // (it was read on some device, so its words were counted there).
+  readBeforeElsewhere?: boolean;
 }): { incrementedKeys: string[]; alreadyCounted: boolean } {
   const { storyId, words, vocabByHeadword, update } = args;
   const counted = args.countedSet ?? loadCounted();
-  if (counted.has(storyId)) {
+  if (counted.has(storyId) || args.readBeforeElsewhere) {
+    if (!counted.has(storyId)) {
+      counted.add(storyId);
+      if (!args.countedSet) saveCounted(counted);
+    }
     return { incrementedKeys: [], alreadyCounted: true };
   }
   const nowIso = (args.now ?? new Date()).toISOString();

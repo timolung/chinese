@@ -209,6 +209,9 @@ export function StoryReader() {
         read={isRead}
         onMarkRead={() => {
           if (!id || !story) return;
+          // Check before markRead writes the row: an existing synced row
+          // means another device already counted this story's words.
+          const readBeforeElsewhere = !!progress[`story:${id}`];
           markRead(id);
           const words = uniqueWordsInStory(story, dict);
           incrementCountersForStory({
@@ -216,6 +219,7 @@ export function StoryReader() {
             words,
             vocabByHeadword,
             update: updateProgress,
+            readBeforeElsewhere,
           });
           navigate(`/stories/${id}/summary`);
         }}

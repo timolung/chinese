@@ -38,6 +38,7 @@ import {
 import { ensureChannelIds, discoverChannel } from "./lib/rss-discover.mjs";
 import { fetchWatchMetadata } from "./lib/youtube-watch-scrape.mjs";
 import { fetchDurations } from "./lib/youtube-duration.mjs";
+import { fetchSavedVideoIds, sheetsUrl } from "./lib/saved-videos.mjs";
 import {
   fetchTranscript,
   toWhisperShape,
@@ -397,16 +398,31 @@ const combined = [...newEntries, ...feed];
 // always kept. Older entries fill the remaining slots up to FEED_CAP,
 // newest-first; anything past that is pruned. Captions for pruned items
 // are deleted unless the owner has saved them to data/videos.json.
+// Videos the owner starred (synced "video:<id>" rows) are never pruned
+// and don't count toward the cap. If saved ids can't be read, skip
+// pruning entirely this run rather than risk deleting a saved video.
+const savedIds = await fetchSavedVideoIds(sheetsUrl(REPO_ROOT));
+if (savedIds === null) {
+  console.log("[prune] could not read saved videos from backend — skipping prune this run");
+} else {
+  console.log(`[prune] ${savedIds.size} saved video(s) exempt`);
+}
 const now = Date.now();
+const isSaved = (e) => savedIds === null || savedIds.has(e.id);
 const isProtected = (e) => {
   const ts = e.imported_at ? new Date(e.imported_at).getTime() : 0;
   return now - ts < MIN_RETENTION_MS;
 };
+const savedEntries = combined.filter((e) => !isProtected(e) && isSaved(e));
 const protectedEntries = combined.filter(isProtected);
-const olderEntries = combined.filter((e) => !isProtected(e));
+const olderEntries = combined.filter((e) => !isProtected(e) && !isSaved(e));
 const effectiveCap = Math.max(FEED_CAP, MIN_FEED_SIZE);
 const slotsLeft = Math.max(0, effectiveCap - protectedEntries.length);
-const kept = [...protectedEntries, ...olderEntries.slice(0, slotsLeft)];
+const kept = [
+  ...protectedEntries,
+  ...olderEntries.slice(0, slotsLeft),
+  ...savedEntries,
+];
 const pruned = olderEntries.slice(slotsLeft);
 
 const libraryIds = new Set(videos.map((v) => v.id));
