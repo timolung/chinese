@@ -5,6 +5,14 @@ export type Vocab = {
   english: string[];
   hsk_level: 1 | 2 | 3 | 4 | 5 | 6 | 7;
   section?: string;
+  // Short POS tag. See scripts/enrich-vocab.mjs for the mapping.
+  // Known values: n, v, adj, adv, pron, num, m, prep, conj, part,
+  // det, idiom, abbr, excl, onom, pref, suff.
+  pos?: string;
+  // Preferred measure word, e.g. 白天 → { simplified: "个", pinyin: "ge4" }.
+  classifier?: { simplified: string; pinyin: string };
+  // 1-based rank in jieba's frequency dict. Lower = more common.
+  freq_rank?: number;
 };
 
 export type BreakdownComponent =

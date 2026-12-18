@@ -4,6 +4,7 @@ import { useEnrichmentEntry } from "../data/useEnrichment.ts";
 import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
 import { ExamplePanel } from "../ui/ExamplePanel.tsx";
 import { CardActions } from "../ui/CardActions.tsx";
+import { PosBadge } from "../ui/PosBadge.tsx";
 import { SpeakButton } from "../speech/SpeakButton.tsx";
 
 export function WordDetail() {
@@ -30,7 +31,10 @@ export function WordDetail() {
   }
   return (
     <div className="space-y-6">
-      <Link to={libraryHref} className="text-sm text-text-muted">
+      <Link
+        to={libraryHref}
+        className="-mx-2 inline-block rounded-sm px-2 py-1 text-sm text-text-muted"
+      >
         ← Library
       </Link>
       <div>
@@ -38,7 +42,10 @@ export function WordDetail() {
           <div className="zh text-6xl text-text">{v.simplified}</div>
           <SpeakButton text={v.simplified} size="lg" />
         </div>
-        <div className="mt-2 font-display text-xl text-text-muted">{v.pinyin}</div>
+        <div className="mt-2 flex items-baseline gap-2">
+          <span className="font-display text-xl text-text-muted">{v.pinyin}</span>
+          {v.pos ? <PosBadge pos={v.pos} /> : null}
+        </div>
         <div className="mt-1 text-xs text-text-dim">
           HSK {v.hsk_level}
           {v.section ? ` · ${v.section}` : ""}

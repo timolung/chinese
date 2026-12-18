@@ -7,6 +7,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useVocab } from "../data/useVocab.ts";
 import { updateProgress, useProgress } from "../data/useProgress.ts";
 import { matchesQuery, scoreQuery } from "../library/search.ts";
+import { SearchInput } from "../library/SearchInput.tsx";
 import { markLearned, resetToNew, toggleStarred } from "../review/sm2.ts";
 import { Chip } from "../ui/Chip.tsx";
 import sectionsJson from "../../data/sections.json";
@@ -94,15 +95,23 @@ export function Library() {
   const parsed = parseParams(sp);
   const sections = (sectionsJson as SectionsDoc).sections;
 
-  function patch(update: Partial<ParsedParams> & { resetPage?: boolean }) {
+  function patch(
+    update: Partial<ParsedParams> & { resetPage?: boolean },
+    opts?: { replace?: boolean },
+  ) {
     const merged: ParsedParams = {
       ...parsed,
       ...update,
       page: update.resetPage ? 1 : update.page ?? parsed.page,
     };
-    setSp(writeParams(sp, merged));
+    setSp(writeParams(sp, merged), { replace: opts?.replace ?? false });
   }
 
+  // URL as a single stable key for memoizing filter work. Without this
+  // the `parsed` object is reconstructed every render (Sets, new object
+  // identity) so useMemo never actually memoizes — a problem during
+  // delete when onChange fires faster than the 150 ms URL debounce.
+  const spKey = sp.toString();
   const filtered = useMemo(() => {
     const list = vocab.filter((v) => {
       if (parsed.hsk.size && !parsed.hsk.has(v.hsk_level)) return false;
@@ -120,11 +129,13 @@ export function Library() {
       .map((v) => ({ v, s: scoreQuery(v, parsed.q) }))
       .sort((a, b) => b.s - a.s)
       .map((x) => x.v);
-  }, [vocab, progress, parsed]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [vocab, progress, spKey]);
 
   // Per-HSK counts for the chip labels. Counts respect every active
   // filter except HSK itself, so each chip shows how many rows would
   // appear if that level were added to the current selection.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const hskCounts = useMemo(() => {
     const out: Record<HskLevel, number> = {
       1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0,
@@ -140,7 +151,7 @@ export function Library() {
       out[v.hsk_level]++;
     }
     return out;
-  }, [vocab, progress, parsed.q, parsed.section, parsed.status, parsed.starred]);
+  }, [vocab, progress, spKey]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const page = Math.min(parsed.page, totalPages);
@@ -223,10 +234,11 @@ export function Library() {
 
       <section className="space-y-3">
         <FilterRow label="Search">
-          <input
-            type="search"
+          <SearchInput
             value={parsed.q}
-            onChange={(e) => patch({ q: e.target.value, resetPage: true })}
+            onChange={(q) =>
+              patch({ q, resetPage: true }, { replace: true })
+            }
             placeholder="hanzi, pinyin, or English"
             className="w-full max-w-xs rounded-sm border border-border bg-surface px-2 py-1 text-sm text-text placeholder:text-text-dim"
           />

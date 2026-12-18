@@ -15,7 +15,9 @@ import { applyPracticeRating, isPracticeMode } from "../review/practice.ts";
 import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
 import { ExamplePanel } from "../ui/ExamplePanel.tsx";
 import { CardActions } from "../ui/CardActions.tsx";
+import { PosBadge } from "../ui/PosBadge.tsx";
 import { SpeakButton } from "../speech/SpeakButton.tsx";
+import { ReviewCard } from "../review/ReviewCard.tsx";
 
 export function ReviewSession() {
   const navigate = useNavigate();
@@ -101,12 +103,11 @@ export function ReviewSession() {
         </div>
       </div>
 
-      <div
-        onClick={() => !flipped && session.flip()}
-        className="flex flex-1 cursor-pointer select-none items-center justify-center rounded-lg border border-border bg-surface p-8 transition-colors duration-200 hover:border-accent-border"
-      >
-        <div className="zh text-7xl leading-none text-text">{card.simplified}</div>
-      </div>
+      <ReviewCard
+        card={card}
+        flipped={flipped}
+        onFlip={() => session.flip()}
+      />
 
       {flipped ? (
         <div className="mt-4 space-y-4">
@@ -116,8 +117,11 @@ export function ReviewSession() {
           </div>
           <RatingRow onRate={rate} />
           <div>
-            <div className="font-display text-xl font-medium text-text">
-              {card.pinyin}
+            <div className="flex items-baseline gap-2">
+              <span className="font-display text-xl font-medium text-text">
+                {card.pinyin}
+              </span>
+              {card.pos ? <PosBadge pos={card.pos} /> : null}
             </div>
             <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-text-muted">
               {card.english.map((e, i) => (

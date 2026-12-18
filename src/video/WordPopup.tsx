@@ -3,6 +3,7 @@ import { useVocab } from "../data/useVocab.ts";
 import { useEnrichmentEntry } from "../data/useEnrichment.ts";
 import { CardActions } from "../ui/CardActions.tsx";
 import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
+import { PosBadge } from "../ui/PosBadge.tsx";
 import { SpeakButton } from "../speech/SpeakButton.tsx";
 
 type Props = {
@@ -29,8 +30,11 @@ export function WordPopup({ token, onClose }: Props) {
           </div>
           {v ? (
             <>
-              <div className="mt-1 font-display text-base text-text-muted">
-                {v.pinyin}
+              <div className="mt-1 flex items-baseline gap-2">
+                <span className="font-display text-base text-text-muted">
+                  {v.pinyin}
+                </span>
+                {v.pos ? <PosBadge pos={v.pos} /> : null}
               </div>
               <div className="mt-0.5 text-xs text-text-dim">
                 HSK {v.hsk_level}
