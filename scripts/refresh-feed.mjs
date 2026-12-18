@@ -62,11 +62,11 @@ const MAX_DURATION_S = 900;
 const BLOCKLIST_RETRY_LIMIT = 3;
 // Blocklist entries older than this get dropped at the start of each run.
 // Lets videos re-enter the candidate pool when YouTube later adds captions
-// or our adapter improves. 100d ≈ 33 refresh cycles at the 3d cadence.
+// or our adapter improves. 100d ≈ 20 refresh cycles at the 5d cadence.
 const BLOCKLIST_TTL_DAYS = 100;
 // Sliding window: any entry imported less than this many days ago is
 // protected from eviction even if the feed goes over FEED_CAP. At the
-// every-3-day cron cadence this guarantees ≥4 refresh cycles of visibility.
+// every-5-day cron cadence this guarantees ≥2 refresh cycles of visibility.
 const MIN_RETENTION_DAYS = 14;
 const MIN_RETENTION_MS = MIN_RETENTION_DAYS * 24 * 60 * 60 * 1000;
 
