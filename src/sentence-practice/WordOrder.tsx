@@ -7,6 +7,7 @@ import { autoSpeak } from "../speech/autoSpeak.ts";
 import { isCorrectOrder } from "./grading.ts";
 import type { ExerciseProps } from "./exerciseProps.ts";
 import { useUnfamiliar } from "./useUnfamiliar.ts";
+import { Annotated } from "./Annotated.tsx";
 
 export function WordOrder({ item, sentence, result, onAnswer }: ExerciseProps) {
   const tiles = item.tiles!;
@@ -23,19 +24,14 @@ export function WordOrder({ item, sentence, result, onAnswer }: ExerciseProps) {
   ).size;
   // Pinyin under any unfamiliar tile (decoys included, so a hint never
   // reveals which tiles are real), only while Hint is on.
+  // Fixed tile height + floating annotations: hints never move tiles.
   const label = (i: number) => {
     const t = tiles[i];
     const v = hint > 0 && t.text !== item.word ? unfamiliar(t.text) : null;
     return v ? (
-      <span className="flex flex-col items-center leading-tight">
+      <Annotated pinyin={v.pinyin} gloss={hint === 2 ? shortGloss(v) : undefined}>
         {t.text}
-        <span className="font-display text-[0.5em] opacity-60">{v.pinyin}</span>
-        {hint === 2 ? (
-          <span className="max-w-[8em] whitespace-normal text-center font-sans text-[0.45em] leading-tight opacity-60">
-            {shortGloss(v)}
-          </span>
-        ) : null}
-      </span>
+      </Annotated>
     ) : (
       t.text
     );
@@ -47,7 +43,7 @@ export function WordOrder({ item, sentence, result, onAnswer }: ExerciseProps) {
   }
 
   const tileCls =
-    "zh rounded-md border px-3 py-2 text-xl transition-[colors,transform] disabled:cursor-default select-none [-webkit-touch-callout:none]";
+    "zh inline-flex h-[4.25rem] items-center justify-center rounded-md border px-3 text-xl transition-[colors,transform] disabled:cursor-default select-none [-webkit-touch-callout:none]";
 
   return (
     <div className="space-y-5">
@@ -62,7 +58,7 @@ export function WordOrder({ item, sentence, result, onAnswer }: ExerciseProps) {
       </div>
       <div
         className={
-          "flex min-h-[3.5rem] flex-wrap gap-2 rounded-lg border border-dashed p-2 " +
+          "flex min-h-[5.25rem] flex-wrap gap-2 rounded-lg border border-dashed p-2 " +
           (!result
             ? "border-border"
             : result.grade === "correct"
