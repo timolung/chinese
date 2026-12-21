@@ -6,10 +6,8 @@ type Props = {
 };
 
 export function Chip({ label, active, onClick, size = "md" }: Props) {
-  const base =
-    "rounded-full border transition active:scale-95 select-none inline-flex items-center justify-center";
-  const sz =
-    size === "sm" ? "px-2.5 py-0.5 text-xs" : "px-3 py-1 text-sm";
+  const base = "rounded-sm border transition-colors duration-200";
+  const sz = size === "sm" ? "px-2 py-1 text-[11px]" : "px-3 py-1.5 text-xs";
   const state = active
     ? "border-accent bg-accent-bg text-accent-fg"
     : "border-border bg-surface text-text-muted hover:border-accent-border hover:text-accent";

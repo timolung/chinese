@@ -60,6 +60,27 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Dark-mode native chrome (scrollbars, native calendar, etc.). */
+  color-scheme: dark;
+}
+
+/* Mobile Safari / Android Chrome render the native <select> caret in
+   a high-contrast system color that clashes with our muted text. Drop
+   the native chevron and supply our own tinted to match the select's
+   label color (muted by default, accent-fg when the select is in an
+   "active filter" state and uses the text-accent-fg utility). The
+   !important overrides Tailwind's `px-*` right-padding. */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b5ac9e' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 0.7rem 0.7rem;
+  padding-right: 1.6rem !important;
+}
+select.text-accent-fg {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eff4ee' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
 }
 
 .zh {
@@ -72,4 +93,14 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+/* Header panda roll — tap it and it spins a full turn in place. */
+@keyframes panda-roll {
+  0% {
+    transform: rotate(0);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }

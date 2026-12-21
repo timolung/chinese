@@ -15,6 +15,14 @@ import { applyPracticeRating, isPracticeMode } from "../review/practice.ts";
 import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
 import { ExamplePanel } from "../ui/ExamplePanel.tsx";
 import { CardActions } from "../ui/CardActions.tsx";
+import { WordHeader } from "../ui/WordHeader.tsx";
+import { WordGlosses } from "../ui/WordGlosses.tsx";
+import { vocabMeta } from "../ui/vocabMeta.ts";
+import { ReviewCard } from "../review/ReviewCard.tsx";
+import { SessionRecap } from "../review/SessionRecap.tsx";
+import { SentencesButton } from "../word-card/SentencesButton.tsx";
+import { WordStats } from "../ui/WordStats.tsx";
+import { autoSpeak } from "../speech/autoSpeak.ts";
 
 export function ReviewSession() {
   const navigate = useNavigate();
@@ -100,38 +108,55 @@ export function ReviewSession() {
         </div>
       </div>
 
-      <div
-        onClick={() => !flipped && session.flip()}
-        className="flex flex-1 cursor-pointer select-none items-center justify-center rounded-lg border border-border bg-surface p-8 transition-colors duration-200 hover:border-accent-border"
-      >
-        <div className="zh text-7xl leading-none text-text">{card.simplified}</div>
-      </div>
+      <ReviewCard
+        card={card}
+        flipped={flipped}
+        onFlip={() => {
+          session.flip();
+          autoSpeak("flashcards", card.simplified);
+        }}
+      />
 
       {flipped ? (
-        <div className="mt-4 space-y-4">
+        <div className="mt-4 space-y-4 pb-40">
+          <WordHeader
+            text={card.simplified}
+            pinyin={card.pinyin}
+            pos={card.pos}
+            meta={vocabMeta(card)}
+            size="lg"
+            showGlyph={false}
+          />
+          <WordGlosses english={card.english} size="lg" />
           <CardActions id={currentId} />
-          <RatingRow onRate={rate} />
-          <div>
-            <div className="font-display text-xl font-medium text-text">
-              {card.pinyin}
-            </div>
-            <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-text-muted">
-              {card.english.map((e, i) => (
-                <li key={i}>{e}</li>
-              ))}
-            </ul>
-          </div>
           <BreakdownWithDrillDown
             word={card.simplified}
             breakdown={enriched?.breakdown ?? null}
           />
           <ExamplePanel wordId={currentId} />
+          <SentencesButton
+            key={currentId}
+            id={currentId}
+            word={card.simplified}
+          />
+          <WordStats id={currentId} />
         </div>
       ) : (
         <p className="mt-4 text-center text-sm text-text-dim">
           Tap the card to reveal.
         </p>
       )}
+
+      {flipped ? (
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-bg/95 backdrop-blur">
+          <div
+            className="mx-auto max-w-3xl px-4 pt-6 pb-6"
+            style={{ paddingBottom: "calc(1.5rem + env(safe-area-inset-bottom))" }}
+          >
+            <RatingRow onRate={rate} />
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -186,9 +211,17 @@ function RatingRow({ onRate }: { onRate: (r: Rating) => void }) {
 
 function SessionSummary() {
   const navigate = useNavigate();
-  const { reviewed, correct, mode, startedAt } = useSession();
+  const { reviewed, correct, mode, startedAt, finishedAt, log } =
+    useSession();
   const reset = useSession((s) => s.reset);
-  const seconds = Math.round((Date.now() - startedAt) / 1000);
+  const vocab = useVocab();
+  const vocabById = useMemo(
+    () => Object.fromEntries(vocab.map((v) => [v.id, v])),
+    [vocab],
+  );
+  const seconds = Math.round(
+    ((finishedAt ?? Date.now()) - startedAt) / 1000,
+  );
   const accuracy = reviewed > 0 ? Math.round((correct / reviewed) * 100) : 0;
   return (
     <div className="space-y-6">
@@ -220,6 +253,7 @@ function SessionSummary() {
           Home
         </button>
       </div>
+      <SessionRecap log={log} vocabById={vocabById} />
       <p className="text-xs text-text-dim">Mode: {mode?.kind ?? "—"}</p>
     </div>
   );

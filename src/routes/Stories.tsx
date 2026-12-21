@@ -1,8 +1,7 @@
-// Stories gallery. Filter by HSK level, section, and read-state;
-// grouped by book. Default view hides stories marked read — tap the
-// "Read" chip to flip to read-only. HSK chips toggle off when
-// tapped while active (no explicit "all" chip; nothing selected ==
-// all levels).
+// Stories gallery. Filter by HSK level, section, and read-state.
+// Sort by HSK level (default, grouped by level) or by Story
+// (grouped by book). Default read filter is unread so new visits
+// surface what's next.
 // Filter state lives in sessionStorage so the back button from a
 // story reader restores the previous view, without relying on router
 // history semantics (HashRouter + useSearchParams has edge cases).
@@ -22,7 +21,7 @@ const index = storiesIndex as StoryIndexEntry[];
 type HskLevel = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 type HskFilter = "all" | HskLevel;
 type ReadFilter = "all" | "unread" | "read";
-type ReadSort = "recent" | "book";
+type SortBy = "level" | "story";
 
 const HSK_LEVELS: HskLevel[] = [1, 2, 3, 4, 5, 6, 7];
 
@@ -33,7 +32,7 @@ function hskLabel(lvl: HskLevel): string {
 const HSK_KEY = "stories.filter.hsk.v1";
 const SECTION_KEY = "stories.filter.section.v1";
 const READ_KEY = "stories.filter.read.v1";
-const READ_SORT_KEY = "stories.filter.readSort.v1";
+const SORT_KEY = "stories.filter.sort.v1";
 
 function readHsk(): HskFilter {
   try {
@@ -64,14 +63,14 @@ function readReadFilter(): ReadFilter {
   return "unread";
 }
 
-function readReadSort(): ReadSort {
+function readSortBy(): SortBy {
   try {
-    const v = sessionStorage.getItem(READ_SORT_KEY);
-    if (v === "book") return "book";
+    const v = sessionStorage.getItem(SORT_KEY);
+    if (v === "story") return "story";
   } catch {
     /* ignore */
   }
-  return "recent";
+  return "level";
 }
 
 function persist(key: string, value: string) {
@@ -94,10 +93,10 @@ function persistReadFilter(v: ReadFilter) {
   }
 }
 
-function persistReadSort(v: ReadSort) {
+function persistSortBy(v: SortBy) {
   try {
-    if (v === "recent") sessionStorage.removeItem(READ_SORT_KEY);
-    else sessionStorage.setItem(READ_SORT_KEY, v);
+    if (v === "level") sessionStorage.removeItem(SORT_KEY);
+    else sessionStorage.setItem(SORT_KEY, v);
   } catch {
     /* ignore */
   }
@@ -105,12 +104,11 @@ function persistReadSort(v: ReadSort) {
 
 export function Stories() {
   const { read, has: isRead } = useStoriesRead();
-  const readTimestamp = (id: string): number => read.get(id) ?? 0;
   const [hsk, setHskState] = useState<HskFilter>(readHsk);
   const [section, setSectionState] = useState<string>(readSection);
   const [readFilter, setReadFilterState] =
     useState<ReadFilter>(readReadFilter);
-  const [readSort, setReadSortState] = useState<ReadSort>(readReadSort);
+  const [sortBy, setSortByState] = useState<SortBy>(readSortBy);
 
   const setHsk = (v: HskFilter) => {
     setHskState(v);
@@ -124,9 +122,22 @@ export function Stories() {
     setReadFilterState(v);
     persistReadFilter(v);
   };
-  const setReadSort = (v: ReadSort) => {
-    setReadSortState(v);
-    persistReadSort(v);
+  const setSortBy = (v: SortBy) => {
+    setSortByState(v);
+    persistSortBy(v);
+  };
+
+  const anyFilter =
+    hsk !== "all" ||
+    section !== "all" ||
+    readFilter !== "unread" ||
+    sortBy !== "level";
+
+  const clearFilters = () => {
+    setHsk("all");
+    setSection("all");
+    setReadFilter("unread");
+    setSortBy("level");
   };
 
   const sections = useMemo(() => {
@@ -176,6 +187,7 @@ export function Stories() {
 
   // Group filtered → book, each book sorted by hsk_level then source_ref.
   const byBook = useMemo(() => {
+    if (sortBy !== "story") return [];
     const map = new Map<string, StoryIndexEntry[]>();
     for (const e of filtered) {
       if (!map.has(e.book_id)) map.set(e.book_id, []);
@@ -190,18 +202,26 @@ export function Stories() {
     return [...map.entries()].sort((a, b) =>
       a[1][0]!.book_title_zh.localeCompare(b[1][0]!.book_title_zh, "zh"),
     );
-  }, [filtered]);
+  }, [filtered, sortBy]);
 
-  // Read-only view is sorted by most-recently-read (newest first),
-  // flat — ignoring book grouping — so the "what did I just read"
-  // thread is obvious.
-  const recentlyRead = useMemo(() => {
-    if (readFilter !== "read" || readSort !== "recent") return [];
-    return [...filtered].sort(
-      (a, b) => readTimestamp(b.id) - readTimestamp(a.id),
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filtered, readFilter, readSort, read.size]);
+  // Group filtered → HSK level. Within each level, sort by book title
+  // then source_ref so a book's chapters stay contiguous.
+  const byLevel = useMemo(() => {
+    if (sortBy !== "level") return [];
+    const map = new Map<HskLevel, StoryIndexEntry[]>();
+    for (const e of filtered) {
+      if (!map.has(e.hsk_level)) map.set(e.hsk_level, []);
+      map.get(e.hsk_level)!.push(e);
+    }
+    for (const list of map.values()) {
+      list.sort((a, b) => {
+        const bookCmp = a.book_title_zh.localeCompare(b.book_title_zh, "zh");
+        if (bookCmp !== 0) return bookCmp;
+        return a.source_ref.localeCompare(b.source_ref);
+      });
+    }
+    return [...map.entries()].sort((a, b) => a[0] - b[0]);
+  }, [filtered, sortBy]);
 
   return (
     <div className="space-y-5">
@@ -209,36 +229,36 @@ export function Stories() {
         <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
           Stories
         </h1>
-        <p className="mt-2 text-sm text-text-muted">
-          Graded classical readers from{" "}
-          <a
-            href="https://github.com/lbm364dl/graded-readers"
-            target="_blank"
-            rel="noreferrer"
-            className="underline transition-colors hover:text-accent"
-          >
-            graded-readers
-          </a>
-          . Tap any word for pinyin + meaning.
+        <p className="mt-1 text-sm text-text-muted">
+          {filtered.length.toLocaleString()} of{" "}
+          {index.length.toLocaleString()} shown
+          {anyFilter ? (
+            <>
+              {" · "}
+              <button
+                onClick={clearFilters}
+                className="underline text-accent"
+              >
+                clear filters
+              </button>
+            </>
+          ) : null}
         </p>
       </div>
 
       <div className="space-y-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <Chip
-            active={readFilter === "all"}
-            onClick={() => setReadFilter("all")}
-            label={`All · ${readCounts.all}`}
-          />
+        <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto">
           <Chip
             active={readFilter === "unread"}
             onClick={() => setReadFilter("unread")}
             label={`Unread · ${readCounts.unread}`}
+            size="sm"
           />
           <Chip
             active={readFilter === "read"}
             onClick={() => setReadFilter("read")}
             label={`Read · ${readCounts.read}`}
+            size="sm"
           />
           <select
             value={hsk === "all" ? "all" : String(hsk)}
@@ -248,39 +268,33 @@ export function Stories() {
               else setHsk(Number(v) as HskLevel);
             }}
             className={
-              "rounded-sm border px-2 py-1.5 text-xs transition-colors " +
+              "shrink-0 rounded-sm border px-2 py-1 text-[11px] transition-colors " +
               (hsk !== "all"
                 ? "border-accent bg-accent-bg text-accent-fg"
                 : "border-border bg-surface text-text-muted hover:border-accent-border focus:border-accent-border")
             }
           >
-            <option value="all">All levels · {readCounts[readFilter]}</option>
+            <option value="all">All · {readCounts[readFilter]}</option>
             {HSK_LEVELS.map((lvl) => (
               <option key={lvl} value={String(lvl)}>
                 {hskLabel(lvl)} · {hskCounts[lvl]}
               </option>
             ))}
           </select>
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as SortBy)}
+            className={
+              "shrink-0 rounded-sm border px-2 py-1 text-[11px] transition-colors " +
+              (sortBy !== "level"
+                ? "border-accent bg-accent-bg text-accent-fg"
+                : "border-border bg-surface text-text-muted hover:border-accent-border focus:border-accent-border")
+            }
+          >
+            <option value="level">Sort: Level</option>
+            <option value="story">Sort: Story</option>
+          </select>
         </div>
-        {readFilter === "read" ? (
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] uppercase tracking-wide text-text-dim">
-              Sort
-            </span>
-            <Chip
-              active={readSort === "recent"}
-              onClick={() => setReadSort("recent")}
-              label="Recently read"
-              size="sm"
-            />
-            <Chip
-              active={readSort === "book"}
-              onClick={() => setReadSort("book")}
-              label="By book"
-              size="sm"
-            />
-          </div>
-        ) : null}
         <details className="rounded-md border border-border bg-surface">
           <summary className="cursor-pointer select-none px-3 py-2 text-xs text-text-muted transition-colors hover:text-accent">
             Section filter {section !== "all" ? `· ${section}` : ""}
@@ -311,26 +325,28 @@ export function Stories() {
             ? "No read stories match this filter yet."
             : "No unread stories match this filter."}
         </div>
-      ) : readFilter === "read" && readSort === "recent" ? (
-        <section className="space-y-2">
-          <header className="flex items-baseline justify-between gap-3">
-            <h2 className="truncate font-display text-base font-medium text-text">
-              Recently read
-            </h2>
-            <span className="shrink-0 text-xs text-text-dim">
-              {recentlyRead.length} stories
-            </span>
-          </header>
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {recentlyRead.map((e) => (
-              <li key={e.id}>
-                <StoryCardMenu storyId={e.id} read={isRead(e.id)}>
-                  <StoryCard entry={e} read={isRead(e.id)} />
-                </StoryCardMenu>
-              </li>
-            ))}
-          </ul>
-        </section>
+      ) : sortBy === "level" ? (
+        byLevel.map(([lvl, list]) => (
+          <section key={lvl} className="space-y-2">
+            <header className="flex items-baseline justify-between gap-3">
+              <h2 className="truncate font-display text-base font-medium text-text">
+                {hskLabel(lvl)}
+              </h2>
+              <span className="shrink-0 text-xs text-text-dim">
+                {list.length} chapters
+              </span>
+            </header>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {list.map((e) => (
+                <li key={e.id}>
+                  <StoryCardMenu storyId={e.id} read={isRead(e.id)}>
+                    <StoryCard entry={e} read={isRead(e.id)} />
+                  </StoryCardMenu>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
       ) : (
         byBook.map(([bookId, list]) => (
           <section key={bookId} className="space-y-2">

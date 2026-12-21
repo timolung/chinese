@@ -5,6 +5,7 @@
 // navigation.
 
 import { useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { useStoriesRead } from "./useStoriesRead.ts";
 
 type Props = {
@@ -45,6 +46,16 @@ export function StoryCardMenu({ storyId, read, children }: Props) {
             className="fixed inset-0 z-40"
           />
           <div className="absolute right-1.5 top-8 z-50 overflow-hidden rounded-md border border-border bg-surface text-sm shadow-md">
+            <Link
+              to={`/stories/${storyId}/summary`}
+              onClick={(e) => {
+                e.stopPropagation();
+                setOpen(false);
+              }}
+              className="block whitespace-nowrap px-3 py-2 text-left text-text transition-colors hover:bg-surface-raised hover:text-accent"
+            >
+              View summary
+            </Link>
             <button
               type="button"
               onClick={(e) => {
@@ -53,7 +64,7 @@ export function StoryCardMenu({ storyId, read, children }: Props) {
                 markUnread(storyId);
                 setOpen(false);
               }}
-              className="block whitespace-nowrap px-3 py-2 text-left text-text transition-colors hover:bg-surface-raised hover:text-accent"
+              className="block w-full whitespace-nowrap px-3 py-2 text-left text-text transition-colors hover:bg-surface-raised hover:text-accent"
             >
               Mark unread
             </button>

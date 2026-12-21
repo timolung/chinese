@@ -3,6 +3,8 @@
 // No drill-down inside this popup — the glyph list is inert.
 
 import { BreakdownPanel } from "../ui/BreakdownPanel.tsx";
+import { WordHeader } from "../ui/WordHeader.tsx";
+import { WordGlosses } from "../ui/WordGlosses.tsx";
 import type { CharLookup } from "./useCharBreakdown.ts";
 
 type Props = {
@@ -21,28 +23,14 @@ export function CharBreakdownPopup({ glyph, lookup, onClose }: Props) {
         }}
         className="pointer-events-auto w-full max-w-sm cursor-pointer space-y-3 rounded-lg border border-accent-border bg-surface/95 p-4 shadow-md backdrop-blur"
       >
-        <div>
-          <div className="zh text-4xl text-text">{glyph}</div>
-          {lookup ? (
-            <>
-              <div className="mt-1 flex items-center gap-2">
-                <span className="font-display text-sm text-text-muted">
-                  {lookup.pinyin}
-                </span>
-                <span className="rounded-sm bg-surface-raised px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-text-dim">
-                  HSK {lookup.vocab.hsk_level}
-                </span>
-              </div>
-              {lookup.gloss ? (
-                <div className="mt-0.5 text-xs text-text-dim">
-                  {lookup.gloss}
-                </div>
-              ) : null}
-            </>
-          ) : (
-            <div className="mt-1 text-xs text-text-dim">Not in vocab</div>
-          )}
-        </div>
+        <WordHeader
+          text={glyph}
+          pinyin={lookup?.pinyin}
+          meta={lookup ? `HSK ${lookup.vocab.hsk_level}` : "Not in vocab"}
+          size="sm"
+          speak={false}
+        />
+        {lookup?.gloss ? <WordGlosses english={[lookup.gloss]} size="sm" /> : null}
         {lookup?.breakdown ? (
           <BreakdownPanel breakdown={lookup.breakdown} />
         ) : (

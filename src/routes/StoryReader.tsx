@@ -11,17 +11,22 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Navigate, useNavigate, useParams, Link } from "react-router-dom";
-import { useProgress } from "../data/useProgress.ts";
+import { updateProgress, useProgress } from "../data/useProgress.ts";
 import { useVocab } from "../data/useVocab.ts";
 import type { CaptionToken } from "../video/types.ts";
-import { WordPopup } from "../video/WordPopup.tsx";
+import { WordPopup } from "../word-card/WordPopup.tsx";
 import type { Story } from "../stories/types.ts";
 import { useStoriesRead } from "../stories/useStoriesRead.ts";
 import { ReadToggleButton } from "../stories/ReadToggleButton.tsx";
 import { useCedict } from "../stories/useCedict.ts";
 import { getMaxKeyLen } from "../stories/cedictStore.ts";
 import { segment, type RawToken } from "../stories/segmenter.ts";
+import {
+  incrementCountersForStory,
+  uniqueWordsInStory,
+} from "../stories/useStorySeenCounter.ts";
 import { tokenClass, tokenStateFrom } from "../ui/tokenStyles.ts";
+import { autoSpeak } from "../speech/autoSpeak.ts";
 import type { ProgressRow, Vocab } from "../data/types.ts";
 
 const storyModules = import.meta.glob<{ default: Story }>(
@@ -136,6 +141,7 @@ export function StoryReader() {
   const closePopup = useCallback(() => setPressedToken(null), []);
   const onTokenTap = useCallback((token: CaptionToken) => {
     setPressedToken((prev) => (prev === token ? null : token));
+    autoSpeak("stories", token.text);
   }, []);
 
   if (notFound) return <Navigate to="/stories" replace />;
@@ -161,19 +167,6 @@ export function StoryReader() {
           {!cedictReady ? " · loading dictionary…" : ""}
         </span>
       </div>
-
-      <ReadToggleButton
-        read={isRead}
-        onMarkRead={() => {
-          if (!id) return;
-          markRead(id);
-          navigate("/stories");
-        }}
-        onMarkUnread={() => {
-          if (!id) return;
-          markUnread(id);
-        }}
-      />
 
       <header className="space-y-1">
         <h1 className="zh text-3xl font-medium">
@@ -213,6 +206,30 @@ export function StoryReader() {
           </p>
         ))}
       </article>
+
+      <ReadToggleButton
+        read={isRead}
+        onMarkRead={() => {
+          if (!id || !story) return;
+          // Check before markRead writes the row: an existing synced row
+          // means another device already counted this story's words.
+          const readBeforeElsewhere = !!progress[`story:${id}`];
+          markRead(id);
+          const words = uniqueWordsInStory(story, dict);
+          incrementCountersForStory({
+            storyId: id,
+            words,
+            vocabByHeadword,
+            update: updateProgress,
+            readBeforeElsewhere,
+          });
+          navigate(`/stories/${id}/summary`);
+        }}
+        onMarkUnread={() => {
+          if (!id) return;
+          markUnread(id);
+        }}
+      />
 
       {pressedToken ? (
         <>

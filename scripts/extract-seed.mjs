@@ -63,13 +63,29 @@ function splitDef(def) {
     .slice(0, 3);
 }
 
-// Preserve section tags from a prior vocab.json (expensive to recompute —
-// scripts/tag-sections.mjs classifies with Claude Haiku).
-const priorSections = new Map();
+// Preserve derived fields from a prior vocab.json. `section` comes from
+// tag-sections.mjs (Claude Haiku, costs money). `pos`, `classifier`,
+// and `freq_rank` come from enrich-vocab.mjs (free but a separate run).
+// Anything we don't recognize is also carried through so nothing is lost
+// to a fresh extraction.
+const CORE_FIELDS = new Set([
+  "id",
+  "simplified",
+  "pinyin",
+  "english",
+  "hsk_level",
+]);
+const priorExtras = new Map();
 if (fs.existsSync(OUT)) {
   try {
     const prior = JSON.parse(fs.readFileSync(OUT, "utf8"));
-    for (const v of prior) if (v.section) priorSections.set(v.id, v.section);
+    for (const v of prior) {
+      const extras = {};
+      for (const [k, val] of Object.entries(v)) {
+        if (!CORE_FIELDS.has(k) && val !== undefined) extras[k] = val;
+      }
+      if (Object.keys(extras).length > 0) priorExtras.set(v.id, extras);
+    }
   } catch {
     /* fresh write is fine */
   }
@@ -91,8 +107,8 @@ for (const [levelStr, file] of Object.entries(LEVEL_FILES)) {
     index += 1;
     const id = `hsk3-${level}-${String(index).padStart(3, "0")}`;
     const entry = { id, simplified, pinyin, english, hsk_level: level };
-    const section = priorSections.get(id);
-    if (section) entry.section = section;
+    const extras = priorExtras.get(id);
+    if (extras) Object.assign(entry, extras);
     out.push(entry);
   }
 }
@@ -101,13 +117,13 @@ fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + "\n");
 
 const byLevel = {};
-let untagged = 0;
+let untaggedSection = 0;
 for (const e of out) {
   byLevel[e.hsk_level] = (byLevel[e.hsk_level] ?? 0) + 1;
-  if (!e.section) untagged++;
+  if (!e.section) untaggedSection++;
 }
 console.log(`Wrote ${out.length} entries to ${path.relative(process.cwd(), OUT)}`);
 for (const level of Object.keys(LEVEL_FILES)) {
   console.log(`  HSK ${level}: ${byLevel[level] ?? 0}`);
 }
-console.log(`  untagged (no section): ${untagged}`);
+console.log(`  untagged (no section): ${untaggedSection}`);

@@ -37,6 +37,8 @@ import {
 } from "./lib/transcribe-and-tokenize.mjs";
 import { ensureChannelIds, discoverChannel } from "./lib/rss-discover.mjs";
 import { fetchWatchMetadata } from "./lib/youtube-watch-scrape.mjs";
+import { fetchDurations } from "./lib/youtube-duration.mjs";
+import { fetchSavedVideoIds, sheetsUrl } from "./lib/saved-videos.mjs";
 import {
   fetchTranscript,
   toWhisperShape,
@@ -57,15 +59,15 @@ const MIN_FEED_SIZE = 15;
 const TARGET_IMPORTS = 15;
 const MAX_ATTEMPTS = 100;
 const MAX_WALL_MS = 35 * 60 * 1000;
-const MAX_DURATION_S = 300;
+const MAX_DURATION_S = 900;
 const BLOCKLIST_RETRY_LIMIT = 3;
 // Blocklist entries older than this get dropped at the start of each run.
 // Lets videos re-enter the candidate pool when YouTube later adds captions
-// or our adapter improves. 100d ≈ 33 refresh cycles at the 3d cadence.
+// or our adapter improves. 100d ≈ 20 refresh cycles at the 5d cadence.
 const BLOCKLIST_TTL_DAYS = 100;
 // Sliding window: any entry imported less than this many days ago is
 // protected from eviction even if the feed goes over FEED_CAP. At the
-// every-3-day cron cadence this guarantees ≥4 refresh cycles of visibility.
+// every-5-day cron cadence this guarantees ≥2 refresh cycles of visibility.
 const MIN_RETENTION_DAYS = 14;
 const MIN_RETENTION_MS = MIN_RETENTION_DAYS * 24 * 60 * 60 * 1000;
 
@@ -212,8 +214,51 @@ for (const ch of targetChannels) {
   if (shuffled.length > 0) buckets.push(shuffled);
 }
 
-const candidates = roundRobin(shuffle(buckets));
+let candidates = roundRobin(shuffle(buckets));
 console.log(`[refresh-feed] ${candidates.length} candidates in pool`);
+
+// Pre-filter by duration using the YouTube Data API v3 when a key is
+// present. One batched call per ≤50 IDs, 1 quota unit each (10k/day
+// free). Cheaper and bot-wall-proof compared to scraping the watch
+// page per candidate. Over-long videos get blocklisted here so they
+// never cost a transcript credit. When the key is missing or the API
+// errors, we fall through to the per-candidate watch-page scrape
+// below — existing behavior.
+if (process.env.YOUTUBE_API_KEY && candidates.length > 0) {
+  const durationsByVideoId = new Map();
+  try {
+    const got = await fetchDurations(candidates.map((c) => c.youtubeId));
+    for (const [id, s] of got) durationsByVideoId.set(id, s);
+    console.log(
+      `[duration-prefilter] resolved ${got.size}/${candidates.length} via YouTube API`,
+    );
+  } catch (e) {
+    console.log(
+      `[duration-prefilter] API call failed (${e.message.split("\n")[0]}) — falling back to per-candidate watch-page scrape`,
+    );
+  }
+  if (durationsByVideoId.size > 0) {
+    const before = candidates.length;
+    const kept = [];
+    let tooLong = 0;
+    for (const cand of candidates) {
+      const s = durationsByVideoId.get(cand.youtubeId);
+      if (s != null && s > MAX_DURATION_S) {
+        tooLong += 1;
+        recordFailure(blocklist, cand.youtubeId, "too-long");
+        blocklist[cand.youtubeId].attempts = BLOCKLIST_RETRY_LIMIT;
+        continue;
+      }
+      cand.prefilteredDurationS = s ?? null;
+      kept.push(cand);
+    }
+    if (tooLong > 0) writeJson(BLOCKLIST_JSON, blocklist);
+    candidates = kept;
+    console.log(
+      `[duration-prefilter] dropped ${tooLong} over-${MAX_DURATION_S}s videos; ${candidates.length}/${before} candidates remain`,
+    );
+  }
+}
 
 if (DRY_RUN) {
   for (const c of candidates.slice(0, 30)) {
@@ -333,7 +378,8 @@ for (const cand of candidates) {
     title_en: titleZh,
     section,
     hsk_floor: 1,
-    duration_s: meta?.durationS ?? inferredDurationS,
+    duration_s:
+      meta?.durationS ?? cand.prefilteredDurationS ?? inferredDurationS,
     channel_handle: cand.channel.handle,
     imported_at: new Date().toISOString(),
   });
@@ -352,16 +398,31 @@ const combined = [...newEntries, ...feed];
 // always kept. Older entries fill the remaining slots up to FEED_CAP,
 // newest-first; anything past that is pruned. Captions for pruned items
 // are deleted unless the owner has saved them to data/videos.json.
+// Videos the owner starred (synced "video:<id>" rows) are never pruned
+// and don't count toward the cap. If saved ids can't be read, skip
+// pruning entirely this run rather than risk deleting a saved video.
+const savedIds = await fetchSavedVideoIds(sheetsUrl(REPO_ROOT));
+if (savedIds === null) {
+  console.log("[prune] could not read saved videos from backend — skipping prune this run");
+} else {
+  console.log(`[prune] ${savedIds.size} saved video(s) exempt`);
+}
 const now = Date.now();
+const isSaved = (e) => savedIds === null || savedIds.has(e.id);
 const isProtected = (e) => {
   const ts = e.imported_at ? new Date(e.imported_at).getTime() : 0;
   return now - ts < MIN_RETENTION_MS;
 };
+const savedEntries = combined.filter((e) => !isProtected(e) && isSaved(e));
 const protectedEntries = combined.filter(isProtected);
-const olderEntries = combined.filter((e) => !isProtected(e));
+const olderEntries = combined.filter((e) => !isProtected(e) && !isSaved(e));
 const effectiveCap = Math.max(FEED_CAP, MIN_FEED_SIZE);
 const slotsLeft = Math.max(0, effectiveCap - protectedEntries.length);
-const kept = [...protectedEntries, ...olderEntries.slice(0, slotsLeft)];
+const kept = [
+  ...protectedEntries,
+  ...olderEntries.slice(0, slotsLeft),
+  ...savedEntries,
+];
 const pruned = olderEntries.slice(slotsLeft);
 
 const libraryIds = new Set(videos.map((v) => v.id));

@@ -10,32 +10,111 @@ type NavItem = {
 
 // Tap "Feed" → /feed. Press-and-hold "Feed" → submenu with "Saved".
 const navItems: NavItem[] = [
-  { to: "/review", label: "Review" },
-  { to: "/library", label: "Library" },
+  { to: "/", label: "Home" },
+  {
+    to: "/review",
+    label: "Review",
+    children: [{ to: "/review/sentences", label: "Sentences" }],
+  },
+  {
+    to: "/library",
+    label: "Library",
+    children: [{ to: "/library/grammar", label: "Grammar" }],
+  },
   { to: "/feed", label: "Feed", children: [{ to: "/video", label: "Saved" }] },
   { to: "/stories", label: "Stories" },
   { to: "/settings", label: "Settings" },
 ];
 
 const HOLD_MS = 450;
+const PANDA_HOP_MS = 500;
 
 export function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [pandaBoing, setPandaBoing] = useState(false);
+  const [pandaNonce, setPandaNonce] = useState(0);
+  const pandaTimer = useRef<number | null>(null);
   const location = useLocation();
+
+  const headerRef = useRef<HTMLElement | null>(null);
 
   const closeMenu = () => setMenuOpen(false);
 
+  // Mobile menu: dismiss on any tap outside the header or any scroll.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onDown = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setMenuOpen(false);
+    };
+    const onScroll = () => setMenuOpen(false);
+    const onTouchMove = (e: TouchEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    window.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("scroll", onScroll, { capture: true });
+      window.removeEventListener("touchmove", onTouchMove);
+    };
+  }, [menuOpen]);
+
+  const triggerHop = () => {
+    if (pandaTimer.current !== null) window.clearTimeout(pandaTimer.current);
+    setPandaBoing(true);
+    setPandaNonce((n) => n + 1);
+    pandaTimer.current = window.setTimeout(() => {
+      setPandaBoing(false);
+      pandaTimer.current = null;
+    }, PANDA_HOP_MS);
+  };
+
+  const pokePanda = () => {
+    closeMenu();
+    triggerHop();
+  };
+
+  useEffect(
+    () => () => {
+      if (pandaTimer.current !== null) window.clearTimeout(pandaTimer.current);
+    },
+    [],
+  );
+
   return (
     <div className="mx-auto flex min-h-full max-w-3xl flex-col">
-      <header className="sticky top-0 z-40 flex h-[var(--header-h)] items-center justify-between gap-3 border-b border-border bg-bg/95 px-4 backdrop-blur">
-        <NavLink
-          to="/"
-          onClick={closeMenu}
-          className="flex items-center gap-2 font-display text-lg font-medium tracking-tight text-text transition-colors duration-200 hover:text-accent"
-        >
-          <img src="./panda.svg" alt="" className="h-6 w-6" />
-          HSK
-        </NavLink>
+      <header ref={headerRef} className="sticky top-0 z-40 flex h-[var(--header-h)] items-center justify-between gap-3 border-b border-border bg-bg/95 px-4 backdrop-blur">
+        <div className="flex items-center gap-2 font-display text-lg font-medium tracking-tight">
+          <NavLink
+            to="/"
+            onClick={pokePanda}
+            aria-label="Home"
+            className="-m-1 inline-flex items-center justify-center rounded-full p-1 focus:outline-none focus-visible:outline-none"
+          >
+            <img
+              key={pandaNonce}
+              src="./panda.svg"
+              alt=""
+              className={
+                "h-6 w-6 " +
+                (pandaBoing
+                  ? "[animation:panda-roll_0.5s_cubic-bezier(0.22,1,0.36,1)]"
+                  : "")
+              }
+            />
+          </NavLink>
+          <NavLink
+            to="/"
+            onClick={() => {
+              closeMenu();
+              triggerHop();
+            }}
+            className="text-text transition-colors duration-200 hover:text-accent"
+          >
+            HSK
+          </NavLink>
+        </div>
 
         {/* Desktop nav */}
         <div className="hidden items-center gap-3 md:flex">

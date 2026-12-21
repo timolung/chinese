@@ -4,7 +4,7 @@ import videosData from "../../data/videos.json";
 import feedData from "../../data/feed.json";
 import { YouTubePlayer, type PlayerApi } from "../video/YouTubePlayer.tsx";
 import { CurrentCueStrip } from "../video/CurrentCueStrip.tsx";
-import { WordPopup } from "../video/WordPopup.tsx";
+import { WordPopup } from "../word-card/WordPopup.tsx";
 import { useCaptions } from "../video/useCaptions.ts";
 import type { CaptionToken } from "../video/types.ts";
 import { useSpeedPref } from "../video/useSpeedPref.ts";

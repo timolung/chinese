@@ -7,6 +7,9 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useVocab } from "../data/useVocab.ts";
 import { updateProgress, useProgress } from "../data/useProgress.ts";
 import { matchesQuery, scoreQuery } from "../library/search.ts";
+import { SearchInput } from "../library/SearchInput.tsx";
+import { LibraryTabs } from "../ui/LibraryTabs.tsx";
+import { autoSpeak } from "../speech/autoSpeak.ts";
 import { markLearned, resetToNew, toggleStarred } from "../review/sm2.ts";
 import { Chip } from "../ui/Chip.tsx";
 import sectionsJson from "../../data/sections.json";
@@ -71,22 +74,46 @@ function writeParams(sp: URLSearchParams, p: ParsedParams): URLSearchParams {
   return next;
 }
 
+// HSK 3.0 lists a handful of polysemous characters at multiple levels
+// (打, 好, 花, etc.) — the upstream krmanik TSVs carry identical rows at
+// each level, so for the library we collapse to the lowest level the
+// character was introduced at.
+function dedupeByHanzi<T extends { simplified: string; hsk_level: number }>(
+  list: T[],
+): T[] {
+  const seen = new Map<string, T>();
+  for (const v of list) {
+    const prev = seen.get(v.simplified);
+    if (!prev || v.hsk_level < prev.hsk_level) seen.set(v.simplified, v);
+  }
+  return [...seen.values()];
+}
+
 export function Library() {
-  const vocab = useVocab();
+  const rawVocab = useVocab();
+  const vocab = useMemo(() => dedupeByHanzi(rawVocab), [rawVocab]);
   const { data: progress } = useProgress();
   const [sp, setSp] = useSearchParams();
   const parsed = parseParams(sp);
   const sections = (sectionsJson as SectionsDoc).sections;
 
-  function patch(update: Partial<ParsedParams> & { resetPage?: boolean }) {
+  function patch(
+    update: Partial<ParsedParams> & { resetPage?: boolean },
+    opts?: { replace?: boolean },
+  ) {
     const merged: ParsedParams = {
       ...parsed,
       ...update,
       page: update.resetPage ? 1 : update.page ?? parsed.page,
     };
-    setSp(writeParams(sp, merged));
+    setSp(writeParams(sp, merged), { replace: opts?.replace ?? false });
   }
 
+  // URL as a single stable key for memoizing filter work. Without this
+  // the `parsed` object is reconstructed every render (Sets, new object
+  // identity) so useMemo never actually memoizes — a problem during
+  // delete when onChange fires faster than the 150 ms URL debounce.
+  const spKey = sp.toString();
   const filtered = useMemo(() => {
     const list = vocab.filter((v) => {
       if (parsed.hsk.size && !parsed.hsk.has(v.hsk_level)) return false;
@@ -104,11 +131,13 @@ export function Library() {
       .map((v) => ({ v, s: scoreQuery(v, parsed.q) }))
       .sort((a, b) => b.s - a.s)
       .map((x) => x.v);
-  }, [vocab, progress, parsed]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [vocab, progress, spKey]);
 
   // Per-HSK counts for the chip labels. Counts respect every active
   // filter except HSK itself, so each chip shows how many rows would
   // appear if that level were added to the current selection.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const hskCounts = useMemo(() => {
     const out: Record<HskLevel, number> = {
       1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0,
@@ -124,7 +153,7 @@ export function Library() {
       out[v.hsk_level]++;
     }
     return out;
-  }, [vocab, progress, parsed.q, parsed.section, parsed.status, parsed.starred]);
+  }, [vocab, progress, spKey]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const page = Math.min(parsed.page, totalPages);
@@ -173,6 +202,7 @@ export function Library() {
 
   return (
     <div className="space-y-5">
+      <LibraryTabs />
       <div>
         <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
           Library
@@ -207,10 +237,11 @@ export function Library() {
 
       <section className="space-y-3">
         <FilterRow label="Search">
-          <input
-            type="search"
+          <SearchInput
             value={parsed.q}
-            onChange={(e) => patch({ q: e.target.value, resetPage: true })}
+            onChange={(q) =>
+              patch({ q, resetPage: true }, { replace: true })
+            }
             placeholder="hanzi, pinyin, or English"
             className="w-full max-w-xs rounded-sm border border-border bg-surface px-2 py-1 text-sm text-text placeholder:text-text-dim"
           />
@@ -222,6 +253,7 @@ export function Library() {
               label={`HSK ${n} · ${hskCounts[n]}`}
               active={parsed.hsk.has(n)}
               onClick={() => toggleHsk(n)}
+              size="sm"
             />
           ))}
           <HigherLevelSelect
@@ -259,7 +291,12 @@ export function Library() {
             onChange={(e) =>
               patch({ section: e.target.value, resetPage: true })
             }
-            className="rounded-sm border border-border bg-surface px-2 py-1 text-sm text-text"
+            className={
+              "rounded-sm border px-2 py-1 text-xs transition-colors " +
+              (parsed.section !== "all"
+                ? "border-accent bg-accent-bg text-accent-fg"
+                : "border-border bg-surface text-text-muted hover:border-accent-border")
+            }
           >
             <option value="all">All sections</option>
             {sections.map((s) => (
@@ -285,6 +322,7 @@ export function Library() {
                   <Link
                     to={`/word/${v.id}`}
                     state={{ fromLibrarySearch: sp.toString() }}
+                    onClick={() => autoSpeak("library", v.simplified)}
                     className="flex min-w-0 flex-1 items-baseline gap-2"
                   >
                     <span className="zh text-2xl text-text">{v.simplified}</span>
@@ -464,7 +502,7 @@ function HigherLevelSelect({
           : "border-border bg-surface text-text-muted hover:border-accent-border")
       }
     >
-      <option value="none">No HSK 4-7+</option>
+      <option value="none">Levels+</option>
       {HIGHER_LEVELS.map((n) => (
         <option key={n} value={String(n)}>
           {hskLabel(n)} · {counts[n]}

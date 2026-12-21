@@ -7,6 +7,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ProgressRow } from "./types.ts";
+import { normalizeProgressRow } from "./normalizeProgressRow.ts";
 import {
   clearCachedPassword,
   fetchProgress,
@@ -82,47 +83,7 @@ function savePending() {
   }
 }
 
-function coerceBool(v: unknown): boolean {
-  if (typeof v === "boolean") return v;
-  if (typeof v === "string") return v.toLowerCase() === "true";
-  return Boolean(v);
-}
-
-function coerceNum(v: unknown, dflt = 0): number {
-  if (typeof v === "number") return v;
-  if (typeof v === "string" && v.trim() !== "") {
-    const n = Number(v);
-    if (!Number.isNaN(n)) return n;
-  }
-  return dflt;
-}
-
-function normalizeStatus(v: unknown): ProgressRow["status"] {
-  if (v === "learning" || v === "learned" || v === "new") return v;
-  return "new";
-}
-
-function coerceOptString(v: unknown): string | undefined {
-  if (v == null) return undefined;
-  const s = String(v);
-  return s === "" ? undefined : s;
-}
-
-function normalizeRow(raw: Partial<ProgressRow>): ProgressRow {
-  return {
-    id: String(raw.id ?? ""),
-    starred: coerceBool(raw.starred),
-    status: normalizeStatus(raw.status),
-    ease: coerceNum(raw.ease, 2.5),
-    interval_days: coerceNum(raw.interval_days, 0),
-    reps: coerceNum(raw.reps, 0),
-    due: String(raw.due ?? new Date().toISOString()),
-    last_reviewed: String(raw.last_reviewed ?? ""),
-    review_count: coerceNum(raw.review_count, 0),
-    correct_count: coerceNum(raw.correct_count, 0),
-    updated_at: coerceOptString(raw.updated_at),
-  };
-}
+const normalizeRow = normalizeProgressRow;
 
 // Compare rows ignoring updated_at. Used to detect "round-tripped
 // without server-side timestamp" vs. "real divergence".
@@ -137,7 +98,9 @@ function rowsEqualExceptTimestamp(a: ProgressRow, b: ProgressRow): boolean {
     a.due === b.due &&
     a.last_reviewed === b.last_reviewed &&
     a.review_count === b.review_count &&
-    a.correct_count === b.correct_count
+    a.correct_count === b.correct_count &&
+    a.story_seen_count === b.story_seen_count &&
+    a.story_last_seen === b.story_last_seen
   );
 }
 
