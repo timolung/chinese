@@ -1,36 +1,58 @@
-// English → type Chinese. Exact match auto-grades; otherwise highlight
-// shared words and self-grade.
+// English → type Chinese. Check always shows the reference (shared words
+// highlighted, pinyin). Exact answers grade themselves (Next); otherwise
+// a bottom bar to self-grade, and a grade moves on. A literal word-by-word gloss can be shown
+// under the (often loose) English, and sits under each word in the
+// reference after checking.
 
 import { useState } from "react";
 import { segmentSentence } from "../sentences/segments.ts";
 import { SentencePlayButton } from "../sentences/SentencePlayButton.tsx";
 import { getSoundOn } from "../settings/useSoundPref.ts";
+import { stopSentence } from "../sentences/playSentence.ts";
 import { Tap, useIsVocab } from "./Tap.tsx";
 import { isExactTranslation, matchedTokens } from "./grading.ts";
 import type { ExerciseProps } from "./exerciseProps.ts";
 import type { Grade } from "./types.ts";
+import { GradeBar } from "./GradeBar.tsx";
+import { LiteralToggle } from "./LiteralToggle.tsx";
+import { useLiteral } from "./useLiteral.ts";
 
-export function Translate({ sentence, result, onAnswer, srcRef, onWordTap }: ExerciseProps) {
+export function Translate({
+  sentence,
+  result,
+  onAnswer,
+  srcRef,
+  onWordTap,
+  onNext,
+}: ExerciseProps) {
   const isVocab = useIsVocab();
   const [text, setText] = useState("");
   const [checked, setChecked] = useState(false);
+  const literal = useLiteral(sentence.id);
 
   function check() {
+    setChecked(true);
+    // Exact match grades itself: same answer tile, shell shows Next.
     if (isExactTranslation(text, sentence.zh)) onAnswer("correct", text);
-    else setChecked(true);
+  }
+
+  // Self-grade: record and move on in one tap (like flashcard ratings).
+  function grade(g: Grade) {
+    onAnswer(g, text);
+    stopSentence();
+    onNext?.();
   }
 
   const showCompare = checked || result;
   const hits = matchedTokens(text, sentence.tok);
-  const grades: Array<[Grade, string, string]> = [
-    ["wrong", "Missed", "border-[var(--warn)]/50 bg-[var(--warn)]/15 text-[var(--warn)]"],
-    ["close", "Close", "border-[var(--highlight)]/50 bg-[var(--highlight)]/15 text-[var(--highlight)]"],
-    ["correct", "Got it", "border-[var(--accent)]/50 bg-[var(--accent)]/15 text-[var(--accent)]"],
-  ];
+  let tokIdx = 0; // walks sentence.tok alongside token segments
 
   return (
     <div className="space-y-4">
-      <p className="font-display text-xl text-text">{sentence.en}</p>
+      <div className="space-y-1">
+        <p className="font-display text-2xl text-text">{sentence.en}</p>
+        <LiteralToggle glosses={literal} />
+      </div>
       <textarea
         lang="zh-CN"
         value={text}
@@ -38,7 +60,7 @@ export function Translate({ sentence, result, onAnswer, srcRef, onWordTap }: Exe
         disabled={!!showCompare}
         rows={2}
         placeholder="Type in Chinese…"
-        className="zh w-full rounded-lg border border-border bg-surface p-3 text-xl text-text outline-none focus:border-accent-border"
+        className="zh w-full rounded-lg border border-border bg-surface p-3 text-2xl text-text outline-none focus:border-accent-border"
       />
       {!showCompare ? (
         <button
@@ -49,7 +71,7 @@ export function Translate({ sentence, result, onAnswer, srcRef, onWordTap }: Exe
           Check
         </button>
       ) : null}
-      {showCompare && result?.grade !== "correct" ? (
+      {showCompare ? (
         <div className="space-y-1 rounded-lg border border-border bg-surface p-3">
           <div className="flex items-center justify-between">
             <span className="text-xs uppercase tracking-wide text-text-dim">
@@ -64,38 +86,47 @@ export function Translate({ sentence, result, onAnswer, srcRef, onWordTap }: Exe
               />
             ) : null}
           </div>
-          <p className="zh text-xl">
-            {segmentSentence(sentence).map((seg, i) =>
-              seg.kind === "token" ? (
-                <Tap
-                  key={i}
-                  word={seg.text}
-                  onWordTap={onWordTap}
-                  isVocab={isVocab}
-                  className={hits.has(seg.text) ? "text-[var(--accent)]" : "text-text"}
-                />
-              ) : (
-                <span key={i} className="text-text">
-                  {seg.text}
+          <p className="flex flex-wrap items-start gap-x-1 gap-y-2">
+            {segmentSentence(sentence).map((seg, i, segs) => {
+              // Punctuation rides along with the word before it, so it
+              // never wraps onto a line by itself.
+              if (seg.kind !== "token")
+                return i === 0 ? (
+                  <span key={i} className="zh text-2xl text-text">
+                    {seg.text}
+                  </span>
+                ) : null;
+              const gloss = literal?.[tokIdx++] ?? "";
+              const after =
+                segs[i + 1]?.kind === "plain" ? segs[i + 1].text : "";
+              return (
+                <span key={i} className="inline-flex flex-col items-center">
+                  <span className="zh text-2xl text-text">
+                    <Tap
+                      word={seg.text}
+                      onWordTap={onWordTap}
+                      isVocab={isVocab}
+                      className={
+                        hits.has(seg.text)
+                          ? "text-[var(--accent)]"
+                          : "text-text"
+                      }
+                    />
+                    {after}
+                  </span>
+                  {gloss ? (
+                    <span className="max-w-[7rem] text-center text-[11px] leading-tight text-text-dim">
+                      {gloss}
+                    </span>
+                  ) : null}
                 </span>
-              ),
-            )}
+              );
+            })}
           </p>
+          <p className="pt-1 text-sm text-text-muted">{sentence.py}</p>
         </div>
       ) : null}
-      {checked && !result ? (
-        <div className="grid grid-cols-3 gap-2">
-          {grades.map(([g, label, cls]) => (
-            <button
-              key={g}
-              onClick={() => onAnswer(g, text)}
-              className={`rounded-lg border py-3 text-sm font-medium ${cls}`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      ) : null}
+      {checked && !result ? <GradeBar onGrade={grade} /> : null}
     </div>
   );
 }

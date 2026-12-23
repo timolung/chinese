@@ -43,6 +43,7 @@ export function makeItem(
   types: ExerciseType[],
   attempt: 1 | 2,
   exclude?: Set<string>,
+  maxUnknown?: number, // see pickSentence
 ): Item | null {
   const v = ctx.vocabById.get(wordId);
   if (!v) return null;
@@ -57,6 +58,7 @@ export function makeItem(
       progress: ctx.progress,
       vocabByHeadword: ctx.vocabByHeadword,
       rng: ctx.rng,
+      maxUnknown,
     });
     if (!s) continue;
     const item: Item = {

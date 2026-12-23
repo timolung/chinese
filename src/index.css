@@ -104,3 +104,22 @@ select.text-accent-fg {
     transform: rotate(360deg);
   }
 }
+
+/* Login tile shake on a wrong password. */
+@keyframes login-shake {
+  0%, 100% { transform: translateX(0); }
+  15%, 55% { transform: translateX(-8px); }
+  35%, 75% { transform: translateX(8px); }
+}
+.animate-shake {
+  animation: login-shake 0.4s ease-in-out;
+}
+
+/* Daily streak banner slide-in (keeps the -50% x centering). */
+@keyframes streak-in {
+  from { opacity: 0; transform: translate(-50%, -12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.animate-streak-in {
+  animation: streak-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}

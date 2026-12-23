@@ -4,8 +4,8 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import sectionsJson from "../../data/sections.json";
 import type { ReviewMode } from "../review/queries.ts";
-import { limitFor, useSessionSize } from "../review/sessionSize.ts";
-import { SessionSizePicker } from "../review/SessionSizePicker.tsx";
+import { SENTENCE_SIZES, useSentenceSize } from "../review/sizeSetting.ts";
+import { SizeChips } from "../review/SizeChips.tsx";
 import { buildDeck, deckWordIds } from "./deck.ts";
 import { usePracticeSession } from "./store.ts";
 import { useBuildCtx } from "./useBuildCtx.ts";
@@ -38,7 +38,7 @@ const pill = (on: boolean) =>
 export function PracticeSetup() {
   const navigate = useNavigate();
   const ctx = useBuildCtx();
-  const { size } = useSessionSize();
+  const { size, setSize } = useSentenceSize();
   const start = usePracticeSession((s) => s.start);
   const [deckKey, setDeckKey] = useState<DeckKey>("learning");
   const [type, setType] = useState<TypeChoice>("mix");
@@ -51,7 +51,7 @@ export function PracticeSetup() {
   function go() {
     if (!ctx) return;
     const deck = { mode: modeFor(deckKey), type };
-    const items = buildDeck(ctx, deck, limitFor(size));
+    const items = buildDeck(ctx, deck, size);
     if (items.length === 0) return;
     start(deck, items);
     navigate("/review/sentences/session");
@@ -121,7 +121,7 @@ export function PracticeSetup() {
         <h2 className="text-sm font-medium uppercase tracking-wide text-text-dim">
           Session size
         </h2>
-        <SessionSizePicker />
+        <SizeChips options={SENTENCE_SIZES} value={size} onChange={setSize} label="" />
       </section>
 
       <button

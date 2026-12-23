@@ -101,4 +101,19 @@ describe("deriveGrowthPoints", () => {
     const pts = deriveGrowthPoints(progress, 6);
     assert.equal(pts.length, 6);
   });
+
+  it("ignores day: activity rows", () => {
+    const base: Progress = {
+      a: mkRow("a", { status: "learned", last_reviewed: "2026-11-01" }),
+    };
+    const withDay: Progress = {
+      ...base,
+      "day:2026-12-22": mkRow("day:2026-12-22", {
+        updated_at: "2026-12-22T10:00:00.000Z",
+        cards_done: 4,
+        sentences_done: 2,
+      }),
+    };
+    assert.deepEqual(deriveGrowthPoints(withDay), deriveGrowthPoints(base));
+  });
 });

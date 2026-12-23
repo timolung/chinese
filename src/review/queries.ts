@@ -42,6 +42,23 @@ function matchesScope(v: Vocab, scope: LearnedScope | undefined): boolean {
   return true;
 }
 
+// Learn-new order: HSK level, then word frequency (most common first).
+// vocab.json is alphabetical within a level (the official list order),
+// which made a session all "b" words. Cached per vocab array.
+const learnOrderCache = new WeakMap<Vocab[], Vocab[]>();
+export function learnOrder(vocab: Vocab[]): Vocab[] {
+  let out = learnOrderCache.get(vocab);
+  if (!out) {
+    out = [...vocab].sort(
+      (a, b) =>
+        a.hsk_level - b.hsk_level ||
+        (a.freq_rank ?? Infinity) - (b.freq_rank ?? Infinity),
+    );
+    learnOrderCache.set(vocab, out);
+  }
+  return out;
+}
+
 export function buildQueue(
   vocab: Vocab[],
   progress: Record<string, ProgressRow>,
@@ -56,16 +73,15 @@ export function buildQueue(
         .filter((v) => isDue(progress[v.id] ?? null, now))
         .map((v) => v.id);
     case "new": {
-      const unseen = vocab.filter((v) => isUnseen(progress[v.id]));
+      const unseen = learnOrder(vocab).filter((v) => isUnseen(progress[v.id]));
       if (unseen.length === 0) return [];
       const limit = Math.max(1, mode.limit);
-      // Anchor: earliest-HSK-level unlearned word in file order.
+      // Anchor: most common unlearned word at the earliest HSK level.
       const anchor = unseen[0]!;
       const picked = new Set<string>();
       const result: Vocab[] = [];
-      // Phase 1: pack same-section words first, HSK-sorted (vocab is
-      // already HSK-sorted so a straight filter preserves same-level-
-      // first ordering within the section).
+      // Phase 1: pack same-section words first (learnOrder keeps
+      // same-level, most-common-first ordering within the section).
       if (anchor.section) {
         for (const v of unseen) {
           if (v.section !== anchor.section) continue;
@@ -78,7 +94,7 @@ export function buildQueue(
         picked.add(anchor.id);
       }
       // Phase 2: thin-section fallback — fill with next unlearned
-      // words in file order regardless of section.
+      // words in learn order regardless of section.
       if (result.length < limit) {
         for (const v of unseen) {
           if (picked.has(v.id)) continue;
@@ -161,7 +177,7 @@ export function predictedAnchor(
   progress: Record<string, ProgressRow>,
 ): AnchorInfo | null {
   let anchor: Vocab | null = null;
-  for (const v of vocab) {
+  for (const v of learnOrder(vocab)) {
     if (isUnseen(progress[v.id])) {
       anchor = v;
       break;

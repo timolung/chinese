@@ -1,0 +1,41 @@
+// Everything shown under a flashcard once it is revealed.
+
+import type { Vocab } from "../data/types.ts";
+import { useEnrichment } from "../data/useEnrichment.ts";
+import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
+import { ExampleWithPopup } from "../word-card/ExampleWithPopup.tsx";
+import { SentencesButton } from "../word-card/SentencesButton.tsx";
+import { CardActions } from "../ui/CardActions.tsx";
+import { WordHeader } from "../ui/WordHeader.tsx";
+import { WordGlosses } from "../ui/WordGlosses.tsx";
+import { WordStats } from "../ui/WordStats.tsx";
+import { vocabMeta } from "../ui/vocabMeta.ts";
+
+export function CardDetail({ card }: { card: Vocab }) {
+  const { data: enrichment } = useEnrichment();
+  return (
+    <div className="mt-4 space-y-4 pb-40">
+      <WordHeader
+        text={card.simplified}
+        pinyin={card.pinyin}
+        pos={card.pos}
+        meta={vocabMeta(card)}
+        size="lg"
+        showGlyph={false}
+      />
+      <WordGlosses english={card.english} size="lg" />
+      <CardActions id={card.id} />
+      <BreakdownWithDrillDown
+        word={card.simplified}
+        breakdown={enrichment[card.id]?.breakdown ?? null}
+      />
+      <ExampleWithPopup key={`example-${card.id}`} wordId={card.id} />
+      <SentencesButton
+        key={`sentences-${card.id}`}
+        id={card.id}
+        word={card.simplified}
+      />
+      <WordStats id={card.id} />
+    </div>
+  );
+}

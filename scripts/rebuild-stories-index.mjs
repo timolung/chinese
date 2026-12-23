@@ -10,6 +10,11 @@
 // Legacy stories (with pre-tokenized `paragraphs`/`title_tokens`) are
 // handled by reconstructing their raw text, so the script works as a
 // one-shot migration too.
+//
+// Also writes data/story-words.json: { storyId: { vocabId: count } },
+// used to match a lesson's words to a story, and data/story-chars.json:
+// { storyId: "的12一5人" } (each character and its count, left out when 1),
+// used to work out how much of a story you can read.
 
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -19,6 +24,8 @@ import { tokenizeChinese } from "./lib/tokenize-chinese.mjs";
 const REPO_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const STORIES_DIR = join(REPO_ROOT, "data", "stories");
 const INDEX_PATH = join(REPO_ROOT, "data", "stories.index.json");
+const WORDS_PATH = join(REPO_ROOT, "data", "story-words.json");
+const CHARS_PATH = join(REPO_ROOT, "data", "story-chars.json");
 
 function rawTitle(story) {
   if (typeof story.title_raw === "string") return story.title_raw;
@@ -36,10 +43,30 @@ function rawParagraphs(story) {
   return [];
 }
 
-function indexEntry(story) {
-  const paragraphs = rawParagraphs(story);
-  const tokens = tokenizeChinese(paragraphs.join("\n"));
-  const words = tokens.filter((t) => t.kind === "word");
+function wordTokens(story) {
+  return tokenizeChinese(rawParagraphs(story).join("\n")).filter(
+    (t) => t.kind === "word",
+  );
+}
+
+function vocabCounts(words) {
+  const counts = {};
+  for (const { vocab_id } of words)
+    if (vocab_id) counts[vocab_id] = (counts[vocab_id] ?? 0) + 1;
+  return counts;
+}
+
+function charCounts(story) {
+  const counts = new Map();
+  for (const c of rawParagraphs(story).join("").match(/\p{Script=Han}/gu) ?? [])
+    counts.set(c, (counts.get(c) ?? 0) + 1);
+  return [...counts]
+    .sort((a, b) => b[1] - a[1])
+    .map(([c, n]) => (n > 1 ? c + n : c))
+    .join("");
+}
+
+function indexEntry(story, words) {
   const word_count = words.length;
   // "Out of level" = outside the HSK goal (vocab.json). CEDICT-only
   // matches still count as out-of-level: they aren't tracked by SM-2
@@ -68,6 +95,8 @@ function main() {
     .filter((f) => f.endsWith(".json"))
     .sort();
   const entries = [];
+  const storyWords = {};
+  const storyChars = {};
   const started = Date.now();
   for (const f of files) {
     const story = JSON.parse(readFileSync(join(STORIES_DIR, f), "utf8"));
@@ -75,10 +104,15 @@ function main() {
       console.warn(`skip ${f}: missing id`);
       continue;
     }
-    entries.push(indexEntry(story));
+    const words = wordTokens(story);
+    entries.push(indexEntry(story, words));
+    storyWords[story.id] = vocabCounts(words);
+    storyChars[story.id] = charCounts(story);
   }
   entries.sort((a, b) => a.id.localeCompare(b.id));
   writeFileSync(INDEX_PATH, JSON.stringify(entries, null, 2) + "\n");
+  writeFileSync(WORDS_PATH, JSON.stringify(storyWords) + "\n");
+  writeFileSync(CHARS_PATH, JSON.stringify(storyChars) + "\n");
   const ms = Date.now() - started;
   console.log(`stories.index: ${entries.length} entries · ${ms}ms`);
 }

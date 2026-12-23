@@ -1,0 +1,60 @@
+// The story that closes a lesson: the one with the most of its words.
+// Depends only on the words, never on progress or what has been read, so a
+// lesson always gets the same story.
+
+import type { Vocab } from "../data/types.ts";
+
+// The parts of a story index entry used here.
+export type StoryMeta = {
+  id: string;
+  title_zh: string;
+  title_en: string | null;
+  hsk_level: number;
+  section: string;
+  word_count: number;
+};
+
+// storyId → wordId → times used (data/story-words.json).
+export type StoryWords = Record<string, Record<string, number>>;
+
+export type StoryPick = { story: StoryMeta; wordIds: string[] };
+
+function commonest(values: Array<string | undefined>): string | undefined {
+  const n = new Map<string, number>();
+  for (const v of values) if (v) n.set(v, (n.get(v) ?? 0) + 1);
+  return [...n].sort((a, b) => b[1] - a[1])[0]?.[0];
+}
+
+export function pickStory(
+  words: Vocab[],
+  stories: StoryMeta[],
+  storyWords: StoryWords,
+): StoryPick | null {
+  if (stories.length === 0 || words.length === 0) return null;
+  const level = words.reduce((n, w) => n + w.hsk_level, 0) / words.length;
+  const scored = stories.map((story) => {
+    const counts = storyWords[story.id] ?? {};
+    const wordIds = words.map((w) => w.id).filter((id) => counts[id]);
+    return {
+      story,
+      wordIds,
+      uses: wordIds.reduce((n, id) => n + counts[id], 0),
+      distance: Math.abs(story.hsk_level - level),
+    };
+  });
+  let pool = scored;
+  if (scored.every((s) => s.wordIds.length === 0)) {
+    const section = commonest(words.map((w) => w.section));
+    const sameSection = scored.filter((s) => s.story.section === section);
+    if (sameSection.length) pool = sameSection;
+  }
+  const [best] = [...pool].sort(
+    (a, b) =>
+      b.wordIds.length - a.wordIds.length ||
+      a.distance - b.distance ||
+      b.uses - a.uses ||
+      a.story.word_count - b.story.word_count ||
+      a.story.id.localeCompare(b.story.id),
+  );
+  return { story: best.story, wordIds: best.wordIds };
+}

@@ -12,8 +12,8 @@ export function SentencePractice() {
           Sentence practice
         </h1>
         <p className="mt-1 text-sm text-text-muted">
-          Use your words in real sentences. Misses send words back to
-          flashcard review; correct answers don't change the schedule.
+          Use your words in real sentences. Results don't change your
+          flashcard schedule.
         </p>
       </div>
       <PracticeSetup />

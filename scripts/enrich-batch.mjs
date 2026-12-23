@@ -1,11 +1,9 @@
 #!/usr/bin/env node
 // Generate component breakdowns for one batch of vocab entries and
-// POST them to the Apps Script `enrichment` sheet.
+// write them into data/enrichment.json.
 //
 // Env:
-//   ANTHROPIC_API_KEY      required
-//   SITE_WRITE_PASSWORD    required (the raw password, hashed server-side)
-//   VITE_SHEETS_URL        required (read from .env.local if present)
+//   ANTHROPIC_API_KEY      required (read from .env.local if present)
 //
 // Usage:
 //   node scripts/enrich-batch.mjs             # next 150 unenriched
@@ -16,6 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
+import { readEnrichment, writeEnrichment } from "./lib/enrichment-file.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -49,31 +48,16 @@ function require_(name) {
   return process.env[name];
 }
 
-const SHEETS_URL = require_("VITE_SHEETS_URL");
-const WRITE_PASSWORD = require_("SITE_WRITE_PASSWORD");
 const client = new Anthropic({ apiKey: require_("ANTHROPIC_API_KEY") });
 
 const vocab = JSON.parse(fs.readFileSync(VOCAB, "utf8"));
 
-async function fetchExistingIds() {
-  const resp = await fetch(`${SHEETS_URL}?action=enrichment`);
-  const body = await resp.json();
-  if (!body?.ok) throw new Error(body?.error ?? "GET enrichment failed");
-  return new Set(Object.keys(body.data));
-}
+// Rows written after every call so a crash mid-batch keeps progress.
+const enrichment = readEnrichment();
 
-async function writeRows(rows) {
-  const resp = await fetch(SHEETS_URL, {
-    method: "POST",
-    body: JSON.stringify({
-      action: "enrichment",
-      password: WRITE_PASSWORD,
-      data: rows,
-    }),
-  });
-  const body = await resp.json();
-  if (!body?.ok) throw new Error(body?.error ?? "POST enrichment failed");
-  return body.data;
+function writeRows(rows) {
+  for (const r of rows) enrichment[r.id] = r.breakdown;
+  writeEnrichment(enrichment);
 }
 
 const SYSTEM = `You write component breakdowns for Chinese HSK vocabulary.
@@ -181,8 +165,7 @@ function chunks(arr, n) {
 }
 
 async function main() {
-  console.log("fetching current enrichment sheet …");
-  const existing = dryRun ? new Set() : await fetchExistingIds();
+  const existing = new Set(Object.keys(enrichment));
   console.log(`  ${existing.size} entries already have a breakdown`);
 
   const todo = (force ? vocab : vocab.filter((v) => !existing.has(v.id))).slice(
@@ -210,15 +193,12 @@ async function main() {
     }
     const rows = results
       .filter((r) => r?.id && r?.breakdown)
-      .map((r) => ({
-        id: r.id,
-        breakdown_json: JSON.stringify(r.breakdown),
-      }));
+      .map((r) => ({ id: r.id, breakdown: r.breakdown }));
     if (rows.length === 0) {
       console.log(`  call ${i + 1}/${callBatches.length}  no valid rows`);
       continue;
     }
-    await writeRows(rows);
+    writeRows(rows);
     writtenTotal += rows.length;
     const elapsed = ((Date.now() - started) / 1000).toFixed(1);
     console.log(

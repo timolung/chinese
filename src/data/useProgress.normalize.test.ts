@@ -52,3 +52,21 @@ describe("normalizeProgressRow: story_seen_count / story_last_seen", () => {
     assert.equal(row.story_seen_count, 0);
   });
 });
+
+describe("normalizeProgressRow: cards_done / sentences_done", () => {
+  it("hydrates blank cells as undefined and numeric strings as numbers", () => {
+    const blank = normalizeProgressRow({
+      id: "day:2026-12-22",
+      cards_done: "" as unknown as number,
+    });
+    assert.equal(blank.cards_done, undefined);
+    assert.equal(blank.sentences_done, undefined);
+    const filled = normalizeProgressRow({
+      id: "day:2026-12-22",
+      cards_done: "3" as unknown as number,
+      sentences_done: 5,
+    });
+    assert.equal(filled.cards_done, 3);
+    assert.equal(filled.sentences_done, 5);
+  });
+});

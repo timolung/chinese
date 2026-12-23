@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { flushProgressNow } from "../data/useProgress.ts";
 import { Navigate, useNavigate } from "react-router-dom";
-import { limitFor, useSessionSize } from "../review/sessionSize.ts";
+import { useSentenceSize } from "../review/sizeSetting.ts";
 import { WordPopup, type WordPopupToken } from "../word-card/WordPopup.tsx";
 import { requeueItem } from "../sentence-practice/buildItems.ts";
 import { buildDeck } from "../sentence-practice/deck.ts";
@@ -18,8 +18,7 @@ import {
   usePracticeSession,
 } from "../sentence-practice/store.ts";
 import { useBuildCtx } from "../sentence-practice/useBuildCtx.ts";
-import { isExactTranslation } from "../sentence-practice/grading.ts";
-import { recordMiss } from "../sentence-practice/recordMiss.ts";
+import { recordActivity } from "../data/activity.ts";
 import type { Grade } from "../sentence-practice/types.ts";
 import { unknownCount } from "../sentences/rank.ts";
 
@@ -29,7 +28,7 @@ export function SentencePracticeSession() {
   const navigate = useNavigate();
   const session = usePracticeSession();
   const ctx = useBuildCtx();
-  const { size } = useSessionSize();
+  const { size } = useSentenceSize();
   const [popup, setPopup] = useState<WordPopupToken | null>(null);
   const done = isDone(session);
   // Push any miss-driven flashcard updates as soon as the round ends.
@@ -37,7 +36,8 @@ export function SentencePracticeSession() {
     if (done) void flushProgressNow();
   }, [done]);
 
-  if (session.items.length === 0) return <Navigate to="/review/sentences" replace />;
+  if (session.items.length === 0)
+    return <Navigate to="/review/sentences" replace />;
   if (!ctx) return <p className="text-sm text-text-dim">Loading sentences…</p>;
 
   const backToSetup = () => {
@@ -54,15 +54,25 @@ export function SentencePracticeSession() {
           startedAt={session.startedAt}
           finishedAt={session.finishedAt}
           corpus={ctx.corpus}
-          onWordTap={(word, wordId) => setPopup({ text: word, vocab_id: wordId })}
+          onWordTap={(word, wordId) =>
+            setPopup({ text: word, vocab_id: wordId })
+          }
           onTokenTap={(word) =>
-            setPopup({ text: word, vocab_id: ctx.vocabByHeadword.get(word)?.id ?? null })
+            setPopup({
+              text: word,
+              vocab_id: ctx.vocabByHeadword.get(word)?.id ?? null,
+            })
           }
           unknownIn={(id, target) =>
-            unknownCount(ctx.corpus.byId.get(id)!, target, ctx.progress, ctx.vocabByHeadword)
+            unknownCount(
+              ctx.corpus.byId.get(id)!,
+              target,
+              ctx.progress,
+              ctx.vocabByHeadword,
+            )
           }
           onNewRound={() => {
-            const items = buildDeck(ctx, session.deck!, limitFor(size));
+            const items = buildDeck(ctx, session.deck!, size);
             if (items.length) session.start(session.deck!, items);
             else backToSetup();
           }}
@@ -70,7 +80,10 @@ export function SentencePracticeSession() {
         />
         {popup ? (
           <>
-            <div onClick={() => setPopup(null)} className="fixed inset-0 z-40 bg-black/40" />
+            <div
+              onClick={() => setPopup(null)}
+              className="fixed inset-0 z-40 bg-black/40"
+            />
             <WordPopup token={popup} onClose={() => setPopup(null)} />
           </>
         ) : null}
@@ -89,10 +102,13 @@ export function SentencePracticeSession() {
   const Exercise = EXERCISE[item.type];
 
   const onWordTap = (word: string) =>
-    setPopup({ text: word, vocab_id: ctx.vocabByHeadword.get(word)?.id ?? null });
+    setPopup({
+      text: word,
+      vocab_id: ctx.vocabByHeadword.get(word)?.id ?? null,
+    });
 
   function onAnswer(grade: Grade, picked?: string) {
-    recordMiss(item, grade);
+    recordActivity("sentence");
     session.answer(
       grade,
       picked,
@@ -113,14 +129,12 @@ export function SentencePracticeSession() {
       result={result}
       onNext={session.next}
       onExit={() => {
-        if (session.results.length === 0 || confirm("End this round?")) backToSetup();
+        if (session.results.length === 0 || confirm("End this round?"))
+          backToSetup();
       }}
       onWordTap={onWordTap}
-      autoPlayReveal={
-        // Translate plays in its reference box unless it was an exact match.
-        item.type !== "translate" ||
-        isExactTranslation(result?.picked ?? "", sentence.zh)
-      }
+      // Translate shows (and plays) its own reference tile.
+      showReveal={item.type !== "translate"}
     >
       <Exercise
         key={session.index}
@@ -130,10 +144,14 @@ export function SentencePracticeSession() {
         onAnswer={onAnswer}
         onWordTap={onWordTap}
         srcRef={ctx.corpus.srcRef}
+        onNext={session.next}
       />
       {popup ? (
         <>
-          <div onClick={() => setPopup(null)} className="fixed inset-0 z-40 bg-black/40" />
+          <div
+            onClick={() => setPopup(null)}
+            className="fixed inset-0 z-40 bg-black/40"
+          />
           <WordPopup token={popup} onClose={() => setPopup(null)} />
         </>
       ) : null}

@@ -1,4 +1,6 @@
 // Build the sentence from shuffled tiles; decoy tiles must be left out.
+// The right order grades itself (Next); otherwise the answer shows with a
+// bottom bar to self-grade, and a grade moves on.
 
 import { useState } from "react";
 import { HintButton, nextHint, shortGloss, type HintLevel } from "./HintButton.tsx";
@@ -8,15 +10,39 @@ import { isCorrectOrder } from "./grading.ts";
 import type { ExerciseProps } from "./exerciseProps.ts";
 import { useUnfamiliar } from "./useUnfamiliar.ts";
 import { Annotated } from "./Annotated.tsx";
+import { stopSentence } from "../sentences/playSentence.ts";
+import { GradeBar } from "./GradeBar.tsx";
+import { SentenceReveal } from "./SentenceReveal.tsx";
+import type { Grade } from "./types.ts";
+import { LiteralToggle } from "./LiteralToggle.tsx";
+import { useLiteral } from "./useLiteral.ts";
 
-export function WordOrder({ item, sentence, result, onAnswer }: ExerciseProps) {
+export function WordOrder({
+  item,
+  sentence,
+  result,
+  onAnswer,
+  srcRef,
+  onWordTap,
+  onNext,
+}: ExerciseProps) {
   const tiles = item.tiles!;
   const [placed, setPlaced] = useState<number[]>([]);
+  // Checked and not the reference order: waiting for a self-grade.
+  const [missed, setMissed] = useState(false);
+  const done = missed || !!result;
   const used = new Set(placed);
   // Tap a placed tile to return it; drag it to reorder.
   const { container, tile, dragging } = useDragReorder(placed, setPlaced, (pos) =>
     setPlaced(placed.filter((_, p) => p !== pos)),
   );
+  const literal = useLiteral(sentence.id);
+  // In sentence order the glosses would give away the answer, so they
+  // are alphabetical until it is checked.
+  const glosses =
+    literal && !done
+      ? [...literal].sort((a, b) => a.localeCompare(b, "en"))
+      : literal;
   const unfamiliar = useUnfamiliar();
   const [hint, setHint] = useState<HintLevel>(0);
   const hintCount = new Set(
@@ -39,44 +65,55 @@ export function WordOrder({ item, sentence, result, onAnswer }: ExerciseProps) {
 
   function check() {
     const text = placed.map((i) => tiles[i].text);
-    onAnswer(isCorrectOrder(text, sentence.tok) ? "correct" : "wrong");
+    if (isCorrectOrder(text, sentence.tok)) onAnswer("correct");
+    else setMissed(true);
+  }
+
+  // Self-grade: record and move on in one tap.
+  function grade(g: Grade) {
+    onAnswer(g);
+    stopSentence();
+    onNext?.();
   }
 
   const tileCls =
-    "zh inline-flex h-[4.25rem] items-center justify-center rounded-md border px-3 text-xl transition-[colors,transform] disabled:cursor-default select-none [-webkit-touch-callout:none]";
+    "zh inline-flex h-[4.25rem] items-center justify-center rounded-md border px-3 text-2xl transition-[colors,transform] disabled:cursor-default select-none [-webkit-touch-callout:none]";
 
   return (
     <div className="space-y-5">
       <div className="flex items-start justify-between gap-3">
         {/* With decoys the meaning is needed to know which tiles belong. */}
         {tiles.some((t) => t.decoy) ? (
-          <p className="font-display text-lg text-text">{sentence.en}</p>
+          <div className="space-y-1">
+            <p className="font-display text-xl text-text">{sentence.en}</p>
+            <LiteralToggle glosses={glosses} />
+          </div>
         ) : (
-          <p className="text-sm text-text-muted">Use all the words.</p>
+          <p className="text-base text-text-muted">Use all the words.</p>
         )}
         <HintButton level={hint} count={hintCount} onCycle={() => setHint(nextHint(hint))} />
       </div>
       <div
         className={
           "flex min-h-[5.25rem] flex-wrap gap-2 rounded-lg border border-dashed p-2 " +
-          (!result
+          (!done
             ? "border-border"
-            : result.grade === "correct"
-              ? "border-[var(--accent)]"
-              : "border-[var(--warn)]")
+            : missed
+              ? "border-[var(--warn)]"
+              : "border-[var(--accent)]")
         }
-        {...(result ? {} : container)}
+        {...(done ? {} : container)}
       >
         {placed.map((i, pos) => (
           <button
             key={i}
-            disabled={!!result}
+            disabled={done}
             {...tile(pos)}
             className={
               tileCls +
               " touch-none select-none [-webkit-touch-callout:none]" +
               (dragging === pos ? " scale-110 shadow-md" : "") +
-              (result && tiles[i].decoy
+              (done && tiles[i].decoy
                 ? " border-[var(--warn)]/60 text-[var(--warn)] line-through"
                 : " border-accent-border bg-accent-bg")
             }
@@ -89,7 +126,7 @@ export function WordOrder({ item, sentence, result, onAnswer }: ExerciseProps) {
         {tiles.map((t, i) => (
           <button
             key={i}
-            disabled={used.has(i) || !!result}
+            disabled={used.has(i) || done}
             onClick={() => {
               setPlaced([...placed, i]);
               autoSpeak("sentenceWords", t.text);
@@ -98,7 +135,7 @@ export function WordOrder({ item, sentence, result, onAnswer }: ExerciseProps) {
               tileCls +
               (used.has(i)
                 ? " border-border text-transparent"
-                : result && t.decoy
+                : done && t.decoy
                   ? " border-border text-text-dim line-through"
                   : " border-border bg-surface hover:border-accent-border")
             }
@@ -107,7 +144,7 @@ export function WordOrder({ item, sentence, result, onAnswer }: ExerciseProps) {
           </button>
         ))}
       </div>
-      {!result ? (
+      {!done ? (
         <button
           onClick={check}
           disabled={placed.length === 0}
@@ -115,6 +152,16 @@ export function WordOrder({ item, sentence, result, onAnswer }: ExerciseProps) {
         >
           Check
         </button>
+      ) : null}
+      {missed && !result ? (
+        <>
+          <SentenceReveal
+            sentence={sentence}
+            srcRef={srcRef ?? ""}
+            onWordTap={onWordTap}
+          />
+          <GradeBar onGrade={grade} />
+        </>
       ) : null}
     </div>
   );

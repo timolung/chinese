@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { SyncButton } from "./SyncButton.tsx";
+import { openSettings } from "../settings/settingsOpen.ts";
+import { ProfileAvatar } from "../profile/ProfileAvatar.tsx";
 
 type NavItem = {
   to: string;
@@ -10,11 +12,13 @@ type NavItem = {
 
 // Tap "Feed" → /feed. Press-and-hold "Feed" → submenu with "Saved".
 const navItems: NavItem[] = [
-  { to: "/", label: "Home" },
   {
     to: "/review",
-    label: "Review",
-    children: [{ to: "/review/sentences", label: "Sentences" }],
+    label: "Learn",
+    children: [
+      { to: "/review/sentences", label: "Sentences" },
+      { to: "/review/lessons", label: "Lessons" },
+    ],
   },
   {
     to: "/library",
@@ -23,7 +27,6 @@ const navItems: NavItem[] = [
   },
   { to: "/feed", label: "Feed", children: [{ to: "/video", label: "Saved" }] },
   { to: "/stories", label: "Stories" },
-  { to: "/settings", label: "Settings" },
 ];
 
 const HOLD_MS = 450;
@@ -51,7 +54,10 @@ export function Layout() {
       if (!headerRef.current?.contains(e.target as Node)) setMenuOpen(false);
     };
     document.addEventListener("pointerdown", onDown);
-    window.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    window.addEventListener("scroll", onScroll, {
+      capture: true,
+      passive: true,
+    });
     window.addEventListener("touchmove", onTouchMove, { passive: true });
     return () => {
       document.removeEventListener("pointerdown", onDown);
@@ -84,7 +90,10 @@ export function Layout() {
 
   return (
     <div className="mx-auto flex min-h-full max-w-3xl flex-col">
-      <header ref={headerRef} className="sticky top-0 z-40 flex h-[var(--header-h)] items-center justify-between gap-3 border-b border-border bg-bg/95 px-4 backdrop-blur">
+      <header
+        ref={headerRef}
+        className="sticky top-0 z-40 flex h-[var(--header-h)] items-center justify-between gap-3 border-b border-border bg-bg/95 px-4 backdrop-blur"
+      >
         <div className="flex items-center gap-2 font-display text-lg font-medium tracking-tight">
           <NavLink
             to="/"
@@ -142,39 +151,50 @@ export function Layout() {
                 </NavLink>
               );
             })}
+            <button
+              type="button"
+              onClick={openSettings}
+              className="transition-colors duration-200 hover:text-accent"
+            >
+              Settings
+            </button>
           </nav>
           <SyncButton />
+          <ProfileAvatar />
         </div>
 
-        {/* Mobile hamburger — three bars morph into an X when open. */}
-        <button
-          type="button"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((v) => !v)}
-          className="flex h-10 w-10 items-center justify-center rounded-sm border border-border text-text transition-colors duration-200 hover:border-accent-border hover:text-accent active:scale-95 md:hidden"
-        >
-          <span className="relative block h-4 w-5">
-            <span
-              className={
-                "absolute left-0 block h-0.5 w-5 bg-current transition-transform duration-200 ease-out " +
-                (menuOpen ? "top-[7px] rotate-45" : "top-0")
-              }
-            />
-            <span
-              className={
-                "absolute left-0 top-[7px] block h-0.5 w-5 bg-current transition-opacity duration-200 ease-out " +
-                (menuOpen ? "opacity-0" : "opacity-100")
-              }
-            />
-            <span
-              className={
-                "absolute left-0 block h-0.5 w-5 bg-current transition-transform duration-200 ease-out " +
-                (menuOpen ? "top-[7px] -rotate-45" : "top-[14px]")
-              }
-            />
-          </span>
-        </button>
+        {/* Mobile: profile avatar + hamburger (bars morph into an X). */}
+        <div className="flex items-center gap-2 md:hidden">
+          <ProfileAvatar onClick={closeMenu} />
+          <button
+            type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((v) => !v)}
+            className="flex h-10 w-10 items-center justify-center rounded-sm border border-border text-text transition-colors duration-200 hover:border-accent-border hover:text-accent active:scale-95 md:hidden"
+          >
+            <span className="relative block h-4 w-5">
+              <span
+                className={
+                  "absolute left-0 block h-0.5 w-5 bg-current transition-transform duration-200 ease-out " +
+                  (menuOpen ? "top-[7px] rotate-45" : "top-0")
+                }
+              />
+              <span
+                className={
+                  "absolute left-0 top-[7px] block h-0.5 w-5 bg-current transition-opacity duration-200 ease-out " +
+                  (menuOpen ? "opacity-0" : "opacity-100")
+                }
+              />
+              <span
+                className={
+                  "absolute left-0 block h-0.5 w-5 bg-current transition-transform duration-200 ease-out " +
+                  (menuOpen ? "top-[7px] -rotate-45" : "top-[14px]")
+                }
+              />
+            </span>
+          </button>
+        </div>
 
         {/* Mobile dropdown */}
         {menuOpen && (
@@ -210,6 +230,16 @@ export function Layout() {
                   </NavLink>
                 );
               })}
+              <button
+                type="button"
+                onClick={() => {
+                  closeMenu();
+                  openSettings();
+                }}
+                className="border-t border-border px-4 py-3 text-left text-sm text-text transition-colors hover:bg-surface-raised hover:text-accent"
+              >
+                Settings
+              </button>
               <div className="border-t border-border px-4 py-3">
                 <SyncButton />
               </div>
@@ -399,7 +429,10 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
         <Chevron />
       </button>
       {open ? (
-        <div role="menu" className="absolute inset-x-0 top-full z-10 bg-surface">
+        <div
+          role="menu"
+          className="absolute inset-x-0 top-full z-10 bg-surface"
+        >
           {item.children.map((c) => (
             <button
               key={c.to}

@@ -246,21 +246,6 @@ describe("buildItems", () => {
   });
 });
 
-import { shouldRecordMiss } from "./recordMiss.ts";
-
-describe("shouldRecordMiss", () => {
-  const item = { wordId: "x", word: "x", type: "fill", sentenceId: "s", attempt: 1 } as const;
-  it("only first-try misses on words already in review", () => {
-    expect(shouldRecordMiss(item, "wrong", "learned")).toBe(true);
-    expect(shouldRecordMiss(item, "wrong", "learning")).toBe(true);
-    expect(shouldRecordMiss(item, "wrong", "new")).toBe(false);
-    expect(shouldRecordMiss(item, "wrong", undefined)).toBe(false);
-    expect(shouldRecordMiss(item, "close", "learned")).toBe(false);
-    expect(shouldRecordMiss(item, "correct", "learned")).toBe(false);
-    expect(shouldRecordMiss({ ...item, attempt: 2 }, "wrong", "learned")).toBe(false);
-  });
-});
-
 import { chooseBlanks, gradeBlanks } from "./blanks.ts";
 
 describe("blanks", () => {

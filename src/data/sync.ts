@@ -1,14 +1,10 @@
-// Client for the Apps Script backend. Reads are public; writes require
-// the user's write password, prompted once per device and cached in
-// localStorage.
+// Client for the Apps Script backend (progress only; enrichment is
+// static in data/enrichment.json). Reads are a public GET; writes and
+// the login check are password-gated POSTs. URL + password come from
+// the login (src/data/auth.ts).
 
-import type { Enrichment, ProgressRow } from "./types.ts";
-import { getProfileSheetsUrl } from "../settings/useProfile.ts";
-
-const DEFAULT_SHEETS_URL = import.meta.env.VITE_SHEETS_URL as
-  | string
-  | undefined;
-const PASSWORD_KEY = "write_password_v1";
+import type { ProgressRow } from "./types.ts";
+import { clearPassword, getAuth } from "./auth.ts";
 
 type Envelope<T> = { ok: true; data: T } | {
   ok: false;
@@ -16,104 +12,72 @@ type Envelope<T> = { ok: true; data: T } | {
   code?: string;
 };
 
-// Profile override > compiled env default > empty (local-only mode).
-// Read at call-time so a Settings save takes effect without reload.
 export function getSheetsUrl(): string {
-  const override = getProfileSheetsUrl();
-  if (override) return override;
-  return DEFAULT_SHEETS_URL ?? "";
+  return getAuth()?.url ?? "";
 }
 
-export function hasSheetsUrl(): boolean {
-  return getSheetsUrl().length > 0;
-}
-
+// null = not logged in.
 export function getCachedPassword(): string | null {
-  try {
-    return localStorage.getItem(PASSWORD_KEY);
-  } catch {
-    return null;
-  }
-}
-
-export function setCachedPassword(pw: string): void {
-  try {
-    localStorage.setItem(PASSWORD_KEY, pw);
-  } catch {
-    /* ignore */
-  }
+  return getAuth()?.password ?? null;
 }
 
 export function clearCachedPassword(): void {
-  try {
-    localStorage.removeItem(PASSWORD_KEY);
-  } catch {
-    /* ignore */
-  }
+  clearPassword();
 }
 
-async function get<T>(action: "enrichment" | "progress"): Promise<T> {
-  const base = getSheetsUrl();
-  if (!base) throw new Error("sync URL not configured");
-  const url = `${base}?action=${action}`;
-  const resp = await fetch(url, { redirect: "follow" });
-  const body = (await resp.json()) as Envelope<T>;
-  if (!body.ok) throw new Error(body.error);
-  return body.data;
-}
-
-export async function fetchEnrichment(): Promise<
-  Record<string, Enrichment>
-> {
-  return get<Record<string, Enrichment>>("enrichment");
-}
-
-export async function fetchProgress(): Promise<Record<string, ProgressRow>> {
-  return get<Record<string, ProgressRow>>("progress");
-}
-
-export class WriteUnauthorizedError extends Error {
-  constructor() {
-    super("write unauthorized");
-  }
-}
-
-export class WriteLockedOutError extends Error {
-  constructor() {
-    super("write locked out (rate limit)");
-  }
-}
-
-async function post(
-  action: "enrichment" | "progress",
-  data: unknown,
+async function call<T>(
+  url: string,
+  action: "auth" | "progress",
   password: string,
-): Promise<void> {
-  const url = getSheetsUrl();
-  if (!url) throw new Error("sync URL not configured");
+  data?: unknown,
+): Promise<T> {
+  // text/plain body avoids a CORS preflight Apps Script can't answer.
   const resp = await fetch(url, {
     method: "POST",
     redirect: "follow",
     body: JSON.stringify({ action, password, data }),
   });
-  const body = (await resp.json()) as Envelope<unknown>;
+  const body = (await resp.json()) as Envelope<T>;
   if (!body.ok) {
     if (body.code === "unauthorized") throw new WriteUnauthorizedError();
-    if (body.code === "locked") throw new WriteLockedOutError();
     throw new Error(body.error);
+  }
+  return body.data;
+}
+
+// Login check against an arbitrary backend (before anything is saved).
+export async function checkAuth(
+  url: string,
+  password: string,
+): Promise<"ok" | "unauthorized" | "error"> {
+  try {
+    await call(url, "auth", password);
+    return "ok";
+  } catch (err) {
+    return err instanceof WriteUnauthorizedError ? "unauthorized" : "error";
   }
 }
 
-export async function writeEnrichment(
-  rows: Enrichment | Enrichment[],
-  password: string,
-): Promise<void> {
-  return post("enrichment", rows, password);
+export async function fetchProgress(): Promise<Record<string, ProgressRow>> {
+  const url = getSheetsUrl();
+  if (!url) throw new Error("not logged in");
+  const resp = await fetch(`${url}?action=progress`, { redirect: "follow" });
+  const body = (await resp.json()) as Envelope<Record<string, ProgressRow>>;
+  if (!body.ok) throw new Error(body.error);
+  return body.data;
+}
+
+export class WriteUnauthorizedError extends Error {
+  constructor() {
+    super("unauthorized");
+  }
 }
 
 export async function writeProgress(
   rows: ProgressRow | ProgressRow[],
   password: string,
 ): Promise<void> {
-  return post("progress", rows, password);
+  const url = getSheetsUrl();
+  if (!url) throw new Error("not logged in");
+  await call(url, "progress", password, rows);
 }

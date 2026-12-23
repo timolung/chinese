@@ -27,7 +27,7 @@ export type BreakdownComponent =
 export type Breakdown = {
   kind: "picto" | "compound-meaning" | "compound-sound" | "uncertain";
   components?: BreakdownComponent[];
-  hook: string;
+  hook?: string;
   note?: string;
 };
 
@@ -64,6 +64,10 @@ export type ProgressRow = {
   // ISO timestamp of the most recent story read that contributed to
   // story_seen_count for this word.
   story_last_seen?: string;
+  // Daily activity counts, only on "day:YYYY-MM-DD" rows (blank on
+  // every other row). See src/data/activity.ts.
+  cards_done?: number;
+  sentences_done?: number;
 };
 
 export type Progress = Record<string, ProgressRow>;

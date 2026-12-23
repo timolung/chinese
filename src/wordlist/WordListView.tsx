@@ -30,8 +30,14 @@ export function WordListView({ bucket, items, progress }: Props) {
   const page = Math.min(rawPage, totalPages);
   const start = (page - 1) * PAGE_SIZE;
   const rows = items.slice(start, start + PAGE_SIZE);
-  const backHref =
-    page > 1 ? `/words/${bucket}?p=${page}` : `/words/${bucket}`;
+  // Where the list was opened from (?from=profile), so "back" returns
+  // there; carried through paging and the word-detail round trip.
+  const from = sp.get("from") === "profile" ? "profile" : null;
+  const listQs = new URLSearchParams();
+  if (page > 1) listQs.set("p", String(page));
+  if (from) listQs.set("from", from);
+  const qs = listQs.toString();
+  const backHref = `/words/${bucket}${qs ? `?${qs}` : ""}`;
   const backLabel = BUCKET_LABELS[bucket];
 
   function goto(n: number) {
@@ -44,8 +50,8 @@ export function WordListView({ bucket, items, progress }: Props) {
   return (
     <div className="mx-auto max-w-3xl space-y-4 px-4 py-6">
       <header className="flex items-baseline justify-between gap-3">
-        <Link to="/" className="text-sm text-text-muted">
-          ← Home
+        <Link to={from ? "/profile" : "/review"} className="text-sm text-text-muted">
+          ← {from ? "Profile" : "Learn"}
         </Link>
         <span className="text-xs text-text-dim tabular-nums">
           {items.length.toLocaleString()} total

@@ -13,13 +13,10 @@ import {
   fetchProgress,
   getCachedPassword,
   getSheetsUrl,
-  hasSheetsUrl,
-  setCachedPassword,
   writeProgress,
-  WriteLockedOutError,
   WriteUnauthorizedError,
 } from "./sync.ts";
-import { promptForPassword } from "./passwordPrompter.ts";
+import { isLoggedIn, subscribeAuth } from "./auth.ts";
 
 const CACHE_KEY = "progress_cache_v1";
 const PENDING_KEY = "progress_pending_v1";
@@ -133,7 +130,7 @@ function mergeRow(
 }
 
 async function doReconcile(): Promise<void> {
-  if (!hasSheetsUrl()) {
+  if (!isLoggedIn()) {
     cache = cache ?? {};
     return;
   }
@@ -210,27 +207,11 @@ function scheduleFlush() {
   }, FLUSH_DELAY_MS);
 }
 
-let promptingPassword = false;
-
-async function ensurePassword(): Promise<string | null> {
-  let pw = getCachedPassword();
-  if (pw) return pw;
-  if (promptingPassword) return null;
-  promptingPassword = true;
-  try {
-    pw = await promptForPassword();
-    if (pw) setCachedPassword(pw);
-    return pw;
-  } finally {
-    promptingPassword = false;
-  }
-}
-
 async function doFlush(): Promise<void> {
   flushTimer = null;
   if (pendingWrites.size === 0) return;
-  const pw = await ensurePassword();
-  if (!pw) return; // Keep pending for the next attempt.
+  const pw = getCachedPassword();
+  if (pw === null) return; // Not logged in; keep pending for after login.
   const allRows = Array.from(pendingWrites.values());
   for (let i = 0; i < allRows.length; i += FLUSH_CHUNK) {
     const chunk = allRows.slice(i, i + FLUSH_CHUNK);
@@ -252,41 +233,9 @@ async function doFlush(): Promise<void> {
       }
       savePending();
       if (err instanceof WriteUnauthorizedError) {
+        // Rejected password: drop it so the login popup reopens. Pending
+        // rows stay queued and flush after the next successful login.
         clearCachedPassword();
-        lastError = err;
-        notify();
-        // Re-prompt immediately so the user doesn't have to tap again.
-        // The explanatory message surfaces in the modal.
-        const retry = await promptForPassword(
-          "expired",
-          "That password didn't match.",
-        );
-        if (retry) {
-          setCachedPassword(retry);
-          // Retry this chunk inline before moving on.
-          try {
-            for (const r of chunk) {
-              inflightRows.set(r.id, r);
-              pendingWrites.delete(r.id);
-            }
-            savePending();
-            await writeProgress(chunk, retry);
-            for (const r of chunk) inflightRows.delete(r.id);
-            lastError = null;
-          } catch (err2) {
-            for (const r of chunk) {
-              inflightRows.delete(r.id);
-              if (!pendingWrites.has(r.id)) pendingWrites.set(r.id, r);
-            }
-            savePending();
-            lastError = err2 instanceof Error ? err2 : new Error(String(err2));
-            notify();
-            return;
-          }
-        } else {
-          return;
-        }
-      } else if (err instanceof WriteLockedOutError) {
         lastError = err;
         notify();
         return;
@@ -324,7 +273,7 @@ if (typeof window !== "undefined") {
     if (pendingWrites.size === 0 && inflightRows.size === 0) return;
     const url = getSheetsUrl();
     const pw = getCachedPassword();
-    if (!url || !pw) return;
+    if (!url || pw === null) return;
     const rows = [
       ...Array.from(inflightRows.values()),
       ...Array.from(pendingWrites.values()),
@@ -339,6 +288,20 @@ if (typeof window !== "undefined") {
   window.addEventListener("pagehide", sendBeaconNow);
   window.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") sendBeaconNow();
+  });
+}
+
+// After a (re)login, push anything queued while logged out and pull
+// the new backend's snapshot.
+if (typeof window !== "undefined") {
+  let wasLoggedIn = isLoggedIn();
+  subscribeAuth(() => {
+    const now = isLoggedIn();
+    if (now && !wasLoggedIn) {
+      lastError = null;
+      void syncProgressNow();
+    }
+    wasLoggedIn = now;
   });
 }
 
@@ -392,13 +355,11 @@ export function updateProgress(
   const prev = cache![id] ?? null;
   const next = update(prev);
   next.updated_at = new Date().toISOString();
-  cache![id] = next;
-  saveLocal(cache!);
+  // A new object, so memos keyed on the progress data notice the change.
+  cache = { ...cache, [id]: next };
+  saveLocal(cache);
   pendingWrites.set(id, next);
   savePending();
-  if (!getCachedPassword()) {
-    void ensurePassword();
-  }
   scheduleFlush();
   notify();
   return next;
@@ -421,8 +382,8 @@ export function hasPendingWrites(): boolean {
   return pendingWrites.size > 0 || inflightRows.size > 0;
 }
 
-// Discard in-memory + pending state. Used when the sync target changes
-// (profile override swapped) so stale rows keyed to the previous
+// Discard in-memory + pending state. Used on log out / profile switch
+// so stale rows keyed to the previous
 // backend don't get pushed to the new one. Callers should flushNow()
 // before calling this if they want outstanding writes to land at the
 // old target first.
@@ -470,14 +431,14 @@ export function useSyncStatus(): SyncStatus {
     subs.add(n);
     // Trigger initial reconcile in case nothing else did (feed-only
     // sessions don't call useProgress).
-    if (lastReconcileAt === 0 && !reconcilePromise && hasSheetsUrl()) {
+    if (lastReconcileAt === 0 && !reconcilePromise && isLoggedIn()) {
       void reconcile();
     }
     // On tab refocus after being hidden a while, re-sync.
     const onVisibility = () => {
       if (document.visibilityState !== "visible") return;
       const stale = Date.now() - lastReconcileAt > STALE_RECONCILE_MS;
-      if (stale && !reconcilePromise && hasSheetsUrl()) {
+      if (stale && !reconcilePromise && isLoggedIn()) {
         void reconcile();
       }
     };

@@ -5,8 +5,10 @@ Personal Chinese learning site for one user studying HSK 3.
 - Primary: SM-2 flashcards for HSK 1–3 (~2,227 words).
 - Also: subtitled Chinese shorts feed (`/feed`), saved videos (`/video`),
   per-word tap-to-define with CEDICT.
-- Hosted on GitHub Pages. Progress + enrichment sync via a Google
-  Apps Script bound to a private Google Sheet.
+- Hosted on GitHub Pages. Progress syncs via a Google
+  Apps Script bound to a private Google Sheet. The site opens with a
+  login popup: pick a profile (Timo, Shay, Demo, or a custom backend
+  URL) and enter its password.
 
 See [`ARCHITECTURE.md`](./ARCHITECTURE.md) for a map of the pipelines,
 static data files, frontend layout, and the Sheets backend.

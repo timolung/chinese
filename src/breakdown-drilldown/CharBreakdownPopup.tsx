@@ -26,12 +26,40 @@ export function CharBreakdownPopup({ glyph, lookup, onClose }: Props) {
         <WordHeader
           text={glyph}
           pinyin={lookup?.pinyin}
-          meta={lookup ? `HSK ${lookup.vocab.hsk_level}` : "Not in vocab"}
+          meta={
+            lookup?.readIn
+              ? `In ${lookup.readIn}`
+              : lookup?.vocab
+                ? `HSK ${lookup.vocab.hsk_level}`
+                : lookup
+                  ? "Not an HSK word on its own"
+                  : "Not in vocab"
+          }
           size="sm"
           speak={false}
         />
-        {lookup?.gloss ? <WordGlosses english={[lookup.gloss]} size="sm" /> : null}
-        {lookup?.breakdown ? (
+        {lookup?.gloss ? (
+          <WordGlosses english={[lookup.gloss, ...(lookup.more ?? [])]} size="sm" />
+        ) : null}
+        {lookup && lookup.others.length > 0 ? (
+          <p className="text-xs text-text-dim">
+            Also{" "}
+            {lookup.others.map((o, i) => (
+              <span key={o.pinyin}>
+                {i > 0 ? "; " : null}
+                <span className="text-text">{o.pinyin}</span>
+                {o.word ? (
+                  <>
+                    , as in <span className="zh">{o.word}</span>
+                  </>
+                ) : (
+                  " on its own"
+                )}
+              </span>
+            ))}
+          </p>
+        ) : null}
+        {lookup && !lookup.vocab ? null : lookup?.breakdown ? (
           <BreakdownPanel breakdown={lookup.breakdown} />
         ) : (
           <div className="rounded-md border border-border bg-surface-raised p-3 text-xs text-text-dim">

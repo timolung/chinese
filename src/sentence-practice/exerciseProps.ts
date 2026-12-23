@@ -8,5 +8,8 @@ export type ExerciseProps = {
   onAnswer: (grade: Grade, picked?: string) => void;
   // Open the word card for a word in the sentence.
   onWordTap?: (word: string) => void;
-  srcRef?: string; // audio ref for the sentence (translate reference box)
+  srcRef?: string; // audio ref for the sentence (answer tiles)
+  // Advance to the next item (a self-grade answers and moves on
+  // in one tap).
+  onNext?: () => void;
 };

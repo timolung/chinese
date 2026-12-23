@@ -28,7 +28,7 @@ flowchart LR
     FEED[(feed.json<br/>+ captions/)]
     VIDS[(videos.json<br/>+ captions/)]
     STOR[(stories/*<br/>+ index)]
-    VOC[(vocab.json<br/>sentences.json<br/>sections.json)]
+    VOC[(vocab.json<br/>sentences.json<br/>sections.json<br/>enrichment.json)]
     CED[(cedict.json<br/>gitignored)]
   end
 
@@ -37,7 +37,7 @@ flowchart LR
   end
 
   subgraph Sheets["Google Sheets + Apps Script"]
-    GS[(enrichment sheet<br/>progress sheet)]
+    GS[(progress sheet)]
     AS[Apps Script Web App<br/>Code.gs]
   end
 
@@ -72,8 +72,9 @@ cross-device state through Apps Script to a Google Sheet.
 
 | File | Produced by | Size / shape | Read by |
 |---|---|---|---|
-| `data/vocab.json` | `scripts/extract-seed.mjs` | ~2,200 HSK 1–3 entries | app (vocab lookup, review) |
+| `data/vocab.json` | `scripts/extract-seed.mjs`, `scripts/fix-vocab-english.mjs` (drops CEDICT "surname X" glosses) | ~2,200 HSK 1–3 entries | app (vocab lookup, review) |
 | `data/sentences.json` | `scripts/import-sentences.mjs` | one example sentence per vocab | `WordDetail`, review |
+| `data/enrichment.json` | `scripts/enrich-batch.mjs`, `scripts/import-makemeahanzi.mjs`, `scripts/regloss-enrichment.mjs` (repairs junk component glosses) | `{ [vocabId]: Breakdown }`, ~2.3 MB | `useEnrichment` (lazy fetch) |
 | `data/sections.json` | hand-curated | theme tags (food, work, etc.) | feed section inference |
 | `data/feed.json` | `scripts/refresh-feed.mjs` | rolling ~50 recent videos (sliding 14-day window overrides cap for young entries) | `/feed` |
 | `data/feed-channels.json` | hand-curated | YouTube channel list + resolved channel_id | refresh-feed |
@@ -81,9 +82,12 @@ cross-device state through Apps Script to a Google Sheet.
 | `data/feed-provider-usage.json` | `scripts/refresh-feed.mjs` | monthly transcript-provider credit counters | refresh-feed |
 | `data/videos.json` | `scripts/import-video.mjs` | curated/saved library | `/video`, `Library` |
 | `data/captions/<id>.json` | refresh-feed + import-video | tokenized cues per video | `VideoPlayer` |
-| `data/stories/*.json` | `scripts/import-stories.mjs` | graded-reader chapters | `/stories`, `StoryReader` |
+| `data/stories/*.json` | `scripts/import-stories.mjs` (HSK 1–6), `scripts/import-wikisource.mjs` (HSK 7+, Lu Xun) | story chapters | `/stories`, `StoryReader` |
 | `data/stories.index.json` | import-stories | index of all stories | `/stories` list |
-| `data/cedict.json` | `scripts/build-cedict.mjs` | ~11 MB dictionary, **gitignored**, built per-deploy | `StoryReader` (client-side word lookup) |
+| `data/story-chars.json` | `scripts/rebuild-stories-index.mjs` | `{ [storyId]: "的12一5人" }` character counts, ~1.2 MB | `src/coverage` "% readable" (lazy fetch) |
+| `data/sentence-literal.json` | `scripts/build-sentence-literal.mjs` (CEDICT + function-word table) | `{ [sentenceId]: gloss per tok }`, ~0.9 MB | Translate exercise (lazy fetch) |
+| `data/char-gloss.json` | `scripts/build-char-gloss.mjs` (CEDICT) | `{ [char]: { pinyin, english[] } }` for chars that aren't standalone HSK words, ~130 KB | breakdown drill-down (lazy fetch) |
+| `data/cedict.json` | `scripts/build-cedict.mjs` (via `scripts/lib/cedict.mjs`; skips surname-only / used-in entries) | ~11 MB dictionary, **gitignored**, built per-deploy | `StoryReader` (client-side word lookup) |
 
 ## Pipelines
 
@@ -222,7 +226,7 @@ flowchart TB
   Word --> UE
   Word --> UP
 
-  UE --> SY
+  UE --> VOC2[(data/enrichment.json)]
   UP --> SY
   SY -. GET/POST .-> AS[Apps Script Web App]
 ```
@@ -233,7 +237,7 @@ only through `src/data/*` hooks and `src/ui/*` components.
 
 ## Google Sheets backend
 
-The sync layer is a Google Sheet with two tabs, fronted by an
+The sync layer is a Google Sheet with a `progress` tab, fronted by an
 Apps Script Web App (`scripts/apps-script/Code.gs`). It's the closest
 thing to a backend this app has — no server, no database, just
 `doGet`/`doPost` on a per-user sheet.
@@ -244,17 +248,15 @@ sequenceDiagram
   participant AS as Apps Script Web App
   participant Sheet as Google Sheet
 
-  Note over App,Sheet: Enrichment (word breakdowns) — public read, write-gated
-  App->>AS: GET ?action=enrichment
-  AS->>Sheet: read `enrichment` tab
-  Sheet-->>AS: rows
-  AS-->>App: JSON
-
   Note over App,Sheet: Progress (SRS state) — offline-first
   App->>App: optimistic write to localStorage + IndexedDB
   Note over App: debounced flush, single-flight
+  Note over App,AS: Login popup
+  App->>AS: POST {action:"auth", password}
+  AS-->>App: {ok:true} or {code:"unauthorized"}
+
   App->>AS: POST {action:"progress", password, data:[rows]}
-  AS->>AS: hash+check password<br/>rate-limit on failures<br/>LockService for atomic append
+  AS->>AS: hash+check password<br/>LockService for atomic append
   AS->>Sheet: upsert rows (newest-wins on updated_at)
   AS-->>App: {ok:true, written:N}
 
@@ -264,28 +266,50 @@ sequenceDiagram
   App->>App: merge with pending writes by updated_at
 ```
 
-Two sheets:
+Enrichment (word breakdowns: meaning/sound components, memory hooks)
+is not in the sheet: it's static `data/enrichment.json`
+(`{ [vocabId]: Breakdown }`), written by `scripts/enrich-batch.mjs` /
+`scripts/import-makemeahanzi.mjs` via `scripts/lib/enrichment-file.mjs`
+and fetched lazily by `useEnrichment`.
 
-- **`enrichment`** — `id | breakdown_json | updated_at`. Owner-curated
-  explanations (meaning/sound components, memory hooks) per vocab id.
-  Written occasionally; read by every device.
+The sheet:
+
 - **`progress`** — `id | starred | status | ease | interval_days | reps
   | due | last_reviewed | review_count | correct_count | updated_at`.
   SM-2 flashcard state per vocab card. Written often; read every
   ~60s to reconcile across devices.
+  Non-vocab rows share the table by id prefix: `video:<id>` (saved
+  videos), `story:<id>` (stories read), `day:YYYY-MM-DD` (daily
+  activity: optional `cards_done` / `sentences_done` columns, blank on
+  other rows). `src/data/activity.ts` records day rows from review,
+  sentence practice and story mark-read; `src/data/streak.ts` turns
+  them into current / longest streak.
 
 Key client-side pieces (in `src/data/`):
 
-- `sync.ts` — thin HTTP client; handles the envelope format, caches
-  the write password in localStorage, resolves the Apps Script URL
-  from env or per-profile override.
-- `useEnrichment.ts` — one-shot GET on mount, caches in module memory
-  + localStorage for instant reloads.
+- `auth.ts` — login state (`auth.v1`: profile, backend URL, password)
+  in one localStorage key; logged in ⇔ URL + password.
+- `sync.ts` — thin HTTP client over the logged-in URL; public GET
+  reads, password-gated POST writes, `checkAuth` (POST `auth`) for
+  login.
+- `useEnrichment.ts` — lazy fetch of `data/enrichment.json` (`?url`
+  asset), cached in module memory.
 - `useProgress.ts` — offline-first: writes land in cache + pending
   queue immediately, flushed in debounced 200-row chunks. Unsent
   writes persist across tab close.
-- `WriteProvider.tsx` + `useWritePassword.ts` — prompts for the
-  password on first write, re-prompts on 401/lockout.
+  A write rejected as unauthorized clears the password, which reopens
+  the login popup; pending rows flush after re-login.
+
+Profile (`src/profile/` + `routes/Profile.tsx`): streak and total
+tiles, 30-day activity chart, the stories growth chart, a once-a-day
+`StreakBanner` (mounted in `App.tsx`), and the header `ProfileAvatar`.
+
+Login UI (`src/login/`): `LoginGate` (mounted in `App.tsx`) shows the
+non-dismissible `LoginModal` until logged in. Named profiles → URLs
+live in `src/login/profiles.ts`. `/profile` shows the active profile
+and logs out (flush → reset progress cache → clear auth). Settings is
+a popup (`src/settings/SettingsModal.tsx`), not a route, so opening it
+never unmounts a session.
 
 Setup for new devices: `scripts/apps-script/SETUP.md`.
 

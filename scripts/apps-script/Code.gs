@@ -1,32 +1,32 @@
+/* @OnlyCurrentDoc */ 
 // Backend for the chinese learning site.
-// Bound to a Google Sheet with two tabs: `enrichment` and `progress`.
+// Bound to a Google Sheet with a `progress` tab. (Enrichment lives in
+// the repo as data/enrichment.json.)
 //
 // Public reads:
-//   GET  <url>?action=enrichment
-//   GET  <url>?action=progress
+//   GET  <url>?action=progress   all progress rows keyed by id
 //
-// Password-gated writes (password hashed server-side):
-//   POST <url>  body: { action, password, data }
-//     action: "enrichment" | "progress"
-//     data:   single row object OR array of row objects (bulk upsert)
+// Password-gated POSTs (password hashed server-side):
+//   POST <url>  body: { action, password, data? }
+//     action: "auth"      check the password only
+//             "progress"  upsert; data = row object OR array of rows
 //
-// Apps Script cannot set custom HTTP status codes — all responses are
-// HTTP 200 and the body carries success or error. Check body.error.
+// An unset WRITE_PWD_HASH rejects every POST.
+//
+// Apps Script cannot set custom HTTP status codes — all responses are HTTP 200 and
+// the body carries success or error. Check body.error / body.code.
 
-const SHEET_ENRICHMENT = "enrichment";
 const SHEET_PROGRESS = "progress";
 
 const PROP_PASSWORD_HASH = "WRITE_PWD_HASH";
-const PROP_FAIL_COUNT = "FAIL_COUNT";
-const PROP_LOCKOUT_UNTIL = "LOCKOUT_UNTIL";
-const RATE_WINDOW_MS = 15 * 60 * 1000;
-const RATE_MAX_FAILS = 5;
+// Bump when the protocol changes; GET ?action=version shows what's live.
+const VERSION = "login-gate-3";
 
 function doGet(e) {
   const action = (e && e.parameter && e.parameter.action) || "";
   try {
-    if (action === "enrichment") return jsonOk_(readSheet_(SHEET_ENRICHMENT));
     if (action === "progress") return jsonOk_(readSheet_(SHEET_PROGRESS));
+    if (action === "version") return jsonOk_({ version: VERSION });
     return jsonErr_("unknown action");
   } catch (err) {
     return jsonErr_(String(err && err.message ? err.message : err));
@@ -41,20 +41,17 @@ function doPost(e) {
     return jsonErr_("bad json");
   }
 
-  const lockout = Number(
-    PropertiesService.getScriptProperties().getProperty(PROP_LOCKOUT_UNTIL) || 0,
-  );
-  if (lockout > Date.now()) {
-    return jsonErr_("locked out", "locked");
-  }
-
+  // No lockout: Apps Script can't see client IPs, so any lockout is
+  // global and lets anyone lock the owner out. Brute force is handled
+  // by using a long random password.
   if (!checkPassword_(body.password)) {
-    recordFail_();
     return jsonErr_("unauthorized", "unauthorized");
   }
-  resetFails_();
 
-  const action = (body.action || "").trim();
+  const action = String(body.action || "").trim();
+  if (action === "auth") return jsonOk_({});
+  if (action !== "progress") return jsonErr_("unknown action");
+
   // Serialize writes so overlapping POSTs don't drop appended rows
   // (two concurrent appends can both read the same lastRow and clobber).
   const lock = LockService.getScriptLock();
@@ -62,17 +59,9 @@ function doPost(e) {
     return jsonErr_("busy", "busy");
   }
   try {
-    if (action === "enrichment") {
-      const rows = Array.isArray(body.data) ? body.data : [body.data];
-      upsertRows_(SHEET_ENRICHMENT, rows);
-      return jsonOk_({ written: rows.length });
-    }
-    if (action === "progress") {
-      const rows = Array.isArray(body.data) ? body.data : [body.data];
-      upsertRows_(SHEET_PROGRESS, rows);
-      return jsonOk_({ written: rows.length });
-    }
-    return jsonErr_("unknown action");
+    const rows = Array.isArray(body.data) ? body.data : [body.data];
+    upsertRows_(SHEET_PROGRESS, rows);
+    return jsonOk_({ written: rows.length });
   } catch (err) {
     return jsonErr_(String(err && err.message ? err.message : err));
   } finally {
@@ -81,33 +70,15 @@ function doPost(e) {
 }
 
 function checkPassword_(password) {
-  if (!password) return false;
+  if (typeof password !== "string" || !password) return false;
   const expected = PropertiesService.getScriptProperties().getProperty(
     PROP_PASSWORD_HASH,
   );
   if (!expected) return false;
+  // Tolerate stray whitespace/case from pasting into Script Properties.
+  const want = expected.trim().toLowerCase();
   const actual = sha256Hex_(password);
-  return constantTimeEquals_(actual, expected);
-}
-
-function recordFail_() {
-  const props = PropertiesService.getScriptProperties();
-  const count = Number(props.getProperty(PROP_FAIL_COUNT) || 0) + 1;
-  if (count >= RATE_MAX_FAILS) {
-    props.setProperty(PROP_LOCKOUT_UNTIL, String(Date.now() + RATE_WINDOW_MS));
-    props.setProperty(PROP_FAIL_COUNT, "0");
-  } else {
-    props.setProperty(PROP_FAIL_COUNT, String(count));
-  }
-}
-
-function resetFails_() {
-  const props = PropertiesService.getScriptProperties();
-  // Reading first means we only pay the write cost if there's actually
-  // something to clear. Successful POSTs are the hot path.
-  const stored = props.getProperties();
-  if (stored[PROP_FAIL_COUNT] !== undefined) props.deleteProperty(PROP_FAIL_COUNT);
-  if (stored[PROP_LOCKOUT_UNTIL] !== undefined) props.deleteProperty(PROP_LOCKOUT_UNTIL);
+  return constantTimeEquals_(actual, want);
 }
 
 function sha256Hex_(s) {

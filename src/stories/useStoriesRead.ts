@@ -11,6 +11,7 @@
 
 import { useEffect, useState } from "react";
 import { updateProgress, useProgress } from "../data/useProgress.ts";
+import { recordActivity } from "../data/activity.ts";
 import type { ProgressRow } from "../data/types.ts";
 
 const KEY = "stories.read.v1";
@@ -127,6 +128,7 @@ export function useStoriesRead() {
       save(m);
       // Mirror to the sync backend so other devices pick it up.
       updateProgress(STORY_ID_PREFIX + id, () => makeReadRow(id));
+      recordActivity("story");
       notify();
     },
     markUnread: (id: string) => {

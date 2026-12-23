@@ -3,7 +3,7 @@
 import { useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useVocab } from "../data/useVocab.ts";
-import { useEnrichment } from "../data/useEnrichment.ts";
+import { recordActivity } from "../data/activity.ts";
 import {
   flushProgressNow,
   updateProgress,
@@ -12,16 +12,13 @@ import {
 import { isComplete, useSession } from "../review/session.ts";
 import { applyRating, type Rating } from "../review/sm2.ts";
 import { applyPracticeRating, isPracticeMode } from "../review/practice.ts";
-import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
-import { ExamplePanel } from "../ui/ExamplePanel.tsx";
-import { CardActions } from "../ui/CardActions.tsx";
-import { WordHeader } from "../ui/WordHeader.tsx";
-import { WordGlosses } from "../ui/WordGlosses.tsx";
-import { vocabMeta } from "../ui/vocabMeta.ts";
 import { ReviewCard } from "../review/ReviewCard.tsx";
+import { CardDetail } from "../review/CardDetail.tsx";
+import { RatingBar } from "../review/RatingRow.tsx";
 import { SessionRecap } from "../review/SessionRecap.tsx";
-import { SentencesButton } from "../word-card/SentencesButton.tsx";
-import { WordStats } from "../ui/WordStats.tsx";
+import { buildQueue } from "../review/queries.ts";
+import { NEW_BATCH } from "../review/sizeSetting.ts";
+import { createLesson } from "../lesson/lessons.ts";
 import { autoSpeak } from "../speech/autoSpeak.ts";
 
 export function ReviewSession() {
@@ -31,7 +28,6 @@ export function ReviewSession() {
     () => Object.fromEntries(vocab.map((v) => [v.id, v])),
     [vocab],
   );
-  const { data: enrichment } = useEnrichment();
   useProgress(); // subscribe so re-renders catch mutations
 
   const session = useSession();
@@ -49,7 +45,6 @@ export function ReviewSession() {
   const currentId = queue[index];
   const card = vocabById[currentId];
   if (!card) return null;
-  const enriched = enrichment[currentId];
 
   const practice = isPracticeMode(session.mode);
   function rate(rating: Rating) {
@@ -59,6 +54,7 @@ export function ReviewSession() {
         : applyRating(prev, currentId, rating),
     );
     session.recordRating(rating);
+    recordActivity("card");
     session.advance();
   }
 
@@ -118,93 +114,14 @@ export function ReviewSession() {
       />
 
       {flipped ? (
-        <div className="mt-4 space-y-4 pb-40">
-          <WordHeader
-            text={card.simplified}
-            pinyin={card.pinyin}
-            pos={card.pos}
-            meta={vocabMeta(card)}
-            size="lg"
-            showGlyph={false}
-          />
-          <WordGlosses english={card.english} size="lg" />
-          <CardActions id={currentId} />
-          <BreakdownWithDrillDown
-            word={card.simplified}
-            breakdown={enriched?.breakdown ?? null}
-          />
-          <ExamplePanel wordId={currentId} />
-          <SentencesButton
-            key={currentId}
-            id={currentId}
-            word={card.simplified}
-          />
-          <WordStats id={currentId} />
-        </div>
+        <CardDetail card={card} />
       ) : (
         <p className="mt-4 text-center text-sm text-text-dim">
           Tap the card to reveal.
         </p>
       )}
 
-      {flipped ? (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-bg/95 backdrop-blur">
-          <div
-            className="mx-auto max-w-3xl px-4 pt-6 pb-6"
-            style={{ paddingBottom: "calc(1.5rem + env(safe-area-inset-bottom))" }}
-          >
-            <RatingRow onRate={rate} />
-          </div>
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
-function RatingRow({ onRate }: { onRate: (r: Rating) => void }) {
-  const buttons: Array<{
-    rating: Rating;
-    label: string;
-    hint: string;
-    style: string;
-  }> = [
-    {
-      rating: "again",
-      label: "Again",
-      hint: "<1d",
-      style: "border-[var(--warn)]/50 bg-[var(--warn)]/15 text-[var(--warn)] hover:bg-[var(--warn)]/25",
-    },
-    {
-      rating: "hard",
-      label: "Hard",
-      hint: "soon",
-      style: "border-[var(--highlight)]/50 bg-[var(--highlight)]/15 text-[var(--highlight)] hover:bg-[var(--highlight)]/25",
-    },
-    {
-      rating: "good",
-      label: "Good",
-      hint: "next",
-      style: "border-[var(--accent)]/50 bg-[var(--accent)]/15 text-[var(--accent)] hover:bg-[var(--accent)]/25",
-    },
-    {
-      rating: "easy",
-      label: "Easy",
-      hint: "later",
-      style: "border-[var(--info)]/50 bg-[var(--info)]/15 text-[var(--info)] hover:bg-[var(--info)]/25",
-    },
-  ];
-  return (
-    <div className="grid grid-cols-4 gap-2">
-      {buttons.map((b) => (
-        <button
-          key={b.rating}
-          onClick={() => onRate(b.rating)}
-          className={`rounded-lg border px-3 py-3 text-sm font-medium transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.99] ${b.style}`}
-        >
-          <div className="font-display">{b.label}</div>
-          <div className="text-xs opacity-70">{b.hint}</div>
-        </button>
-      ))}
+      {flipped ? <RatingBar onRate={rate} /> : null}
     </div>
   );
 }
@@ -223,6 +140,22 @@ function SessionSummary() {
     ((finishedAt ?? Date.now()) - startedAt) / 1000,
   );
   const accuracy = reviewed > 0 ? Math.round((correct / reviewed) * 100) : 0;
+  const { data: progress } = useProgress();
+  const start = useSession((s) => s.start);
+
+  // Straight into another batch of new cards; back to Review if none left.
+  function learnMore() {
+    const newMode = { kind: "new", limit: NEW_BATCH } as const;
+    const queue = buildQueue(vocab, progress, newMode, new Date());
+    if (queue.length === 0) {
+      reset();
+      navigate("/review");
+      return;
+    }
+    createLesson(queue);
+    start(queue, newMode);
+  }
+
   return (
     <div className="space-y-6">
       <div>
@@ -239,18 +172,15 @@ function SessionSummary() {
             reset();
             navigate("/review");
           }}
-          className="rounded-md border border-accent-border bg-accent-bg px-4 py-2 text-sm font-medium text-accent-fg transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent hover:shadow-md active:translate-y-0 active:scale-[0.99]"
-        >
-          New session
-        </button>
-        <button
-          onClick={() => {
-            reset();
-            navigate("/");
-          }}
           className="rounded-md border border-border bg-surface px-4 py-2 text-sm text-text transition-colors duration-200 hover:border-accent-border hover:text-accent"
         >
           Home
+        </button>
+        <button
+          onClick={learnMore}
+          className="rounded-md border border-accent-border bg-accent-bg px-4 py-2 text-sm font-medium text-accent-fg transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent hover:shadow-md active:translate-y-0 active:scale-[0.99]"
+        >
+          New session
         </button>
       </div>
       <SessionRecap log={log} vocabById={vocabById} />

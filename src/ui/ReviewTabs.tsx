@@ -1,4 +1,4 @@
-// Words | Sentences tab header shared by /review and /review/sentences.
+// Words | Sentences | Lessons tab header shared by the Learn pages.
 
 import { NavLink } from "react-router-dom";
 
@@ -16,6 +16,9 @@ export function ReviewTabs() {
       </NavLink>
       <NavLink to="/review/sentences" end className={tab}>
         Sentences
+      </NavLink>
+      <NavLink to="/review/lessons" end className={tab}>
+        Lessons
       </NavLink>
     </nav>
   );

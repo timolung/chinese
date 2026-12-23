@@ -61,5 +61,7 @@ export function normalizeProgressRow(raw: Partial<ProgressRow>): ProgressRow {
     updated_at: coerceOptString(raw.updated_at),
     story_seen_count: coerceOptNum(raw.story_seen_count),
     story_last_seen: coerceOptString(raw.story_last_seen),
+    cards_done: coerceOptNum(raw.cards_done),
+    sentences_done: coerceOptNum(raw.sentences_done),
   };
 }

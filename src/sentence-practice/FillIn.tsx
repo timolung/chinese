@@ -71,7 +71,7 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
       <div className="flex justify-end">
         <HintButton level={hint} count={hintable.size} onCycle={() => setHint(nextHint(hint))} />
       </div>
-      <p className="zh text-2xl leading-[3] text-text">
+      <p className="zh text-3xl leading-[3] text-text">
         {segmentSentence(sentence).map((seg, i) => {
           if (seg.kind !== "token") return <span key={i}>{seg.text}</span>;
           tokIndex++;
@@ -136,7 +136,7 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
                 autoSpeak("sentenceWords", c);
               }}
               className={
-                "zh flex h-20 items-center justify-center rounded-lg border px-3 text-xl transition-colors " +
+                "zh flex h-20 items-center justify-center rounded-lg border px-3 text-2xl transition-colors " +
                 {
                   idle: "border-border bg-surface hover:border-accent-border",
                   used: "border-border bg-surface text-transparent",
@@ -153,7 +153,7 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
       </div>
 
       {wrongPicks.map((w) => (
-        <p key={w!.id} className="text-sm text-text-muted">
+        <p key={w!.id} className="text-base text-text-muted">
           <span className="zh text-text">{w!.simplified}</span> {w!.pinyin} —{" "}
           {w!.english.join("; ")}
         </p>

@@ -40,6 +40,9 @@ export function pickSentence(args: {
   progress: Record<string, ProgressRow>;
   vocabByHeadword: Map<string, Vocab>;
   rng: Rng;
+  // Overrides MAX_UNKNOWN for this pick. The fewest-unknown sentences are
+  // still the only ones chosen from.
+  maxUnknown?: number;
 }): Sentence | null {
   const { candidates, word, wordLevel, type, exclude, rng } = args;
   const ok = candidates.filter(
@@ -48,7 +51,7 @@ export function pickSentence(args: {
   if (ok.length === 0) return null;
   const ranked = rankSentences(ok, word, args.progress, args.vocabByHeadword);
   const min = ranked[0].unknown;
-  if (min > MAX_UNKNOWN[type]) return null;
+  if (min > (args.maxUnknown ?? MAX_UNKNOWN[type])) return null;
   return pickOne(
     ranked.filter((r) => r.unknown === min),
     rng,

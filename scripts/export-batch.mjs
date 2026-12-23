@@ -1,37 +1,22 @@
 #!/usr/bin/env node
 // Dump enrichment breakdowns to a markdown file for review.
-// Default dumps whatever is currently in the enrichment sheet. Pass
+// Default dumps everything in data/enrichment.json. Pass
 // --range=start:end (by hsk3 id numeric suffix) to filter.
 //
 // Usage:
 //   node scripts/export-batch.mjs
 //   node scripts/export-batch.mjs --range=hsk3-1-001:hsk3-1-150
 //   node scripts/export-batch.mjs --out=review-batch1.md
-//
-// Env: VITE_SHEETS_URL (read from .env.local)
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readEnrichment } from "./lib/enrichment-file.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const VOCAB = path.resolve(ROOT, "data", "vocab.json");
 
-function loadEnv() {
-  const p = path.resolve(ROOT, ".env.local");
-  if (!fs.existsSync(p)) return;
-  for (const line of fs.readFileSync(p, "utf8").split(/\r?\n/)) {
-    const m = line.match(/^([A-Z_][A-Z0-9_]*)=(.*)$/);
-    if (m && !(m[1] in process.env)) process.env[m[1]] = m[2];
-  }
-}
-loadEnv();
-const SHEETS_URL = process.env.VITE_SHEETS_URL;
-if (!SHEETS_URL) {
-  console.error("VITE_SHEETS_URL not set");
-  process.exit(1);
-}
 
 const rangeArg = process.argv.find((a) => a.startsWith("--range="));
 const outArg = process.argv.find((a) => a.startsWith("--out="));
@@ -44,13 +29,7 @@ const [rangeStart, rangeEnd] = rangeArg
 const vocab = JSON.parse(fs.readFileSync(VOCAB, "utf8"));
 const vocabById = Object.fromEntries(vocab.map((v) => [v.id, v]));
 
-const resp = await fetch(`${SHEETS_URL}?action=enrichment`);
-const body = await resp.json();
-if (!body?.ok) {
-  console.error(body?.error ?? "GET enrichment failed");
-  process.exit(1);
-}
-const rows = body.data;
+const rows = readEnrichment();
 
 function inRange(id) {
   if (!rangeStart) return true;
@@ -76,12 +55,7 @@ lines.push("");
 for (const id of ids) {
   const v = vocabById[id];
   if (!v) continue;
-  let bd;
-  try {
-    bd = JSON.parse(rows[id].breakdown_json);
-  } catch {
-    continue;
-  }
+  const bd = rows[id];
   lines.push(`## ${v.simplified} (${v.pinyin}) — ${v.english.join("; ")}`);
   lines.push(`- id: \`${id}\`  ·  HSK ${v.hsk_level}  ·  kind: ${bd.kind}`);
   if (bd.components?.length) {

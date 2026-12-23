@@ -21,6 +21,10 @@ import { limitFor, useSessionSize } from "../review/sessionSize.ts";
 import { SessionSizePicker } from "../review/SessionSizePicker.tsx";
 import sectionsJson from "../../data/sections.json";
 import { ReviewTabs } from "../ui/ReviewTabs.tsx";
+import { ModeCard } from "../review/ModeCard.tsx";
+import { createLesson } from "../lesson/lessons.ts";
+import { LessonTile } from "../lesson/LessonTile.tsx";
+import { NEW_BATCH } from "../review/sizeSetting.ts";
 
 type SectionsDoc = { sections: string[] };
 
@@ -127,6 +131,7 @@ export function Review() {
         : {};
     const queue = buildQueue(vocab, progress, mode, clock, opts);
     if (queue.length === 0) return;
+    if (mode.kind === "new") createLesson(queue);
     start(queue, mode);
     navigate("/review/session");
   }
@@ -136,7 +141,7 @@ export function Review() {
       <ReviewTabs />
       <div>
         <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
-          Review
+          Learn
         </h1>
         <p className="mt-2 text-sm text-text-muted">
           Pick a queue. Scheduling is SM-2.
@@ -152,13 +157,14 @@ export function Review() {
               : "Nothing due right now"
           }
           disabled={dueCounts.total === 0}
+          highlight={dueCounts.total > 0}
           onClick={() => go({ kind: "due" })}
         />
         <ModeCard
           title={
             anchor
-              ? `Learn 10 new · ${anchor.section ?? "mixed"}`
-              : "Learn 10 new"
+              ? `Learn ${NEW_BATCH} new · ${anchor.section ?? "mixed"}`
+              : `Learn ${NEW_BATCH} new`
           }
           hint={
             anchor
@@ -168,8 +174,11 @@ export function Review() {
               : "Every word has been seen"
           }
           disabled={anchor === null}
-          onClick={() => go({ kind: "new", limit: 10 })}
+          onClick={() => go({ kind: "new", limit: NEW_BATCH })}
         />
+        <div className="grid sm:col-start-2">
+          <LessonTile />
+        </div>
       </section>
 
       <section className="space-y-3">
@@ -308,31 +317,6 @@ export function Review() {
         </ul>
       </section>
     </div>
-  );
-}
-
-function ModeCard({
-  title,
-  hint,
-  disabled,
-  onClick,
-}: {
-  title: string;
-  hint: string;
-  disabled: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      disabled={disabled}
-      onClick={onClick}
-      className="group rounded-lg border border-border bg-surface p-5 text-left transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent-border hover:shadow-md active:translate-y-0 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:border-border disabled:hover:shadow-none"
-    >
-      <div className="font-display text-lg font-medium text-text transition-colors group-enabled:group-hover:text-accent">
-        {title}
-      </div>
-      <div className="mt-1 text-sm text-text-muted">{hint}</div>
-    </button>
   );
 }
 

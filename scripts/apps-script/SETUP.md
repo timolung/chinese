@@ -6,23 +6,23 @@ One-time setup. After this, writes from the site land in your sheet.
 
 1. Go to [Google Sheets](https://sheets.new) and create a new sheet.
 2. Name it something like `chinese-sync` (name doesn't matter).
-3. You'll see one tab called `Sheet1`. Rename it to **`enrichment`**.
-4. Click the `+` at the bottom to add a second sheet. Rename it to
-   **`progress`**.
+3. You'll see one tab called `Sheet1`. Rename it to **`progress`**.
+   (Enrichment lives in the repo as `data/enrichment.json`, not here.)
 
 ## 2. Add header rows
-
-In **`enrichment`** (row 1):
-
-| A | B | C |
-|---|---|---|
-| id | breakdown_json | updated_at |
 
 In **`progress`** (row 1):
 
 | A | B | C | D | E | F | G | H | I | J | K |
 |---|---|---|---|---|---|---|---|---|---|---|
 | id | starred | status | ease | interval_days | reps | due | last_reviewed | review_count | correct_count | updated_at |
+
+Also add these optional headers anywhere in row 1 (the script maps
+columns by name; a missing header just drops that field on write):
+`story_seen_count`, `story_last_seen`, `cards_done`, `sentences_done`.
+`cards_done` / `sentences_done` hold daily activity counts on
+`day:YYYY-MM-DD` rows (streaks and the Profile charts); they stay blank
+on every other row.
 
 Exact column names matter — the script reads them to map fields.
 
@@ -58,8 +58,14 @@ If you ever change the password, recompute with:
 ```bash
 python3 -c "import hashlib,sys; print(hashlib.sha256(sys.stdin.read().rstrip().encode()).hexdigest())" <<< "your-new-password"
 ```
-and update the script property. Any cached password on your devices
-will 401 and the client will re-prompt.
+and update the script property. Any device with the old password
+gets the login popup again on its next sync.
+
+**Demo backend:** its password is `demo` (shown in the login popup), so
+`WRITE_PWD_HASH` is
+`2a97516c354b68848cdbd8f54a226a0a55b21ed138e207ad6c5cbb9c00aa5aea`
+(`printf 'demo' | shasum -a 256`). Leaving the property unset rejects
+every write.
 
 ## 5. Deploy as a web app
 
@@ -74,41 +80,32 @@ will 401 and the client will re-prompt.
 6. Copy the **Web app URL** — something like
    `https://script.google.com/macros/s/AKf.../exec`.
 
-## 6. Give the URL to the site
+## 6. Use it from the site
 
-In the repo root, create `.env.local` (git-ignored) with:
-
-```
-VITE_SHEETS_URL=https://script.google.com/macros/s/AKf.../exec
-```
-
-That URL does not need to be secret — it's required anyway to reach
-the script — but keeping it out of the public repo is still polite.
+Either add it as a named profile in `src/login/profiles.ts`, or pick
+**Custom URL** in the login popup and paste it.
 
 ## 7. Verify
 
-Open the deployment URL in a new browser tab, adding `?action=enrichment`:
+Reads are a public GET: open `<url>?action=progress` in a browser and
+expect `{"ok":true,"data":{...}}`. Writes and the login check are POSTs
+with a JSON body `{ action, password, data? }` (`auth`, `progress`).
+Check the password from a terminal:
 
+```bash
+curl -sL -H 'Content-Type: text/plain' \
+  -d '{"action":"auth","password":"your-password"}' \
+  https://script.google.com/macros/s/AKf.../exec
 ```
-https://script.google.com/macros/s/AKf.../exec?action=enrichment
-```
 
-You should see raw JSON: `{"ok":true,"data":{}}`. If so, the backend
-is reachable and the two sheets exist.
-
-Then hit the same URL with `?action=progress` to verify the second
-sheet. Again expect `{"ok":true,"data":{}}`.
-
-Any other response — HTML login page, 404, redirect — means the
-deployment isn't set to "Anyone" access, or one of the sheet tab
-names is mistyped. Fix and redeploy (New version in **Manage
-deployments**).
-
-Writes get tested from the app once you wire the URL into the UI;
-don't try to POST manually (needs the password in the body).
+`{"ok":true,"data":{}}` means reachable and the password matches;
+`"code":"unauthorized"` means wrong password. An HTML page, 404 or
+redirect error means the deployment isn't set to "Anyone" access.
 
 ## Rotating the deployment
 
 If you edit `Code.gs`, click **Deploy → Manage deployments → ✏️ Edit**
 and pick **New version** from the version dropdown. The URL stays
-the same; code updates propagate immediately.
+the same; code updates propagate immediately. Do this for every
+deployment (Timo, Shay, Demo) whenever `Code.gs` changes: the site and
+the script must speak the same protocol.

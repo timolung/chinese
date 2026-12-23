@@ -18,6 +18,7 @@ import { WordPopup } from "../word-card/WordPopup.tsx";
 import type { Story } from "../stories/types.ts";
 import { useStoriesRead } from "../stories/useStoriesRead.ts";
 import { ReadToggleButton } from "../stories/ReadToggleButton.tsx";
+import { useStoryCoverage } from "../coverage/useStoryCoverage.ts";
 import { useCedict } from "../stories/useCedict.ts";
 import { getMaxKeyLen } from "../stories/cedictStore.ts";
 import { segment, type RawToken } from "../stories/segmenter.ts";
@@ -59,6 +60,7 @@ export function StoryReader() {
   const { data: progress } = useProgress();
   const vocab = useVocab();
   const { has, markRead, markUnread } = useStoriesRead();
+  const { scoreOf } = useStoryCoverage();
   const { ready: cedictReady, lookup: cedictLookup } = useCedict();
   const [story, setStory] = useState<Story | null>(null);
   const [notFound, setNotFound] = useState(false);
@@ -145,6 +147,7 @@ export function StoryReader() {
   }, []);
 
   if (notFound) return <Navigate to="/stories" replace />;
+  const score = id ? scoreOf(id) : null;
   if (!story) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center text-sm text-text-dim">
@@ -163,7 +166,7 @@ export function StoryReader() {
           ← Stories
         </Link>
         <span className="text-xs text-text-dim">
-          HSK {story.hsk_level} · {story.word_count} words
+          HSK {story.hsk_level === 7 ? "7+" : story.hsk_level} · {story.word_count} words
           {!cedictReady ? " · loading dictionary…" : ""}
         </span>
       </div>
@@ -189,6 +192,14 @@ export function StoryReader() {
           From {story.book_title_zh}
           {story.book_title_en ? ` · ${story.book_title_en}` : ""}
         </p>
+        {score ? (
+          <p className="text-xs text-text-dim">
+            {score.pct}% readable
+            {score.unknown > 0
+              ? ` · ${score.unknown} new character${score.unknown === 1 ? "" : "s"}`
+              : ""}
+          </p>
+        ) : null}
       </header>
 
       <article className="space-y-4 rounded-lg border border-border bg-surface p-5 text-2xl leading-relaxed text-text">

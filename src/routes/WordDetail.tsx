@@ -1,9 +1,10 @@
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useVocab } from "../data/useVocab.ts";
 import { useEnrichmentEntry } from "../data/useEnrichment.ts";
 import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
 import { ExamplePanel } from "../ui/ExamplePanel.tsx";
 import { CardActions } from "../ui/CardActions.tsx";
+import { BackLink } from "../ui/BackLink.tsx";
 import { WordHeader } from "../ui/WordHeader.tsx";
 import { WordGlosses } from "../ui/WordGlosses.tsx";
 import { vocabMeta } from "../ui/vocabMeta.ts";
@@ -34,20 +35,13 @@ export function WordDetail() {
     return (
       <div className="space-y-2">
         <p className="text-text-muted">Not found.</p>
-        <Link to={backHref} className="text-sm text-accent underline">
-          Back to {backLabel.toLowerCase()}
-        </Link>
+        <BackLink to={backHref} label={backLabel} />
       </div>
     );
   }
   return (
     <div className="space-y-6">
-      <Link
-        to={backHref}
-        className="-mx-2 inline-block rounded-sm px-2 py-1 text-sm text-text-muted"
-      >
-        ← {backLabel}
-      </Link>
+      <BackLink to={backHref} label={backLabel} />
       <WordHeader
         text={v.simplified}
         pinyin={v.pinyin}
@@ -61,13 +55,18 @@ export function WordDetail() {
         word={v.simplified}
         breakdown={entry?.breakdown ?? null}
       />
-      <ExamplePanel wordId={v.id} />
+      <ExamplePanel
+        wordId={v.id}
+        onTokenTap={(w) => {
+          const hit = vocab.find((x) => x.simplified === w);
+          if (hit) navigate(`/word/${hit.id}`, { state: location.state });
+        }}
+      />
       <WordSentences
         key={v.id}
         word={v.simplified}
         onTokenTap={(w) => {
           const hit = vocab.find((x) => x.simplified === w);
-          // Keep the original back target when hopping between words.
           if (hit) navigate(`/word/${hit.id}`, { state: location.state });
         }}
       />

@@ -1,38 +1,29 @@
 #!/usr/bin/env node
-// Build enrichment-sheet rows from Make Me a Hanzi decomposition data.
-// No API calls. Emits a TSV to paste into the `enrichment` sheet.
+// Fill data/enrichment.json component breakdowns from Make Me a Hanzi
+// decomposition data. No API calls; updates the file in place.
 //
 // Source: https://github.com/skishore/makemeahanzi (MIT) cloned to
 //   ~/.cache/makemeahanzi/dictionary.txt (override with MMAH_DIR env).
 //
-// Behavior per vocab entry:
-// A prior enrichment row is treated as a "stub" when its hook and
-// note are both "N/A" — stubs carry no human/LLM content worth
-// preserving, so we rebuild them from scratch.
+// An entry is a "stub" when it has no hook and no note — nothing
+// human/LLM-written worth preserving, so it is rebuilt from scratch.
 //
-// Behavior per vocab entry:
-//   - If an existing REAL row (hook/note are not both "N/A"):
-//     * Parse its breakdown_json, replace `components` with freshly-
-//       derived ones (if MMaH has data). Preserve `kind`, `hook`, `note`
-//       verbatim. Reason: the hook/note are hand-tuned LLM output and
-//       the kind tag represents an earlier judgment.
-//     * If MMaH has no data, leave the existing row entirely untouched.
-//   - If no existing row OR an existing stub (HSK 4-9):
-//     * Build a new breakdown: kind inferred from MMaH etymology.type
-//       (multi-character words → "compound-meaning"); components from
-//       MMaH; hook + note = "N/A".
-//     * If MMaH has no data at all → emit the all-N/A stub (same
-//       shape as scripts/export-vocab-tsv.mjs produces).
+// Per vocab entry:
+//   - Existing REAL entry (has hook or note): replace `components` with
+//     freshly-derived ones if MMaH has data; keep kind/hook/note. If
+//     MMaH has no data, leave it untouched.
+//   - Missing entry or stub: kind inferred from MMaH etymology.type
+//     (multi-character words → "compound-meaning"), components from
+//     MMaH, no hook/note. No MMaH data → kind "uncertain", no components.
 //
 // Flags:
-//   --out=path.tsv     override output path (default vocab-export-mmah.tsv)
-//   --no-fetch         skip the sheet GET; treat every vocab row as new
 //   --levels=4,5,6,7   restrict to hsk_level values (default: all)
 
 import fs from "node:fs";
 import path from "node:path";
 import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
+import { readEnrichment, writeEnrichment } from "./lib/enrichment-file.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -40,15 +31,10 @@ const VOCAB = path.resolve(ROOT, "data", "vocab.json");
 const MMAH_DIR =
   process.env.MMAH_DIR ?? path.join(homedir(), ".cache", "makemeahanzi");
 const MMAH_DICT = path.join(MMAH_DIR, "dictionary.txt");
-const DEFAULT_OUT = path.resolve(ROOT, "vocab-export-mmah.tsv");
 
-let outPath = DEFAULT_OUT;
 let levels = null;
-let fetchSheet = true;
 for (const a of process.argv.slice(2)) {
-  if (a === "--no-fetch") fetchSheet = false;
-  else if (a.startsWith("--out=")) outPath = path.resolve(a.slice("--out=".length));
-  else if (a.startsWith("--levels=")) {
+  if (a.startsWith("--levels=")) {
     levels = new Set(
       a
         .slice("--levels=".length)
@@ -58,19 +44,6 @@ for (const a of process.argv.slice(2)) {
     );
   }
 }
-
-// Load .env.local without a dep — mirrors scripts/enrich-batch.mjs.
-function loadEnv() {
-  const p = path.resolve(ROOT, ".env.local");
-  if (!fs.existsSync(p)) return;
-  const text = fs.readFileSync(p, "utf8");
-  for (const line of text.split(/\r?\n/)) {
-    const m = line.match(/^([A-Z_][A-Z0-9_]*)=(.*)$/);
-    if (!m) continue;
-    if (!(m[1] in process.env)) process.env[m[1]] = m[2];
-  }
-}
-loadEnv();
 
 if (!fs.existsSync(MMAH_DICT)) {
   console.error(`Make Me a Hanzi dictionary not found at ${MMAH_DICT}`);
@@ -141,28 +114,6 @@ const mmah = new Map();
 }
 console.log(`Loaded ${mmah.size} MMaH entries.`);
 
-async function fetchExisting() {
-  const url = process.env.VITE_SHEETS_URL;
-  if (!url) {
-    console.log("VITE_SHEETS_URL not set — skipping sheet fetch.");
-    return new Map();
-  }
-  try {
-    const resp = await fetch(`${url}?action=enrichment`);
-    const body = await resp.json();
-    if (!body?.ok) throw new Error(body?.error ?? "GET enrichment failed");
-    const map = new Map();
-    for (const [id, row] of Object.entries(body.data)) map.set(id, row);
-    console.log(`Fetched ${map.size} existing enrichment rows from sheet.`);
-    return map;
-  } catch (err) {
-    console.warn(
-      `Sheet fetch failed (${err.message}). Continuing without existing rows.`,
-    );
-    return new Map();
-  }
-}
-
 // Build the components[] array for a single character by looking up
 // its MMaH entry and decomposing. For pictophonetic chars, the
 // phonetic/semantic hints let us assign component roles correctly.
@@ -218,95 +169,46 @@ function buildFromMmah(v) {
   return componentsForMultiChar(v.simplified);
 }
 
-const STUB_UPDATED_AT = "1970-01-01T00:00:00.000Z";
-const ALL_NA_STUB = {
-  kind: "uncertain",
-  components: [],
-  hook: "N/A",
-  note: "N/A",
-};
-
-function clean(v) {
-  return String(v ?? "").replace(/[\t\r\n]+/g, " ");
-}
-
 const vocab = JSON.parse(fs.readFileSync(VOCAB, "utf8"));
 const rows = levels ? vocab.filter((v) => levels.has(v.hsk_level)) : vocab;
-const existing = fetchSheet ? await fetchExisting() : new Map();
-
-const header = ["id", "breakdown_json", "updated_at"].join("\t");
-const outLines = [header];
+const enrichment = readEnrichment();
 
 let realUpdated = 0;
 let realUntouched = 0;
 let stubFromMmah = 0;
-let stubAllNa = 0;
+let stubEmpty = 0;
 
 function isStub(prior) {
-  // Stub := the user pasted a placeholder row with no real hook/note.
-  // Also treat obviously-empty entries the same way.
   if (!prior || typeof prior !== "object") return true;
-  const hook = String(prior.hook ?? "").trim();
-  const note = String(prior.note ?? "").trim();
-  return hook === "N/A" && (note === "N/A" || note === "");
+  const real = (v) => {
+    const t = String(v ?? "").trim();
+    return t !== "" && t !== "N/A";
+  };
+  return !real(prior.hook) && !real(prior.note);
 }
 
 for (const v of rows) {
-  const row = existing.get(v.id);
+  const prior = enrichment[v.id];
   const mmahRes = buildFromMmah(v);
-
-  let prior = null;
-  if (row && row.breakdown_json) {
-    try {
-      prior =
-        typeof row.breakdown_json === "string"
-          ? JSON.parse(row.breakdown_json)
-          : row.breakdown_json;
-    } catch {
-      prior = null;
-    }
-  }
-
-  let breakdown;
-  let updated;
-
-  const priorIsReal = prior && !isStub(prior);
-  if (priorIsReal) {
-    if (!mmahRes) {
-      // Real enrichment + no MMaH data → leave entirely alone.
-      breakdown = JSON.stringify(prior);
-      updated = row.updated_at ?? "";
-      realUntouched++;
-    } else {
-      // Real enrichment + MMaH data → swap components only.
-      const merged = { ...prior, components: mmahRes.components };
-      breakdown = JSON.stringify(merged);
-      updated = new Date().toISOString();
+  if (prior && !isStub(prior)) {
+    if (mmahRes) {
+      enrichment[v.id] = { ...prior, components: mmahRes.components };
       realUpdated++;
+    } else {
+      realUntouched++;
     }
   } else if (mmahRes) {
-    breakdown = JSON.stringify({
-      kind: mmahRes.kind,
-      components: mmahRes.components,
-      hook: "N/A",
-      note: "N/A",
-    });
-    updated = STUB_UPDATED_AT;
+    enrichment[v.id] = { kind: mmahRes.kind, components: mmahRes.components };
     stubFromMmah++;
   } else {
-    breakdown = JSON.stringify(ALL_NA_STUB);
-    updated = STUB_UPDATED_AT;
-    stubAllNa++;
+    enrichment[v.id] = { kind: "uncertain", components: [] };
+    stubEmpty++;
   }
-
-  outLines.push([clean(v.id), clean(breakdown), clean(updated)].join("\t"));
 }
 
-fs.writeFileSync(outPath, outLines.join("\n") + "\n");
-console.log(
-  `Wrote ${rows.length} rows to ${path.relative(process.cwd(), outPath)}:`,
-);
+const total = writeEnrichment(enrichment);
+console.log(`Processed ${rows.length} vocab rows; data/enrichment.json has ${total} entries:`);
 console.log(`  real enrichment, components swapped: ${realUpdated}`);
 console.log(`  real enrichment, untouched (no MMaH data): ${realUntouched}`);
 console.log(`  stub/new, built from MMaH: ${stubFromMmah}`);
-console.log(`  stub/new, all-N/A (no MMaH data): ${stubAllNa}`);
+console.log(`  stub/new, empty (no MMaH data): ${stubEmpty}`);

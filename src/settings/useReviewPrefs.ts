@@ -1,5 +1,5 @@
 // Per-browser review preferences. Singleton + localStorage, matching
-// the pattern used by useProfile for the sync backend override.
+// the other settings hooks (useSoundPref).
 
 import { useEffect, useState } from "react";
 

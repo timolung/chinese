@@ -1,12 +1,14 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { StoryIndexEntry } from "./types.ts";
 
 type Props = {
   entry: StoryIndexEntry;
   read: boolean;
+  badge?: ReactNode;
 };
 
-export function StoryCard({ entry, read }: Props) {
+export function StoryCard({ entry, read, badge }: Props) {
   return (
     <Link
       to={`/stories/${entry.id}`}
@@ -30,8 +32,9 @@ export function StoryCard({ entry, read }: Props) {
         ) : null}
         <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-text-dim">
           <span className="rounded-sm bg-surface-raised px-1.5 py-0.5 text-text-muted">
-            HSK {entry.hsk_level}
+            HSK {entry.hsk_level === 7 ? "7+" : entry.hsk_level}
           </span>
+          {badge}
           <span>{entry.word_count} words</span>
           <span>· {Math.round(entry.out_of_level_pct * 100)}% out-of-level</span>
           {entry.section !== "stories" ? (

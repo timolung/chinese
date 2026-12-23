@@ -6,102 +6,47 @@
 // asset for client-side word lookup in stories. Also read directly
 // by local import scripts on your Mac.
 
-import { createWriteStream, existsSync, writeFileSync, readFileSync } from "node:fs";
-import { createGunzip } from "node:zlib";
-import { pipeline } from "node:stream/promises";
-import { Readable } from "node:stream";
-import { homedir } from "node:os";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { mkdirSync } from "node:fs";
+import { loadCedict, orderGlosses, pickEntry } from "./lib/cedict.mjs";
+import { glosses } from "./lib/char-entries.mjs";
 
 const REPO_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-const CACHE_DIR = join(homedir(), ".cache", "cedict");
-const RAW_PATH = join(CACHE_DIR, "cedict_1_0_ts_utf-8_mdbg.u8");
-const RAW_GZ_PATH = `${RAW_PATH}.gz`;
 const OUT_PATH = join(REPO_ROOT, "data", "cedict.json");
-const URL =
-  "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz";
-
-// Pinyin number → diacritic conversion (CEDICT uses tone numbers)
-const TONE_MARKS = {
-  a: ["a", "ā", "á", "ǎ", "à", "a"],
-  e: ["e", "ē", "é", "ě", "è", "e"],
-  i: ["i", "ī", "í", "ǐ", "ì", "i"],
-  o: ["o", "ō", "ó", "ǒ", "ò", "o"],
-  u: ["u", "ū", "ú", "ǔ", "ù", "u"],
-  "ü": ["ü", "ǖ", "ǘ", "ǚ", "ǜ", "ü"],
-};
-
-function numToneToDiacritic(syllable) {
-  // u: → ü
-  let s = syllable.replace(/u:/g, "ü");
-  const m = s.match(/^([^0-5]*)([0-5]?)$/);
-  if (!m) return s;
-  const base = m[1];
-  const tone = parseInt(m[2] || "0", 10);
-  if (!tone) return base;
-  // tone-mark priority: a > o > e > (iu/ui last vowel) > single vowel
-  const lower = base.toLowerCase();
-  let idx = -1;
-  if (lower.includes("a")) idx = lower.indexOf("a");
-  else if (lower.includes("o")) idx = lower.indexOf("o");
-  else if (lower.includes("e")) idx = lower.indexOf("e");
-  else {
-    // iu, ui: mark the second vowel
-    const vowels = [...lower].map((c, i) => "aeiouü".includes(c) ? i : -1).filter((i) => i >= 0);
-    idx = vowels.length ? vowels[vowels.length - 1] : -1;
-  }
-  if (idx < 0) return base;
-  const ch = base[idx];
-  const key = ch.toLowerCase();
-  if (!TONE_MARKS[key]) return base;
-  return base.slice(0, idx) + TONE_MARKS[key][tone] + base.slice(idx + 1);
-}
-
-function pinyinNumToDiacritics(pinyin) {
-  return pinyin
-    .split(/\s+/)
-    .map(numToneToDiacritic)
-    .join("");
-}
-
-async function ensureRaw() {
-  if (existsSync(RAW_PATH)) return;
-  mkdirSync(CACHE_DIR, { recursive: true });
-  console.log("Downloading CEDICT (~4MB) ...");
-  const res = await fetch(URL);
-  if (!res.ok) throw new Error(`Download failed: ${res.status}`);
-  const gzStream = createWriteStream(RAW_GZ_PATH);
-  await pipeline(Readable.fromWeb(res.body), gzStream);
-  console.log("Decompressing ...");
-  const inp = (await import("node:fs")).createReadStream(RAW_GZ_PATH);
-  const out = createWriteStream(RAW_PATH);
-  await pipeline(inp, createGunzip(), out);
-}
-
-await ensureRaw();
+// Already picked to fit our words (冬 "winter", not "beating a drum").
+const charGloss = JSON.parse(readFileSync(join(REPO_ROOT, "data", "char-gloss.json"), "utf8"));
 
 console.log("Parsing CEDICT ...");
-const raw = readFileSync(RAW_PATH, "utf8");
+const all = await loadCedict();
 const dict = {}; // simplified → { pinyin, english[] }
-
 let kept = 0;
-for (const line of raw.split("\n")) {
-  if (!line || line.startsWith("#")) continue;
-  // Format: TRAD SIMP [pinyin1 pinyin2 ...] /gloss1/gloss2/.../
-  const m = line.match(/^(\S+)\s+(\S+)\s+\[([^\]]+)\]\s+\/(.+)\/\s*$/);
-  if (!m) continue;
-  const [, , simp, pinyinNum, glossesRaw] = m;
-  const english = glossesRaw.split("/").filter((g) => g.trim() !== "");
-  const pinyin = pinyinNumToDiacritics(pinyinNum);
-  // Keep the first definition encountered; CEDICT lines are not sorted
-  // by relevance but duplicates are rare for the same simplified form.
-  if (!dict[simp]) {
-    dict[simp] = { pinyin, english };
-    kept++;
-  }
+for (const [simp, entries] of all) {
+  const e = entryFor(simp, entries);
+  // Names go last, but stay: 陈 "to display" is a surname in most stories.
+  const names = e.proper ? [] : entries.filter((x) => x.proper && samePinyin(x, e));
+  const english = [e, ...names].flatMap((x) => x.english);
+  dict[simp] = { pinyin: e.pinyin, english: [...new Set(orderGlosses(english))] };
+  kept++;
 }
 
 writeFileSync(OUT_PATH, JSON.stringify(dict));
 console.log(`✓ Wrote ${OUT_PATH} (${kept.toLocaleString()} entries)`);
+
+function samePinyin(a, b) {
+  return a.pinyin.toLowerCase() === b.pinyin.toLowerCase();
+}
+
+function entryFor(word, entries) {
+  const g = charGloss[word];
+  if (g) return entries.find((e) => e.pinyin === g.pinyin && glosses(e)[0] === g.english[0]) ?? g;
+  const e = pickEntry(entries);
+  if (!e.proper || [...word].length === 1) return e;
+  // 山水 is "landscape" before it is a company, unless the everyday sense
+  // is a rare one.
+  const rare = /^\((\w+\) \()?(slang|dialect|coll|old|archaic)/i;
+  const everyday = entries.find(
+    (x) => !x.proper && samePinyin(x, e) && glosses(x).length && !x.english.some((g) => rare.test(g)),
+  );
+  return everyday ?? e;
+}

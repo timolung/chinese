@@ -1,6 +1,5 @@
 // Header status indicator for progress sync. Tapping triggers a push
-// of any pending writes and a pull from the sheet. Hidden when the
-// backend URL isn't configured (local-only mode).
+// of any pending writes and a pull from the sheet.
 
 import { useEffect, useState } from "react";
 import {
@@ -8,7 +7,6 @@ import {
   useSyncStatus,
   type SyncStatus,
 } from "../data/useProgress.ts";
-import { hasSheetsUrl } from "../data/sync.ts";
 
 function timeAgo(ms: number): string {
   if (ms < 0) return "just now";
@@ -67,8 +65,6 @@ export function SyncButton() {
     const t = window.setInterval(() => setNow(Date.now()), 30_000);
     return () => window.clearInterval(t);
   }, []);
-
-  if (!hasSheetsUrl()) return null;
 
   const { label, tone, title } = viewFor(status, now);
 

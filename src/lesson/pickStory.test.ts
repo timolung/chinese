@@ -1,0 +1,70 @@
+import { describe, expect, it } from "vitest";
+import type { Vocab } from "../data/types.ts";
+import { pickStory, type StoryMeta } from "./pickStory.ts";
+
+const W = (id: string, hsk_level: Vocab["hsk_level"] = 2, section = "food"): Vocab => ({
+  id,
+  simplified: id,
+  pinyin: "",
+  english: [],
+  hsk_level,
+  section,
+});
+const St = (id: string, over: Partial<StoryMeta> = {}): StoryMeta => ({
+  id,
+  title_zh: id,
+  title_en: null,
+  hsk_level: 2,
+  section: "food",
+  word_count: 100,
+  ...over,
+});
+const words = ["a", "b", "c", "d", "e"].map((id) => W(id));
+const pick = (stories: StoryMeta[], counts: Record<string, Record<string, number>>) =>
+  pickStory(words, stories, counts);
+
+describe("pickStory", () => {
+  it("takes the story with the most lesson words and names them", () => {
+    const got = pick([St("two", { hsk_level: 2 }), St("three", { hsk_level: 5 })], {
+      two: { a: 9, b: 9 },
+      three: { c: 1, a: 1, e: 1, other: 5 },
+    });
+    expect(got?.story.id).toBe("three");
+    expect(got?.wordIds).toEqual(["a", "c", "e"]);
+  });
+
+  it("breaks ties by level, then uses, then length", () => {
+    const one = { a: 1 };
+    expect(
+      pick([St("far", { hsk_level: 4 }), St("near")], { far: { a: 9 }, near: one })
+        ?.story.id,
+    ).toBe("near");
+    expect(
+      pick([St("once", { word_count: 10 }), St("often")], { once: one, often: { a: 3 } })
+        ?.story.id,
+    ).toBe("often");
+    expect(
+      pick([St("long"), St("short", { word_count: 50 })], { long: one, short: one })
+        ?.story.id,
+    ).toBe("short");
+  });
+
+  it("falls back to the words' section at the closest level", () => {
+    const got = pick(
+      [
+        St("elsewhere", { section: "travel" }),
+        St("harder", { hsk_level: 5 }),
+        St("fits", { hsk_level: 3 }),
+      ],
+      { elsewhere: { x: 1 } },
+    );
+    expect(got?.story.id).toBe("fits");
+    expect(got?.wordIds).toEqual([]);
+  });
+
+  it("does not depend on story order", () => {
+    const stories = [St("s1"), St("s2"), St("s3")];
+    const counts = { s1: { a: 1 }, s2: { b: 1 }, s3: { c: 1 } };
+    expect(pick([...stories].reverse(), counts)).toEqual(pick(stories, counts));
+  });
+});
