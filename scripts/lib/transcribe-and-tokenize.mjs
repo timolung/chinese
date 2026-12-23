@@ -31,24 +31,16 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import jieba from "nodejieba";
 import * as OpenCC from "opencc-js";
+import { vocabIdsByText } from "./vocab-ids.mjs";
 
 const REPO_ROOT = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const CAPTIONS_DIR = join(REPO_ROOT, "data", "captions");
-const VOCAB_JSON = join(REPO_ROOT, "data", "vocab.json");
 const CEDICT_JSON = join(REPO_ROOT, "data", "cedict.json");
 const WHISPER_MODEL = join(homedir(), ".cache", "whisper", "ggml-medium.bin");
 
 const toSimplified = OpenCC.Converter({ from: "tw", to: "cn" });
 
-let _vocabByText = null;
 let _cedict = null;
-
-function loadVocabByText() {
-  if (_vocabByText) return _vocabByText;
-  const vocab = JSON.parse(readFileSync(VOCAB_JSON, "utf8"));
-  _vocabByText = new Map(vocab.map((v) => [v.simplified, v.id]));
-  return _vocabByText;
-}
 
 function loadCedict() {
   if (_cedict !== null) return _cedict;
@@ -161,7 +153,7 @@ function runWhisper(audioPath, youtubeId) {
 }
 
 export function tokenizeSegments(whisperData) {
-  const vocabByText = loadVocabByText();
+  const vocabByText = vocabIdsByText();
   const cedict = loadCedict();
   const cues = [];
 

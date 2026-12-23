@@ -19,7 +19,10 @@ In **`progress`** (row 1):
 
 Also add these optional headers anywhere in row 1 (the script maps
 columns by name; a missing header just drops that field on write):
-`story_seen_count`, `story_last_seen`, `cards_done`, `sentences_done`.
+`story_seen_count`, `story_last_seen`, `cards_done`, `sentences_done`,
+`data`.
+`data` syncs unfinished lessons, your place in a story and the words you
+looked up. Without it they stay on the device.
 `cards_done` / `sentences_done` hold daily activity counts on
 `day:YYYY-MM-DD` rows (streaks and the Profile charts); they stay blank
 on every other row.
@@ -87,9 +90,10 @@ Either add it as a named profile in `src/login/profiles.ts`, or pick
 
 ## 7. Verify
 
-Reads are a public GET: open `<url>?action=progress` in a browser and
-expect `{"ok":true,"data":{...}}`. Writes and the login check are POSTs
-with a JSON body `{ action, password, data? }` (`auth`, `progress`).
+Open `<url>?action=version` in a browser and expect
+`{"ok":true,"data":{"version":"..."}}`, matching `VERSION` in `Code.gs`.
+Everything else needs the password: POSTs with a JSON body
+`{ action, password, data? }` (`auth`, `read`, `progress`).
 Check the password from a terminal:
 
 ```bash
@@ -101,6 +105,18 @@ curl -sL -H 'Content-Type: text/plain' \
 `{"ok":true,"data":{}}` means reachable and the password matches;
 `"code":"unauthorized"` means wrong password. An HTML page, 404 or
 redirect error means the deployment isn't set to "Anyone" access.
+
+## 8. Feed refresh (Timo's backend only)
+
+The feed job reads which videos are saved, so it never removes them. Give
+it the password once; it prompts, so nothing lands in shell history:
+
+```bash
+gh secret set SHEETS_PASSWORD
+```
+
+Without it the job still adds videos but removes no old ones. Update it
+whenever the password changes.
 
 ## Rotating the deployment
 

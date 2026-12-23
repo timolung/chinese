@@ -1,42 +1,19 @@
 // First-time reading-exposure counter: when a story is marked read
-// for the first time, bump story_seen_count on every unique word in
-// the story's text. Toggling off/on later must not re-fire; a
-// local-only "already counted" set guards against that.
+// for the first time, bump story_seen_count on every unique HSK word in
+// the story's text, on the word's own progress row. Other words can't be
+// studied, and a row for each would outgrow the browser's storage.
 //
-// Key choice: a word with a vocab_id uses the id (same row as the
-// SRS progress for that vocab entry). CEDICT-only words have no id
-// and are keyed by their simplified-hanzi string, matching the
-// existing story:<id> namespace pattern in useStoriesRead.
+// Toggling off/on later must not re-fire: the story's synced row, kept
+// when it is marked unread, says it was read before.
 
 import type { ProgressRow, Vocab } from "../data/types.ts";
 import { segment } from "./segmenter.ts";
 import type { Story } from "./types.ts";
 
-const COUNTED_KEY = "stories.counted.v1";
-
 type DictLike = {
   has: (w: string) => boolean;
   maxLen: number;
 };
-
-function loadCounted(): Set<string> {
-  try {
-    const raw = localStorage.getItem(COUNTED_KEY);
-    if (!raw) return new Set();
-    const arr = JSON.parse(raw) as string[];
-    return new Set(arr);
-  } catch {
-    return new Set();
-  }
-}
-
-function saveCounted(s: Set<string>) {
-  try {
-    localStorage.setItem(COUNTED_KEY, JSON.stringify(Array.from(s)));
-  } catch {
-    /* ignore */
-  }
-}
 
 function rawTextForStory(story: Story): string[] {
   const parts: string[] = [];
@@ -111,41 +88,26 @@ export type ProgressUpdater = (
   update: (prev: ProgressRow | null) => ProgressRow,
 ) => ProgressRow;
 
-// First-time only: increment every unique word's counter. Subsequent
-// calls for the same storyId are no-ops against the local "ever
-// counted" set so unmark/re-mark on this device does not double-count.
-// The caller supplies `update` (normally updateProgress from
-// useProgress.ts); tests pass a mock plus an in-memory countedSet.
+// First-time only: increment every unique HSK word's counter. The caller
+// supplies `update` (normally updateProgress from useProgress.ts).
 export function incrementCountersForStory(args: {
-  storyId: string;
   words: string[];
   vocabByHeadword: Map<string, Vocab>;
   update: ProgressUpdater;
   now?: Date;
-  countedSet?: Set<string>;
-  // True when the story already had a synced read row before this mark
-  // (it was read on some device, so its words were counted there).
-  readBeforeElsewhere?: boolean;
+  readBefore: boolean; // on any device
 }): { incrementedKeys: string[]; alreadyCounted: boolean } {
-  const { storyId, words, vocabByHeadword, update } = args;
-  const counted = args.countedSet ?? loadCounted();
-  if (counted.has(storyId) || args.readBeforeElsewhere) {
-    if (!counted.has(storyId)) {
-      counted.add(storyId);
-      if (!args.countedSet) saveCounted(counted);
-    }
-    return { incrementedKeys: [], alreadyCounted: true };
-  }
+  const { words, vocabByHeadword, update } = args;
+  if (args.readBefore) return { incrementedKeys: [], alreadyCounted: true };
   const nowIso = (args.now ?? new Date()).toISOString();
   const incrementedKeys: string[] = [];
   for (const w of words) {
-    const key = keyForWord(w, vocabByHeadword);
+    const key = vocabByHeadword.get(w)?.id;
+    if (!key) continue;
     update(key, (prev) => bumpRow(prev, key, nowIso));
     incrementedKeys.push(key);
   }
-  counted.add(storyId);
-  if (!args.countedSet) saveCounted(counted);
   return { incrementedKeys, alreadyCounted: false };
 }
 
-export const __test__ = { bumpRow, loadCounted, saveCounted, COUNTED_KEY };
+export const __test__ = { bumpRow };

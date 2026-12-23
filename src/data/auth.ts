@@ -17,11 +17,31 @@ const LEGACY_KEYS = ["profile.v1", "write_password_v1"];
 
 let state: Auth | null | undefined; // undefined = not loaded yet
 const subs = new Set<() => void>();
+let stored: string | null = null; // what this tab last read or wrote
+
+function readStored(): string | null {
+  try {
+    return localStorage.getItem(KEY);
+  } catch {
+    return null;
+  }
+}
+
+// Another tab logged in or out. This one still holds the old account's
+// progress, so it must reload before saving anything more.
+export function reloadIfSwitchedElsewhere(): boolean {
+  if (state === undefined || readStored() === stored) return false;
+  window.location.reload();
+  return true;
+}
+
+if (typeof window !== "undefined")
+  window.addEventListener("storage", reloadIfSwitchedElsewhere);
 
 function load(): Auth | null {
   try {
     for (const k of LEGACY_KEYS) localStorage.removeItem(k);
-    const raw = localStorage.getItem(KEY);
+    const raw = (stored = localStorage.getItem(KEY));
     if (!raw) return null;
     const p = JSON.parse(raw) as Partial<Auth>;
     if (typeof p.url !== "string" || !p.url) return null;
@@ -43,6 +63,7 @@ function write(next: Auth | null) {
   } catch {
     /* ignore */
   }
+  stored = readStored();
   for (const s of subs) s();
 }
 

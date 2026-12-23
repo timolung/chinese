@@ -37,6 +37,14 @@ function viewFor(status: SyncStatus, now: number): View {
       title: `${msg}. Tap to retry.`,
     };
   }
+  if (status.storageFull) {
+    return {
+      label: "Storage full",
+      tone: "err",
+      title:
+        "This browser is out of space, so new answers are only kept once synced. Tap to sync now.",
+    };
+  }
   if (status.pending > 0) {
     return {
       label: `${status.pending} unsynced`,

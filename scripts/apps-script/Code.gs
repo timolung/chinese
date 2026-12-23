@@ -3,13 +3,13 @@
 // Bound to a Google Sheet with a `progress` tab. (Enrichment lives in
 // the repo as data/enrichment.json.)
 //
-// Public reads:
-//   GET  <url>?action=progress   all progress rows keyed by id
-//
 // Password-gated POSTs (password hashed server-side):
 //   POST <url>  body: { action, password, data? }
 //     action: "auth"      check the password only
+//             "read"      all progress rows keyed by id
 //             "progress"  upsert; data = row object OR array of rows
+//
+// Without a password, only GET <url>?action=version.
 //
 // An unset WRITE_PWD_HASH rejects every POST.
 //
@@ -20,17 +20,12 @@ const SHEET_PROGRESS = "progress";
 
 const PROP_PASSWORD_HASH = "WRITE_PWD_HASH";
 // Bump when the protocol changes; GET ?action=version shows what's live.
-const VERSION = "login-gate-3";
+const VERSION = "private-reads-4";
 
 function doGet(e) {
   const action = (e && e.parameter && e.parameter.action) || "";
-  try {
-    if (action === "progress") return jsonOk_(readSheet_(SHEET_PROGRESS));
-    if (action === "version") return jsonOk_({ version: VERSION });
-    return jsonErr_("unknown action");
-  } catch (err) {
-    return jsonErr_(String(err && err.message ? err.message : err));
-  }
+  if (action === "version") return jsonOk_({ version: VERSION });
+  return jsonErr_("unknown action");
 }
 
 function doPost(e) {
@@ -50,6 +45,13 @@ function doPost(e) {
 
   const action = String(body.action || "").trim();
   if (action === "auth") return jsonOk_({});
+  if (action === "read") {
+    try {
+      return jsonOk_(readSheet_(SHEET_PROGRESS));
+    } catch (err) {
+      return jsonErr_(String(err && err.message ? err.message : err));
+    }
+  }
   if (action !== "progress") return jsonErr_("unknown action");
 
   // Serialize writes so overlapping POSTs don't drop appended rows

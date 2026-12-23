@@ -44,6 +44,10 @@ export function loadCedict(): Promise<CedictMap> {
       maxKeyLen = longest;
       for (const s of subs) s();
       return m;
+    })
+    .catch((e) => {
+      loadPromise = null; // allow retry on next use
+      throw e;
     });
   return loadPromise;
 }

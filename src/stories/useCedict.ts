@@ -15,9 +15,8 @@ export function useCedict(): {
 } {
   useEffect(() => {
     loadCedict().catch(() => {
-      // If the fetch fails the UI just falls back to "no dictionary";
-      // retry happens on the next hook mount since loadPromise stays
-      // set but ready remains null. Acceptable for a static dataset.
+      // The page works without a dictionary; the next page that needs
+      // it tries again.
     });
   }, []);
   const map = useSyncExternalStore(

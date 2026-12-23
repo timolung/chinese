@@ -6,21 +6,33 @@ const B = "lesson:b1,b2";
 const all = () => true;
 
 let disk: Map<string, string>;
+let session: Map<string, string>;
+
+const storage = (m: () => Map<string, string>) => ({
+  getItem: (k: string) => m().get(k) ?? null,
+  setItem: (k: string, v: string) => void m().set(k, v),
+  removeItem: (k: string) => void m().delete(k),
+});
 
 // Fresh modules over the same disk = a page reload.
 async function boot() {
   vi.resetModules();
   const auth = await import("../data/auth.ts");
+  const progress = await import("../data/useProgress.ts");
   const store = await import("./runStore.ts");
-  return { auth, ...store, s: () => store.useLessonRuns.getState() };
+  return { auth, progress, ...store, s: () => store.useLessonRuns.getState() };
 }
 
 beforeEach(() => {
   disk = new Map();
-  vi.stubGlobal("localStorage", {
-    getItem: (k: string) => disk.get(k) ?? null,
-    setItem: (k: string, v: string) => void disk.set(k, v),
-    removeItem: (k: string) => void disk.delete(k),
+  session = new Map();
+  vi.stubGlobal("localStorage", storage(() => disk));
+  vi.stubGlobal("sessionStorage", storage(() => session));
+  // Never syncs: timers don't fire.
+  vi.stubGlobal("window", {
+    addEventListener() {},
+    setTimeout: () => 0,
+    clearTimeout() {},
   });
   disk.set("auth.v1", JSON.stringify({ profile: "timo", url: "u1", password: "p" }));
 });
@@ -45,7 +57,7 @@ describe("lessons in progress", () => {
 
   it("can be several at once; the last touched is resumed", async () => {
     const app = await boot();
-    vi.spyOn(Date, "now").mockReturnValueOnce(1).mockReturnValueOnce(2);
+    vi.spyOn(Date, "now").mockReturnValue(1);
     app.s().open(A);
     answer(app, A);
     vi.spyOn(Date, "now").mockReturnValue(9);
@@ -75,25 +87,60 @@ describe("lessons in progress", () => {
     expect((await boot()).s()).toMatchObject({ activeId: null, runs: {} });
   });
 
-  it("ignore corrupt storage", async () => {
-    for (const bad of ["{oops", "null", "[]", '{"u1":{"runs":null}}']) {
-      disk.set("lesson.runs.v1", bad);
-      const app = await boot();
+  it("ignore data that isn't a lesson", async () => {
+    const app = await boot();
+    const { normalizeProgressRow } = await import("../data/normalizeProgressRow.ts");
+    for (const data of ["{oops", "null", "[]", '{"run":null}']) {
+      app.progress.updateProgress(A, () => normalizeProgressRow({ id: A, data }));
       expect(app.s().runs).toEqual({});
-      app.s().open(A);
-      expect((await boot()).s().activeId).toBe(A);
     }
+    app.s().open(A);
+    expect(app.s().runs[A].run.turn).toBe(0);
   });
 
-  it("stay with their profile", async () => {
+  it("keep the same run object until it changes", async () => {
     const app = await boot();
     app.s().open(A);
-    app.auth.logout();
-    expect(app.s().runs).toEqual({});
-    app.auth.setAuth({ profile: "shay", url: "u2", password: "p" });
-    expect(app.s()).toMatchObject({ activeId: null, runs: {} });
     app.s().open(B);
-    app.auth.setAuth({ profile: "timo", url: "u1", password: "p" });
-    expect(Object.keys(app.s().runs)).toEqual([A]);
+    const before = app.s().runs[A];
+    answer(app, B);
+    expect(app.s().runs[A]).toBe(before);
+  });
+
+  it("carry on from an answer given on another device", async () => {
+    const app = await boot();
+    app.s().open(A);
+    const row = app.progress.getProgress(A)!;
+    const theirs = grade(app.s().runs[A].run, { outcome: "correct" }, all);
+    app.progress.updateProgress(A, () => ({
+      ...row,
+      data: JSON.stringify({ run: theirs, at: 1 }),
+    }));
+    expect(app.s().runs[A].run.turn).toBe(1);
+  });
+
+  it("don't cross to another account", async () => {
+    const app = await boot();
+    app.s().open(A);
+    app.progress.resetProgressCache();
+    app.auth.logout();
+    expect(app.s()).toMatchObject({ activeId: null, runs: {} });
+  });
+
+  it("move over from the old device-only list, own account only", async () => {
+    const app = await boot();
+    app.s().open(A);
+    answer(app, A);
+    const saved = app.s().runs[A];
+    const { newLessonRow } = await import("./lessonRows.ts");
+    app.progress.updateProgress(A, () => newLessonRow(A));
+    const theirs = { activeId: null, runs: { [B]: saved } };
+    disk.set(
+      "lesson.runs.v1",
+      JSON.stringify({ u1: { activeId: A, runs: { [A]: saved } }, u2: theirs }),
+    );
+    const again = await boot();
+    expect(again.s().runs).toEqual({ [A]: saved });
+    expect(JSON.parse(disk.get("lesson.runs.v1")!)).toEqual({ u2: theirs });
   });
 });

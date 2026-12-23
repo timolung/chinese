@@ -18,22 +18,14 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import jieba from "nodejieba";
 import * as OpenCC from "opencc-js";
+import { vocabIdsByText } from "./vocab-ids.mjs";
 
 const REPO_ROOT = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
-const VOCAB_JSON = join(REPO_ROOT, "data", "vocab.json");
 const CEDICT_JSON = join(REPO_ROOT, "data", "cedict.json");
 
 const _toSimplified = OpenCC.Converter({ from: "tw", to: "cn" });
 
-let _vocabByText = null;
 let _cedict = null;
-
-function loadVocabByText() {
-  if (_vocabByText) return _vocabByText;
-  const vocab = JSON.parse(readFileSync(VOCAB_JSON, "utf8"));
-  _vocabByText = new Map(vocab.map((v) => [v.simplified, v.id]));
-  return _vocabByText;
-}
 
 function loadCedict() {
   if (_cedict !== null) return _cedict;
@@ -56,7 +48,7 @@ function classify(word) {
 
 export function tokenizeChinese(text, opts = {}) {
   const { convertToSimplified = true } = opts;
-  const vocabByText = loadVocabByText();
+  const vocabByText = vocabIdsByText();
   const cedict = loadCedict();
   const source = convertToSimplified ? _toSimplified(text) : text;
   const pieces = jieba.cut(source);

@@ -289,8 +289,8 @@ and several folders use helpers from `review`.
   word's schedule; sentence exercises and games don't.
 - **Lessons** (`lesson`): five words, each climbing flashcard → fill-in
   → build the sentence → translate. `engine.ts` is a pure reducer. An
-  unfinished lesson stays on the device (`lesson.runs.v1`); a finished
-  one is a synced row. The closing story (`pickStory.ts`) depends only
+  unfinished lesson is saved in its row's `data`, so another device can
+  carry on. The closing story (`pickStory.ts`) depends only
   on the words, so a lesson always gets the same one.
 - **Sentence practice** (`sentence-practice`): fill-in, word order,
   translate. `useSpreadHints.ts` adds space only where hints would
@@ -301,7 +301,8 @@ and several folders use helpers from `review`.
 - **Stories** (`stories`): split into words in the browser with
   `cedict.json`. Over 4,000 characters, a story opens in parts
   (`storyParts.ts`) to keep phones fast. `coverage` scores how much of
-  a story you can read, by character.
+  a story you can read, by character. Tapped words
+  (`useLookups.ts`) lead the summary page.
 - **Read-along** (`story-audio`): `pieces.ts` cuts text into sentences,
   `player.ts` reads them in turn, `charClock.ts` follows each character,
   `usePartsPlayer.ts` carries on into the next part.
@@ -333,7 +334,7 @@ sequenceDiagram
   AS-->>App: {ok:true, written:N}
 
   Note over App,AS: Reconcile on mount / every ~60s
-  App->>AS: GET ?action=progress
+  App->>AS: POST {action:"read", password}
   AS-->>App: full snapshot
   App->>App: merge with pending writes by updated_at
 ```
@@ -351,21 +352,27 @@ The sheet:
   SM-2 flashcard state per vocab card. Written often; read every
   ~60s to reconcile across devices.
   Non-vocab rows share the table by id prefix: `video:<id>` (saved
-  videos), `story:<id>` (stories read), `lesson:<word ids>` (finished
-  lessons: see `lessonRows.ts` and `lessonResults.ts` for how results
+  videos), `story:<id>` (stories read), `reading:<story id>` (open part and
+  looked-up words of a story), `lesson:<word ids>` (lessons: see `lessonRows.ts` and `lessonResults.ts` for how results
   and the Great / Perfect award fit in the count columns),
   `day:YYYY-MM-DD` (daily
   activity: optional `cards_done` / `sentences_done` columns, blank on
   other rows). `src/data/activity.ts` records day rows from review,
   sentence practice and story mark-read; `src/data/streak.ts` turns
   them into current / longest streak.
+  The optional `data` column holds JSON on `lesson:` and `reading:` rows
+  (`src/data/rowData.ts`). Without it, those stay on the device.
+
+While the sheet is loading, saving waits for it, and changes made meanwhile
+are applied again on top of any newer row. If it can't be loaded, saving goes
+ahead. Otherwise the newest version of a row wins.
 
 Key client-side pieces (in `src/data/`):
 
 - `auth.ts` — login state (`auth.v1`: profile, backend URL, password)
   in one localStorage key; logged in ⇔ URL + password.
-- `sync.ts` — thin HTTP client over the logged-in URL; public GET
-  reads, password-gated POST writes, `checkAuth` (POST `auth`) for
+- `sync.ts` — thin HTTP client over the logged-in URL; password-gated
+  POSTs to read and write, `checkAuth` (POST `auth`) for
   login.
 - `useEnrichment.ts` — lazy fetch of `data/enrichment.json` (`?url`
   asset), cached in module memory.
@@ -388,8 +395,9 @@ and logs out (flush → reset progress cache → clear auth). Settings is
 a popup (`src/settings/SettingsModal.tsx`), not a route, so opening it
 never unmounts a session.
 
-Settings, filters and open positions (sound, story part and speed, game
-filter, …) are per device in localStorage and don't sync.
+localStorage holds only per-device settings (sound, speeds, filters, feed
+position, …), the login, and the offline copy of progress with its unsent
+writes. Anything else worth keeping belongs in a progress row.
 
 Setup for new devices: `scripts/apps-script/SETUP.md`.
 

@@ -37,10 +37,14 @@ export function ReviewSession() {
     if (queue.length === 0) navigate("/review", { replace: true });
   }, [queue.length, navigate]);
 
-  if (isComplete(session)) {
-    void flushProgressNow();
-    return <SessionSummary />;
-  }
+  // In an effect, not while rendering: a failed save re-renders this page,
+  // which would try again at once, forever.
+  const done = isComplete(session);
+  useEffect(() => {
+    if (done) void flushProgressNow();
+  }, [done]);
+
+  if (done) return <SessionSummary />;
 
   const currentId = queue[index];
   const card = vocabById[currentId];

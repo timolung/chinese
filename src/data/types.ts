@@ -68,6 +68,8 @@ export type ProgressRow = {
   // every other row). See src/data/activity.ts.
   cards_done?: number;
   sentences_done?: number;
+  // JSON, on "lesson:" and "reading:" rows only. See rowData.ts.
+  data?: string;
 };
 
 export type Progress = Record<string, ProgressRow>;

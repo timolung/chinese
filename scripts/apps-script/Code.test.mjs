@@ -10,6 +10,7 @@ import vm from "node:vm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setAuth } from "../../src/data/auth.ts";
 import { checkAuth, fetchProgress, writeProgress } from "../../src/data/sync.ts";
+import { fetchSavedVideoIds } from "../lib/saved-videos.mjs";
 
 const SOURCE = readFileSync(new URL("./Code.gs", import.meta.url), "utf8");
 const PASSWORD = "correct horse";
@@ -84,6 +85,7 @@ function backend({
     get,
     postRaw,
     post: (body) => postRaw(JSON.stringify(body)),
+    read: (password = PASSWORD) => postRaw(JSON.stringify({ action: "read", password })),
     write: (data, password = PASSWORD) =>
       postRaw(JSON.stringify({ action: "progress", password, data })),
     grid: () => sheets.progress.grid,
@@ -95,29 +97,29 @@ const word = (id, over = {}) => ({
 });
 const cells = (id, updated_at, status = "learning") => [id, false, status, 2.5, T2, updated_at];
 
-describe("reading (no password)", () => {
+describe("reading", () => {
   it("returns every row keyed by id", () => {
     const b = backend({ rows: [cells("w1", T1), cells("w2", T2, "learned")] });
-    const { ok, data } = b.get("progress");
+    const { ok, data } = b.read();
     expect(ok).toBe(true);
     expect(Object.keys(data)).toEqual(["w1", "w2"]);
     expect(data.w2).toEqual(word("w2", { status: "learned" }));
   });
 
   it("skips blank rows and handles a sheet with only headers", () => {
-    expect(Object.keys(backend({ rows: [cells("", T1), cells("w1", T1)] }).get("progress").data)).toEqual(["w1"]);
-    expect(backend().get("progress")).toEqual({ ok: true, data: {} });
+    expect(Object.keys(backend({ rows: [cells("", T1), cells("w1", T1)] }).read().data)).toEqual(["w1"]);
+    expect(backend().read()).toEqual({ ok: true, data: {} });
   });
 
-  it("reports its version and refuses anything else", () => {
+  it("without a password, reports its version and nothing else", () => {
     expect(backend().get("version").data.version).toMatch(/\S/);
-    for (const action of ["", "auth", "enrichment", "WRITE_PWD_HASH"])
+    for (const action of ["", "auth", "progress", "read", "enrichment", "WRITE_PWD_HASH"])
       expect(backend().get(action)).toEqual({ ok: false, error: "unknown action" });
   });
 
   it("explains a missing tab or id column", () => {
-    expect(backend({ tabs: {} }).get("progress").error).toMatch(/missing sheet/);
-    expect(backend({ headers: ["word"], rows: [["x"]] }).get("progress").error).toMatch(/missing id column/);
+    expect(backend({ tabs: {} }).read().error).toMatch(/missing sheet/);
+    expect(backend({ headers: ["word"], rows: [["x"]] }).read().error).toMatch(/missing id column/);
   });
 });
 
@@ -139,6 +141,7 @@ describe("password", () => {
     const b = backend({ rows: [cells("w1", T1)] });
     const before = structuredClone(b.grid());
     expect(b.post({ action: "auth", password })).toEqual(rejected);
+    expect(b.post({ action: "read", password })).toEqual(rejected);
     expect(b.post({ action: "progress", password, data: word("w1", { updated_at: T3 }) })).toEqual(rejected);
     expect(b.grid()).toEqual(before);
   });
@@ -146,7 +149,8 @@ describe("password", () => {
   it("rejects everything while no password is set up", () => {
     for (const hash of [null, "", "   "])
       for (const password of [PASSWORD, "", "null", "undefined"])
-        expect(backend({ hash }).post({ action: "auth", password })).toEqual(rejected);
+        for (const action of ["auth", "read"])
+          expect(backend({ hash }).post({ action, password })).toEqual(rejected);
   });
 
   it("allows stray spaces and capitals in the pasted hash", () => {
@@ -183,7 +187,7 @@ describe("saving progress", () => {
     const b = backend({ rows: [cells("w1", T1)] });
     expect(b.write([word("w2"), word("lesson:a,b"), word("day:2026-12-23")])).toEqual({ ok: true, data: { written: 3 } });
     expect(b.grid().map((r) => r[0])).toEqual(["id", "w1", "w2", "lesson:a,b", "day:2026-12-23"]);
-    expect(b.get("progress").data.w2).toEqual(word("w2"));
+    expect(b.read().data.w2).toEqual(word("w2"));
   });
 
   it("updates a row in place and leaves the others alone", () => {
@@ -288,7 +292,16 @@ describe("with the site's own sync code", () => {
     expect(progress.w2).toEqual(word("w2"));
   });
 
-  it("reports a rejected password when saving", async () => {
+  it("reports a rejected password when saving or reading", async () => {
     await expect(writeProgress(word("w1"), "nope")).rejects.toThrow("unauthorized");
+    setAuth({ profile: "custom", url, password: "nope" });
+    await expect(fetchProgress()).rejects.toThrow("unauthorized");
+  });
+
+  it("tells the feed job which videos are saved", async () => {
+    await writeProgress([word("video:yt-a", { starred: true }), word("video:yt-b")], PASSWORD);
+    expect(await fetchSavedVideoIds(url, PASSWORD)).toEqual(new Set(["yt-a"]));
+    expect(await fetchSavedVideoIds(url, "nope")).toBeNull();
+    expect(await fetchSavedVideoIds(url, "")).toBeNull();
   });
 });

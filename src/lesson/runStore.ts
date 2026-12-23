@@ -1,14 +1,14 @@
-// Lessons in progress on this device, kept in localStorage so leaving or
-// reloading keeps your place. Separate per profile (keyed by backend URL).
-// A run is deleted once its lesson is finished; only the saved lesson row
-// (lessonRows.ts) outlives it.
+// Lessons in progress: kept in the `data` of the lesson's own synced row
+// (lessonRows.ts), so leaving keeps your place and another device can carry
+// on. Cleared once the lesson is finished.
 
 import { create } from "zustand";
 import { getAuth, subscribeAuth } from "../data/auth.ts";
+import { readData, writeData } from "../data/rowData.ts";
+import type { ProgressRow } from "../data/types.ts";
+import { getAllProgress, getProgress, subscribeProgress } from "../data/useProgress.ts";
 import { startRun, type Run } from "./engine.ts";
-import { wordIdsOf } from "./lessonRows.ts";
-
-const KEY = "lesson.runs.v1";
+import { LESSON_ID_PREFIX, wordIdsOf } from "./lessonRows.ts";
 
 export type SavedRun = {
   run: Run;
@@ -16,9 +16,10 @@ export type SavedRun = {
   storyId?: string; // set once the closing story has been opened
 };
 
-type Profile = { activeId: string | null; runs: Record<string, SavedRun> };
-
-type State = Profile & {
+type State = {
+  // The lesson on screen. Kept for this tab only.
+  activeId: string | null;
+  runs: Record<string, SavedRun>;
   // The lesson just finished, for the recap. Not persisted.
   finished: { id: string; run: Run } | null;
   // Make a lesson the current one, picking up its run if it has one.
@@ -28,69 +29,112 @@ type State = Profile & {
   finish: (lessonId: string) => void;
 };
 
-const EMPTY: Profile = { activeId: null, runs: {} };
+const ACTIVE_KEY = "lesson.active";
 
-function readAll(): Record<string, Profile> {
+function savedActive(): string | null {
   try {
-    const all = JSON.parse(localStorage.getItem(KEY) ?? "{}");
-    return all && typeof all === "object" ? all : {};
+    return sessionStorage.getItem(ACTIVE_KEY);
   } catch {
-    return {};
+    return null;
   }
 }
 
-const profileKey = () => getAuth()?.url ?? "";
-
-function load(): Profile {
-  const p = readAll()[profileKey()];
-  return p && typeof p.runs === "object" && p.runs ? p : EMPTY;
+function setActive(id: string | null): { activeId: string | null } {
+  try {
+    if (id) sessionStorage.setItem(ACTIVE_KEY, id);
+    else sessionStorage.removeItem(ACTIVE_KEY);
+  } catch {
+    /* only lasts until a reload */
+  }
+  return { activeId: id };
 }
 
-function persist({ activeId, runs }: Profile) {
-  try {
-    localStorage.setItem(
-      KEY,
-      JSON.stringify({ ...readAll(), [profileKey()]: { activeId, runs } }),
-    );
-  } catch {
-    /* ignore */
+// Parsed once per change, so a run stays the same object between renders.
+const parsed = new Map<string, { data: string; saved: SavedRun | null }>();
+
+function parse(row: ProgressRow): SavedRun | null {
+  const data = row.data ?? "";
+  const hit = parsed.get(row.id);
+  if (hit?.data === data) return hit.saved;
+  const v = readData<SavedRun>(row);
+  const saved = Array.isArray(v?.run?.words) ? v : null;
+  parsed.set(row.id, { data, saved });
+  return saved;
+}
+
+function load(): Record<string, SavedRun> {
+  const runs: Record<string, SavedRun> = {};
+  for (const row of Object.values(getAllProgress())) {
+    if (!row.data || !row.id.startsWith(LESSON_ID_PREFIX)) continue;
+    const saved = parse(row);
+    if (saved) runs[row.id] = saved;
   }
+  return runs;
 }
 
 export const useLessonRuns = create<State>((set, get) => {
-  function update(next: Partial<State>) {
-    set(next);
-    persist(get());
-  }
-  const put = (id: string, s: SavedRun) => ({ ...get().runs, [id]: s });
   const fresh = (id: string): SavedRun => ({
     run: startRun(wordIdsOf(id)),
     at: Date.now(),
   });
   return {
-    ...load(),
+    activeId: savedActive(),
+    runs: load(),
     finished: null,
     open(id) {
-      const runs = put(id, get().runs[id] ?? fresh(id));
-      update({ activeId: id, runs, finished: null });
+      if (!get().runs[id]) writeData(id, fresh(id));
+      set({ ...setActive(id), finished: null });
     },
     restart(id) {
-      update({ activeId: id, runs: put(id, fresh(id)), finished: null });
+      writeData(id, fresh(id));
+      set({ ...setActive(id), finished: null });
     },
     save(id, patch) {
       const prev = get().runs[id];
-      if (prev) update({ runs: put(id, { ...prev, ...patch, at: Date.now() }) });
+      if (prev) writeData(id, { ...prev, ...patch, at: Date.now() });
     },
     finish(id) {
-      const { [id]: done, ...runs } = get().runs;
+      const done = get().runs[id];
       if (!done) return;
-      update({ activeId: null, runs, finished: { id, run: done.run } });
+      set({ ...setActive(null), finished: { id, run: done.run } });
+      writeData(id, null);
     },
   };
 });
 
-// Log out / switch profile: show that profile's runs instead.
-subscribeAuth(() => useLessonRuns.setState({ ...load(), finished: null }));
+subscribeProgress(() => {
+  const runs = load();
+  const old = useLessonRuns.getState().runs;
+  const ids = Object.keys(runs);
+  if (ids.length === Object.keys(old).length && ids.every((id) => runs[id] === old[id])) return;
+  useLessonRuns.setState({ runs });
+});
+
+// Log out / switch profile.
+subscribeAuth(() => {
+  if (!getAuth()) useLessonRuns.setState({ ...setActive(null), finished: null });
+});
+
+// Lessons begun before they synced were kept in localStorage per backend
+// URL. Move this account's over, once their rows are here.
+const LEGACY_KEY = "lesson.runs.v1";
+
+export function adoptLegacyRuns(): void {
+  try {
+    const all = JSON.parse(localStorage.getItem(LEGACY_KEY) ?? "null");
+    const url = getAuth()?.url ?? "";
+    if (!all?.[url]) return;
+    for (const [id, saved] of Object.entries<SavedRun>(all[url].runs ?? {})) {
+      const row = getProgress(id);
+      if (row && !row.data && saved?.run?.turn > 0) writeData(id, saved);
+    }
+    delete all[url];
+    localStorage.setItem(LEGACY_KEY, JSON.stringify(all));
+  } catch {
+    /* nothing usable */
+  }
+}
+adoptLegacyRuns();
 
 // Opened but not one answer given doesn't count as in progress.
 export function inProgress(runs: Record<string, SavedRun>, id: string): boolean {

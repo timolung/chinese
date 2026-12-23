@@ -34,12 +34,9 @@ export function Profile() {
 
   async function handleLogout() {
     setBusy(true);
-    try {
-      // Land outstanding writes at the current backend before switching.
-      await flushProgressNow();
-    } catch {
-      /* best effort */
-    }
+    // Land outstanding writes at the current backend before switching.
+    // Best effort: failing doesn't throw.
+    await flushProgressNow();
     resetProgressCache();
     logout();
     setBusy(false);

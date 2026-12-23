@@ -2,7 +2,6 @@
 // that story (and its summary) while the lesson is waiting for it.
 
 import { useLocation, useNavigate } from "react-router-dom";
-import { useProgress } from "../data/useProgress.ts";
 import { nextWord, type Run } from "../lesson/engine.ts";
 import { finishLesson } from "../lesson/finishLesson.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
@@ -30,10 +29,7 @@ function Bar({
 }) {
   const navigate = useNavigate();
   const { has } = useStoriesRead();
-  const { data: progress } = useProgress();
-  // Also check the synced row: when the story was read on another device,
-  // the reader page picks that up first and `has` here isn't told.
-  const read = has(storyId) || !!progress[`story:${storyId}`]?.starred;
+  const read = has(storyId);
   const finish = () => {
     finishLesson(lessonId, run);
     navigate(LESSON_PATH);

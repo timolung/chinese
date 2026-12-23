@@ -1,7 +1,8 @@
-// One section of the summary word list (either "New words" or
-// "Familiar words"). Pure presentation; parent slices the full word
+// One section of the summary word list ("New words", "Familiar words",
+// "Words you looked up"). Pure presentation; parent slices the full word
 // array into sections before passing in.
 
+import type { ReactNode } from "react";
 import { updateProgress, useProgress } from "../data/useProgress.ts";
 import { toggleStarred } from "../review/sm2.ts";
 import type { SummaryWord } from "./summaryBuckets.ts";
@@ -14,13 +15,18 @@ type Props = {
   words: SummaryWord[];
   emptyLabel: string;
   onTap: TapHandler;
+  noteFor?: (word: SummaryWord) => string | null; // shown in place of the seen count
+  action?: ReactNode; // beside the title
 };
 
-export function SummaryWordList({ title, words, emptyLabel, onTap }: Props) {
+export function SummaryWordList({ title, words, emptyLabel, onTap, noteFor, action }: Props) {
   const { data: progress } = useProgress();
   return (
     <section className="space-y-2">
-      <h2 className="text-sm font-medium text-text-muted">{title}</h2>
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-sm font-medium text-text-muted">{title}</h2>
+        {action}
+      </div>
       {words.length === 0 ? (
         <p className="text-xs text-text-dim">{emptyLabel}</p>
       ) : (
@@ -31,6 +37,7 @@ export function SummaryWordList({ title, words, emptyLabel, onTap }: Props) {
               word={w}
               starred={!!progress[w.key]?.starred}
               onTap={onTap}
+              note={noteFor?.(w)}
             />
           ))}
         </ul>
@@ -43,10 +50,12 @@ function WordRow({
   word,
   starred,
   onTap,
+  note,
 }: {
   word: SummaryWord;
   starred: boolean;
   onTap: TapHandler;
+  note?: string | null; // undefined = show the seen count
 }) {
   const shownCount = Math.min(word.seenCount, FAMILIAR_THRESHOLD);
   return (
@@ -68,26 +77,29 @@ function WordRow({
           ) : null}
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1">
-          <span
-            role="button"
-            aria-label={starred ? "Unstar" : "Star"}
-            aria-pressed={starred}
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              updateProgress(word.key, (prev) => toggleStarred(prev, word.key));
-            }}
-            className={
-              "touch-manipulation rounded-sm border px-2 py-0.5 text-xs transition-colors " +
-              (starred
-                ? "border-[var(--highlight)]/70 bg-[var(--highlight)]/40 text-white"
-                : "border-border bg-surface text-text-muted hover:border-accent-border hover:text-accent")
-            }
-          >
-            {starred ? "★" : "☆"}
-          </span>
+          {/* Only HSK words can be practised, so only they can be starred. */}
+          {word.vocabId ? (
+            <span
+              role="button"
+              aria-label={starred ? "Unstar" : "Star"}
+              aria-pressed={starred}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                updateProgress(word.key, (prev) => toggleStarred(prev, word.key));
+              }}
+              className={
+                "touch-manipulation rounded-sm border px-2 py-0.5 text-xs transition-colors " +
+                (starred
+                  ? "border-[var(--highlight)]/70 bg-[var(--highlight)]/40 text-white"
+                  : "border-border bg-surface text-text-muted hover:border-accent-border hover:text-accent")
+              }
+            >
+              {starred ? "★" : "☆"}
+            </span>
+          ) : null}
           <span className="text-xs text-text-dim">
-            {shownCount} / {FAMILIAR_THRESHOLD}
+            {note === undefined ? `${shownCount} / ${FAMILIAR_THRESHOLD}` : note}
           </span>
         </div>
       </button>

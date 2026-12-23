@@ -103,8 +103,8 @@ export function applyRating(
   }
 
   return {
+    ...base,
     id,
-    starred: base.starred,
     status: nextStatus(base.status, rating, reps),
     ease,
     interval_days: interval,
@@ -145,8 +145,8 @@ export function markLearned(
   const intervalDays = 30;
   const due = new Date(now.getTime() + intervalDays * 86400000).toISOString();
   return {
+    ...(prev ?? createInitial(id)),
     id,
-    starred: prev?.starred ?? false,
     status: "learned",
     ease: DEFAULT_EASE,
     interval_days: intervalDays,
@@ -159,15 +159,16 @@ export function markLearned(
 }
 
 // Mark back to "unknown" — removes progress tracking so the card is a
-// fresh "new" entry again (will appear in Learn New).
+// fresh "new" entry again (will appear in Learn New). The star and the
+// story counts stay: they aren't about flashcards.
 export function resetToNew(
-  _prev: ProgressRow | null,
+  prev: ProgressRow | null,
   id: string,
 ): ProgressRow {
   const nowIso = new Date().toISOString();
   return {
+    ...(prev ?? createInitial(id)),
     id,
-    starred: _prev?.starred ?? false,
     status: "new",
     ease: DEFAULT_EASE,
     interval_days: 0,

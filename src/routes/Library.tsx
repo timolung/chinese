@@ -74,24 +74,8 @@ function writeParams(sp: URLSearchParams, p: ParsedParams): URLSearchParams {
   return next;
 }
 
-// HSK 3.0 lists a handful of polysemous characters at multiple levels
-// (打, 好, 花, etc.) — the upstream krmanik TSVs carry identical rows at
-// each level, so for the library we collapse to the lowest level the
-// character was introduced at.
-function dedupeByHanzi<T extends { simplified: string; hsk_level: number }>(
-  list: T[],
-): T[] {
-  const seen = new Map<string, T>();
-  for (const v of list) {
-    const prev = seen.get(v.simplified);
-    if (!prev || v.hsk_level < prev.hsk_level) seen.set(v.simplified, v);
-  }
-  return [...seen.values()];
-}
-
 export function Library() {
-  const rawVocab = useVocab();
-  const vocab = useMemo(() => dedupeByHanzi(rawVocab), [rawVocab]);
+  const vocab = useVocab();
   const { data: progress } = useProgress();
   const [sp, setSp] = useSearchParams();
   const parsed = parseParams(sp);

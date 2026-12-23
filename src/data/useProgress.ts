@@ -16,7 +16,9 @@ import {
   writeProgress,
   WriteUnauthorizedError,
 } from "./sync.ts";
-import { isLoggedIn, subscribeAuth } from "./auth.ts";
+import { isLoggedIn, reloadIfSwitchedElsewhere, subscribeAuth } from "./auth.ts";
+import { mergeRepeats } from "./duplicateWords.ts";
+import { sameAs } from "./useVocab.ts";
 
 const CACHE_KEY = "progress_cache_v1";
 const PENDING_KEY = "progress_pending_v1";
@@ -24,6 +26,7 @@ const FLUSH_DELAY_MS = 1500;
 const FLUSH_CHUNK = 200;
 const STALE_RECONCILE_MS = 60_000;
 const RETRY_AFTER_ERROR_MS = 30_000;
+const LOAD_TIMEOUT_MS = 30_000;
 
 let cache: Record<string, ProgressRow> | null = null;
 let pendingWrites: Map<string, ProgressRow> = new Map();
@@ -51,12 +54,21 @@ function loadLocal(): Record<string, ProgressRow> {
   }
 }
 
-function saveLocal(data: Record<string, ProgressRow>) {
+// Browsers cap localStorage at about 5 MB. Shown by the sync button.
+let storageFull = false;
+
+function store(key: string, rows: Record<string, ProgressRow>) {
+  if (reloadIfSwitchedElsewhere()) return true;
   try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+    localStorage.setItem(key, JSON.stringify(rows));
+    return true;
   } catch {
-    /* ignore */
+    return false;
   }
+}
+
+function saveLocal(data: Record<string, ProgressRow>) {
+  storageFull = !store(CACHE_KEY, data);
 }
 
 function loadPending(): Map<string, ProgressRow> {
@@ -71,13 +83,7 @@ function loadPending(): Map<string, ProgressRow> {
 }
 
 function savePending() {
-  try {
-    const obj: Record<string, ProgressRow> = {};
-    for (const [id, row] of pendingWrites) obj[id] = row;
-    localStorage.setItem(PENDING_KEY, JSON.stringify(obj));
-  } catch {
-    /* ignore */
-  }
+  if (!store(PENDING_KEY, Object.fromEntries(pendingWrites))) storageFull = true;
 }
 
 const normalizeRow = normalizeProgressRow;
@@ -97,7 +103,8 @@ function rowsEqualExceptTimestamp(a: ProgressRow, b: ProgressRow): boolean {
     a.review_count === b.review_count &&
     a.correct_count === b.correct_count &&
     a.story_seen_count === b.story_seen_count &&
-    a.story_last_seen === b.story_last_seen
+    a.story_last_seen === b.story_last_seen &&
+    (a.data ?? "") === (b.data ?? "")
   );
 }
 
@@ -113,7 +120,14 @@ function mergeRow(
     const st = new Date(sU).getTime();
     return lt > st
       ? { row: local, localIsNewer: true }
-      : { row: server, localIsNewer: false };
+      : {
+          // Same write, but the sheet has no `data` column: keep ours.
+          row:
+            lt === st && local.data && !server.data
+              ? { ...server, data: local.data }
+              : server,
+          localIsNewer: false,
+        };
   }
   if (!lU && sU) return { row: server, localIsNewer: false };
   if (lU && !sU) {
@@ -129,17 +143,77 @@ function mergeRow(
   return { row: server, localIsNewer: false };
 }
 
+type Update = (prev: ProgressRow | null) => ProgressRow;
+
+// Set from when the sheet starts loading until it has loaded, as this device
+// may be behind it. Changes made meanwhile are then made again on top of any
+// row the sheet has a newer version of. Saving waits for one try at loading,
+// but goes ahead with what is here if that fails.
+type Behind = {
+  before: Record<string, ProgressRow>; // rows as they were at the start
+  unsent: Set<string>; // changed before that: ours stay
+  updates: Map<string, Update[]>;
+};
+let behind: Behind | null = null;
+
+function startBehind(): Behind {
+  return {
+    before: { ...cache! }, // a copy: a batch changes the original
+    unsent: new Set([...pendingWrites.keys(), ...inflightRows.keys()]),
+    updates: new Map(),
+  };
+}
+
+const savedAt = (row: ProgressRow | undefined) =>
+  (row?.updated_at && Date.parse(row.updated_at)) || 0;
+
+function redoOnNewerRows(
+  { before, unsent, updates: made }: Behind,
+  server: Record<string, ProgressRow>,
+) {
+  for (const [id, updates] of made) {
+    if (unsent.has(id) || savedAt(server[id]) <= savedAt(before[id])) continue;
+    const redone = updates.reduce((row, update) => update(row), server[id]);
+    // A star is a choice, not a flip of whatever the sheet has.
+    const starred = cache![id].starred;
+    const chosen = starred !== (before[id]?.starred ?? false);
+    pendingWrites.set(id, {
+      ...redone,
+      starred: chosen ? starred : redone.starred,
+      updated_at: new Date().toISOString(),
+    });
+  }
+}
+
+function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const t = window.setTimeout(() => reject(new Error("timed out")), ms);
+    void work.then(resolve, reject).finally(() => window.clearTimeout(t));
+  });
+}
+
 async function doReconcile(): Promise<void> {
   if (!isLoggedIn()) {
     cache = cache ?? {};
     return;
   }
-  const raw = await fetchProgress();
+  // Logging in as someone else while this loads: those rows are not theirs.
+  let raw: Awaited<ReturnType<typeof fetchProgress>>;
+  let url: string;
+  do {
+    url = getSheetsUrl();
+    if (cache === null) initCache();
+    behind ??= startBehind();
+    raw = await withTimeout(fetchProgress(), LOAD_TIMEOUT_MS);
+  } while (isLoggedIn() && getSheetsUrl() !== url);
+  if (!isLoggedIn()) return;
   const serverNormalized: Record<string, ProgressRow> = {};
   for (const [id, row] of Object.entries(raw)) {
     const normalized = normalizeRow(row as Partial<ProgressRow>);
     serverNormalized[id] = { ...normalized, id };
   }
+  if (behind) redoOnNewerRows(behind, serverNormalized);
+  behind = null;
   const next: Record<string, ProgressRow> = {};
   const current = cache ?? {};
   const reRequeue: ProgressRow[] = [];
@@ -165,16 +239,17 @@ async function doReconcile(): Promise<void> {
     if (localIsNewer && local) reRequeue.push(local);
   }
   // Pending writes and inflight rows always win over a reconcile:
-  // they represent user intent that hasn't been confirmed yet.
-  for (const [id, row] of pendingWrites) next[id] = row;
+  // they represent user intent that hasn't been confirmed yet. Pending
+  // last: a row in both was changed again after it was sent.
   for (const [id, row] of inflightRows) next[id] = row;
+  for (const [id, row] of pendingWrites) next[id] = row;
   // Re-queue local-newer rows (minus anything already pending).
   for (const row of reRequeue) {
     if (!pendingWrites.has(row.id) && !inflightRows.has(row.id)) {
       pendingWrites.set(row.id, row);
     }
   }
-  if (reRequeue.length > 0) {
+  if (pendingWrites.size > 0) {
     savePending();
     scheduleFlush();
   }
@@ -182,6 +257,11 @@ async function doReconcile(): Promise<void> {
   saveLocal(next);
   lastReconcileAt = Date.now();
   lastError = null;
+  const merged = mergeRepeats(next, sameAs);
+  if (merged.length > 0)
+    batchProgress(() => {
+      for (const row of merged) updateProgress(row.id, () => row);
+    });
   notify();
 }
 
@@ -191,6 +271,8 @@ async function reconcile(): Promise<void> {
     try {
       await doReconcile();
     } catch (err) {
+      // Rejected password: reopen the login popup, as for writes.
+      if (err instanceof WriteUnauthorizedError) clearCachedPassword();
       lastError = err instanceof Error ? err : new Error(String(err));
       notify();
     } finally {
@@ -200,11 +282,11 @@ async function reconcile(): Promise<void> {
   return reconcilePromise;
 }
 
-function scheduleFlush() {
+function scheduleFlush(delay = FLUSH_DELAY_MS) {
   if (flushTimer != null) window.clearTimeout(flushTimer);
   flushTimer = window.setTimeout(() => {
     void flushNow();
-  }, FLUSH_DELAY_MS);
+  }, delay);
 }
 
 async function doFlush(): Promise<void> {
@@ -212,9 +294,21 @@ async function doFlush(): Promise<void> {
   if (pendingWrites.size === 0) return;
   const pw = getCachedPassword();
   if (pw === null) return; // Not logged in; keep pending for after login.
-  const allRows = Array.from(pendingWrites.values());
-  for (let i = 0; i < allRows.length; i += FLUSH_CHUNK) {
-    const chunk = allRows.slice(i, i + FLUSH_CHUNK);
+  // Until nothing is left, so changes made while a chunk is being sent go
+  // out too.
+  const mine = inflightRows; // replaced when the account changes
+  const switched = () => {
+    if (inflightRows === mine) return false;
+    if (pendingWrites.size > 0) scheduleFlush();
+    return true;
+  };
+  while (pendingWrites.size > 0) {
+    if (behind) {
+      await reconcile();
+      if (switched()) return;
+      behind = null; // if it couldn't be loaded, what is here counts
+    }
+    const chunk = Array.from(pendingWrites.values()).slice(0, FLUSH_CHUNK);
     // Move chunk from pending → inflight so a concurrent reconcile
     // can't let the server copy win against a mid-flight write.
     for (const r of chunk) {
@@ -224,9 +318,11 @@ async function doFlush(): Promise<void> {
     savePending();
     try {
       await writeProgress(chunk, pw);
+      if (switched()) return;
       for (const r of chunk) inflightRows.delete(r.id);
       lastError = null;
     } catch (err) {
+      if (switched()) return;
       for (const r of chunk) {
         inflightRows.delete(r.id);
         if (!pendingWrites.has(r.id)) pendingWrites.set(r.id, r);
@@ -242,10 +338,7 @@ async function doFlush(): Promise<void> {
       } else {
         lastError = err instanceof Error ? err : new Error(String(err));
         notify();
-        // Retry after a delay.
-        window.setTimeout(() => {
-          void flushNow();
-        }, RETRY_AFTER_ERROR_MS);
+        scheduleFlush(RETRY_AFTER_ERROR_MS);
         return;
       }
     }
@@ -353,8 +446,8 @@ export function updateProgress(
 ): ProgressRow {
   if (cache === null) initCache();
   const prev = cache![id] ?? null;
-  const next = update(prev);
-  next.updated_at = new Date().toISOString();
+  const next = { ...update(prev), updated_at: new Date().toISOString() };
+  behind?.updates.set(id, [...(behind.updates.get(id) ?? []), update]);
   if (batching) {
     cache![id] = next;
     pendingWrites.set(id, next);
@@ -396,6 +489,17 @@ export function getProgress(id: string): ProgressRow | null {
   return cache![id] ?? null;
 }
 
+// For stores outside React: every row, and a call after each change.
+export function getAllProgress(): Record<string, ProgressRow> {
+  if (cache === null) initCache();
+  return cache!;
+}
+
+export function subscribeProgress(fn: () => void): () => void {
+  subs.add(fn);
+  return () => void subs.delete(fn);
+}
+
 export async function flushProgressNow(): Promise<void> {
   if (flushTimer != null) {
     window.clearTimeout(flushTimer);
@@ -417,6 +521,7 @@ export function resetProgressCache(): void {
   cache = {};
   pendingWrites = new Map();
   inflightRows = new Map();
+  behind = null;
   lastReconcileAt = 0;
   lastError = null;
   try {
@@ -427,6 +532,9 @@ export function resetProgressCache(): void {
   }
   notify();
 }
+
+// Load the sheet and merge it in.
+export const pullProgress = reconcile;
 
 // Explicit full sync: flush any pending writes, then fetch and merge.
 // Used by the Sync button in the header.
@@ -445,6 +553,7 @@ export type SyncStatus = {
   lastReconcileAt: number;
   error: Error | null;
   syncing: boolean;
+  storageFull: boolean; // changes last only until they are sent
 };
 
 export function useSyncStatus(): SyncStatus {
@@ -480,5 +589,6 @@ export function useSyncStatus(): SyncStatus {
     lastReconcileAt,
     error: lastError,
     syncing: flushPromise !== null || reconcilePromise !== null,
+    storageFull,
   };
 }

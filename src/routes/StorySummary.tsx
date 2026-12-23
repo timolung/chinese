@@ -4,15 +4,16 @@
 // and word lists. Each child concern lives in its own module so
 // breakpoints land in the right file.
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { useProgress } from "../data/useProgress.ts";
 import { useVocab } from "../data/useVocab.ts";
 import type { Vocab } from "../data/types.ts";
 import type { CaptionToken } from "../video/types.ts";
 import { WordPopup } from "../word-card/WordPopup.tsx";
-import type { Story } from "../stories/types.ts";
 import { useCedict } from "../stories/useCedict.ts";
+import { useStory } from "../stories/useStory.ts";
+import { LoadFailed } from "../ui/LoadFailed.tsx";
 import { getMaxKeyLen } from "../stories/cedictStore.ts";
 import { uniqueWordsInStory } from "../stories/useStorySeenCounter.ts";
 import {
@@ -22,41 +23,18 @@ import {
 } from "../stories/summaryBuckets.ts";
 import { StoryCoverageBar } from "../stories/StoryCoverageBar.tsx";
 import { KnownGrowthSparkline } from "../stories/KnownGrowthSparkline.tsx";
+import { LookedUpWords } from "../stories/LookedUpWords.tsx";
+import { byTaps } from "../stories/lookups.ts";
+import { readingId, readingOf } from "../stories/readingRow.ts";
 import { SummaryWordList } from "../stories/SummaryWordList.tsx";
-
-const storyModules = import.meta.glob<{ default: Story }>(
-  "../../data/stories/*.json",
-);
-
-function pathFor(id: string): string {
-  return `../../data/stories/${id}.json`;
-}
 
 export function StorySummary() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const [story, setStory] = useState<Story | null>(null);
-  const [notFound, setNotFound] = useState(false);
+  const { story, status } = useStory(id);
   const { data: progress } = useProgress();
   const vocab = useVocab();
   const { ready: cedictReady, lookup: cedictLookup } = useCedict();
-
-  useEffect(() => {
-    if (!id) return;
-    const loader = storyModules[pathFor(id)];
-    if (!loader) {
-      setNotFound(true);
-      return;
-    }
-    let cancelled = false;
-    loader().then((mod) => {
-      if (cancelled) return;
-      setStory(mod.default);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [id]);
 
   const vocabByHeadword = useMemo(() => {
     const m = new Map<string, Vocab>();
@@ -77,6 +55,29 @@ export function StorySummary() {
     };
   }, [vocab, vocabByHeadword, cedictReady, cedictLookup]);
 
+  const toWords = useCallback(
+    (surfaces: string[]): SummaryWord[] =>
+      deriveSummaryWords({
+        surfaces,
+        vocabByHeadword,
+        progress,
+        cedictLookup: (w) => {
+          const hit = cedictLookup(w);
+          if (!hit) return null;
+          return { pinyin: hit.pinyin, english: hit.english };
+        },
+      }),
+    [vocabByHeadword, progress, cedictLookup],
+  );
+
+  // Every word tapped, including ones outside HSK.
+  const readingRow = progress[readingId(id ?? "")];
+  const lookups = useMemo(
+    () => readingOf(readingRow).lookups?.words ?? {},
+    [readingRow],
+  );
+  const lookedUp = useMemo(() => toWords(byTaps(lookups)), [toWords, lookups]);
+
   const words: SummaryWord[] = useMemo(() => {
     if (!story) return [];
     // CEDICT stays in the segmenter dict so multi-char non-HSK words
@@ -85,17 +86,8 @@ export function StorySummary() {
     const surfaces = uniqueWordsInStory(story, dict).filter((w) =>
       vocabByHeadword.has(w),
     );
-    return deriveSummaryWords({
-      surfaces,
-      vocabByHeadword,
-      progress,
-      cedictLookup: (w) => {
-        const hit = cedictLookup(w);
-        if (!hit) return null;
-        return { pinyin: hit.pinyin, english: hit.english };
-      },
-    });
-  }, [story, dict, vocabByHeadword, progress, cedictLookup]);
+    return toWords(surfaces);
+  }, [story, dict, vocabByHeadword, toWords]);
 
   const counts = useMemo(() => countBuckets(words), [words]);
   const learningCount = useMemo(
@@ -103,8 +95,10 @@ export function StorySummary() {
     [words],
   );
 
-  const newWords = words.filter((w) => w.bucket === "new");
-  const familiarWords = words.filter(
+  // Looked-up words have their own section, so leave them out of these.
+  const others = words.filter((w) => !lookups[w.surface]);
+  const newWords = others.filter((w) => w.bucket === "new");
+  const familiarWords = others.filter(
     (w) => w.bucket === "familiar" || w.bucket === "known",
   );
 
@@ -122,7 +116,9 @@ export function StorySummary() {
     setPopupToken((prev) => (prev && prev.text === token.text ? null : token));
   }, []);
 
-  if (notFound) return <Navigate to="/stories" replace />;
+  if (status === "missing") return <Navigate to="/stories" replace />;
+  if (status === "failed")
+    return <LoadFailed message="Couldn't load this story." />;
   if (!story) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center text-sm text-text-dim">
@@ -172,17 +168,21 @@ export function StorySummary() {
         />
       </section>
 
+      <LookedUpWords words={lookedUp} lookups={lookups} onTap={onWordTap} />
+
       <SummaryWordList
         title={`New words (${newWords.length})`}
         words={newWords}
-        emptyLabel="No new words in this story."
+        emptyLabel={lookedUp.length ? "No other new words." : "No new words in this story."}
         onTap={onWordTap}
       />
 
       <SummaryWordList
         title={`Familiar words (${familiarWords.length})`}
         words={familiarWords}
-        emptyLabel="No familiar words in this story yet."
+        emptyLabel={
+          lookedUp.length ? "No other familiar words." : "No familiar words in this story yet."
+        }
         onTap={onWordTap}
       />
 

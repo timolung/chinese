@@ -37,12 +37,6 @@ export function WordOrder({
     setPlaced(placed.filter((_, p) => p !== pos)),
   );
   const literal = useLiteral(sentence.id);
-  // In sentence order the glosses would give away the answer, so they
-  // are alphabetical until it is checked.
-  const glosses =
-    literal && !done
-      ? [...literal].sort((a, b) => a.localeCompare(b, "en"))
-      : literal;
   const unfamiliar = useUnfamiliar();
   const [hint, setHint] = useState<HintLevel>(0);
   const hintCount = new Set(
@@ -87,7 +81,7 @@ export function WordOrder({
         {tiles.some((t) => t.decoy) ? (
           <div className="space-y-1">
             <p className="font-display text-xl text-text">{sentence.en}</p>
-            <LiteralToggle glosses={glosses} />
+            <LiteralToggle glosses={literal} />
           </div>
         ) : (
           <p className="text-base text-text-muted">Use all the words.</p>

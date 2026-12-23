@@ -1,8 +1,7 @@
 // Saved summary of a finished lesson, opened from the lessons list.
 
-import { useMemo } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
-import { useVocab } from "../data/useVocab.ts";
+import { vocabById } from "../data/useVocab.ts";
 import { AwardBadge } from "../lesson/AwardBadge.tsx";
 import { useLessons } from "../lesson/lessons.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
@@ -13,8 +12,6 @@ import { BackLink } from "../ui/BackLink.tsx";
 export function LessonSummary() {
   const { lessonId } = useParams<{ lessonId: string }>();
   const navigate = useNavigate();
-  const vocab = useVocab();
-  const vocabById = useMemo(() => new Map(vocab.map((v) => [v.id, v])), [vocab]);
   const open = useLessonRuns((s) => s.open);
   const lesson = useLessons().find((l) => l.id === lessonId);
   if (!lesson?.completed)
@@ -50,7 +47,7 @@ export function LessonSummary() {
           results?.words ??
           lesson.wordIds.map((id) => ({ id, misses: null, aside: false }))
         }
-        vocabById={vocabById}
+        vocabById={vocabById()}
       />
       <button
         onClick={() => {

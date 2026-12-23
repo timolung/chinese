@@ -14,7 +14,7 @@ import type { LessonResults } from "./lessonResults.ts";
 // Save a lesson for these words unless there already is one. Returns its id.
 export function createLesson(wordIds: string[]): string {
   const id = lessonIdFor(wordIds);
-  if (!getProgress(id)) updateProgress(id, () => newLessonRow(id));
+  if (!getProgress(id)) updateProgress(id, (prev) => prev ?? newLessonRow(id));
   return id;
 }
 

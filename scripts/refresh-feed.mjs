@@ -403,7 +403,7 @@ const combined = [...newEntries, ...feed];
 // pruning entirely this run rather than risk deleting a saved video.
 const savedIds = await fetchSavedVideoIds(sheetsUrl(REPO_ROOT));
 if (savedIds === null) {
-  console.log("[prune] could not read saved videos from backend — skipping prune this run");
+  console.log("[prune] could not read saved videos from backend (is SHEETS_PASSWORD set?) — skipping prune this run");
 } else {
   console.log(`[prune] ${savedIds.size} saved video(s) exempt`);
 }

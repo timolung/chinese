@@ -4,6 +4,7 @@
 import { useState, type FormEvent } from "react";
 import { setAuth, type Auth, type ProfileId } from "../data/auth.ts";
 import { checkAuth } from "../data/sync.ts";
+import { resetProgressCache } from "../data/useProgress.ts";
 import { PROFILES } from "./profiles.ts";
 import { EyeIcon } from "./EyeIcon.tsx";
 
@@ -49,6 +50,8 @@ export function LoginModal({ previous }: { previous: Auth | null }) {
     const result = await checkAuth(url, password);
     setBusy(false);
     if (result === "ok") {
+      // Someone else after a rejected password: what is cached here isn't theirs.
+      if (previous?.url !== url) resetProgressCache();
       setAuth({ profile, url, password });
       return;
     }

@@ -78,54 +78,37 @@ describe("keyForWord", () => {
 });
 
 describe("incrementCountersForStory: first-time semantics", () => {
-  it("increments every unique word's counter on the first call", () => {
+  it("increments every HSK word's counter on the first call, and only those", () => {
     const { update, calls } = captureUpdates();
     const vocab = new Map([["你好", mkVocab("v-1", "你好")]]);
-    const counted = new Set<string>();
     const result = incrementCountersForStory({
-      storyId: "s1",
+      readBefore: false,
       words: ["你好", "世界"],
       vocabByHeadword: vocab,
       update,
-      countedSet: counted,
       now: new Date("2026-12-17T00:00:00.000Z"),
     });
     assert.equal(result.alreadyCounted, false);
-    assert.deepEqual(result.incrementedKeys, ["v-1", "世界"]);
-    assert.equal(calls.length, 2);
+    assert.deepEqual(result.incrementedKeys, ["v-1"]);
+    assert.equal(calls.length, 1);
     assert.equal(calls[0].id, "v-1");
     assert.equal(calls[0].row.story_seen_count, 1);
     assert.equal(
       calls[0].row.story_last_seen,
       "2026-12-17T00:00:00.000Z",
     );
-    assert.equal(calls[1].id, "世界");
-    assert.equal(calls[1].row.story_seen_count, 1);
-    assert.equal(counted.has("s1"), true);
   });
 
-  it("no-ops the second time for the same story", () => {
+  it("skips a story read before, here or on another device", () => {
     const { update, calls } = captureUpdates();
-    const counted = new Set<string>();
-    const vocab = new Map<string, Vocab>();
-    incrementCountersForStory({
-      storyId: "s1",
-      words: ["你好"],
-      vocabByHeadword: vocab,
-      update,
-      countedSet: counted,
-    });
-    const before = calls.length;
     const result = incrementCountersForStory({
-      storyId: "s1",
       words: ["你好"],
-      vocabByHeadword: vocab,
+      vocabByHeadword: new Map(),
       update,
-      countedSet: counted,
+      readBefore: true,
     });
     assert.equal(result.alreadyCounted, true);
-    assert.equal(result.incrementedKeys.length, 0);
-    assert.equal(calls.length, before);
+    assert.equal(calls.length, 0);
   });
 
   it("bumps an existing count instead of resetting to 1", () => {
@@ -150,23 +133,5 @@ describe("incrementCountersForStory: first-time semantics", () => {
     // Preserves SRS fields
     assert.equal(next.status, "learning");
     assert.equal(next.reps, 1);
-  });
-});
-
-describe("incrementCountersForStory: read on another device", () => {
-  it("skips counting and records the story as counted", () => {
-    const { update, calls } = captureUpdates();
-    const counted = new Set<string>();
-    const result = incrementCountersForStory({
-      storyId: "s9",
-      words: ["你好"],
-      vocabByHeadword: new Map(),
-      update,
-      countedSet: counted,
-      readBeforeElsewhere: true,
-    });
-    assert.equal(result.alreadyCounted, true);
-    assert.equal(calls.length, 0);
-    assert.ok(counted.has("s9"));
   });
 });

@@ -55,6 +55,8 @@ jobs:
           SUPADATA_API_KEY: ${{ secrets.SUPADATA_API_KEY }}
           SOCIALKIT_API_KEY: ${{ secrets.SOCIALKIT_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          # Timo's login password, to read which videos are saved.
+          SHEETS_PASSWORD: ${{ secrets.SHEETS_PASSWORD }}
         run: node scripts/refresh-feed.mjs
 
       - name: Commit + push if changed

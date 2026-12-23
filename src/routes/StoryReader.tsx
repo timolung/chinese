@@ -9,26 +9,26 @@
 // contains that word picks up the richer card automatically — no
 // need to re-run an import pipeline over every story file.
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Navigate, useNavigate, useParams, Link } from "react-router-dom";
-import { batchProgress, updateProgress, useProgress } from "../data/useProgress.ts";
+import { useProgress } from "../data/useProgress.ts";
 import { useVocab } from "../data/useVocab.ts";
 import type { CaptionToken } from "../video/types.ts";
 import { WordPopup } from "../word-card/WordPopup.tsx";
 import type { Story } from "../stories/types.ts";
+import { useLookups } from "../stories/useLookups.ts";
 import { useStoriesRead } from "../stories/useStoriesRead.ts";
 import { ReadToggleButton } from "../stories/ReadToggleButton.tsx";
 import { PartNav } from "../stories/PartNav.tsx";
 import { toParts } from "../stories/storyParts.ts";
 import { useStoryPart } from "../stories/useStoryPart.ts";
+import { useStory } from "../stories/useStory.ts";
+import { LoadFailed } from "../ui/LoadFailed.tsx";
 import { useStoryCoverage } from "../coverage/useStoryCoverage.ts";
 import { useCedict } from "../stories/useCedict.ts";
 import { getMaxKeyLen } from "../stories/cedictStore.ts";
 import { segment, type RawToken } from "../stories/segmenter.ts";
-import {
-  incrementCountersForStory,
-  uniqueWordsInStory,
-} from "../stories/useStorySeenCounter.ts";
+import { countStoryWords } from "../stories/countStoryWords.ts";
 import {
   StoryLine,
   StoryParagraph,
@@ -39,14 +39,6 @@ import { usePartsPlayer } from "../story-audio/usePartsPlayer.ts";
 import { SpeakerIcon } from "../speech/SpeakButton.tsx";
 import { autoSpeak } from "../speech/autoSpeak.ts";
 import type { Vocab } from "../data/types.ts";
-
-const storyModules = import.meta.glob<{ default: Story }>(
-  "../../data/stories/*.json",
-);
-
-function pathFor(id: string): string {
-  return `../../data/stories/${id}.json`;
-}
 
 // Legacy stories bake tokens; new stories ship raw strings. Either
 // way we need a flat string per paragraph for the segmenter.
@@ -72,27 +64,10 @@ export function StoryReader() {
   const { has, markRead, markUnread } = useStoriesRead();
   const { scoreOf } = useStoryCoverage();
   const { ready: cedictReady, lookup: cedictLookup } = useCedict();
-  const [story, setStory] = useState<Story | null>(null);
-  const [notFound, setNotFound] = useState(false);
+  const { story, status } = useStory(id);
   const [pressedToken, setPressedToken] = useState<CaptionToken | null>(null);
   const isRead = id ? has(id) : false;
-
-  useEffect(() => {
-    if (!id) return;
-    const loader = storyModules[pathFor(id)];
-    if (!loader) {
-      setNotFound(true);
-      return;
-    }
-    let cancelled = false;
-    loader().then((mod) => {
-      if (cancelled) return;
-      setStory(mod.default);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [id]);
+  const { record: recordLookup, finish: finishLookups } = useLookups(id ?? "", isRead);
 
   // Vocab headword → entry lookup. Built once per vocab update so
   // paragraph-token rendering is O(1) per token.
@@ -157,7 +132,8 @@ export function StoryReader() {
     pause();
     setPressedToken((prev) => (prev === token ? null : token));
     autoSpeak("stories", token.text);
-  }, [pause]);
+    recordLookup(token.text);
+  }, [pause, recordLookup]);
   const onPlayFrom = useCallback(
     (paragraph: number) => {
       follow();
@@ -166,7 +142,9 @@ export function StoryReader() {
     [follow, playFrom],
   );
 
-  if (notFound) return <Navigate to="/stories" replace />;
+  if (status === "missing") return <Navigate to="/stories" replace />;
+  if (status === "failed")
+    return <LoadFailed message="Couldn't load this story." />;
   const score = id ? scoreOf(id) : null;
   if (!story) {
     return (
@@ -255,20 +233,12 @@ export function StoryReader() {
           read={isRead}
           onMarkRead={() => {
             if (!id || !story) return;
-            // Check before markRead writes the row: an existing synced row
-            // means another device already counted this story's words.
-            const readBeforeElsewhere = !!progress[`story:${id}`];
+            // Check before markRead writes the row: an existing one means
+            // this story's words were already counted, here or elsewhere.
+            const readBefore = !!progress[`story:${id}`];
+            finishLookups();
             markRead(id);
-            const words = uniqueWordsInStory(story, dict);
-            batchProgress(() =>
-              incrementCountersForStory({
-                storyId: id,
-                words,
-                vocabByHeadword,
-                update: updateProgress,
-                readBeforeElsewhere,
-              }),
-            );
+            if (!readBefore) void countStoryWords(story, vocabByHeadword);
             navigate(`/stories/${id}/summary`);
           }}
           onMarkUnread={() => {

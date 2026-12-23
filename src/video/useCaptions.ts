@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { wordId } from "../data/useVocab.ts";
 import type { Captions } from "./types.ts";
 
 // Vite's import.meta.glob with { import: "default" } gives each entry
@@ -10,6 +11,19 @@ const loaders = import.meta.glob<Captions>("../../data/captions/*.json", {
 
 function keyFor(videoId: string) {
   return `../../data/captions/${videoId}.json`;
+}
+
+// Saved captions can name a repeated word by any of its ids.
+function withWordIds(captions: Captions): Captions {
+  return {
+    ...captions,
+    cues: captions.cues.map((cue) => ({
+      ...cue,
+      tokens: cue.tokens.map((t) =>
+        t.vocab_id ? { ...t, vocab_id: wordId(t.vocab_id) } : t,
+      ),
+    })),
+  };
 }
 
 export function useCaptions(videoId: string | undefined) {
@@ -28,7 +42,7 @@ export function useCaptions(videoId: string | undefined) {
     }
     load()
       .then((data) => {
-        if (!cancelled) setCaptions(data);
+        if (!cancelled) setCaptions(withWordIds(data));
       })
       .catch((e: Error) => {
         if (!cancelled) setError(e);

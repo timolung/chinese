@@ -62,9 +62,10 @@ export function LessonSession() {
   function commit(outcome: Outcome, from: { rating?: Rating; sentenceId?: string }) {
     // Ignore a second tap on an exercise that is already saved.
     if (!word || useLessonRuns.getState().runs[lessonId]?.run !== run) return;
-    const write = scheduleRating(word, getProgress(word.id), outcome, from.rating);
-    if (write)
-      updateProgress(word.id, (prev) => applyRating(prev, word.id, write));
+    // Not word.id: an older lesson can hold the id of a repeated word.
+    const id = ctx?.vocabById.get(word.id)?.id ?? word.id;
+    const write = scheduleRating(word, getProgress(id), outcome, from.rating);
+    if (write) updateProgress(id, (prev) => applyRating(prev, id, write));
     recordActivity(from.rating ? "card" : "sentence");
     const next = grade(
       run,

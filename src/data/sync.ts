@@ -1,7 +1,7 @@
 // Client for the Apps Script backend (progress only; enrichment is
-// static in data/enrichment.json). Reads are a public GET; writes and
-// the login check are password-gated POSTs. URL + password come from
-// the login (src/data/auth.ts).
+// static in data/enrichment.json). Reads, writes and the login check are
+// all password-gated POSTs. URL + password come from the login
+// (src/data/auth.ts).
 
 import type { ProgressRow } from "./types.ts";
 import { clearPassword, getAuth } from "./auth.ts";
@@ -27,7 +27,7 @@ export function clearCachedPassword(): void {
 
 async function call<T>(
   url: string,
-  action: "auth" | "progress",
+  action: "auth" | "read" | "progress",
   password: string,
   data?: unknown,
 ): Promise<T> {
@@ -60,11 +60,9 @@ export async function checkAuth(
 
 export async function fetchProgress(): Promise<Record<string, ProgressRow>> {
   const url = getSheetsUrl();
-  if (!url) throw new Error("not logged in");
-  const resp = await fetch(`${url}?action=progress`, { redirect: "follow" });
-  const body = (await resp.json()) as Envelope<Record<string, ProgressRow>>;
-  if (!body.ok) throw new Error(body.error);
-  return body.data;
+  const password = getCachedPassword();
+  if (!url || password === null) throw new Error("not logged in");
+  return call(url, "read", password);
 }
 
 export class WriteUnauthorizedError extends Error {

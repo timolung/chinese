@@ -1,5 +1,5 @@
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import { useVocab } from "../data/useVocab.ts";
+import { useVocab, wordId } from "../data/useVocab.ts";
 import { useEnrichmentEntry } from "../data/useEnrichment.ts";
 import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
 import { ExamplePanel } from "../ui/ExamplePanel.tsx";
@@ -11,7 +11,7 @@ import { vocabMeta } from "../ui/vocabMeta.ts";
 import { WordSentences } from "../sentences/WordSentences.tsx";
 
 export function WordDetail() {
-  const { id } = useParams();
+  const id = wordId(useParams().id ?? "");
   const vocab = useVocab();
   const { entry, reloading } = useEnrichmentEntry(id);
   const location = useLocation();

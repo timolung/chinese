@@ -1,10 +1,10 @@
 // Lesson history: words, dates, and what you can do with each lesson.
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import type { ReviewStatus, Vocab } from "../data/types.ts";
 import { useProgress } from "../data/useProgress.ts";
-import { useVocab } from "../data/useVocab.ts";
+import { vocabById } from "../data/useVocab.ts";
 import { AwardBadge } from "./AwardBadge.tsx";
 import type { Lesson } from "./lessonRows.ts";
 import { LessonWordPopup } from "./LessonWordPopup.tsx";
@@ -30,11 +30,6 @@ function day(iso: string): string {
 
 export function LessonList() {
   const lessons = useLessons();
-  const vocab = useVocab();
-  const vocabById = useMemo(
-    () => new Map(vocab.map((v) => [v.id, v])),
-    [vocab],
-  );
   const [openWord, setOpenWord] = useState<Vocab>();
   if (lessons.length === 0)
     return (
@@ -50,7 +45,7 @@ export function LessonList() {
           <LessonRow
             key={l.id}
             lesson={l}
-            vocabById={vocabById}
+            vocabById={vocabById()}
             onWordTap={setOpenWord}
           />
         ))}
