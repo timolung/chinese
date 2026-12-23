@@ -26,7 +26,9 @@ export function Profile() {
   const activity = useActivity();
   const words = useWordTotals();
   const { read: storiesRead } = useStoriesRead();
-  const lessons = useLessons().filter((l) => l.completed).length;
+  const lessons = useLessons().filter((l) => l.completed);
+  const awarded = (award: "perfect" | "great") =>
+    lessons.filter((l) => l.results?.award === award).length;
   let sentences = 0;
   for (const d of activity.days.values()) sentences += d.sentences;
 
@@ -70,7 +72,14 @@ export function Profile() {
       </section>
 
       <ProgressStats
-        totals={{ ...words, sentences, lessons, stories: storiesRead.size }}
+        totals={{
+          ...words,
+          sentences,
+          lessons: lessons.length,
+          perfect: awarded("perfect"),
+          great: awarded("great"),
+          stories: storiesRead.size,
+        }}
         current={activity.current}
         longest={activity.longest}
         onOpenStories={presetReadStories}

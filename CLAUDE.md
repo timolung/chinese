@@ -50,6 +50,16 @@ component that can bridge instead.
   stop and flag the design before writing it. Easier to agree on
   architecture up front than to back out an awkward change.
 
+## Branches
+
+- **Build features on a branch, not on `main`.** Start from an up-to-date
+  `main` and name it for the feature: `feature/<name>`, or `fix/<name>`.
+- **One feature per branch.** Keep unrelated changes out of it.
+- **Merge to `main` only when the user says so**, after the build and
+  tests pass. Delete the branch once merged.
+- Another session may share this checkout. Check `git status` before
+  switching branches; use a `git worktree` if there is work in progress.
+
 ## Costs
 
 - **Do not spend Claude API credits** unless the user has explicitly

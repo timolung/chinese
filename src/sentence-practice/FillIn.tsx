@@ -2,11 +2,12 @@
 // blank; tap a filled blank to clear it. Submits automatically once every
 // blank is filled. After answering, words and choices open word cards.
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useVocab } from "../data/useVocab.ts";
 import { HintButton, nextHint, shortGloss, type HintLevel } from "./HintButton.tsx";
 import { segmentSentence } from "../sentences/segments.ts";
 import type { ExerciseProps } from "./exerciseProps.ts";
+import { useSpreadHints } from "./useSpreadHints.ts";
 import { useUnfamiliar } from "./useUnfamiliar.ts";
 import { Tap, useIsVocab } from "./Tap.tsx";
 import { gradeBlanks } from "./blanks.ts";
@@ -18,6 +19,8 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
   const vocab = useVocab();
   const unfamiliar = useUnfamiliar();
   const [hint, setHint] = useState<HintLevel>(0);
+  const line = useRef<HTMLParagraphElement>(null);
+  useSpreadHints(line, hint);
 
   const blanks = item.blanks ?? [sentence.tok.indexOf(item.word)];
   const answers = blanks.map((i) => sentence.tok[i]);
@@ -71,7 +74,7 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
       <div className="flex justify-end">
         <HintButton level={hint} count={hintable.size} onCycle={() => setHint(nextHint(hint))} />
       </div>
-      <p className="zh text-3xl leading-[3] text-text">
+      <p ref={line} className="zh text-3xl leading-[3] text-text">
         {segmentSentence(sentence).map((seg, i) => {
           if (seg.kind !== "token") return <span key={i}>{seg.text}</span>;
           tokIndex++;

@@ -123,3 +123,13 @@ select.text-accent-fg {
 .animate-streak-in {
   animation: streak-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Lesson award message: pops up, holds, fades away. */
+@keyframes award {
+  0% { opacity: 0; transform: translateY(-6px); }
+  10%, 70% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+.animate-award {
+  animation: award 1.8s ease-out forwards;
+}

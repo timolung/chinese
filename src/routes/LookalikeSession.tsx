@@ -20,7 +20,7 @@ import { WordPopupOverlay } from "../word-card/WordPopupOverlay.tsx";
 
 export function LookalikeSession() {
   const { words } = useGameFilter();
-  const [answerIn] = useState(getAnswerIn);
+  const [answerIn] = useState(() => getAnswerIn("chinese"));
   const deck = useDeck(words, answerIn);
   return deck ? <Session deck={deck} /> : null; // null: a moment of loading
 }

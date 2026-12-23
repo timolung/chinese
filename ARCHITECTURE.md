@@ -14,14 +14,17 @@ flowchart LR
     MDBG[mdbg.net CEDICT]
     HSK[krmanik/HSK-3.0 + no7z sentences]
     GR[graded-readers repo]
+    WS[Chinese Wikisource]
+    MH[Make Me a Hanzi]
   end
 
   subgraph Pipelines["Local & CI scripts"]
-    RF[refresh-feed.mjs<br/>daily GHA cron]
+    RF[refresh-feed.mjs<br/>GHA cron, every 5 days]
     IV[import-video.mjs<br/>manual local]
-    IS[import-stories.mjs<br/>manual local]
+    IS[import-stories.mjs<br/>import-wikisource.mjs<br/>manual local]
     BC[build-cedict.mjs<br/>CI + local]
-    ES[extract-seed.mjs<br/>import-sentences.mjs<br/>manual local]
+    ES[extract-seed.mjs<br/>import-sentence*.mjs<br/>manual local]
+    BD[build-*.mjs, fix-vocab-*.mjs<br/>manual local]
   end
 
   subgraph Repo["Static data (committed)"]
@@ -29,11 +32,12 @@ flowchart LR
     VIDS[(videos.json<br/>+ captions/)]
     STOR[(stories/*<br/>+ index)]
     VOC[(vocab.json<br/>sentences.json<br/>sections.json<br/>enrichment.json)]
+    DER[(sentence-literal.json<br/>lookalikes.json<br/>char-*.json)]
     CED[(cedict.json<br/>gitignored)]
   end
 
   subgraph App["React app (GH Pages)"]
-    UI[Routes: Home / Feed / Video /<br/>Review / Stories / WordList]
+    UI[Learn / Dictionary / Stories /<br/>Feed / Saved / Profile]
   end
 
   subgraph Sheets["Google Sheets + Apps Script"]
@@ -47,17 +51,24 @@ flowchart LR
   MDBG --> BC
   HSK --> ES
   GR --> IS
+  WS --> IS
+  MH --> BD
+  MDBG --> BD
 
   RF --> FEED
   IV --> VIDS
   IS --> STOR
   BC --> CED
   ES --> VOC
+  VOC --> BD
+  BD --> VOC
+  BD --> DER
 
   FEED --> UI
   VIDS --> UI
   STOR --> UI
   VOC --> UI
+  DER --> UI
   CED --> UI
 
   UI <-- password-gated --> AS
@@ -70,33 +81,80 @@ cross-device state through Apps Script to a Google Sheet.
 
 ## Static data files
 
+Shipped to the browser. "Lazy" = fetched the first time it's needed.
+
 | File | Produced by | Size / shape | Read by |
 |---|---|---|---|
-| `data/vocab.json` | `scripts/extract-seed.mjs`, `scripts/fix-vocab-english.mjs` (drops CEDICT "surname X" glosses) | ~2,200 HSK 1–3 entries | app (vocab lookup, review) |
-| `data/sentences.json` | `scripts/import-sentences.mjs` | one example sentence per vocab | `WordDetail`, review |
-| `data/enrichment.json` | `scripts/enrich-batch.mjs`, `scripts/import-makemeahanzi.mjs`, `scripts/regloss-enrichment.mjs` (repairs junk component glosses) | `{ [vocabId]: Breakdown }`, ~2.3 MB | `useEnrichment` (lazy fetch) |
-| `data/sections.json` | hand-curated | theme tags (food, work, etc.) | feed section inference |
-| `data/feed.json` | `scripts/refresh-feed.mjs` | rolling ~50 recent videos (sliding 14-day window overrides cap for young entries) | `/feed` |
-| `data/feed-channels.json` | hand-curated | YouTube channel list + resolved channel_id | refresh-feed |
-| `data/feed-blocklist.json` | `scripts/refresh-feed.mjs` | permafailed video IDs (3-attempt cap) | refresh-feed |
-| `data/feed-provider-usage.json` | `scripts/refresh-feed.mjs` | monthly transcript-provider credit counters | refresh-feed |
-| `data/videos.json` | `scripts/import-video.mjs` | curated/saved library | `/video`, `Library` |
-| `data/captions/<id>.json` | refresh-feed + import-video | tokenized cues per video | `VideoPlayer` |
-| `data/stories/*.json` | `scripts/import-stories.mjs` (HSK 1–6), `scripts/import-wikisource.mjs` (HSK 7+, Lu Xun) | story chapters | `/stories`, `StoryReader` |
-| `data/stories.index.json` | import-stories | index of all stories | `/stories` list |
-| `data/story-chars.json` | `scripts/rebuild-stories-index.mjs` | `{ [storyId]: "的12一5人" }` character counts, ~1.2 MB | `src/coverage` "% readable" (lazy fetch) |
-| `data/sentence-literal.json` | `scripts/build-sentence-literal.mjs` (CEDICT + function-word table) | `{ [sentenceId]: gloss per tok }`, ~0.9 MB | Translate exercise (lazy fetch) |
-| `data/char-gloss.json` | `scripts/build-char-gloss.mjs` (CEDICT) | `{ [char]: { pinyin, english[] } }` for chars that aren't standalone HSK words, ~130 KB | breakdown drill-down (lazy fetch) |
-| `data/cedict.json` | `scripts/build-cedict.mjs` (via `scripts/lib/cedict.mjs`; skips surname-only / used-in entries) | ~11 MB dictionary, **gitignored**, built per-deploy | `StoryReader` (client-side word lookup) |
+| `data/vocab.json` | `extract-seed.mjs`, then `enrich-vocab.mjs`, `tag-sections.mjs` and the `fix-vocab-*.mjs` scripts | ~11,000 HSK entries (7–9 stored as level 7), 2.5 MB | `useVocab`: everything |
+| `data/sections.json` | hand-curated | theme tags (food, work, etc.) | filters, feed section inference |
+| `data/enrichment.json` | `enrich-batch.mjs`, `import-makemeahanzi.mjs`, `regloss-enrichment.mjs` (repairs junk component glosses) | `{ [vocabId]: Breakdown }`, 2.2 MB | `useEnrichment` (lazy) |
+| `data/char-gloss.json` | `build-char-gloss.mjs` | `{ [char]: { pinyin, english[] } }` for characters that aren't HSK words on their own | character popup (lazy) |
+| `data/char-readings.json` | `build-char-readings.mjs` | `{ [char]: Reading[] }` for characters read more than one way | character popup (lazy) |
+| `data/sentences.json` | `import-sentences.mjs` | one example sentence per word, 3.2 MB | `ExamplePanel` |
+| `data/sentence-corpus.json` | `import-sentence-corpus.mjs` | 9,931 tokenized sentences, 2.8 MB | `src/sentences`, sentence practice, lessons |
+| `data/grammar-points.json` | `import-sentence-corpus.mjs` | grammar points with sentence counts | grammar browser |
+| `data/sentence-literal.json` | `build-sentence-literal.mjs` | `{ [sentenceId]: gloss per tok }`, 0.9 MB | sentence practice, lessons (lazy) |
+| `data/lookalikes.json` | `build-lookalikes.mjs` | groups of easily confused characters | look-alikes game |
+| `data/stories/*.json` | `import-stories.mjs` (HSK 1–6), `import-wikisource.mjs` (HSK 7+, Lu Xun) | ~1,100 story chapters | `StoryReader` |
+| `data/stories.index.json` | `rebuild-stories-index.mjs` | index of all stories | story list, lessons |
+| `data/story-chars.json` | `rebuild-stories-index.mjs` | `{ [storyId]: "的12一5人" }` character counts, 1.2 MB | `src/coverage` "% readable" (lazy) |
+| `data/story-words.json` | `rebuild-stories-index.mjs` | words in each story, 3.3 MB | picks a lesson's closing story |
+| `data/cedict.json` | `build-cedict.mjs` | 11 MB dictionary, **gitignored**, built per deploy | `StoryReader` word lookup |
+| `data/feed.json` | `refresh-feed.mjs` | ~50 recent videos (anything under 14 days old is kept past the cap) | `/feed` |
+| `data/videos.json` | `import-video.mjs` | curated videos | `/video` |
+| `data/captions/<id>.json` | `refresh-feed.mjs`, `import-video.mjs` | tokenized cues per video | feed, `VideoPlayer` |
+
+`rebuild-stories-index.mjs` runs by itself before `npm run dev` and
+`npm run build`; the other scripts are run by hand.
+
+Read by scripts only, never shipped. The hand-curated ones are where to
+correct a wrong meaning or reading, followed by rerunning the script:
+
+| File | Used by | What it holds |
+|---|---|---|
+| `data/vocab-gloss-fixes.json` | `fix-vocab-glosses.mjs` | hand-picked English for a word |
+| `data/vocab-pinyin-choices.json` | `fix-vocab-pinyin.mjs` | which reading, when CEDICT has several |
+| `data/vocab-gloss-overrides.json` | `enrich-vocab.mjs` | English overrides at import |
+| `data/sentences-overrides.json` | `import-sentences.mjs` | example sentence overrides |
+| `data/literal-glosses.json` | `build-sentence-literal.mjs` | short meaning of a word inside a sentence |
+| `data/literal-measure-words.json` | `build-sentence-literal.mjs` | meanings after a number (杯 "cup") |
+| `data/lookalike-pairs.json` | `build-lookalikes.mjs` | groups to add, pairs to exclude |
+| `data/feed-channels.json` | `refresh-feed.mjs` | YouTube channels + resolved ids |
+| `data/feed-blocklist.json` | `refresh-feed.mjs` (writes it) | failed video ids (3 attempts, expire after 100 days) |
+| `data/feed-provider-usage.json` | `refresh-feed.mjs` (writes it) | monthly transcript credits used |
 
 ## Pipelines
 
-### Feed refresh (automated, GHA cron — every 3 days)
+### Word meanings and readings (manual, local, free)
+
+The HSK source list has wrong tones and odd first meanings, so
+`fix-vocab-pinyin.mjs`, `fix-vocab-english.mjs` and
+`fix-vocab-glosses.mjs` correct `vocab.json` against CC-CEDICT. They
+only print changes unless run with `--write`. The first English gloss
+matters most: lists, hints and games show it.
+
+### Word-by-word sentence translations (manual, local, free)
+
+`build-sentence-literal.mjs` gives each word of each corpus sentence
+one short gloss. The first of these that has one wins:
+
+1. After a number: `literal-measure-words.json`, or CEDICT's
+   "classifier for…" → `(measure)`.
+2. `scripts/lib/literal-context.mjs`: about 30 common words whose
+   meaning depends on their neighbours (打 电话 "call", 打 球 "play").
+3. `literal-glosses.json`.
+4. `vocab.json`.
+5. CC-CEDICT.
+
+Only step 2 is code. A word with one plain meaning belongs in the JSON.
+Rerun after changing `vocab.json`, since step 4 reads it.
+
+### Feed refresh (automated, GHA cron — every 5 days)
 
 ```mermaid
 sequenceDiagram
   autonumber
-  participant Cron as GHA cron (02:00 CT, every 3d)
+  participant Cron as GHA cron (08:00 UTC, every 5d)
   participant Node as refresh-feed.mjs
   participant RSS as YouTube RSS
   participant Watch as youtube.com/watch
@@ -113,7 +171,7 @@ sequenceDiagram
   loop for each candidate (cap 15 imports / 100 attempts / 35 min)
     Node->>Watch: scrape ytInitialPlayerResponse
     Watch-->>Node: duration + title
-    alt duration > 300s
+    alt duration > 900s
       Node->>Node: skip + blocklist (too-long)
     else
       Node->>Chain: fetchTranscript(id)
@@ -121,7 +179,7 @@ sequenceDiagram
       alt hit
         YTAPI-->>Chain: cues (0 credits)
       else miss / ip-blocked
-        Chain->>SC: original_audio=true, cache=7d
+        Chain->>SC: language=zh-Hans
         alt hit
           SC-->>Chain: cues (1 credit, or 0 if cached/miss)
         else miss / quota
@@ -181,7 +239,7 @@ work where the GHA pipeline currently can't.
 
 ```mermaid
 flowchart LR
-  P[push to main] --> Chk[checkout]
+  P[push to main,<br/>or dispatched by the feed job] --> Chk[checkout]
   Chk --> Node[setup-node + npm ci]
   Node --> BC[build-cedict.mjs<br/>re-fetches from mdbg.net]
   BC --> V[vite build → dist/]
@@ -193,47 +251,61 @@ required by the stories reader's client-side word lookup.
 
 ## Frontend layout
 
+`main.tsx` → `App.tsx` (hash router). Routes are thin; each hands its
+work to a feature folder.
+
+| Route | Page | Main folders |
+|---|---|---|
+| `/` | redirects to `/review` | |
+| `/review`, `/review/session` | Learn tab, flashcards | `review` |
+| `/review/lessons`, `…/session`, `…/summary/:lessonId` | lessons | `lesson` |
+| `/review/sentences`, `…/session` | sentence practice | `sentence-practice` |
+| `/review/games`, `…/timed`, `…/lookalikes` | games | `games`, `timed`, `lookalikes` |
+| `/library`, `/library/grammar` | Dictionary tab | `library`, `sentences` |
+| `/word/:id`, `/words/:bucket` | one word; a list of words | `word-card`, `wordlist` |
+| `/stories`, `/stories/:id`, `…/summary` | stories | `stories`, `story-audio`, `coverage` |
+| `/feed`, `/video`, `/video/:id` | feed, saved videos | `feed`, `video` |
+| `/profile` | streak, charts, log out | `profile`, `login` |
+
+"Dictionary" is still called library in the code and URLs.
+
 ```mermaid
 flowchart TB
-  M[main.tsx] --> A[App.tsx]
-  A --> R{Router}
-  R --> Home[Home]
-  R --> Feed["/feed → Feed.tsx<br/>+ src/feed/FeedItem"]
-  R --> Video["/video → Video.tsx<br/>+ src/video/VideoPlayer"]
-  R --> Review["/review → ReviewSession.tsx<br/>+ src/review/sm2.ts"]
-  R --> Stories["/stories → StoryReader.tsx<br/>+ src/stories/cedictStore"]
-  R --> Word["/word/:id → WordDetail.tsx"]
-
-  subgraph Shared["Shared data hooks (src/data/)"]
-    UV[useVocab]
-    UE[useEnrichment]
-    UP[useProgress]
-    US[useStarredVideos]
-  end
-
-  subgraph Sync["src/data/sync.ts"]
-    SY[HTTP client for Apps Script]
-  end
-
-  Feed --> UV
-  Video --> UV
-  Video --> UE
-  Review --> UV
-  Review --> UP
-  Review --> UE
-  Stories --> UV
-  Word --> UV
-  Word --> UE
-  Word --> UP
-
-  UE --> VOC2[(data/enrichment.json)]
-  UP --> SY
-  SY -. GET/POST .-> AS[Apps Script Web App]
+  R[src/routes] --> F[Feature folders<br/>lesson, sentence-practice, timed,<br/>lookalikes, stories, feed, ...]
+  F --> B[Shared pieces<br/>ui, word-card, sentences, speech,<br/>breakdown-drilldown, games]
+  B --> D[src/data<br/>useVocab, useProgress, useEnrichment]
+  D --> J[(data/*.json)]
+  D <-. sync.ts .-> AS[Apps Script Web App]
 ```
 
-Rule from `CLAUDE.md`: feature folders (`src/feed/`, `src/video/`,
-`src/stories/`, `src/review/`) must not cross-import; they share
-only through `src/data/*` hooks and `src/ui/*` components.
+Rule from `CLAUDE.md`: sibling features don't import each other; they
+share through `src/data/*`, `src/ui/*` and the other shared folders.
+Existing exceptions: `lesson` uses `review` (scheduling) and `stories`,
+and several folders use helpers from `review`.
+
+### Feature notes
+
+- **Flashcards** (`review`): SM-2 (`sm2.ts`). Only flashcards move a
+  word's schedule; sentence exercises and games don't.
+- **Lessons** (`lesson`): five words, each climbing flashcard → fill-in
+  → build the sentence → translate. `engine.ts` is a pure reducer. An
+  unfinished lesson stays on the device (`lesson.runs.v1`); a finished
+  one is a synced row. The closing story (`pickStory.ts`) depends only
+  on the words, so a lesson always gets the same one.
+- **Sentence practice** (`sentence-practice`): fill-in, word order,
+  translate. `useSpreadHints.ts` adds space only where hints would
+  overlap.
+- **Games**: `games` holds what they share (word filter, answer
+  language, sound, short meanings). `timed` and `lookalikes` are the
+  games. They never change word progress.
+- **Stories** (`stories`): split into words in the browser with
+  `cedict.json`. Over 4,000 characters, a story opens in parts
+  (`storyParts.ts`) to keep phones fast. `coverage` scores how much of
+  a story you can read, by character.
+- **Read-along** (`story-audio`): `pieces.ts` cuts text into sentences,
+  `player.ts` reads them in turn, `charClock.ts` follows each character,
+  `usePartsPlayer.ts` carries on into the next part.
+- **Speech** (`speech`): the device's own voice (`speechSynthesis`).
 
 ## Google Sheets backend
 
@@ -249,7 +321,7 @@ sequenceDiagram
   participant Sheet as Google Sheet
 
   Note over App,Sheet: Progress (SRS state) — offline-first
-  App->>App: optimistic write to localStorage + IndexedDB
+  App->>App: optimistic write to memory + localStorage
   Note over App: debounced flush, single-flight
   Note over App,AS: Login popup
   App->>AS: POST {action:"auth", password}
@@ -279,7 +351,10 @@ The sheet:
   SM-2 flashcard state per vocab card. Written often; read every
   ~60s to reconcile across devices.
   Non-vocab rows share the table by id prefix: `video:<id>` (saved
-  videos), `story:<id>` (stories read), `day:YYYY-MM-DD` (daily
+  videos), `story:<id>` (stories read), `lesson:<word ids>` (finished
+  lessons: see `lessonRows.ts` and `lessonResults.ts` for how results
+  and the Great / Perfect award fit in the count columns),
+  `day:YYYY-MM-DD` (daily
   activity: optional `cards_done` / `sentences_done` columns, blank on
   other rows). `src/data/activity.ts` records day rows from review,
   sentence practice and story mark-read; `src/data/streak.ts` turns
@@ -296,12 +371,14 @@ Key client-side pieces (in `src/data/`):
   asset), cached in module memory.
 - `useProgress.ts` — offline-first: writes land in cache + pending
   queue immediately, flushed in debounced 200-row chunks. Unsent
-  writes persist across tab close.
+  writes persist across tab close. Use `batchProgress` for many updates
+  at once: each save rewrites every row, so thousands of separate ones
+  freeze the page.
   A write rejected as unauthorized clears the password, which reopens
   the login popup; pending rows flush after re-login.
 
 Profile (`src/profile/` + `routes/Profile.tsx`): streak and total
-tiles, 30-day activity chart, the stories growth chart, a once-a-day
+tiles, Perfect and Great lesson counts, 30-day activity chart, the stories growth chart, a once-a-day
 `StreakBanner` (mounted in `App.tsx`), and the header `ProfileAvatar`.
 
 Login UI (`src/login/`): `LoginGate` (mounted in `App.tsx`) shows the
@@ -311,14 +388,27 @@ and logs out (flush → reset progress cache → clear auth). Settings is
 a popup (`src/settings/SettingsModal.tsx`), not a route, so opening it
 never unmounts a session.
 
+Settings, filters and open positions (sound, story part and speed, game
+filter, …) are per device in localStorage and don't sync.
+
 Setup for new devices: `scripts/apps-script/SETUP.md`.
 
 ## Deploy
 
 - `.github/workflows/deploy.yml` — runs on every push to `main`,
   builds (`npm run build`) and publishes `dist/` to GitHub Pages.
-- `.github/workflows/refresh-feed.yml` — runs every 3 days on cron,
+- `.github/workflows/refresh-feed.yml` — runs every 5 days on cron,
   executes `refresh-feed.mjs`, commits `data/feed.json`
   + `data/captions/` + bookkeeping back to `main`, then explicitly
   dispatches `deploy.yml` via `gh workflow run` (the bot's
   `GITHUB_TOKEN` push wouldn't otherwise trigger it).
+
+Features are built on a branch and merged to `main` (see `CLAUDE.md`).
+Pages serves one site, so only `main` publishes.
+
+## Tests
+
+Not in CI and no `npm test`; two runners:
+
+- `node --test $(grep -rl node:test src --include='*.test.ts')`
+- `npx vitest run src/<folder>` for the rest (vitest isn't installed)

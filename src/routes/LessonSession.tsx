@@ -15,11 +15,13 @@ import {
   grade,
   nextWord,
   skipStage,
+  skipTranslate,
   STAGES,
   type Available,
   type Outcome,
   type Run,
 } from "../lesson/engine.ts";
+import { finishLesson } from "../lesson/finishLesson.ts";
 import { FlashStep } from "../lesson/FlashStep.tsx";
 import { LessonHeader } from "../lesson/LessonHeader.tsx";
 import { LessonRecap } from "../lesson/LessonRecap.tsx";
@@ -47,7 +49,7 @@ export function LessonSession() {
       <LessonRecap
         run={finished.run}
         vocabById={ctx.vocabById}
-        onHome={() => navigate("/review")}
+        onLessons={() => navigate("/review/lessons")}
       />
     );
 
@@ -94,12 +96,13 @@ export function LessonSession() {
             save(lessonId, { storyId });
             navigate(`/stories/${storyId}`);
           }}
+          onSkip={() => finishLesson(lessonId, run)}
         />
       </>
     );
 
   const stage = STAGES[word.stage];
-  const key = `${lessonId}:${run.turn}:${stage}`;
+  const key = `${lessonId}:${run.turn}:${word.id}:${stage}`;
   const card = ctx.vocabById.get(word.id);
   if (stage === "flash" && card)
     return (
@@ -126,6 +129,11 @@ export function LessonSession() {
         commit(outcome, from);
       }}
       onNext={() => setAnswered(null)}
+      onSkip={() => {
+        const next = skipTranslate(run);
+        save(lessonId, { run: next });
+        if (!nextWord(next)) void flushProgressNow();
+      }}
       onUnavailable={() => save(lessonId, { run: skipStage(run, available) })}
     />
   );

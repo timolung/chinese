@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { AwardTiles } from "./AwardTiles.tsx";
 import { StreakIcon } from "./icons.tsx";
 
 export type ProgressTotals = {
@@ -10,6 +11,8 @@ export type ProgressTotals = {
   starred: number;
   sentences: number;
   lessons: number;
+  perfect: number;
+  great: number;
   stories: number;
 };
 
@@ -85,6 +88,7 @@ export function ProgressStats({
         <Tile label="Lessons" value={totals.lessons} to="/review/lessons" />
         <Tile label="Stories" value={totals.stories} to="/stories" onClick={onOpenStories} />
       </div>
+      <AwardTiles counts={totals} />
     </div>
   );
 }

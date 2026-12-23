@@ -19,9 +19,11 @@ function storiesFor(words: Vocab[]): StoryMeta[] {
 export function StoryStep({
   words,
   onRead,
+  onSkip,
 }: {
   words: Vocab[];
   onRead: (storyId: string) => void;
+  onSkip: () => void; // finish the lesson without it
 }) {
   const [pick, setPick] = useState<StoryPick | null>(null);
   const [failed, setFailed] = useState(false);
@@ -40,16 +42,28 @@ export function StoryStep({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attempt]);
 
+  const skip = (
+    <button
+      onClick={onSkip}
+      className="flex-1 rounded-md border border-border bg-surface px-4 py-3 text-sm font-medium text-text transition-colors hover:border-accent-border hover:text-accent"
+    >
+      Skip story
+    </button>
+  );
+
   if (failed)
     return (
       <div className="space-y-3 text-sm text-text-muted">
         <p>Couldn't load the story.</p>
-        <button
-          onClick={() => setAttempt((n) => n + 1)}
-          className="rounded-md border border-border bg-surface px-4 py-2 text-text transition-colors hover:border-accent-border hover:text-accent"
-        >
-          Try again
-        </button>
+        <div className="flex gap-2">
+          {skip}
+          <button
+            onClick={() => setAttempt((n) => n + 1)}
+            className="flex-1 rounded-md border border-accent-border bg-accent-bg px-4 py-3 text-sm font-medium text-accent-fg"
+          >
+            Try again
+          </button>
+        </div>
       </div>
     );
   if (!pick)
@@ -97,12 +111,15 @@ export function StoryStep({
           </ul>
         ) : null}
       </div>
-      <button
-        onClick={() => onRead(story.id)}
-        className="w-full rounded-md border border-accent-border bg-accent-bg px-4 py-3 text-sm font-medium text-accent-fg"
-      >
-        Read story
-      </button>
+      <div className="flex gap-2">
+        {skip}
+        <button
+          onClick={() => onRead(story.id)}
+          className="flex-1 rounded-md border border-accent-border bg-accent-bg px-4 py-3 text-sm font-medium text-accent-fg"
+        >
+          Read story
+        </button>
+      </div>
     </div>
   );
 }

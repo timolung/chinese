@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { useVocab } from "../data/useVocab.ts";
+import { AwardBadge } from "../lesson/AwardBadge.tsx";
 import { useLessons } from "../lesson/lessons.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
 import { LESSON_PATH } from "../lesson/useNewLesson.ts";
@@ -24,9 +25,12 @@ export function LessonSummary() {
     <div className="space-y-6">
       <BackLink to="/review/lessons" label="Lessons" />
       <div>
-        <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
-          Lesson summary
-        </h1>
+        <div className="flex items-center justify-between gap-3">
+          <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
+            Lesson summary
+          </h1>
+          <AwardBadge award={results?.award} />
+        </div>
         <p className="mt-2 text-sm text-text-muted">
           {new Date(lesson.completed).toLocaleDateString(undefined, {
             dateStyle: "medium",

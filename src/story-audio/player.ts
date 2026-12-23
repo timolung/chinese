@@ -33,6 +33,7 @@ export function createPlayer(
   voice: Voice,
   initialSpeed: number,
   onChange: (s: PlayerState) => void,
+  onFinish?: () => void, // read to the end, not closed by hand
 ) {
   let state = IDLE;
   let speed = initialSpeed;
@@ -72,7 +73,11 @@ export function createPlayer(
         // Refused by the browser. Without this it would race to the end.
         if (!started) return pause();
         clock.finish();
-        if (state.index + 1 >= pieces.length) return close();
+        if (state.index + 1 >= pieces.length) {
+          close();
+          onFinish?.();
+          return;
+        }
         set({ index: state.index + 1, char: null });
         say(true);
       },

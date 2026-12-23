@@ -69,6 +69,7 @@ export function LessonSentenceStep({
   header,
   onAnswer,
   onNext,
+  onSkip,
   onUnavailable,
 }: {
   ctx: FullCtx;
@@ -79,6 +80,7 @@ export function LessonSentenceStep({
   header: ReactNode;
   onAnswer: (outcome: Outcome, from: { sentenceId: string }) => void;
   onNext: () => void;
+  onSkip: () => void; // translate only
   onUnavailable: () => void;
 }) {
   // Built once, so answering doesn't swap the sentence.
@@ -145,6 +147,7 @@ export function LessonSentenceStep({
         onWordTap={onWordTap}
         srcRef={srcRef}
         onNext={next}
+        onSkip={onSkip}
       />
       {popup ? (
         <>

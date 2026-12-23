@@ -11,13 +11,16 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Navigate, useNavigate, useParams, Link } from "react-router-dom";
-import { updateProgress, useProgress } from "../data/useProgress.ts";
+import { batchProgress, updateProgress, useProgress } from "../data/useProgress.ts";
 import { useVocab } from "../data/useVocab.ts";
 import type { CaptionToken } from "../video/types.ts";
 import { WordPopup } from "../word-card/WordPopup.tsx";
 import type { Story } from "../stories/types.ts";
 import { useStoriesRead } from "../stories/useStoriesRead.ts";
 import { ReadToggleButton } from "../stories/ReadToggleButton.tsx";
+import { PartNav } from "../stories/PartNav.tsx";
+import { toParts } from "../stories/storyParts.ts";
+import { useStoryPart } from "../stories/useStoryPart.ts";
 import { useStoryCoverage } from "../coverage/useStoryCoverage.ts";
 import { useCedict } from "../stories/useCedict.ts";
 import { getMaxKeyLen } from "../stories/cedictStore.ts";
@@ -32,8 +35,7 @@ import {
   type DisplayToken,
 } from "../stories/StoryText.tsx";
 import { PlayerBar } from "../story-audio/PlayerBar.tsx";
-import { useFollowReading } from "../story-audio/useFollowReading.ts";
-import { useStoryPlayer } from "../story-audio/useStoryPlayer.ts";
+import { usePartsPlayer } from "../story-audio/usePartsPlayer.ts";
 import { SpeakerIcon } from "../speech/SpeakButton.tsx";
 import { autoSpeak } from "../speech/autoSpeak.ts";
 import type { Vocab } from "../data/types.ts";
@@ -138,16 +140,17 @@ export function StoryReader() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [story, dict],
   );
-  const paragraphs = useMemo(() => (story ? rawParagraphs(story) : []), [story]);
+  const parts = useMemo(() => toParts(story ? rawParagraphs(story) : []), [story]);
+  const { part, goTo } = useStoryPart(id ?? "", parts.length);
+  const paragraphs = parts[part];
   const paragraphTokens: DisplayToken[][] = useMemo(
     () => paragraphs.map((p) => segment(p, dict).map(resolve)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [paragraphs, dict],
   );
 
-  const player = useStoryPlayer(paragraphs);
+  const { player, follow, turnTo } = usePartsPlayer(paragraphs, { part, count: parts.length, goTo });
   const { reading, pause, playFrom } = player;
-  const { follow } = useFollowReading(reading, player.state.playing);
 
   const closePopup = useCallback(() => setPressedToken(null), []);
   const onTokenTap = useCallback((token: CaptionToken) => {
@@ -225,16 +228,19 @@ export function StoryReader() {
         ) : null}
       </header>
 
+      <PartNav part={part} count={parts.length} goTo={turnTo} />
+
       <PlayerBar player={player} onMove={follow} />
 
       <article className="space-y-4 rounded-lg border border-border bg-surface p-5 text-2xl leading-relaxed text-text">
         {paragraphTokens.map((tokens, i) => (
           <StoryParagraph
-            key={i}
+            key={`${part}-${i}`}
             index={i}
             tokens={tokens}
             progress={progress}
-            pressed={pressedToken}
+            // Only the tapped paragraph re-renders.
+            pressed={pressedToken && tokens.includes(pressedToken as DisplayToken) ? pressedToken : null}
             onTap={onTokenTap}
             reading={reading?.paragraph === i ? reading : null}
             onPlayFrom={player.available ? onPlayFrom : undefined}
@@ -242,29 +248,35 @@ export function StoryReader() {
         ))}
       </article>
 
-      <ReadToggleButton
-        read={isRead}
-        onMarkRead={() => {
-          if (!id || !story) return;
-          // Check before markRead writes the row: an existing synced row
-          // means another device already counted this story's words.
-          const readBeforeElsewhere = !!progress[`story:${id}`];
-          markRead(id);
-          const words = uniqueWordsInStory(story, dict);
-          incrementCountersForStory({
-            storyId: id,
-            words,
-            vocabByHeadword,
-            update: updateProgress,
-            readBeforeElsewhere,
-          });
-          navigate(`/stories/${id}/summary`);
-        }}
-        onMarkUnread={() => {
-          if (!id) return;
-          markUnread(id);
-        }}
-      />
+      <PartNav part={part} count={parts.length} goTo={turnTo} />
+
+      {isRead || part === parts.length - 1 ? (
+        <ReadToggleButton
+          read={isRead}
+          onMarkRead={() => {
+            if (!id || !story) return;
+            // Check before markRead writes the row: an existing synced row
+            // means another device already counted this story's words.
+            const readBeforeElsewhere = !!progress[`story:${id}`];
+            markRead(id);
+            const words = uniqueWordsInStory(story, dict);
+            batchProgress(() =>
+              incrementCountersForStory({
+                storyId: id,
+                words,
+                vocabByHeadword,
+                update: updateProgress,
+                readBeforeElsewhere,
+              }),
+            );
+            navigate(`/stories/${id}/summary`);
+          }}
+          onMarkUnread={() => {
+            if (!id) return;
+            markUnread(id);
+          }}
+        />
+      ) : null}
 
       {pressedToken ? (
         <>

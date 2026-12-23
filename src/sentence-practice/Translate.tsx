@@ -24,6 +24,7 @@ export function Translate({
   srcRef,
   onWordTap,
   onNext,
+  onSkip,
 }: ExerciseProps) {
   const isVocab = useIsVocab();
   const [text, setText] = useState("");
@@ -63,13 +64,23 @@ export function Translate({
         className="zh w-full rounded-lg border border-border bg-surface p-3 text-2xl text-text outline-none focus:border-accent-border"
       />
       {!showCompare ? (
-        <button
-          onClick={check}
-          disabled={!text.trim()}
-          className="w-full rounded-md border border-accent-border bg-accent-bg py-2.5 text-sm font-medium text-accent-fg disabled:opacity-40"
-        >
-          Check
-        </button>
+        <div className="flex gap-2">
+          {onSkip ? (
+            <button
+              onClick={onSkip}
+              className="flex-1 rounded-md border border-border bg-surface py-2.5 text-sm font-medium text-text transition-colors hover:border-accent-border hover:text-accent"
+            >
+              Skip
+            </button>
+          ) : null}
+          <button
+            onClick={check}
+            disabled={!text.trim()}
+            className="flex-1 rounded-md border border-accent-border bg-accent-bg py-2.5 text-sm font-medium text-accent-fg disabled:opacity-40"
+          >
+            Check
+          </button>
+        </div>
       ) : null}
       {showCompare ? (
         <div className="space-y-1 rounded-lg border border-border bg-surface p-3">

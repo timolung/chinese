@@ -22,7 +22,7 @@ export function TimedGame() {
   const vocab = useVocab();
   const { data: progress } = useProgress();
   const { words } = useGameFilter();
-  const [game, setGame] = useState(() => startGame(words, vocab, progress, getAnswerIn()));
+  const [game, setGame] = useState(() => startGame(words, vocab, progress, getAnswerIn("english")));
   const [index, setIndex] = useState(0); // which word is falling
   const [paused, setPaused] = useState(false);
   const fall = useRef<FallHandle>(null);
@@ -57,7 +57,7 @@ export function TimedGame() {
         answers={game.answers}
         won={hasWon(game)}
         onAgain={() => {
-          setGame(startGame(words, vocab, progress, getAnswerIn()));
+          setGame(startGame(words, vocab, progress, getAnswerIn("english")));
           setIndex(0);
           setPaused(false);
           window.scrollTo(0, 0);

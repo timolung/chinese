@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import type { ReviewStatus, Vocab } from "../data/types.ts";
 import { useProgress } from "../data/useProgress.ts";
 import { useVocab } from "../data/useVocab.ts";
+import { AwardBadge } from "./AwardBadge.tsx";
 import type { Lesson } from "./lessonRows.ts";
 import { LessonWordPopup } from "./LessonWordPopup.tsx";
 import { useLessons } from "./lessons.ts";
@@ -108,7 +109,7 @@ function LessonRow({
           {lesson.completed ? ` · Completed ${day(lesson.completed)}` : ""}
           {lesson.results ? ` · ${missLabel(total)}` : ""}
         </p>
-        <div className="flex gap-2">
+        <div className="flex items-center gap-2">
           {lesson.completed ? (
             <Link
               to={summary}
@@ -133,6 +134,9 @@ function LessonRow({
           >
             {going ? "Continue" : lesson.completed ? "Redo" : "Start"}
           </button>
+          <span className="-my-2 ml-auto">
+            <AwardBadge award={lesson.results?.award} />
+          </span>
         </div>
       </div>
     </li>

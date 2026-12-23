@@ -355,14 +355,40 @@ export function updateProgress(
   const prev = cache![id] ?? null;
   const next = update(prev);
   next.updated_at = new Date().toISOString();
+  if (batching) {
+    cache![id] = next;
+    pendingWrites.set(id, next);
+    return next;
+  }
   // A new object, so memos keyed on the progress data notice the change.
   cache = { ...cache, [id]: next };
-  saveLocal(cache);
   pendingWrites.set(id, next);
+  commit();
+  return next;
+}
+
+function commit() {
+  saveLocal(cache!);
   savePending();
   scheduleFlush();
   notify();
-  return next;
+}
+
+let batching = false;
+
+// Run many updateProgress calls as one save. Each save rewrites every row,
+// so thousands of separate ones freeze the page.
+export function batchProgress(run: () => void): void {
+  if (batching) return run();
+  if (cache === null) initCache();
+  cache = { ...cache };
+  batching = true;
+  try {
+    run();
+  } finally {
+    batching = false;
+    commit();
+  }
 }
 
 export function getProgress(id: string): ProgressRow | null {

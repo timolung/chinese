@@ -19,6 +19,9 @@ export type WordRun = {
   shown: number; // exercises so far
   last: number; // turn it was last shown on, -1 = never
   misses: number;
+  // Of those, on translate. Missing on runs saved before these existed.
+  translateMisses?: number;
+  translateOff?: boolean; // translate skipped, missed or only close
   lapsed: boolean; // already sent back to flashcard review this run
   state: "active" | "done" | "aside"; // aside: hit MAX_EXERCISES
   used: string[]; // sentence ids, oldest first
@@ -117,6 +120,7 @@ export function grade(
   const w = nextWord(run);
   if (!w) return run;
   const n = applyOutcome(w, result.outcome, available);
+  const translateOff = STAGES[w.stage] === "translate" && result.outcome !== "correct";
   const shown = w.shown + 1;
   const { sentenceId } = result;
   return replace(
@@ -126,6 +130,8 @@ export function grade(
       shown,
       last: run.turn,
       lapsed: w.lapsed || !!result.lapsed,
+      translateOff: w.translateOff || translateOff,
+      translateMisses: (w.translateMisses ?? 0) + (translateOff ? n.misses - w.misses : 0),
       state: n.state === "active" && shown >= MAX_EXERCISES ? "aside" : n.state,
       used: sentenceId
         ? [...w.used.filter((id) => id !== sentenceId), sentenceId]
@@ -140,6 +146,13 @@ export function grade(
 export function skipStage(run: Run, available: Available): Run {
   const w = nextWord(run);
   return w ? replace(run, climb(w, available), run.turn) : run;
+}
+
+// The learner chose not to translate: the word is finished without it.
+export function skipTranslate(run: Run): Run {
+  const w = nextWord(run);
+  if (!w || STAGES[w.stage] !== "translate") return run;
+  return replace(run, { ...w, state: "done", translateOff: true }, run.turn);
 }
 
 // 0–1 for the progress bar. Goes down when a word drops back.

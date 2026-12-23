@@ -50,12 +50,13 @@ export function WordOrder({
   ).size;
   // Pinyin under any unfamiliar tile (decoys included, so a hint never
   // reveals which tiles are real), only while Hint is on.
-  // Fixed tile height + floating annotations: hints never move tiles.
+  // Fixed tile height, tall enough for a two-line gloss; a tile only gets
+  // wider when its hint needs it.
   const label = (i: number) => {
     const t = tiles[i];
     const v = hint > 0 && t.text !== item.word ? unfamiliar(t.text) : null;
     return v ? (
-      <Annotated pinyin={v.pinyin} gloss={hint === 2 ? shortGloss(v) : undefined}>
+      <Annotated fit pinyin={v.pinyin} gloss={hint === 2 ? shortGloss(v) : undefined}>
         {t.text}
       </Annotated>
     ) : (
@@ -77,7 +78,7 @@ export function WordOrder({
   }
 
   const tileCls =
-    "zh inline-flex h-[4.25rem] items-center justify-center rounded-md border px-3 text-2xl transition-[colors,transform] disabled:cursor-default select-none [-webkit-touch-callout:none]";
+    "zh inline-flex h-[4.75rem] items-center justify-center rounded-md border px-3 text-2xl transition-[colors,transform] disabled:cursor-default select-none [-webkit-touch-callout:none]";
 
   return (
     <div className="space-y-5">
@@ -95,7 +96,7 @@ export function WordOrder({
       </div>
       <div
         className={
-          "flex min-h-[5.25rem] flex-wrap gap-2 rounded-lg border border-dashed p-2 " +
+          "flex min-h-[5.75rem] flex-wrap gap-2 rounded-lg border border-dashed p-2 " +
           (!done
             ? "border-border"
             : missed

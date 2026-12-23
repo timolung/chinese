@@ -95,13 +95,14 @@ describe("with a clock", () => {
       // Browsers report cancelled speech as ended.
       stop: () => last?.onEnd(),
     };
-    const player = createPlayer(toPieces(["一。二。三。四。"]), voice, 1, (s) => (state = s));
+    const onFinish = vi.fn();
+    const player = createPlayer(toPieces(["一。二。三。四。"]), voice, 1, (s) => (state = s), onFinish);
     const finishPiece = () => {
       const o = last!;
       o.onStart();
       o.onEnd();
     };
-    return { said, player, finishPiece, get: () => state, opts: () => last! };
+    return { said, player, onFinish, finishPiece, get: () => state, opts: () => last! };
   }
 
   it("reads everything once, then resets", () => {
@@ -112,6 +113,17 @@ describe("with a clock", () => {
     expect(t.said).toEqual(["一。", "二。", "三。", "四。"]);
     expect(t.opts().queued).toBe(true);
     expect(t.get()).toMatchObject({ open: false, playing: false, index: 0 });
+  });
+
+  it("reports reaching the end, but not being closed", () => {
+    const t = setup();
+    t.player.play();
+    t.finishPiece();
+    t.player.close();
+    expect(t.onFinish).not.toHaveBeenCalled();
+    t.player.play();
+    for (let i = 0; i < 4; i++) t.finishPiece();
+    expect(t.onFinish).toHaveBeenCalledTimes(1);
   });
 
   it("resumes from the start of the paused sentence", () => {

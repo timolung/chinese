@@ -1,7 +1,7 @@
 // Connects the player to the browser: speech, saved speed, keeping the screen
 // on, and stopping when the page is hidden or left.
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { isSpeechAvailable, speak, stopSpeaking } from "../speech/speak.ts";
 import { toPieces, type Piece } from "./pieces.ts";
 import { createPlayer, type PlayerState, type Voice } from "./player.ts";
@@ -70,12 +70,16 @@ function readingAt(piece: Piece | undefined, s: PlayerState): Reading | null {
 }
 
 // `paragraphs` must keep its identity between renders.
-export function useStoryPlayer(paragraphs: string[]): StoryPlayer {
+export function useStoryPlayer(paragraphs: string[], onFinish?: () => void): StoryPlayer {
+  const finished = useRef(onFinish);
+  useEffect(() => {
+    finished.current = onFinish;
+  });
   const [state, setState] = useState(IDLE);
   const [speed, setSpeed] = useState(savedSpeed);
   const pieces = useMemo(() => toPieces(paragraphs), [paragraphs]);
   const player = useMemo(
-    () => createPlayer(pieces, voice, savedSpeed(), setState),
+    () => createPlayer(pieces, voice, savedSpeed(), setState, () => finished.current?.()),
     [pieces],
   );
 

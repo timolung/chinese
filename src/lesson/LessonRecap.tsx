@@ -1,6 +1,7 @@
 // End of a lesson: how each word went, most missed first.
 
 import type { Vocab } from "../data/types.ts";
+import { AwardBadge } from "./AwardBadge.tsx";
 import type { Run } from "./engine.ts";
 import { resultsOf } from "./lessonResults.ts";
 import { useNewLesson } from "./useNewLesson.ts";
@@ -9,29 +10,33 @@ import { WordResults } from "./WordResults.tsx";
 export function LessonRecap({
   run,
   vocabById,
-  onHome,
+  onLessons,
 }: {
   run: Run;
   vocabById: Map<string, Vocab>;
-  onHome: () => void;
+  onLessons: () => void;
 }) {
   const { available, start } = useNewLesson();
+  const results = resultsOf(run);
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
-          Lesson done
-        </h1>
+        <div className="flex items-center justify-between gap-3">
+          <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
+            Lesson done
+          </h1>
+          <AwardBadge award={results.award} />
+        </div>
         <p className="mt-2 text-sm text-text-muted">
-          {run.turn} exercises and a story. Redo it or see this summary again in Lessons.
+          {run.turn} exercises. Redo it or see this summary again in Lessons.
         </p>
       </div>
       <div className="flex gap-2">
         <button
-          onClick={onHome}
+          onClick={onLessons}
           className="rounded-md border border-border bg-surface px-4 py-2 text-sm text-text transition-colors duration-200 hover:border-accent-border hover:text-accent"
         >
-          Home
+          Back to lessons
         </button>
         <button
           onClick={start}
@@ -41,7 +46,7 @@ export function LessonRecap({
           New lesson
         </button>
       </div>
-      <WordResults words={resultsOf(run).words} vocabById={vocabById} />
+      <WordResults words={results.words} vocabById={vocabById} />
     </div>
   );
 }
