@@ -205,7 +205,7 @@ export function Library() {
       <LibraryTabs />
       <div>
         <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
-          Library
+          Dictionary
         </h1>
         <p className="mt-1 text-sm text-text-muted">
           {filtered.length.toLocaleString()} of{" "}

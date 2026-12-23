@@ -1,4 +1,4 @@
-// Words | Grammar tab header shared by /library and /library/grammar.
+// Words | Grammar tab header shared by the Dictionary pages, /library and /library/grammar.
 
 import { NavLink } from "react-router-dom";
 

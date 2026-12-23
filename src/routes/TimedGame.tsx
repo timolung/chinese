@@ -1,0 +1,147 @@
+// Timed game: pick each falling word's meaning before it lands. Results never
+// touch flashcard scheduling.
+
+import { useEffect, useRef, useState } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
+import { recordActivity } from "../data/activity.ts";
+import { useProgress } from "../data/useProgress.ts";
+import { useVocab } from "../data/useVocab.ts";
+import { getAnswerIn } from "../games/answerIn.tsx";
+import { speakAnswer } from "../games/sound.tsx";
+import { useGameFilter } from "../games/useGameFilter.ts";
+import { FallingWord, type FallHandle } from "../timed/FallingWord.tsx";
+import { answer, fallMs, goalOf, hasWon, isOver, isRight, LIVES, livesLeft, meaningOf, nextDrop, rightCount, startGame } from "../timed/game.ts";
+import { Review } from "../timed/Review.tsx";
+import { BackLink } from "../ui/BackLink.tsx";
+
+const RIGHT_PAUSE = 700; // long enough to read the pinyin
+const WRONG_PAUSE = 1500; // long enough to read the right answer
+
+export function TimedGame() {
+  const navigate = useNavigate();
+  const vocab = useVocab();
+  const { data: progress } = useProgress();
+  const { words } = useGameFilter();
+  const [game, setGame] = useState(() => startGame(words, vocab, progress, getAnswerIn()));
+  const [index, setIndex] = useState(0); // which word is falling
+  const [paused, setPaused] = useState(false);
+  const fall = useRef<FallHandle>(null);
+
+  const last = game?.answers[index] ?? null; // answer to the current word
+  const over = game !== null && index >= game.answers.length && isOver(game);
+
+  // Show the result for a moment, then drop the next word (or finish).
+  useEffect(() => {
+    if (!last) return;
+    const t = setTimeout(
+      () => {
+        setGame((g) => g && (isOver(g) ? g : nextDrop(g)));
+        setIndex((i) => i + 1);
+      },
+      isRight(last) ? RIGHT_PAUSE : WRONG_PAUSE,
+    );
+    return () => clearTimeout(t);
+  }, [last]);
+
+  // Leaving the app or tab pauses.
+  useEffect(() => {
+    const onHide = () => document.hidden && setPaused(true);
+    document.addEventListener("visibilitychange", onHide);
+    return () => document.removeEventListener("visibilitychange", onHide);
+  }, []);
+
+  if (!game) return <Navigate to="/review/games" replace />;
+  if (over)
+    return (
+      <Review
+        answers={game.answers}
+        won={hasWon(game)}
+        onAgain={() => {
+          setGame(startGame(words, vocab, progress, getAnswerIn()));
+          setIndex(0);
+          setPaused(false);
+          window.scrollTo(0, 0);
+        }}
+        onBack={() => navigate("/review/games")}
+      />
+    );
+
+  const { word, right, choices } = game.drop;
+  const inEnglish = game.answerIn === "english";
+  const lives = livesLeft(game);
+  const settle = (picked: string | null) => {
+    if (last || paused) return;
+    recordActivity("drill");
+    speakAnswer(word.simplified, picked === right);
+    setGame(answer(game, picked, fall.current?.elapsed() ?? 0));
+  };
+
+  return (
+    <div
+      className="-my-6 flex h-[calc(100dvh-var(--header-h))] flex-col gap-3 pt-4"
+      style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom))" }}
+    >
+      <div className="flex items-center justify-between gap-3 text-sm">
+        <BackLink to="/review/games" label="Games" />
+        <span className="tabular-nums text-text-muted">
+          {rightCount(game)} / {goalOf(game)}
+        </span>
+        <span role="img" aria-label={`${lives} of ${LIVES} lives left`} className="flex gap-1.5">
+          {Array.from({ length: LIVES }, (_, i) => (
+            <span
+              key={i}
+              className={`h-3 w-3 rounded-full border ${i < lives ? "border-accent bg-accent" : "border-text-dim"}`}
+            />
+          ))}
+        </span>
+      </div>
+
+      <div className="relative min-h-32 flex-1 overflow-hidden rounded-lg border border-border bg-surface">
+        <FallingWord
+          key={`${game.startedAt}-${index}`}
+          ref={fall}
+          text={inEnglish ? word.simplified : meaningOf(word)}
+          chinese={inEnglish}
+          pinyin={word.pinyin}
+          ms={fallMs(index, goalOf(game))}
+          paused={paused}
+          result={last && (isRight(last) ? "right" : "wrong")}
+          onLand={() => settle(null)}
+        />
+        {paused ? (
+          <button
+            type="button"
+            onClick={() => setPaused(false)}
+            className="absolute inset-0 bg-bg/90 text-sm text-text"
+          >
+            Paused. Tap to continue
+          </button>
+        ) : null}
+      </div>
+
+      <div className="grid grid-cols-2 gap-2">
+        {choices.map((c) => (
+          <button
+            key={`${index}-${c}`}
+            type="button"
+            disabled={last !== null || paused}
+            onClick={() => settle(c)}
+            className={
+              "flex h-16 touch-manipulation items-center justify-center rounded-lg border px-3 leading-tight " +
+              (inEnglish ? "text-sm " : "zh text-2xl ") +
+              (last === null
+                ? "border-border bg-surface active:border-accent-border"
+                : c === right
+                  ? "border-accent bg-accent-bg text-accent-fg"
+                  : c === last.picked
+                    ? "border-[var(--warn)] bg-[var(--warn)]/15 text-[var(--warn)]"
+                    : "border-border bg-surface opacity-40")
+            }
+          >
+            <span className="line-clamp-2">{c}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}

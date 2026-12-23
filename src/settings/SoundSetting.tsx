@@ -7,7 +7,7 @@ const ROWS: Array<[SoundKind, string, string]> = [
   ["practiceAnswers", "Practice answers", "Play the sentence when a practice answer is shown."],
   ["flashcards", "Flashcards", "Say the word when you flip a card."],
   ["stories", "Stories", "Say a word when you tap it while reading."],
-  ["library", "Library", "Say a word when you open it from the Library."],
+  ["library", "Dictionary", "Say a word when you open it from the Dictionary."],
 ];
 
 export function SoundSetting() {

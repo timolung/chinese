@@ -29,7 +29,7 @@ export function WordDetail() {
     : fromLibrarySearch
       ? `/library?${fromLibrarySearch}`
       : "/library";
-  const backLabel = back ? back.label : "Library";
+  const backLabel = back ? back.label : "Dictionary";
   const v = vocab.find((x) => x.id === id);
   if (!v) {
     return (

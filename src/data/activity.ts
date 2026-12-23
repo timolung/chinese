@@ -10,7 +10,8 @@ import { computeStreaks, localDateKey } from "./streak.ts";
 
 export const DAY_ID_PREFIX = "day:";
 
-export type ActivityKind = "card" | "sentence" | "story";
+// "story" and "drill" only mark the day active.
+export type ActivityKind = "card" | "sentence" | "story" | "drill";
 
 export type DayActivity = { cards: number; sentences: number };
 

@@ -1,0 +1,116 @@
+import { describe, expect, it } from "vitest";
+import vocabJson from "../../data/vocab.json";
+import type { Vocab } from "../data/types.ts";
+import { answer, fallMs, hasWon, isOver, livesLeft, meaningOf, nextDrop, startGame, type Game, type Rng } from "./game.ts";
+
+const vocab = vocabJson as Vocab[];
+const seeded = (seed: number): Rng => () => {
+  seed = (seed * 1664525 + 1013904223) >>> 0;
+  return seed / 2 ** 32;
+};
+describe("meaningOf", () => {
+  it("keeps the first meaning short", () => {
+    const of = (...english: string[]) => meaningOf({ english } as Vocab);
+    expect(of("country; nation; state")).toBe("country");
+    expect(of("(after a number) and a half")).toBe("and a half");
+    expect(of("(particle)")).toBe("(particle)");
+    expect(of("see 掙扎|挣扎[zheng1 zha2]", "to earn")).toBe("to earn");
+  });
+});
+
+describe("fallMs", () => {
+  it("speeds up steadily with many words, then holds at the top speed", () => {
+    expect(fallMs(0, 1000)).toBe(8000);
+    for (let i = 1; i < 300; i++) {
+      expect(fallMs(i, 1000)).toBeLessThanOrEqual(fallMs(i - 1, 1000));
+      expect(fallMs(i - 1, 1000) - fallMs(i, 1000)).toBeLessThan(500);
+    }
+    expect(fallMs(28, 1000)).toBeGreaterThan(2000);
+    expect(fallMs(29, 1000)).toBe(2000);
+    expect(fallMs(999, 1000)).toBe(2000);
+  });
+  it("gets to top speed sooner with few words", () => {
+    expect(fallMs(0, 18)).toBe(8000);
+    expect(fallMs(14, 18)).toBe(2000);
+    expect(fallMs(7, 8)).toBeGreaterThan(2500);
+  });
+});
+
+describe("a game", () => {
+  it("needs a few studied words", () => {
+    expect(startGame(vocab.slice(0, 7, vocab, {}, "english"))).toBeNull();
+  });
+  it("always has four different choices with one right, even with 8 words", () => {
+    for (const studied of [vocab.slice(0, 8), vocab.filter((v) => v.hsk_level <= 3)]) {
+      const rng = seeded(studied.length);
+      let game = startGame(studied, vocab, {}, "english", rng)!;
+      for (;;) {
+        const { word, right, choices } = game.drop;
+        expect(new Set(choices).size, word.simplified).toBe(4);
+        expect(choices).toContain(right);
+        if (game.queue.length === 0) break;
+        game = nextDrop(game, rng);
+      }
+    }
+  });
+  it("can ask for the Chinese word instead", () => {
+    const rng = seeded(5);
+    let game = startGame(vocab.slice(0, 60), vocab, {}, "chinese", rng)!;
+    for (;;) {
+      const { word, right, choices } = game.drop;
+      expect(right).toBe(word.simplified);
+      expect(choices).toContain(right);
+      expect(new Set(choices).size).toBe(4);
+      if (game.queue.length === 0) break;
+      game = nextDrop(game, rng);
+    }
+  });
+  it("is won by getting every word right; misses come back later", () => {
+    for (const [size, goal] of [[8, 8], [20, 20], [500, 500]]) {
+      for (let seed = 0; seed < 20; seed++) {
+        const play = (missAt: number[]) => {
+          const rng = seeded(seed);
+          let game = startGame(vocab.slice(0, size), vocab, {}, "english", rng)!;
+          for (;;) {
+            const missed = missAt.includes(game.answers.length);
+            game = answer(game, missed ? null : game.drop.right, 900);
+            if (isOver(game)) return game;
+            game = nextDrop(game, rng);
+            if (missed && game.queue.length > 0)
+              expect(game.drop.word).not.toBe(game.answers.at(-1)!.word);
+          }
+        };
+        expect(play([]).answers).toHaveLength(goal);
+        const won = play([0, goal]); // the last word missed too
+        expect(hasWon(won)).toBe(true);
+        expect(won.answers).toHaveLength(goal + 2);
+        const right = won.answers.filter((a) => a.picked === a.right).map((a) => a.word.id);
+        expect(new Set(right).size).toBe(goal);
+        const lost = play([0, 1, 2]);
+        expect(hasWon(lost)).toBe(false);
+        expect(lost.answers).toHaveLength(3);
+      }
+    }
+  });
+  it("gives a life back every 50 right, never above three", () => {
+    const start = startGame(vocab.slice(0, 20), vocab, {}, "english", seeded(1))!;
+    const right = (game: Game, n: number) => {
+      for (let i = 0; i < n; i++) game = answer(game, start.drop.right, 900);
+      return game;
+    };
+    expect(livesLeft(right(start, 50))).toBe(3);
+    let game = answer(answer(right(start, 10), null, 1500), null, 1500);
+    expect(livesLeft(right(game, 39))).toBe(1);
+    game = right(game, 40);
+    expect(livesLeft(game)).toBe(2);
+    expect(livesLeft(right(game, 150))).toBe(3);
+  });
+  it("loses a life for a wrong pick or a landed word only", () => {
+    const start = startGame(vocab.slice(0, 20), vocab, {}, "english", seeded(1))!;
+    let game = answer(start, start.drop.right, 900);
+    expect(livesLeft(game)).toBe(3);
+    game = answer(game, start.drop.choices.find((c) => c !== start.drop.right)!, 900);
+    expect(livesLeft(game)).toBe(2);
+    expect(livesLeft(answer(game, null, 8000))).toBe(1);
+  });
+});

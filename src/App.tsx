@@ -2,6 +2,9 @@ import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Layout } from "./ui/Layout.tsx";
 import { Review } from "./routes/Review.tsx";
 import { ReviewSession } from "./routes/ReviewSession.tsx";
+import { Games } from "./routes/Games.tsx";
+import { TimedGame } from "./routes/TimedGame.tsx";
+import { LookalikeSession } from "./routes/LookalikeSession.tsx";
 import { Library } from "./routes/Library.tsx";
 import { WordDetail } from "./routes/WordDetail.tsx";
 import { GrammarLibrary } from "./routes/GrammarLibrary.tsx";
@@ -49,6 +52,9 @@ export function App() {
               path="/review/lessons/summary/:lessonId"
               element={<LessonSummary />}
             />
+            <Route path="/review/games" element={<Games />} />
+            <Route path="/review/games/timed" element={<TimedGame />} />
+            <Route path="/review/games/lookalikes" element={<LookalikeSession />} />
             <Route path="/library" element={<Library />} />
             <Route path="/library/grammar" element={<GrammarLibrary />} />
             <Route path="/word/:id" element={<WordDetail />} />

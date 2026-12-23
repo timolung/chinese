@@ -26,9 +26,17 @@ import {
   incrementCountersForStory,
   uniqueWordsInStory,
 } from "../stories/useStorySeenCounter.ts";
-import { tokenClass, tokenStateFrom } from "../ui/tokenStyles.ts";
+import {
+  StoryLine,
+  StoryParagraph,
+  type DisplayToken,
+} from "../stories/StoryText.tsx";
+import { PlayerBar } from "../story-audio/PlayerBar.tsx";
+import { useFollowReading } from "../story-audio/useFollowReading.ts";
+import { useStoryPlayer } from "../story-audio/useStoryPlayer.ts";
+import { SpeakerIcon } from "../speech/SpeakButton.tsx";
 import { autoSpeak } from "../speech/autoSpeak.ts";
-import type { ProgressRow, Vocab } from "../data/types.ts";
+import type { Vocab } from "../data/types.ts";
 
 const storyModules = import.meta.glob<{ default: Story }>(
   "../../data/stories/*.json",
@@ -109,7 +117,6 @@ export function StoryReader() {
   // Raw text, segmented. Memoized so resolved tokens below have
   // stable identities across renders, which the pressedToken ===
   // check relies on.
-  type DisplayToken = CaptionToken & { kind: "word" | "punct" };
   function resolve(raw: RawToken): DisplayToken {
     if (raw.kind === "punct") {
       return { text: raw.text, vocab_id: null, kind: "punct" };
@@ -131,20 +138,30 @@ export function StoryReader() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [story, dict],
   );
+  const paragraphs = useMemo(() => (story ? rawParagraphs(story) : []), [story]);
   const paragraphTokens: DisplayToken[][] = useMemo(
-    () =>
-      story
-        ? rawParagraphs(story).map((p) => segment(p, dict).map(resolve))
-        : [],
+    () => paragraphs.map((p) => segment(p, dict).map(resolve)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [story, dict],
+    [paragraphs, dict],
   );
+
+  const player = useStoryPlayer(paragraphs);
+  const { reading, pause, playFrom } = player;
+  const { follow } = useFollowReading(reading, player.state.playing);
 
   const closePopup = useCallback(() => setPressedToken(null), []);
   const onTokenTap = useCallback((token: CaptionToken) => {
+    pause();
     setPressedToken((prev) => (prev === token ? null : token));
     autoSpeak("stories", token.text);
-  }, []);
+  }, [pause]);
+  const onPlayFrom = useCallback(
+    (paragraph: number) => {
+      follow();
+      playFrom(paragraph);
+    },
+    [follow, playFrom],
+  );
 
   if (notFound) return <Navigate to="/stories" replace />;
   const score = id ? scoreOf(id) : null;
@@ -173,15 +190,12 @@ export function StoryReader() {
 
       <header className="space-y-1">
         <h1 className="zh text-3xl font-medium">
-          {titleTokens.map((t, j) => (
-            <TokenSpan
-              key={j}
-              token={t}
-              progress={progress}
-              isActive={pressedToken === t}
-              onTap={() => onTokenTap(t)}
-            />
-          ))}
+          <StoryLine
+            tokens={titleTokens}
+            progress={progress}
+            pressed={pressedToken}
+            onTap={onTokenTap}
+          />
         </h1>
         {story.title_en ? (
           <p className="font-display text-sm italic text-text-muted">
@@ -200,21 +214,31 @@ export function StoryReader() {
               : ""}
           </p>
         ) : null}
+        {player.available && !player.state.open ? (
+          <button
+            type="button"
+            onClick={() => onPlayFrom(0)}
+            className="mt-2 inline-flex touch-manipulation items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 text-sm text-text transition-colors hover:border-accent-border hover:text-accent"
+          >
+            <SpeakerIcon /> Listen
+          </button>
+        ) : null}
       </header>
+
+      <PlayerBar player={player} onMove={follow} />
 
       <article className="space-y-4 rounded-lg border border-border bg-surface p-5 text-2xl leading-relaxed text-text">
         {paragraphTokens.map((tokens, i) => (
-          <p key={i} className="zh">
-            {tokens.map((t, j) => (
-              <TokenSpan
-                key={j}
-                token={t}
-                progress={progress}
-                isActive={pressedToken === t}
-                onTap={() => onTokenTap(t)}
-              />
-            ))}
-          </p>
+          <StoryParagraph
+            key={i}
+            index={i}
+            tokens={tokens}
+            progress={progress}
+            pressed={pressedToken}
+            onTap={onTokenTap}
+            reading={reading?.paragraph === i ? reading : null}
+            onPlayFrom={player.available ? onPlayFrom : undefined}
+          />
         ))}
       </article>
 
@@ -252,30 +276,5 @@ export function StoryReader() {
         </>
       ) : null}
     </div>
-  );
-}
-
-type TokenSpanProps = {
-  token: CaptionToken & { kind: "word" | "punct" };
-  progress: Record<string, ProgressRow>;
-  isActive: boolean;
-  onTap: () => void;
-};
-
-function TokenSpan({ token, progress, isActive, onTap }: TokenSpanProps) {
-  if (token.kind === "punct")
-    return <span className="text-text-dim">{token.text}</span>;
-  const state = tokenStateFrom(token, progress, isActive);
-  return (
-    <button
-      type="button"
-      onClick={(e) => {
-        e.stopPropagation();
-        onTap();
-      }}
-      className={`touch-manipulation ${tokenClass(state)}`}
-    >
-      {token.text}
-    </button>
   );
 }
