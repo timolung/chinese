@@ -39,6 +39,7 @@ export function scoreDistractor(target: Vocab, c: Vocab): number {
 }
 
 const TOP = 12;
+const KNOWN = 4; // a bit more than sharing a character
 
 export const FUNCTION_POS = new Set([
   "adv", "conj", "prep", "part", "pron", "m", "num", "det",
@@ -46,6 +47,23 @@ export const FUNCTION_POS = new Set([
 
 function substitutable(target: Vocab, c: Vocab): boolean {
   return !!target.pos && c.pos === target.pos && FUNCTION_POS.has(target.pos);
+}
+
+type Limits = { target: Vocab; exclude: Set<string>; avoidGloss: Set<string> };
+
+function allowed(c: Vocab, { target, exclude, avoidGloss }: Limits): boolean {
+  return (
+    c.simplified !== target.simplified &&
+    !exclude.has(c.simplified) &&
+    !substitutable(target, c) &&
+    !overlaps(glossWords(c), avoidGloss)
+  );
+}
+
+// Distractors from a given set of words (a lesson's), however unlike the
+// target they are. May find fewer than k.
+export function pickPeers(args: Limits & { peers: Vocab[]; k: number; rng: Rng }): Vocab[] {
+  return sample(args.peers.filter((c) => allowed(c, args)), args.k, args.rng);
 }
 
 export function pickDistractors(args: {
@@ -57,17 +75,14 @@ export function pickDistractors(args: {
   // Gloss words that must not overlap (target + other sentence words).
   avoidGloss: Set<string>;
   rng: Rng;
+  // Words the learner has met. Favoured, or the answer is just the only
+  // familiar word.
+  known?: (v: Vocab) => boolean;
 }): Vocab[] {
-  const { target, vocab, k, exclude, avoidGloss, rng } = args;
-  const pool = vocab.filter(
-    (c) =>
-      c.simplified !== target.simplified &&
-      !exclude.has(c.simplified) &&
-      !substitutable(target, c) &&
-      !overlaps(glossWords(c), avoidGloss),
-  );
+  const { target, vocab, k, exclude, avoidGloss, rng, known } = args;
+  const pool = vocab.filter((c) => allowed(c, { target, exclude, avoidGloss }));
   const scored = pool
-    .map((c) => ({ c, s: scoreDistractor(target, c) }))
+    .map((c) => ({ c, s: scoreDistractor(target, c) + (known?.(c) ? KNOWN : 0) }))
     .filter((x) => x.s > 0)
     .sort((a, b) => b.s - a.s);
   // Keep all ties at the TOP cut so choice isn't biased by vocab order.

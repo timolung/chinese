@@ -10,7 +10,8 @@ import { matchesQuery, scoreQuery } from "../library/search.ts";
 import { SearchInput } from "../library/SearchInput.tsx";
 import { LibraryTabs } from "../ui/LibraryTabs.tsx";
 import { autoSpeak } from "../speech/autoSpeak.ts";
-import { markLearned, resetToNew, toggleStarred } from "../review/sm2.ts";
+import { toggleStarred } from "../review/sm2.ts";
+import { toggleKnown } from "../review/toggleKnown.ts";
 import { Chip } from "../ui/Chip.tsx";
 import sectionsJson from "../../data/sections.json";
 import type { ProgressRow } from "../data/types.ts";
@@ -401,11 +402,7 @@ function RowActions({
       <button
         aria-label={isLearned ? "Mark not known" : "Mark known"}
         aria-pressed={isLearned}
-        onClick={() =>
-          updateProgress(id, (prev) =>
-            isLearned ? resetToNew(prev, id) : markLearned(prev, id),
-          )
-        }
+        onClick={() => toggleKnown(id)}
         className={
           "rounded-sm px-2 py-1 text-lg transition-colors " +
           (isLearned ? "text-accent" : "text-text-dim")

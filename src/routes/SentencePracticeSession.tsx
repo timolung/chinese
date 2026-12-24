@@ -5,13 +5,11 @@ import { flushProgressNow } from "../data/useProgress.ts";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useSentenceSize } from "../review/sizeSetting.ts";
 import { WordPopup, type WordPopupToken } from "../word-card/WordPopup.tsx";
-import { requeueItem } from "../sentence-practice/buildItems.ts";
+import { requeueItems } from "../sentence-practice/buildItems.ts";
 import { buildDeck } from "../sentence-practice/deck.ts";
 import { ExerciseShell } from "../sentence-practice/ExerciseShell.tsx";
-import { FillIn } from "../sentence-practice/FillIn.tsx";
+import { EXERCISE, showsOwnAnswer } from "../sentence-practice/exercises.ts";
 import { Recap } from "../sentence-practice/Recap.tsx";
-import { Translate } from "../sentence-practice/Translate.tsx";
-import { WordOrder } from "../sentence-practice/WordOrder.tsx";
 import {
   isAnswered,
   isDone,
@@ -20,9 +18,8 @@ import {
 import { useBuildCtx } from "../sentence-practice/useBuildCtx.ts";
 import { recordActivity } from "../data/activity.ts";
 import type { Grade } from "../sentence-practice/types.ts";
+import { useLeaveGuard } from "../ui/leaveGuard.ts";
 import { unknownCount } from "../sentences/rank.ts";
-
-const EXERCISE = { fill: FillIn, order: WordOrder, translate: Translate };
 
 export function SentencePracticeSession() {
   const navigate = useNavigate();
@@ -31,6 +28,10 @@ export function SentencePracticeSession() {
   const { size } = useSentenceSize();
   const [popup, setPopup] = useState<WordPopupToken | null>(null);
   const done = isDone(session);
+  useLeaveGuard(
+    session.results.length > 0 && !done ? "This round will end, and its results aren't kept." : null,
+    { closing: true },
+  );
   // Push any miss-driven flashcard updates as soon as the round ends.
   useEffect(() => {
     if (done) void flushProgressNow();
@@ -113,8 +114,11 @@ export function SentencePracticeSession() {
       grade,
       picked,
       grade === "wrong"
-        ? requeueItem(ctx!, item, session.deck?.type === "mix")
-        : null,
+        ? requeueItems(ctx!, item, {
+            allowTypeSwitch: session.deck?.type === "mix",
+            last: session.index === session.items.length - 1,
+          })
+        : [],
     );
   }
 
@@ -129,12 +133,11 @@ export function SentencePracticeSession() {
       result={result}
       onNext={session.next}
       onExit={() => {
-        if (session.results.length === 0 || confirm("End this round?"))
-          backToSetup();
+        void flushProgressNow();
+        navigate("/review/sentences");
       }}
       onWordTap={onWordTap}
-      // Translate shows (and plays) its own reference tile.
-      showReveal={item.type !== "translate"}
+      showReveal={!showsOwnAnswer(item.type)}
     >
       <Exercise
         key={session.index}

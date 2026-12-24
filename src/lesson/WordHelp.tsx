@@ -1,4 +1,5 @@
-// Words a translation needs that the learner hasn't met yet.
+// Words a sentence needs that the learner hasn't met yet, shown when
+// translating or reading it.
 
 export type HelpWord = { word: string; pinyin: string; gloss: string };
 

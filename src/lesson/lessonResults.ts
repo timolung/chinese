@@ -27,7 +27,7 @@ function awardOf({ words }: Run): Award | null {
 
 export function resultsOf(run: Run): LessonResults {
   return {
-    exercises: run.turn,
+    exercises: run.turn + (run.reviews?.length ?? 0),
     words: run.words.map((w) => ({
       id: w.id,
       misses: w.misses,

@@ -10,6 +10,7 @@ const TITLE = {
   fill: "Fill in the blank",
   order: "Put the words in order",
   translate: "Translate into Chinese",
+  read: "Translate into English",
 };
 
 export function ExerciseShell({

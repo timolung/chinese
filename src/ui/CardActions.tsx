@@ -3,7 +3,8 @@
 
 import { useRef } from "react";
 import { updateProgress, useProgress } from "../data/useProgress.ts";
-import { markLearned, resetToNew, toggleStarred } from "../review/sm2.ts";
+import { toggleStarred } from "../review/sm2.ts";
+import { toggleKnown } from "../review/toggleKnown.ts";
 
 // Suppress a second rapid click on the same button. iOS Safari
 // occasionally fires two clicks for one tap-and-slide gesture, which
@@ -47,9 +48,7 @@ export function CardActions({ id }: { id: string }) {
           const now = Date.now();
           if (now - lastTapAt.current.known < DEBOUNCE_MS) return;
           lastTapAt.current.known = now;
-          updateProgress(id, (prev) =>
-            isLearned ? resetToNew(prev, id) : markLearned(prev, id),
-          );
+          toggleKnown(id);
         }}
         aria-label={isLearned ? "Mark not known" : "Mark known"}
         aria-pressed={isLearned}

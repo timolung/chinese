@@ -1,9 +1,10 @@
-// Runs the current lesson: exercises, then its story, then the recap.
+// Runs the current lesson: exercises in two parts, then its story, then the
+// recap.
 // Connects src/lesson (what comes next) to sentence practice (the
 // exercises). Each result is saved as soon as it is graded, so closing the
 // app never loses one; the graded exercise stays up until Next.
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { recordActivity } from "../data/activity.ts";
 import {
@@ -12,11 +13,13 @@ import {
   updateProgress,
 } from "../data/useProgress.ts";
 import {
+  exercisesDone,
   grade,
   nextWord,
   skipStage,
   skipTranslate,
   STAGES,
+  startNextPart,
   type Available,
   type Outcome,
   type Run,
@@ -25,13 +28,20 @@ import { finishLesson } from "../lesson/finishLesson.ts";
 import { FlashStep } from "../lesson/FlashStep.tsx";
 import { LessonHeader } from "../lesson/LessonHeader.tsx";
 import { LessonRecap } from "../lesson/LessonRecap.tsx";
+import { addReview, reviewDue } from "../lesson/mixedReview.ts";
+import { PartDone } from "../lesson/PartDone.tsx";
 import { useLessonRuns } from "../lesson/runStore.ts";
-import { OUTCOME, scheduleRating } from "../lesson/schedule.ts";
-import { StoryStep } from "../lesson/StoryStep.tsx";
-import { applyRating, type Rating } from "../review/sm2.ts";
+import { OUTCOME, reviewTomorrow, scheduleRating } from "../lesson/schedule.ts";
+import { applyRating, dueByTomorrow, type Rating } from "../review/sm2.ts";
+import { waitsFor } from "../review/waits.ts";
 import { useBuildCtx } from "../sentence-practice/useBuildCtx.ts";
+import type { Item } from "../sentence-practice/types.ts";
+import { LEAVE, useLeaveGuard } from "../ui/leaveGuard.ts";
 import { stopSentence } from "../sentences/playSentence.ts";
-import { LessonSentenceStep, lessonItem } from "./LessonSentenceStep.tsx";
+import { hasOtherFill, isChineseFirst, stageItem } from "./lessonItem.ts";
+import { lessonReviewItem } from "./lessonReviewItem.ts";
+import { LessonSentenceStep } from "./LessonSentenceStep.tsx";
+import { LessonStoryStep } from "./LessonStoryStep.tsx";
 
 export function LessonSession() {
   const navigate = useNavigate();
@@ -39,6 +49,15 @@ export function LessonSession() {
   const ctx = useBuildCtx();
   // The run as it was before the answer on screen, which is already saved.
   const [answered, setAnswered] = useState<Run | null>(null);
+  // Picked once per turn, so a sync doesn't swap the exercise on screen.
+  const picked = useRef<{ key: string; item: Item | null }>(null);
+
+  const going = !finished && activeId ? runs[activeId]?.run : undefined;
+  useLeaveGuard(
+    going && going.turn > 0 && nextWord(going)
+      ? "Your lesson is saved. You can carry on with it later from Lessons."
+      : null,
+  );
 
   if (!finished && !(activeId && runs[activeId]))
     return <Navigate to="/review/lessons" replace />;
@@ -57,22 +76,27 @@ export function LessonSession() {
   const run = answered ?? runs[lessonId].run;
   const word = nextWord(run);
   const available: Available = (wordId, stage) =>
-    stage === "flash" || lessonItem(ctx, wordId, stage, []) !== null;
+    stage === "flash" || stageItem(ctx, { id: wordId, used: [] }, stage, true) !== null;
 
   function commit(outcome: Outcome, from: { rating?: Rating; sentenceId?: string }) {
     // Ignore a second tap on an exercise that is already saved.
-    if (!word || useLessonRuns.getState().runs[lessonId]?.run !== run) return;
+    if (!ctx || !word || useLessonRuns.getState().runs[lessonId]?.run !== run) return;
     // Not word.id: an older lesson can hold the id of a repeated word.
-    const id = ctx?.vocabById.get(word.id)?.id ?? word.id;
+    const id = ctx.vocabById.get(word.id)?.id ?? word.id;
     const write = scheduleRating(word, getProgress(id), outcome, from.rating);
     if (write) updateProgress(id, (prev) => applyRating(prev, id, write));
     recordActivity(from.rating ? "card" : "sentence");
+    const { sentenceId } = from;
+    const another = !!word.isNew && !!sentenceId && hasOtherFill(ctx, word.id, sentenceId);
     const next = grade(
       run,
-      { outcome, sentenceId: from.sentenceId, lapsed: write === "again" },
+      { outcome, sentenceId, lapsed: write === "again", another },
       available,
     );
     save(lessonId, { run: next });
+    const row = getProgress(id);
+    if (row && next.words.some((w) => w.id === word.id && reviewTomorrow(w, outcome)))
+      updateProgress(id, (prev) => dueByTomorrow(prev ?? row));
     if (!nextWord(next)) void flushProgressNow();
   }
 
@@ -82,17 +106,34 @@ export function LessonSession() {
       onExit={() => {
         stopSentence();
         void flushProgressNow();
-        navigate("/review/lessons");
+        navigate("/review/lessons", { state: LEAVE });
       }}
     />
   );
+
+  if (!word && !exercisesDone(run)) {
+    const nextPart = () => save(lessonId, { run: startNextPart(run) });
+    return (
+      <PartDone
+        run={run}
+        vocabById={ctx.vocabById}
+        onNext={nextPart}
+        onStop={() => {
+          nextPart(); // so carrying on later goes straight to it
+          void flushProgressNow();
+          navigate("/review/lessons", { state: LEAVE });
+        }}
+      />
+    );
+  }
 
   if (!word)
     return (
       <>
         {header}
-        <StoryStep
+        <LessonStoryStep
           words={run.words.flatMap((w) => ctx.vocabById.get(w.id) ?? [])}
+          openedId={runs[lessonId].storyId}
           onRead={(storyId) => {
             save(lessonId, { storyId });
             navigate(`/stories/${storyId}`);
@@ -101,6 +142,38 @@ export function LessonSession() {
         />
       </>
     );
+
+  const peers = run.words.flatMap((w) => ctx.vocabById.get(w.id) ?? []);
+  if (reviewDue(run)) {
+    const key = `${lessonId}:${run.turn}:review`;
+    if (picked.current?.key !== key)
+      picked.current = { key, item: lessonReviewItem(ctx, run, peers) };
+    const { item } = picked.current;
+    // Nothing known yet to review: carry on with the lesson.
+    if (item) {
+      const done = () => {
+        if (useLessonRuns.getState().runs[lessonId]?.run !== run) return;
+        save(lessonId, { run: addReview(run, item.wordId) });
+      };
+      return (
+        <LessonSentenceStep
+          key={key}
+          ctx={ctx}
+          build={() => item}
+          turn={run.turn}
+          header={header}
+          onAnswer={() => {
+            setAnswered(run);
+            recordActivity("sentence");
+            done();
+          }}
+          onNext={() => setAnswered(null)}
+          onSkip={done}
+          onUnavailable={done}
+        />
+      );
+    }
+  }
 
   const stage = STAGES[word.stage];
   const key = `${lessonId}:${run.turn}:${word.id}:${stage}`;
@@ -112,6 +185,9 @@ export function LessonSession() {
         <FlashStep
           key={key}
           card={card}
+          waits={waitsFor(getProgress(card.id), card.id, (r) =>
+            scheduleRating(word, getProgress(card.id), OUTCOME[r], r),
+          )}
           onRate={(rating) => commit(OUTCOME[rating], { rating })}
         />
       </div>
@@ -120,9 +196,9 @@ export function LessonSession() {
     <LessonSentenceStep
       key={key}
       ctx={ctx}
-      wordId={word.id}
-      stage={stage}
-      used={word.used}
+      build={() =>
+        stage === "flash" ? null : stageItem(ctx, word, stage, isChineseFirst(run), peers)
+      }
       turn={run.turn}
       header={header}
       onAnswer={(outcome, from) => {

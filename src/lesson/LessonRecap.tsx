@@ -28,7 +28,7 @@ export function LessonRecap({
           <AwardBadge award={results.award} />
         </div>
         <p className="mt-2 text-sm text-text-muted">
-          {run.turn} exercises. Redo it or see this summary again in Lessons.
+          {results.exercises} exercises. Redo it or see this summary again in Lessons.
         </p>
       </div>
       <div className="flex gap-2">

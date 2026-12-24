@@ -70,8 +70,8 @@ export function Video() {
           Saved
         </h1>
         <p className="mt-1 text-sm text-text-muted">
-          {entries.length} video{entries.length === 1 ? "" : "s"}. Press and
-          hold a word for pinyin + meaning.
+          {entries.length} video{entries.length === 1 ? "" : "s"}. Tap a
+          word for pinyin + meaning.
         </p>
       </div>
       {bySection.map(([section, list]) => (

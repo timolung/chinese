@@ -283,17 +283,46 @@ share through `src/data/*`, `src/ui/*` and the other shared folders.
 Existing exceptions: `lesson` uses `review` (scheduling) and `stories`,
 and several folders use helpers from `review`.
 
+### Leaving a page by accident
+
+`ui/leaveGuard.ts` asks "Are you sure?" before the logo, menu, profile or
+browser back leaves a flashcard session, sentence round, lesson or story
+that is under way. A page opts in with `useLeaveGuard(message)`; buttons
+meant to leave navigate with the state `LEAVE`. Pages with nothing to lose
+don't use it.
+
 ### Feature notes
 
-- **Flashcards** (`review`): SM-2 (`sm2.ts`). Only flashcards move a
-  word's schedule; sentence exercises and games don't.
+- **Flashcards** (`review`): SM-2 (`sm2.ts`). Only flashcards rate a
+  word; sentence exercises and games don't. An early right answer barely
+  moves the schedule. After an "Again", the rest of that session only
+  counts reviews (`missedThisSession`), so the word stays due tomorrow.
+  Practice modes leave the schedule alone, except on "Again" and for words
+  never studied before (`practice.ts`).
 - **Lessons** (`lesson`): five words, each climbing flashcard → fill-in
-  → build the sentence → translate. `engine.ts` is a pure reducer. An
+  → build the sentence → translate, in three parts: up to fill-in, the
+  rest, then a story. One row and one run hold the whole lesson, and only
+  that counts as completed or gets an award; a part is just `run.part`, with
+  a stop after it (`PartDone.tsx`). Every other last step translates into
+  English instead of Chinese, and every other fill-in hides its English
+  (`stageItem`). `engine.ts` is a pure reducer. An
   unfinished lesson is saved in its row's `data`, so another device can
-  carry on. The closing story (`pickStory.ts`) depends only
-  on the words, so a lesson always gets the same one.
+  carry on. Fill-in choices include one or two other lesson words, and
+  sentences on words from outside the lesson are mixed in
+  (`mixedReview.ts`), only as fill-ins in part 1; those never affect the award or schedule. A word that
+  misses two sentences or is set aside is due tomorrow (`schedule.ts`). A missed
+  sentence comes back once, then others are used. A missed translation takes
+  two right, that sentence and another, instead of going back a stage. A word
+  rated Again on its first flashcard gets two fill-ins, if it has two
+  sentences. Redoing a lesson
+  prefers sentences it hasn't had (`lessonItem.ts`). The closing story (`pickStory.ts`) has
+  the most of the lesson's words among those at least 90% readable by
+  `coverage`, so it can change as you learn more. With none that readable,
+  the lesson finishes without one.
 - **Sentence practice** (`sentence-practice`): fill-in, word order,
-  translate. `useSpreadHints.ts` adds space only where hints would
+  translate. A miss brings the sentence back at the end, then a different
+  one. Words that need it most come up more (`review/need.ts`).
+  `useSpreadHints.ts` adds space only where hints would
   overlap.
 - **Games**: `games` holds what they share (word filter, answer
   language, sound, short meanings). `timed` and `lookalikes` are the

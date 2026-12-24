@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Vocab } from "../data/types.ts";
-import { pickStory, type StoryMeta } from "./pickStory.ts";
+import { pickStory, readableStories, type StoryMeta } from "./pickStory.ts";
 
 const W = (id: string, hsk_level: Vocab["hsk_level"] = 2, section = "food"): Vocab => ({
   id,
@@ -66,5 +66,20 @@ describe("pickStory", () => {
     const stories = [St("s1"), St("s2"), St("s3")];
     const counts = { s1: { a: 1 }, s2: { b: 1 }, s3: { c: 1 } };
     expect(pick([...stories].reverse(), counts)).toEqual(pick(stories, counts));
+  });
+});
+
+describe("readableStories", () => {
+  const stories = [St("hard"), St("edge"), St("easy")];
+  const at = (pct: Record<string, number>) =>
+    readableStories(stories, (id) => pct[id] ?? 0).map((s) => s.id);
+
+  it("keeps only stories at least 90% readable, whatever words they have", () => {
+    expect(at({ hard: 89, edge: 90, easy: 100 })).toEqual(["edge", "easy"]);
+  });
+
+  it("keeps none when none is, so there is no story to pick", () => {
+    expect(at({ hard: 20, edge: 89, easy: 60 })).toEqual([]);
+    expect(pick([], {})).toBeNull();
   });
 });

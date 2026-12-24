@@ -1,11 +1,17 @@
 import { describe, expect, it } from "vitest";
 import type { ProgressRow } from "../data/types.ts";
 import { applyRating, markLearned, type Rating } from "../review/sm2.ts";
-import { grade, nextWord, startRun, type Outcome } from "./engine.ts";
-import { OUTCOME, scheduleRating } from "./schedule.ts";
+import { exercisesDone, grade, MAX_EXERCISES, nextWord, startNextPart, startRun, type Outcome, type Run } from "./engine.ts";
+import { OUTCOME, reviewTomorrow, scheduleRating } from "./schedule.ts";
 
 const now = new Date("2026-12-23T12:00:00Z");
 const lastWeek = new Date("2026-12-16T12:00:00Z");
+
+// Grade, going straight on when a part ends.
+function step(...args: Parameters<typeof grade>): Run {
+  const r = grade(...args);
+  return nextWord(r) || exercisesDone(r) ? r : startNextPart(r);
+}
 
 // Play a one-word run and return the word's final progress row.
 function play(
@@ -14,15 +20,15 @@ function play(
   later: (Outcome | Rating)[],
 ) {
   let run = startRun(["w"]);
-  const step = (outcome: Outcome, rating?: Rating) => {
+  const answer = (outcome: Outcome, rating?: Rating) => {
     const write = scheduleRating(nextWord(run)!, row, outcome, rating, now);
     if (write) row = applyRating(row, "w", write, now);
-    run = grade(run, { outcome, lapsed: write === "again" }, () => true);
+    run = step(run, { outcome, lapsed: write === "again" }, () => true);
   };
-  step(OUTCOME[first], first);
+  answer(OUTCOME[first], first);
   // A rating is a flashcard; an outcome is a sentence exercise.
   for (const o of later)
-    o in OUTCOME ? step(OUTCOME[o as Rating], o as Rating) : step(o as Outcome);
+    o in OUTCOME ? answer(OUTCOME[o as Rating], o as Rating) : answer(o as Outcome);
   return row;
 }
 
@@ -34,7 +40,7 @@ describe("lesson results and the flashcard schedule", () => {
       );
   });
 
-  it("ignores missed sentences", () => {
+  it("never rates a word by its sentences", () => {
     const good = applyRating(null, "w", "good", now);
     expect(play(null, "good", ["miss", "good", "miss"])).toEqual(good);
     const learned = markLearned(null, "w", now);
@@ -52,6 +58,13 @@ describe("lesson results and the flashcard schedule", () => {
     expect(play(null, "again", ["again", "good"])).toEqual(
       applyRating(null, "w", "again", now),
     );
+  });
+
+  it("counts a flashcard missed in a later part, on another day", () => {
+    const word = { shown: 4, lapsed: true };
+    const missed = applyRating(null, "w", "again", lastWeek);
+    expect(scheduleRating(word, missed, "miss", "again", now)).toBe("again");
+    expect(scheduleRating(word, missed, "miss", "again", lastWeek)).toBeNull();
   });
 
   it("counts the first flashcard of a studied word as a real review", () => {
@@ -72,5 +85,37 @@ describe("lesson results and the flashcard schedule", () => {
   it("sends a learned word back to review when missed on a redo", () => {
     const learned = markLearned(null, "w", now);
     expect(play(learned, "again", ["correct"])?.status).toBe("learning");
+  });
+});
+
+describe("words to review tomorrow", () => {
+  // Whether each answer of a one-word lesson brings the word back.
+  function brought(outcomes: Outcome[]): boolean[] {
+    let run = startRun(["w"]);
+    return outcomes.map((outcome) => {
+      run = step(run, { outcome }, () => true);
+      return reviewTomorrow(run.words[0], outcome);
+    });
+  }
+
+  it("are those that miss two sentences, not one", () => {
+    expect(brought(["correct", "miss", "correct"])).toEqual([false, false, false]);
+    expect(brought(["correct", "miss", "correct", "correct", "miss"]).at(-1)).toBe(true);
+  });
+
+  it("don't include ones that only missed translations", () => {
+    const c = "correct";
+    expect(brought([c, c, c, "miss", c, c, "miss"])).not.toContain(true);
+  });
+
+  it("include any that are set aside", () => {
+    const partial = Array<Outcome>(MAX_EXERCISES).fill("partial");
+    let run = startRun(["w"]);
+    for (const outcome of ["miss", ...partial] as Outcome[]) {
+      if (!nextWord(run)) break;
+      run = step(run, { outcome: run.turn % 3 === 1 ? "miss" : outcome }, () => true);
+    }
+    expect(run.words[0].state).toBe("aside");
+    expect(reviewTomorrow(run.words[0], "partial")).toBe(true);
   });
 });

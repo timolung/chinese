@@ -1,14 +1,20 @@
 // Minimal SM-2 variant: ease, interval (days), reps.
 // Ratings: again | hard | good | easy
 //   again  → reps=0, interval=1,  ease -= 0.20 (floor 1.3)
-//   hard   → reps++, interval *= 1.2, ease -= 0.15 (floor 1.3)
+//   hard   → interval *= 1.2, ease -= 0.15 (floor 1.3)
 //   good   → reps++, interval *= ease
 //   easy   → reps++, interval *= ease * 1.3, ease += 0.15
+// Hard always waits longer than last time, Good longer than Hard, and Easy
+// longer than Good.
 //
-// A card is "learned" once it has reached GRAD_REPS consecutive correct
-// reviews. "Again" drops it back to "learning".
+// A right answer before the card is due shows less: the wait grows only from
+// the days that had passed, never shrinks, and ease and reps stay.
+//
+// A card is "learned" once it has reached GRAD_REPS Good or Easy reviews
+// without an "Again", which drops it back to "learning".
 
 import type { ProgressRow, ReviewStatus } from "../data/types.ts";
+import { endOfLocalDay } from "./time.ts";
 
 export type Rating = "again" | "hard" | "good" | "easy";
 
@@ -16,6 +22,8 @@ export const DEFAULT_EASE = 2.5;
 const EASE_MIN = 1.3;
 export const GRAD_REPS = 3; // reps to graduate from "learning" to "learned"
 const INITIAL_INTERVAL_FIRST_PASS = 1;
+const EASY_BONUS = 1.3;
+const DAY_MS = 86400000;
 
 export function createInitial(id: string): ProgressRow {
   return {
@@ -34,7 +42,7 @@ export function createInitial(id: string): ProgressRow {
 
 function nextDue(nowIso: string, intervalDays: number): string {
   const now = new Date(nowIso).getTime();
-  const next = new Date(now + intervalDays * 86400000);
+  const next = new Date(now + intervalDays * DAY_MS);
   return next.toISOString();
 }
 
@@ -53,6 +61,24 @@ function nextStatus(
   return prevStatus;
 }
 
+// Days left before the card is due. 0 from the start of the day it is due,
+// when "Due today" already offers it.
+function daysEarly(row: ProgressRow, now: Date): number {
+  const due = new Date(row.due);
+  return isUnseen(row) || !(due > endOfLocalDay(now))
+    ? 0
+    : (due.getTime() - now.getTime()) / DAY_MS;
+}
+
+// The wait each right answer gives a card that is due, or new.
+function nextIntervals(last: number, ease: number, easyEase: number) {
+  const from = last || 1;
+  const hard = last ? Math.max(last + 1, Math.round(last * 1.2)) : INITIAL_INTERVAL_FIRST_PASS;
+  const good = Math.max(hard + 1, Math.round(from * ease));
+  const easy = Math.max(good + 1, Math.round(from * easyEase * EASY_BONUS));
+  return { hard, good, easy };
+}
+
 export function applyRating(
   prev: ProgressRow | null,
   id: string,
@@ -66,40 +92,25 @@ export function applyRating(
   const prevEase = base.ease || DEFAULT_EASE;
   const prevInterval = base.interval_days || 0;
 
-  let reps: number;
-  let ease: number;
+  const early = daysEarly(base, now);
+
+  let reps = prevReps;
+  let ease = prevEase;
   let interval: number;
 
-  switch (rating) {
-    case "again":
-      reps = 0;
-      ease = clampEase(prevEase - 0.2);
-      interval = INITIAL_INTERVAL_FIRST_PASS;
-      break;
-    case "hard":
-      reps = prevReps + 1;
-      ease = clampEase(prevEase - 0.15);
-      interval = Math.max(
-        INITIAL_INTERVAL_FIRST_PASS,
-        Math.round((prevInterval || 1) * 1.2),
-      );
-      break;
-    case "good":
-      reps = prevReps + 1;
-      ease = prevEase;
-      interval = Math.max(
-        INITIAL_INTERVAL_FIRST_PASS,
-        Math.round((prevInterval || 1) * ease),
-      );
-      break;
-    case "easy":
-      reps = prevReps + 1;
-      ease = clampEase(prevEase + 0.15);
-      interval = Math.max(
-        2,
-        Math.round((prevInterval || 1) * ease * 1.3),
-      );
-      break;
+  if (rating === "again") {
+    reps = 0;
+    ease = clampEase(prevEase - 0.2);
+    interval = INITIAL_INTERVAL_FIRST_PASS;
+  } else if (early > 0) {
+    const passed = Math.max(0, prevInterval - early);
+    const growth = { hard: 1, good: ease, easy: ease * EASY_BONUS }[rating];
+    interval = Math.max(prevInterval, Math.round(passed * growth));
+  } else {
+    interval = nextIntervals(prevInterval, prevEase, prevEase + 0.15)[rating];
+    if (rating === "hard") ease = clampEase(prevEase - 0.15);
+    else reps = prevReps + 1;
+    if (rating === "easy") ease = prevEase + 0.15;
   }
 
   return {
@@ -134,15 +145,26 @@ export function isUnseen(row: ProgressRow | null | undefined): boolean {
   return row.status === "new";
 }
 
+// Bring the next review forward to tomorrow and grow the wait again from
+// there. Never puts it off; ease, status and counts stay.
+export function dueByTomorrow(prev: ProgressRow, now: Date = new Date()): ProgressRow {
+  const tomorrow = nextDue(now.toISOString(), 1);
+  if (isUnseen(prev) || new Date(prev.due) <= new Date(tomorrow)) return prev;
+  return { ...prev, interval_days: 1, due: tomorrow };
+}
+
 // Quick-mark a word as "I already know this" — sets status to learned
-// with a comfortable future due date so it doesn't ambush new sessions.
-// Preserves starred.
+// with a due date 30 to 60 days out, so it doesn't ambush new sessions. The
+// day depends on the word: marking many at once doesn't make them all due
+// together. Preserves starred.
 export function markLearned(
   prev: ProgressRow | null,
   id: string,
   now: Date = new Date(),
 ): ProgressRow {
-  const intervalDays = 30;
+  let h = 0;
+  for (const c of id) h = (h * 33 + c.charCodeAt(0)) >>> 0;
+  const intervalDays = 30 + (h % 31);
   const due = new Date(now.getTime() + intervalDays * 86400000).toISOString();
   return {
     ...(prev ?? createInitial(id)),

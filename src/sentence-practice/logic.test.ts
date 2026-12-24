@@ -1,13 +1,15 @@
 import { describe, expect, it } from "vitest";
 import type { ProgressRow, Vocab } from "../data/types.ts";
 import type { Sentence } from "../sentences/types.ts";
-import { buildItems, requeueItem, type BuildCtx } from "./buildItems.ts";
+import { buildItems, requeueItems, type BuildCtx } from "./buildItems.ts";
 import { decoyCount, pickDecoys } from "./decoys.ts";
 import { pickDistractors, glossWords } from "./distractors.ts";
 import {
   isCorrectOrder,
+  isExactEnglish,
   isExactTranslation,
   matchedTokens,
+  matchEnglish,
 } from "./grading.ts";
 import { pickSentence } from "./pickSentence.ts";
 import { seeded } from "./rng.ts";
@@ -236,13 +238,18 @@ describe("buildItems", () => {
     expect(item.tiles!.some((t) => t.decoy)).toBe(true);
   });
 
-  it("requeue uses a different sentence, only once", () => {
+  it("a first miss brings the sentence back, then a different one", () => {
     const c = ctx(allLearned);
     const [item] = buildItems(c, [byHead.get("认识")!.id], "fill", 1);
-    const again = requeueItem(c, item)!;
-    expect(again.sentenceId).not.toBe(item.sentenceId);
-    expect(again.attempt).toBe(2);
-    expect(requeueItem(c, again)).toBeNull();
+    const [same, other] = requeueItems(c, item);
+    expect(same.sentenceId).toBe(item.sentenceId);
+    expect(other.sentenceId).not.toBe(item.sentenceId);
+    for (const again of [same, other]) {
+      expect(again.attempt).toBe(2);
+      expect(requeueItems(c, again)).toEqual([]);
+    }
+    // Not straight after itself.
+    expect(requeueItems(c, item, { last: true })[0].sentenceId).not.toBe(item.sentenceId);
   });
 });
 
@@ -282,5 +289,35 @@ describe("blanks", () => {
     expect(gradeBlanks(["很", "认识"], ["很", "认识"], "认识")).toBe("correct");
     expect(gradeBlanks(["很", "认识"], ["都", "认识"], "认识")).toBe("close");
     expect(gradeBlanks(["很", "认识"], ["很", "知道"], "认识")).toBe("wrong");
+  });
+});
+
+describe("grading English", () => {
+  it("takes the same words, whatever the punctuation, case, contractions or articles", () => {
+    for (const [answer, reference] of [
+      ["he did not come", "He didn't come."],
+      ["It’s raining, what should we do", "It's raining—what should we do?"],
+      ["I can not go", "I can't go."],
+      ["let us go", "Let's go!"],
+      ["i am teacher", "I'm a teacher."],
+      ["this book costs 5.4 yuan", "This book costs 5.4 yuan."],
+      ["10000 people", "10,000 people."],
+      ["Grandma's part time job", "Grandma's part-time job."],
+    ])
+      expect(isExactEnglish(answer, reference), answer).toBe(true);
+  });
+
+  it("leaves anything else to the learner", () => {
+    expect(isExactEnglish("He came", "He didn't come.")).toBe(false);
+    expect(isExactEnglish("Dog bites man", "Man bites dog.")).toBe(false);
+    expect(isExactEnglish("It costs 54 yuan", "It costs 5.4 yuan.")).toBe(false);
+    expect(isExactEnglish("...", "The.")).toBe(false);
+  });
+
+  it("marks the reference words in the answer", () => {
+    const ref = "He doesn't work part-time.";
+    const got = matchEnglish("he does not have a part job", ref);
+    expect(got.map((w) => w.text).join("")).toBe(ref);
+    expect(got.filter((w) => w.hit).map((w) => w.text)).toEqual(["He", "doesn't", "part"]);
   });
 });

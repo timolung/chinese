@@ -6,6 +6,7 @@ import type { ReviewStatus, Vocab } from "../data/types.ts";
 import { useProgress } from "../data/useProgress.ts";
 import { vocabById } from "../data/useVocab.ts";
 import { AwardBadge } from "./AwardBadge.tsx";
+import { partNumber, PARTS } from "./engine.ts";
 import type { Lesson } from "./lessonRows.ts";
 import { LessonWordPopup } from "./LessonWordPopup.tsx";
 import { useLessons } from "./lessons.ts";
@@ -103,6 +104,7 @@ function LessonRow({
           Created {day(lesson.created)}
           {lesson.completed ? ` · Completed ${day(lesson.completed)}` : ""}
           {lesson.results ? ` · ${missLabel(total)}` : ""}
+          {going ? ` · Part ${partNumber(runs[lesson.id].run)} of ${PARTS}` : ""}
         </p>
         <div className="flex items-center gap-2">
           {lesson.completed ? (

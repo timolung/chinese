@@ -19,6 +19,7 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
   const vocab = useVocab();
   const unfamiliar = useUnfamiliar();
   const [hint, setHint] = useState<HintLevel>(0);
+  const [showEnglish, setShowEnglish] = useState(!item.hideEnglish);
   const line = useRef<HTMLParagraphElement>(null);
   useSpreadHints(line, hint);
 
@@ -71,7 +72,20 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
   let tokIndex = -1;
   return (
     <div className="space-y-5">
-      <div className="flex justify-end">
+      <div className="flex items-start justify-between gap-3">
+        {/* Without it more than one choice could fit the blank, so when it
+            is hidden it is one tap away. */}
+        {showEnglish || result ? (
+          <p className="font-display text-xl text-text">{sentence.en}</p>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setShowEnglish(true)}
+            className="py-1 text-sm text-text-dim underline decoration-dotted underline-offset-4"
+          >
+            Show English
+          </button>
+        )}
         <HintButton level={hint} count={hintable.size} onCycle={() => setHint(nextHint(hint))} />
       </div>
       <p ref={line} className="zh text-3xl leading-[3] text-text">

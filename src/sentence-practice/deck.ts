@@ -1,11 +1,11 @@
 // Deck → word ids → items. Shared by setup ("Start") and recap ("New round").
 
+import { needWeight, weightedShuffle } from "../review/need.ts";
 import { buildQueue, type ReviewMode } from "../review/queries.ts";
 import { endOfLocalDay } from "../review/time.ts";
 import { buildItems, type BuildCtx } from "./buildItems.ts";
 import { unknownCount } from "../sentences/rank.ts";
 import { MAX_UNKNOWN, fitsType } from "./pickSentence.ts";
-import { shuffle } from "./rng.ts";
 import type { Deck, ExerciseType, Item, TypeChoice } from "./types.ts";
 
 const ALL = 100_000;
@@ -35,7 +35,12 @@ export function deckWordIds(
 export function buildDeck(ctx: BuildCtx, deck: Deck, limit: number): Item[] {
   return buildItems(
     ctx,
-    shuffle(deckWordIds(ctx, deck.mode, deck.type), ctx.rng),
+    // The words that need it most tend to come up.
+    weightedShuffle(
+      deckWordIds(ctx, deck.mode, deck.type),
+      (id) => needWeight(ctx.progress[id]),
+      ctx.rng,
+    ),
     deck.type,
     limit,
   );

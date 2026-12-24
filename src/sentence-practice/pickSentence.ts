@@ -1,5 +1,5 @@
 // Choose a sentence for a word and exercise type: satisfy the type's
-// limits, keep only the most comprehensible candidates, pick randomly.
+// limits, keep only the comprehensible candidates, pick randomly.
 
 import type { ProgressRow, Vocab } from "../data/types.ts";
 import { rankSentences } from "../sentences/rank.ts";
@@ -14,6 +14,7 @@ export const MAX_UNKNOWN: Record<ExerciseType, number> = {
   fill: 2,
   order: 1,
   translate: 0,
+  read: 1,
 };
 
 export function fitsType(
@@ -23,6 +24,7 @@ export function fitsType(
 ): boolean {
   switch (type) {
     case "fill":
+    case "read":
       return s.zh.length <= 30;
     case "order":
       return s.tok.length >= 4 && s.tok.length <= 10;
@@ -40,8 +42,9 @@ export function pickSentence(args: {
   progress: Record<string, ProgressRow>;
   vocabByHeadword: Map<string, Vocab>;
   rng: Rng;
-  // Overrides MAX_UNKNOWN for this pick. The fewest-unknown sentences are
-  // still the only ones chosen from.
+  // Overrides MAX_UNKNOWN for this pick, and chooses only from the sentences
+  // with the fewest unknown words. Without it any within the limit will do,
+  // or most words would get the same sentence every time.
   maxUnknown?: number;
 }): Sentence | null {
   const { candidates, word, wordLevel, type, exclude, rng } = args;
@@ -51,9 +54,11 @@ export function pickSentence(args: {
   if (ok.length === 0) return null;
   const ranked = rankSentences(ok, word, args.progress, args.vocabByHeadword);
   const min = ranked[0].unknown;
-  if (min > (args.maxUnknown ?? MAX_UNKNOWN[type])) return null;
+  const limit = args.maxUnknown ?? MAX_UNKNOWN[type];
+  if (min > limit) return null;
+  const most = args.maxUnknown === undefined ? limit : min;
   return pickOne(
-    ranked.filter((r) => r.unknown === min),
+    ranked.filter((r) => r.unknown <= most),
     rng,
   ).sentence;
 }

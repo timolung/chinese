@@ -9,9 +9,15 @@ import {
   updateProgress,
   useProgress,
 } from "../data/useProgress.ts";
-import { isComplete, useSession } from "../review/session.ts";
+import { isComplete, missedThisSession, useSession } from "../review/session.ts";
 import { applyRating, type Rating } from "../review/sm2.ts";
-import { applyPracticeRating, isPracticeMode } from "../review/practice.ts";
+import { waitsFor } from "../review/waits.ts";
+import {
+  applyPracticeRating,
+  countRating,
+  isPracticeMode,
+  practiceRating,
+} from "../review/practice.ts";
 import { ReviewCard } from "../review/ReviewCard.tsx";
 import { CardDetail } from "../review/CardDetail.tsx";
 import { RatingBar } from "../review/RatingRow.tsx";
@@ -19,6 +25,7 @@ import { SessionRecap } from "../review/SessionRecap.tsx";
 import { buildQueue } from "../review/queries.ts";
 import { NEW_BATCH } from "../review/sizeSetting.ts";
 import { createLesson } from "../lesson/lessons.ts";
+import { useLeaveGuard } from "../ui/leaveGuard.ts";
 import { autoSpeak } from "../speech/autoSpeak.ts";
 
 export function ReviewSession() {
@@ -28,7 +35,7 @@ export function ReviewSession() {
     () => Object.fromEntries(vocab.map((v) => [v.id, v])),
     [vocab],
   );
-  useProgress(); // subscribe so re-renders catch mutations
+  const { data: progressRows } = useProgress();
 
   const session = useSession();
   const { queue, index, flipped } = session;
@@ -40,6 +47,12 @@ export function ReviewSession() {
   // In an effect, not while rendering: a failed save re-renders this page,
   // which would try again at once, forever.
   const done = isComplete(session);
+  useLeaveGuard(
+    session.reviewed > 0 && !done
+      ? "This session will end. The cards you rated are saved."
+      : null,
+    { closing: true },
+  );
   useEffect(() => {
     if (done) void flushProgressNow();
   }, [done]);
@@ -51,12 +64,10 @@ export function ReviewSession() {
   if (!card) return null;
 
   const practice = isPracticeMode(session.mode);
+  const missed = missedThisSession(session, currentId);
+  const apply = missed ? countRating : practice ? applyPracticeRating : applyRating;
   function rate(rating: Rating) {
-    updateProgress(currentId, (prev) =>
-      practice
-        ? applyPracticeRating(prev, currentId, rating)
-        : applyRating(prev, currentId, rating),
-    );
+    updateProgress(currentId, (prev) => apply(prev, currentId, rating));
     session.recordRating(rating);
     recordActivity("card");
     session.advance();
@@ -69,11 +80,8 @@ export function ReviewSession() {
       : null;
 
   function exit() {
-    if (session.reviewed === 0 || confirm("End this session?")) {
-      void flushProgressNow();
-      session.reset();
-      navigate("/review");
-    }
+    void flushProgressNow();
+    navigate("/review");
   }
 
   return (
@@ -125,7 +133,14 @@ export function ReviewSession() {
         </p>
       )}
 
-      {flipped ? <RatingBar onRate={rate} /> : null}
+      {flipped ? (
+        <RatingBar
+          onRate={rate}
+          waits={waitsFor(progressRows[currentId] ?? null, currentId, (r) =>
+            missed ? null : practice ? practiceRating(progressRows[currentId] ?? null, r) : r,
+          )}
+        />
+      ) : null}
     </div>
   );
 }

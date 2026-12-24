@@ -2,17 +2,18 @@
 // that story (and its summary) while the lesson is waiting for it.
 
 import { useLocation, useNavigate } from "react-router-dom";
-import { nextWord, type Run } from "../lesson/engine.ts";
+import { exercisesDone, type Run } from "../lesson/engine.ts";
 import { finishLesson } from "../lesson/finishLesson.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
 import { LESSON_PATH } from "../lesson/useNewLesson.ts";
+import { LEAVE } from "../ui/leaveGuard.ts";
 import { useStoriesRead } from "../stories/useStoriesRead.ts";
 
 export function LessonStoryBar() {
   const { activeId, runs } = useLessonRuns();
   const { pathname } = useLocation();
   const saved = activeId ? runs[activeId] : undefined;
-  if (!activeId || !saved?.storyId || nextWord(saved.run)) return null;
+  if (!activeId || !saved?.storyId || !exercisesDone(saved.run)) return null;
   const path = `/stories/${saved.storyId}`;
   if (pathname !== path && pathname !== `${path}/summary`) return null;
   return <Bar lessonId={activeId} storyId={saved.storyId} run={saved.run} />;
@@ -32,7 +33,7 @@ function Bar({
   const read = has(storyId);
   const finish = () => {
     finishLesson(lessonId, run);
-    navigate(LESSON_PATH);
+    navigate(LESSON_PATH, { state: LEAVE });
   };
   return (
     <>

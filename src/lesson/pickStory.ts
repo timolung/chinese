@@ -1,6 +1,5 @@
-// The story that closes a lesson: the one with the most of its words.
-// Depends only on the words, never on progress or what has been read, so a
-// lesson always gets the same story.
+// The story that closes a lesson: of those the learner can read, the one with
+// the most of its words.
 
 import type { Vocab } from "../data/types.ts";
 
@@ -18,6 +17,17 @@ export type StoryMeta = {
 export type StoryWords = Record<string, Record<string, number>>;
 
 export type StoryPick = { story: StoryMeta; wordIds: string[] };
+
+export const MIN_READABLE = 90; // percent
+
+// The stories readable enough to choose from. pctOf: how much of a story the
+// learner can read.
+export function readableStories(
+  stories: StoryMeta[],
+  pctOf: (storyId: string) => number,
+): StoryMeta[] {
+  return stories.filter((s) => pctOf(s.id) >= MIN_READABLE);
+}
 
 function commonest(values: Array<string | undefined>): string | undefined {
   const n = new Map<string, number>();

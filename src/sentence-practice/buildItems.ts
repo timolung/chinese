@@ -1,11 +1,12 @@
 // Deck word ids → exercise items. Pure given an Rng.
 
 import type { ProgressRow, Vocab } from "../data/types.ts";
+import { isUnseen } from "../review/sm2.ts";
 import type { Corpus } from "../sentences/corpusStore.ts";
 import type { Sentence } from "../sentences/types.ts";
 import { pickDecoys } from "./decoys.ts";
 import { chooseBlanks } from "./blanks.ts";
-import { glossWords, pickDistractors } from "./distractors.ts";
+import { glossWords, pickDistractors, pickPeers } from "./distractors.ts";
 import { pickSentence } from "./pickSentence.ts";
 import { shuffle } from "./rng.ts";
 import type { ExerciseType, Item, Rng, Tile, TypeChoice } from "./types.ts";
@@ -44,10 +45,13 @@ export function makeItem(
   attempt: 1 | 2,
   exclude?: Set<string>,
   maxUnknown?: number, // see pickSentence
+  // Fill: words to use for one or two of the target's wrong choices.
+  peers?: Vocab[],
 ): Item | null {
   const v = ctx.vocabById.get(wordId);
   if (!v) return null;
   const candidates = ctx.corpus.byWord.get(v.simplified) ?? [];
+  const known = (w: Vocab) => !isUnseen(ctx.progress[w.id]);
   for (const type of types) {
     const s = pickSentence({
       candidates,
@@ -83,7 +87,15 @@ export function makeItem(
       const avoidGloss = new Set(answers.flatMap((a) => [...glossWords(a)]));
       const ds: Vocab[] = [];
       for (const a of answers) {
-        const got = pickDistractors({ target: a, vocab: ctx.vocab, k: per, exclude, avoidGloss, rng: ctx.rng });
+        const mixed =
+          peers && a.simplified === v.simplified
+            ? pickPeers({ target: a, peers, k: ctx.rng() < 0.5 ? 1 : 2, exclude, avoidGloss, rng: ctx.rng })
+            : [];
+        for (const d of mixed) exclude.add(d.simplified);
+        const got = [
+          ...mixed,
+          ...pickDistractors({ target: a, vocab: ctx.vocab, k: per - mixed.length, exclude, avoidGloss, rng: ctx.rng, known }),
+        ];
         for (const d of got) exclude.add(d.simplified);
         ds.push(...got);
       }
@@ -100,6 +112,7 @@ export function makeItem(
         vocab: ctx.vocab,
         vocabByHeadword: ctx.vocabByHeadword,
         rng: ctx.rng,
+        known,
       });
       item.tiles = shuffledTiles(s, decoys, ctx.rng);
     }
@@ -139,16 +152,27 @@ export function buildItems(
   return items;
 }
 
-// Re-queue a missed item once: same word, different sentence; prefer the
-// same type, then fill-in.
-export function requeueItem(
+// The context with one sentence for the word, to make an exercise on it.
+export function onlySentence(ctx: BuildCtx, word: string, sentence: Sentence): BuildCtx {
+  return { ...ctx, corpus: { ...ctx.corpus, byWord: new Map([[word, [sentence]]]) } };
+}
+
+// What a first miss adds to the round: the same sentence again, then a
+// different one for the same word; prefer the same type, then fill-in. The
+// other way round when nothing is left to come between.
+export function requeueItems(
   ctx: BuildCtx,
   item: Item,
-  allowTypeSwitch = true,
-): Item | null {
-  if (item.attempt !== 1) return null;
+  { allowTypeSwitch = true, last = false } = {},
+): Item[] {
+  if (item.attempt !== 1) return [];
+  const sentence = ctx.corpus.byId.get(item.sentenceId);
+  const same =
+    sentence &&
+    makeItem(onlySentence(ctx, item.word, sentence), item.wordId, [item.type], 2);
   const types = allowTypeSwitch
     ? [...new Set<ExerciseType>([item.type, "fill"])]
     : [item.type];
-  return makeItem(ctx, item.wordId, types, 2, new Set([item.sentenceId]));
+  const other = makeItem(ctx, item.wordId, types, 2, new Set([item.sentenceId]));
+  return (last ? [other, same] : [same, other]).filter((x) => !!x);
 }

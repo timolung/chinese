@@ -1,7 +1,6 @@
 // Words for a review lesson: ones already learned or being learned, starting
-// from the weakest and kept to its section, the way "Learn 5 new" groups new
-// words. Words that have been in the fewest lessons go first, so it works
-// through everything before repeating.
+// from the weakest and kept to its section. Words that have been in the fewest
+// lessons go first, so it works through everything before repeating.
 
 import type { Progress, ProgressRow, Vocab } from "../data/types.ts";
 import { isUnseen } from "../review/sm2.ts";

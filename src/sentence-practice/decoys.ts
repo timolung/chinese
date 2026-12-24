@@ -20,8 +20,9 @@ export function pickDecoys(args: {
   vocab: Vocab[];
   vocabByHeadword: Map<string, Vocab>;
   rng: Rng;
+  known?: (v: Vocab) => boolean; // see pickDistractors
 }): string[] {
-  const { sentence, target, vocab, vocabByHeadword, rng } = args;
+  const { sentence, target, vocab, vocabByHeadword, rng, known } = args;
   const k = decoyCount(sentence.tok.length);
   const exclude = new Set(sentence.tok);
   const avoidGloss = new Set<string>();
@@ -54,6 +55,7 @@ export function pickDecoys(args: {
       exclude,
       avoidGloss,
       rng,
+      known,
     });
     if (d) add(d);
   }

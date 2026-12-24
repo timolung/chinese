@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { normalizeProgressRow } from "../data/normalizeProgressRow.ts";
-import { grade, nextWord, skipTranslate, STAGES, startRun, type Outcome, type Run } from "./engine.ts";
+import { exercisesDone, grade, nextWord, skipTranslate, STAGES, startNextPart, startRun, type Outcome, type Run } from "./engine.ts";
 import { completedRow, lessonFromRow, lessonIdFor, newLessonRow } from "./lessonRows.ts";
 import { resultsOf } from "./lessonResults.ts";
 
@@ -41,10 +41,11 @@ describe("lesson results", () => {
 });
 
 describe("awards", () => {
-  // Plays a lesson; `on` picks what happens at each exercise.
+  // Plays every part of a lesson; `on` picks what happens at each exercise.
   function play(on: (stage: string, nth: number) => Outcome | "skip") {
     let r = startRun(ids);
-    for (let nth = 0; nextWord(r); nth++) {
+    for (let nth = 0; !exercisesDone(r); nth++) {
+      if (!nextWord(r)) r = startNextPart(r);
       const what = on(STAGES[nextWord(r)!.stage], nth);
       r = what === "skip" ? skipTranslate(r) : grade(r, { outcome: what }, () => true);
     }

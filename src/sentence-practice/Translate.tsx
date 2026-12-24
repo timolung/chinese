@@ -9,6 +9,7 @@ import { segmentSentence } from "../sentences/segments.ts";
 import { SentencePlayButton } from "../sentences/SentencePlayButton.tsx";
 import { getSoundOn } from "../settings/useSoundPref.ts";
 import { stopSentence } from "../sentences/playSentence.ts";
+import { AnswerBox } from "./AnswerBox.tsx";
 import { Tap, useIsVocab } from "./Tap.tsx";
 import { isExactTranslation, matchedTokens } from "./grading.ts";
 import type { ExerciseProps } from "./exerciseProps.ts";
@@ -54,34 +55,14 @@ export function Translate({
         <p className="font-display text-2xl text-text">{sentence.en}</p>
         <LiteralToggle glosses={literal} />
       </div>
-      <textarea
+      <AnswerBox
         lang="zh-CN"
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        disabled={!!showCompare}
-        rows={2}
-        placeholder="Type in Chinese…"
-        className="zh w-full rounded-lg border border-border bg-surface p-3 text-2xl text-text outline-none focus:border-accent-border"
+        text={text}
+        onChange={setText}
+        checked={!!showCompare}
+        onCheck={check}
+        onSkip={onSkip}
       />
-      {!showCompare ? (
-        <div className="flex gap-2">
-          {onSkip ? (
-            <button
-              onClick={onSkip}
-              className="flex-1 rounded-md border border-border bg-surface py-2.5 text-sm font-medium text-text transition-colors hover:border-accent-border hover:text-accent"
-            >
-              Skip
-            </button>
-          ) : null}
-          <button
-            onClick={check}
-            disabled={!text.trim()}
-            className="flex-1 rounded-md border border-accent-border bg-accent-bg py-2.5 text-sm font-medium text-accent-fg disabled:opacity-40"
-          >
-            Check
-          </button>
-        </div>
-      ) : null}
       {showCompare ? (
         <div className="space-y-1 rounded-lg border border-border bg-surface p-3">
           <div className="flex items-center justify-between">

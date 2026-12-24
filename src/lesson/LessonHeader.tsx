@@ -1,10 +1,10 @@
-// Top row of a lesson: exit, words finished, progress bar. Never names the
-// words, since one of them is usually the answer on screen.
+// Top row of a lesson: exit, the part and how many words are through it, and a
+// bar for the whole lesson. Never names the words, since one of them is
+// usually the answer on screen.
 
-import { progressOf, type Run } from "./engine.ts";
+import { exercisesDone, partNumber, PARTS, progressOf, wordsThrough, type Run } from "./engine.ts";
 
 export function LessonHeader({ run, onExit }: { run: Run; onExit: () => void }) {
-  const finished = run.words.filter((w) => w.state !== "active").length;
   return (
     <div className="mb-3 space-y-2">
       <div className="flex items-center justify-between text-xs text-text-muted">
@@ -15,7 +15,8 @@ export function LessonHeader({ run, onExit }: { run: Run; onExit: () => void }) 
           ← Exit
         </button>
         <span>
-          {finished} of {run.words.length} words finished
+          Part {partNumber(run)} of {PARTS}
+          {exercisesDone(run) ? "" : ` · ${wordsThrough(run)} of ${run.words.length} words done`}
         </span>
       </div>
       <div className="h-1 w-full overflow-hidden rounded-full bg-surface">

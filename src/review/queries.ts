@@ -69,48 +69,23 @@ export function buildQueue(
   const practiceLimit = opts.limit ?? PRACTICE_SESSION_CAP;
   switch (mode.kind) {
     case "due":
-      return vocab
-        .filter((v) => isDue(progress[v.id] ?? null, now))
+      // Shuffled, so a card's place in line doesn't give it away.
+      return shuffle(
+        vocab.filter((v) => isDue(progress[v.id] ?? null, now)),
+      ).map((v) => v.id);
+    case "new":
+      // Sections are mixed on purpose: words with close meanings (公布, 表明)
+      // are easy to confuse when they are learned together.
+      return learnOrder(vocab)
+        .filter((v) => isUnseen(progress[v.id]))
+        .slice(0, Math.max(1, mode.limit))
         .map((v) => v.id);
-    case "new": {
-      const unseen = learnOrder(vocab).filter((v) => isUnseen(progress[v.id]));
-      if (unseen.length === 0) return [];
-      const limit = Math.max(1, mode.limit);
-      // Anchor: most common unlearned word at the earliest HSK level.
-      const anchor = unseen[0]!;
-      const picked = new Set<string>();
-      const result: Vocab[] = [];
-      // Phase 1: pack same-section words first (learnOrder keeps
-      // same-level, most-common-first ordering within the section).
-      if (anchor.section) {
-        for (const v of unseen) {
-          if (v.section !== anchor.section) continue;
-          result.push(v);
-          picked.add(v.id);
-          if (result.length >= limit) break;
-        }
-      } else {
-        result.push(anchor);
-        picked.add(anchor.id);
-      }
-      // Phase 2: thin-section fallback — fill with next unlearned
-      // words in learn order regardless of section.
-      if (result.length < limit) {
-        for (const v of unseen) {
-          if (picked.has(v.id)) continue;
-          result.push(v);
-          picked.add(v.id);
-          if (result.length >= limit) break;
-        }
-      }
-      return result.map((v) => v.id);
-    }
     case "section": {
       // Due cards in the section first, then unseen, capped so a huge
       // section (e.g. actions-common with 343 words) doesn't produce
       // an endless session.
       const scope = vocab.filter((v) => v.section === mode.section);
-      const due = scope.filter((v) => isDue(progress[v.id] ?? null, now));
+      const due = shuffle(scope.filter((v) => isDue(progress[v.id] ?? null, now)));
       const unseen = scope.filter((v) => isUnseen(progress[v.id]));
       return [...due, ...unseen]
         .slice(0, SECTION_SESSION_CAP)

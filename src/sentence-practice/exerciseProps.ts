@@ -12,6 +12,6 @@ export type ExerciseProps = {
   // Advance to the next item (a self-grade answers and moves on
   // in one tap).
   onNext?: () => void;
-  // Translate only: shows a Skip button until the answer is checked.
+  // Translate and read only: shows a Skip button until the answer is checked.
   onSkip?: () => void;
 };

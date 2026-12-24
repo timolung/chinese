@@ -17,8 +17,8 @@ export function Lessons() {
           Lessons
         </h1>
         <p className="mt-1 text-sm text-text-muted">
-          Five words from flashcards to sentences to a story. Words you miss
-          come back; words you know move on.
+          Five words from flashcards to sentences to a story, in three parts.
+          Words you miss come back; words you know move on.
         </p>
       </div>
       <section className="grid gap-3 sm:grid-cols-2">

@@ -1,7 +1,8 @@
 import type { ReviewMode } from "../review/queries.ts";
 
-export type ExerciseType = "fill" | "order" | "translate";
-export type TypeChoice = ExerciseType | "mix";
+// translate: English → Chinese. read: Chinese → English, lessons only so far.
+export type ExerciseType = "fill" | "order" | "translate" | "read";
+export type TypeChoice = Exclude<ExerciseType, "read"> | "mix";
 
 export type Tile = { text: string; decoy: boolean };
 
@@ -16,6 +17,7 @@ export type Item = {
   // fill: indices into sentence.tok that are blanked, ascending. The
   // target's index is always included; a second known word may be too.
   blanks?: number[];
+  hideEnglish?: boolean; // fill: the English shows only when tapped
   tiles?: Tile[]; // order: shuffled real + decoy tiles
 };
 

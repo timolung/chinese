@@ -15,8 +15,8 @@ type State = {
 
 type Actions = {
   start: (deck: Deck, items: Item[]) => void;
-  // Record the current item's grade; optionally append a re-queue item.
-  answer: (grade: Grade, picked?: string, requeue?: Item | null) => void;
+  // Record the current item's grade; optionally append items to retry.
+  answer: (grade: Grade, picked?: string, requeue?: Item[]) => void;
   next: () => void;
   reset: () => void;
 };
@@ -35,11 +35,11 @@ export const usePracticeSession = create<State & Actions>((set, get) => ({
   start(deck, items) {
     set({ ...empty, deck, items, startedAt: Date.now() });
   },
-  answer(grade, picked, requeue) {
+  answer(grade, picked, requeue = []) {
     const { items, index, results } = get();
     const item = items[index];
     if (!item || results.length > index) return; // already answered
-    const nextItems = requeue ? [...items, requeue] : items;
+    const nextItems = [...items, ...requeue];
     set({
       items: nextItems,
       results: [...results, { item, grade, picked }],

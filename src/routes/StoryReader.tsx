@@ -16,6 +16,8 @@ import { useVocab } from "../data/useVocab.ts";
 import type { CaptionToken } from "../video/types.ts";
 import { WordPopup } from "../word-card/WordPopup.tsx";
 import type { Story } from "../stories/types.ts";
+import { useStarted } from "../stories/useStarted.ts";
+import { LEAVE, useLeaveGuard } from "../ui/leaveGuard.ts";
 import { useLookups } from "../stories/useLookups.ts";
 import { useStoriesRead } from "../stories/useStoriesRead.ts";
 import { ReadToggleButton } from "../stories/ReadToggleButton.tsx";
@@ -67,6 +69,10 @@ export function StoryReader() {
   const { story, status } = useStory(id);
   const [pressedToken, setPressedToken] = useState<CaptionToken | null>(null);
   const isRead = id ? has(id) : false;
+  const started = useStarted(id);
+  useLeaveGuard(
+    started && !isRead ? "You haven't marked this story as read, and will lose your spot on the page." : null,
+  );
   const { record: recordLookup, finish: finishLookups } = useLookups(id ?? "", isRead);
 
   // Vocab headword → entry lookup. Built once per vocab update so
@@ -159,6 +165,7 @@ export function StoryReader() {
       <div className="flex items-center justify-between gap-3">
         <Link
           to="/stories"
+          state={LEAVE}
           className="text-sm text-text-muted transition-colors hover:text-accent"
         >
           ← Stories
@@ -239,7 +246,7 @@ export function StoryReader() {
             finishLookups();
             markRead(id);
             if (!readBefore) void countStoryWords(story, vocabByHeadword);
-            navigate(`/stories/${id}/summary`);
+            navigate(`/stories/${id}/summary`, { state: LEAVE });
           }}
           onMarkUnread={() => {
             if (!id) return;

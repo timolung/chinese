@@ -2,6 +2,7 @@
 
 import { useNavigate } from "react-router-dom";
 import { ModeCard } from "../review/ModeCard.tsx";
+import { exercisesDone, partNumber, PARTS } from "./engine.ts";
 import { latestInProgress, useLessonRuns } from "./runStore.ts";
 import { LESSON_PATH, useNewLesson } from "./useNewLesson.ts";
 
@@ -12,15 +13,14 @@ export function LessonTile() {
   const current = latestInProgress(runs);
 
   if (current) {
-    const { words } = runs[current].run;
-    const finished = words.filter((w) => w.state !== "active").length;
+    const { run } = runs[current];
     return (
       <ModeCard
         title="Continue lesson"
         hint={
-          finished === words.length
+          exercisesDone(run)
             ? "Only the story left"
-            : `${finished} of ${words.length} words finished`
+            : `Part ${partNumber(run)} of ${PARTS}`
         }
         disabled={false}
         onClick={() => {

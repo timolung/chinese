@@ -1,4 +1,11 @@
-import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
+import {
+  createHashRouter,
+  createRoutesFromElements,
+  Navigate,
+  Outlet,
+  Route,
+  RouterProvider,
+} from "react-router-dom";
 import { Layout } from "./ui/Layout.tsx";
 import { Review } from "./routes/Review.tsx";
 import { ReviewSession } from "./routes/ReviewSession.tsx";
@@ -26,50 +33,66 @@ import { LoginGate } from "./login/LoginGate.tsx";
 import { SettingsModal } from "./settings/SettingsModal.tsx";
 import { StreakBanner } from "./profile/StreakBanner.tsx";
 import { SpeechToast } from "./speech/SpeechToast.tsx";
+import { LeaveDialog } from "./ui/LeaveDialog.tsx";
 import { ScrollToTop } from "./ui/ScrollToTop.tsx";
+
+// Around every page.
+function Root() {
+  return (
+    <>
+      <ScrollToTop />
+      <Outlet />
+      <LessonStoryBar />
+      <LeaveDialog />
+    </>
+  );
+}
+
+// Not <HashRouter>: only this kind can hold back a navigation (LeaveDialog).
+const router = createHashRouter(
+  createRoutesFromElements(
+    <Route element={<Root />}>
+      {/* Standalone routes render without the shared nav bar. */}
+      <Route path="/words/:bucket" element={<WordList />} />
+      <Route element={<Layout />}>
+        <Route path="/" element={<Navigate to="/review" replace />} />
+        <Route path="/review" element={<Review />} />
+        <Route path="/review/session" element={<ReviewSession />} />
+        <Route path="/review/sentences" element={<SentencePractice />} />
+        <Route
+          path="/review/sentences/session"
+          element={<SentencePracticeSession />}
+        />
+        <Route path="/review/lessons" element={<Lessons />} />
+        <Route path="/review/lessons/session" element={<LessonSession />} />
+        <Route
+          path="/review/lessons/summary/:lessonId"
+          element={<LessonSummary />}
+        />
+        <Route path="/review/games" element={<Games />} />
+        <Route path="/review/games/timed" element={<TimedGame />} />
+        <Route path="/review/games/lookalikes" element={<LookalikeSession />} />
+        <Route path="/library" element={<Library />} />
+        <Route path="/library/grammar" element={<GrammarLibrary />} />
+        <Route path="/word/:id" element={<WordDetail />} />
+        <Route path="/video" element={<Video />} />
+        <Route path="/video/:id" element={<VideoPlayer />} />
+        <Route path="/feed" element={<Feed />} />
+        <Route path="/stories" element={<Stories />} />
+        <Route path="/stories/:id" element={<StoryReader />} />
+        <Route path="/stories/:id/summary" element={<StorySummary />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="*" element={<Navigate to="/review" replace />} />
+      </Route>
+    </Route>,
+  ),
+);
 
 export function App() {
   return (
     <>
       <SpeechToast />
-      <HashRouter>
-        <ScrollToTop />
-        <Routes>
-          {/* Standalone routes render without the shared nav bar. */}
-          <Route path="/words/:bucket" element={<WordList />} />
-          <Route element={<Layout />}>
-            <Route path="/" element={<Navigate to="/review" replace />} />
-            <Route path="/review" element={<Review />} />
-            <Route path="/review/session" element={<ReviewSession />} />
-            <Route path="/review/sentences" element={<SentencePractice />} />
-            <Route
-              path="/review/sentences/session"
-              element={<SentencePracticeSession />}
-            />
-            <Route path="/review/lessons" element={<Lessons />} />
-            <Route path="/review/lessons/session" element={<LessonSession />} />
-            <Route
-              path="/review/lessons/summary/:lessonId"
-              element={<LessonSummary />}
-            />
-            <Route path="/review/games" element={<Games />} />
-            <Route path="/review/games/timed" element={<TimedGame />} />
-            <Route path="/review/games/lookalikes" element={<LookalikeSession />} />
-            <Route path="/library" element={<Library />} />
-            <Route path="/library/grammar" element={<GrammarLibrary />} />
-            <Route path="/word/:id" element={<WordDetail />} />
-            <Route path="/video" element={<Video />} />
-            <Route path="/video/:id" element={<VideoPlayer />} />
-            <Route path="/feed" element={<Feed />} />
-            <Route path="/stories" element={<Stories />} />
-            <Route path="/stories/:id" element={<StoryReader />} />
-            <Route path="/stories/:id/summary" element={<StorySummary />} />
-            <Route path="/profile" element={<Profile />} />
-            <Route path="*" element={<Navigate to="/review" replace />} />
-          </Route>
-        </Routes>
-        <LessonStoryBar />
-      </HashRouter>
+      <RouterProvider router={router} />
       <SettingsModal />
       <StreakBanner />
       <LoginGate />

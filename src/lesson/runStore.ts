@@ -1,13 +1,14 @@
 // Lessons in progress: kept in the `data` of the lesson's own synced row
 // (lessonRows.ts), so leaving keeps your place and another device can carry
-// on. Cleared once the lesson is finished.
+// on. Once the lesson is finished only the sentences it used are kept, so
+// redoing it can use others.
 
 import { create } from "zustand";
 import { getAuth, subscribeAuth } from "../data/auth.ts";
 import { readData, writeData } from "../data/rowData.ts";
 import type { ProgressRow } from "../data/types.ts";
 import { getAllProgress, getProgress, subscribeProgress } from "../data/useProgress.ts";
-import { startRun, type Run } from "./engine.ts";
+import { seenIn, startRun, type Run, type Seen } from "./engine.ts";
 import { LESSON_ID_PREFIX, wordIdsOf } from "./lessonRows.ts";
 
 export type SavedRun = {
@@ -72,9 +73,14 @@ function load(): Record<string, SavedRun> {
   return runs;
 }
 
+function seenBefore(id: string): Seen | undefined {
+  const data = readData<{ run?: Run; seen?: Seen }>(getProgress(id));
+  return Array.isArray(data?.run?.words) ? seenIn(data.run) : data?.seen;
+}
+
 export const useLessonRuns = create<State>((set, get) => {
   const fresh = (id: string): SavedRun => ({
-    run: startRun(wordIdsOf(id)),
+    run: startRun(wordIdsOf(id), seenBefore(id)),
     at: Date.now(),
   });
   return {
@@ -97,7 +103,7 @@ export const useLessonRuns = create<State>((set, get) => {
       const done = get().runs[id];
       if (!done) return;
       set({ ...setActive(null), finished: { id, run: done.run } });
-      writeData(id, null);
+      writeData(id, { seen: seenIn(done.run) });
     },
   };
 });

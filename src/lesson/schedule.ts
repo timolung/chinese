@@ -1,8 +1,8 @@
-// What a lesson result does to the word's flashcard schedule. Only
-// flashcards count, never sentence exercises. A word's first flashcard counts
-// as a real review, unless it was already reviewed today: redoing a lesson
-// must not push a word weeks out. Later right answers change nothing, and
-// missed flashcards count as one "Again" per run, however many there are.
+// What a lesson result does to the word's flashcard schedule. A word's first
+// flashcard counts as a real review, unless it was already reviewed today.
+// Later right answers change nothing, and missed flashcards count as one
+// "Again" a day, however many there are. Sentence exercises can only bring
+// the next review forward, never put it off.
 
 import type { ProgressRow } from "../data/types.ts";
 import { isUnseen, type Rating } from "../review/sm2.ts";
@@ -31,6 +31,17 @@ export function scheduleRating(
 ): Rating | null {
   if (!rating) return null;
   if (word.shown === 0 && !reviewedToday(row, now)) return rating;
-  if (outcome === "miss" && !word.lapsed) return "again";
+  if (outcome === "miss" && !(word.lapsed && reviewedToday(row, now))) return "again";
   return null;
+}
+
+const STRUGGLED = 2; // misses: one can be a slip, or down to another word
+
+// The word went badly enough to review tomorrow, however well its flashcard
+// went: set aside, or a miss that makes two. Translations don't count.
+export function reviewTomorrow(word: WordRun, outcome: Outcome): boolean {
+  return (
+    word.state === "aside" ||
+    (outcome === "miss" && word.misses - (word.translateMisses ?? 0) >= STRUGGLED)
+  );
 }

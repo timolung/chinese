@@ -161,16 +161,10 @@ export function Review() {
           onClick={() => go({ kind: "due" })}
         />
         <ModeCard
-          title={
-            anchor
-              ? `Learn ${NEW_BATCH} new · ${anchor.section ?? "mixed"}`
-              : `Learn ${NEW_BATCH} new`
-          }
+          title={`Learn ${NEW_BATCH} new`}
           hint={
             anchor
-              ? anchor.section
-                ? `HSK ${anchor.hskLevel} · ${anchor.sectionUnseen} in section · ${newCount.toLocaleString()} total`
-                : `HSK ${anchor.hskLevel} · ${newCount.toLocaleString()} unseen`
+              ? `HSK ${anchor.hskLevel} · ${newCount.toLocaleString()} unseen`
               : "Every word has been seen"
           }
           disabled={anchor === null}
@@ -190,7 +184,8 @@ export function Review() {
         </div>
         <p className="text-xs text-text-dim">
           Drill without disturbing the SM-2 schedule. Shuffled, capped
-          by the session size above. Only <em>Again</em> demotes.
+          by the session size above. Only <em>Again</em> demotes. New
+          starred words start their schedule here.
         </p>
         <div className="grid gap-3 sm:grid-cols-2">
           <ModeCard

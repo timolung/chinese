@@ -122,6 +122,12 @@ export const useSession = create<SessionState & Actions>((set, get) => ({
   },
 }));
 
+// Rated "Again" this session. The word then stays due tomorrow however it is
+// rated when it comes back round.
+export function missedThisSession(s: Pick<SessionState, "log">, id: string): boolean {
+  return s.log.some((e) => e.id === id && e.rating === "again");
+}
+
 export function isComplete(s: SessionState): boolean {
   return s.queue.length > 0 && s.index >= s.queue.length;
 }

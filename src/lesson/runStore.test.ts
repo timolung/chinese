@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { grade } from "./engine.ts";
+import { grade, nextWord, startNextPart } from "./engine.ts";
 
 const A = "lesson:a1,a2";
 const B = "lesson:b1,b2";
@@ -69,6 +69,25 @@ describe("lessons in progress", () => {
     vi.restoreAllMocks();
   });
 
+  it("count as completed once, when the whole lesson is, not for each part", async () => {
+    const app = await boot();
+    const { listLessons } = await import("./lessonRows.ts");
+    const { finishLesson } = await import("./finishLesson.ts");
+    const completed = () => listLessons(app.progress.getAllProgress()).filter((l) => l.completed);
+    app.s().open(A);
+    const play = () => {
+      while (nextWord(app.s().runs[A].run)) answer(app, A);
+    };
+    play();
+    app.s().save(A, { run: startNextPart(app.s().runs[A].run) });
+    expect(completed()).toEqual([]);
+    expect((await boot()).s().runs[A].run.part).toBe(1);
+    play();
+    expect(completed()).toEqual([]); // the story is still to come
+    finishLesson(A, app.s().runs[A].run);
+    expect(completed()).toMatchObject([{ id: A, results: { award: "perfect" } }]);
+  });
+
   it("start over from the first flashcard", async () => {
     const app = await boot();
     app.s().open(A);
@@ -85,6 +104,23 @@ describe("lessons in progress", () => {
     expect(app.s().finished?.run.turn).toBe(1);
     expect(app.s().runs).toEqual({});
     expect((await boot()).s()).toMatchObject({ activeId: null, runs: {} });
+  });
+
+  it("remember the sentences used, for a redo or starting over", async () => {
+    const app = await boot();
+    const use = (id: string, sentenceId: string) =>
+      app.s().save(id, {
+        run: grade(app.s().runs[id].run, { outcome: "correct", sentenceId }, all),
+      });
+    app.s().open(A);
+    use(A, "s1");
+    app.s().finish(A);
+    const again = await boot();
+    again.s().open(A);
+    expect(again.s().runs[A].run.words.map((w) => w.seen)).toEqual([["s1"], undefined]);
+    expect(again.s().runs[A].run.turn).toBe(0);
+    again.s().restart(A);
+    expect(again.s().runs[A].run.words[0].seen).toEqual(["s1"]);
   });
 
   it("ignore data that isn't a lesson", async () => {
