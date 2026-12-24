@@ -1,13 +1,17 @@
 // English meanings as answers: short enough for a button, and different
 // enough that only one is right.
 
+import { SHORT_MEANINGS } from "./shortMeanings.ts";
+
 const HAN = /\p{Script=Han}/u;
 
 const shorten = (s: string) =>
   s.replace(/\([^)]*(\)|$)/g, "").split(/[;；]/)[0].replace(/\s+/g, " ").trim();
 
-// The first meaning, passing over cross-references like "see 挣扎".
-export function shortMeaning(english: string[]): string {
+// The first meaning, passing over cross-references like "see 挣扎", unless
+// there is a better one for the word in shortMeanings.ts.
+export function shortMeaning(english: string[], word = ""): string {
+  if (SHORT_MEANINGS[word]) return SHORT_MEANINGS[word];
   return english.map(shorten).find((s) => s && !HAN.test(s)) ?? english[0] ?? "";
 }
 
@@ -19,9 +23,9 @@ const FILLER = new Set(
 const wordsIn = (s: string) =>
   new Set((s.toLowerCase().match(/[a-z']+/g) ?? []).filter((w) => !FILLER.has(w)));
 
-export function toMeaning(english: string[]): Meaning {
-  const label = shortMeaning(english);
-  return { label, labelWords: wordsIn(label), allWords: wordsIn(english.join(" ")) };
+export function toMeaning(english: string[], word = ""): Meaning {
+  const label = shortMeaning(english, word);
+  return { label, labelWords: wordsIn(label), allWords: wordsIn([label, ...english].join(" ")) };
 }
 
 const shares = (a: Set<string>, b: Set<string>) => [...a].some((w) => b.has(w));

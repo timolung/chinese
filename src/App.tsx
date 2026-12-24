@@ -29,6 +29,8 @@ import { StoryReader } from "./routes/StoryReader.tsx";
 import { StorySummary } from "./routes/StorySummary.tsx";
 import { WordList } from "./routes/WordList.tsx";
 import { Profile } from "./routes/Profile.tsx";
+import { ProfilePublisher } from "./routes/ProfilePublisher.tsx";
+import { Leaderboard } from "./routes/Leaderboard.tsx";
 import { LoginGate } from "./login/LoginGate.tsx";
 import { SettingsModal } from "./settings/SettingsModal.tsx";
 import { StreakBanner } from "./profile/StreakBanner.tsx";
@@ -82,6 +84,7 @@ const router = createHashRouter(
         <Route path="/stories/:id" element={<StoryReader />} />
         <Route path="/stories/:id/summary" element={<StorySummary />} />
         <Route path="/profile" element={<Profile />} />
+        <Route path="/leaderboard" element={<Leaderboard />} />
         <Route path="*" element={<Navigate to="/review" replace />} />
       </Route>
     </Route>,
@@ -95,6 +98,7 @@ export function App() {
       <RouterProvider router={router} />
       <SettingsModal />
       <StreakBanner />
+      <ProfilePublisher />
       <LoginGate />
     </>
   );

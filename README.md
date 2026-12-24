@@ -9,7 +9,7 @@ Personal Chinese learning site, built around the HSK 3.0 word list
 - **Stories**: about 1,100 chapters from HSK 1 up, with tap-to-define,
   read-along, and how much of each one you can read.
 - **Feed**: subtitled Chinese shorts, refreshed every 5 days.
-- **Profile**: streaks, totals and charts.
+- **Profile**: streaks, totals and charts, and a leaderboard.
 
 It is a static React app on GitHub Pages. Progress syncs through a Google
 Apps Script to a private Google Sheet, one per person. The site opens with
@@ -39,6 +39,9 @@ Pushing to `main` deploys.
 
 Follow [`scripts/apps-script/SETUP.md`](./scripts/apps-script/SETUP.md),
 then log in with **Custom URL**.
+
+The leaderboard is a separate sheet and script, set up once by its owner:
+[`scripts/leaderboard-script/SETUP.md`](./scripts/leaderboard-script/SETUP.md).
 
 ## Data
 

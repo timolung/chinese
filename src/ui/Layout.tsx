@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { ErrorBoundary } from "./ErrorBoundary.tsx";
 import { SyncButton } from "./SyncButton.tsx";
 import { openSettings } from "../settings/settingsOpen.ts";
@@ -19,8 +19,12 @@ const navItems: NavItem[] = [
     children: [
       { to: "/review/sentences", label: "Sentences" },
       { to: "/review/lessons", label: "Lessons" },
-      { to: "/review/games", label: "Games" },
     ],
+  },
+  {
+    to: "/review/games",
+    label: "Games",
+    children: [{ to: "/leaderboard", label: "Leaderboard" }],
   },
   {
     to: "/library",
@@ -30,6 +34,14 @@ const navItems: NavItem[] = [
   { to: "/feed", label: "Feed", children: [{ to: "/video", label: "Saved" }] },
   { to: "/stories", label: "Stories" },
 ];
+// The hamburger menu. The desktop bar has the avatar for Profile.
+const menuItems: NavItem[] = [{ to: "/profile", label: "Profile" }, ...navItems];
+
+// The games' addresses are inside Learn's, but they have their own entry.
+function isCurrent(to: string, pathname: string): boolean {
+  if (to === "/review" && isCurrent("/review/games", pathname)) return false;
+  return pathname === to || pathname.startsWith(`${to}/`);
+}
 
 const HOLD_MS = 450;
 const PANDA_HOP_MS = 500;
@@ -205,7 +217,7 @@ export function Layout() {
             className="absolute inset-x-0 top-full border-b border-border bg-surface shadow-md md:hidden"
           >
             <nav className="flex flex-col">
-              {navItems.map((item) => {
+              {menuItems.map((item) => {
                 if (item.children) {
                   return (
                     <HoldMenuItem
@@ -272,6 +284,7 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const current = isCurrent(item.to, location.pathname);
   const timerRef = useRef<number | null>(null);
   const heldRef = useRef(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -348,16 +361,17 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
         onContextMenu={(e) => e.preventDefault()}
         className="relative inline-flex select-none items-center gap-0.5"
       >
-        <NavLink
+        <Link
           to={item.to}
           onClick={onLabelClick}
-          className={({ isActive }) =>
+          aria-current={current ? "page" : undefined}
+          className={
             "transition-colors duration-200 " +
-            (isActive ? "text-accent" : "hover:text-accent")
+            (current ? "text-accent" : "hover:text-accent")
           }
         >
           {item.label}
-        </NavLink>
+        </Link>
         <button
           type="button"
           onClick={onChevronClick}
@@ -410,18 +424,19 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
         (isFeedActive ? "bg-surface-raised" : "")
       }
     >
-      <NavLink
+      <Link
         to={item.to}
         onClick={onLabelClick}
-        className={({ isActive }) =>
+        aria-current={current ? "page" : undefined}
+        className={
           "flex-1 px-4 py-3 transition-colors " +
-          (isActive
+          (current
             ? "text-accent"
             : "text-text hover:bg-surface-raised hover:text-accent")
         }
       >
         {item.label}
-      </NavLink>
+      </Link>
       <button
         type="button"
         onClick={onChevronClick}

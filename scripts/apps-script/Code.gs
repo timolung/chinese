@@ -9,7 +9,13 @@
 //             "read"      all progress rows keyed by id
 //             "progress"  upsert; data = row object OR array of rows
 //
-// Without a password, only GET <url>?action=version.
+// Without a password:
+//   GET <url>?action=version
+//   GET <url>?action=profile   what the owner shows on the leaderboard,
+//                              { name, stats }, or null if they haven't joined
+//
+// The leaderboard reads the profile from here. This script never contacts it,
+// so it needs access to nothing but this sheet.
 //
 // An unset WRITE_PWD_HASH rejects every POST.
 //
@@ -20,12 +26,35 @@ const SHEET_PROGRESS = "progress";
 
 const PROP_PASSWORD_HASH = "WRITE_PWD_HASH";
 // Bump when the protocol changes; GET ?action=version shows what's live.
-const VERSION = "private-reads-4";
+const VERSION = "public-profile-5";
 
 function doGet(e) {
   const action = (e && e.parameter && e.parameter.action) || "";
   if (action === "version") return jsonOk_({ version: VERSION });
+  if (action === "profile") {
+    try {
+      return jsonOk_(publicProfile_());
+    } catch (err) {
+      return jsonErr_(String(err && err.message ? err.message : err));
+    }
+  }
   return jsonErr_("unknown action");
+}
+
+// Anyone can ask for this, so it returns these two fields and nothing else.
+function publicProfile_() {
+  const rows = readSheet_(SHEET_PROGRESS);
+  const name = rowData_(rows["profile:name"]).name;
+  if (typeof name !== "string" || !name) return null;
+  return { name: name, stats: rowData_(rows["profile:stats"]) };
+}
+
+function rowData_(row) {
+  try {
+    return JSON.parse((row && row.data) || "{}") || {};
+  } catch (err) {
+    return {};
+  }
 }
 
 function doPost(e) {

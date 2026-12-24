@@ -265,7 +265,8 @@ work to a feature folder.
 | `/word/:id`, `/words/:bucket` | one word; a list of words | `word-card`, `wordlist` |
 | `/stories`, `/stories/:id`, `…/summary` | stories | `stories`, `story-audio`, `coverage` |
 | `/feed`, `/video`, `/video/:id` | feed, saved videos | `feed`, `video` |
-| `/profile` | streak, charts, log out | `profile`, `login` |
+| `/profile` | streak, charts, leaderboard name, log out | `profile`, `leaderboard`, `login` |
+| `/leaderboard` | how members compare | `leaderboard` |
 
 "Dictionary" is still called library in the code and URLs.
 
@@ -325,8 +326,18 @@ don't use it.
   `useSpreadHints.ts` adds space only where hints would
   overlap.
 - **Games**: `games` holds what they share (word filter, answer
-  language, sound, short meanings). `timed` and `lookalikes` are the
-  games. They never change word progress.
+  language, sound, short meanings, three lives). `timed` and `lookalikes`
+  are the games. They never change word progress. Answers in English are the
+  first meaning in the dictionary, or a shorter one from `shortMeanings.ts`,
+  used only here; a test fails when a word's answer is too long. Timed goes through every
+  word chosen; look-alikes is how many you get in a minute, with what you
+  mixed up compared at the end. `scores.ts` keeps the most right in each
+  (the faster one wins a tie), saved after every answer, and for Timed the
+  lowest average time per right answer, saved when a game ends with at least
+  10 right. The rows are `game:timed` and `game:lookalikes-1m`, plus
+  `…:<level>` for the lowest HSK level among the words, so harder ones may be
+  mixed in but not easier ones. (`game:lookalikes` holds
+  old scores from rounds without a time limit; nothing reads it.)
 - **Stories** (`stories`): split into words in the browser with
   `cedict.json`. Over 4,000 characters, a story opens in parts
   (`storyParts.ts`) to keep phones fast. `coverage` scores how much of
@@ -384,13 +395,15 @@ The sheet:
   videos), `story:<id>` (stories read), `reading:<story id>` (open part and
   looked-up words of a story), `lesson:<word ids>` (lessons: see `lessonRows.ts` and `lessonResults.ts` for how results
   and the Great / Perfect award fit in the count columns),
-  `day:YYYY-MM-DD` (daily
+  `game:<name>` (best score, in `correct_count`), `day:YYYY-MM-DD` (daily
   activity: optional `cards_done` / `sentences_done` columns, blank on
   other rows). `src/data/activity.ts` records day rows from review,
   sentence practice and story mark-read; `src/data/streak.ts` turns
   them into current / longest streak.
-  The optional `data` column holds JSON on `lesson:` and `reading:` rows
-  (`src/data/rowData.ts`). Without it, those stay on the device.
+  `profile:name` and `profile:stats` are what a leaderboard member shows.
+  The optional `data` column holds JSON on `lesson:`, `reading:`, `game:` and
+  `profile:` rows (`src/data/rowData.ts`). Without it, those stay on the
+  device, and the leaderboard refuses you.
 
 While the sheet is loading, saving waits for it, and changes made meanwhile
 are applied again on top of any newer row. If it can't be loaded, saving goes
@@ -414,7 +427,7 @@ Key client-side pieces (in `src/data/`):
   the login popup; pending rows flush after re-login.
 
 Profile (`src/profile/` + `routes/Profile.tsx`): streak and total
-tiles, Perfect and Great lesson counts, 30-day activity chart, the stories growth chart, a once-a-day
+tiles, Perfect and Great lesson counts, game records, 30-day activity chart, the stories growth chart, a once-a-day
 `StreakBanner` (mounted in `App.tsx`), and the header `ProfileAvatar`.
 
 Login UI (`src/login/`): `LoginGate` (mounted in `App.tsx`) shows the
@@ -429,6 +442,55 @@ position, …), the login, and the offline copy of progress with its unsent
 writes. Anything else worth keeping belongs in a progress row.
 
 Setup for new devices: `scripts/apps-script/SETUP.md`.
+
+## Leaderboard
+
+A second sheet and script, shared by everyone
+(`scripts/leaderboard-script/Code.gs`, URL in `.env`). Everyone who logs in
+as Timo, Shay or Demo is on it; Custom URL users join on the Profile page with
+the leaderboard's password, then a name.
+
+```mermaid
+sequenceDiagram
+  participant App as React app
+  participant P as Member's own script + sheet
+  participant L as Leaderboard script + sheet
+  App->>P: save profile:name / profile:stats (password)
+  App->>L: POST {action:"refresh", url} (no login password, no totals)
+  L->>P: GET url?action=profile
+  P-->>L: { name, stats }, or null if they have no name
+  L->>L: check, then add / update / remove the row for url
+  L-->>App: listed, removed, hidden, or why not
+```
+
+The leaderboard reads a member's totals from their own backend and ignores
+whatever the caller sends. Backend URLs are public, so this is what keeps
+others from changing your row. Adding a URL that isn't listed takes the
+leaderboard's own password (its hash is the script property
+`JOIN_PWD_HASH`), except for those
+in `NO_PASSWORD`, which must match `login/profiles.ts`. One row per URL; names are unique whatever
+their capitals, spaces, `_` or `-`. Both scripts are `@OnlyCurrentDoc`; only
+the leaderboard's may contact other addresses.
+
+In `src/leaderboard/`:
+
+- `publicProfile.ts` — the two rows. Two, so a device with an old copy can
+  save its totals without bringing back an old name. `joining` next to the
+  name means the leaderboard hasn't accepted it yet; `was` is the one it still
+  lists.
+- `join.ts` — take the login name (`login/profiles.ts`), or another one typed
+  on Profile. `publish.ts` — save, ask for a refresh, then settle the new name
+  or go back to the old one. Demo's name is fixed in the app, as its password
+  is public.
+- `joinPassword.ts`, `PasswordDialog.tsx` — ask for the leaderboard's password
+  and check it. Kept in memory only, and sent only while joining.
+- `keepPublished.ts` — gets you on the leaderboard and publishes changed totals
+  by itself, at most every two minutes. Fed by `routes/ProfilePublisher.tsx`, mounted in `App.tsx`.
+- `rank.ts` — ranking, in the browser: top 10 plus your own row.
+- `Board.tsx` — used by `/leaderboard` and the Games tab.
+
+The totals come from `routes/useProfileTotals.ts`, which the Profile page also
+uses. Tests run the real scripts over `scripts/lib/fake-google.mjs`.
 
 ## Deploy
 
@@ -448,4 +510,5 @@ Pages serves one site, so only `main` publishes.
 Not in CI and no `npm test`; two runners:
 
 - `node --test $(grep -rl node:test src --include='*.test.ts')`
-- `npx vitest run src/<folder>` for the rest (vitest isn't installed)
+- `npx vitest run src/<folder>` for the rest, and `npx vitest run scripts` for
+  the two Apps Scripts (vitest isn't installed)

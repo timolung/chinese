@@ -6,13 +6,13 @@
 
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import vm from "node:vm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setAuth } from "../../src/data/auth.ts";
 import { checkAuth, fetchProgress, writeProgress } from "../../src/data/sync.ts";
+import { fakeSheet, runScript } from "../lib/fake-google.mjs";
 import { fetchSavedVideoIds } from "../lib/saved-videos.mjs";
 
-const SOURCE = readFileSync(new URL("./Code.gs", import.meta.url), "utf8");
+const CODE = new URL("./Code.gs", import.meta.url);
 const PASSWORD = "correct horse";
 const sha256 = (s) => createHash("sha256").update(s, "utf8").digest("hex");
 
@@ -20,26 +20,6 @@ const HEADERS = ["id", "starred", "status", "ease", "due", "updated_at"];
 const T1 = "2026-12-01T00:00:00.000Z";
 const T2 = "2026-12-02T00:00:00.000Z";
 const T3 = "2026-12-03T00:00:00.000Z";
-
-// One tab: a grid of cells with the few Sheet methods the script uses.
-function fakeSheet(grid) {
-  return {
-    grid,
-    getDataRange: () => ({ getValues: () => grid.map((r) => [...r]) }),
-    getLastRow: () => grid.length,
-    getRange: (row, col, rows, cols) => ({
-      setValues(values) {
-        // Google throws when the shape doesn't match the range.
-        if (values.length !== rows || values.some((r) => r.length !== cols))
-          throw new Error("range and data size differ");
-        values.forEach((r, i) => {
-          grid[row - 1 + i] ??= Array(cols).fill("");
-          r.forEach((v, j) => (grid[row - 1 + i][col - 1 + j] = v));
-        });
-      },
-    }),
-  };
-}
 
 function backend({
   rows = [],
@@ -49,45 +29,13 @@ function backend({
   lockFree = true,
 } = {}) {
   const sheets = tabs ?? { progress: fakeSheet([headers, ...rows]) };
-  const lock = { held: 0, released: 0 };
-  const context = vm.createContext({
-    SpreadsheetApp: {
-      getActive: () => ({ getSheetByName: (name) => sheets[name] ?? null }),
-    },
-    PropertiesService: {
-      getScriptProperties: () => ({
-        getProperty: (k) => (k === "WRITE_PWD_HASH" ? hash : null),
-      }),
-    },
-    LockService: {
-      getScriptLock: () => ({
-        tryLock: () => (lockFree ? (lock.held++, true) : false),
-        releaseLock: () => void lock.released++,
-      }),
-    },
-    Utilities: {
-      DigestAlgorithm: { SHA_256: "sha256" },
-      Charset: { UTF_8: "utf8" },
-      // Apps Script returns signed bytes (-128..127).
-      computeDigest: (_, s) => [...new Int8Array(createHash("sha256").update(s, "utf8").digest())],
-    },
-    ContentService: {
-      MimeType: { JSON: "json" },
-      createTextOutput: (text) => ({ text, setMimeType() { return this; } }),
-    },
-  });
-  vm.runInContext(SOURCE, context);
-  const get = (action) => JSON.parse(context.doGet({ parameter: { action } }).text);
-  const postRaw = (contents) => JSON.parse(context.doPost({ postData: { contents } }).text);
+  // No `fetch`: this script must never contact another site.
+  const script = runScript(CODE, { sheets, properties: { WRITE_PWD_HASH: hash }, lockFree });
   return {
+    ...script,
     sheets,
-    lock,
-    get,
-    postRaw,
-    post: (body) => postRaw(JSON.stringify(body)),
-    read: (password = PASSWORD) => postRaw(JSON.stringify({ action: "read", password })),
-    write: (data, password = PASSWORD) =>
-      postRaw(JSON.stringify({ action: "progress", password, data })),
+    read: (password = PASSWORD) => script.post({ action: "read", password }),
+    write: (data, password = PASSWORD) => script.post({ action: "progress", password, data }),
     grid: () => sheets.progress.grid,
   };
 }
@@ -120,6 +68,52 @@ describe("reading", () => {
   it("explains a missing tab or id column", () => {
     expect(backend({ tabs: {} }).read().error).toMatch(/missing sheet/);
     expect(backend({ headers: ["word"], rows: [["x"]] }).read().error).toMatch(/missing id column/);
+  });
+});
+
+describe("public profile", () => {
+  const WITH_DATA = [...HEADERS, "data"];
+  const row = (id, data) => [...cells(id, T1), typeof data === "string" ? data : JSON.stringify(data)];
+  const stats = { streak: 3, overall: { learned: 12 } };
+  const profileOf = (rows, headers = WITH_DATA) => backend({ rows, headers }).get("profile");
+  const nobody = { ok: true, data: null };
+
+  it("returns the name and totals, and nothing else", () => {
+    const rows = [
+      row("w1", { secret: 1 }),
+      row("profile:name", { name: "Timo", joining: true, secret: 1 }),
+      row("profile:stats", stats),
+    ];
+    expect(profileOf(rows)).toEqual({ ok: true, data: { name: "Timo", stats } });
+    expect(profileOf(rows.slice(0, 2))).toEqual({ ok: true, data: { name: "Timo", stats: {} } });
+  });
+
+  it("is empty before joining and after leaving, even with totals saved", () => {
+    const totals = row("profile:stats", stats);
+    expect(profileOf([totals])).toEqual(nobody);
+    for (const data of ["", "{oops", "null", { leaving: true }, { name: "" }, { name: 5 }])
+      expect(profileOf([row("profile:name", data), totals])).toEqual(nobody);
+  });
+
+  it("is empty in a sheet without the data column", () => {
+    const b = backend();
+    b.write([{ ...word("profile:name"), data: JSON.stringify({ name: "Timo" }) }]);
+    expect(b.get("profile")).toEqual(nobody);
+  });
+
+  it("is changed only with the password", () => {
+    const b = backend({ headers: WITH_DATA, rows: [row("profile:name", { name: "Timo" })] });
+    const rename = { ...word("profile:name"), data: JSON.stringify({ name: "Hacked" }) };
+    expect(b.write(rename, "nope").code).toBe("unauthorized");
+    expect(b.get("profile").data.name).toBe("Timo");
+    b.write(rename);
+    expect(b.get("profile").data.name).toBe("Hacked");
+  });
+
+  it("needs no Google permission beyond its own sheet", () => {
+    const source = readFileSync(CODE, "utf8");
+    expect(source.split("\n")[0].trim()).toBe("/* @OnlyCurrentDoc */");
+    expect(source).not.toMatch(/UrlFetchApp|openById|openByUrl|DriveApp/);
   });
 });
 

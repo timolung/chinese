@@ -33,7 +33,7 @@ function useCharMeaning() {
     return (char: string): Meaning | null => {
       if (!cache.has(char)) {
         const info = lookup(char, char);
-        const m = info && toMeaning(info.vocab?.english ?? [info.gloss, ...(info.more ?? [])]);
+        const m = info && toMeaning(info.vocab?.english ?? [info.gloss, ...(info.more ?? [])], char);
         const usable = m && m.label && m.label.length <= 60 && !/\p{Script=Han}/u.test(m.label);
         cache.set(char, usable ? m : null);
       }

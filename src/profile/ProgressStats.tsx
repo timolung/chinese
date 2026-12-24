@@ -1,7 +1,8 @@
-// Profile totals + streak tiles.
+// Profile totals, a row each: streaks, words, reading, lessons, game records.
 
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { seconds, type GameName, type GameRecord } from "../games/scores.ts";
 import { AwardTiles } from "./AwardTiles.tsx";
 import { StreakIcon } from "./icons.tsx";
 
@@ -32,7 +33,7 @@ function Tile({
   onClick,
 }: {
   label: string;
-  value: number;
+  value: number | string;
   tone?: keyof typeof TONE;
   icon?: ReactNode;
   // Links to the word list, like the Home page stat tiles.
@@ -61,13 +62,27 @@ function Tile({
   );
 }
 
+// Best score, with the best average time beside it. A dash until played.
+function RecordTile({ label, record: { score, avg } }: { label: string; record: GameRecord }) {
+  return (
+    <Tile
+      label={label}
+      value={score || "—"}
+      icon={avg > 0 ? <span className="font-sans text-sm text-text-muted">{seconds(avg)} avg</span> : null}
+      to="/review/games"
+    />
+  );
+}
+
 export function ProgressStats({
   totals,
+  records,
   current,
   longest,
   onOpenStories,
 }: {
   totals: ProgressTotals;
+  records: Record<GameName, GameRecord>;
   current: number;
   longest: number;
   onOpenStories: () => void;
@@ -83,12 +98,17 @@ export function ProgressStats({
         <Tile label="Learning" value={totals.learning} tone="amber" to="/words/learning?from=profile" />
         <Tile label="Starred" value={totals.starred} tone="sky" to="/words/starred?from=profile" />
       </div>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-2 gap-2">
         <Tile label="Sentences" value={totals.sentences} to="/review/sentences" />
-        <Tile label="Lessons" value={totals.lessons} to="/review/lessons" />
         <Tile label="Stories" value={totals.stories} to="/stories" onClick={onOpenStories} />
       </div>
-      <AwardTiles counts={totals} />
+      <AwardTiles counts={totals}>
+        <Tile label="Lessons" value={totals.lessons} to="/review/lessons" />
+      </AwardTiles>
+      <div className="grid grid-cols-2 gap-2">
+        <RecordTile label="Timed record" record={records.timed} />
+        <RecordTile label="Look-alikes record" record={records.lookalikes} />
+      </div>
     </div>
   );
 }

@@ -1,20 +1,27 @@
-// Perfect and great lesson counts. Tap one for what it means; the message
-// fades away by itself.
+// Perfect and great lesson counts, in a row after the tile passed in. Tap one
+// for what it means; the message fades away by itself.
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 const AWARDS = {
-  perfect: { label: "Perfect lessons", emoji: "🎆", text: "Everything right, including translations!" },
-  great: { label: "Great lessons", emoji: "🔥", text: "Everything right, except translations!" },
+  perfect: { label: "Perfect", emoji: "🎆", text: "Everything right, including translations!" },
+  great: { label: "Great", emoji: "🔥", text: "Everything right, except translations!" },
 };
 type Award = keyof typeof AWARDS;
 
-export function AwardTiles({ counts }: { counts: Record<Award, number> }) {
+export function AwardTiles({
+  counts,
+  children,
+}: {
+  counts: Record<Award, number>;
+  children: ReactNode;
+}) {
   // taps restarts the animation when a tile is tapped again.
   const [open, setOpen] = useState<{ award: Award; taps: number } | null>(null);
   return (
     <div className="relative">
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-3 gap-2">
+        {children}
         {(["perfect", "great"] as const).map((award) => (
           <button
             key={award}

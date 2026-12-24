@@ -7,10 +7,12 @@ import { recordActivity } from "../data/activity.ts";
 import { useProgress } from "../data/useProgress.ts";
 import { useVocab } from "../data/useVocab.ts";
 import { getAnswerIn } from "../games/answerIn.tsx";
+import { LivesLeft } from "../games/LivesLeft.tsx";
+import { levelOf, recordScore, recordSpeed, totalMs } from "../games/scores.ts";
 import { speakAnswer } from "../games/sound.tsx";
 import { useGameFilter } from "../games/useGameFilter.ts";
 import { FallingWord, type FallHandle } from "../timed/FallingWord.tsx";
-import { answer, fallMs, goalOf, hasWon, isOver, isRight, LIVES, livesLeft, meaningOf, nextDrop, rightCount, startGame } from "../timed/game.ts";
+import { answer, fallMs, goalOf, hasWon, isOver, isRight, livesLeft, meaningOf, nextDrop, rightCount, startGame } from "../timed/game.ts";
 import { Review } from "../timed/Review.tsx";
 import { BackLink } from "../ui/BackLink.tsx";
 
@@ -68,12 +70,16 @@ export function TimedGame() {
 
   const { word, right, choices } = game.drop;
   const inEnglish = game.answerIn === "english";
-  const lives = livesLeft(game);
   const settle = (picked: string | null) => {
     if (last || paused) return;
     recordActivity("drill");
     speakAnswer(word.simplified, picked === right);
-    setGame(answer(game, picked, fall.current?.elapsed() ?? 0));
+    const answered = answer(game, picked, fall.current?.elapsed() ?? 0);
+    setGame(answered);
+    const score = rightCount(answered);
+    const result = { ms: totalMs(answered.answers), level: levelOf(answered.words) };
+    recordScore("timed", score, result);
+    if (isOver(answered)) recordSpeed("timed", { ...result, right: score });
   };
 
   return (
@@ -86,14 +92,7 @@ export function TimedGame() {
         <span className="tabular-nums text-text-muted">
           {rightCount(game)} / {goalOf(game)}
         </span>
-        <span role="img" aria-label={`${lives} of ${LIVES} lives left`} className="flex gap-1.5">
-          {Array.from({ length: LIVES }, (_, i) => (
-            <span
-              key={i}
-              className={`h-3 w-3 rounded-full border ${i < lives ? "border-accent bg-accent" : "border-text-dim"}`}
-            />
-          ))}
-        </span>
+        <LivesLeft left={livesLeft(game)} />
       </div>
 
       <div className="relative min-h-32 flex-1 overflow-hidden rounded-lg border border-border bg-surface">
@@ -127,7 +126,7 @@ export function TimedGame() {
             disabled={last !== null || paused}
             onClick={() => settle(c)}
             className={
-              "flex h-16 touch-manipulation items-center justify-center rounded-lg border px-3 leading-tight " +
+              "flex h-16 touch-manipulation items-center justify-center rounded-lg border px-2 leading-tight " +
               (inEnglish ? "text-sm " : "zh text-2xl ") +
               (last === null
                 ? "border-border bg-surface active:border-accent-border"

@@ -1,12 +1,12 @@
 // After the game: what was missed and what was right, with the time each took.
 
 import { useState } from "react";
+import { Average } from "../games/Average.tsx";
+import { seconds, totalMs } from "../games/scores.ts";
 import { BottomBar, PRIMARY_BUTTON, SECONDARY_BUTTON } from "../ui/BottomBar.tsx";
 import type { WordPopupToken } from "../word-card/WordPopup.tsx";
 import { WordPopupOverlay } from "../word-card/WordPopupOverlay.tsx";
 import { isRight, meaningOf, type Answer } from "./game.ts";
-
-const seconds = (ms: number) => `${(ms / 1000).toFixed(1)}s`;
 
 export function Review({
   answers,
@@ -22,7 +22,6 @@ export function Review({
   const [popup, setPopup] = useState<WordPopupToken | null>(null);
   const right = answers.filter(isRight);
   const missed = answers.filter((a) => !isRight(a));
-  const average = right.reduce((n, a) => n + a.ms, 0) / (right.length || 1);
 
   const list = (title: string, items: Answer[]) =>
     items.length > 0 ? (
@@ -66,7 +65,7 @@ export function Review({
         </h1>
         {right.length > 0 ? (
           <p className="mt-2 text-sm text-text-muted">{won ? `${right.length} words right, ${missed.length || "none"} missed, ` : ""}
-            {seconds(average)} each on average</p>
+            <Average ms={totalMs(answers)} right={right.length} /></p>
         ) : null}
       </div>
       {list("Missed", missed)}

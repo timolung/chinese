@@ -1,7 +1,7 @@
 // Which language the answers are in, for every game. The question is the
 // other one. "Default" lets each game use the one that suits it best.
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Chip } from "../ui/Chip.tsx";
 
 export type AnswerIn = "english" | "chinese";
@@ -29,6 +29,17 @@ export function getAnswerIn(gameDefault: AnswerIn): AnswerIn {
   return choice === "default" ? gameDefault : choice;
 }
 
+const subs = new Set<() => void>();
+const subscribe = (fn: () => void) => {
+  subs.add(fn);
+  return () => void subs.delete(fn);
+};
+
+// Keeps up when it is changed on the same page.
+export function useAnswerIn(gameDefault: AnswerIn): AnswerIn {
+  return useSyncExternalStore(subscribe, () => getAnswerIn(gameDefault));
+}
+
 export function AnswerInBar() {
   const [value, setValue] = useState(saved);
   const choose = (next: Choice) => {
@@ -38,6 +49,7 @@ export function AnswerInBar() {
     } catch {
       /* not saved */
     }
+    for (const s of subs) s();
   };
   return (
     <section aria-label="Answers" className="space-y-2">

@@ -8,6 +8,7 @@ import { useVocab } from "../data/useVocab.ts";
 import { updateProgress, useProgress } from "../data/useProgress.ts";
 import { matchesQuery, scoreQuery } from "../library/search.ts";
 import { SearchInput } from "../library/SearchInput.tsx";
+import { useSavedFilters } from "../library/useSavedFilters.ts";
 import { LibraryTabs } from "../ui/LibraryTabs.tsx";
 import { autoSpeak } from "../speech/autoSpeak.ts";
 import { toggleStarred } from "../review/sm2.ts";
@@ -79,6 +80,7 @@ export function Library() {
   const vocab = useVocab();
   const { data: progress } = useProgress();
   const [sp, setSp] = useSearchParams();
+  useSavedFilters(sp, setSp);
   const parsed = parseParams(sp);
   const sections = (sectionsJson as SectionsDoc).sections;
 

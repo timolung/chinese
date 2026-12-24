@@ -1,11 +1,12 @@
 // Pick a word deck and exercise type, then start a sentence session.
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import sectionsJson from "../../data/sections.json";
 import type { ReviewMode } from "../review/queries.ts";
 import { SENTENCE_SIZES, useSentenceSize } from "../review/sizeSetting.ts";
 import { SizeChips } from "../review/SizeChips.tsx";
+import { useSavedChoice } from "../ui/useSavedChoice.ts";
 import { buildDeck, deckWordIds } from "./deck.ts";
 import { usePracticeSession } from "./store.ts";
 import { useBuildCtx } from "./useBuildCtx.ts";
@@ -14,6 +15,13 @@ import type { TypeChoice } from "./types.ts";
 const sections = (sectionsJson as { sections: string[] }).sections;
 
 type DeckKey = "due" | "learning" | "learned" | "starred" | `section:${string}`;
+
+const DECKS: Array<[DeckKey, string]> = [
+  ["learning", "Learning"],
+  ["due", "Due"],
+  ["learned", "Learned"],
+  ["starred", "Starred"],
+];
 
 function modeFor(key: DeckKey): ReviewMode {
   if (key.startsWith("section:"))
@@ -40,8 +48,14 @@ export function PracticeSetup() {
   const ctx = useBuildCtx();
   const { size, setSize } = useSentenceSize();
   const start = usePracticeSession((s) => s.start);
-  const [deckKey, setDeckKey] = useState<DeckKey>("learning");
-  const [type, setType] = useState<TypeChoice>("mix");
+  const [deckKey, setDeckKey] = useSavedChoice<DeckKey>(
+    "sentences.deck.v1",
+    "learning",
+    (k) => DECKS.some(([key]) => key === k) || sections.some((s) => k === `section:${s}`),
+  );
+  const [type, setType] = useSavedChoice<TypeChoice>("sentences.type.v1", "mix", (t) =>
+    TYPES.some(({ key }) => key === t),
+  );
 
   const available = useMemo(
     () => (ctx ? deckWordIds(ctx, modeFor(deckKey), type).length : 0),
@@ -57,13 +71,6 @@ export function PracticeSetup() {
     navigate("/review/sentences/session");
   }
 
-  const decks: Array<[DeckKey, string]> = [
-    ["learning", "Learning"],
-    ["due", "Due"],
-    ["learned", "Learned"],
-    ["starred", "Starred"],
-  ];
-
   return (
     <div className="space-y-6">
       <section className="space-y-2">
@@ -71,7 +78,7 @@ export function PracticeSetup() {
           Words
         </h2>
         <div className="flex flex-wrap gap-2">
-          {decks.map(([k, label]) => (
+          {DECKS.map(([k, label]) => (
             <button key={k} className={pill(deckKey === k)} onClick={() => setDeckKey(k)}>
               {label}
             </button>

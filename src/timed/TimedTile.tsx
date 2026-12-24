@@ -2,6 +2,7 @@
 
 import { useNavigate } from "react-router-dom";
 import type { Vocab } from "../data/types.ts";
+import { HighScore } from "../games/HighScore.tsx";
 import { ModeCard } from "../review/ModeCard.tsx";
 import { MIN_WORDS } from "./game.ts";
 
@@ -17,6 +18,7 @@ export function TimedTile({ words }: { words: Vocab[] }) {
           : `Needs at least ${MIN_WORDS} words`
       }
       disabled={!enough}
+      aside={<HighScore game="timed" />}
       onClick={() => navigate("/review/games/timed")}
     />
   );

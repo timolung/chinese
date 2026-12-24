@@ -1,52 +1,66 @@
-// End of a round: first-try score and which characters got mixed up.
+// End of a round: the characters that got mixed up, side by side, then the ones
+// that were right.
 
 import { useState } from "react";
 import { BottomBar, PRIMARY_BUTTON, SECONDARY_BUTTON } from "../ui/BottomBar.tsx";
 import type { WordPopupToken } from "../word-card/WordPopup.tsx";
 import { WordPopupOverlay } from "../word-card/WordPopupOverlay.tsx";
-import type { Summary } from "./round.ts";
+import { CharacterRow } from "./CharacterRow.tsx";
+import { Compare } from "./Compare.tsx";
+import { isRight, livesLeft, mixUpsIn, msLeft, type Deck, type Round } from "./round.ts";
 
 export function Recap({
-  summary,
+  round,
+  deck,
   onAgain,
   onDone,
 }: {
-  summary: Summary;
+  round: Round;
+  deck: Deck;
   onAgain: () => void;
   onDone: () => void;
 }) {
   const [popup, setPopup] = useState<WordPopupToken | null>(null);
-  const { asked, firstTry, mixUps } = summary;
+  const right = round.answers.filter(isRight);
+  const secondsLeft = round.timeUp ? 0 : Math.max(0, Math.floor(msLeft(round) / 1000));
+  const mixUps = mixUpsIn(round);
   return (
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
-          Round done
+          {livesLeft(round) === 0 ? "Out of lives" : right.length === round.goal ? "All of them!" : "Time's up"}
         </h1>
         <p className="mt-2 text-sm text-text-muted">
-          {firstTry} of {asked} right on the first try
+          {right.length} right
+          {secondsLeft > 0 ? `, with ${secondsLeft} ${secondsLeft === 1 ? "second" : "seconds"} left` : ""}
         </p>
       </div>
       {mixUps.length > 0 ? (
         <section className="space-y-2">
-          <h2 className="text-sm font-medium text-text-muted">Mixed up</h2>
+          <h2 className="text-sm font-medium text-text-muted">Mixed up · {mixUps.length}</h2>
+          {mixUps.map((mixUp) => (
+            <Compare
+              key={mixUp.question.answer + mixUp.picked}
+              mixUp={mixUp}
+              deck={deck}
+              onOpen={setPopup}
+            />
+          ))}
+        </section>
+      ) : null}
+      {right.length > 0 ? (
+        <section className="space-y-2">
+          <h2 className="text-sm font-medium text-text-muted">Right · {right.length}</h2>
           <ul className="divide-y divide-border rounded-lg border border-border bg-surface">
-            {mixUps.map(({ word, answer, picked }) => (
-              <li key={answer + picked}>
-                <button
-                  type="button"
-                  onClick={() => setPopup({ text: word.simplified, vocab_id: word.id })}
-                  className="flex w-full items-center gap-4 px-4 py-3 text-left hover:bg-surface-raised"
-                >
-                  <span className="zh text-3xl">
-                    {answer} <span className="text-text-dim">/</span> {picked}
-                  </span>
-                  <span className="min-w-0 flex-1 truncate text-sm text-text-muted">
-                    <span className="zh text-text">{word.simplified}</span>{" "}
-                    {word.pinyin} · {word.english[0]}
-                  </span>
-                </button>
-              </li>
+            {right.map(({ question: { answer, word } }) => (
+              <CharacterRow
+                key={answer}
+                char={answer}
+                example={word}
+                color="text-text"
+                deck={deck}
+                onOpen={setPopup}
+              />
             ))}
           </ul>
         </section>

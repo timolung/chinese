@@ -3,18 +3,18 @@
 // sentence/audio attribution (CC-BY-SA requires it).
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { logout, useAuth } from "../data/auth.ts";
 import { flushProgressNow, resetProgressCache } from "../data/useProgress.ts";
-import { profileLabel } from "../login/profiles.ts";
+import { loginName, profileLabel } from "../login/profiles.ts";
 import { useProgress } from "../data/useProgress.ts";
-import { useActivity } from "../data/activity.ts";
-import { useStoriesRead } from "../stories/useStoriesRead.ts";
 import { presetReadStories } from "../stories/storyFilters.ts";
-import { useLessons } from "../lesson/lessons.ts";
+import { Membership } from "../leaderboard/Membership.tsx";
 import { KnownGrowthSparkline } from "../stories/KnownGrowthSparkline.tsx";
 import { ProgressStats } from "../profile/ProgressStats.tsx";
 import { ActivityChart } from "../profile/ActivityChart.tsx";
-import { useWordTotals } from "../profile/useWordTotals.ts";
+import { BackendUrl } from "../profile/BackendUrl.tsx";
+import { useProfileTotals } from "./useProfileTotals.ts";
 
 const BACKEND_TEMPLATE_URL =
   "https://docs.google.com/spreadsheets/d/16nwWRbFlkDiuLfUH8KJnMlvUxc9TZi3HDdZGjOw-3fk/edit?usp=sharing";
@@ -23,14 +23,7 @@ export function Profile() {
   const auth = useAuth();
   const [busy, setBusy] = useState(false);
   const { data: progress } = useProgress();
-  const activity = useActivity();
-  const words = useWordTotals();
-  const { read: storiesRead } = useStoriesRead();
-  const lessons = useLessons().filter((l) => l.completed);
-  const awarded = (award: "perfect" | "great") =>
-    lessons.filter((l) => l.results?.award === award).length;
-  let sentences = 0;
-  for (const d of activity.days.values()) sentences += d.sentences;
+  const { totals, records, activity, stats } = useProfileTotals();
 
   async function handleLogout() {
     setBusy(true);
@@ -56,8 +49,19 @@ export function Profile() {
           <p className="font-display text-xl text-text">
             {auth ? profileLabel(auth.profile) : "—"}
           </p>
-          <p className="break-all text-xs text-text-muted">{auth?.url}</p>
+          {auth ? <BackendUrl url={auth.url} /> : null}
         </div>
+        {auth ? (
+          <Membership
+            key={auth.url}
+            stats={stats}
+            loginName={loginName(auth.profile)}
+            isFixed={auth.profile === "demo"} // anyone can log in as that
+          />
+        ) : null}
+        <Link to="/leaderboard" className="block text-sm text-accent underline">
+          Leaderboard →
+        </Link>
         <button
           type="button"
           onClick={handleLogout}
@@ -69,14 +73,8 @@ export function Profile() {
       </section>
 
       <ProgressStats
-        totals={{
-          ...words,
-          sentences,
-          lessons: lessons.length,
-          perfect: awarded("perfect"),
-          great: awarded("great"),
-          stories: storiesRead.size,
-        }}
+        totals={totals}
+        records={records}
         current={activity.current}
         longest={activity.longest}
         onOpenStories={presetReadStories}

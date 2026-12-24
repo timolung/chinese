@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Progress, Vocab } from "../data/types.ts";
 import { toMeaning } from "../games/meaning.ts";
-import { answer, askable, next, startRound, summarize, type Deck, type Lookalikes, type Rng } from "./round.ts";
+import { answer, askable, isOver, livesLeft, MISS_MS, mixUpsIn, msLeft, next, rightCount, ROUND_MS, startRound, type Deck, type Lookalikes, type Rng, type Round } from "./round.ts";
 
 const word = (simplified: string, pinyin = simplified) =>
   ({ id: simplified, simplified, pinyin }) as Vocab;
@@ -34,6 +34,16 @@ const deckOf = (vocab: Vocab[], progress: Progress, lookalikes: Lookalikes): Dec
 });
 const all = learn("爱情", "心情", "请", "自己", "周末", "很", "买", "妈妈");
 const deck = deckOf(vocab, all, lookalikes);
+
+// One-character words, each with a look-alike. The first was missed `misses` times.
+function bigDeck(size: number, misses = 0): Deck {
+  const chars = Array.from({ length: size }, (_, i) => String.fromCharCode(0x4e00 + i));
+  return deckOf(
+    chars.map((c) => word(c)),
+    Object.fromEntries(chars.map((c, i) => [c, row("learned", i === 0 ? misses : 0)])) as unknown as Progress,
+    Object.fromEntries(chars.map((c) => [c, "龘"])),
+  );
+}
 
 describe("askable", () => {
   it("offers studied look-alikes first, at most three", () => {
@@ -81,19 +91,22 @@ describe("startRound", () => {
   it("needs four characters to ask about", () => {
     expect(startRound(deckOf(vocab, learn("请", "买", "很"), lookalikes))).toBeNull();
   });
-  it("asks more about words that get missed", () => {
-    const many = Array.from({ length: 40 }, (_, i) => String.fromCharCode(0x4e00 + i));
-    const big = deckOf(
-      many.map((c) => word(c)),
-      Object.fromEntries(many.map((c, i) => [c, row("learned", i === 0 ? 9 : 0)])) as unknown as Progress,
-      Object.fromEntries(many.map((c) => [c, "龘"])),
-    );
+  it("asks about every character there is, more than a minute's worth", () => {
+    for (const [size, goal] of [[7, 7], [120, 120], [500, 200]]) {
+      const round = startRound(bigDeck(size), seeded(size))!;
+      expect(round.goal).toBe(goal);
+      expect(new Set(round.questions.map((q) => q.answer)).size).toBe(goal);
+    }
+  });
+  it("asks earlier about words that get missed", () => {
+    const big = bigDeck(40, 9);
+    const [first, second] = big.words.map((w) => w.simplified);
     let weak = 0;
     let usual = 0;
     for (let seed = 0; seed < 200; seed++) {
-      const asked = startRound(big, seeded(seed))!.questions.map((q) => q.answer);
-      if (asked.includes(many[0])) weak++;
-      if (asked.includes(many[1])) usual++;
+      const asked = startRound(big, seeded(seed))!.questions.slice(0, 10).map((q) => q.answer);
+      if (asked.includes(first)) weak++;
+      if (asked.includes(second)) usual++;
     }
     expect(weak).toBeGreaterThan(usual * 2);
   });
@@ -103,36 +116,88 @@ describe("a round", () => {
   const q = (w: string, a: string, ...wrong: string[]) => ({
     word: vocab.find((v) => v.simplified === w)!, answer: a, choices: [a, ...wrong], retry: false,
   });
-  const start = { questions: [q("爱情", "情", "请", "清"), q("自己", "己", "已")], answers: [], index: 0 };
+  const start: Round = {
+    goal: 2, questions: [q("爱情", "情", "请", "清"), q("自己", "己", "已")], answers: [], index: 0, timeUp: false,
+  };
 
-  it("brings a miss back once, in another word, with the same mix-up", () => {
-    let r = answer(start, "请", deck, seeded(1));
+  it("brings a miss back in another word, with the same mix-up, until it is right", () => {
+    let r = answer(start, "请", 900, deck, seeded(1));
     expect(r.questions).toHaveLength(3);
     expect(r.questions[2]).toMatchObject({ answer: "情", retry: true, word: { simplified: "心情" } });
     expect(r.questions[2].choices).toContain("请");
-    r = answer(next(r), "己", deck);
-    r = answer(next(r), "清", deck);
-    expect(r.questions).toHaveLength(3); // a second miss isn't asked again
-    expect(summarize(r)).toMatchObject({
-      asked: 2,
-      firstTry: 1,
-      mixUps: [{ answer: "情", picked: "请" }, { answer: "情", picked: "清" }],
-    });
+    r = answer(next(r), "己", 900, deck);
+    r = answer(next(r), "清", 900, deck);
+    expect(r.questions[3]).toMatchObject({ answer: "情", retry: true });
+    expect([rightCount(r), livesLeft(r), isOver(r)]).toEqual([1, 1, false]);
+    r = answer(next(r), "情", 900, deck);
+    expect([rightCount(r), livesLeft(r), isOver(r)]).toEqual([2, 1, true]);
+    expect(mixUpsIn(r)).toMatchObject([
+      { question: { answer: "情" }, picked: "请" },
+      { question: { answer: "情" }, picked: "清" },
+    ]);
   });
   it("reuses the word when there is no other", () => {
-    const r = answer({ ...start, index: 1, answers: [{ question: start.questions[0], picked: "情" }] }, "已", deck);
-    expect(r.questions[2].word.simplified).toBe("自己");
+    const first = answer(start, "情", 900, deck);
+    expect(answer(next(first), "已", 900, deck).questions[2].word.simplified).toBe("自己");
   });
   it("ignores a second tap and waits for an answer", () => {
-    const r = answer(start, "情", deck);
-    expect(answer(r, "请", deck)).toBe(r);
+    const r = answer(start, "情", 900, deck);
+    expect(answer(r, "请", 900, deck)).toBe(r);
     expect(next(start)).toBe(start);
   });
   it("lists each mix-up once, whichever way round", () => {
     const answers = [
-      { question: q("爱情", "情", "请"), picked: "请" },
-      { question: q("请", "请", "情"), picked: "情" },
+      { question: q("爱情", "情", "请"), picked: "请", ms: 900 },
+      { question: q("请", "请", "情"), picked: "情", ms: 900 },
     ];
-    expect(summarize({ questions: [], answers, index: 2 }).mixUps).toHaveLength(1);
+    expect(mixUpsIn({ ...start, answers, index: 2 })).toHaveLength(1);
+  });
+
+  // Answers until the round is over, missing the ones listed.
+  const play = (size: number, missAt: number[], ms = 900) => {
+    const big = bigDeck(size);
+    let r = startRound(big, seeded(size))!;
+    for (;;) {
+      const { answer: right } = r.questions[r.index];
+      r = answer(r, missAt.includes(r.answers.length) ? "龘" : right, ms, big, seeded(1));
+      if (isOver(r)) return r;
+      r = next(r);
+    }
+  };
+  it("lasts a minute", () => {
+    const r = play(120, [], 2500);
+    expect([rightCount(r), msLeft(r)]).toEqual([24, 0]);
+  });
+  it("takes longer for a miss", () => {
+    expect(msLeft(answer(start, "情", 900, deck))).toBe(ROUND_MS - 900);
+    expect(msLeft(answer(start, "请", 900, deck))).toBe(ROUND_MS - 900 - MISS_MS);
+    expect(rightCount(play(120, [], 2000))).toBe(30);
+    expect(rightCount(play(120, [2, 5], 2000))).toBe(26);
+  });
+  it("counts an answer just as time runs out, but no time beyond", () => {
+    const r = answer(start, "情", ROUND_MS + 80, deck);
+    expect([rightCount(r), msLeft(r), isOver(r)]).toEqual([1, 0, true]);
+  });
+  it("is over when the time is up with a question open", () => {
+    expect(isOver(start)).toBe(false);
+    expect(isOver({ ...start, timeUp: true })).toBe(true);
+  });
+  it("ends on the third miss", () => {
+    const r = play(120, [3, 9, 16]);
+    expect([rightCount(r), livesLeft(r), r.answers.length]).toEqual([14, 0, 17]);
+    expect(msLeft(r)).toBe(ROUND_MS - 17 * 900 - 3 * MISS_MS);
+  });
+  it("ends when every character is right, so a few easy ones can't be farmed", () => {
+    const r = play(10, [0, 4]);
+    expect([rightCount(r), r.answers.length, livesLeft(r)]).toEqual([10, 12, 1]);
+  });
+  it("asks a missed character again five questions later", () => {
+    const { questions, answers } = play(120, [3]);
+    expect(questions[9]).toMatchObject({ retry: true, answer: answers[3].question.answer });
+    expect(questions.filter((q) => q.retry)).toHaveLength(1);
+  });
+  it("gives a life back at 50 right", () => {
+    expect(livesLeft(play(50, [4]))).toBe(3);
+    expect(livesLeft(play(25, [4]))).toBe(2);
   });
 });

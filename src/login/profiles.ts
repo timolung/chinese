@@ -30,6 +30,9 @@ export const PROFILES: Profile[] = [
   },
 ];
 
+// The name someone logs in with, "" for a custom URL.
+export const loginName = (id: ProfileId) => (id === "custom" ? "" : profileLabel(id));
+
 export function profileLabel(id: ProfileId): string {
   return PROFILES.find((p) => p.id === id)?.label ?? "Custom";
 }

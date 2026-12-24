@@ -21,8 +21,9 @@ Also add these optional headers anywhere in row 1 (the script maps
 columns by name; a missing header just drops that field on write):
 `story_seen_count`, `story_last_seen`, `cards_done`, `sentences_done`,
 `data`.
-`data` syncs unfinished lessons, your place in a story and the words you
-looked up. Without it they stay on the device.
+`data` syncs unfinished lessons, your place in a story, the words you
+looked up and your game times. Without it they stay on the device, and you
+can't be on the leaderboard.
 `cards_done` / `sentences_done` hold daily activity counts on
 `day:YYYY-MM-DD` rows (streaks and the Profile charts); they stay blank
 on every other row.
@@ -92,6 +93,9 @@ Either add it as a named profile in `src/login/profiles.ts`, or pick
 
 Open `<url>?action=version` in a browser and expect
 `{"ok":true,"data":{"version":"..."}}`, matching `VERSION` in `Code.gs`.
+`<url>?action=profile` also works without the password. It shows what the
+leaderboard can read: `{"ok":true,"data":null}` until you have a
+name there, then that name and your totals, and nothing else.
 Everything else needs the password: POSTs with a JSON body
 `{ action, password, data? }` (`auth`, `read`, `progress`).
 Check the password from a terminal:
@@ -125,3 +129,8 @@ and pick **New version** from the version dropdown. The URL stays
 the same; code updates propagate immediately. Do this for every
 deployment (Timo, Shay, Demo) whenever `Code.gs` changes: the site and
 the script must speak the same protocol.
+
+Don't use **New deployment** for this: it makes a new URL, and the leaderboard
+would see you as someone else, with your username taken by your old row. If
+the URL has to change, ask the leaderboard's owner to delete your old row, then
+join again.

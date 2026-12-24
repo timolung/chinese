@@ -4,6 +4,7 @@ import { AnswerInBar } from "../games/answerIn.tsx";
 import { FilterBar } from "../games/FilterBar.tsx";
 import { SoundBar } from "../games/sound.tsx";
 import { useGameFilter } from "../games/useGameFilter.ts";
+import { GamesLeaderboards } from "../leaderboard/GamesLeaderboards.tsx";
 import { LookalikeTile } from "../lookalikes/LookalikeTile.tsx";
 import { TimedTile } from "../timed/TimedTile.tsx";
 import { ReviewTabs } from "../ui/ReviewTabs.tsx";
@@ -24,10 +25,11 @@ export function Games() {
       <FilterBar filter={filter} count={words.length} onChange={setFilter} />
       <AnswerInBar />
       <SoundBar />
-      <section className="grid gap-3 sm:grid-cols-2">
-        <LookalikeTile words={words} />
+      <section className="grid auto-rows-fr gap-3 sm:grid-cols-2">
         <TimedTile words={words} />
+        <LookalikeTile words={words} />
       </section>
+      <GamesLeaderboards />
     </div>
   );
 }

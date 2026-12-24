@@ -1,22 +1,23 @@
-// Look-alike drill: tell similar characters apart. The round lives only on
-// this page, and results never touch flashcard scheduling.
+// Look-alike drill: how many similar characters can you tell apart in a
+// minute? The round lives only on this page, and results never touch
+// flashcard scheduling.
 
 import { useEffect, useRef, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { useCharBreakdown } from "../breakdown-drilldown/useCharBreakdown.ts";
 import { recordActivity } from "../data/activity.ts";
 import { getAnswerIn } from "../games/answerIn.tsx";
+import { LivesLeft } from "../games/LivesLeft.tsx";
+import { levelOf, recordScore, totalMs } from "../games/scores.ts";
 import { speakAnswer } from "../games/sound.tsx";
 import { useGameFilter } from "../games/useGameFilter.ts";
-import { Compare } from "../lookalikes/Compare.tsx";
+import { Clock } from "../lookalikes/Clock.tsx";
 import { QuestionCard } from "../lookalikes/QuestionCard.tsx";
 import { Recap } from "../lookalikes/Recap.tsx";
-import { answer, next, startRound, summarize, type Deck } from "../lookalikes/round.ts";
+import { answer, isOver, livesLeft, MISS_MS, msLeft, next, rightCount, ROUND_MS, startRound, type Deck } from "../lookalikes/round.ts";
 import { useDeck } from "../lookalikes/useDeck.ts";
 import { BackLink } from "../ui/BackLink.tsx";
-import { BottomBar, PRIMARY_BUTTON } from "../ui/BottomBar.tsx";
-import type { WordPopupToken } from "../word-card/WordPopup.tsx";
-import { WordPopupOverlay } from "../word-card/WordPopupOverlay.tsx";
+
+const RIGHT_PAUSE = 250; // to see that it was right; the clock stops
 
 export function LookalikeSession() {
   const { words } = useGameFilter();
@@ -27,23 +28,31 @@ export function LookalikeSession() {
 
 function Session({ deck }: { deck: Deck }) {
   const navigate = useNavigate();
-  const { lookup } = useCharBreakdown();
   const [round, setRound] = useState(() => startRound(deck));
-  const [popup, setPopup] = useState<WordPopupToken | null>(null);
-  const nextButton = useRef<HTMLButtonElement>(null);
-  const picked = round?.answers[round.index]?.picked ?? null;
+  const shownAt = useRef(0); // when the question appeared
+  const question = round?.questions[round.index];
+  const last = round?.answers[round.index] ?? null; // the answer to it
+  const picked = last?.picked ?? null;
+  const missed = last !== null && last.picked !== last.question.answer;
 
-  // So Enter moves on after answering.
   useEffect(() => {
-    if (picked) nextButton.current?.focus({ preventScroll: true });
-  }, [picked]);
+    shownAt.current = performance.now();
+  }, [question]);
+
+  // Show the result for a moment, then move on.
+  useEffect(() => {
+    if (!last) return;
+    const t = setTimeout(() => setRound((r) => r && next(r)), missed ? MISS_MS : RIGHT_PAUSE);
+    return () => clearTimeout(t);
+  }, [last, missed]);
 
   if (!round) return <Navigate to="/review/games" replace />;
-  const question = round.questions[round.index];
-  if (!question)
+  // Over, and past the result of the last answer.
+  if (!question || (isOver(round) && !picked))
     return (
       <Recap
-        summary={summarize(round)}
+        round={round}
+        deck={deck}
         onAgain={() => setRound(startRound(deck))}
         onDone={() => navigate("/review/games")}
       />
@@ -53,43 +62,34 @@ function Session({ deck }: { deck: Deck }) {
     <div className="space-y-5">
       <div className="flex items-center justify-between gap-3">
         <BackLink to="/review/games" label="Games" />
-        <span className="text-xs text-text-dim">
+        <span className="text-sm tabular-nums text-text-muted">
           {question.retry ? "Again · " : ""}
-          {round.index + 1} / {round.questions.length}
+          {rightCount(round)} right
         </span>
+        <Clock
+          // A miss already counts the time its result is shown.
+          left={msLeft(round) + (missed ? MISS_MS : 0)}
+          running={!last || missed}
+          onEnd={() => setRound((r) => r && (r.timeUp ? r : { ...r, timeUp: true }))}
+        />
+        <LivesLeft left={livesLeft(round)} />
       </div>
       <QuestionCard
         key={round.index}
         question={question}
         picked={picked}
         meaning={deck.meaning}
-        pinyin={lookup(question.answer, question.answer)?.pinyin ?? ""}
         onPick={(choice) => {
           recordActivity("drill");
           speakAnswer(deck.meaning ? question.answer : question.word.simplified, choice === question.answer);
-          setRound(answer(round, choice, deck));
+          const answered = answer(round, choice, performance.now() - shownAt.current, deck);
+          setRound(answered);
+          recordScore("lookalikes", rightCount(answered), {
+            ms: Math.min(ROUND_MS, totalMs(answered.answers)),
+            level: levelOf(deck.words),
+          });
         }}
-        onOpen={setPopup}
       />
-      {picked ? (
-        <>
-          <Compare question={question} picked={picked} deck={deck} onOpen={setPopup} />
-          <BottomBar>
-            <button
-              ref={nextButton}
-              type="button"
-              onClick={() => {
-                setRound(next(round));
-                window.scrollTo(0, 0);
-              }}
-              className={PRIMARY_BUTTON}
-            >
-              Next
-            </button>
-          </BottomBar>
-        </>
-      ) : null}
-      <WordPopupOverlay token={popup} onClose={() => setPopup(null)} />
     </div>
   );
 }

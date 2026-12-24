@@ -5,6 +5,7 @@
 
 import type { Progress, Vocab } from "../data/types.ts";
 import type { AnswerIn } from "../games/answerIn.tsx";
+import { livesAfter } from "../games/lives.ts";
 import { overlaps, shortMeaning, toMeaning } from "../games/meaning.ts";
 
 export type Rng = () => number;
@@ -26,8 +27,6 @@ export type Game = {
   startedAt: number;
 };
 
-export const LIVES = 3;
-export const RIGHT_PER_LIFE = 50;
 export const MIN_WORDS = 8;
 
 // Each word falls a bit faster than the last, from 8 s down to 2 s. Top
@@ -40,11 +39,12 @@ export function fallMs(index: number, goal: number): number {
   return Math.round(SLOWEST * (FASTEST / SLOWEST) ** Math.min(1, index / steps));
 }
 
-export const meaningOf = (word: Vocab) => shortMeaning(word.english);
+export const meaningOf = (word: Vocab) => shortMeaning(word.english, word.simplified);
 
 // Would b also pass as right for a, or the other way round?
 const clash = (a: Vocab, b: Vocab) =>
-  a.simplified === b.simplified || overlaps(toMeaning(a.english), toMeaning(b.english));
+  a.simplified === b.simplified ||
+  overlaps(toMeaning(a.english, a.simplified), toMeaning(b.english, b.simplified));
 
 function shuffle<T>(items: T[], rng: Rng, weight: (item: T) => number = () => 1): T[] {
   return items
@@ -101,17 +101,7 @@ export function startGame(
 
 export const isRight = (a: Answer) => a.picked === a.right;
 
-// A miss costs a life; every 50th right answer gives one back, if any is lost.
-export function livesLeft({ answers }: Game): number {
-  let lives = LIVES;
-  let right = 0;
-  for (const a of answers) {
-    if (!isRight(a)) lives--;
-    else if (++right % RIGHT_PER_LIFE === 0) lives = Math.min(LIVES, lives + 1);
-  }
-  return lives;
-}
-
+export const livesLeft = (game: Game) => livesAfter(game.answers.map(isRight));
 export const rightCount = (game: Game) => game.answers.filter(isRight).length;
 export const goalOf = (game: Game) => game.words.length;
 export const hasWon = (game: Game) => rightCount(game) === goalOf(game);

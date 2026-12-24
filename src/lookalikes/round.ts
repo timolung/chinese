@@ -1,11 +1,14 @@
-// A round of look-alike questions: a studied word with one character missing,
-// and similar characters to choose from. Or, answering in English, the
-// character alone with the meanings of similar ones. Pure; never touches word
-// progress.
+// A round of look-alike questions: how many in a minute? A studied word with
+// one character missing, and similar characters to choose from. Or, answering
+// in English, the character alone with the meanings of similar ones. Three
+// lives; a missed character comes back until it is right. Pure; never touches
+// word progress.
 
 import type { Progress, Vocab } from "../data/types.ts";
 import { charactersOf } from "../data/knownCharacters.ts";
+import { livesAfter } from "../games/lives.ts";
 import { overlaps, type Meaning } from "../games/meaning.ts";
+import { totalMs } from "../games/scores.ts";
 
 export type Lookalikes = Record<string, string>; // most alike first
 export type Rng = () => number;
@@ -16,8 +19,14 @@ export type Question = {
   choices: string[]; // characters, also when shown by their meaning
   retry: boolean;
 };
-export type Answer = { question: Question; picked: string };
-export type Round = { questions: Question[]; answers: Answer[]; index: number };
+export type Answer = { question: Question; picked: string; ms: number };
+export type Round = {
+  goal: number; // characters to ask about, each counting once
+  questions: Question[]; // misses are added again a bit later
+  answers: Answer[];
+  index: number;
+  timeUp: boolean;
+};
 
 export type Deck = {
   words: Vocab[]; // the ones to ask
@@ -28,8 +37,12 @@ export type Deck = {
   meaning?: (char: string) => Meaning | null;
 };
 
-export const ROUND_SIZE = 10;
+export const ROUND_MS = 60_000;
+// How long a miss shows what each choice was, while the clock runs on.
+export const MISS_MS = 2500;
 export const MIN_QUESTIONS = 4;
+const MAX_QUESTIONS = 200; // more than anyone answers in a minute
+const BEFORE_RETRY = 5; // other questions, if there are any left
 const MAX_WRONG = 3;
 
 type Askable = Map<string, { word: Vocab; wrong: string[]; weight: number }[]>;
@@ -111,7 +124,7 @@ export function startRound(deck: Deck, rng: Rng = Math.random): Round | null {
   }));
   if (left.length < MIN_QUESTIONS) return null;
   const questions: Question[] = [];
-  while (questions.length < ROUND_SIZE && left.length > 0) {
+  while (questions.length < MAX_QUESTIONS && left.length > 0) {
     const next = pickWeighted(left, rng);
     left = left.filter((c) => c !== next);
     const { word, wrong } = pickWeighted(next.words, rng);
@@ -122,21 +135,24 @@ export function startRound(deck: Deck, rng: Rng = Math.random): Round | null {
       retry: false,
     });
   }
-  return { questions, answers: [], index: 0 };
+  return { goal: questions.length, questions, answers: [], index: 0, timeUp: false };
 }
 
-// Record an answer. A first miss is asked again at the end, in another
+// Record an answer. A miss is asked again a few questions later, in another
 // word if there is one.
 export function answer(
   round: Round,
   picked: string,
+  ms: number,
   deck: Deck,
   rng: Rng = Math.random,
 ): Round {
   const question = round.questions[round.index];
   if (!question || round.answers.length > round.index) return round;
-  const answers = [...round.answers, { question, picked }];
-  if (picked === question.answer || question.retry) return { ...round, answers };
+  const right = picked === question.answer;
+  const took = Math.min(ms, msLeft(round)) + (right ? 0 : MISS_MS);
+  const answers = [...round.answers, { question, picked, ms: took }];
+  if (right) return { ...round, answers };
 
   const words = askable(deck).get(question.answer) ?? [];
   const others = words.filter((w) => w.word.simplified !== question.word.simplified);
@@ -156,7 +172,9 @@ export function answer(
     ),
     retry: true,
   };
-  return { ...round, answers, questions: [...round.questions, again] };
+  const questions = [...round.questions];
+  questions.splice(round.index + 1 + BEFORE_RETRY, 0, again);
+  return { ...round, answers, questions };
 }
 
 export function next(round: Round): Round {
@@ -165,23 +183,25 @@ export function next(round: Round): Round {
     : round;
 }
 
-export type Summary = {
-  asked: number;
-  firstTry: number;
-  mixUps: { word: Vocab; answer: string; picked: string }[]; // once per pair
-};
+export const isRight = (a: Answer) => a.picked === a.question.answer;
+export const rightCount = (round: Round) => round.answers.filter(isRight).length;
+export const livesLeft = (round: Round) => livesAfter(round.answers.map(isRight));
+export const msLeft = (round: Round) => ROUND_MS - totalMs(round.answers);
+export const isOver = (round: Round) =>
+  round.timeUp ||
+  msLeft(round) <= 0 ||
+  livesLeft(round) === 0 ||
+  rightCount(round) === round.goal;
 
-export function summarize({ answers }: Round): Summary {
-  const first = answers.filter((a) => !a.question.retry);
-  const mixUps = new Map<string, Summary["mixUps"][number]>();
+export type MixUp = { question: Question; picked: string };
+
+// Each pair once, whichever way round.
+export function mixUpsIn({ answers }: Round): MixUp[] {
+  const mixUps = new Map<string, MixUp>();
   for (const { question, picked } of answers) {
     const key = [question.answer, picked].sort().join("");
     if (picked !== question.answer && !mixUps.has(key))
-      mixUps.set(key, { word: question.word, answer: question.answer, picked });
+      mixUps.set(key, { question, picked });
   }
-  return {
-    asked: first.length,
-    firstTry: first.filter((a) => a.picked === a.question.answer).length,
-    mixUps: [...mixUps.values()],
-  };
+  return [...mixUps.values()];
 }

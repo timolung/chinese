@@ -1,28 +1,28 @@
 // One question and its choices. Answering in Chinese: the word's sound and
 // meaning with a gap for the character. In English: the character alone, its
-// sound shown once answered. The choices stay put once answered, with the
-// comparison below.
+// sound shown once answered. After a miss, every choice gets its sound and
+// meaning; there is always room for them, so nothing moves.
 
+import { useCharBreakdown } from "../breakdown-drilldown/useCharBreakdown.ts";
 import { SpeakButton } from "../speech/SpeakButton.tsx";
-import type { WordPopupToken } from "../word-card/WordPopup.tsx";
 import type { Deck, Question } from "./round.ts";
 
 export function QuestionCard({
   question,
   picked,
   meaning,
-  pinyin,
   onPick,
-  onOpen,
 }: {
   question: Question;
   picked: string | null;
   meaning: Deck["meaning"]; // set when answering in English
-  pinyin: string; // of the character alone
   onPick: (choice: string) => void;
-  onOpen: (token: WordPopupToken) => void; // the word, once answered
 }) {
   const { word, answer, choices } = question;
+  const { lookup } = useCharBreakdown();
+  const missed = picked !== null && picked !== answer;
+  // The right character as this word reads it, the others on their own.
+  const about = (c: string) => lookup(c, c === answer && !meaning ? word.simplified : c);
   return (
     <div className="space-y-5">
       <div className="space-y-3 rounded-lg border border-border bg-surface p-5 text-center">
@@ -32,18 +32,13 @@ export function QuestionCard({
             <div
               className={`flex items-center justify-center gap-2 ${picked ? "" : "invisible"}`}
             >
-              <p className="font-display text-xl">{pinyin}</p>
+              <p className="font-display text-xl">{about(answer)?.pinyin}</p>
               <SpeakButton text={answer} size="md" label="Hear the character" />
             </div>
           </>
         ) : (
           <>
-            <button
-              type="button"
-              disabled={picked === null}
-              onClick={() => onOpen({ text: word.simplified, vocab_id: word.id })}
-              className="zh mx-auto flex justify-center gap-1 text-5xl leading-none"
-            >
+            <p className="zh flex justify-center gap-1 text-5xl leading-none">
               {[...word.simplified].map((c, i) =>
                 c !== answer ? (
                   <span key={i}>{c}</span>
@@ -58,7 +53,7 @@ export function QuestionCard({
                   />
                 ),
               )}
-            </button>
+            </p>
             <div className="flex items-center justify-center gap-2">
               <p className="font-display text-xl">{word.pinyin}</p>
               <SpeakButton text={word.simplified} size="md" label="Hear the word" />
@@ -78,18 +73,36 @@ export function QuestionCard({
             disabled={picked !== null}
             onClick={() => onPick(c)}
             className={
-              "touch-manipulation rounded-lg border leading-tight transition-colors " +
-              (meaning ? "min-h-16 px-3 py-2 text-sm " : "zh py-4 text-5xl ") +
+              "touch-manipulation rounded-lg border px-2 py-2 leading-tight transition-colors " +
               (picked === null
                 ? "border-border bg-surface hover:border-accent-border hover:text-accent"
                 : c === answer
                   ? "border-accent bg-accent-bg text-accent-fg"
                   : c === picked
                     ? "border-[var(--warn)] bg-[var(--warn)]/15 text-[var(--warn)]"
-                    : "border-border bg-surface opacity-40")
+                    : `border-border bg-surface ${missed ? "" : "opacity-40"}`)
             }
           >
-            {meaning ? meaning(c)?.label : c}
+            <span className="block h-6 truncate font-display text-base">
+              {missed ? (
+                <>
+                  {meaning ? <span className="zh mr-1.5">{c}</span> : null}
+                  {about(c)?.pinyin}
+                </>
+              ) : null}
+            </span>
+            {meaning ? (
+              <span className="flex min-h-12 items-center justify-center text-sm">
+                {meaning(c)?.label}
+              </span>
+            ) : (
+              <>
+                <span className="zh block text-5xl leading-tight">{c}</span>
+                <span className="mt-1 line-clamp-2 h-8 text-xs leading-4">
+                  {missed ? about(c)?.gloss : null}
+                </span>
+              </>
+            )}
           </button>
         ))}
       </div>

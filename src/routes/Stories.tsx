@@ -1,12 +1,9 @@
 // Stories gallery. Filter by HSK level, section, and read-state.
 // Sorted by how much of each story you can read (default), by HSK level
-// or by book. Default read filter is unread so new visits
-// surface what's next.
-// Filter state lives in sessionStorage so the back button from a
-// story reader restores the previous view, without relying on router
-// history semantics (HashRouter + useSearchParams has edge cases).
+// or by book. Default read filter is unread, to surface what's next.
+// The filters are remembered on this device (storyFilters.ts).
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import storiesIndex from "../../data/stories.index.json";
 import { groupByReadiness, STRETCH_PCT } from "../coverage/coverage.ts";
@@ -20,111 +17,30 @@ import {
 } from "../stories/groupStories.ts";
 import { StoryGroups } from "../stories/StoryGroups.tsx";
 import { useStoriesRead } from "../stories/useStoriesRead.ts";
-import { HSK_KEY, READ_KEY, SECTION_KEY, SORT_KEY } from "../stories/storyFilters.ts";
+import { HSK_KEY, READ_KEY, SECTION_KEY, SORT_KEY, useStoryFilter } from "../stories/storyFilters.ts";
 import type { StoryIndexEntry } from "../stories/types.ts";
 
 const index = storiesIndex as StoryIndexEntry[];
+const sections = [...new Set(index.map((e) => e.section))].sort();
 
 type HskLevel = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 type HskFilter = "all" | HskLevel;
-type ReadFilter = "all" | "unread" | "read";
-type SortBy = "level" | "story" | "ready";
+const READ_FILTERS = ["all", "unread", "read"] as const;
+type ReadFilter = (typeof READ_FILTERS)[number];
+const SORTS = ["level", "story", "ready"] as const;
+type SortBy = (typeof SORTS)[number];
 
 const HSK_LEVELS: HskLevel[] = [1, 2, 3, 4, 5, 6, 7];
-
-function readHsk(): HskFilter {
-  try {
-    const v = sessionStorage.getItem(HSK_KEY);
-    const n = Number(v);
-    if (Number.isFinite(n) && n >= 1 && n <= 7) return n as HskLevel;
-  } catch {
-    /* ignore */
-  }
-  return "all";
-}
-
-function readSection(): string {
-  try {
-    return sessionStorage.getItem(SECTION_KEY) ?? "all";
-  } catch {
-    return "all";
-  }
-}
-
-function readReadFilter(): ReadFilter {
-  try {
-    const v = sessionStorage.getItem(READ_KEY);
-    if (v === "all" || v === "read") return v;
-  } catch {
-    /* ignore */
-  }
-  return "unread";
-}
-
-function readSortBy(): SortBy {
-  try {
-    const v = sessionStorage.getItem(SORT_KEY);
-    if (v === "level" || v === "story") return v;
-  } catch {
-    /* ignore */
-  }
-  return "ready";
-}
-
-function persist(key: string, value: string) {
-  try {
-    if (value === "all") sessionStorage.removeItem(key);
-    else sessionStorage.setItem(key, value);
-  } catch {
-    /* ignore */
-  }
-}
-
-function persistReadFilter(v: ReadFilter) {
-  try {
-    // "unread" is the default; clear the key so a default visit
-    // doesn't carry a stale explicit value.
-    if (v === "unread") sessionStorage.removeItem(READ_KEY);
-    else sessionStorage.setItem(READ_KEY, v);
-  } catch {
-    /* ignore */
-  }
-}
-
-function persistSortBy(v: SortBy) {
-  try {
-    if (v === "ready") sessionStorage.removeItem(SORT_KEY);
-    else sessionStorage.setItem(SORT_KEY, v);
-  } catch {
-    /* ignore */
-  }
-}
 
 export function Stories() {
   const { read, has: isRead } = useStoriesRead();
   const { status, scoreOf, retry } = useStoryCoverage();
-  const [hsk, setHskState] = useState<HskFilter>(readHsk);
-  const [section, setSectionState] = useState<string>(readSection);
-  const [readFilter, setReadFilterState] =
-    useState<ReadFilter>(readReadFilter);
-  const [sortBy, setSortByState] = useState<SortBy>(readSortBy);
-
-  const setHsk = (v: HskFilter) => {
-    setHskState(v);
-    persist(HSK_KEY, String(v));
-  };
-  const setSection = (v: string) => {
-    setSectionState(v);
-    persist(SECTION_KEY, v);
-  };
-  const setReadFilter = (v: ReadFilter) => {
-    setReadFilterState(v);
-    persistReadFilter(v);
-  };
-  const setSortBy = (v: SortBy) => {
-    setSortByState(v);
-    persistSortBy(v);
-  };
+  const [hskKey, setHskKey] = useStoryFilter<string>(HSK_KEY, "all", ["all", ...HSK_LEVELS.map(String)]);
+  const hsk: HskFilter = hskKey === "all" ? "all" : (Number(hskKey) as HskLevel);
+  const setHsk = (v: HskFilter) => setHskKey(String(v));
+  const [section, setSection] = useStoryFilter<string>(SECTION_KEY, "all", ["all", ...sections]);
+  const [readFilter, setReadFilter] = useStoryFilter<ReadFilter>(READ_KEY, "unread", READ_FILTERS);
+  const [sortBy, setSortBy] = useStoryFilter<SortBy>(SORT_KEY, "ready", SORTS);
 
   const anyFilter =
     hsk !== "all" ||
@@ -140,12 +56,6 @@ export function Stories() {
     setReadFilter("all");
     setSortBy("ready");
   };
-
-  const sections = useMemo(() => {
-    const s = new Set<string>();
-    for (const e of index) s.add(e.section);
-    return [...s].sort();
-  }, []);
 
   // Everything but the level filter, so the level menu can say how many
   // stories each choice would show.
