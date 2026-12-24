@@ -6,7 +6,7 @@ import type { Corpus } from "../sentences/corpusStore.ts";
 import type { Sentence } from "../sentences/types.ts";
 import { pickDecoys } from "./decoys.ts";
 import { chooseBlanks } from "./blanks.ts";
-import { glossWords, pickDistractors, pickPeers } from "./distractors.ts";
+import { glossWords, pickDistractors, pickLookalike, pickPeers } from "./distractors.ts";
 import { pickSentence } from "./pickSentence.ts";
 import { shuffle } from "./rng.ts";
 import type { ExerciseType, Item, Rng, Tile, TypeChoice } from "./types.ts";
@@ -38,6 +38,31 @@ function shuffledTiles(s: Sentence, decoys: string[], rng: Rng): Tile[] {
   return shuffle(all, rng);
 }
 
+// Wrong choices for a lesson, most important first: a word that looks like the
+// answer, another lesson word, and one that looks like that. Two pairs, as the
+// answer would stand out if it alone had a look-alike.
+function pickHard(
+  ctx: BuildCtx,
+  args: {
+    target: Vocab;
+    peers: Vocab[];
+    exclude: Set<string>;
+    avoidGloss: Set<string>;
+    known: (v: Vocab) => boolean;
+  },
+): Vocab[] {
+  const { target, peers } = args;
+  const exclude = new Set([...args.exclude, ...peers.map((p) => p.simplified)]);
+  const lookalike = (to: Vocab) => {
+    const v = pickLookalike({ ...args, to, exclude, vocab: ctx.vocab, rng: ctx.rng });
+    if (v) exclude.add(v.simplified);
+    return v;
+  };
+  const first = lookalike(target);
+  const [peer] = pickPeers({ ...args, k: 1, rng: ctx.rng });
+  return [first, peer, peer && lookalike(peer)].filter((v) => !!v);
+}
+
 export function makeItem(
   ctx: BuildCtx,
   wordId: string,
@@ -45,7 +70,7 @@ export function makeItem(
   attempt: 1 | 2,
   exclude?: Set<string>,
   maxUnknown?: number, // see pickSentence
-  // Fill: words to use for one or two of the target's wrong choices.
+  // The lesson's words. With them, wrong choices are harder to tell apart.
   peers?: Vocab[],
 ): Item | null {
   const v = ctx.vocabById.get(wordId);
@@ -89,7 +114,7 @@ export function makeItem(
       for (const a of answers) {
         const mixed =
           peers && a.simplified === v.simplified
-            ? pickPeers({ target: a, peers, k: ctx.rng() < 0.5 ? 1 : 2, exclude, avoidGloss, rng: ctx.rng })
+            ? pickHard(ctx, { target: a, peers, exclude, avoidGloss, known }).slice(0, per)
             : [];
         for (const d of mixed) exclude.add(d.simplified);
         const got = [
@@ -113,6 +138,7 @@ export function makeItem(
         vocabByHeadword: ctx.vocabByHeadword,
         rng: ctx.rng,
         known,
+        peers,
       });
       item.tiles = shuffledTiles(s, decoys, ctx.rng);
     }

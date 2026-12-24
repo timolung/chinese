@@ -1,8 +1,30 @@
-// Sentences on words from outside the lesson, mixed in once every lesson
-// word has had its first flashcard: one after every one to three lesson
-// exercises, about a quarter of a lesson without misses.
+// Words from outside the lesson, mixed in so it isn't always one of the same
+// five.
+// Flashcards: one after every two of the lesson's.
+// Sentences: once every lesson word has had its first flashcard, one after
+// every one to three lesson exercises, about a quarter of a lesson without
+// misses.
 
-import { nextWord, type Run } from "./engine.ts";
+import { nextWord, STAGES, type Run } from "./engine.ts";
+
+const CARD_GAP = 2;
+export const MAX_CARDS = 5;
+
+export function cardDue(run: Run): boolean {
+  const cards = run.cards ?? [];
+  const next = nextWord(run);
+  return (
+    cards.length < MAX_CARDS &&
+    run.turn - (cards.at(-1)?.turn ?? 0) >= CARD_GAP &&
+    run.reviews?.at(-1)?.turn !== run.turn && // never two in a row
+    next !== null &&
+    STAGES[next.stage] === "flash"
+  );
+}
+
+export function addCard(run: Run, wordId: string): Run {
+  return { ...run, cards: [...(run.cards ?? []), { id: wordId, turn: run.turn }] };
+}
 
 export const MAX_GAP = 3; // lesson exercises between two reviews: 1 to this
 export const MAX_REVIEWS = 8; // so a lesson with many misses doesn't drag on
@@ -24,6 +46,7 @@ export function reviewDue(run: Run): boolean {
   return (
     reviews.length < MAX_REVIEWS &&
     run.turn - last >= gapAfter(run) &&
+    run.cards?.at(-1)?.turn !== run.turn &&
     nextWord(run) !== null
   );
 }

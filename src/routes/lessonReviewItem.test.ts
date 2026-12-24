@@ -3,13 +3,14 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { ProgressRow, Vocab } from "../data/types.ts";
 import { startNextPart, startRun } from "../lesson/engine.ts";
-import { addReview } from "../lesson/mixedReview.ts";
+import { addCard, addReview } from "../lesson/mixedReview.ts";
 import { needWeight } from "../review/need.ts";
 import { createInitial, markLearned } from "../review/sm2.ts";
 import { makeItem, type BuildCtx } from "../sentence-practice/buildItems.ts";
+import { looksLike } from "../sentence-practice/distractors.ts";
 import { seeded } from "../sentence-practice/rng.ts";
 import type { Sentence } from "../sentences/types.ts";
-import { lessonReviewItem } from "./lessonReviewItem.ts";
+import { lessonCard, lessonReviewItem, lookalikeIn } from "./lessonReviewItem.ts";
 
 const read = (f: string) => JSON.parse(readFileSync(`data/${f}`, "utf8"));
 const rawVocab = read("vocab.json");
@@ -102,7 +103,7 @@ describe("review sentences in a lesson", () => {
 });
 
 describe("fill-in choices in a lesson", () => {
-  it("usually include one or two other lesson words, never repeated", () => {
+  it("usually include another lesson word, never repeated", () => {
     const words = new Set(lesson.map((v) => v.simplified));
     let mixed = 0;
     let total = 0;
@@ -118,5 +119,69 @@ describe("fill-in choices in a lesson", () => {
       }
     expect(total).toBeGreaterThan(0);
     expect(mixed / total).toBeGreaterThan(0.8);
+  });
+
+  it("include words that look like the answer, and as many that look like another", () => {
+    const five = ["安全", "便宜", "教室", "请", "时间"].map((w) => vocab.find((v) => v.simplified === w)!);
+    let own = 0;
+    let other = 0;
+    let total = 0;
+    for (const v of five)
+      for (let seed = 1; seed <= 20; seed++) {
+        const item = makeItem(ctx(seed * 31), v.id, ["fill"], 1, undefined, Infinity, five);
+        if (item?.blanks?.length !== 1) continue;
+        const wrong = item.choices!.filter((c) => !five.some((f) => f.simplified === c));
+        total++;
+        if (wrong.some((c) => looksLike(c, v.simplified))) own++;
+        const peer = item.choices!.find((c) => c !== v.simplified && five.some((f) => f.simplified === c));
+        if (peer && wrong.some((c) => looksLike(c, peer))) other++;
+      }
+    expect(total).toBeGreaterThan(20);
+    expect(own / total).toBeGreaterThan(0.8);
+    expect(other / total).toBeGreaterThan(0.6);
+  });
+});
+
+describe("look-alikes", () => {
+  it("share a character, or are single characters that look alike", () => {
+    expect(looksLike("安全", "安静")).toBe(true);
+    expect(looksLike("请", "情")).toBe(true);
+    expect(looksLike("情", "请")).toBe(true);
+    // Both could fit the same sentence.
+    expect(looksLike("时候", "有时候")).toBe(false);
+    expect(looksLike("挨", "挨着")).toBe(false);
+    expect(looksLike("安全", "安全")).toBe(false);
+    expect(looksLike("安全", "学校")).toBe(false);
+  });
+});
+
+describe("extra flashcards in a lesson", () => {
+  const p = Object.fromEntries(vocab.slice(0, 1500).map((v) => [v.id, markLearned(null, v.id)]));
+
+  it("are known words that look like a lesson word, never the same twice", () => {
+    let r = run;
+    for (let seed = 1; seed <= 5; seed++) {
+      const card = lessonCard(ctx(seed, p), r, lesson)!;
+      expect(lookalikeIn(lesson, card)).toBeDefined();
+      expect(lesson.some((v) => v.simplified === card.simplified)).toBe(false);
+      expect(r.cards?.some((c) => c.id === card.id) ?? false).toBe(false);
+      r = addCard(r, card.id);
+    }
+  });
+
+  it("are other known words when none look alike, and none when nothing is known", () => {
+    const other = vocab.find((v) => !lookalikeIn(lesson, v) && !lesson.includes(v))!;
+    const only = { [other.id]: markLearned(null, other.id) };
+    expect(lessonCard(ctx(1, only), run, lesson)?.id).toBe(other.id);
+    expect(lessonCard(ctx(1, {}), run, lesson)).toBeNull();
+  });
+
+  it("lead every second sentence too", () => {
+    const like = (r: typeof run) =>
+      Array.from({ length: 40 }, (_, seed) => lessonReviewItem(ctx(seed, p), r, lesson)!).filter(
+        (i) => lookalikeIn(lesson, vocab.find((v) => v.id === i.wordId)!),
+      ).length;
+    expect(like(run)).toBeLessThan(15);
+    expect(like(addReview(run, "x"))).toBeGreaterThan(35);
   });
 });

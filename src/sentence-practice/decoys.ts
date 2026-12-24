@@ -4,7 +4,7 @@
 
 import type { Vocab } from "../data/types.ts";
 import type { Sentence } from "../sentences/types.ts";
-import { glossWords, pickDistractors } from "./distractors.ts";
+import { glossWords, pickDistractors, pickLookalike } from "./distractors.ts";
 import { sample } from "./rng.ts";
 import type { Rng } from "./types.ts";
 
@@ -21,8 +21,9 @@ export function pickDecoys(args: {
   vocabByHeadword: Map<string, Vocab>;
   rng: Rng;
   known?: (v: Vocab) => boolean; // see pickDistractors
+  peers?: Vocab[]; // the lesson's words: one tile then looks like the target
 }): string[] {
-  const { sentence, target, vocab, vocabByHeadword, rng, known } = args;
+  const { sentence, target, vocab, vocabByHeadword, rng, known, peers } = args;
   const k = decoyCount(sentence.tok.length);
   const exclude = new Set(sentence.tok);
   const avoidGloss = new Set<string>();
@@ -40,6 +41,19 @@ export function pickDecoys(args: {
     exclude.add(v.simplified);
   };
 
+  if (peers) {
+    const v = pickLookalike({
+      to: target,
+      target,
+      vocab,
+      exclude: new Set([...exclude, ...peers.map((p) => p.simplified)]),
+      avoidGloss,
+      rng,
+      known: known ?? (() => false),
+    });
+    if (v) add(v);
+  }
+
   const sources = sample(
     [...new Set(sentence.tok)].filter(
       (t) => HAN.test(t) && vocabByHeadword.has(t),
@@ -48,6 +62,7 @@ export function pickDecoys(args: {
     rng,
   );
   for (const t of sources) {
+    if (out.length >= k) break;
     const [d] = pickDistractors({
       target: vocabByHeadword.get(t)!,
       vocab,

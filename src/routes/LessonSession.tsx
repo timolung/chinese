@@ -28,18 +28,25 @@ import { finishLesson } from "../lesson/finishLesson.ts";
 import { FlashStep } from "../lesson/FlashStep.tsx";
 import { LessonHeader } from "../lesson/LessonHeader.tsx";
 import { LessonRecap } from "../lesson/LessonRecap.tsx";
-import { addReview, reviewDue } from "../lesson/mixedReview.ts";
+import { addCard, addReview, cardDue, reviewDue } from "../lesson/mixedReview.ts";
 import { PartDone } from "../lesson/PartDone.tsx";
 import { useLessonRuns } from "../lesson/runStore.ts";
-import { OUTCOME, reviewTomorrow, scheduleRating } from "../lesson/schedule.ts";
+import {
+  applyExtraRating,
+  extraRating,
+  OUTCOME,
+  reviewTomorrow,
+  scheduleRating,
+} from "../lesson/schedule.ts";
 import { applyRating, dueByTomorrow, type Rating } from "../review/sm2.ts";
 import { waitsFor } from "../review/waits.ts";
 import { useBuildCtx } from "../sentence-practice/useBuildCtx.ts";
+import type { Vocab } from "../data/types.ts";
 import type { Item } from "../sentence-practice/types.ts";
 import { LEAVE, useLeaveGuard } from "../ui/leaveGuard.ts";
 import { stopSentence } from "../sentences/playSentence.ts";
 import { hasOtherFill, isChineseFirst, stageItem } from "./lessonItem.ts";
-import { lessonReviewItem } from "./lessonReviewItem.ts";
+import { lessonCard, lessonReviewItem, lookalikeIn } from "./lessonReviewItem.ts";
 import { LessonSentenceStep } from "./LessonSentenceStep.tsx";
 import { LessonStoryStep } from "./LessonStoryStep.tsx";
 
@@ -51,6 +58,7 @@ export function LessonSession() {
   const [answered, setAnswered] = useState<Run | null>(null);
   // Picked once per turn, so a sync doesn't swap the exercise on screen.
   const picked = useRef<{ key: string; item: Item | null }>(null);
+  const pickedCard = useRef<{ key: string; card: Vocab | null }>(null);
 
   const going = !finished && activeId ? runs[activeId]?.run : undefined;
   useLeaveGuard(
@@ -144,6 +152,33 @@ export function LessonSession() {
     );
 
   const peers = run.words.flatMap((w) => ctx.vocabById.get(w.id) ?? []);
+  if (cardDue(run)) {
+    const key = `${lessonId}:${run.turn}:card`;
+    if (pickedCard.current?.key !== key)
+      pickedCard.current = { key, card: lessonCard(ctx, run, peers) };
+    const { card } = pickedCard.current;
+    if (card) {
+      const { id } = card;
+      const like = lookalikeIn(peers, card);
+      return (
+        <div className="flex min-h-[70vh] flex-col">
+          {header}
+          <FlashStep
+            key={key}
+            card={card}
+            note={`Not in this lesson${like ? `. Looks like ${like.simplified}` : ""}`}
+            waits={waitsFor(getProgress(id), id, (r) => extraRating(getProgress(id), r))}
+            onRate={(rating) => {
+              if (useLessonRuns.getState().runs[lessonId]?.run !== run) return;
+              updateProgress(id, (prev) => applyExtraRating(prev, id, rating));
+              recordActivity("card");
+              save(lessonId, { run: addCard(run, id) });
+            }}
+          />
+        </div>
+      );
+    }
+  }
   if (reviewDue(run)) {
     const key = `${lessonId}:${run.turn}:review`;
     if (picked.current?.key !== key)

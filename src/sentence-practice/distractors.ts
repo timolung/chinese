@@ -6,6 +6,7 @@
 // entirely: 因为/由于, 很/非常 are interchangeable far more often than
 // two nouns or verbs are.
 
+import lookalikes from "../../data/lookalikes.json";
 import type { Vocab } from "../data/types.ts";
 import { sample } from "./rng.ts";
 import type { Rng } from "./types.ts";
@@ -38,7 +39,19 @@ export function scoreDistractor(target: Vocab, c: Vocab): number {
   return s;
 }
 
+const alike = lookalikes as Record<string, string>; // 请 → 情清睛晴
+
+// Easy to mix up by sight: single characters by their looks, longer words by a
+// character in common. Not when one is inside the other (时候, 有时候), as both
+// may then fit a sentence.
+export function looksLike(a: string, b: string): boolean {
+  if (a.length === 1 && b.length === 1)
+    return !!alike[a]?.includes(b) || !!alike[b]?.includes(a);
+  return [...a].some((ch) => b.includes(ch)) && !a.includes(b) && !b.includes(a);
+}
+
 const TOP = 12;
+const CLOSEST = 5; // look-alikes to choose from
 const KNOWN = 4; // a bit more than sharing a character
 
 export const FUNCTION_POS = new Set([
@@ -64,6 +77,20 @@ function allowed(c: Vocab, { target, exclude, avoidGloss }: Limits): boolean {
 // target they are. May find fewer than k.
 export function pickPeers(args: Limits & { peers: Vocab[]; k: number; rng: Rng }): Vocab[] {
   return sample(args.peers.filter((c) => allowed(c, args)), args.k, args.rng);
+}
+
+// One that looks like `to`, which is the target or another wrong choice.
+// Words the learner has met first, then ones near its level.
+export function pickLookalike(
+  args: Limits & { to: Vocab; vocab: Vocab[]; rng: Rng; known: (v: Vocab) => boolean },
+): Vocab | undefined {
+  const { to, known } = args;
+  const scored = args.vocab
+    .filter((c) => looksLike(c.simplified, to.simplified) && allowed(c, args))
+    .filter((c) => known(c) || Math.abs(c.hsk_level - to.hsk_level) <= 1)
+    .map((c) => ({ c, s: scoreDistractor(to, c) + (known(c) ? KNOWN : 0) }))
+    .sort((a, b) => b.s - a.s);
+  return sample(scored.slice(0, CLOSEST), 1, args.rng)[0]?.c;
 }
 
 export function pickDistractors(args: {

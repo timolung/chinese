@@ -41,13 +41,14 @@ export type WordRun = {
   retry?: string;
 };
 
-// reviews: sentences on other words mixed in (mixedReview.ts). They don't
-// take a turn. part: from 0, never the story. Both missing on runs saved
-// before they existed.
+// reviews, cards: sentences and flashcards on other words mixed in
+// (mixedReview.ts). They don't take a turn. part: from 0, never the story. All
+// missing on runs saved before they existed.
 export type Run = {
   turn: number;
   words: WordRun[];
   reviews?: { id: string; turn: number }[];
+  cards?: { id: string; turn: number }[];
   part?: number;
 };
 

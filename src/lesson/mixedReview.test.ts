@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { exercisesDone, grade, nextWord, startNextPart, startRun, type Outcome, type Run } from "./engine.ts";
-import { addReview, MAX_REVIEWS, reviewDue } from "./mixedReview.ts";
+import { resultsOf } from "./lessonResults.ts";
+import { addCard, addReview, cardDue, MAX_CARDS, MAX_REVIEWS, reviewDue } from "./mixedReview.ts";
 
 function play(run: Run, outcome: (turn: number) => Outcome, tag = "r"): { run: Run; log: string } {
   let log = "";
@@ -44,5 +45,38 @@ describe("reviews mixed into a lesson", () => {
     for (let i = 0; i < 9; i++) run = grade(run, { outcome: "correct" }, () => true);
     expect(reviewDue(run)).toBe(true);
     expect(reviewDue(addReview(run, "r"))).toBe(false);
+  });
+});
+
+describe("flashcards mixed into a lesson", () => {
+  // c: lesson flashcard, w: other lesson exercise, X: extra flashcard, R: sentence.
+  const log = (outcome: (turn: number) => Outcome) => {
+    let run = startRun([..."abcde"]);
+    let out = "";
+    while (!exercisesDone(run)) {
+      const next = nextWord(run);
+      if (!next) run = startNextPart(run);
+      else if (cardDue(run)) (out += "X"), (run = addCard(run, `x${out.length}`));
+      else if (reviewDue(run)) (out += "R"), (run = addReview(run, `r${out.length}`));
+      else (out += next.stage === 0 ? "c" : "w"), (run = grade(run, { outcome: outcome(run.turn) }, () => true));
+    }
+    return { out, run };
+  };
+
+  it("come after every two when the words are known", () => {
+    const { out } = log(() => "correct");
+    expect(out.slice(0, 7)).toBe("ccXccXc");
+    expect(out.match(/X/g)).toHaveLength(2);
+  });
+
+  it("go on while new words are repeated, never two extras in a row", () => {
+    const { out, run } = log((turn) => (turn < 5 ? "miss" : "correct"));
+    expect(out.match(/X/g)!.length).toBeGreaterThan(2);
+    expect(out).not.toMatch(/[XR]{2}/);
+    expect(resultsOf(run).exercises).toBe(out.length);
+  });
+
+  it("stop at the limit in a lesson full of misses", () => {
+    expect(log(() => "miss").run.cards).toHaveLength(MAX_CARDS);
   });
 });

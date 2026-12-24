@@ -11,10 +11,12 @@ import { autoSpeak } from "../speech/autoSpeak.ts";
 
 export function FlashStep({
   card,
+  note,
   waits,
   onRate,
 }: {
   card: Vocab;
+  note?: string; // under the card, once flipped
   waits: Waits;
   onRate: (rating: Rating) => void;
 }) {
@@ -34,6 +36,7 @@ export function FlashStep({
       />
       {flipped ? (
         <>
+          {note ? <p className="mt-3 text-center text-sm text-text-muted">{note}</p> : null}
           <CardDetail card={card} />
           <RatingBar onRate={onRate} waits={waits} />
         </>

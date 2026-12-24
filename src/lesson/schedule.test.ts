@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { ProgressRow } from "../data/types.ts";
 import { applyRating, markLearned, type Rating } from "../review/sm2.ts";
 import { exercisesDone, grade, MAX_EXERCISES, nextWord, startNextPart, startRun, type Outcome, type Run } from "./engine.ts";
-import { OUTCOME, reviewTomorrow, scheduleRating } from "./schedule.ts";
+import { applyExtraRating, extraRating, OUTCOME, reviewTomorrow, scheduleRating } from "./schedule.ts";
 
 const now = new Date("2026-12-23T12:00:00Z");
 const lastWeek = new Date("2026-12-16T12:00:00Z");
@@ -117,5 +117,25 @@ describe("words to review tomorrow", () => {
     }
     expect(run.words[0].state).toBe("aside");
     expect(reviewTomorrow(run.words[0], "partial")).toBe(true);
+  });
+});
+
+describe("flashcards of words from outside the lesson", () => {
+  const learned = markLearned(null, "w");
+  const later = { ...learned, due: "2999-01-01T00:00:00.000Z" };
+  const due = { ...learned, due: "2020-01-01T00:00:00.000Z" };
+
+  it("only count as practice when the word isn't due", () => {
+    expect(extraRating(later, "good")).toBeNull();
+    const row = applyExtraRating(later, "w", "good");
+    expect(row).toMatchObject({ due: later.due, interval_days: later.interval_days, status: "learned" });
+    expect(row.review_count).toBe(later.review_count + 1);
+  });
+
+  it("count as its review when it is due, or when it was forgotten", () => {
+    expect(extraRating(due, "good")).toBe("good");
+    expect(Date.parse(applyExtraRating(due, "w", "good").due)).toBeGreaterThan(Date.now());
+    expect(extraRating(later, "again")).toBe("again");
+    expect(applyExtraRating(later, "w", "again").due < later.due).toBe(true);
   });
 });

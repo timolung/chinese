@@ -5,7 +5,8 @@
 // the next review forward, never put it off.
 
 import type { ProgressRow } from "../data/types.ts";
-import { isUnseen, type Rating } from "../review/sm2.ts";
+import { applyRating, isDue, isUnseen, type Rating } from "../review/sm2.ts";
+import { countRating, practiceRating } from "../review/practice.ts";
 import type { Outcome, WordRun } from "./engine.ts";
 
 export const OUTCOME: Record<Rating, Outcome> = {
@@ -33,6 +34,21 @@ export function scheduleRating(
   if (word.shown === 0 && !reviewedToday(row, now)) return rating;
   if (outcome === "miss" && !(word.lapsed && reviewedToday(row, now))) return "again";
   return null;
+}
+
+// Flashcards of words from outside the lesson count as a review if one is due;
+// otherwise they are practice, like "Review learned words". See above for null.
+export function extraRating(row: ProgressRow | null, rating: Rating): Rating | null {
+  return isDue(row) ? rating : practiceRating(row, rating);
+}
+
+export function applyExtraRating(
+  prev: ProgressRow | null,
+  id: string,
+  rating: Rating,
+): ProgressRow {
+  const write = extraRating(prev, rating);
+  return write ? applyRating(prev, id, write) : countRating(prev, id, rating);
 }
 
 const STRUGGLED = 2; // misses: one can be a slip, or down to another word

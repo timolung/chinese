@@ -94,7 +94,7 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/sentence-corpus.json` | `import-sentence-corpus.mjs` | 9,931 tokenized sentences, 2.8 MB | `src/sentences`, sentence practice, lessons |
 | `data/grammar-points.json` | `import-sentence-corpus.mjs` | grammar points with sentence counts | grammar browser |
 | `data/sentence-literal.json` | `build-sentence-literal.mjs` | `{ [sentenceId]: gloss per tok }`, 0.9 MB | sentence practice, lessons (lazy) |
-| `data/lookalikes.json` | `build-lookalikes.mjs` | groups of easily confused characters | look-alikes game |
+| `data/lookalikes.json` | `build-lookalikes.mjs` | groups of easily confused characters | look-alikes game, lessons |
 | `data/stories/*.json` | `import-stories.mjs` (HSK 1–6), `import-wikisource.mjs` (HSK 7+, Lu Xun) | ~1,100 story chapters | `StoryReader` |
 | `data/stories.index.json` | `rebuild-stories-index.mjs` | index of all stories | story list, lessons |
 | `data/story-chars.json` | `rebuild-stories-index.mjs` | `{ [storyId]: "的12一5人" }` character counts, 1.2 MB | `src/coverage` "% readable" (lazy) |
@@ -308,9 +308,13 @@ don't use it.
   English instead of Chinese, and every other fill-in hides its English
   (`stageItem`). `engine.ts` is a pure reducer. An
   unfinished lesson is saved in its row's `data`, so another device can
-  carry on. Fill-in choices include one or two other lesson words, and
-  sentences on words from outside the lesson are mixed in
-  (`mixedReview.ts`), only as fill-ins in part 1; those never affect the award or schedule. A word that
+  carry on. To be harder than telling five words apart, fill-in choices are a
+  word that looks like the answer, another lesson word and one that looks like
+  that (`pickHard`, `looksLike`). Words you know from outside the lesson are
+  mixed in too (`mixedReview.ts`), by preference ones that look like a lesson
+  word: flashcards, which count as a review only if due, and sentences, only
+  as fill-ins in part 1, which never affect the schedule. Neither affects the
+  award. A word that
   misses two sentences or is set aside is due tomorrow (`schedule.ts`). A missed
   sentence comes back once, then others are used. A missed translation takes
   two right, that sentence and another, instead of going back a stage. A word
