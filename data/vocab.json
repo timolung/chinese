@@ -7180,7 +7180,7 @@
   {
     "id": "hsk3-2-034",
     "simplified": "不太",
-    "pinyin": "butài",
+    "pinyin": "bútài",
     "english": [
       "Not too"
     ],
@@ -7311,7 +7311,7 @@
   {
     "id": "hsk3-2-044",
     "simplified": "不一会儿",
-    "pinyin": "buyīhuìér",
+    "pinyin": "bùyīhuìr",
     "english": [
       "in a little while",
       "soon"
@@ -32216,11 +32216,8 @@
     "simplified": "大方",
     "pinyin": "dàfang",
     "english": [
-      "expert",
-      "scholar",
-      "mother earth",
-      "a type of green tea",
-      "generous"
+      "generous",
+      "natural and poised"
     ],
     "hsk_level": 4,
     "pos": "n",
@@ -32329,11 +32326,9 @@
     "simplified": "大爷",
     "pinyin": "dà ye",
     "english": [
-      "arrogant idler",
-      "self-centered show-off",
-      "(coll.) father's older brother",
+      "(respectful) older man",
       "uncle",
-      "term of respect for older man"
+      "(coll.) father's older brother"
     ],
     "hsk_level": 4,
     "pos": "n",
@@ -33158,10 +33153,8 @@
     "simplified": "二手",
     "pinyin": "èrshǒu",
     "english": [
-      "indirectly acquired",
-      "second-hand (information",
-      "equipment etc)",
-      "assistant"
+      "second-hand",
+      "used"
     ],
     "hsk_level": 4,
     "pos": "num",
@@ -34571,11 +34564,7 @@
     "simplified": "护士",
     "pinyin": "hùshi",
     "english": [
-      "graduate nurse",
-      "nana",
-      "nurse",
-      "sister",
-      "trained nurse"
+      "nurse"
     ],
     "hsk_level": 4,
     "pos": "n",
@@ -36776,8 +36765,7 @@
     "simplified": "轮子",
     "pinyin": "lún zi",
     "english": [
-      "wheel",
-      "(derog.) Falun Gong practitioner"
+      "wheel"
     ],
     "hsk_level": 4,
     "pos": "n",
@@ -36876,7 +36864,8 @@
     "simplified": "没法儿",
     "pinyin": "méifǎr",
     "english": [
-      "Can't"
+      "there's no way to",
+      "can't"
     ],
     "hsk_level": 4,
     "pos": "idiom",
@@ -37089,7 +37078,7 @@
     "simplified": "名牌儿",
     "pinyin": "míngpái r",
     "english": [
-      "Famous brand"
+      "famous brand"
     ],
     "hsk_level": 4,
     "pos": "n"
@@ -37624,7 +37613,7 @@
     "simplified": "妻子",
     "pinyin": "qīzi",
     "english": [
-      "wife and children"
+      "wife"
     ],
     "hsk_level": 4,
     "pos": "n",
@@ -41459,8 +41448,7 @@
     "simplified": "叶子",
     "pinyin": "yèzi",
     "english": [
-      "leaf",
-      "(slang) marijuana"
+      "leaf"
     ],
     "hsk_level": 4,
     "pos": "n",
@@ -41900,7 +41888,8 @@
     "simplified": "有劲儿",
     "pinyin": "yǒu jìnr",
     "english": [
-      "Strength"
+      "to have strength",
+      "energetic"
     ],
     "hsk_level": 4,
     "pos": "v"
@@ -43826,8 +43815,7 @@
     "simplified": "玻璃",
     "pinyin": "bōli",
     "english": [
-      "glass",
-      "(slang) male homosexual"
+      "glass"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -44963,9 +44951,8 @@
     "simplified": "传真",
     "pinyin": "chuánzhēn",
     "english": [
-      "portraiture",
-      "facsimile",
-      "fax"
+      "fax",
+      "to fax"
     ],
     "hsk_level": 5,
     "pos": "v",
@@ -45650,7 +45637,8 @@
     "pinyin": "dàoshi",
     "english": [
       "actually",
-      "contrariwise"
+      "on the contrary",
+      "(softens what follows)"
     ],
     "hsk_level": 5,
     "pos": "v"
@@ -45787,8 +45775,8 @@
     "simplified": "递给",
     "pinyin": "dìgěi",
     "english": [
-      "Handle",
-      "to hand it (i.e. the aforementioned item) to (sb)"
+      "to hand to",
+      "to pass to"
     ],
     "hsk_level": 5,
     "pos": "v",
@@ -47556,11 +47544,9 @@
     "simplified": "灰色",
     "pinyin": "huīsè",
     "english": [
-      "pessimistic",
-      "grey",
-      "ashy",
-      "grayness",
-      "ambiguous"
+      "gray",
+      "(fig.) gloomy",
+      "unclear, dubious"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -50016,7 +50002,7 @@
     "simplified": "年龄",
     "pinyin": "niánlíng",
     "english": [
-      "(a person's) age"
+      "age"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -50621,8 +50607,8 @@
     "simplified": "起到",
     "pinyin": "qǐdào",
     "english": [
-      "Play",
-      "(in an expression of the form 起到[qi3 dao4] + … + 作用[zuo4 yong4]) to have (a (motivating etc) effect); to play (a (stabilizing etc) role)"
+      "to play (a role)",
+      "to have (an effect)"
     ],
     "hsk_level": 5,
     "pos": "v",
@@ -52048,9 +52034,9 @@
     "simplified": "使得",
     "pinyin": "shǐde",
     "english": [
-      "usable; serviceable",
-      "feasible; workable; doable",
-      "to make; to cause; to bring about"
+      "to make",
+      "to cause",
+      "so that"
     ],
     "hsk_level": 5,
     "pos": "v",
@@ -52818,7 +52804,7 @@
     "simplified": "桃花",
     "pinyin": "táohuā",
     "english": [
-      "Peach flower"
+      "peach blossom"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -54384,8 +54370,7 @@
     "simplified": "鸭子",
     "pinyin": "yā zi",
     "english": [
-      "duck",
-      "male prostitute (slang)"
+      "duck"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -57271,7 +57256,8 @@
     "simplified": "背着",
     "pinyin": "bēizhe",
     "english": [
-      "Carry on"
+      "carrying on one's back",
+      "behind someone's back"
     ],
     "hsk_level": 6,
     "pos": "v",
@@ -58411,8 +58397,7 @@
     "simplified": "车号",
     "pinyin": "chēhào",
     "english": [
-      "Car number",
-      "vehicle number (license plate number, taxi number, bus number, train car number)"
+      "license plate number"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -60877,11 +60862,8 @@
     "simplified": "高手",
     "pinyin": "gāoshǒu",
     "english": [
-      "dab",
-      "master-hand",
-      "expert",
       "master",
-      "facility"
+      "expert"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -61688,7 +61670,7 @@
     "simplified": "很难说",
     "pinyin": "hěnnánshuō",
     "english": [
-      "Hard to say"
+      "hard to say"
     ],
     "hsk_level": 6,
     "pos": "idiom",
@@ -62134,11 +62116,8 @@
     "simplified": "吉利",
     "pinyin": "jí lì",
     "english": [
-      "Geely",
-      "Chinese car make",
-      "auspicious",
       "lucky",
-      "propitious"
+      "auspicious"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -62511,10 +62490,7 @@
     "simplified": "教育部",
     "pinyin": "jiàoyùbù",
     "english": [
-      "Education",
-      "Ministry of Education",
-      "Department of Education",
-      "Education Department"
+      "Ministry of Education"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -63974,7 +63950,7 @@
     "pinyin": "lóudào",
     "english": [
       "corridor",
-      "passageway (in storied building)"
+      "hallway"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -64517,8 +64493,7 @@
     "simplified": "母鸡",
     "pinyin": "mǔ jī",
     "english": [
-      "hen",
-      "don't know (humorous slang mimicking Cantonese 唔知, Jyutping: m4 zi1)"
+      "hen"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -68334,11 +68309,9 @@
     "simplified": "心灵",
     "pinyin": "xīnlíng",
     "english": [
-      "bright",
-      "smart",
-      "quick-witted",
       "heart",
-      "thoughts"
+      "soul",
+      "spirit"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -68670,8 +68643,7 @@
     "simplified": "烟花",
     "pinyin": "yān huā",
     "english": [
-      "fireworks",
-      "prostitute (esp. in Yuan theater)"
+      "fireworks"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -69099,10 +69071,8 @@
     "simplified": "一齐",
     "pinyin": "yīqí",
     "english": [
-      "simul",
-      "in unison",
-      "together",
-      "simultaneously"
+      "all together",
+      "at the same time"
     ],
     "hsk_level": 6,
     "pos": "adv",
@@ -69335,9 +69305,8 @@
     "simplified": "迎来",
     "pinyin": "yínglái",
     "english": [
-      "Ushered",
-      "to welcome (a visitor or newcomer)",
-      "(fig.) to usher in"
+      "to welcome",
+      "to usher in"
     ],
     "hsk_level": 6,
     "pos": "v",
@@ -70644,7 +70613,7 @@
     "simplified": "指着",
     "pinyin": "zhǐzhe",
     "english": [
-      "Poke"
+      "pointing at"
     ],
     "hsk_level": 6,
     "pos": "v",
@@ -72278,10 +72247,9 @@
     "simplified": "板块",
     "pinyin": "bǎn kuài",
     "english": [
-      "block",
-      "slab",
-      "tectonic plate",
-      "continental plate"
+      "section",
+      "sector",
+      "tectonic plate"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -72670,8 +72638,8 @@
     "simplified": "宝藏",
     "pinyin": "bǎo zàng",
     "english": [
-      "precious (mineral) deposits",
-      "(budd.) the treasure of Buddha's law"
+      "treasure",
+      "precious deposits"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -72721,7 +72689,7 @@
     "simplified": "保鲜",
     "pinyin": "bǎoxiān",
     "english": [
-      "Preservation"
+      "to keep fresh"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -72770,8 +72738,8 @@
     "simplified": "保质期",
     "pinyin": "bǎo zhì qī",
     "english": [
-      "date of use (on foodstuffs)",
-      "best before date"
+      "shelf life",
+      "best-before period"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -73121,7 +73089,7 @@
     "simplified": "备受",
     "pinyin": "bèishòu",
     "english": [
-      "to receive a great deal of (respect, criticism, attention etc)"
+      "to receive in full (respect, criticism...)"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -74063,9 +74031,7 @@
     "simplified": "标致",
     "pinyin": "biāo zhi",
     "english": [
-      "Peugeot",
-      "beautiful (of woman)",
-      "pretty"
+      "beautiful (of a woman)"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -74192,7 +74158,8 @@
     "simplified": "别看",
     "pinyin": "biékàn",
     "english": [
-      "Don't look at"
+      "even though",
+      "don't be fooled by"
     ],
     "hsk_level": 7
   },
@@ -74651,7 +74618,7 @@
   {
     "id": "hsk3-7-253",
     "simplified": "不利于",
-    "pinyin": "bulìyú",
+    "pinyin": "búlìyú",
     "english": [
       "is harmful to"
     ],
@@ -74686,13 +74653,10 @@
   {
     "id": "hsk3-7-256",
     "simplified": "不算",
-    "pinyin": "busuàn",
+    "pinyin": "búsuàn",
     "english": [
-      "Not count",
-      "to not calculate",
-      "to not count",
-      "to not be considered (as)",
-      "to have no weight"
+      "not to count as",
+      "not to be considered"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -74929,7 +74893,7 @@
   {
     "id": "hsk3-7-275",
     "simplified": "不服气",
-    "pinyin": "bufúqì",
+    "pinyin": "bùfúqì",
     "english": [
       "unwilling to accept defeat",
       "unconvinced"
@@ -75064,9 +75028,9 @@
   {
     "id": "hsk3-7-286",
     "simplified": "不难",
-    "pinyin": "bunán",
+    "pinyin": "bùnán",
     "english": [
-      "Not difficult"
+      "not difficult"
     ],
     "hsk_level": 7,
     "pos": "adv",
@@ -75116,7 +75080,7 @@
   {
     "id": "hsk3-7-290",
     "simplified": "不如说",
-    "pinyin": "burúshuō",
+    "pinyin": "bùrúshuō",
     "english": [
       "rather say"
     ],
@@ -75127,7 +75091,7 @@
   {
     "id": "hsk3-7-291",
     "simplified": "不同寻常",
-    "pinyin": "butóngxúncháng",
+    "pinyin": "bùtóngxúncháng",
     "english": [
       "unusual",
       "out of the ordinary"
@@ -75378,7 +75342,7 @@
     "simplified": "猜谜",
     "pinyin": "cāimí",
     "english": [
-      "Guess"
+      "to guess a riddle"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -77041,7 +77005,8 @@
     "simplified": "趁着",
     "pinyin": "chènzhe",
     "english": [
-      "while"
+      "while",
+      "taking advantage of"
     ],
     "hsk_level": 7,
     "pos": "prep",
@@ -77155,10 +77120,8 @@
     "simplified": "成问题",
     "pinyin": "chéngwèntí",
     "english": [
-      "Problem",
       "to be a problem",
-      "problematic",
-      "questionable"
+      "to be open to question"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -77748,11 +77711,8 @@
     "simplified": "重播",
     "pinyin": "chóngbō",
     "english": [
-      "Replay",
-      "to replay",
       "to rerun",
-      "(agriculture) to reseed",
-      "to oversow"
+      "to replay"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -78239,11 +78199,9 @@
     "simplified": "出卖",
     "pinyin": "chūmài",
     "english": [
-      "sell out",
-      "traffic",
-      "sell out",
-      "barter away",
-      "peach"
+      "to betray",
+      "to sell out",
+      "to sell"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -78313,8 +78271,8 @@
     "simplified": "出身",
     "pinyin": "chūshēn",
     "english": [
-      "class origin",
-      "family background;one's previous experience/occupation"
+      "family background",
+      "to come from (a background)"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -78338,9 +78296,9 @@
     "simplified": "出手",
     "pinyin": "chūshǒu",
     "english": [
-      "to dispose of",
-      "to spend (money)",
-      "to undertake a task"
+      "to make a move",
+      "to act",
+      "to dispose of (goods)"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -78378,11 +78336,9 @@
     "simplified": "出息",
     "pinyin": "chū xi",
     "english": [
-      "to yield interest",
-      "profit etc",
-      "to exhale (Buddhism)",
-      "future prospects",
-      "profit"
+      "promise",
+      "prospects",
+      "future"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -78452,10 +78408,8 @@
     "simplified": "出主意",
     "pinyin": "chū zhǔyi",
     "english": [
-      "Idea",
-      "to come up with ideas",
-      "to make suggestions",
-      "to offer advice"
+      "to offer advice",
+      "to come up with ideas"
     ],
     "hsk_level": 7,
     "pos": "v"
@@ -78861,10 +78815,8 @@
     "simplified": "传人",
     "pinyin": "chuán rén",
     "english": [
-      "to teach",
-      "to impart",
-      "a disciple",
-      "descendant"
+      "successor",
+      "one who carries on a skill or teaching"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -79438,7 +79390,8 @@
     "simplified": "赐教",
     "pinyin": "cìjiào",
     "english": [
-      "Enlighten me"
+      "(polite) to give instruction",
+      "to enlighten"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -80168,10 +80121,7 @@
     "simplified": "大笔",
     "pinyin": "dàbǐ",
     "english": [
-      "Large",
-      "(formal) (honorific) your writing; your handwriting",
-      "pen; calligraphy brush",
-      "a large sum of (money)"
+      "a large sum (of money)"
     ],
     "hsk_level": 7,
     "pos": "num",
@@ -80479,7 +80429,8 @@
     "simplified": "大腕儿",
     "pinyin": "dàwànr",
     "english": [
-      "Big wrist"
+      "big shot",
+      "star"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -80657,7 +80608,8 @@
     "simplified": "带头人",
     "pinyin": "dàitóurén",
     "english": [
-      "Take the leader"
+      "leader",
+      "one who takes the lead"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -81480,7 +81432,8 @@
     "simplified": "得益于",
     "pinyin": "déyìyú",
     "english": [
-      "Benefited from"
+      "to benefit from",
+      "thanks to"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -81521,9 +81474,7 @@
     "simplified": "得罪",
     "pinyin": "dézuì",
     "english": [
-      "to commit an offense",
-      "to violate the law",
-      "excuse me! (formal)"
+      "to offend"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -81709,8 +81660,7 @@
     "simplified": "低碳",
     "pinyin": "dītàn",
     "english": [
-      "Low carbon",
-      "(attributive) low-carbon; low-carb (diet)"
+      "low-carbon"
     ],
     "hsk_level": 7
   },
@@ -82226,11 +82176,9 @@
     "simplified": "点子",
     "pinyin": "diǎnzi",
     "english": [
-      "drop (of liquid)",
-      "drop",
       "idea",
-      "hint",
-      "dot"
+      "key point",
+      "drop (of liquid)"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -82336,11 +82284,8 @@
     "simplified": "垫底",
     "pinyin": "diàndǐ",
     "english": [
-      "Bottom",
-      "to put sth on the bottom",
-      "to eat sth to tide oneself over until mealtime",
-      "to lay the foundation",
-      "to come last in the rankings"
+      "to come last",
+      "to line the bottom"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -83037,7 +82982,8 @@
     "simplified": "动静",
     "pinyin": "dòng jìng",
     "english": [
-      "sound of activity or people talking",
+      "sound of activity",
+      "stir",
       "news of activity"
     ],
     "hsk_level": 7,
@@ -83807,7 +83753,7 @@
     "simplified": "多劳多得",
     "pinyin": "duō láo duō dé",
     "english": [
-      "work more and get more"
+      "more work, more pay"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -83853,10 +83799,8 @@
     "simplified": "多元",
     "pinyin": "duōyuán",
     "english": [
-      "multiplex",
-      "multicomponent",
-      "multivariate",
-      "poly-"
+      "diverse",
+      "pluralistic"
     ],
     "hsk_level": 7,
     "pos": "num",
@@ -84959,10 +84903,6 @@
     "simplified": "方言",
     "pinyin": "fāng yán",
     "english": [
-      "the first Chinese dialect dictionary",
-      "edited by Yang Xiong 揚雄|扬雄[Yang2 Xiong2] in 1st century",
-      "containing over 9000 characters",
-      "topolect",
       "dialect"
     ],
     "hsk_level": 7,
@@ -85160,11 +85100,8 @@
     "simplified": "放过",
     "pinyin": "fàngguò",
     "english": [
-      "let off",
-      "let slip",
-      "forgive",
-      "let off/slip",
-      "slip"
+      "to let off",
+      "to let slip by"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -85175,9 +85112,8 @@
     "simplified": "放水",
     "pinyin": "fàng shuǐ",
     "english": [
-      "to turn on the water",
-      "to let water out",
-      "to throw a game (sports)"
+      "to turn on or let out water",
+      "to throw a game"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -85252,7 +85188,7 @@
     "simplified": "飞往",
     "pinyin": "fēiwǎng",
     "english": [
-      "Go to"
+      "to fly to"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -85782,11 +85718,8 @@
     "simplified": "粉丝",
     "pinyin": "fěn sī",
     "english": [
-      "bean vermicelli",
-      "mung bean starch noodles",
-      "Chinese vermicelli",
-      "cellophane noodles",
-      "fan (loanword)"
+      "fan (of a celebrity)",
+      "bean vermicelli"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -86066,11 +85999,8 @@
     "simplified": "风流",
     "pinyin": "fēng liú",
     "english": [
-      "distinguished and accomplished",
-      "outstanding",
-      "talented in letters and unconventional in lifestyle",
-      "romantic",
-      "dissolute"
+      "distinguished and talented",
+      "romantic, loose in love"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -86937,9 +86867,7 @@
     "simplified": "富含",
     "pinyin": "fùhán",
     "english": [
-      "Rich",
-      "to contain in great quantities",
-      "rich in"
+      "to be rich in"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -87328,9 +87256,7 @@
     "pinyin": "gǎn qing",
     "english": [
       "actually",
-      "as it turns out",
-      "indeed",
-      "of course"
+      "so it turns out"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -87483,8 +87409,7 @@
     "pinyin": "gāng yì",
     "english": [
       "resolute",
-      "steadfast",
-      "stalwart"
+      "steadfast"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -88600,9 +88525,8 @@
     "simplified": "公示",
     "pinyin": "gōngshì",
     "english": [
-      "Publicity",
-      "to make known to the public (for information or to seek comments)",
-      "public notification"
+      "to make public (for comment)",
+      "public notice"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -88647,7 +88571,8 @@
     "simplified": "公益性",
     "pinyin": "gōngyìxìng",
     "english": [
-      "Public welfare"
+      "for the public good",
+      "non-profit"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -88871,8 +88796,7 @@
     "simplified": "供暖",
     "pinyin": "gōngnuǎn",
     "english": [
-      "Heating",
-      "to supply heating (in a building)"
+      "to supply heating"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -89342,8 +89266,8 @@
     "simplified": "骨干",
     "pinyin": "gǔ gàn",
     "english": [
-      "diaphysis (long segment of a bone)",
-      "fig. backbone"
+      "backbone",
+      "mainstay"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -89998,11 +89922,8 @@
     "simplified": "管子",
     "pinyin": "guǎn zi",
     "english": [
-      "Guanzi or Guan Zhong 管仲 (-645 BC)",
-      "famous politician of Qi 齊國|齐国 of Spring and Autumn period",
-      "Guanzi",
-      "classical book containing writings of Guan Zhong and his school",
-      "tube"
+      "tube",
+      "pipe"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -90422,8 +90343,7 @@
     "simplified": "闺女",
     "pinyin": "guīnü",
     "english": [
-      "maiden",
-      "unmarried woman",
+      "girl",
       "daughter"
     ],
     "hsk_level": 7,
@@ -91616,9 +91536,7 @@
     "simplified": "好心人",
     "pinyin": "hǎoxīnrén",
     "english": [
-      "Good people",
-      "kindhearted person",
-      "good Samaritan"
+      "kind-hearted person"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -92146,7 +92064,7 @@
     "simplified": "贺信",
     "pinyin": "hèxìn",
     "english": [
-      "Congratulate"
+      "letter of congratulations"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -92517,11 +92435,9 @@
     "simplified": "红眼",
     "pinyin": "hóngyǎn",
     "english": [
-      "Red eye",
-      "to become infuriated",
-      "to see red",
-      "envious",
-      "jealous"
+      "red-eyed",
+      "furious",
+      "envious"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -93278,11 +93194,7 @@
     "simplified": "化妆",
     "pinyin": "huàzhuāng",
     "english": [
-      "make up",
-      "bepaint",
-      "masquerade",
-      "put on make-up",
-      "make up"
+      "to put on makeup"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -93446,9 +93358,10 @@
   {
     "id": "hsk3-7-1736",
     "simplified": "怀着",
-    "pinyin": "huáizháo",
+    "pinyin": "huáizhe",
     "english": [
-      "Be with"
+      "to be filled with (a feeling)",
+      "with (hope, love...)"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -94268,11 +94181,8 @@
     "simplified": "会意",
     "pinyin": "huì yì",
     "english": [
-      "combined ideogram (one of the Six Methods 六書|六书[liu4 shu1] of forming Chinese characters)",
-      "Chinese character that combines the meanings of existing elements",
-      "also known as joint ideogram or associative compounds",
-      "to comprehend without being told explicitly",
-      "to cotton on"
+      "knowing",
+      "to understand without being told"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -94821,11 +94731,9 @@
     "simplified": "机动",
     "pinyin": "jī dòng",
     "english": [
-      "locomotive",
-      "motorized",
-      "power-driven",
-      "adaptable",
-      "flexible (use"
+      "motor-driven",
+      "flexible",
+      "mobile"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -95170,11 +95078,7 @@
     "simplified": "极度",
     "pinyin": "jídù",
     "english": [
-      "extremely",
-      "plaguey",
-      "exceedingly",
-      "deadly",
-      "vitally"
+      "extremely"
     ],
     "hsk_level": 7,
     "pos": "adv",
@@ -95334,8 +95238,8 @@
     "simplified": "急诊",
     "pinyin": "jí zhěn",
     "english": [
-      "emergency call",
-      "emergency (medical) treatment"
+      "emergency treatment",
+      "emergency room"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -95874,11 +95778,9 @@
     "simplified": "家伙",
     "pinyin": "jiā huo",
     "english": [
-      "household dish",
-      "implement or furniture",
-      "domestic animal",
-      "(coll.) guy",
-      "chap"
+      "guy",
+      "fellow",
+      "tool, thing"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -96213,9 +96115,8 @@
     "simplified": "奸诈",
     "pinyin": "jiān zhà",
     "english": [
-      "treachery",
-      "devious",
-      "a rogue"
+      "treacherous",
+      "crafty"
     ],
     "hsk_level": 7,
     "pos": "adj",
@@ -97616,11 +97517,8 @@
     "simplified": "轿车",
     "pinyin": "jiàochē",
     "english": [
-      "(horse-drawn) carriage",
-      "saloon",
-      "passenger car",
       "car",
-      "limousine"
+      "sedan"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -98437,10 +98335,9 @@
     "simplified": "借口",
     "pinyin": "jièkǒu",
     "english": [
-      "to use as an excuse",
-      "on the pretext",
       "excuse",
-      "pretext"
+      "pretext",
+      "to use as an excuse"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -98500,7 +98397,6 @@
     "simplified": "金子",
     "pinyin": "jīnzi",
     "english": [
-      "Kaneko (Japanese surname)",
       "gold"
     ],
     "hsk_level": 7,
@@ -98675,7 +98571,6 @@
     "simplified": "锦旗",
     "pinyin": "jǐnqí",
     "english": [
-      "Banner",
       "silk banner (as an award or gift)"
     ],
     "hsk_level": 7,
@@ -99909,7 +99804,7 @@
     "simplified": "就座",
     "pinyin": "jiùzuò",
     "english": [
-      "Seating seat"
+      "to take a seat"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -100429,10 +100324,7 @@
     "simplified": "卷子",
     "pinyin": "juǎnzi",
     "english": [
-      "steamed roll",
-      "spring roll",
-      "test paper",
-      "examination paper"
+      "exam paper"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -101464,7 +101356,8 @@
     "simplified": "可乘之机",
     "pinyin": "kěchéngzhījī",
     "english": [
-      "Can"
+      "an opening to exploit",
+      "an opportunity"
     ],
     "hsk_level": 7,
     "pos": "idiom",
@@ -102254,10 +102147,8 @@
     "simplified": "苦力",
     "pinyin": "kǔ lì",
     "english": [
-      "bitter work",
-      "hard toil",
-      "(loanword) coolie",
-      "unskilled Chinese laborer in colonial times"
+      "hard labor",
+      "laborer"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -102856,10 +102747,9 @@
     "simplified": "拉动",
     "pinyin": "lādòng",
     "english": [
-      "Pull",
-      "to pull",
-      "(fig.) to stimulate (economic activity)",
-      "to motivate (people to do sth)"
+      "to drive",
+      "to stimulate (the economy)",
+      "to pull"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -102980,11 +102870,9 @@
     "simplified": "来电",
     "pinyin": "lái diàn",
     "english": [
-      "incoming telegram or telephone call",
-      "your telegram",
-      "telephone call",
-      "or message",
-      "to send a telegram or make a telephone call here (i.e. to the speaker)"
+      "incoming call",
+      "to call",
+      "(of power) to come back on"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -103157,8 +103045,8 @@
     "simplified": "懒得",
     "pinyin": "lǎnde",
     "english": [
-      "not to feel like (doing sth)",
-      "disinclined to"
+      "to not feel like (doing sth)",
+      "can't be bothered to"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -103376,8 +103264,7 @@
     "simplified": "老汉",
     "pinyin": "lǎo hàn",
     "english": [
-      "old man",
-      "I (an old man referring to himself)"
+      "old man"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -103637,11 +103524,8 @@
     "simplified": "冷落",
     "pinyin": "lěng luò",
     "english": [
-      "desolate",
-      "unfrequented",
-      "to treat sb coldly",
-      "to snub",
-      "to cold shoulder"
+      "to treat coldly",
+      "desolate"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -103721,7 +103605,8 @@
     "simplified": "离谱儿",
     "pinyin": "lípǔr",
     "english": [
-      "Scientific"
+      "beyond what is reasonable",
+      "outrageous"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -103745,8 +103630,8 @@
     "simplified": "离职",
     "pinyin": "lí zhí",
     "english": [
-      "to leave one's job temporarily (e.g. for study)",
-      "to leave one's job; to resign"
+      "to leave one's job",
+      "to resign"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -103832,10 +103717,9 @@
     "simplified": "理会",
     "pinyin": "lǐhuì",
     "english": [
-      "understand",
-      "comprehend",
-      "take notice of",
-      "pay attention to"
+      "to pay attention to",
+      "to take notice of",
+      "to understand"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -105761,9 +105645,9 @@
     "simplified": "路子",
     "pinyin": "lù zi",
     "english": [
-      "method",
       "way",
-      "approach"
+      "approach",
+      "connections"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -107674,7 +107558,7 @@
     "pinyin": "miáo tou",
     "english": [
       "first signs",
-      "development (of a situation)"
+      "early indication"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -108797,9 +108681,8 @@
     "simplified": "难说",
     "pinyin": "nánshuō",
     "english": [
-      "Hard to say",
-      "hard to tell (i.e. hard to judge or hard to predict)",
-      "cannot bring oneself to say it"
+      "hard to say",
+      "hard to tell"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -108821,7 +108704,8 @@
     "simplified": "难以想象",
     "pinyin": "nányǐxiǎngxiàng",
     "english": [
-      "Unimaginable"
+      "hard to imagine",
+      "unimaginable"
     ],
     "hsk_level": 7,
     "pos": "idiom",
@@ -110542,11 +110426,8 @@
     "simplified": "片子",
     "pinyin": "piānzi",
     "english": [
-      "a roll of film",
       "film",
-      "movie",
-      "record",
-      "album"
+      "movie"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -111102,9 +110983,10 @@
   {
     "id": "hsk3-7-3140",
     "simplified": "凭着",
-    "pinyin": "píngzháo",
+    "pinyin": "píngzhe",
     "english": [
-      "Depend"
+      "relying on",
+      "by means of"
     ],
     "hsk_level": 7,
     "pos": "prep",
@@ -111587,9 +111469,6 @@
     "pinyin": "qítè",
     "english": [
       "unusual",
-      "geezer",
-      "queer",
-      "exotic",
       "peculiar"
     ],
     "hsk_level": 7,
@@ -113515,11 +113394,8 @@
     "simplified": "清明",
     "pinyin": "qīng míng",
     "english": [
-      "Qingming or Pure Brightness",
-      "5th of the 24 solar terms 二十四節氣|二十四节气[er4 shi2 si4 jie2 qi5] 5th-19th April",
-      "Pure Brightness Festival or Tomb Sweeping Day (in early April)",
-      "clear and bright",
-      "sober and calm"
+      "Qingming",
+      "Pure Brightness (5th solar term)"
     ],
     "hsk_level": 7,
     "pos": "adj",
@@ -113670,8 +113546,8 @@
     "simplified": "情愿",
     "pinyin": "qíng yuàn",
     "english": [
-      "willingness",
-      "would rather (agree to X than Y)"
+      "to be willing",
+      "would rather"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -115965,9 +115841,7 @@
     "simplified": "山川",
     "pinyin": "shānchuān",
     "english": [
-      "Mountainous",
-      "mountains and rivers",
-      "landscape"
+      "mountains and rivers"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -116351,7 +116225,8 @@
     "simplified": "上期",
     "pinyin": "shàngqī",
     "english": [
-      "Previous period"
+      "previous issue",
+      "previous period"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -116423,11 +116298,8 @@
     "simplified": "上头",
     "pinyin": "shàngtou",
     "english": [
-      "(of alcohol) to go to one's head",
-      "(old) (of a bride-to-be) to bind one's hair into a bun",
-      "(of a prostitute) to receive a patron for the first time",
       "above",
-      "on top of"
+      "the higher-ups"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -116571,7 +116443,7 @@
     "simplified": "稍候",
     "pinyin": "shāohòu",
     "english": [
-      "Wait a moment"
+      "to wait a moment"
     ],
     "hsk_level": 7,
     "pos": "adv",
@@ -116917,10 +116789,7 @@
     "pinyin": "shēn jià",
     "english": [
       "social status",
-      "price of a slave",
-      "price of a person (a sportsman etc)",
-      "worth",
-      "value (of stocks"
+      "worth of a person"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -117571,9 +117440,7 @@
     "simplified": "省事",
     "pinyin": "shěngshì",
     "english": [
-      "to simplify matters",
-      "to save trouble",
-      "to handle administrative work"
+      "to save trouble"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -117599,11 +117466,8 @@
     "simplified": "胜出",
     "pinyin": "shèngchū",
     "english": [
-      "Win",
-      "to come out on top",
-      "to win (in an election, contest etc)",
-      "success",
-      "victory"
+      "to win",
+      "to come out on top"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -117862,9 +117726,8 @@
     "simplified": "师资",
     "pinyin": "shīzī",
     "english": [
-      "persons qualifies to teach",
-      "teachers",
-      "person qualified to teach"
+      "teaching staff",
+      "teachers"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -117875,8 +117738,7 @@
     "simplified": "狮子",
     "pinyin": "shīzi",
     "english": [
-      "Leo (star sign)",
-      "Shihtzu township in Pingtung County 屏东县, Taiwan"
+      "lion"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -118919,7 +118781,7 @@
     "simplified": "手术室",
     "pinyin": "shǒushùshì",
     "english": [
-      "Operating room"
+      "operating room"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -120389,10 +120251,8 @@
     "simplified": "说老实话",
     "pinyin": "shuōlǎoshihuà",
     "english": [
-      "Truth",
       "to be honest",
-      "to tell the truth",
-      "to be frank"
+      "to tell the truth"
     ],
     "hsk_level": 7,
     "pos": "idiom",
@@ -120403,7 +120263,8 @@
     "simplified": "说起来",
     "pinyin": "shuō qǐlai",
     "english": [
-      "Say"
+      "speaking of which",
+      "when you come to think of it"
     ],
     "hsk_level": 7,
     "pos": "v"
@@ -121195,7 +121056,8 @@
     "simplified": "算账",
     "pinyin": "suànzhàng",
     "english": [
-      "Calculate account"
+      "to do the accounts",
+      "to get even with sb"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -121218,7 +121080,6 @@
     "simplified": "随处可见",
     "pinyin": "suíchùkějiàn",
     "english": [
-      "Everywhere",
       "can be seen everywhere"
     ],
     "hsk_level": 7,
@@ -121496,11 +121357,8 @@
     "simplified": "锁定",
     "pinyin": "suǒ dìng",
     "english": [
-      "to lock (a door)",
-      "to close with a latch",
-      "to lock into place",
-      "a lock",
-      "a latch"
+      "to lock",
+      "to lock onto"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -121664,8 +121522,7 @@
     "simplified": "贪玩儿",
     "pinyin": "tānwán r",
     "english": [
-      "Greedy",
-      "erhua variant of 貪玩|贪玩[tan1 wan2]"
+      "to be too fond of play"
     ],
     "hsk_level": 7,
     "pos": "v"
@@ -122089,10 +121946,8 @@
     "simplified": "掏钱",
     "pinyin": "tāoqián",
     "english": [
-      "Save money",
       "to pay",
-      "to spend money",
-      "to fork out"
+      "to fork out money"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -122732,11 +122587,8 @@
     "simplified": "天桥",
     "pinyin": "tiān qiáo",
     "english": [
-      "Tianqiao district of Ji'nan city 濟南市|济南市[Ji3 nan2 shi4]",
-      "Shandong",
-      "Tianqiao district in Beijing",
-      "formerly a center of folk culture",
-      "overhead walkway"
+      "pedestrian overpass",
+      "footbridge"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -122747,10 +122599,8 @@
     "simplified": "天生",
     "pinyin": "tiānshēng",
     "english": [
-      "nature",
-      "disposition",
       "innate",
-      "natural"
+      "born (with sth)"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -127190,10 +127040,8 @@
     "simplified": "媳妇",
     "pinyin": "xífù",
     "english": [
-      "the wife of a relative of the younger generation's",
-      "wife of sb. of younger generation",
-      "daughter-in-law",
-      "son's wife"
+      "wife",
+      "daughter-in-law"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -127591,8 +127439,8 @@
     "simplified": "下期",
     "pinyin": "xiàqī",
     "english": [
-      "next time",
-      "next period (week, month or quarter etc)"
+      "next issue",
+      "next period"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -127736,11 +127584,8 @@
     "simplified": "下坠",
     "pinyin": "xiàzhuì",
     "english": [
-      "Fall",
-      "(of objects) to fall",
-      "to drop",
-      "to droop",
-      "(medicine) to experience tenesmus"
+      "to fall",
+      "to drop"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -127763,8 +127608,7 @@
     "simplified": "吓人",
     "pinyin": "xiàrén",
     "english": [
-      "Scary",
-      "to scare",
+      "scary",
       "frightening"
     ],
     "hsk_level": 7,
@@ -127857,11 +127701,8 @@
     "simplified": "掀起",
     "pinyin": "xiānqǐ",
     "english": [
-      "lift",
-      "raise",
-      "surge",
-      "cause to surge",
-      "start (movement/etc.)"
+      "to set off (a wave, a craze)",
+      "to lift"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -128027,8 +127868,7 @@
     "simplified": "现成",
     "pinyin": "xiàn chéng",
     "english": [
-      "ready-made",
-      "readily available"
+      "ready-made"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -128039,8 +127879,8 @@
     "simplified": "现任",
     "pinyin": "xiànrèn",
     "english": [
-      "be incumbent",
-      "be currently in office"
+      "current (holder of a post)",
+      "to hold the post now"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -128992,11 +128832,8 @@
     "simplified": "小人",
     "pinyin": "xiǎo rén",
     "english": [
-      "person of low social status (old)",
-      "I",
-      "me (used to refer humbly to oneself)",
-      "nasty person",
-      "vile character"
+      "petty, mean person",
+      "(old) person of low status"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -129442,8 +129279,7 @@
     "simplified": "心急如焚",
     "pinyin": "xīnjírúfén",
     "english": [
-      "Anxious",
-      "(idiom) burning with anxiety; extremely anxious or impatient"
+      "burning with anxiety"
     ],
     "hsk_level": 7,
     "pos": "idiom",
@@ -130934,11 +130770,8 @@
     "simplified": "炫耀",
     "pinyin": "xuànyào",
     "english": [
-      "show off",
-      "prank",
-      "flourish",
-      "boast",
-      "show off"
+      "to show off",
+      "to flaunt"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -131451,8 +131284,8 @@
     "simplified": "烟火",
     "pinyin": "yān huǒ",
     "english": [
-      "smoke and fire",
-      "fireworks"
+      "fireworks",
+      "smoke and fire"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -131692,8 +131525,7 @@
     "simplified": "阎王",
     "pinyin": "Yánwang",
     "english": [
-      "(Buddhism) Yama, the King of Hell",
-      "(fig.) cruel and tyrannical person"
+      "Yama, the King of Hell"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -131763,11 +131595,8 @@
     "simplified": "眼红",
     "pinyin": "yǎn hóng",
     "english": [
-      "to covet",
       "envious",
-      "jealous",
-      "green with envy",
-      "infuriated"
+      "to covet"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -133356,7 +133185,8 @@
     "simplified": "一长一短",
     "pinyin": "yīchángyīduǎn",
     "english": [
-      "A long one"
+      "one long and one short",
+      "(of talk) at length"
     ],
     "hsk_level": 7,
     "pos": "idiom",
@@ -135192,9 +135022,8 @@
     "simplified": "游船",
     "pinyin": "yóuchuán",
     "english": [
-      "Boat",
       "pleasure boat",
-      "cruise ship"
+      "sightseeing boat"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -135372,7 +135201,7 @@
     "simplified": "有幸",
     "pinyin": "yǒuxìng",
     "english": [
-      "fortunately"
+      "to have the good fortune to"
     ],
     "hsk_level": 7,
     "pos": "adj",
@@ -135552,10 +135381,6 @@
     "simplified": "渔船",
     "pinyin": "yúchuán",
     "english": [
-      "fisherman",
-      "fishermen",
-      "fisherboat",
-      "fisher",
       "fishing boat"
     ],
     "hsk_level": 7,
@@ -135992,9 +135817,8 @@
     "simplified": "愈来愈",
     "pinyin": "yùláiyù",
     "english": [
-      "even more",
       "more and more",
-      "more and more"
+      "increasingly"
     ],
     "hsk_level": 7,
     "pos": "adv",
@@ -136283,9 +136107,7 @@
     "simplified": "远近闻名",
     "pinyin": "yuǎnjìnwénmíng",
     "english": [
-      "Far-known",
-      "to be known far and wide",
-      "to be well-known"
+      "to be known far and wide"
     ],
     "hsk_level": 7,
     "pos": "idiom",
@@ -137148,11 +136970,7 @@
     "simplified": "增收",
     "pinyin": "zēngshōu",
     "english": [
-      "Increasing",
-      "to increase revenue",
-      "to increase income by (x amount)",
-      "to levy (a surcharge, tax increase etc)",
-      "(of a school) to have an increased student intake"
+      "to increase income"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -137520,11 +137338,8 @@
     "simplified": "张扬",
     "pinyin": "zhāng yáng",
     "english": [
-      "Zhang Yang (1967-)",
-      "PRC film director and screenwriter",
-      "to display ostentatiously",
-      "to bring out into the open",
-      "to make public"
+      "to make widely known",
+      "to show off"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -138091,8 +137906,8 @@
     "simplified": "珍藏",
     "pinyin": "zhēn cáng",
     "english": [
-      "collection",
-      "to collect (valuables)"
+      "to treasure and keep",
+      "a collection"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -138574,11 +138389,9 @@
     "simplified": "正面",
     "pinyin": "zhèngmiàn",
     "english": [
-      "right side",
-      "head",
-      "head-on",
-      "face",
-      "front"
+      "front",
+      "positive side",
+      "head-on"
     ],
     "hsk_level": 7,
     "pos": "adj",
@@ -139786,8 +139599,7 @@
     "simplified": "重创",
     "pinyin": "zhòng chuāng",
     "english": [
-      "to inflict heavy losses",
-      "to inflict serious damage"
+      "to inflict heavy damage on"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -140600,9 +140412,8 @@
     "simplified": "转载",
     "pinyin": "zhuǎn zǎi",
     "english": [
-      "to forward (a shipment)",
-      "to reprint sth published elsewhere",
-      "Taiwan pr. [zhuan3 zai4]"
+      "to reprint",
+      "to repost"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -141150,9 +140961,10 @@
   {
     "id": "hsk3-7-5521",
     "simplified": "着眼于",
-    "pinyin": "zháoyǎnyú",
+    "pinyin": "zhuóyǎnyú",
     "english": [
-      "Focus on"
+      "to focus on",
+      "to have one's eyes on"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -141301,11 +141113,8 @@
     "simplified": "子孙",
     "pinyin": "zǐsūn",
     "english": [
-      "posterity",
-      "rod",
-      "scion",
-      "materialization",
-      "progeniture"
+      "descendants",
+      "children and grandchildren"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -142371,8 +142180,8 @@
     "simplified": "做证",
     "pinyin": "zuòzhèng",
     "english": [
-      "Do one",
-      "variant of 作證|作证[zuo4 zheng4]"
+      "to testify",
+      "to give evidence"
     ],
     "hsk_level": 7
   }

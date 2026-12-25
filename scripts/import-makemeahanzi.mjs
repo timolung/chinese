@@ -21,16 +21,13 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { readEnrichment, writeEnrichment } from "./lib/enrichment-file.mjs";
+import { loadMmah, mapKind, partsOf, shortGloss } from "./lib/mmah.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const VOCAB = path.resolve(ROOT, "data", "vocab.json");
-const MMAH_DIR =
-  process.env.MMAH_DIR ?? path.join(homedir(), ".cache", "makemeahanzi");
-const MMAH_DICT = path.join(MMAH_DIR, "dictionary.txt");
 
 let levels = null;
 for (const a of process.argv.slice(2)) {
@@ -45,73 +42,7 @@ for (const a of process.argv.slice(2)) {
   }
 }
 
-if (!fs.existsSync(MMAH_DICT)) {
-  console.error(`Make Me a Hanzi dictionary not found at ${MMAH_DICT}`);
-  console.error("Clone it with:");
-  console.error(
-    "  git clone --depth 1 https://github.com/skishore/makemeahanzi.git ~/.cache/makemeahanzi",
-  );
-  process.exit(1);
-}
-
-// IDS layout operators (U+2FF0–U+2FFF) + the unknown-component marker.
-function isIdsOperator(ch) {
-  const cp = ch.codePointAt(0);
-  return cp >= 0x2ff0 && cp <= 0x2fff;
-}
-function isPlaceholder(ch) {
-  return ch === "？" || ch === "?";
-}
-
-function decomposeChars(decomposition) {
-  if (!decomposition) return [];
-  const out = [];
-  for (const ch of decomposition) {
-    if (isIdsOperator(ch)) continue;
-    if (isPlaceholder(ch)) continue;
-    out.push(ch);
-  }
-  return out;
-}
-
-// First 1-2 definitions, semicolon-separated — keeps the sheet cell
-// readable without dropping the leading sense.
-function shortGloss(definition) {
-  if (!definition) return "";
-  const parts = definition
-    .split(/[,;]/)
-    .map((s) => s.trim())
-    .filter(Boolean);
-  return parts.slice(0, 2).join("; ");
-}
-
-function firstPinyin(entry) {
-  const p = entry?.pinyin;
-  if (Array.isArray(p) && p.length > 0) return String(p[0]);
-  return "";
-}
-
-// MMaH etymology.type → our Breakdown.kind.
-function mapKind(etymType) {
-  if (etymType === "pictographic") return "picto";
-  if (etymType === "ideographic") return "compound-meaning";
-  if (etymType === "pictophonetic") return "compound-sound";
-  return "uncertain";
-}
-
-const mmah = new Map();
-{
-  const lines = fs.readFileSync(MMAH_DICT, "utf8").split(/\r?\n/);
-  for (const line of lines) {
-    if (!line) continue;
-    try {
-      const obj = JSON.parse(line);
-      if (obj.character) mmah.set(obj.character, obj);
-    } catch {
-      /* skip malformed lines */
-    }
-  }
-}
+const mmah = loadMmah();
 console.log(`Loaded ${mmah.size} MMaH entries.`);
 
 // Build the components[] array for a single character by looking up
@@ -120,7 +51,7 @@ console.log(`Loaded ${mmah.size} MMaH entries.`);
 function componentsForSingleChar(ch) {
   const entry = mmah.get(ch);
   if (!entry) return null;
-  const parts = decomposeChars(entry.decomposition);
+  const parts = partsOf(entry.decomposition);
   if (parts.length === 0) return null;
   const etymType = entry.etymology?.type;
   const phonetic =
@@ -131,7 +62,7 @@ function componentsForSingleChar(ch) {
     const gloss = shortGloss(sub?.definition);
     // Pictophonetic: tag the phonetic component with role:"sound".
     if (phonetic && g === phonetic) {
-      const subPinyin = firstPinyin(sub);
+      const subPinyin = sub?.pinyin?.[0];
       components.push({
         role: "sound",
         glyph: g,

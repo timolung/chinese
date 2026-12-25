@@ -9,6 +9,7 @@ import { WordHeader } from "../ui/WordHeader.tsx";
 import { WordGlosses } from "../ui/WordGlosses.tsx";
 import { vocabMeta } from "../ui/vocabMeta.ts";
 import { WordSentences } from "../sentences/WordSentences.tsx";
+import { SimilarWordsWithPopup } from "../word-card/SimilarWordsWithPopup.tsx";
 
 export function WordDetail() {
   const id = wordId(useParams().id ?? "");
@@ -55,6 +56,7 @@ export function WordDetail() {
         word={v.simplified}
         breakdown={entry?.breakdown ?? null}
       />
+      <SimilarWordsWithPopup key={`similar-${v.id}`} word={v.simplified} />
       <ExamplePanel
         wordId={v.id}
         onTokenTap={(w) => {

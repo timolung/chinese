@@ -10,6 +10,8 @@ import { WordGlosses } from "../ui/WordGlosses.tsx";
 import { vocabMeta } from "../ui/vocabMeta.ts";
 import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
 import { SentencesEntry } from "../sentences/SentencesEntry.tsx";
+import { SimilarWordsEntry } from "../similar-words/SimilarWordsEntry.tsx";
+import { SimilarWordsPanel } from "../similar-words/SimilarWordsPanel.tsx";
 import { WordStats } from "../ui/WordStats.tsx";
 import { SentenceListPanel } from "../sentences/SentenceListPanel.tsx";
 
@@ -30,10 +32,13 @@ type Props = {
 
 export function WordPopup({ token: tokenProp, onClose, initialView }: Props) {
   const vocab = useVocab();
-  // Local view state: sentence list, or a word tapped inside a sentence.
+  // Local view state: sentence list, mixed-up words, or a word tapped
+  // inside either.
   // Reset whenever the caller passes a different token.
   const [base, setBase] = useState(tokenProp);
-  const [view, setView] = useState(initialView ?? "word");
+  const [view, setView] = useState<"word" | "sentences" | "similar">(
+    initialView ?? "word",
+  );
   const [override, setOverride] = useState<WordPopupToken | null>(null);
   if (base !== tokenProp) {
     setBase(tokenProp);
@@ -67,6 +72,12 @@ export function WordPopup({ token: tokenProp, onClose, initialView }: Props) {
             onBack={() => setView("word")}
             onTokenTap={onSentenceTokenTap}
           />
+        ) : view === "similar" && v ? (
+          <SimilarWordsPanel
+            word={v.simplified}
+            onBack={() => setView("word")}
+            onWordTap={onSentenceTokenTap}
+          />
         ) : (
           <>
             <WordHeader
@@ -82,6 +93,12 @@ export function WordPopup({ token: tokenProp, onClose, initialView }: Props) {
               <BreakdownWithDrillDown
                 word={v.simplified}
                 breakdown={entry?.breakdown ?? null}
+              />
+            )}
+            {v && (
+              <SimilarWordsEntry
+                word={v.simplified}
+                onOpen={() => setView("similar")}
               />
             )}
             {v && (

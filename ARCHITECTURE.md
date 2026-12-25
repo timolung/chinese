@@ -32,7 +32,7 @@ flowchart LR
     VIDS[(videos.json<br/>+ captions/)]
     STOR[(stories/*<br/>+ index)]
     VOC[(vocab.json<br/>sentences.json<br/>sections.json<br/>enrichment.json)]
-    DER[(sentence-literal.json<br/>lookalikes.json<br/>char-*.json)]
+    DER[(sentence-literal.json<br/>lookalikes.json<br/>similar-words.json<br/>char-*.json)]
     CED[(cedict.json<br/>gitignored)]
   end
 
@@ -87,7 +87,8 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 |---|---|---|---|
 | `data/vocab.json` | `extract-seed.mjs`, then `enrich-vocab.mjs`, `tag-sections.mjs` and the `fix-vocab-*.mjs` scripts | ~11,000 HSK entries (7–9 stored as level 7), 2.5 MB | `useVocab`: everything |
 | `data/sections.json` | hand-curated | theme tags (food, work, etc.) | filters, feed section inference |
-| `data/enrichment.json` | `enrich-batch.mjs`, `import-makemeahanzi.mjs`, `regloss-enrichment.mjs` (repairs junk component glosses) | `{ [vocabId]: Breakdown }`, 2.2 MB | `useEnrichment` (lazy) |
+| `data/enrichment.json` | `enrich-batch.mjs`, `import-makemeahanzi.mjs`, `import-char-hooks.mjs`, `import-word-hooks.mjs`, `regloss-enrichment.mjs` (repairs junk component glosses) | `{ [vocabId]: Breakdown }`, 2.6 MB | `useEnrichment` (lazy) |
+| `data/char-breakdowns.json` | `import-char-hooks.mjs` | `{ [char]: Breakdown }` for characters that aren't HSK words on their own, 330 KB | character popup (lazy) |
 | `data/char-gloss.json` | `build-char-gloss.mjs` | `{ [char]: { pinyin, english[] } }` for characters that aren't HSK words on their own | character popup (lazy) |
 | `data/char-readings.json` | `build-char-readings.mjs` | `{ [char]: Reading[] }` for characters read more than one way | character popup (lazy) |
 | `data/sentences.json` | `import-sentences.mjs` | one example sentence per word, 3.2 MB | `ExamplePanel` |
@@ -97,6 +98,7 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/grammar-points.json` | `import-sentence-corpus.mjs` | grammar points with sentence counts | grammar browser |
 | `data/sentence-literal.json` | `build-sentence-literal.mjs` | `{ [sentenceId]: gloss per tok }`, 1.6 MB | sentence practice, lessons (lazy) |
 | `data/lookalikes.json` | `build-lookalikes.mjs` | groups of easily confused characters | look-alikes game, lessons |
+| `data/similar-words.json` | `import-similar-words.mjs` | 518 sets of easily mixed-up words, each word with when to use it and a real sentence, 380 KB | `src/similar-words` (lazy) |
 | `data/stories/*.json` | `import-stories.mjs` (HSK 1–6), `import-wikisource.mjs` (HSK 7+, Lu Xun); `source: "original"` ones are written by hand, so `import-stories.mjs --clean` loses them | ~1,100 story chapters | `StoryReader` |
 | `data/stories.index.json` | `rebuild-stories-index.mjs` | index of all stories | story list, lessons |
 | `data/story-chars.json` | `rebuild-stories-index.mjs` | `{ [storyId]: "的12一5人" }` character counts, 1.2 MB | `src/coverage` "% readable" (lazy) |
@@ -281,7 +283,7 @@ work to a feature folder.
 | `/review/sentences`, `…/session` | sentence practice | `sentence-practice` |
 | `/review/games`, `…/timed`, `…/lookalikes` | games | `games`, `timed`, `lookalikes` |
 | `/library`, `/library/grammar` | Dictionary tab | `library`, `sentences` |
-| `/word/:id`, `/words/:bucket` | one word; a list of words | `word-card`, `wordlist` |
+| `/word/:id`, `/words/:bucket` | one word; a list of words | `word-card`, `similar-words`, `wordlist` |
 | `/stories`, `/stories/:id`, `…/summary` | stories | `stories`, `story-audio`, `coverage` |
 | `/feed`, `/video`, `/video/:id` | feed, saved videos | `feed`, `video` |
 | `/profile` | streak, charts, leaderboard name, log out | `profile`, `leaderboard`, `login` |
@@ -292,7 +294,7 @@ work to a feature folder.
 ```mermaid
 flowchart TB
   R[src/routes] --> F[Feature folders<br/>lesson, sentence-practice, timed,<br/>lookalikes, stories, feed, ...]
-  F --> B[Shared pieces<br/>ui, word-card, sentences, speech,<br/>breakdown-drilldown, games]
+  F --> B[Shared pieces<br/>ui, word-card, sentences, speech,<br/>breakdown-drilldown, similar-words, games]
   B --> D[src/data<br/>useVocab, useProgress, useEnrichment]
   D --> J[(data/*.json)]
   D <-. sync.ts .-> AS[Apps Script Web App]
@@ -414,7 +416,21 @@ Enrichment (word breakdowns: meaning/sound components, memory hooks)
 is not in the sheet: it's static `data/enrichment.json`
 (`{ [vocabId]: Breakdown }`), written by `scripts/enrich-batch.mjs` /
 `scripts/import-makemeahanzi.mjs` via `scripts/lib/enrichment-file.mjs`
-and fetched lazily by `useEnrichment`.
+and fetched lazily by `useEnrichment`. The memory hooks of single
+characters are written by hand and added with
+`scripts/import-char-hooks.mjs`, which takes the parts from Make Me a
+Hanzi (`scripts/lib/mmah.mjs`) and refuses a hook that names a part the
+character doesn't have. Characters that aren't HSK words go to
+`data/char-breakdowns.json`. The hooks of longer words are also written
+by hand and added with `scripts/import-word-hooks.mjs`, which refuses a
+hook that leaves out one of the word's characters. It also corrects what
+each character means in that word: 占 is "occupy" in 占有, not "to divine".
+
+"Easily mixed up" on word pages, in the word popup and under flashcards
+comes from `data/similar-words.json`. The notes on when to use which word are
+written by hand and added with `scripts/import-similar-words.mjs`. It finds
+the sentence for each word in the app's own sentence files, and a note can
+name another one when the first shows the wrong sense.
 
 The sheet:
 

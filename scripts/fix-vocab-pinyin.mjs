@@ -7,6 +7,7 @@
 //                                  ({ word: reading }), which must be a
 //                                  CEDICT reading; otherwise keep ours if
 //                                  CEDICT has it, else report the word
+//   not in CEDICT                → the choice, if there is one
 //   spoken tone change of 一 / 不 → kept (不用 búyòng)
 // Local, free.
 //   node scripts/fix-vocab-pinyin.mjs          # dry run: print changes
@@ -67,8 +68,9 @@ let changed = 0;
 for (const w of vocab) {
   const entries = cedict.get(w.simplified);
   if (!entries) {
-    // Not in CEDICT; still drop a neutral-tone "5".
-    const next = w.pinyin.replace(/5\b/g, "");
+    // Not in CEDICT: our choice, else just drop a neutral-tone "5".
+    unusedChoices.delete(w.simplified);
+    const next = choices[w.simplified] ?? w.pinyin.replace(/5\b/g, "");
     if (next !== w.pinyin) changed++;
     w.pinyin = next;
     continue;

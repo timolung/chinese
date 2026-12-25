@@ -5,6 +5,7 @@ import { useEnrichment } from "../data/useEnrichment.ts";
 import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
 import { ExampleWithPopup } from "../word-card/ExampleWithPopup.tsx";
 import { SentencesButton } from "../word-card/SentencesButton.tsx";
+import { SimilarWordsWithPopup } from "../word-card/SimilarWordsWithPopup.tsx";
 import { CardActions } from "../ui/CardActions.tsx";
 import { WordHeader } from "../ui/WordHeader.tsx";
 import { WordGlosses } from "../ui/WordGlosses.tsx";
@@ -28,6 +29,10 @@ export function CardDetail({ card }: { card: Vocab }) {
       <BreakdownWithDrillDown
         word={card.simplified}
         breakdown={enrichment[card.id]?.breakdown ?? null}
+      />
+      <SimilarWordsWithPopup
+        key={`similar-${card.id}`}
+        word={card.simplified}
       />
       <ExampleWithPopup key={`example-${card.id}`} wordId={card.id} />
       <SentencesButton

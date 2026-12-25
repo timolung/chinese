@@ -59,9 +59,9 @@ export function CharBreakdownPopup({ glyph, lookup, onClose }: Props) {
             ))}
           </p>
         ) : null}
-        {lookup && !lookup.vocab ? null : lookup?.breakdown ? (
+        {lookup?.breakdown ? (
           <BreakdownPanel breakdown={lookup.breakdown} />
-        ) : (
+        ) : lookup && !lookup.vocab ? null : (
           <div className="rounded-md border border-border bg-surface-raised p-3 text-xs text-text-dim">
             (no breakdown)
           </div>
