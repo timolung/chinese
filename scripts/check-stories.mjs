@@ -25,6 +25,7 @@ const BOOKS = {
   "jiguanlou-hsk6": { level: 6, length: [600, 1000] },
   "zhenshi-hsk7": { level: 7, length: [600, 1100] },
   "youtong-hsk7": { level: 7, length: [600, 1100], from: 16 },
+  "zhenshi2-hsk7": { level: 7, length: [600, 1100], from: 26 },
 };
 const STEP = 5;
 const TARGETS = 10;

@@ -48,10 +48,12 @@ export function StoryLine({ tokens, progress, pressed, onTap, reading }: Props) 
 export const StoryParagraph = memo(function StoryParagraph({
   index,
   onPlayFrom,
+  onEnglish,
   ...line
 }: Props & {
   index: number;
   onPlayFrom?: (paragraph: number) => void; // absent when speech isn't available
+  onEnglish?: (paragraph: number) => void; // absent when it has no English
 }) {
   return (
     <p className="zh relative">
@@ -69,6 +71,17 @@ export const StoryParagraph = memo(function StoryParagraph({
         </button>
       ) : null}
       <StoryLine {...line} />
+      {onEnglish ? (
+        <button
+          type="button"
+          aria-label="Show in English"
+          onClick={() => onEnglish(index)}
+          // Right after the last word. The larger tap area takes no room.
+          className="relative ml-2 inline-flex h-6 touch-manipulation items-center rounded border border-border px-1.5 align-middle font-sans text-[11px] font-medium leading-none text-text-dim transition-colors after:absolute after:-inset-x-1 after:-inset-y-2 hover:border-accent-border hover:text-accent"
+        >
+          EN
+        </button>
+      ) : null}
     </p>
   );
 });

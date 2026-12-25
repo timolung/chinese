@@ -100,3 +100,51 @@ One story in ten chapters: the boys China sent to school in New England from
     [梁诚](https://zh.wikipedia.org/wiki/梁诚),
     [唐国安](https://zh.wikipedia.org/wiki/唐国安),
     [Boxer Indemnity Scholarship](https://en.wikipedia.org/wiki/Boxer_Indemnity_Scholarship)
+
+## 真有其事（二） (It Really Happened 2, `zhenshi2-hsk7`)
+
+1. 七米以下: [郑振香's obituary](https://m.gmw.cn/2024-03/15/content_1303686661.htm),
+   [唐际根, with an interview with her](https://www.thepaper.cn/newsDetail_forward_15876267),
+   [韩鼎 on the finds](https://www.cssn.cn/kgxc/kgxc_kgxl/202304/t20230420_5623450.shtml),
+   [Fu Hao](https://en.wikipedia.org/wiki/Fu_Hao),
+   [Phys.org on the 68 victims](https://phys.org/news/2017-06-skeletal-sacrificial-victims-shang-dynasty.html)
+2. 五百日元: [稲盛和夫's own account](https://toyokeizai.net/articles/-/696619?display=b),
+   [稲盛和夫](https://ja.wikipedia.org/wiki/稲盛和夫) (the 16,000 who left),
+   [虎嗅](https://m.huxiu.com/article/649106.html)
+3. 女皇的和尚: 资治通鉴 [203](https://zh.wikisource.org/wiki/資治通鑑/卷203),
+   [204](https://zh.wikisource.org/wiki/資治通鑑/卷204) and
+   [205](https://zh.wikisource.org/wiki/資治通鑑/卷205),
+   [Xue Huaiyi](https://en.wikipedia.org/wiki/Xue_Huaiyi),
+   [澎湃](https://m.thepaper.cn/newsDetail_forward_24210362) (the empress stayed away)
+4. 棉衣里的信: 资治通鉴 203 to 205, as above,
+   [Di Renjie](https://en.wikipedia.org/wiki/Di_Renjie),
+   [Lai Junchen](https://en.wikipedia.org/wiki/Lai_Junchen)
+5. 写给总统的信: [Lancashire Cotton Famine](https://en.wikipedia.org/wiki/Lancashire_Cotton_Famine),
+   [the address](https://www.encyclopedia.com/history/dictionaries-thesauruses-pictures-and-press-releases/address-president-lincoln-working-men-manchester-england-31-december-1862),
+   [Lincoln's reply](https://acws.co.uk/archives-misc-lincoln_letter),
+   [Paul Mason](https://libcom.org/article/abe-lincoln-and-sublime-heroism-british-workers),
+   [Morning Star](https://morningstaronline.co.uk/article/f/co-op-anti-slavery-and-lancashire-cotton-famine),
+   [the barrel](https://www.rmnf.org.uk/?p=4368),
+   [the statue](https://manchesterhistory.net/manchester/statues/lincoln.html)
+6. 一千个字: [Chinese Labour Corps](https://en.wikipedia.org/wiki/Chinese_Labour_Corps),
+   [中国劳工旅](https://zh.wikipedia.org/wiki/中国劳工旅),
+   [晏阳初](https://zh.wikipedia.org/wiki/晏阳初),
+   [环球网](https://m.huanqiu.com/article/9CaKrnJBv4y),
+   [Christianity Today](https://www.christianitytoday.com/2024/10/china-christian-education-yan-yangchu-james-yen/)
+7. 一把铁锹: [Hedin, *Adventures in Tibet*](https://runeberg.org/advtibet/0154.html) (1904), pages 134 to 138,
+   [Loulan](https://en.wikipedia.org/wiki/Loulan_Kingdom), [楼兰](https://zh.wikipedia.org/wiki/楼兰),
+   [Lop Nur](https://en.wikipedia.org/wiki/Lop_Nur), [罗布泊](https://zh.wikipedia.org/wiki/罗布泊),
+   [Xiaohe Cemetery](https://en.wikipedia.org/wiki/Xiaohe_Cemetery)
+8. 一棵松树: [新华社](https://www.xinhuanet.com/politics/2017-08/04/c_1121426164_2.htm),
+   [瞭望智库](https://www.thepaper.cn/newsDetail_forward_14545497),
+   [光明日报](https://www.thepaper.cn/newsDetail_forward_1751972),
+   [河北日报](https://m.thepaper.cn/newsDetail_forward_1780094)
+9. 苍蝇作证: 洗冤集录, [the preface](https://zh.wikisource.org/wiki/洗冤集錄),
+   [book 2](https://zh.wikisource.org/wiki/洗冤集錄/卷2) (the sickles) and
+   [book 3](https://zh.wikisource.org/wiki/洗冤集錄/卷3) (the bones),
+   [宋慈](https://zh.wikipedia.org/wiki/宋慈),
+   [Collected Cases of Injustice Rectified](https://en.wikipedia.org/wiki/Collected_Cases_of_Injustice_Rectified)
+10. 十二个水手: [Anson's voyage](https://en.wikipedia.org/wiki/George_Anson%27s_voyage_around_the_world),
+    [Wager Mutiny](https://en.wikipedia.org/wiki/Wager_Mutiny),
+    [James Lind](https://en.wikipedia.org/wiki/James_Lind),
+    [Milne on what Lind achieved](https://www.jameslindlibrary.org/articles/who-was-james-lind-and-what-exactly-did-he-achieve/)

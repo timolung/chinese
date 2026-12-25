@@ -38,6 +38,8 @@ import {
   StoryParagraph,
   type DisplayToken,
 } from "../stories/StoryText.tsx";
+import { EnglishPopup } from "../story-english/EnglishPopup.tsx";
+import { useStoryEnglish } from "../story-english/useStoryEnglish.ts";
 import { PlayerBar } from "../story-audio/PlayerBar.tsx";
 import { usePartsPlayer } from "../story-audio/usePartsPlayer.ts";
 import { SpeakerIcon } from "../speech/SpeakButton.tsx";
@@ -54,6 +56,8 @@ export function StoryReader() {
   const { ready: cedictReady, lookup: cedictLookup } = useCedict();
   const { story, status } = useStory(id);
   const [pressedToken, setPressedToken] = useState<CaptionToken | null>(null);
+  const english = useStoryEnglish(id);
+  const [inEnglish, setInEnglish] = useState<string | null>(null); // paragraph
   const isRead = id ? has(id) : false;
   const inLesson = useLessonStory()?.storyId === id;
   const started = useStarted(id);
@@ -133,6 +137,14 @@ export function StoryReader() {
       playFrom(paragraph);
     },
     [follow, playFrom],
+  );
+
+  const onEnglish = useCallback(
+    (paragraph: number) => {
+      pause();
+      setInEnglish(paragraphs[paragraph]);
+    },
+    [pause, paragraphs],
   );
 
   if (status === "missing") return <Navigate to="/stories" replace />;
@@ -232,6 +244,7 @@ export function StoryReader() {
             onTap={onTokenTap}
             reading={reading?.paragraph === i ? reading : null}
             onPlayFrom={player.available ? onPlayFrom : undefined}
+            onEnglish={english[paragraphs[i]] ? onEnglish : undefined}
           />
         ))}
       </article>
@@ -256,6 +269,13 @@ export function StoryReader() {
           />
           <WordPopup token={pressedToken} onClose={closePopup} />
         </>
+      ) : null}
+      {inEnglish ? (
+        <EnglishPopup
+          chinese={inEnglish}
+          english={english[inEnglish]}
+          onClose={() => setInEnglish(null)}
+        />
       ) : null}
     </div>
   );

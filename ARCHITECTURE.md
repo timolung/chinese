@@ -101,7 +101,8 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/sentence-literal.json` | `build-sentence-literal.mjs` | `{ [sentenceId]: gloss per tok }`, 1.6 MB | sentence practice, lessons (lazy) |
 | `data/lookalikes.json` | `build-lookalikes.mjs` | groups of easily confused characters | look-alikes game, lessons |
 | `data/similar-words.json` | `import-similar-words.mjs` | 518 sets of easily mixed-up words, each word with when to use it and a real sentence, 380 KB | `src/similar-words` (lazy) |
-| `data/stories/*.json` | `import-stories.mjs` (HSK 1–6), `import-wikisource.mjs` (HSK 7+, Lu Xun); `source: "original"` ones are written by hand, so `import-stories.mjs --clean` loses them | ~1,100 story chapters | `StoryReader` |
+| `data/stories/*.json` | `import-stories.mjs` (HSK 4–6; it skips HSK 1–3, which were rewritten by hand), `import-wikisource.mjs` (HSK 7+, Lu Xun); HSK 1–3 and `source: "original"` ones are written by hand, so `import-stories.mjs --clean` loses them | ~1,100 story chapters | `StoryReader` |
+| `data/story-english/<id>.json` | `story-english.mjs` | `{ [paragraph]: English }`, for some stories so far; written with Claude | `src/story-english` (lazy) |
 | `data/stories.index.json` | `rebuild-stories-index.mjs` | index of all stories | story list, lessons |
 | `data/story-chars.json` | `rebuild-stories-index.mjs` | `{ [storyId]: "的12一5人" }` character counts, 1.2 MB | `src/coverage` "% readable" (lazy) |
 | `data/story-words.json` | `rebuild-stories-index.mjs` | words in each story, 3.3 MB | picks a lesson's closing story |
@@ -113,16 +114,17 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 `rebuild-stories-index.mjs` runs by itself before `npm run dev` and
 `npm run build`; the other scripts are run by hand.
 
-Six books are written to close lessons, most for the first words of an
+Seven books are written to close lessons, most for the first words of an
 HSK level: `laojie-hsk3` (老街故事, 20 chapters), `baishui-hsk4` (白水县的碗, 20),
 `shenshu-hsk5` (没有写完的小说, 10), `jiguanlou-hsk6` (机关楼, 10),
-`zhenshi-hsk7` (真有其事, 15) and `youtong-hsk7` (一百二十个孩子, 10), which
-carries on from the 16th lesson of HSK 7+. Chapter n uses ten words in
+`zhenshi-hsk7` (真有其事, 15), `youtong-hsk7` (一百二十个孩子, 10), which
+carries on from the 16th lesson of HSK 7+, and `zhenshi2-hsk7` (真有其事（二）, 10),
+from the 26th. Chapter n uses ten words in
 `learnOrder`, starting at the 5(n-1)th of the level (or of the book's first
 lesson, `from`), so any five words learned together share a chapter. The
 middle three tell one story each, and every chapter opens with what happened
 before. The HSK 7+ books are true, with sources in `data/stories/SOURCES.md`:
-in 真有其事 each chapter is an event on its own, 一百二十个孩子 is one long story. `check-stories.mjs
+in both 真有其事 each chapter is an event on its own, 一百二十个孩子 is one long story. `check-stories.mjs
 [book] [chapter ...]` checks them: every word used 3 times or more, and at
 least 95% of the text made of words learned by then. Run it after editing
 one. A new book goes in its `BOOKS`.
@@ -286,7 +288,7 @@ work to a feature folder.
 | `/review/games`, `…/timed`, `…/lookalikes` | games | `games`, `timed`, `lookalikes` |
 | `/library`, `/library/grammar` | Dictionary tab | `library`, `sentences` |
 | `/word/:id`, `/words/:bucket` | one word; a list of words | `word-card`, `similar-words`, `wordlist` |
-| `/stories`, `/stories/:id`, `…/summary` | stories | `stories`, `story-audio`, `coverage` |
+| `/stories`, `/stories/:id`, `…/summary` | stories | `stories`, `story-audio`, `story-english`, `coverage` |
 | `/feed`, `/video`, `/video/:id` | feed, saved videos | `feed`, `video` |
 | `/profile` | streak, charts, leaderboard name, log out | `profile`, `leaderboard`, `login` |
 | `/leaderboard` | how members compare | `leaderboard` |
@@ -378,6 +380,11 @@ don't use it.
   `coverage` scores how much of
   a story you can read, by character. Tapped words
   (`useLookups.ts`) lead the summary page.
+- **Story English** (`story-english`): EN at the end of a paragraph shows its
+  English in a popup; paragraphs without any have no button. To add more:
+  `story-english.mjs next` prints a batch of a fixed size, `save` checks the
+  translated batch and stores it, `check` shows how much is done. Editing a
+  paragraph drops its English until it is translated again.
 - **Read-along** (`story-audio`): `pieces.ts` cuts text into sentences,
   `player.ts` reads them in turn, `charClock.ts` follows each character,
   `usePartsPlayer.ts` carries on into the next part.

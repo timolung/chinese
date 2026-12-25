@@ -282,7 +282,7 @@
   {
     "id": "chengyugushi-hsk1-ch01",
     "title_zh": "守株待兔",
-    "title_en": "Wait by a Tree for a Rabbit",
+    "title_en": "Waiting by a Tree for a Rabbit",
     "book_id": "chengyugushi",
     "book_title_zh": "成语故事",
     "book_title_en": "Chinese Idiom Stories",
@@ -290,13 +290,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk1/ch1",
-    "word_count": 87,
-    "out_of_level_pct": 0.2529
+    "word_count": 117,
+    "out_of_level_pct": 0.2222
   },
   {
     "id": "chengyugushi-hsk1-ch02",
     "title_zh": "画蛇添足",
-    "title_en": "Draw a Snake and Add Feet",
+    "title_en": "Drawing a Snake and Adding Feet",
     "book_id": "chengyugushi",
     "book_title_zh": "成语故事",
     "book_title_en": "Chinese Idiom Stories",
@@ -304,13 +304,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk1/ch2",
-    "word_count": 112,
-    "out_of_level_pct": 0.1786
+    "word_count": 126,
+    "out_of_level_pct": 0.1429
   },
   {
     "id": "chengyugushi-hsk1-ch03",
     "title_zh": "对牛弹琴",
-    "title_en": "Play Music to a Cow",
+    "title_en": "Playing Music to a Cow",
     "book_id": "chengyugushi",
     "book_title_zh": "成语故事",
     "book_title_en": "Chinese Idiom Stories",
@@ -318,13 +318,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk1/ch3",
-    "word_count": 65,
-    "out_of_level_pct": 0.1231
+    "word_count": 99,
+    "out_of_level_pct": 0.1313
   },
   {
     "id": "chengyugushi-hsk1-ch04",
     "title_zh": "井底之蛙",
-    "title_en": "The Frog at the Bottom of a Well",
+    "title_en": "The Frog at the Bottom of the Well",
     "book_id": "chengyugushi",
     "book_title_zh": "成语故事",
     "book_title_en": "Chinese Idiom Stories",
@@ -332,13 +332,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk1/ch4",
-    "word_count": 116,
-    "out_of_level_pct": 0.2069
+    "word_count": 117,
+    "out_of_level_pct": 0.1282
   },
   {
     "id": "chengyugushi-hsk1-ch05",
     "title_zh": "掩耳盗铃",
-    "title_en": "Cover Ears to Steal a Bell",
+    "title_en": "Covering Your Ears to Steal a Bell",
     "book_id": "chengyugushi",
     "book_title_zh": "成语故事",
     "book_title_en": "Chinese Idiom Stories",
@@ -346,13 +346,13 @@
     "section": "communication",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk1/ch5",
-    "word_count": 111,
-    "out_of_level_pct": 0.1261
+    "word_count": 107,
+    "out_of_level_pct": 0.1589
   },
   {
     "id": "chengyugushi-hsk2-ch01",
     "title_zh": "拔苗助长",
-    "title_en": null,
+    "title_en": "Pulling Up Seedlings to Help Them Grow",
     "book_id": "chengyugushi",
     "book_title_zh": "成语故事",
     "book_title_en": "Chinese Idiom Stories",
@@ -360,13 +360,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk2/ch1",
-    "word_count": 121,
-    "out_of_level_pct": 0.1901
+    "word_count": 134,
+    "out_of_level_pct": 0.209
   },
   {
     "id": "chengyugushi-hsk2-ch02",
     "title_zh": "刻舟求剑",
-    "title_en": null,
+    "title_en": "Marking the Boat to Find the Sword",
     "book_id": "chengyugushi",
     "book_title_zh": "成语故事",
     "book_title_en": "Chinese Idiom Stories",
@@ -374,13 +374,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk2/ch2",
-    "word_count": 145,
-    "out_of_level_pct": 0.1034
+    "word_count": 122,
+    "out_of_level_pct": 0.1311
   },
   {
     "id": "chengyugushi-hsk2-ch03",
     "title_zh": "亡羊补牢",
-    "title_en": null,
+    "title_en": "Mending the Pen After Losing Sheep",
     "book_id": "chengyugushi",
     "book_title_zh": "成语故事",
     "book_title_en": "Chinese Idiom Stories",
@@ -388,13 +388,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk2/ch3",
-    "word_count": 156,
-    "out_of_level_pct": 0.1667
+    "word_count": 111,
+    "out_of_level_pct": 0.1441
   },
   {
     "id": "chengyugushi-hsk2-ch04",
-    "title_zh": "狐和老虎",
-    "title_en": null,
+    "title_zh": "狐假虎威",
+    "title_en": "The Fox Borrows the Tiger's Might",
     "book_id": "chengyugushi",
     "book_title_zh": "成语故事",
     "book_title_en": "Chinese Idiom Stories",
@@ -402,13 +402,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk2/ch4",
-    "word_count": 143,
-    "out_of_level_pct": 0.1818
+    "word_count": 120,
+    "out_of_level_pct": 0.1667
   },
   {
     "id": "chengyugushi-hsk2-ch05",
     "title_zh": "叶公好龙",
-    "title_en": null,
+    "title_en": "Lord Ye Loves Dragons",
     "book_id": "chengyugushi",
     "book_title_zh": "成语故事",
     "book_title_en": "Chinese Idiom Stories",
@@ -416,13 +416,13 @@
     "section": "animals",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk2/ch5",
-    "word_count": 129,
-    "out_of_level_pct": 0.1085
+    "word_count": 123,
+    "out_of_level_pct": 0.1382
   },
   {
     "id": "chengyugushi-hsk2-ch06",
-    "title_zh": "坐井观天",
-    "title_en": null,
+    "title_zh": "井里的青蛙和海里的大龟",
+    "title_en": "The Frog in the Well and the Turtle of the Sea",
     "book_id": "chengyugushi",
     "book_title_zh": "成语故事",
     "book_title_en": "Chinese Idiom Stories",
@@ -430,13 +430,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk2/ch6",
-    "word_count": 154,
-    "out_of_level_pct": 0.1688
+    "word_count": 139,
+    "out_of_level_pct": 0.2014
   },
   {
     "id": "chengyugushi-hsk2-ch07",
-    "title_zh": "塞翁的马",
-    "title_en": null,
+    "title_zh": "塞翁失马",
+    "title_en": "The Old Man Loses His Horse",
     "book_id": "chengyugushi",
     "book_title_zh": "成语故事",
     "book_title_en": "Chinese Idiom Stories",
@@ -444,8 +444,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk2/ch7",
-    "word_count": 189,
-    "out_of_level_pct": 0.1164
+    "word_count": 139,
+    "out_of_level_pct": 0.1583
   },
   {
     "id": "chengyugushi-hsk3-ch01",
@@ -459,7 +459,7 @@
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk3/ch1",
     "word_count": 174,
-    "out_of_level_pct": 0.2586
+    "out_of_level_pct": 0.2644
   },
   {
     "id": "chengyugushi-hsk3-ch02",
@@ -472,8 +472,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk3/ch2",
-    "word_count": 214,
-    "out_of_level_pct": 0.215
+    "word_count": 215,
+    "out_of_level_pct": 0.2186
   },
   {
     "id": "chengyugushi-hsk3-ch03",
@@ -486,13 +486,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk3/ch3",
-    "word_count": 215,
-    "out_of_level_pct": 0.1023
+    "word_count": 214,
+    "out_of_level_pct": 0.1028
   },
   {
     "id": "chengyugushi-hsk3-ch04",
     "title_zh": "悬梁刺股",
-    "title_en": "Hang from Beams and Stab Thigh",
+    "title_en": "A Rope and an Awl",
     "book_id": "chengyugushi",
     "book_title_zh": "成语故事",
     "book_title_en": "Chinese Idiom Stories",
@@ -500,13 +500,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk3/ch4",
-    "word_count": 183,
-    "out_of_level_pct": 0.1257
+    "word_count": 280,
+    "out_of_level_pct": 0.15
   },
   {
     "id": "chengyugushi-hsk3-ch05",
     "title_zh": "卧薪尝胆",
-    "title_en": "Sleep on Firewood, Taste Gall",
+    "title_en": "Sleeping on Firewood, Tasting Gall",
     "book_id": "chengyugushi",
     "book_title_zh": "成语故事",
     "book_title_en": "Chinese Idiom Stories",
@@ -514,13 +514,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk3/ch5",
-    "word_count": 164,
-    "out_of_level_pct": 0.122
+    "word_count": 271,
+    "out_of_level_pct": 0.203
   },
   {
     "id": "chengyugushi-hsk3-ch06",
     "title_zh": "破釜沉舟",
-    "title_en": "Break Pots and Sink Boats",
+    "title_en": "Breaking the Pots and Sinking the Boats",
     "book_id": "chengyugushi",
     "book_title_zh": "成语故事",
     "book_title_en": "Chinese Idiom Stories",
@@ -528,8 +528,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk3/ch6",
-    "word_count": 179,
-    "out_of_level_pct": 0.1229
+    "word_count": 273,
+    "out_of_level_pct": 0.2381
   },
   {
     "id": "chengyugushi-hsk3-ch07",
@@ -570,13 +570,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk3/ch9",
-    "word_count": 221,
-    "out_of_level_pct": 0.1267
+    "word_count": 223,
+    "out_of_level_pct": 0.1211
   },
   {
     "id": "chengyugushi-hsk3-ch10",
     "title_zh": "自相矛盾",
-    "title_en": "Self-Contradiction",
+    "title_en": "The Spear and the Shield",
     "book_id": "chengyugushi",
     "book_title_zh": "成语故事",
     "book_title_en": "Chinese Idiom Stories",
@@ -584,8 +584,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk3/ch10",
-    "word_count": 223,
-    "out_of_level_pct": 0.1659
+    "word_count": 241,
+    "out_of_level_pct": 0.2075
   },
   {
     "id": "chengyugushi-hsk3-ch11",
@@ -598,8 +598,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk3/ch11",
-    "word_count": 177,
-    "out_of_level_pct": 0.1751
+    "word_count": 181,
+    "out_of_level_pct": 0.1602
   },
   {
     "id": "chengyugushi-hsk3-ch12",
@@ -1639,8 +1639,8 @@
   },
   {
     "id": "chuci-hsk1-ch01",
-    "title_zh": "屈原是谁？",
-    "title_en": null,
+    "title_zh": "屈原是谁",
+    "title_en": "Who Was Qu Yuan?",
     "book_id": "chuci",
     "book_title_zh": "楚辞",
     "book_title_en": "Songs of Chu",
@@ -1648,13 +1648,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chuci/hsk1/ch1",
-    "word_count": 89,
-    "out_of_level_pct": 0.1573
+    "word_count": 101,
+    "out_of_level_pct": 0.1683
   },
   {
     "id": "chuci-hsk1-ch02",
     "title_zh": "离骚",
-    "title_en": null,
+    "title_en": "The Lament",
     "book_id": "chuci",
     "book_title_zh": "楚辞",
     "book_title_en": "Songs of Chu",
@@ -1662,13 +1662,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chuci/hsk1/ch2",
-    "word_count": 74,
-    "out_of_level_pct": 0.2432
+    "word_count": 76,
+    "out_of_level_pct": 0.1974
   },
   {
     "id": "chuci-hsk1-ch03",
     "title_zh": "九歌",
-    "title_en": null,
+    "title_en": "The Nine Songs",
     "book_id": "chuci",
     "book_title_zh": "楚辞",
     "book_title_en": "Songs of Chu",
@@ -1676,13 +1676,13 @@
     "section": "entertainment",
     "source": "graded-readers",
     "source_ref": "chuci/hsk1/ch3",
-    "word_count": 52,
-    "out_of_level_pct": 0.0385
+    "word_count": 88,
+    "out_of_level_pct": 0.1932
   },
   {
     "id": "chuci-hsk1-ch04",
     "title_zh": "天问",
-    "title_en": null,
+    "title_en": "Questions to Heaven",
     "book_id": "chuci",
     "book_title_zh": "楚辞",
     "book_title_en": "Songs of Chu",
@@ -1690,13 +1690,13 @@
     "section": "time",
     "source": "graded-readers",
     "source_ref": "chuci/hsk1/ch4",
-    "word_count": 49,
-    "out_of_level_pct": 0.102
+    "word_count": 82,
+    "out_of_level_pct": 0.1463
   },
   {
     "id": "chuci-hsk1-ch05",
-    "title_zh": "他走了",
-    "title_en": null,
+    "title_zh": "五月五日",
+    "title_en": "The Fifth Day of the Fifth Month",
     "book_id": "chuci",
     "book_title_zh": "楚辞",
     "book_title_en": "Songs of Chu",
@@ -1704,13 +1704,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "chuci/hsk1/ch5",
-    "word_count": 95,
-    "out_of_level_pct": 0.1684
+    "word_count": 88,
+    "out_of_level_pct": 0.2386
   },
   {
     "id": "chuci-hsk2-ch01",
-    "title_zh": "屈原的故事",
-    "title_en": null,
+    "title_zh": "屈原和楚王",
+    "title_en": "Qu Yuan and the King of Chu",
     "book_id": "chuci",
     "book_title_zh": "楚辞",
     "book_title_en": "Songs of Chu",
@@ -1718,13 +1718,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chuci/hsk2/ch1",
-    "word_count": 114,
-    "out_of_level_pct": 0.2368
+    "word_count": 121,
+    "out_of_level_pct": 0.2231
   },
   {
     "id": "chuci-hsk2-ch02",
-    "title_zh": "离骚",
-    "title_en": "屈原说的话",
+    "title_zh": "《离骚》里说了什么",
+    "title_en": "What \"The Lament\" Says",
     "book_id": "chuci",
     "book_title_zh": "楚辞",
     "book_title_en": "Songs of Chu",
@@ -1732,13 +1732,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chuci/hsk2/ch2",
-    "word_count": 97,
-    "out_of_level_pct": 0.2371
+    "word_count": 144,
+    "out_of_level_pct": 0.1111
   },
   {
     "id": "chuci-hsk2-ch03",
-    "title_zh": "九歌",
-    "title_en": "给天的歌",
+    "title_zh": "湘夫人",
+    "title_en": "The Lady of the Xiang River",
     "book_id": "chuci",
     "book_title_zh": "楚辞",
     "book_title_en": "Songs of Chu",
@@ -1746,13 +1746,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chuci/hsk2/ch3",
-    "word_count": 113,
-    "out_of_level_pct": 0.1504
+    "word_count": 118,
+    "out_of_level_pct": 0.1864
   },
   {
     "id": "chuci-hsk2-ch04",
-    "title_zh": "天问",
-    "title_en": "一百多个问题",
+    "title_zh": "问天的人",
+    "title_en": "The Man Who Questioned Heaven",
     "book_id": "chuci",
     "book_title_zh": "楚辞",
     "book_title_en": "Songs of Chu",
@@ -1760,13 +1760,13 @@
     "section": "communication",
     "source": "graded-readers",
     "source_ref": "chuci/hsk2/ch4",
-    "word_count": 70,
-    "out_of_level_pct": 0.1143
+    "word_count": 101,
+    "out_of_level_pct": 0.198
   },
   {
     "id": "chuci-hsk2-ch05",
-    "title_zh": "在河边的对话",
-    "title_en": null,
+    "title_zh": "屈原和打鱼的人",
+    "title_en": "Qu Yuan and the Fisherman",
     "book_id": "chuci",
     "book_title_zh": "楚辞",
     "book_title_en": "Songs of Chu",
@@ -1774,13 +1774,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "chuci/hsk2/ch5",
-    "word_count": 108,
-    "out_of_level_pct": 0.1574
+    "word_count": 129,
+    "out_of_level_pct": 0.1395
   },
   {
     "id": "chuci-hsk2-ch06",
-    "title_zh": "屈原和端午节",
-    "title_en": null,
+    "title_zh": "端午节",
+    "title_en": "The Dragon Boat Festival",
     "book_id": "chuci",
     "book_title_zh": "楚辞",
     "book_title_en": "Songs of Chu",
@@ -1788,13 +1788,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "chuci/hsk2/ch6",
-    "word_count": 107,
-    "out_of_level_pct": 0.215
+    "word_count": 122,
+    "out_of_level_pct": 0.2295
   },
   {
     "id": "chuci-hsk3-ch01",
     "title_zh": "战国时代的楚国",
-    "title_en": null,
+    "title_en": "Chu in the Warring States",
     "book_id": "chuci",
     "book_title_zh": "楚辞",
     "book_title_en": "Songs of Chu",
@@ -1802,13 +1802,13 @@
     "section": "places",
     "source": "graded-readers",
     "source_ref": "chuci/hsk3/ch1",
-    "word_count": 129,
-    "out_of_level_pct": 0.2558
+    "word_count": 217,
+    "out_of_level_pct": 0.2304
   },
   {
     "id": "chuci-hsk3-ch02",
     "title_zh": "屈原的一生",
-    "title_en": null,
+    "title_en": "The Life of Qu Yuan",
     "book_id": "chuci",
     "book_title_zh": "楚辞",
     "book_title_en": "Songs of Chu",
@@ -1816,13 +1816,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chuci/hsk3/ch2",
-    "word_count": 237,
-    "out_of_level_pct": 0.2194
+    "word_count": 309,
+    "out_of_level_pct": 0.2524
   },
   {
     "id": "chuci-hsk3-ch03",
     "title_zh": "离骚",
-    "title_en": "中国最长的古诗",
+    "title_en": "The Lament",
     "book_id": "chuci",
     "book_title_zh": "楚辞",
     "book_title_en": "Songs of Chu",
@@ -1830,13 +1830,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chuci/hsk3/ch3",
-    "word_count": 311,
-    "out_of_level_pct": 0.2283
+    "word_count": 305,
+    "out_of_level_pct": 0.141
   },
   {
     "id": "chuci-hsk3-ch04",
     "title_zh": "九歌",
-    "title_en": "楚国人给神的歌",
+    "title_en": "The Nine Songs",
     "book_id": "chuci",
     "book_title_zh": "楚辞",
     "book_title_en": "Songs of Chu",
@@ -1844,13 +1844,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "chuci/hsk3/ch4",
-    "word_count": 239,
-    "out_of_level_pct": 0.1799
+    "word_count": 308,
+    "out_of_level_pct": 0.1786
   },
   {
     "id": "chuci-hsk3-ch05",
     "title_zh": "天问和渔父",
-    "title_en": null,
+    "title_en": "Questions to Heaven, and The Fisherman",
     "book_id": "chuci",
     "book_title_zh": "楚辞",
     "book_title_en": "Songs of Chu",
@@ -1858,13 +1858,13 @@
     "section": "communication",
     "source": "graded-readers",
     "source_ref": "chuci/hsk3/ch5",
-    "word_count": 216,
-    "out_of_level_pct": 0.1852
+    "word_count": 309,
+    "out_of_level_pct": 0.1877
   },
   {
     "id": "chuci-hsk3-ch06",
     "title_zh": "九章",
-    "title_en": "屈原的心",
+    "title_en": "The Nine Pieces",
     "book_id": "chuci",
     "book_title_zh": "楚辞",
     "book_title_en": "Songs of Chu",
@@ -1872,13 +1872,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "chuci/hsk3/ch6",
-    "word_count": 184,
-    "out_of_level_pct": 0.163
+    "word_count": 294,
+    "out_of_level_pct": 0.2007
   },
   {
     "id": "chuci-hsk3-ch07",
-    "title_zh": "楚文化和楚辞",
-    "title_en": null,
+    "title_zh": "“兮”字和香草",
+    "title_en": "A Little Word and Fragrant Herbs",
     "book_id": "chuci",
     "book_title_zh": "楚辞",
     "book_title_en": "Songs of Chu",
@@ -1886,13 +1886,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chuci/hsk3/ch7",
-    "word_count": 170,
-    "out_of_level_pct": 0.1647
+    "word_count": 209,
+    "out_of_level_pct": 0.2297
   },
   {
     "id": "chuci-hsk3-ch08",
-    "title_zh": "端午节和屈原的影响",
-    "title_en": null,
+    "title_zh": "端午节是从哪儿来的",
+    "title_en": "Where the Dragon Boat Festival Comes From",
     "book_id": "chuci",
     "book_title_zh": "楚辞",
     "book_title_en": "Songs of Chu",
@@ -1900,8 +1900,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "chuci/hsk3/ch8",
-    "word_count": 173,
-    "out_of_level_pct": 0.1214
+    "word_count": 251,
+    "out_of_level_pct": 0.1753
   },
   {
     "id": "chuci-hsk4-ch01",
@@ -2432,13 +2432,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "guwenguanzhi/hsk1/ch1",
-    "word_count": 70,
-    "out_of_level_pct": 0.1286
+    "word_count": 117,
+    "out_of_level_pct": 0.1026
   },
   {
     "id": "guwenguanzhi-hsk1-ch02",
-    "title_zh": "小房子",
-    "title_en": "The Small Room",
+    "title_zh": "小房间",
+    "title_en": "The Humble Room",
     "book_id": "guwenguanzhi",
     "book_title_zh": "古文观止",
     "book_title_en": "Selections of Classical Chinese Prose",
@@ -2446,13 +2446,13 @@
     "section": "home",
     "source": "graded-readers",
     "source_ref": "guwenguanzhi/hsk1/ch2",
-    "word_count": 45,
-    "out_of_level_pct": 0.0889
+    "word_count": 89,
+    "out_of_level_pct": 0.0787
   },
   {
     "id": "guwenguanzhi-hsk1-ch03",
-    "title_zh": "莲花",
-    "title_en": "The Lotus Flower",
+    "title_zh": "我喜欢莲花",
+    "title_en": "On the Love of the Lotus",
     "book_id": "guwenguanzhi",
     "book_title_zh": "古文观止",
     "book_title_en": "Selections of Classical Chinese Prose",
@@ -2460,13 +2460,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "guwenguanzhi/hsk1/ch3",
-    "word_count": 34,
-    "out_of_level_pct": 0.2059
+    "word_count": 89,
+    "out_of_level_pct": 0.1798
   },
   {
     "id": "guwenguanzhi-hsk1-ch04",
     "title_zh": "醉翁",
-    "title_en": "The Drunken Old Man",
+    "title_en": "The Old Drunkard",
     "book_id": "guwenguanzhi",
     "book_title_zh": "古文观止",
     "book_title_en": "Selections of Classical Chinese Prose",
@@ -2474,13 +2474,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "guwenguanzhi/hsk1/ch4",
-    "word_count": 48,
-    "out_of_level_pct": 0.1458
+    "word_count": 113,
+    "out_of_level_pct": 0.177
   },
   {
     "id": "guwenguanzhi-hsk1-ch05",
-    "title_zh": "诸葛亮",
-    "title_en": "Zhuge Liang",
+    "title_zh": "诸葛亮的信",
+    "title_en": "Zhuge Liang's Letter",
     "book_id": "guwenguanzhi",
     "book_title_zh": "古文观止",
     "book_title_en": "Selections of Classical Chinese Prose",
@@ -2488,8 +2488,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "guwenguanzhi/hsk1/ch5",
-    "word_count": 48,
-    "out_of_level_pct": 0.1875
+    "word_count": 126,
+    "out_of_level_pct": 0.1111
   },
   {
     "id": "guwenguanzhi-hsk2-ch01",
@@ -2502,13 +2502,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "guwenguanzhi/hsk2/ch1",
-    "word_count": 114,
-    "out_of_level_pct": 0.1404
+    "word_count": 178,
+    "out_of_level_pct": 0.1685
   },
   {
     "id": "guwenguanzhi-hsk2-ch02",
     "title_zh": "陋室铭",
-    "title_en": "Ode to a Humble Room",
+    "title_en": "In Praise of a Humble Room",
     "book_id": "guwenguanzhi",
     "book_title_zh": "古文观止",
     "book_title_en": "Selections of Classical Chinese Prose",
@@ -2516,8 +2516,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "guwenguanzhi/hsk2/ch2",
-    "word_count": 76,
-    "out_of_level_pct": 0.0526
+    "word_count": 133,
+    "out_of_level_pct": 0.2105
   },
   {
     "id": "guwenguanzhi-hsk2-ch03",
@@ -2530,13 +2530,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "guwenguanzhi/hsk2/ch3",
-    "word_count": 62,
-    "out_of_level_pct": 0.2258
+    "word_count": 116,
+    "out_of_level_pct": 0.181
   },
   {
     "id": "guwenguanzhi-hsk2-ch04",
     "title_zh": "醉翁亭记",
-    "title_en": "Notes from the Drunken Old Man's Pavilion",
+    "title_en": "The Old Drunkard's Pavilion",
     "book_id": "guwenguanzhi",
     "book_title_zh": "古文观止",
     "book_title_en": "Selections of Classical Chinese Prose",
@@ -2544,13 +2544,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "guwenguanzhi/hsk2/ch4",
-    "word_count": 88,
-    "out_of_level_pct": 0.2386
+    "word_count": 147,
+    "out_of_level_pct": 0.1905
   },
   {
     "id": "guwenguanzhi-hsk2-ch05",
     "title_zh": "出师表",
-    "title_en": "Memorial Before the Expedition",
+    "title_en": "A Letter Before the War",
     "book_id": "guwenguanzhi",
     "book_title_zh": "古文观止",
     "book_title_en": "Selections of Classical Chinese Prose",
@@ -2558,13 +2558,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "guwenguanzhi/hsk2/ch5",
-    "word_count": 98,
-    "out_of_level_pct": 0.2347
+    "word_count": 146,
+    "out_of_level_pct": 0.2192
   },
   {
     "id": "guwenguanzhi-hsk2-ch06",
     "title_zh": "岳阳楼记",
-    "title_en": "Notes on Yueyang Tower",
+    "title_en": "Yueyang Tower",
     "book_id": "guwenguanzhi",
     "book_title_zh": "古文观止",
     "book_title_en": "Selections of Classical Chinese Prose",
@@ -2572,8 +2572,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "guwenguanzhi/hsk2/ch6",
-    "word_count": 90,
-    "out_of_level_pct": 0.2111
+    "word_count": 150,
+    "out_of_level_pct": 0.16
   },
   {
     "id": "guwenguanzhi-hsk3-ch01",
@@ -2586,13 +2586,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "guwenguanzhi/hsk3/ch1",
-    "word_count": 187,
-    "out_of_level_pct": 0.2139
+    "word_count": 296,
+    "out_of_level_pct": 0.1622
   },
   {
     "id": "guwenguanzhi-hsk3-ch02",
-    "title_zh": "陋室铭——安乐生活",
-    "title_en": "The Humble Room",
+    "title_zh": "陋室铭",
+    "title_en": "In Praise of a Humble Room",
     "book_id": "guwenguanzhi",
     "book_title_zh": "古文观止",
     "book_title_en": "Selections of Classical Chinese Prose",
@@ -2600,13 +2600,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "guwenguanzhi/hsk3/ch2",
-    "word_count": 138,
-    "out_of_level_pct": 0.1159
+    "word_count": 254,
+    "out_of_level_pct": 0.189
   },
   {
     "id": "guwenguanzhi-hsk3-ch03",
-    "title_zh": "爱莲说——好人的样子",
-    "title_en": "In Praise of the Lotus",
+    "title_zh": "爱莲说",
+    "title_en": "On the Love of the Lotus",
     "book_id": "guwenguanzhi",
     "book_title_zh": "古文观止",
     "book_title_en": "Selections of Classical Chinese Prose",
@@ -2614,13 +2614,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "guwenguanzhi/hsk3/ch3",
-    "word_count": 144,
-    "out_of_level_pct": 0.2361
+    "word_count": 252,
+    "out_of_level_pct": 0.1746
   },
   {
     "id": "guwenguanzhi-hsk3-ch04",
-    "title_zh": "醉翁亭记——山水快乐",
-    "title_en": "The Drunken Old Man's Pavilion",
+    "title_zh": "醉翁亭记",
+    "title_en": "The Old Drunkard's Pavilion",
     "book_id": "guwenguanzhi",
     "book_title_zh": "古文观止",
     "book_title_en": "Selections of Classical Chinese Prose",
@@ -2628,13 +2628,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "guwenguanzhi/hsk3/ch4",
-    "word_count": 117,
-    "out_of_level_pct": 0.2051
+    "word_count": 269,
+    "out_of_level_pct": 0.1896
   },
   {
     "id": "guwenguanzhi-hsk3-ch05",
-    "title_zh": "岳阳楼记——先想天下",
-    "title_en": "Notes on Yueyang Tower",
+    "title_zh": "岳阳楼记",
+    "title_en": "Yueyang Tower",
     "book_id": "guwenguanzhi",
     "book_title_zh": "古文观止",
     "book_title_en": "Selections of Classical Chinese Prose",
@@ -2642,13 +2642,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "guwenguanzhi/hsk3/ch5",
-    "word_count": 140,
-    "out_of_level_pct": 0.1786
+    "word_count": 265,
+    "out_of_level_pct": 0.1887
   },
   {
     "id": "guwenguanzhi-hsk3-ch06",
-    "title_zh": "出师表——一心做事",
-    "title_en": "Memorial Before the Expedition",
+    "title_zh": "出师表",
+    "title_en": "A Letter Before the War",
     "book_id": "guwenguanzhi",
     "book_title_zh": "古文观止",
     "book_title_en": "Selections of Classical Chinese Prose",
@@ -2656,12 +2656,12 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "guwenguanzhi/hsk3/ch6",
-    "word_count": 162,
-    "out_of_level_pct": 0.1914
+    "word_count": 283,
+    "out_of_level_pct": 0.1731
   },
   {
     "id": "guwenguanzhi-hsk3-ch07",
-    "title_zh": "师说——老师很重要",
+    "title_zh": "师说",
     "title_en": "On Teachers",
     "book_id": "guwenguanzhi",
     "book_title_zh": "古文观止",
@@ -2670,8 +2670,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "guwenguanzhi/hsk3/ch7",
-    "word_count": 166,
-    "out_of_level_pct": 0.1566
+    "word_count": 287,
+    "out_of_level_pct": 0.122
   },
   {
     "id": "guwenguanzhi-hsk4-ch01",
@@ -3039,8 +3039,8 @@
   },
   {
     "id": "hongloumeng-hsk1-ch01",
-    "title_zh": "第一章",
-    "title_en": "一个男孩子",
+    "title_zh": "宝玉",
+    "title_en": "Baoyu",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3048,13 +3048,13 @@
     "section": "family",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk1/ch1",
-    "word_count": 86,
-    "out_of_level_pct": 0.1744
+    "word_count": 91,
+    "out_of_level_pct": 0.1319
   },
   {
     "id": "hongloumeng-hsk1-ch02",
-    "title_zh": "第二章",
-    "title_en": "她来了",
+    "title_zh": "黛玉来了",
+    "title_en": "Daiyu Arrives",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3062,13 +3062,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk1/ch2",
-    "word_count": 76,
-    "out_of_level_pct": 0.1316
+    "word_count": 111,
+    "out_of_level_pct": 0.1892
   },
   {
     "id": "hongloumeng-hsk1-ch03",
-    "title_zh": "第三章",
-    "title_en": "一个女孩子也来了",
+    "title_zh": "宝钗",
+    "title_en": "Baochai",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3076,13 +3076,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk1/ch3",
-    "word_count": 54,
-    "out_of_level_pct": 0.0926
+    "word_count": 85,
+    "out_of_level_pct": 0.1294
   },
   {
     "id": "hongloumeng-hsk1-ch04",
-    "title_zh": "第四章",
-    "title_en": "不好的时候",
+    "title_zh": "家里没有钱了",
+    "title_en": "The Money Runs Out",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3090,13 +3090,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk1/ch4",
-    "word_count": 48,
-    "out_of_level_pct": 0.1458
+    "word_count": 88,
+    "out_of_level_pct": 0.2045
   },
   {
     "id": "hongloumeng-hsk1-ch05",
-    "title_zh": "第五章",
-    "title_en": "走了",
+    "title_zh": "宝玉走了",
+    "title_en": "Baoyu Leaves",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3104,13 +3104,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk1/ch5",
-    "word_count": 44,
-    "out_of_level_pct": 0.1136
+    "word_count": 108,
+    "out_of_level_pct": 0.2222
   },
   {
     "id": "hongloumeng-hsk2-ch01",
-    "title_zh": "第一",
-    "title_en": "一块玉",
+    "title_zh": "一块石头",
+    "title_en": "A Stone",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3118,13 +3118,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk2/ch1",
-    "word_count": 51,
-    "out_of_level_pct": 0.2745
+    "word_count": 121,
+    "out_of_level_pct": 0.2397
   },
   {
     "id": "hongloumeng-hsk2-ch02",
-    "title_zh": "第二",
-    "title_en": "宝玉这个人",
+    "title_zh": "宝玉挨打",
+    "title_en": "Baoyu Is Beaten",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3132,13 +3132,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk2/ch2",
-    "word_count": 57,
-    "out_of_level_pct": 0.0877
+    "word_count": 161,
+    "out_of_level_pct": 0.1677
   },
   {
     "id": "hongloumeng-hsk2-ch03",
-    "title_zh": "第三",
-    "title_en": "黛玉来了",
+    "title_zh": "黛玉进贾府",
+    "title_en": "Daiyu Comes to the Jia House",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3146,13 +3146,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk2/ch3",
-    "word_count": 103,
-    "out_of_level_pct": 0.1165
+    "word_count": 181,
+    "out_of_level_pct": 0.1215
   },
   {
     "id": "hongloumeng-hsk2-ch04",
-    "title_zh": "第四",
-    "title_en": "又来了一个人",
+    "title_zh": "金和玉",
+    "title_en": "Gold and Jade",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3160,13 +3160,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk2/ch4",
-    "word_count": 83,
-    "out_of_level_pct": 0.1807
+    "word_count": 135,
+    "out_of_level_pct": 0.163
   },
   {
     "id": "hongloumeng-hsk2-ch05",
-    "title_zh": "第五",
-    "title_en": "大花园",
+    "title_zh": "大观园",
+    "title_en": "The Garden",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3174,13 +3174,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk2/ch5",
-    "word_count": 25,
-    "out_of_level_pct": 0.2
+    "word_count": 150,
+    "out_of_level_pct": 0.1467
   },
   {
     "id": "hongloumeng-hsk2-ch06",
-    "title_zh": "第六",
-    "title_en": "好日子走了",
+    "title_zh": "花都落了",
+    "title_en": "The Flowers Fall",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3188,13 +3188,13 @@
     "section": "time",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk2/ch6",
-    "word_count": 49,
-    "out_of_level_pct": 0.2449
+    "word_count": 139,
+    "out_of_level_pct": 0.1727
   },
   {
     "id": "hongloumeng-hsk2-ch07",
-    "title_zh": "第七",
-    "title_en": "故事的最后",
+    "title_zh": "最后的雪",
+    "title_en": "The Last Snow",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3202,13 +3202,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk2/ch7",
-    "word_count": 104,
-    "out_of_level_pct": 0.1731
+    "word_count": 184,
+    "out_of_level_pct": 0.1902
   },
   {
     "id": "hongloumeng-hsk3-ch01",
-    "title_zh": "第一章",
-    "title_en": "石头的故事",
+    "title_zh": "第一章：用眼泪还水",
+    "title_en": "Chapter 1: Paying for Water with Tears",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3216,13 +3216,13 @@
     "section": "nature",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk3/ch1",
-    "word_count": 134,
-    "out_of_level_pct": 0.2313
+    "word_count": 246,
+    "out_of_level_pct": 0.1789
   },
   {
     "id": "hongloumeng-hsk3-ch02",
-    "title_zh": "第二章",
-    "title_en": "贾家",
+    "title_zh": "第二章：刘姥姥来借钱",
+    "title_en": "Chapter 2: Granny Liu Comes for Money",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3230,13 +3230,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk3/ch2",
-    "word_count": 166,
-    "out_of_level_pct": 0.2952
+    "word_count": 325,
+    "out_of_level_pct": 0.2185
   },
   {
     "id": "hongloumeng-hsk3-ch03",
-    "title_zh": "第三章",
-    "title_en": "宝玉是什么样的人",
+    "title_zh": "第三章：撕扇子",
+    "title_en": "Chapter 3: Tearing Fans",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3244,13 +3244,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk3/ch3",
-    "word_count": 135,
-    "out_of_level_pct": 0.1926
+    "word_count": 339,
+    "out_of_level_pct": 0.1327
   },
   {
     "id": "hongloumeng-hsk3-ch04",
-    "title_zh": "第四章",
-    "title_en": "林黛玉",
+    "title_zh": "第四章：黛玉葬花",
+    "title_en": "Chapter 4: Daiyu Buries the Flowers",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3258,13 +3258,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk3/ch4",
-    "word_count": 229,
-    "out_of_level_pct": 0.1703
+    "word_count": 344,
+    "out_of_level_pct": 0.1773
   },
   {
     "id": "hongloumeng-hsk3-ch05",
-    "title_zh": "第五章",
-    "title_en": "薛宝钗来了",
+    "title_zh": "第五章：冷香丸",
+    "title_en": "Chapter 5: The Cold Fragrance Pills",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3272,13 +3272,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk3/ch5",
-    "word_count": 184,
-    "out_of_level_pct": 0.212
+    "word_count": 363,
+    "out_of_level_pct": 0.2011
   },
   {
     "id": "hongloumeng-hsk3-ch06",
-    "title_zh": "第六章",
-    "title_en": "大观园",
+    "title_zh": "第六章：刘姥姥进大观园",
+    "title_en": "Chapter 6: Granny Liu in the Garden",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3286,13 +3286,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk3/ch6",
-    "word_count": 168,
-    "out_of_level_pct": 0.2262
+    "word_count": 360,
+    "out_of_level_pct": 0.2056
   },
   {
     "id": "hongloumeng-hsk3-ch07",
-    "title_zh": "第七章",
-    "title_en": "宝玉和黛玉",
+    "title_zh": "第七章：一句玩笑",
+    "title_en": "Chapter 7: Only a Joke",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3300,13 +3300,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk3/ch7",
-    "word_count": 196,
-    "out_of_level_pct": 0.2092
+    "word_count": 371,
+    "out_of_level_pct": 0.1752
   },
   {
     "id": "hongloumeng-hsk3-ch08",
-    "title_zh": "第八章",
-    "title_en": "写诗",
+    "title_zh": "第八章：香菱学写诗",
+    "title_en": "Chapter 8: Xiangling Learns to Write Poems",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3314,13 +3314,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk3/ch8",
-    "word_count": 160,
-    "out_of_level_pct": 0.1563
+    "word_count": 371,
+    "out_of_level_pct": 0.2049
   },
   {
     "id": "hongloumeng-hsk3-ch09",
-    "title_zh": "第九章",
-    "title_en": "花园里的变化",
+    "title_zh": "第九章：查大观园",
+    "title_en": "Chapter 9: The Search of the Garden",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3328,13 +3328,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk3/ch9",
-    "word_count": 141,
-    "out_of_level_pct": 0.2411
+    "word_count": 368,
+    "out_of_level_pct": 0.2038
   },
   {
     "id": "hongloumeng-hsk3-ch10",
-    "title_zh": "第十章",
-    "title_en": "梦一样的结局",
+    "title_zh": "第十章：没有写完的书",
+    "title_en": "Chapter 10: The Unfinished Book",
     "book_id": "hongloumeng",
     "book_title_zh": "红楼梦",
     "book_title_en": "Dream of the Red Chamber",
@@ -3342,8 +3342,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk3/ch10",
-    "word_count": 221,
-    "out_of_level_pct": 0.1946
+    "word_count": 310,
+    "out_of_level_pct": 0.1935
   },
   {
     "id": "hongloumeng-hsk4-ch01",
@@ -4588,8 +4588,8 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "liaozhai/hsk1/ch1",
-    "word_count": 103,
-    "out_of_level_pct": 0.1262
+    "word_count": 130,
+    "out_of_level_pct": 0.1692
   },
   {
     "id": "liaozhai-hsk1-ch02",
@@ -4602,8 +4602,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "liaozhai/hsk1/ch2",
-    "word_count": 93,
-    "out_of_level_pct": 0.1613
+    "word_count": 147,
+    "out_of_level_pct": 0.1905
   },
   {
     "id": "liaozhai-hsk1-ch03",
@@ -4616,8 +4616,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "liaozhai/hsk1/ch3",
-    "word_count": 85,
-    "out_of_level_pct": 0.1765
+    "word_count": 106,
+    "out_of_level_pct": 0.1887
   },
   {
     "id": "liaozhai-hsk1-ch04",
@@ -4630,13 +4630,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "liaozhai/hsk1/ch4",
-    "word_count": 115,
-    "out_of_level_pct": 0.1304
+    "word_count": 122,
+    "out_of_level_pct": 0.1721
   },
   {
     "id": "liaozhai-hsk1-ch05",
     "title_zh": "种梨",
-    "title_en": "Planting a Pear",
+    "title_en": "Planting a Pear Tree",
     "book_id": "liaozhai",
     "book_title_zh": "聊斋志异",
     "book_title_en": "Strange Tales from a Chinese Studio",
@@ -4644,8 +4644,8 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "liaozhai/hsk1/ch5",
-    "word_count": 114,
-    "out_of_level_pct": 0.2105
+    "word_count": 128,
+    "out_of_level_pct": 0.125
   },
   {
     "id": "liaozhai-hsk1-ch06",
@@ -4658,8 +4658,8 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "liaozhai/hsk1/ch6",
-    "word_count": 111,
-    "out_of_level_pct": 0.1171
+    "word_count": 145,
+    "out_of_level_pct": 0.2207
   },
   {
     "id": "liaozhai-hsk1-ch07",
@@ -4672,8 +4672,8 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "liaozhai/hsk1/ch7",
-    "word_count": 134,
-    "out_of_level_pct": 0.1567
+    "word_count": 180,
+    "out_of_level_pct": 0.1889
   },
   {
     "id": "liaozhai-hsk2-ch01",
@@ -4686,13 +4686,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "liaozhai/hsk2/ch1",
-    "word_count": 299,
-    "out_of_level_pct": 0.1405
+    "word_count": 309,
+    "out_of_level_pct": 0.1327
   },
   {
     "id": "liaozhai-hsk2-ch02",
     "title_zh": "种梨",
-    "title_en": "Planting a Pear",
+    "title_en": "Planting a Pear Tree",
     "book_id": "liaozhai",
     "book_title_zh": "聊斋志异",
     "book_title_en": "Strange Tales from a Chinese Studio",
@@ -4700,8 +4700,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "liaozhai/hsk2/ch2",
-    "word_count": 275,
-    "out_of_level_pct": 0.1855
+    "word_count": 285,
+    "out_of_level_pct": 0.1754
   },
   {
     "id": "liaozhai-hsk2-ch03",
@@ -4714,8 +4714,8 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "liaozhai/hsk2/ch3",
-    "word_count": 339,
-    "out_of_level_pct": 0.1357
+    "word_count": 337,
+    "out_of_level_pct": 0.178
   },
   {
     "id": "liaozhai-hsk2-ch04",
@@ -4728,8 +4728,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "liaozhai/hsk2/ch4",
-    "word_count": 278,
-    "out_of_level_pct": 0.1583
+    "word_count": 317,
+    "out_of_level_pct": 0.142
   },
   {
     "id": "liaozhai-hsk3-ch01",
@@ -4742,8 +4742,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "liaozhai/hsk3/ch1",
-    "word_count": 829,
-    "out_of_level_pct": 0.1665
+    "word_count": 832,
+    "out_of_level_pct": 0.1659
   },
   {
     "id": "liaozhai-hsk3-ch02",
@@ -4756,8 +4756,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "liaozhai/hsk3/ch2",
-    "word_count": 820,
-    "out_of_level_pct": 0.1915
+    "word_count": 831,
+    "out_of_level_pct": 0.1889
   },
   {
     "id": "liaozhai-hsk3-ch03",
@@ -4770,8 +4770,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "liaozhai/hsk3/ch3",
-    "word_count": 772,
-    "out_of_level_pct": 0.2073
+    "word_count": 770,
+    "out_of_level_pct": 0.2052
   },
   {
     "id": "liaozhai-hsk3-ch04",
@@ -4799,7 +4799,7 @@
     "source": "graded-readers",
     "source_ref": "liaozhai/hsk3/ch5",
     "word_count": 487,
-    "out_of_level_pct": 0.1807
+    "out_of_level_pct": 0.1889
   },
   {
     "id": "liaozhai-hsk3-ch06",
@@ -4812,8 +4812,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "liaozhai/hsk3/ch6",
-    "word_count": 784,
-    "out_of_level_pct": 0.2526
+    "word_count": 816,
+    "out_of_level_pct": 0.2488
   },
   {
     "id": "liaozhai-hsk3-ch07",
@@ -4826,8 +4826,8 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "liaozhai/hsk3/ch7",
-    "word_count": 688,
-    "out_of_level_pct": 0.2238
+    "word_count": 687,
+    "out_of_level_pct": 0.2227
   },
   {
     "id": "liaozhai-hsk3-ch08",
@@ -4840,8 +4840,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "liaozhai/hsk3/ch8",
-    "word_count": 722,
-    "out_of_level_pct": 0.223
+    "word_count": 852,
+    "out_of_level_pct": 0.2113
   },
   {
     "id": "liaozhai-hsk3-ch09",
@@ -4854,8 +4854,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "liaozhai/hsk3/ch9",
-    "word_count": 754,
-    "out_of_level_pct": 0.2374
+    "word_count": 609,
+    "out_of_level_pct": 0.2266
   },
   {
     "id": "liaozhai-hsk3-ch10",
@@ -5302,13 +5302,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk1/ch1",
-    "word_count": 34,
-    "out_of_level_pct": 0.1765
+    "word_count": 70,
+    "out_of_level_pct": 0.1714
   },
   {
     "id": "lunyu-hsk1-ch02",
-    "title_zh": "好朋友",
-    "title_en": "Good Friends",
+    "title_zh": "朋友来了",
+    "title_en": "A Friend Arrives",
     "book_id": "lunyu",
     "book_title_zh": "论语",
     "book_title_en": "The Analerta",
@@ -5316,13 +5316,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk1/ch2",
-    "word_count": 34,
-    "out_of_level_pct": 0.0294
+    "word_count": 59,
+    "out_of_level_pct": 0.1356
   },
   {
     "id": "lunyu-hsk1-ch03",
-    "title_zh": "爱人",
-    "title_en": "Love Others",
+    "title_zh": "爱别人",
+    "title_en": "Loving Others",
     "book_id": "lunyu",
     "book_title_zh": "论语",
     "book_title_en": "The Analerta",
@@ -5330,13 +5330,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk1/ch3",
-    "word_count": 20,
-    "out_of_level_pct": 0.1
+    "word_count": 57,
+    "out_of_level_pct": 0.2105
   },
   {
     "id": "lunyu-hsk1-ch04",
-    "title_zh": "多做，少说",
-    "title_en": "Do More, Say Less",
+    "title_zh": "少说多做",
+    "title_en": "Say Less, Do More",
     "book_id": "lunyu",
     "book_title_zh": "论语",
     "book_title_en": "The Analerta",
@@ -5344,13 +5344,13 @@
     "section": "communication",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk1/ch4",
-    "word_count": 25,
-    "out_of_level_pct": 0.08
+    "word_count": 75,
+    "out_of_level_pct": 0.1333
   },
   {
     "id": "lunyu-hsk1-ch05",
-    "title_zh": "天天更好",
-    "title_en": "Better Every Day",
+    "title_zh": "三个问题",
+    "title_en": "Three Questions",
     "book_id": "lunyu",
     "book_title_zh": "论语",
     "book_title_en": "The Analerta",
@@ -5358,13 +5358,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk1/ch5",
-    "word_count": 30,
-    "out_of_level_pct": 0.1333
+    "word_count": 53,
+    "out_of_level_pct": 0.2453
   },
   {
     "id": "lunyu-hsk1-ch06",
-    "title_zh": "爱父母",
-    "title_en": "Love Your Parents",
+    "title_zh": "爸爸妈妈还在",
+    "title_en": "While Your Parents Are Living",
     "book_id": "lunyu",
     "book_title_zh": "论语",
     "book_title_en": "The Analerta",
@@ -5372,12 +5372,12 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk1/ch6",
-    "word_count": 33,
-    "out_of_level_pct": 0.0909
+    "word_count": 62,
+    "out_of_level_pct": 0.129
   },
   {
     "id": "lunyu-hsk1-ch07",
-    "title_zh": "知道不知道",
+    "title_zh": "知道和不知道",
     "title_en": "Knowing and Not Knowing",
     "book_id": "lunyu",
     "book_title_zh": "论语",
@@ -5386,13 +5386,13 @@
     "section": "actions-mental",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk1/ch7",
-    "word_count": 42,
-    "out_of_level_pct": 0.0952
+    "word_count": 63,
+    "out_of_level_pct": 0.1429
   },
   {
     "id": "lunyu-hsk2-ch01",
-    "title_zh": "学习的快乐",
-    "title_en": "The Joy of Learning",
+    "title_zh": "三件快乐的事",
+    "title_en": "Three Happy Things",
     "book_id": "lunyu",
     "book_title_zh": "论语",
     "book_title_en": "The Analerta",
@@ -5400,13 +5400,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk2/ch1",
-    "word_count": 49,
-    "out_of_level_pct": 0.0816
+    "word_count": 110,
+    "out_of_level_pct": 0.1818
   },
   {
     "id": "lunyu-hsk2-ch02",
-    "title_zh": "真正的朋友",
-    "title_en": "True Friends",
+    "title_zh": "什么样的朋友好",
+    "title_en": "What Makes a Good Friend",
     "book_id": "lunyu",
     "book_title_zh": "论语",
     "book_title_en": "The Analerta",
@@ -5414,13 +5414,13 @@
     "section": "communication",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk2/ch2",
-    "word_count": 50,
-    "out_of_level_pct": 0.18
+    "word_count": 116,
+    "out_of_level_pct": 0.1638
   },
   {
     "id": "lunyu-hsk2-ch03",
-    "title_zh": "爱人的意思",
-    "title_en": "The Meaning of Loving Others",
+    "title_zh": "马有没有事",
+    "title_en": "Never Mind the Horses",
     "book_id": "lunyu",
     "book_title_zh": "论语",
     "book_title_en": "The Analerta",
@@ -5428,13 +5428,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk2/ch3",
-    "word_count": 28,
-    "out_of_level_pct": 0.1786
+    "word_count": 95,
+    "out_of_level_pct": 0.2316
   },
   {
     "id": "lunyu-hsk2-ch04",
-    "title_zh": "孝顺父母",
-    "title_en": "Respecting Parents",
+    "title_zh": "父母的生日",
+    "title_en": "Your Parents' Birthdays",
     "book_id": "lunyu",
     "book_title_zh": "论语",
     "book_title_en": "The Analerta",
@@ -5442,13 +5442,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk2/ch4",
-    "word_count": 37,
-    "out_of_level_pct": 0.0541
+    "word_count": 114,
+    "out_of_level_pct": 0.1053
   },
   {
     "id": "lunyu-hsk2-ch05",
-    "title_zh": "说话要真实",
-    "title_en": "Be Honest in Your Words",
+    "title_zh": "没有粮食也可以",
+    "title_en": "What a Country Needs",
     "book_id": "lunyu",
     "book_title_zh": "论语",
     "book_title_en": "The Analerta",
@@ -5456,13 +5456,13 @@
     "section": "communication",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk2/ch5",
-    "word_count": 34,
-    "out_of_level_pct": 0.1471
+    "word_count": 86,
+    "out_of_level_pct": 0.2326
   },
   {
     "id": "lunyu-hsk2-ch06",
-    "title_zh": "君子",
-    "title_en": "The Gentleman",
+    "title_zh": "没有饭吃的时候",
+    "title_en": "When the Food Ran Out",
     "book_id": "lunyu",
     "book_title_zh": "论语",
     "book_title_en": "The Analerta",
@@ -5470,13 +5470,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk2/ch6",
-    "word_count": 37,
-    "out_of_level_pct": 0.1622
+    "word_count": 101,
+    "out_of_level_pct": 0.2079
   },
   {
     "id": "lunyu-hsk2-ch07",
-    "title_zh": "知道自己错了",
-    "title_en": "Knowing Your Own Mistakes",
+    "title_zh": "错了就改",
+    "title_en": "When You're Wrong, Change",
     "book_id": "lunyu",
     "book_title_zh": "论语",
     "book_title_en": "The Analerta",
@@ -5484,8 +5484,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk2/ch7",
-    "word_count": 45,
-    "out_of_level_pct": 0.0889
+    "word_count": 132,
+    "out_of_level_pct": 0.1515
   },
   {
     "id": "lunyu-hsk3-ch01",
@@ -5498,13 +5498,13 @@
     "section": "actions-mental",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk3/ch1",
-    "word_count": 85,
-    "out_of_level_pct": 0.1529
+    "word_count": 239,
+    "out_of_level_pct": 0.1339
   },
   {
     "id": "lunyu-hsk3-ch02",
     "title_zh": "温故而知新",
-    "title_en": "Reviewing the Old, Learning the New",
+    "title_en": "Keeping the Old Warm",
     "book_id": "lunyu",
     "book_title_zh": "论语",
     "book_title_en": "The Analerta",
@@ -5512,13 +5512,13 @@
     "section": "actions-mental",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk3/ch2",
-    "word_count": 72,
-    "out_of_level_pct": 0.1111
+    "word_count": 248,
+    "out_of_level_pct": 0.1774
   },
   {
     "id": "lunyu-hsk3-ch03",
     "title_zh": "仁的意思",
-    "title_en": "The Meaning of Ren",
+    "title_en": "What Ren Means",
     "book_id": "lunyu",
     "book_title_zh": "论语",
     "book_title_en": "The Analerta",
@@ -5526,13 +5526,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk3/ch3",
-    "word_count": 69,
-    "out_of_level_pct": 0.2899
+    "word_count": 218,
+    "out_of_level_pct": 0.2339
   },
   {
     "id": "lunyu-hsk3-ch04",
     "title_zh": "知之为知之",
-    "title_en": "Knowing What You Know",
+    "title_en": "Knowing That You Don't Know",
     "book_id": "lunyu",
     "book_title_zh": "论语",
     "book_title_en": "The Analerta",
@@ -5540,13 +5540,13 @@
     "section": "actions-mental",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk3/ch4",
-    "word_count": 70,
-    "out_of_level_pct": 0.1143
+    "word_count": 251,
+    "out_of_level_pct": 0.1514
   },
   {
     "id": "lunyu-hsk3-ch05",
     "title_zh": "三人行必有我师",
-    "title_en": "Among Three, There Is Always a Teacher",
+    "title_en": "Among Three People",
     "book_id": "lunyu",
     "book_title_zh": "论语",
     "book_title_en": "The Analerta",
@@ -5554,13 +5554,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk3/ch5",
-    "word_count": 61,
-    "out_of_level_pct": 0.1475
+    "word_count": 238,
+    "out_of_level_pct": 0.1807
   },
   {
     "id": "lunyu-hsk3-ch06",
     "title_zh": "君子坦荡荡",
-    "title_en": "The Gentleman Is Open-Hearted",
+    "title_en": "The Gentleman Is at Ease",
     "book_id": "lunyu",
     "book_title_zh": "论语",
     "book_title_en": "The Analerta",
@@ -5568,8 +5568,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk3/ch6",
-    "word_count": 52,
-    "out_of_level_pct": 0.0962
+    "word_count": 228,
+    "out_of_level_pct": 0.1404
   },
   {
     "id": "lunyu-hsk3-ch07",
@@ -5582,13 +5582,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk3/ch7",
-    "word_count": 103,
-    "out_of_level_pct": 0.1553
+    "word_count": 297,
+    "out_of_level_pct": 0.2256
   },
   {
     "id": "lunyu-hsk3-ch08",
     "title_zh": "见贤思齐",
-    "title_en": "Learning from the Worthy",
+    "title_en": "When You Meet Someone Better",
     "book_id": "lunyu",
     "book_title_zh": "论语",
     "book_title_en": "The Analerta",
@@ -5596,13 +5596,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk3/ch8",
-    "word_count": 57,
-    "out_of_level_pct": 0.1053
+    "word_count": 257,
+    "out_of_level_pct": 0.179
   },
   {
     "id": "lunyu-hsk3-ch09",
     "title_zh": "学无止境",
-    "title_en": "Learning Never Ends",
+    "title_en": "Learning Has No End",
     "book_id": "lunyu",
     "book_title_zh": "论语",
     "book_title_en": "The Analerta",
@@ -5610,13 +5610,13 @@
     "section": "actions-mental",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk3/ch9",
-    "word_count": 72,
-    "out_of_level_pct": 0.0833
+    "word_count": 228,
+    "out_of_level_pct": 0.2237
   },
   {
     "id": "lunyu-hsk3-ch10",
     "title_zh": "孝悌为本",
-    "title_en": "Filial Piety and Brotherly Love",
+    "title_en": "Where Goodness Begins",
     "book_id": "lunyu",
     "book_title_zh": "论语",
     "book_title_en": "The Analerta",
@@ -5624,8 +5624,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk3/ch10",
-    "word_count": 81,
-    "out_of_level_pct": 0.1605
+    "word_count": 244,
+    "out_of_level_pct": 0.123
   },
   {
     "id": "lunyu-hsk4-ch01",
@@ -6044,12 +6044,12 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk1/ch1",
-    "word_count": 245,
-    "out_of_level_pct": 0.1755
+    "word_count": 153,
+    "out_of_level_pct": 0.268
   },
   {
     "id": "minjiangushi-hsk1-ch02",
-    "title_zh": "嫦娥去月亮",
+    "title_zh": "嫦娥奔月",
     "title_en": "Chang'e Flies to the Moon",
     "book_id": "minjiangushi",
     "book_title_zh": "民间故事",
@@ -6058,13 +6058,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk1/ch2",
-    "word_count": 221,
-    "out_of_level_pct": 0.1855
+    "word_count": 159,
+    "out_of_level_pct": 0.2138
   },
   {
     "id": "minjiangushi-hsk1-ch03",
-    "title_zh": "年",
-    "title_en": "The Story of Nian",
+    "title_zh": "年来了",
+    "title_en": "The Nian Is Coming",
     "book_id": "minjiangushi",
     "book_title_zh": "民间故事",
     "book_title_en": "Chinese Folk Tales",
@@ -6072,13 +6072,13 @@
     "section": "time",
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk1/ch3",
-    "word_count": 129,
-    "out_of_level_pct": 0.1705
+    "word_count": 141,
+    "out_of_level_pct": 0.2128
   },
   {
     "id": "minjiangushi-hsk1-ch04",
-    "title_zh": "十二个动物",
-    "title_en": "The Twelve Zodiac Animals",
+    "title_zh": "十二生肖",
+    "title_en": "The Twelve Animals",
     "book_id": "minjiangushi",
     "book_title_zh": "民间故事",
     "book_title_en": "Chinese Folk Tales",
@@ -6086,13 +6086,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk1/ch4",
-    "word_count": 138,
-    "out_of_level_pct": 0.2246
+    "word_count": 129,
+    "out_of_level_pct": 0.1938
   },
   {
     "id": "minjiangushi-hsk1-ch05",
     "title_zh": "孟姜女",
-    "title_en": "Meng Jiangnu Cries at the Great Wall",
+    "title_en": "Meng Jiangnü",
     "book_id": "minjiangushi",
     "book_title_zh": "民间故事",
     "book_title_en": "Chinese Folk Tales",
@@ -6100,13 +6100,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk1/ch5",
-    "word_count": 187,
-    "out_of_level_pct": 0.1444
+    "word_count": 137,
+    "out_of_level_pct": 0.1314
   },
   {
     "id": "minjiangushi-hsk2-ch01",
     "title_zh": "牛郎织女",
-    "title_en": null,
+    "title_en": "The Cowherd and the Weaver Girl",
     "book_id": "minjiangushi",
     "book_title_zh": "民间故事",
     "book_title_en": "Chinese Folk Tales",
@@ -6114,13 +6114,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk2/ch1",
-    "word_count": 383,
-    "out_of_level_pct": 0.1775
+    "word_count": 238,
+    "out_of_level_pct": 0.2143
   },
   {
     "id": "minjiangushi-hsk2-ch02",
-    "title_zh": "嫦娥",
-    "title_en": null,
+    "title_zh": "嫦娥奔月",
+    "title_en": "Chang'e Flies to the Moon",
     "book_id": "minjiangushi",
     "book_title_zh": "民间故事",
     "book_title_en": "Chinese Folk Tales",
@@ -6128,13 +6128,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk2/ch2",
-    "word_count": 322,
-    "out_of_level_pct": 0.1677
+    "word_count": 239,
+    "out_of_level_pct": 0.1799
   },
   {
     "id": "minjiangushi-hsk2-ch03",
-    "title_zh": "一个关于爱的故事",
-    "title_en": null,
+    "title_zh": "白蛇传",
+    "title_en": "The White Snake",
     "book_id": "minjiangushi",
     "book_title_zh": "民间故事",
     "book_title_en": "Chinese Folk Tales",
@@ -6142,13 +6142,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk2/ch3",
-    "word_count": 274,
-    "out_of_level_pct": 0.1423
+    "word_count": 215,
+    "out_of_level_pct": 0.2744
   },
   {
     "id": "minjiangushi-hsk2-ch04",
-    "title_zh": "两只蝴蝶",
-    "title_en": null,
+    "title_zh": "梁山伯与祝英台",
+    "title_en": "The Butterfly Lovers",
     "book_id": "minjiangushi",
     "book_title_zh": "民间故事",
     "book_title_en": "Chinese Folk Tales",
@@ -6156,13 +6156,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk2/ch4",
-    "word_count": 309,
-    "out_of_level_pct": 0.1036
+    "word_count": 224,
+    "out_of_level_pct": 0.1875
   },
   {
     "id": "minjiangushi-hsk2-ch05",
-    "title_zh": "年的故事",
-    "title_en": null,
+    "title_zh": "过年的故事",
+    "title_en": "The Story of New Year",
     "book_id": "minjiangushi",
     "book_title_zh": "民间故事",
     "book_title_en": "Chinese Folk Tales",
@@ -6170,13 +6170,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk2/ch5",
-    "word_count": 257,
-    "out_of_level_pct": 0.1401
+    "word_count": 164,
+    "out_of_level_pct": 0.1463
   },
   {
     "id": "minjiangushi-hsk2-ch06",
-    "title_zh": "老人和大的地方",
-    "title_en": null,
+    "title_zh": "愚公移山",
+    "title_en": "The Old Man Who Moved the Mountains",
     "book_id": "minjiangushi",
     "book_title_zh": "民间故事",
     "book_title_en": "Chinese Folk Tales",
@@ -6184,8 +6184,8 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk2/ch6",
-    "word_count": 212,
-    "out_of_level_pct": 0.1981
+    "word_count": 201,
+    "out_of_level_pct": 0.204
   },
   {
     "id": "minjiangushi-hsk3-ch01",
@@ -6198,8 +6198,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk3/ch1",
-    "word_count": 644,
-    "out_of_level_pct": 0.2205
+    "word_count": 645,
+    "out_of_level_pct": 0.2217
   },
   {
     "id": "minjiangushi-hsk3-ch02",
@@ -6212,8 +6212,8 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk3/ch2",
-    "word_count": 592,
-    "out_of_level_pct": 0.1943
+    "word_count": 589,
+    "out_of_level_pct": 0.1952
   },
   {
     "id": "minjiangushi-hsk3-ch03",
@@ -6240,8 +6240,8 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk3/ch4",
-    "word_count": 608,
-    "out_of_level_pct": 0.1924
+    "word_count": 606,
+    "out_of_level_pct": 0.1931
   },
   {
     "id": "minjiangushi-hsk3-ch05",
@@ -6255,7 +6255,7 @@
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk3/ch5",
     "word_count": 496,
-    "out_of_level_pct": 0.1492
+    "out_of_level_pct": 0.1552
   },
   {
     "id": "minjiangushi-hsk3-ch06",
@@ -6268,8 +6268,8 @@
     "section": "time",
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk3/ch6",
-    "word_count": 442,
-    "out_of_level_pct": 0.1742
+    "word_count": 441,
+    "out_of_level_pct": 0.1746
   },
   {
     "id": "minjiangushi-hsk3-ch07",
@@ -6282,8 +6282,8 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk3/ch7",
-    "word_count": 395,
-    "out_of_level_pct": 0.1848
+    "word_count": 398,
+    "out_of_level_pct": 0.1809
   },
   {
     "id": "minjiangushi-hsk3-ch08",
@@ -6297,7 +6297,7 @@
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk3/ch8",
     "word_count": 404,
-    "out_of_level_pct": 0.2624
+    "out_of_level_pct": 0.2599
   },
   {
     "id": "minjiangushi-hsk3-ch09",
@@ -6310,8 +6310,8 @@
     "section": "nature",
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk3/ch9",
-    "word_count": 518,
-    "out_of_level_pct": 0.1931
+    "word_count": 517,
+    "out_of_level_pct": 0.1954
   },
   {
     "id": "minjiangushi-hsk3-ch10",
@@ -6324,8 +6324,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk3/ch10",
-    "word_count": 423,
-    "out_of_level_pct": 0.1584
+    "word_count": 420,
+    "out_of_level_pct": 0.1643
   },
   {
     "id": "minjiangushi-hsk4-ch01",
@@ -7141,8 +7141,8 @@
   },
   {
     "id": "sanguoyanyi-hsk1-ch01",
-    "title_zh": "第一章",
-    "title_en": "三个好朋友",
+    "title_zh": "三个兄弟",
+    "title_en": "Three Brothers",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7150,13 +7150,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk1/ch1",
-    "word_count": 98,
-    "out_of_level_pct": 0.2551
+    "word_count": 139,
+    "out_of_level_pct": 0.2014
   },
   {
     "id": "sanguoyanyi-hsk1-ch02",
-    "title_zh": "第二章",
-    "title_en": "坏的人",
+    "title_zh": "董卓和吕布",
+    "title_en": "Dong Zhuo and Lü Bu",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7164,13 +7164,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk1/ch2",
-    "word_count": 75,
-    "out_of_level_pct": 0.1733
+    "word_count": 126,
+    "out_of_level_pct": 0.1905
   },
   {
     "id": "sanguoyanyi-hsk1-ch03",
-    "title_zh": "第三章",
-    "title_en": "去找他",
+    "title_zh": "三次去见诸葛亮",
+    "title_en": "Three Visits to Zhuge Liang",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7178,13 +7178,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk1/ch3",
-    "word_count": 77,
-    "out_of_level_pct": 0.1558
+    "word_count": 118,
+    "out_of_level_pct": 0.2203
   },
   {
     "id": "sanguoyanyi-hsk1-ch04",
-    "title_zh": "第四章",
-    "title_en": "打",
+    "title_zh": "大火",
+    "title_en": "The Great Fire",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7192,13 +7192,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk1/ch4",
-    "word_count": 58,
-    "out_of_level_pct": 0.2069
+    "word_count": 119,
+    "out_of_level_pct": 0.2605
   },
   {
     "id": "sanguoyanyi-hsk1-ch05",
-    "title_zh": "第五章",
-    "title_en": "三个国",
+    "title_zh": "三个国家",
+    "title_en": "Three Kingdoms",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7206,13 +7206,13 @@
     "section": "places",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk1/ch5",
-    "word_count": 101,
-    "out_of_level_pct": 0.1881
+    "word_count": 144,
+    "out_of_level_pct": 0.1806
   },
   {
     "id": "sanguoyanyi-hsk2-ch01",
-    "title_zh": "第一 三个好兄弟",
-    "title_en": null,
+    "title_zh": "桃园里的三兄弟",
+    "title_en": "Brothers in the Peach Garden",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7220,13 +7220,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk2/ch1",
-    "word_count": 134,
-    "out_of_level_pct": 0.1866
+    "word_count": 178,
+    "out_of_level_pct": 0.2247
   },
   {
     "id": "sanguoyanyi-hsk2-ch02",
-    "title_zh": "第二 一个不好的人",
-    "title_en": null,
+    "title_zh": "貂蝉",
+    "title_en": "Diaochan",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7234,13 +7234,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk2/ch2",
-    "word_count": 96,
-    "out_of_level_pct": 0.1667
+    "word_count": 201,
+    "out_of_level_pct": 0.2338
   },
   {
     "id": "sanguoyanyi-hsk2-ch03",
-    "title_zh": "第三 三次去找人",
-    "title_en": null,
+    "title_zh": "三顾茅庐",
+    "title_en": "Three Visits to the Thatched Cottage",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7248,13 +7248,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk2/ch3",
-    "word_count": 147,
-    "out_of_level_pct": 0.1429
+    "word_count": 214,
+    "out_of_level_pct": 0.2103
   },
   {
     "id": "sanguoyanyi-hsk2-ch04",
-    "title_zh": "第四 大的一次打",
-    "title_en": null,
+    "title_zh": "草船借箭",
+    "title_en": "Borrowing Arrows with Straw Boats",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7262,13 +7262,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk2/ch4",
-    "word_count": 118,
-    "out_of_level_pct": 0.2373
+    "word_count": 183,
+    "out_of_level_pct": 0.2404
   },
   {
     "id": "sanguoyanyi-hsk2-ch05",
-    "title_zh": "第五 三个国",
-    "title_en": null,
+    "title_zh": "空城计",
+    "title_en": "The Empty City",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7276,13 +7276,13 @@
     "section": "time",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk2/ch5",
-    "word_count": 104,
-    "out_of_level_pct": 0.2019
+    "word_count": 198,
+    "out_of_level_pct": 0.1667
   },
   {
     "id": "sanguoyanyi-hsk2-ch06",
-    "title_zh": "第六 天下又变成一个",
-    "title_en": null,
+    "title_zh": "天下又统一了",
+    "title_en": "One Country Again",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7290,13 +7290,13 @@
     "section": "places",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk2/ch6",
-    "word_count": 59,
-    "out_of_level_pct": 0.1864
+    "word_count": 138,
+    "out_of_level_pct": 0.2174
   },
   {
     "id": "sanguoyanyi-hsk3-ch01",
     "title_zh": "第一章：桃园三结义",
-    "title_en": null,
+    "title_en": "Chapter 1: The Oath of the Peach Garden",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7304,13 +7304,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk3/ch1",
-    "word_count": 301,
-    "out_of_level_pct": 0.2757
+    "word_count": 350,
+    "out_of_level_pct": 0.26
   },
   {
     "id": "sanguoyanyi-hsk3-ch02",
-    "title_zh": "第二章：乱世的人们",
-    "title_en": null,
+    "title_zh": "第二章：三英战吕布",
+    "title_en": "Chapter 2: Three Heroes Fight Lü Bu",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7318,13 +7318,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk3/ch2",
-    "word_count": 245,
-    "out_of_level_pct": 0.249
+    "word_count": 320,
+    "out_of_level_pct": 0.2625
   },
   {
     "id": "sanguoyanyi-hsk3-ch03",
-    "title_zh": "第三章：用美人的办法除董卓",
-    "title_en": null,
+    "title_zh": "第三章：王允的连环计",
+    "title_en": "Chapter 3: Wang Yun's Double Trap",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7332,13 +7332,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk3/ch3",
-    "word_count": 231,
-    "out_of_level_pct": 0.2727
+    "word_count": 360,
+    "out_of_level_pct": 0.2444
   },
   {
     "id": "sanguoyanyi-hsk3-ch04",
-    "title_zh": "第四章：曹操越来越强",
-    "title_en": null,
+    "title_zh": "第四章：煮酒论英雄",
+    "title_en": "Chapter 4: Heroes over Warm Wine",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7346,13 +7346,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk3/ch4",
-    "word_count": 184,
-    "out_of_level_pct": 0.2772
+    "word_count": 374,
+    "out_of_level_pct": 0.1818
   },
   {
     "id": "sanguoyanyi-hsk3-ch05",
-    "title_zh": "第五章：关羽千里走单骑",
-    "title_en": null,
+    "title_zh": "第五章：千里走单骑",
+    "title_en": "Chapter 5: Riding Alone a Thousand Li",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7360,13 +7360,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk3/ch5",
-    "word_count": 220,
-    "out_of_level_pct": 0.3091
+    "word_count": 410,
+    "out_of_level_pct": 0.2341
   },
   {
     "id": "sanguoyanyi-hsk3-ch06",
     "title_zh": "第六章：三顾茅庐",
-    "title_en": null,
+    "title_en": "Chapter 6: Three Visits to the Thatched Cottage",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7374,13 +7374,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk3/ch6",
-    "word_count": 300,
-    "out_of_level_pct": 0.2667
+    "word_count": 393,
+    "out_of_level_pct": 0.2646
   },
   {
     "id": "sanguoyanyi-hsk3-ch07",
     "title_zh": "第七章：赤壁大火",
-    "title_en": null,
+    "title_en": "Chapter 7: The Fire at Red Cliff",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7388,13 +7388,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk3/ch7",
-    "word_count": 346,
-    "out_of_level_pct": 0.3208
+    "word_count": 410,
+    "out_of_level_pct": 0.2585
   },
   {
     "id": "sanguoyanyi-hsk3-ch08",
     "title_zh": "第八章：三分天下",
-    "title_en": null,
+    "title_en": "Chapter 8: The Empire in Three Parts",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7402,13 +7402,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk3/ch8",
-    "word_count": 120,
-    "out_of_level_pct": 0.3333
+    "word_count": 317,
+    "out_of_level_pct": 0.2997
   },
   {
     "id": "sanguoyanyi-hsk3-ch09",
-    "title_zh": "第九章：关羽的死",
-    "title_en": null,
+    "title_zh": "第九章：关羽走麦城",
+    "title_en": "Chapter 9: Guan Yu's Last Road",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7416,13 +7416,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk3/ch9",
-    "word_count": 223,
-    "out_of_level_pct": 0.3094
+    "word_count": 391,
+    "out_of_level_pct": 0.2634
   },
   {
     "id": "sanguoyanyi-hsk3-ch10",
-    "title_zh": "第十章：大火以后",
-    "title_en": null,
+    "title_zh": "第十章：白帝城",
+    "title_en": "Chapter 10: Baidi City",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7430,13 +7430,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk3/ch10",
-    "word_count": 212,
-    "out_of_level_pct": 0.3019
+    "word_count": 352,
+    "out_of_level_pct": 0.2415
   },
   {
     "id": "sanguoyanyi-hsk3-ch11",
-    "title_zh": "第十一章：诸葛亮向北方打去",
-    "title_en": null,
+    "title_zh": "第十一章：秋风五丈原",
+    "title_en": "Chapter 11: Autumn Wind at Wuzhang Plain",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7444,13 +7444,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk3/ch11",
-    "word_count": 279,
-    "out_of_level_pct": 0.2509
+    "word_count": 430,
+    "out_of_level_pct": 0.2116
   },
   {
     "id": "sanguoyanyi-hsk3-ch12",
     "title_zh": "第十二章：三国归晋",
-    "title_en": null,
+    "title_en": "Chapter 12: Three Kingdoms Become One",
     "book_id": "sanguoyanyi",
     "book_title_zh": "三国演义",
     "book_title_en": "Romance of the Three Kingdoms",
@@ -7458,8 +7458,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk3/ch12",
-    "word_count": 225,
-    "out_of_level_pct": 0.2978
+    "word_count": 362,
+    "out_of_level_pct": 0.2845
   },
   {
     "id": "sanguoyanyi-hsk4-ch01",
@@ -9074,7 +9074,7 @@
   {
     "id": "shijing-hsk1-ch01",
     "title_zh": "关雎",
-    "title_en": null,
+    "title_en": "The Ospreys Call",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9082,13 +9082,13 @@
     "section": "communication",
     "source": "graded-readers",
     "source_ref": "shijing/hsk1/ch1",
-    "word_count": 37,
-    "out_of_level_pct": 0.2973
+    "word_count": 72,
+    "out_of_level_pct": 0.2917
   },
   {
     "id": "shijing-hsk1-ch02",
     "title_zh": "蒹葭",
-    "title_en": null,
+    "title_en": "Reeds",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9096,13 +9096,13 @@
     "section": "drinks",
     "source": "graded-readers",
     "source_ref": "shijing/hsk1/ch2",
-    "word_count": 42,
-    "out_of_level_pct": 0.2143
+    "word_count": 64,
+    "out_of_level_pct": 0.1719
   },
   {
     "id": "shijing-hsk1-ch03",
     "title_zh": "桃夭",
-    "title_en": null,
+    "title_en": "The Peach Tree",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9110,13 +9110,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shijing/hsk1/ch3",
-    "word_count": 40,
-    "out_of_level_pct": 0.15
+    "word_count": 62,
+    "out_of_level_pct": 0.1452
   },
   {
     "id": "shijing-hsk1-ch04",
     "title_zh": "采薇",
-    "title_en": null,
+    "title_en": "Picking Vetch",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9124,13 +9124,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "shijing/hsk1/ch4",
-    "word_count": 50,
-    "out_of_level_pct": 0.2
+    "word_count": 93,
+    "out_of_level_pct": 0.2043
   },
   {
     "id": "shijing-hsk1-ch05",
     "title_zh": "硕鼠",
-    "title_en": null,
+    "title_en": "Big Rat",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9138,13 +9138,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "shijing/hsk1/ch5",
-    "word_count": 50,
-    "out_of_level_pct": 0.26
+    "word_count": 90,
+    "out_of_level_pct": 0.2333
   },
   {
     "id": "shijing-hsk1-ch06",
     "title_zh": "木瓜",
-    "title_en": null,
+    "title_en": "The Quince",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9152,13 +9152,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "shijing/hsk1/ch6",
-    "word_count": 52,
-    "out_of_level_pct": 0.2115
+    "word_count": 63,
+    "out_of_level_pct": 0.1429
   },
   {
     "id": "shijing-hsk1-ch07",
     "title_zh": "击鼓",
-    "title_en": null,
+    "title_en": "The Drums",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9166,13 +9166,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "shijing/hsk1/ch7",
-    "word_count": 49,
-    "out_of_level_pct": 0.1633
+    "word_count": 84,
+    "out_of_level_pct": 0.0952
   },
   {
     "id": "shijing-hsk1-ch08",
     "title_zh": "静女",
-    "title_en": null,
+    "title_en": "The Quiet Girl",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9180,13 +9180,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shijing/hsk1/ch8",
-    "word_count": 103,
-    "out_of_level_pct": 0.1359
+    "word_count": 77,
+    "out_of_level_pct": 0.1818
   },
   {
     "id": "shijing-hsk2-ch01",
     "title_zh": "关雎",
-    "title_en": null,
+    "title_en": "The Ospreys Call",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9194,13 +9194,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shijing/hsk2/ch1",
-    "word_count": 98,
-    "out_of_level_pct": 0.2653
+    "word_count": 118,
+    "out_of_level_pct": 0.2458
   },
   {
     "id": "shijing-hsk2-ch02",
     "title_zh": "蒹葭",
-    "title_en": null,
+    "title_en": "Reeds",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9208,13 +9208,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shijing/hsk2/ch2",
-    "word_count": 115,
-    "out_of_level_pct": 0.1652
+    "word_count": 129,
+    "out_of_level_pct": 0.2636
   },
   {
     "id": "shijing-hsk2-ch03",
     "title_zh": "桃夭",
-    "title_en": null,
+    "title_en": "The Peach Tree",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9222,13 +9222,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shijing/hsk2/ch3",
-    "word_count": 115,
-    "out_of_level_pct": 0.1652
+    "word_count": 132,
+    "out_of_level_pct": 0.2045
   },
   {
     "id": "shijing-hsk2-ch04",
     "title_zh": "采薇",
-    "title_en": null,
+    "title_en": "Picking Vetch",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9236,13 +9236,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "shijing/hsk2/ch4",
-    "word_count": 125,
-    "out_of_level_pct": 0.128
+    "word_count": 143,
+    "out_of_level_pct": 0.2308
   },
   {
     "id": "shijing-hsk2-ch05",
     "title_zh": "硕鼠",
-    "title_en": null,
+    "title_en": "Big Rat",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9250,13 +9250,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "shijing/hsk2/ch5",
-    "word_count": 98,
-    "out_of_level_pct": 0.2143
+    "word_count": 149,
+    "out_of_level_pct": 0.2215
   },
   {
     "id": "shijing-hsk2-ch06",
     "title_zh": "木瓜",
-    "title_en": null,
+    "title_en": "The Quince",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9264,13 +9264,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "shijing/hsk2/ch6",
-    "word_count": 130,
-    "out_of_level_pct": 0.1538
+    "word_count": 119,
+    "out_of_level_pct": 0.1933
   },
   {
     "id": "shijing-hsk2-ch07",
     "title_zh": "击鼓",
-    "title_en": null,
+    "title_en": "The Drums",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9278,13 +9278,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "shijing/hsk2/ch7",
-    "word_count": 145,
-    "out_of_level_pct": 0.1103
+    "word_count": 148,
+    "out_of_level_pct": 0.1689
   },
   {
     "id": "shijing-hsk2-ch08",
     "title_zh": "静女",
-    "title_en": null,
+    "title_en": "The Quiet Girl",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9293,12 +9293,12 @@
     "source": "graded-readers",
     "source_ref": "shijing/hsk2/ch8",
     "word_count": 131,
-    "out_of_level_pct": 0.1832
+    "out_of_level_pct": 0.1985
   },
   {
     "id": "shijing-hsk3-ch01",
     "title_zh": "关于诗经",
-    "title_en": null,
+    "title_en": "About the Book of Songs",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9306,13 +9306,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shijing/hsk3/ch1",
-    "word_count": 123,
-    "out_of_level_pct": 0.2358
+    "word_count": 259,
+    "out_of_level_pct": 0.2278
   },
   {
     "id": "shijing-hsk3-ch02",
     "title_zh": "关雎",
-    "title_en": null,
+    "title_en": "The Ospreys Call",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9320,13 +9320,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "shijing/hsk3/ch2",
-    "word_count": 159,
-    "out_of_level_pct": 0.2138
+    "word_count": 205,
+    "out_of_level_pct": 0.2488
   },
   {
     "id": "shijing-hsk3-ch03",
     "title_zh": "蒹葭",
-    "title_en": null,
+    "title_en": "Reeds",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9334,13 +9334,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shijing/hsk3/ch3",
-    "word_count": 186,
-    "out_of_level_pct": 0.1882
+    "word_count": 210,
+    "out_of_level_pct": 0.2
   },
   {
     "id": "shijing-hsk3-ch04",
     "title_zh": "桃夭",
-    "title_en": null,
+    "title_en": "The Peach Tree",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9348,13 +9348,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shijing/hsk3/ch4",
-    "word_count": 144,
-    "out_of_level_pct": 0.1944
+    "word_count": 176,
+    "out_of_level_pct": 0.1534
   },
   {
     "id": "shijing-hsk3-ch05",
     "title_zh": "采薇",
-    "title_en": null,
+    "title_en": "Picking Vetch",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9362,13 +9362,13 @@
     "section": "time",
     "source": "graded-readers",
     "source_ref": "shijing/hsk3/ch5",
-    "word_count": 166,
-    "out_of_level_pct": 0.1084
+    "word_count": 209,
+    "out_of_level_pct": 0.201
   },
   {
     "id": "shijing-hsk3-ch06",
     "title_zh": "硕鼠",
-    "title_en": null,
+    "title_en": "Big Rat",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9376,13 +9376,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shijing/hsk3/ch6",
-    "word_count": 209,
-    "out_of_level_pct": 0.1531
+    "word_count": 204,
+    "out_of_level_pct": 0.2794
   },
   {
     "id": "shijing-hsk3-ch07",
     "title_zh": "木瓜",
-    "title_en": null,
+    "title_en": "The Quince",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9390,13 +9390,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "shijing/hsk3/ch7",
-    "word_count": 184,
-    "out_of_level_pct": 0.1522
+    "word_count": 236,
+    "out_of_level_pct": 0.178
   },
   {
     "id": "shijing-hsk3-ch08",
     "title_zh": "击鼓",
-    "title_en": null,
+    "title_en": "The Drums",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9404,13 +9404,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "shijing/hsk3/ch8",
-    "word_count": 228,
-    "out_of_level_pct": 0.0702
+    "word_count": 260,
+    "out_of_level_pct": 0.1808
   },
   {
     "id": "shijing-hsk3-ch09",
     "title_zh": "静女",
-    "title_en": null,
+    "title_en": "The Quiet Girl",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9418,13 +9418,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shijing/hsk3/ch9",
-    "word_count": 201,
-    "out_of_level_pct": 0.1642
+    "word_count": 237,
+    "out_of_level_pct": 0.173
   },
   {
     "id": "shijing-hsk3-ch10",
     "title_zh": "君子于役",
-    "title_en": null,
+    "title_en": "My Husband Is Away",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9432,13 +9432,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "shijing/hsk3/ch10",
-    "word_count": 116,
-    "out_of_level_pct": 0.069
+    "word_count": 223,
+    "out_of_level_pct": 0.139
   },
   {
     "id": "shijing-hsk3-ch11",
     "title_zh": "无衣",
-    "title_en": null,
+    "title_en": "No Clothes?",
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9446,8 +9446,8 @@
     "section": "clothing",
     "source": "graded-readers",
     "source_ref": "shijing/hsk3/ch11",
-    "word_count": 124,
-    "out_of_level_pct": 0.0403
+    "word_count": 248,
+    "out_of_level_pct": 0.2056
   },
   {
     "id": "shijing-hsk4-ch01",
@@ -10104,13 +10104,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk1/ch1",
-    "word_count": 69,
-    "out_of_level_pct": 0.2319
+    "word_count": 105,
+    "out_of_level_pct": 0.2857
   },
   {
     "id": "shishuoxinyu-hsk1-ch02",
-    "title_zh": "冬天的朋友",
-    "title_en": "Friends on a Winter Night",
+    "title_zh": "下雪的晚上",
+    "title_en": "A Snowy Night",
     "book_id": "shishuoxinyu",
     "book_title_zh": "世说新语",
     "book_title_en": "A New Account of Tales of the World",
@@ -10118,13 +10118,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk1/ch2",
-    "word_count": 79,
-    "out_of_level_pct": 0.1392
+    "word_count": 87,
+    "out_of_level_pct": 0.1264
   },
   {
     "id": "shishuoxinyu-hsk1-ch03",
-    "title_zh": "七个字",
-    "title_en": "Seven Steps",
+    "title_zh": "七步诗",
+    "title_en": "The Seven-Step Poem",
     "book_id": "shishuoxinyu",
     "book_title_zh": "世说新语",
     "book_title_en": "A New Account of Tales of the World",
@@ -10132,13 +10132,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk1/ch3",
-    "word_count": 69,
-    "out_of_level_pct": 0.2319
+    "word_count": 93,
+    "out_of_level_pct": 0.1613
   },
   {
     "id": "shishuoxinyu-hsk1-ch04",
-    "title_zh": "给别人肉",
-    "title_en": "Sharing the Meat",
+    "title_zh": "一块肉",
+    "title_en": "A Piece of Meat",
     "book_id": "shishuoxinyu",
     "book_title_zh": "世说新语",
     "book_title_en": "A New Account of Tales of the World",
@@ -10146,12 +10146,12 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk1/ch4",
-    "word_count": 60,
-    "out_of_level_pct": 0.2
+    "word_count": 91,
+    "out_of_level_pct": 0.1319
   },
   {
     "id": "shishuoxinyu-hsk1-ch05",
-    "title_zh": "王恭的床",
+    "title_zh": "王恭的席子",
     "title_en": "Wang Gong's Mat",
     "book_id": "shishuoxinyu",
     "book_title_zh": "世说新语",
@@ -10160,13 +10160,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk1/ch5",
-    "word_count": 60,
-    "out_of_level_pct": 0.1333
+    "word_count": 88,
+    "out_of_level_pct": 0.1705
   },
   {
     "id": "shishuoxinyu-hsk2-ch01",
-    "title_zh": "管宁和华歆",
-    "title_en": "Guan Ning Cuts the Mat",
+    "title_zh": "华歆和王朗",
+    "title_en": "Hua Xin and Wang Lang",
     "book_id": "shishuoxinyu",
     "book_title_zh": "世说新语",
     "book_title_en": "A New Account of Tales of the World",
@@ -10174,13 +10174,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk2/ch1",
-    "word_count": 112,
-    "out_of_level_pct": 0.2321
+    "word_count": 157,
+    "out_of_level_pct": 0.2484
   },
   {
     "id": "shishuoxinyu-hsk2-ch02",
-    "title_zh": "雪夜去看朋友",
-    "title_en": "Visiting Dai on a Snowy Night",
+    "title_zh": "王子猷和竹子",
+    "title_en": "Wang Ziyou and the Bamboo",
     "book_id": "shishuoxinyu",
     "book_title_zh": "世说新语",
     "book_title_en": "A New Account of Tales of the World",
@@ -10188,12 +10188,12 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk2/ch2",
-    "word_count": 116,
-    "out_of_level_pct": 0.181
+    "word_count": 172,
+    "out_of_level_pct": 0.1453
   },
   {
     "id": "shishuoxinyu-hsk2-ch03",
-    "title_zh": "七个字",
+    "title_zh": "七步诗",
     "title_en": "The Seven-Step Poem",
     "book_id": "shishuoxinyu",
     "book_title_zh": "世说新语",
@@ -10202,13 +10202,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk2/ch3",
-    "word_count": 95,
-    "out_of_level_pct": 0.1474
+    "word_count": 150,
+    "out_of_level_pct": 0.2467
   },
   {
     "id": "shishuoxinyu-hsk2-ch04",
-    "title_zh": "顾荣给别人肉",
-    "title_en": "Gu Rong Gives the Roasted Meat",
+    "title_zh": "坦腹东床",
+    "title_en": "The Man on the Eastern Bed",
     "book_id": "shishuoxinyu",
     "book_title_zh": "世说新语",
     "book_title_en": "A New Account of Tales of the World",
@@ -10216,13 +10216,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk2/ch4",
-    "word_count": 117,
-    "out_of_level_pct": 0.1538
+    "word_count": 153,
+    "out_of_level_pct": 0.2026
   },
   {
     "id": "shishuoxinyu-hsk2-ch05",
-    "title_zh": "王恭的生活",
-    "title_en": "Wang Gong's Simplicity",
+    "title_zh": "小时了了",
+    "title_en": "Clever as a Child",
     "book_id": "shishuoxinyu",
     "book_title_zh": "世说新语",
     "book_title_en": "A New Account of Tales of the World",
@@ -10230,13 +10230,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk2/ch5",
-    "word_count": 96,
-    "out_of_level_pct": 0.1563
+    "word_count": 129,
+    "out_of_level_pct": 0.2016
   },
   {
     "id": "shishuoxinyu-hsk2-ch06",
-    "title_zh": "谢安不怕",
-    "title_en": "Xie An's Composure",
+    "title_zh": "谢安下棋",
+    "title_en": "Xie An Plays Go",
     "book_id": "shishuoxinyu",
     "book_title_zh": "世说新语",
     "book_title_en": "A New Account of Tales of the World",
@@ -10244,13 +10244,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk2/ch6",
-    "word_count": 100,
-    "out_of_level_pct": 0.15
+    "word_count": 152,
+    "out_of_level_pct": 0.1711
   },
   {
     "id": "shishuoxinyu-hsk3-ch01",
-    "title_zh": "管宁和华歆——友情和想法",
-    "title_en": "Guan Ning Cuts the Mat",
+    "title_zh": "割席断交",
+    "title_en": "Cutting the Mat",
     "book_id": "shishuoxinyu",
     "book_title_zh": "世说新语",
     "book_title_en": "A New Account of Tales of the World",
@@ -10258,13 +10258,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk3/ch1",
-    "word_count": 168,
-    "out_of_level_pct": 0.1964
+    "word_count": 261,
+    "out_of_level_pct": 0.2261
   },
   {
     "id": "shishuoxinyu-hsk3-ch02",
-    "title_zh": "雪夜去看朋友——高兴了就回来",
-    "title_en": "A Snowy Night Visit",
+    "title_zh": "雪夜访戴",
+    "title_en": "A Visit in the Snow",
     "book_id": "shishuoxinyu",
     "book_title_zh": "世说新语",
     "book_title_en": "A New Account of Tales of the World",
@@ -10272,12 +10272,12 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk3/ch2",
-    "word_count": 160,
-    "out_of_level_pct": 0.225
+    "word_count": 259,
+    "out_of_level_pct": 0.166
   },
   {
     "id": "shishuoxinyu-hsk3-ch03",
-    "title_zh": "七步写出来——才能和家人之间的事",
+    "title_zh": "七步诗",
     "title_en": "The Seven-Step Poem",
     "book_id": "shishuoxinyu",
     "book_title_zh": "世说新语",
@@ -10286,13 +10286,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk3/ch3",
-    "word_count": 160,
-    "out_of_level_pct": 0.175
+    "word_count": 264,
+    "out_of_level_pct": 0.2348
   },
   {
     "id": "shishuoxinyu-hsk3-ch04",
-    "title_zh": "顾荣给别人肉——为别人想",
-    "title_en": "Gu Rong Shares His Food",
+    "title_zh": "顾荣施炙",
+    "title_en": "Gu Rong and the Roast Meat",
     "book_id": "shishuoxinyu",
     "book_title_zh": "世说新语",
     "book_title_en": "A New Account of Tales of the World",
@@ -10300,13 +10300,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk3/ch4",
-    "word_count": 171,
-    "out_of_level_pct": 0.1287
+    "word_count": 205,
+    "out_of_level_pct": 0.1951
   },
   {
     "id": "shishuoxinyu-hsk3-ch05",
-    "title_zh": "谢安不怕",
-    "title_en": "Xie An's Composure Under Pressure",
+    "title_zh": "谢安的脸",
+    "title_en": "The Face of Xie An",
     "book_id": "shishuoxinyu",
     "book_title_zh": "世说新语",
     "book_title_en": "A New Account of Tales of the World",
@@ -10314,13 +10314,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk3/ch5",
-    "word_count": 171,
-    "out_of_level_pct": 0.1871
+    "word_count": 305,
+    "out_of_level_pct": 0.1934
   },
   {
     "id": "shishuoxinyu-hsk3-ch06",
-    "title_zh": "王蓝田性子急",
-    "title_en": "Wang Lantian's Quick Temper",
+    "title_zh": "王蓝田吃鸡蛋",
+    "title_en": "Wang Lantian Eats an Egg",
     "book_id": "shishuoxinyu",
     "book_title_zh": "世说新语",
     "book_title_en": "A New Account of Tales of the World",
@@ -10328,13 +10328,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk3/ch6",
-    "word_count": 136,
-    "out_of_level_pct": 0.1618
+    "word_count": 283,
+    "out_of_level_pct": 0.1413
   },
   {
     "id": "shishuoxinyu-hsk3-ch07",
-    "title_zh": "陈仲弓的待人之道",
-    "title_en": "Chen Zhonggong on Treating People",
+    "title_zh": "梁上君子",
+    "title_en": "The Gentleman on the Beam",
     "book_id": "shishuoxinyu",
     "book_title_zh": "世说新语",
     "book_title_en": "A New Account of Tales of the World",
@@ -10342,8 +10342,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk3/ch7",
-    "word_count": 157,
-    "out_of_level_pct": 0.2102
+    "word_count": 218,
+    "out_of_level_pct": 0.2202
   },
   {
     "id": "shishuoxinyu-hsk4-ch01",
@@ -10725,8 +10725,8 @@
   },
   {
     "id": "shuihuzhuan-hsk1-ch01",
-    "title_zh": "第一章",
-    "title_en": "大山",
+    "title_zh": "梁山",
+    "title_en": "Mount Liang",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -10734,13 +10734,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk1/ch1",
-    "word_count": 64,
-    "out_of_level_pct": 0.2656
+    "word_count": 87,
+    "out_of_level_pct": 0.2299
   },
   {
     "id": "shuihuzhuan-hsk1-ch02",
-    "title_zh": "第二章",
-    "title_en": "林冲",
+    "title_zh": "林冲",
+    "title_en": "Lin Chong",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -10748,13 +10748,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk1/ch2",
-    "word_count": 100,
-    "out_of_level_pct": 0.16
+    "word_count": 143,
+    "out_of_level_pct": 0.2238
   },
   {
     "id": "shuihuzhuan-hsk1-ch03",
-    "title_zh": "第三章",
-    "title_en": "鲁智深",
+    "title_zh": "鲁智深",
+    "title_en": "Lu Zhishen",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -10762,13 +10762,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk1/ch3",
-    "word_count": 86,
-    "out_of_level_pct": 0.1744
+    "word_count": 123,
+    "out_of_level_pct": 0.1545
   },
   {
     "id": "shuihuzhuan-hsk1-ch04",
-    "title_zh": "第四章",
-    "title_en": "武松",
+    "title_zh": "武松打虎",
+    "title_en": "Wu Song Fights the Tiger",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -10776,13 +10776,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk1/ch4",
-    "word_count": 103,
-    "out_of_level_pct": 0.1942
+    "word_count": 129,
+    "out_of_level_pct": 0.2248
   },
   {
     "id": "shuihuzhuan-hsk1-ch05",
-    "title_zh": "第五章",
-    "title_en": "一百零八个好汉",
+    "title_zh": "一百零八个好汉",
+    "title_en": "The Hundred and Eight",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -10790,13 +10790,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk1/ch5",
-    "word_count": 79,
-    "out_of_level_pct": 0.1772
+    "word_count": 112,
+    "out_of_level_pct": 0.2321
   },
   {
     "id": "shuihuzhuan-hsk2-ch01",
-    "title_zh": "第一",
-    "title_en": "不好的人和好人",
+    "title_zh": "石头下面的人",
+    "title_en": "What Was Under the Stone",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -10804,13 +10804,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk2/ch1",
-    "word_count": 100,
-    "out_of_level_pct": 0.15
+    "word_count": 167,
+    "out_of_level_pct": 0.2814
   },
   {
     "id": "shuihuzhuan-hsk2-ch02",
-    "title_zh": "第二",
-    "title_en": "林冲的故事",
+    "title_zh": "林冲在路上",
+    "title_en": "Lin Chong on the Road",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -10818,13 +10818,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk2/ch2",
-    "word_count": 202,
-    "out_of_level_pct": 0.1832
+    "word_count": 190,
+    "out_of_level_pct": 0.1737
   },
   {
     "id": "shuihuzhuan-hsk2-ch03",
-    "title_zh": "第三",
-    "title_en": "一个很有力的人",
+    "title_zh": "和尚鲁智深",
+    "title_en": "Lu Zhishen the Monk",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -10832,13 +10832,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk2/ch3",
-    "word_count": 170,
-    "out_of_level_pct": 0.1706
+    "word_count": 186,
+    "out_of_level_pct": 0.2419
   },
   {
     "id": "shuihuzhuan-hsk2-ch04",
-    "title_zh": "第四",
-    "title_en": "打老虎",
+    "title_zh": "武松打虎",
+    "title_en": "Wu Song Fights the Tiger",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -10846,13 +10846,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk2/ch4",
-    "word_count": 175,
-    "out_of_level_pct": 0.1714
+    "word_count": 245,
+    "out_of_level_pct": 0.2082
   },
   {
     "id": "shuihuzhuan-hsk2-ch05",
-    "title_zh": "第五",
-    "title_en": "一个聪明人",
+    "title_zh": "卖酒的人",
+    "title_en": "The Wine Seller",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -10860,13 +10860,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk2/ch5",
-    "word_count": 85,
-    "out_of_level_pct": 0.1059
+    "word_count": 245,
+    "out_of_level_pct": 0.1429
   },
   {
     "id": "shuihuzhuan-hsk2-ch06",
-    "title_zh": "第六",
-    "title_en": "头的人",
+    "title_zh": "宋江",
+    "title_en": "Song Jiang",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -10874,13 +10874,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk2/ch6",
-    "word_count": 79,
-    "out_of_level_pct": 0.1392
+    "word_count": 186,
+    "out_of_level_pct": 0.1667
   },
   {
     "id": "shuihuzhuan-hsk2-ch07",
-    "title_zh": "第七",
-    "title_en": "这些好人",
+    "title_zh": "好汉们后来怎么样了",
+    "title_en": "What Became of the Heroes",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -10888,13 +10888,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk2/ch7",
-    "word_count": 67,
-    "out_of_level_pct": 0.1642
+    "word_count": 174,
+    "out_of_level_pct": 0.2126
   },
   {
     "id": "shuihuzhuan-hsk3-ch01",
-    "title_zh": "第一章：坏官当道",
-    "title_en": null,
+    "title_zh": "第一章：会踢球的高俅",
+    "title_en": "Chapter 1: Gao Qiu, Who Could Kick a Ball",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -10902,13 +10902,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk3/ch1",
-    "word_count": 207,
-    "out_of_level_pct": 0.2319
+    "word_count": 326,
+    "out_of_level_pct": 0.2117
   },
   {
     "id": "shuihuzhuan-hsk3-ch02",
-    "title_zh": "第二章：林冲被害",
-    "title_en": null,
+    "title_zh": "第二章：林冲雪夜上梁山",
+    "title_en": "Chapter 2: Lin Chong Goes to Mount Liang in the Snow",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -10916,13 +10916,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk3/ch2",
-    "word_count": 359,
-    "out_of_level_pct": 0.2061
+    "word_count": 341,
+    "out_of_level_pct": 0.2434
   },
   {
     "id": "shuihuzhuan-hsk3-ch03",
-    "title_zh": "第三章：花和尚鲁智深",
-    "title_en": null,
+    "title_zh": "第三章：鲁提辖三拳打死镇关西",
+    "title_en": "Chapter 3: Lu Da Kills with Three Punches",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -10930,13 +10930,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk3/ch3",
-    "word_count": 334,
-    "out_of_level_pct": 0.2036
+    "word_count": 376,
+    "out_of_level_pct": 0.2074
   },
   {
     "id": "shuihuzhuan-hsk3-ch04",
-    "title_zh": "第四章：武松打虎",
-    "title_en": null,
+    "title_zh": "第四章：打虎以后",
+    "title_en": "Chapter 4: After the Tiger",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -10944,13 +10944,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk3/ch4",
-    "word_count": 332,
-    "out_of_level_pct": 0.247
+    "word_count": 325,
+    "out_of_level_pct": 0.2246
   },
   {
     "id": "shuihuzhuan-hsk3-ch05",
-    "title_zh": "第五章：武松的变化",
-    "title_en": null,
+    "title_zh": "第五章：武松报仇",
+    "title_en": "Chapter 5: Wu Song's Revenge",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -10958,13 +10958,13 @@
     "section": "time",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk3/ch5",
-    "word_count": 152,
-    "out_of_level_pct": 0.2632
+    "word_count": 315,
+    "out_of_level_pct": 0.2063
   },
   {
     "id": "shuihuzhuan-hsk3-ch06",
-    "title_zh": "第六章：智多星吴用",
-    "title_en": null,
+    "title_zh": "第六章：杨志卖刀",
+    "title_en": "Chapter 6: Yang Zhi Sells His Sword",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -10972,13 +10972,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk3/ch6",
-    "word_count": 243,
-    "out_of_level_pct": 0.177
+    "word_count": 420,
+    "out_of_level_pct": 0.2167
   },
   {
     "id": "shuihuzhuan-hsk3-ch07",
-    "title_zh": "第七章：及时雨宋江",
-    "title_en": null,
+    "title_zh": "第七章：黑宋江和黑旋风",
+    "title_en": "Chapter 7: Black Song Jiang and the Black Whirlwind",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -10986,13 +10986,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk3/ch7",
-    "word_count": 249,
-    "out_of_level_pct": 0.2249
+    "word_count": 381,
+    "out_of_level_pct": 0.2047
   },
   {
     "id": "shuihuzhuan-hsk3-ch08",
-    "title_zh": "第八章：李逵和花荣",
-    "title_en": null,
+    "title_zh": "第八章：真假李逵",
+    "title_en": "Chapter 8: The Two Li Kuis",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -11000,13 +11000,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk3/ch8",
-    "word_count": 244,
-    "out_of_level_pct": 0.2049
+    "word_count": 387,
+    "out_of_level_pct": 0.2222
   },
   {
     "id": "shuihuzhuan-hsk3-ch09",
-    "title_zh": "第九章：好汉们的生活",
-    "title_en": null,
+    "title_zh": "第九章：时迁偷甲",
+    "title_en": "Chapter 9: Shi Qian Steals the Armor",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -11014,13 +11014,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk3/ch9",
-    "word_count": 217,
-    "out_of_level_pct": 0.1889
+    "word_count": 408,
+    "out_of_level_pct": 0.223
   },
   {
     "id": "shuihuzhuan-hsk3-ch10",
-    "title_zh": "第十章：梁山好汉的故事",
-    "title_en": null,
+    "title_zh": "第十章：一百零八把椅子",
+    "title_en": "Chapter 10: A Hundred and Eight Chairs",
     "book_id": "shuihuzhuan",
     "book_title_zh": "水浒传",
     "book_title_en": "Water Margin",
@@ -11028,8 +11028,8 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "shuihuzhuan/hsk3/ch10",
-    "word_count": 200,
-    "out_of_level_pct": 0.22
+    "word_count": 337,
+    "out_of_level_pct": 0.2107
   },
   {
     "id": "shuihuzhuan-hsk4-ch01",
@@ -11804,7 +11804,7 @@
   {
     "id": "songci-hsk1-ch01",
     "title_zh": "水调歌头",
-    "title_en": "苏轼",
+    "title_en": "Prelude to Water Melody, by Su Shi",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -11812,13 +11812,13 @@
     "section": "time",
     "source": "graded-readers",
     "source_ref": "songci/hsk1/ch1",
-    "word_count": 139,
-    "out_of_level_pct": 0.1367
+    "word_count": 99,
+    "out_of_level_pct": 0.1414
   },
   {
     "id": "songci-hsk1-ch02",
     "title_zh": "如梦令",
-    "title_en": "李清照",
+    "title_en": "Like a Dream, by Li Qingzhao",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -11826,13 +11826,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "songci/hsk1/ch2",
-    "word_count": 89,
-    "out_of_level_pct": 0.1348
+    "word_count": 73,
+    "out_of_level_pct": 0.2877
   },
   {
     "id": "songci-hsk1-ch03",
     "title_zh": "青玉案",
-    "title_en": "辛弃疾",
+    "title_en": "The Green Jade Table, by Xin Qiji",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -11840,13 +11840,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "songci/hsk1/ch3",
-    "word_count": 99,
-    "out_of_level_pct": 0.1717
+    "word_count": 91,
+    "out_of_level_pct": 0.1429
   },
   {
     "id": "songci-hsk1-ch04",
     "title_zh": "念奴娇",
-    "title_en": "苏轼",
+    "title_en": "Remembering Red Cliff, by Su Shi",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -11854,13 +11854,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "songci/hsk1/ch4",
-    "word_count": 112,
-    "out_of_level_pct": 0.1786
+    "word_count": 82,
+    "out_of_level_pct": 0.2561
   },
   {
     "id": "songci-hsk1-ch05",
     "title_zh": "虞美人",
-    "title_en": "李煜",
+    "title_en": "The Beautiful Lady Yu, by Li Yu",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -11868,13 +11868,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "songci/hsk1/ch5",
-    "word_count": 114,
-    "out_of_level_pct": 0.0789
+    "word_count": 75,
+    "out_of_level_pct": 0.1867
   },
   {
     "id": "songci-hsk1-ch06",
     "title_zh": "雨霖铃",
-    "title_en": "柳永",
+    "title_en": "Bells in the Rain, by Liu Yong",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -11882,13 +11882,13 @@
     "section": "time",
     "source": "graded-readers",
     "source_ref": "songci/hsk1/ch6",
-    "word_count": 137,
-    "out_of_level_pct": 0.1095
+    "word_count": 80,
+    "out_of_level_pct": 0.2125
   },
   {
     "id": "songci-hsk1-ch07",
     "title_zh": "满江红",
-    "title_en": "岳飞",
+    "title_en": "The River Runs Red",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -11896,13 +11896,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "songci/hsk1/ch7",
-    "word_count": 116,
-    "out_of_level_pct": 0.1207
+    "word_count": 88,
+    "out_of_level_pct": 0.1818
   },
   {
     "id": "songci-hsk1-ch08",
     "title_zh": "钗头凤",
-    "title_en": "陆游",
+    "title_en": "The Phoenix Hairpin, by Lu You",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -11910,13 +11910,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "songci/hsk1/ch8",
-    "word_count": 109,
-    "out_of_level_pct": 0.1284
+    "word_count": 99,
+    "out_of_level_pct": 0.2626
   },
   {
     "id": "songci-hsk1-ch09",
     "title_zh": "声声慢",
-    "title_en": "李清照",
+    "title_en": "Slow, Slow Song, by Li Qingzhao",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -11924,13 +11924,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "songci/hsk1/ch9",
-    "word_count": 118,
-    "out_of_level_pct": 0.1525
+    "word_count": 82,
+    "out_of_level_pct": 0.1951
   },
   {
     "id": "songci-hsk1-ch10",
     "title_zh": "浣溪沙",
-    "title_en": "晏殊",
+    "title_en": "Silk-Washing Stream, by Yan Shu",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -11938,13 +11938,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "songci/hsk1/ch10",
-    "word_count": 98,
-    "out_of_level_pct": 0.0918
+    "word_count": 88,
+    "out_of_level_pct": 0.1705
   },
   {
     "id": "songci-hsk2-ch01",
     "title_zh": "水调歌头",
-    "title_en": "苏轼",
+    "title_en": "Prelude to Water Melody, by Su Shi",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -11952,13 +11952,13 @@
     "section": "time",
     "source": "graded-readers",
     "source_ref": "songci/hsk2/ch1",
-    "word_count": 297,
-    "out_of_level_pct": 0.1178
+    "word_count": 153,
+    "out_of_level_pct": 0.2745
   },
   {
     "id": "songci-hsk2-ch02",
     "title_zh": "如梦令",
-    "title_en": "李清照",
+    "title_en": "Like a Dream, by Li Qingzhao",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -11966,13 +11966,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "songci/hsk2/ch2",
-    "word_count": 176,
-    "out_of_level_pct": 0.1705
+    "word_count": 134,
+    "out_of_level_pct": 0.194
   },
   {
     "id": "songci-hsk2-ch03",
     "title_zh": "青玉案",
-    "title_en": "辛弃疾",
+    "title_en": "The Green Jade Table, by Xin Qiji",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -11980,13 +11980,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "songci/hsk2/ch3",
-    "word_count": 243,
-    "out_of_level_pct": 0.1523
+    "word_count": 144,
+    "out_of_level_pct": 0.2222
   },
   {
     "id": "songci-hsk2-ch04",
     "title_zh": "念奴娇",
-    "title_en": "苏轼",
+    "title_en": "Remembering Red Cliff, by Su Shi",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -11994,13 +11994,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "songci/hsk2/ch4",
-    "word_count": 247,
-    "out_of_level_pct": 0.1903
+    "word_count": 158,
+    "out_of_level_pct": 0.2152
   },
   {
     "id": "songci-hsk2-ch05",
     "title_zh": "虞美人",
-    "title_en": "李煜",
+    "title_en": "The Beautiful Lady Yu, by Li Yu",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -12008,13 +12008,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "songci/hsk2/ch5",
-    "word_count": 203,
-    "out_of_level_pct": 0.1133
+    "word_count": 142,
+    "out_of_level_pct": 0.2394
   },
   {
     "id": "songci-hsk2-ch06",
     "title_zh": "雨霖铃",
-    "title_en": "柳永",
+    "title_en": "Bells in the Rain, by Liu Yong",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -12022,13 +12022,13 @@
     "section": "time",
     "source": "graded-readers",
     "source_ref": "songci/hsk2/ch6",
-    "word_count": 281,
-    "out_of_level_pct": 0.0925
+    "word_count": 151,
+    "out_of_level_pct": 0.2318
   },
   {
     "id": "songci-hsk2-ch07",
     "title_zh": "满江红",
-    "title_en": "岳飞",
+    "title_en": "The River Runs Red",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -12036,13 +12036,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "songci/hsk2/ch7",
-    "word_count": 236,
-    "out_of_level_pct": 0.1314
+    "word_count": 168,
+    "out_of_level_pct": 0.2083
   },
   {
     "id": "songci-hsk2-ch08",
     "title_zh": "钗头凤",
-    "title_en": "陆游",
+    "title_en": "The Phoenix Hairpin, by Lu You",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -12050,13 +12050,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "songci/hsk2/ch8",
-    "word_count": 207,
-    "out_of_level_pct": 0.1304
+    "word_count": 161,
+    "out_of_level_pct": 0.3354
   },
   {
     "id": "songci-hsk2-ch09",
     "title_zh": "声声慢",
-    "title_en": "李清照",
+    "title_en": "Slow, Slow Song, by Li Qingzhao",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -12064,13 +12064,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "songci/hsk2/ch9",
-    "word_count": 217,
-    "out_of_level_pct": 0.1659
+    "word_count": 187,
+    "out_of_level_pct": 0.2406
   },
   {
     "id": "songci-hsk2-ch10",
     "title_zh": "浣溪沙",
-    "title_en": "晏殊",
+    "title_en": "Silk-Washing Stream, by Yan Shu",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -12078,13 +12078,13 @@
     "section": "time",
     "source": "graded-readers",
     "source_ref": "songci/hsk2/ch10",
-    "word_count": 199,
-    "out_of_level_pct": 0.1508
+    "word_count": 133,
+    "out_of_level_pct": 0.2406
   },
   {
     "id": "songci-hsk3-ch01",
     "title_zh": "水调歌头",
-    "title_en": "苏轼",
+    "title_en": "Prelude to Water Melody, by Su Shi",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -12092,13 +12092,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "songci/hsk3/ch1",
-    "word_count": 333,
-    "out_of_level_pct": 0.2132
+    "word_count": 346,
+    "out_of_level_pct": 0.2659
   },
   {
     "id": "songci-hsk3-ch02",
     "title_zh": "如梦令",
-    "title_en": "李清照",
+    "title_en": "Like a Dream, by Li Qingzhao",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -12106,13 +12106,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "songci/hsk3/ch2",
-    "word_count": 262,
-    "out_of_level_pct": 0.1832
+    "word_count": 239,
+    "out_of_level_pct": 0.272
   },
   {
     "id": "songci-hsk3-ch03",
     "title_zh": "青玉案",
-    "title_en": "辛弃疾",
+    "title_en": "The Green Jade Table, by Xin Qiji",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -12120,13 +12120,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "songci/hsk3/ch3",
-    "word_count": 312,
-    "out_of_level_pct": 0.1891
+    "word_count": 253,
+    "out_of_level_pct": 0.2688
   },
   {
     "id": "songci-hsk3-ch04",
     "title_zh": "念奴娇",
-    "title_en": "苏轼",
+    "title_en": "Remembering Red Cliff, by Su Shi",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -12134,13 +12134,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "songci/hsk3/ch4",
-    "word_count": 297,
-    "out_of_level_pct": 0.2559
+    "word_count": 244,
+    "out_of_level_pct": 0.2992
   },
   {
     "id": "songci-hsk3-ch05",
     "title_zh": "虞美人",
-    "title_en": "李煜",
+    "title_en": "The Beautiful Lady Yu, by Li Yu",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -12148,13 +12148,13 @@
     "section": "time",
     "source": "graded-readers",
     "source_ref": "songci/hsk3/ch5",
-    "word_count": 273,
-    "out_of_level_pct": 0.1612
+    "word_count": 277,
+    "out_of_level_pct": 0.2238
   },
   {
     "id": "songci-hsk3-ch06",
     "title_zh": "雨霖铃",
-    "title_en": "柳永",
+    "title_en": "Bells in the Rain, by Liu Yong",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -12162,13 +12162,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "songci/hsk3/ch6",
-    "word_count": 315,
-    "out_of_level_pct": 0.254
+    "word_count": 270,
+    "out_of_level_pct": 0.2667
   },
   {
     "id": "songci-hsk3-ch07",
     "title_zh": "满江红",
-    "title_en": "岳飞",
+    "title_en": "The River Runs Red",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -12176,13 +12176,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "songci/hsk3/ch7",
-    "word_count": 287,
-    "out_of_level_pct": 0.2091
+    "word_count": 303,
+    "out_of_level_pct": 0.264
   },
   {
     "id": "songci-hsk3-ch08",
     "title_zh": "钗头凤",
-    "title_en": "陆游",
+    "title_en": "The Phoenix Hairpin, by Lu You",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -12190,13 +12190,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "songci/hsk3/ch8",
-    "word_count": 273,
-    "out_of_level_pct": 0.2051
+    "word_count": 297,
+    "out_of_level_pct": 0.2727
   },
   {
     "id": "songci-hsk3-ch09",
     "title_zh": "声声慢",
-    "title_en": "李清照",
+    "title_en": "Slow, Slow Song, by Li Qingzhao",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -12205,12 +12205,12 @@
     "source": "graded-readers",
     "source_ref": "songci/hsk3/ch9",
     "word_count": 341,
-    "out_of_level_pct": 0.2023
+    "out_of_level_pct": 0.2463
   },
   {
     "id": "songci-hsk3-ch10",
     "title_zh": "浣溪沙",
-    "title_en": "晏殊",
+    "title_en": "Silk-Washing Stream, by Yan Shu",
     "book_id": "songci",
     "book_title_zh": "宋词",
     "book_title_en": "Song Dynasty Ci Poetry",
@@ -12218,8 +12218,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "songci/hsk3/ch10",
-    "word_count": 245,
-    "out_of_level_pct": 0.1918
+    "word_count": 264,
+    "out_of_level_pct": 0.1705
   },
   {
     "id": "songci-hsk4-ch01",
@@ -12867,8 +12867,8 @@
   },
   {
     "id": "sunzibingfa-hsk1-ch01",
-    "title_zh": "第一",
-    "title_en": "一本很老的书",
+    "title_zh": "孙子和国王",
+    "title_en": "Sunzi and the King",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -12876,13 +12876,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk1/ch1",
-    "word_count": 79,
-    "out_of_level_pct": 0.1392
+    "word_count": 127,
+    "out_of_level_pct": 0.0709
   },
   {
     "id": "sunzibingfa-hsk1-ch02",
-    "title_zh": "第二",
-    "title_en": "先想好",
+    "title_zh": "打仗以前",
+    "title_en": "Before the War",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -12890,13 +12890,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk1/ch2",
-    "word_count": 123,
-    "out_of_level_pct": 0.1707
+    "word_count": 89,
+    "out_of_level_pct": 0.1573
   },
   {
     "id": "sunzibingfa-hsk1-ch03",
-    "title_zh": "第三",
-    "title_en": "不做也能赢",
+    "title_zh": "不打也能赢",
+    "title_en": "Winning Without Fighting",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -12904,13 +12904,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk1/ch3",
-    "word_count": 75,
-    "out_of_level_pct": 0.1333
+    "word_count": 66,
+    "out_of_level_pct": 0.1667
   },
   {
     "id": "sunzibingfa-hsk1-ch04",
-    "title_zh": "第四",
-    "title_en": "知道你，也知道他",
+    "title_zh": "知彼知己",
+    "title_en": "Know Them, Know Yourself",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -12918,13 +12918,13 @@
     "section": "actions-mental",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk1/ch4",
-    "word_count": 88,
-    "out_of_level_pct": 0.0909
+    "word_count": 62,
+    "out_of_level_pct": 0.129
   },
   {
     "id": "sunzibingfa-hsk1-ch05",
-    "title_zh": "第五",
-    "title_en": "要快",
+    "title_zh": "要快",
+    "title_en": "Be Quick",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -12932,13 +12932,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk1/ch5",
-    "word_count": 92,
-    "out_of_level_pct": 0.1087
+    "word_count": 86,
+    "out_of_level_pct": 0.1047
   },
   {
     "id": "sunzibingfa-hsk2-ch01",
-    "title_zh": "第一",
-    "title_en": "孙子谁",
+    "title_zh": "写兵法的人",
+    "title_en": "The Man Who Wrote the Art of War",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -12946,13 +12946,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk2/ch1",
-    "word_count": 117,
-    "out_of_level_pct": 0.1282
+    "word_count": 137,
+    "out_of_level_pct": 0.2847
   },
   {
     "id": "sunzibingfa-hsk2-ch02",
-    "title_zh": "第二",
-    "title_en": "做计划",
+    "title_zh": "先算一算",
+    "title_en": "Work It Out First",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -12960,13 +12960,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk2/ch2",
-    "word_count": 107,
-    "out_of_level_pct": 0.1215
+    "word_count": 163,
+    "out_of_level_pct": 0.1104
   },
   {
     "id": "sunzibingfa-hsk2-ch03",
-    "title_zh": "第三",
-    "title_en": "打得快",
+    "title_zh": "时间就是钱",
+    "title_en": "Time Is Money",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -12974,13 +12974,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk2/ch3",
-    "word_count": 90,
-    "out_of_level_pct": 0.0444
+    "word_count": 148,
+    "out_of_level_pct": 0.1622
   },
   {
     "id": "sunzibingfa-hsk2-ch04",
-    "title_zh": "第四",
-    "title_en": "不打最好",
+    "title_zh": "最好的办法",
+    "title_en": "The Best Way",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -12988,13 +12988,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk2/ch4",
-    "word_count": 128,
-    "out_of_level_pct": 0.1406
+    "word_count": 165,
+    "out_of_level_pct": 0.1818
   },
   {
     "id": "sunzibingfa-hsk2-ch05",
-    "title_zh": "第五",
-    "title_en": "知己知对面",
+    "title_zh": "怎么知道会赢",
+    "title_en": "How to Know You'll Win",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -13002,13 +13002,13 @@
     "section": "actions-mental",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk2/ch5",
-    "word_count": 111,
-    "out_of_level_pct": 0.0901
+    "word_count": 120,
+    "out_of_level_pct": 0.15
   },
   {
     "id": "sunzibingfa-hsk2-ch06",
-    "title_zh": "第六",
-    "title_en": "虚和实",
+    "title_zh": "像水一样",
+    "title_en": "Like Water",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -13016,13 +13016,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk2/ch6",
-    "word_count": 105,
-    "out_of_level_pct": 0.0381
+    "word_count": 162,
+    "out_of_level_pct": 0.1728
   },
   {
     "id": "sunzibingfa-hsk2-ch07",
-    "title_zh": "第七",
-    "title_en": "两个重的办法",
+    "title_zh": "火和间谍",
+    "title_en": "Fire and Spies",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -13030,13 +13030,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk2/ch7",
-    "word_count": 87,
-    "out_of_level_pct": 0.0805
+    "word_count": 157,
+    "out_of_level_pct": 0.1401
   },
   {
     "id": "sunzibingfa-hsk2-ch08",
-    "title_zh": "第八",
-    "title_en": "孙子的道理",
+    "title_zh": "现在谁在读",
+    "title_en": "Who Reads It Now",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -13044,13 +13044,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk2/ch8",
-    "word_count": 78,
-    "out_of_level_pct": 0.0513
+    "word_count": 140,
+    "out_of_level_pct": 0.1714
   },
   {
     "id": "sunzibingfa-hsk3-ch01",
-    "title_zh": "第一章",
-    "title_en": "孙武其人",
+    "title_zh": "第一章：孙武练兵",
+    "title_en": "Chapter 1: Sun Wu Drills the Palace Women",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -13058,13 +13058,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk3/ch1",
-    "word_count": 207,
-    "out_of_level_pct": 0.2222
+    "word_count": 340,
+    "out_of_level_pct": 0.1882
   },
   {
     "id": "sunzibingfa-hsk3-ch02",
-    "title_zh": "第二章",
-    "title_en": "计划是第一步",
+    "title_zh": "第二章：越来越少的灶",
+    "title_en": "Chapter 2: Fewer and Fewer Stoves",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -13072,13 +13072,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk3/ch2",
-    "word_count": 210,
-    "out_of_level_pct": 0.0952
+    "word_count": 343,
+    "out_of_level_pct": 0.2536
   },
   {
     "id": "sunzibingfa-hsk3-ch03",
-    "title_zh": "第三章",
-    "title_en": "速度是关键",
+    "title_zh": "第三章：八天走了一千二百里",
+    "title_en": "Chapter 3: Twelve Hundred Li in Eight Days",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -13086,13 +13086,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk3/ch3",
-    "word_count": 176,
-    "out_of_level_pct": 0.0625
+    "word_count": 274,
+    "out_of_level_pct": 0.1971
   },
   {
     "id": "sunzibingfa-hsk3-ch04",
-    "title_zh": "第四章",
-    "title_en": "不战而赢",
+    "title_zh": "第四章：十二头牛",
+    "title_en": "Chapter 4: Twelve Oxen",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -13100,13 +13100,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk3/ch4",
-    "word_count": 185,
-    "out_of_level_pct": 0.1514
+    "word_count": 321,
+    "out_of_level_pct": 0.1963
   },
   {
     "id": "sunzibingfa-hsk3-ch05",
-    "title_zh": "第五章",
-    "title_en": "知己知彼",
+    "title_zh": "第五章：纸上谈兵",
+    "title_en": "Chapter 5: War on Paper",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -13114,13 +13114,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk3/ch5",
-    "word_count": 188,
-    "out_of_level_pct": 0.1117
+    "word_count": 334,
+    "out_of_level_pct": 0.1826
   },
   {
     "id": "sunzibingfa-hsk3-ch06",
-    "title_zh": "第六章",
-    "title_en": "守与攻",
+    "title_zh": "第六章：胆小的将军",
+    "title_en": "Chapter 6: The Timid General",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -13128,13 +13128,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk3/ch6",
-    "word_count": 149,
-    "out_of_level_pct": 0.047
+    "word_count": 315,
+    "out_of_level_pct": 0.2508
   },
   {
     "id": "sunzibingfa-hsk3-ch07",
-    "title_zh": "第七章",
-    "title_en": "虚实之道",
+    "title_zh": "第七章：三匹马",
+    "title_en": "Chapter 7: Three Horses",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -13142,13 +13142,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk3/ch7",
-    "word_count": 173,
-    "out_of_level_pct": 0.0405
+    "word_count": 269,
+    "out_of_level_pct": 0.1264
   },
   {
     "id": "sunzibingfa-hsk3-ch08",
-    "title_zh": "第八章",
-    "title_en": "用火之法",
+    "title_zh": "第八章：一千头火牛",
+    "title_en": "Chapter 8: A Thousand Oxen on Fire",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -13156,13 +13156,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk3/ch8",
-    "word_count": 151,
-    "out_of_level_pct": 0.0993
+    "word_count": 281,
+    "out_of_level_pct": 0.1673
   },
   {
     "id": "sunzibingfa-hsk3-ch09",
-    "title_zh": "第九章",
-    "title_en": "间谍的重要性",
+    "title_zh": "第九章：一桌好菜",
+    "title_en": "Chapter 9: A Fine Dinner",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -13170,13 +13170,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk3/ch9",
-    "word_count": 165,
-    "out_of_level_pct": 0.0424
+    "word_count": 323,
+    "out_of_level_pct": 0.192
   },
   {
     "id": "sunzibingfa-hsk3-ch10",
-    "title_zh": "第十章",
-    "title_en": "永远有用的道理",
+    "title_zh": "第十章：同一本书",
+    "title_en": "Chapter 10: The Same Book",
     "book_id": "sunzibingfa",
     "book_title_zh": "孙子兵法",
     "book_title_en": "The Art of War",
@@ -13184,8 +13184,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk3/ch10",
-    "word_count": 116,
-    "out_of_level_pct": 0.1379
+    "word_count": 347,
+    "out_of_level_pct": 0.1902
   },
   {
     "id": "sunzibingfa-hsk4-ch01",
@@ -13736,7 +13736,7 @@
   {
     "id": "tangshi-hsk1-ch01",
     "title_zh": "静夜思",
-    "title_en": "李白",
+    "title_en": "Thoughts on a Quiet Night, by Li Bai",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -13744,13 +13744,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk1/ch1",
-    "word_count": 38,
-    "out_of_level_pct": 0.1053
+    "word_count": 61,
+    "out_of_level_pct": 0.2131
   },
   {
     "id": "tangshi-hsk1-ch02",
-    "title_zh": "春天的早上",
-    "title_en": "孟浩然",
+    "title_zh": "春晓",
+    "title_en": "Spring Morning, by Meng Haoran",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -13758,13 +13758,13 @@
     "section": "time",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk1/ch2",
-    "word_count": 41,
-    "out_of_level_pct": 0.0732
+    "word_count": 63,
+    "out_of_level_pct": 0.2063
   },
   {
     "id": "tangshi-hsk1-ch03",
-    "title_zh": "上高楼看远",
-    "title_en": "王之涣",
+    "title_zh": "登鹳雀楼",
+    "title_en": "Climbing Stork Tower, by Wang Zhihuan",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -13772,13 +13772,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk1/ch3",
-    "word_count": 53,
-    "out_of_level_pct": 0.1132
+    "word_count": 69,
+    "out_of_level_pct": 0.2029
   },
   {
     "id": "tangshi-hsk1-ch04",
-    "title_zh": "想想做饭的人",
-    "title_en": "李绅",
+    "title_zh": "悯农",
+    "title_en": "Pity the Farmers, by Li Shen",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -13786,13 +13786,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk1/ch4",
-    "word_count": 47,
-    "out_of_level_pct": 0.1277
+    "word_count": 59,
+    "out_of_level_pct": 0.2034
   },
   {
     "id": "tangshi-hsk1-ch05",
-    "title_zh": "写鹅",
-    "title_en": "骆宾王",
+    "title_zh": "咏鹅",
+    "title_en": "Ode to the Goose, by Luo Binwang",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -13800,13 +13800,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk1/ch5",
-    "word_count": 31,
-    "out_of_level_pct": 0.1935
+    "word_count": 73,
+    "out_of_level_pct": 0.1644
   },
   {
     "id": "tangshi-hsk1-ch06",
-    "title_zh": "早走白帝城",
-    "title_en": "李白",
+    "title_zh": "早发白帝城",
+    "title_en": "Leaving Baidi at Dawn, by Li Bai",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -13814,13 +13814,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk1/ch6",
-    "word_count": 55,
-    "out_of_level_pct": 0.2364
+    "word_count": 87,
+    "out_of_level_pct": 0.2874
   },
   {
     "id": "tangshi-hsk1-ch07",
     "title_zh": "相思",
-    "title_en": "王维",
+    "title_en": "Longing, by Wang Wei",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -13828,13 +13828,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk1/ch7",
-    "word_count": 45,
-    "out_of_level_pct": 0.0667
+    "word_count": 75,
+    "out_of_level_pct": 0.2
   },
   {
     "id": "tangshi-hsk1-ch08",
     "title_zh": "清明",
-    "title_en": "杜牧",
+    "title_en": "Qingming, by Du Mu",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -13842,13 +13842,13 @@
     "section": "communication",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk1/ch8",
-    "word_count": 49,
-    "out_of_level_pct": 0.1224
+    "word_count": 79,
+    "out_of_level_pct": 0.2532
   },
   {
     "id": "tangshi-hsk1-ch09",
-    "title_zh": "江上的雪",
-    "title_en": "柳宗元",
+    "title_zh": "江雪",
+    "title_en": "River Snow, by Liu Zongyuan",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -13856,13 +13856,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk1/ch9",
-    "word_count": 47,
-    "out_of_level_pct": 0.2553
+    "word_count": 71,
+    "out_of_level_pct": 0.2958
   },
   {
     "id": "tangshi-hsk1-ch10",
-    "title_zh": "回家",
-    "title_en": "贺知章",
+    "title_zh": "回乡偶书",
+    "title_en": "Coming Home, by He Zhizhang",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -13870,13 +13870,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk1/ch10",
-    "word_count": 83,
-    "out_of_level_pct": 0.0482
+    "word_count": 75,
+    "out_of_level_pct": 0.1733
   },
   {
     "id": "tangshi-hsk2-ch01",
     "title_zh": "静夜思",
-    "title_en": "李白",
+    "title_en": "Thoughts on a Quiet Night, by Li Bai",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -13884,13 +13884,13 @@
     "section": "directions",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk2/ch1",
-    "word_count": 71,
-    "out_of_level_pct": 0.1268
+    "word_count": 122,
+    "out_of_level_pct": 0.1885
   },
   {
     "id": "tangshi-hsk2-ch02",
-    "title_zh": "春天的早上",
-    "title_en": "孟浩然",
+    "title_zh": "春晓",
+    "title_en": "Spring Morning, by Meng Haoran",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -13898,13 +13898,13 @@
     "section": "actions-mental",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk2/ch2",
-    "word_count": 73,
-    "out_of_level_pct": 0.0959
+    "word_count": 129,
+    "out_of_level_pct": 0.186
   },
   {
     "id": "tangshi-hsk2-ch03",
-    "title_zh": "上高楼看远方",
-    "title_en": "王之涣",
+    "title_zh": "登鹳雀楼",
+    "title_en": "Climbing Stork Tower, by Wang Zhihuan",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -13912,13 +13912,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk2/ch3",
-    "word_count": 74,
-    "out_of_level_pct": 0.1351
+    "word_count": 123,
+    "out_of_level_pct": 0.252
   },
   {
     "id": "tangshi-hsk2-ch04",
-    "title_zh": "想想做饭的人",
-    "title_en": "李绅",
+    "title_zh": "悯农",
+    "title_en": "Pity the Farmers, by Li Shen",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -13926,13 +13926,13 @@
     "section": "time",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk2/ch4",
-    "word_count": 77,
-    "out_of_level_pct": 0.1039
+    "word_count": 134,
+    "out_of_level_pct": 0.2463
   },
   {
     "id": "tangshi-hsk2-ch05",
-    "title_zh": "早走白帝城",
-    "title_en": "李白",
+    "title_zh": "早发白帝城",
+    "title_en": "Leaving Baidi at Dawn, by Li Bai",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -13940,13 +13940,13 @@
     "section": "time",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk2/ch5",
-    "word_count": 82,
-    "out_of_level_pct": 0.1829
+    "word_count": 130,
+    "out_of_level_pct": 0.2385
   },
   {
     "id": "tangshi-hsk2-ch06",
     "title_zh": "相思",
-    "title_en": "王维",
+    "title_en": "Longing, by Wang Wei",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -13954,13 +13954,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk2/ch6",
-    "word_count": 60,
-    "out_of_level_pct": 0.1667
+    "word_count": 144,
+    "out_of_level_pct": 0.1875
   },
   {
     "id": "tangshi-hsk2-ch07",
     "title_zh": "清明",
-    "title_en": "杜牧",
+    "title_en": "Qingming, by Du Mu",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -13968,13 +13968,13 @@
     "section": "body",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk2/ch7",
-    "word_count": 79,
-    "out_of_level_pct": 0.1139
+    "word_count": 120,
+    "out_of_level_pct": 0.2167
   },
   {
     "id": "tangshi-hsk2-ch08",
-    "title_zh": "江上的雪",
-    "title_en": "柳宗元",
+    "title_zh": "江雪",
+    "title_en": "River Snow, by Liu Zongyuan",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -13982,13 +13982,13 @@
     "section": "people",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk2/ch8",
-    "word_count": 90,
-    "out_of_level_pct": 0.2333
+    "word_count": 119,
+    "out_of_level_pct": 0.2185
   },
   {
     "id": "tangshi-hsk2-ch09",
-    "title_zh": "回家",
-    "title_en": "贺知章",
+    "title_zh": "回乡偶书",
+    "title_en": "Coming Home, by He Zhizhang",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -13996,13 +13996,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk2/ch9",
-    "word_count": 98,
-    "out_of_level_pct": 0.051
+    "word_count": 143,
+    "out_of_level_pct": 0.2238
   },
   {
     "id": "tangshi-hsk2-ch10",
-    "title_zh": "看庐山瀑布",
-    "title_en": "李白",
+    "title_zh": "望庐山瀑布",
+    "title_en": "Watching the Waterfall at Mount Lu, by Li Bai",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -14010,13 +14010,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk2/ch10",
-    "word_count": 93,
-    "out_of_level_pct": 0.1398
+    "word_count": 121,
+    "out_of_level_pct": 0.2975
   },
   {
     "id": "tangshi-hsk3-ch01",
     "title_zh": "静夜思",
-    "title_en": "李白",
+    "title_en": "Thoughts on a Quiet Night, by Li Bai",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -14024,13 +14024,13 @@
     "section": "actions-mental",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk3/ch1",
-    "word_count": 183,
-    "out_of_level_pct": 0.153
+    "word_count": 231,
+    "out_of_level_pct": 0.1861
   },
   {
     "id": "tangshi-hsk3-ch02",
-    "title_zh": "春天的早上",
-    "title_en": "孟浩然",
+    "title_zh": "春晓",
+    "title_en": "Spring Morning, by Meng Haoran",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -14038,13 +14038,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk3/ch2",
-    "word_count": 201,
-    "out_of_level_pct": 0.1343
+    "word_count": 235,
+    "out_of_level_pct": 0.2383
   },
   {
     "id": "tangshi-hsk3-ch03",
-    "title_zh": "上高楼看远方",
-    "title_en": "王之涣",
+    "title_zh": "登鹳雀楼",
+    "title_en": "Climbing Stork Tower, by Wang Zhihuan",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -14052,13 +14052,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk3/ch3",
-    "word_count": 207,
-    "out_of_level_pct": 0.1353
+    "word_count": 270,
+    "out_of_level_pct": 0.2259
   },
   {
     "id": "tangshi-hsk3-ch04",
-    "title_zh": "想想农民",
-    "title_en": "李绅",
+    "title_zh": "悯农",
+    "title_en": "Pity the Farmers, by Li Shen",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -14066,13 +14066,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk3/ch4",
-    "word_count": 219,
-    "out_of_level_pct": 0.0639
+    "word_count": 247,
+    "out_of_level_pct": 0.2065
   },
   {
     "id": "tangshi-hsk3-ch05",
-    "title_zh": "早走白帝城",
-    "title_en": "李白",
+    "title_zh": "早发白帝城",
+    "title_en": "Leaving Baidi at Dawn, by Li Bai",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -14080,13 +14080,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk3/ch5",
-    "word_count": 223,
-    "out_of_level_pct": 0.1659
+    "word_count": 243,
+    "out_of_level_pct": 0.2675
   },
   {
     "id": "tangshi-hsk3-ch06",
     "title_zh": "相思",
-    "title_en": "王维",
+    "title_en": "Longing, by Wang Wei",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -14094,13 +14094,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk3/ch6",
-    "word_count": 215,
-    "out_of_level_pct": 0.1302
+    "word_count": 255,
+    "out_of_level_pct": 0.2431
   },
   {
     "id": "tangshi-hsk3-ch07",
     "title_zh": "清明",
-    "title_en": "杜牧",
+    "title_en": "Qingming, by Du Mu",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -14108,13 +14108,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk3/ch7",
-    "word_count": 242,
-    "out_of_level_pct": 0.1694
+    "word_count": 258,
+    "out_of_level_pct": 0.2597
   },
   {
     "id": "tangshi-hsk3-ch08",
-    "title_zh": "江上的雪",
-    "title_en": "柳宗元",
+    "title_zh": "江雪",
+    "title_en": "River Snow, by Liu Zongyuan",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -14122,13 +14122,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk3/ch8",
-    "word_count": 246,
-    "out_of_level_pct": 0.1545
+    "word_count": 293,
+    "out_of_level_pct": 0.2082
   },
   {
     "id": "tangshi-hsk3-ch09",
-    "title_zh": "回家",
-    "title_en": "贺知章",
+    "title_zh": "回乡偶书",
+    "title_en": "Coming Home, by He Zhizhang",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -14136,13 +14136,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk3/ch9",
-    "word_count": 246,
-    "out_of_level_pct": 0.0894
+    "word_count": 255,
+    "out_of_level_pct": 0.2157
   },
   {
     "id": "tangshi-hsk3-ch10",
-    "title_zh": "看庐山瀑布",
-    "title_en": "李白",
+    "title_zh": "望庐山瀑布",
+    "title_en": "Watching the Waterfall at Mount Lu, by Li Bai",
     "book_id": "tangshi",
     "book_title_zh": "唐诗",
     "book_title_en": "Tang Dynasty Poetry",
@@ -14150,8 +14150,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk3/ch10",
-    "word_count": 228,
-    "out_of_level_pct": 0.1754
+    "word_count": 239,
+    "out_of_level_pct": 0.2678
   },
   {
     "id": "tangshi-hsk4-ch01",
@@ -14659,8 +14659,8 @@
   },
   {
     "id": "xiyouji-hsk1-ch01",
-    "title_zh": "第一章",
-    "title_en": "小猴子",
+    "title_zh": "石头里的猴子",
+    "title_en": "The Monkey from the Stone",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14668,13 +14668,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk1/ch1",
-    "word_count": 99,
-    "out_of_level_pct": 0.2222
+    "word_count": 112,
+    "out_of_level_pct": 0.2679
   },
   {
     "id": "xiyouji-hsk1-ch02",
-    "title_zh": "第二章",
-    "title_en": "学东西",
+    "title_zh": "孙悟空",
+    "title_en": "Sun Wukong",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14682,13 +14682,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk1/ch2",
-    "word_count": 78,
-    "out_of_level_pct": 0.1026
+    "word_count": 109,
+    "out_of_level_pct": 0.2477
   },
   {
     "id": "xiyouji-hsk1-ch03",
-    "title_zh": "第三章",
-    "title_en": "在天上",
+    "title_zh": "五百年",
+    "title_en": "Five Hundred Years",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14696,13 +14696,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk1/ch3",
-    "word_count": 88,
-    "out_of_level_pct": 0.125
+    "word_count": 123,
+    "out_of_level_pct": 0.1463
   },
   {
     "id": "xiyouji-hsk1-ch04",
-    "title_zh": "第四章",
-    "title_en": "去西边",
+    "title_zh": "唐僧来了",
+    "title_en": "Tang Seng Comes",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14710,13 +14710,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk1/ch4",
-    "word_count": 101,
-    "out_of_level_pct": 0.1386
+    "word_count": 100,
+    "out_of_level_pct": 0.25
   },
   {
     "id": "xiyouji-hsk1-ch05",
-    "title_zh": "第五章",
-    "title_en": "四个人",
+    "title_zh": "师父和三个徒弟",
+    "title_en": "The Master and His Three Pupils",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14724,13 +14724,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk1/ch5",
-    "word_count": 54,
-    "out_of_level_pct": 0.1667
+    "word_count": 129,
+    "out_of_level_pct": 0.2016
   },
   {
     "id": "xiyouji-hsk1-ch06",
-    "title_zh": "第六章",
-    "title_en": "路上的事",
+    "title_zh": "白骨精",
+    "title_en": "The White Bone Demon",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14738,13 +14738,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk1/ch6",
-    "word_count": 108,
-    "out_of_level_pct": 0.1574
+    "word_count": 129,
+    "out_of_level_pct": 0.2481
   },
   {
     "id": "xiyouji-hsk1-ch07",
-    "title_zh": "第七章",
-    "title_en": "到了西边",
+    "title_zh": "到了西天",
+    "title_en": "Reaching the Western Heaven",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14752,13 +14752,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk1/ch7",
-    "word_count": 94,
-    "out_of_level_pct": 0.0957
+    "word_count": 115,
+    "out_of_level_pct": 0.1739
   },
   {
     "id": "xiyouji-hsk2-ch01",
-    "title_zh": "第一 猴子",
-    "title_en": null,
+    "title_zh": "石猴",
+    "title_en": "The Stone Monkey",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14766,13 +14766,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk2/ch1",
-    "word_count": 156,
-    "out_of_level_pct": 0.2372
+    "word_count": 201,
+    "out_of_level_pct": 0.2388
   },
   {
     "id": "xiyouji-hsk2-ch02",
-    "title_zh": "第二 学东西",
-    "title_en": null,
+    "title_zh": "学本事",
+    "title_en": "Learning the Arts",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14780,13 +14780,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk2/ch2",
-    "word_count": 151,
-    "out_of_level_pct": 0.1391
+    "word_count": 225,
+    "out_of_level_pct": 0.2267
   },
   {
     "id": "xiyouji-hsk2-ch03",
-    "title_zh": "第三 一个好东西",
-    "title_en": null,
+    "title_zh": "龙宫的金箍棒",
+    "title_en": "The Golden Rod from the Dragon Palace",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14794,13 +14794,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk2/ch3",
-    "word_count": 129,
-    "out_of_level_pct": 0.1938
+    "word_count": 202,
+    "out_of_level_pct": 0.2574
   },
   {
     "id": "xiyouji-hsk2-ch04",
-    "title_zh": "第四 去天上",
-    "title_en": null,
+    "title_zh": "大闹天宫",
+    "title_en": "Havoc in Heaven",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14808,13 +14808,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk2/ch4",
-    "word_count": 144,
-    "out_of_level_pct": 0.125
+    "word_count": 220,
+    "out_of_level_pct": 0.2455
   },
   {
     "id": "xiyouji-hsk2-ch05",
-    "title_zh": "第五 五百年",
-    "title_en": null,
+    "title_zh": "如来佛的手",
+    "title_en": "In the Buddha's Hand",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14822,13 +14822,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk2/ch5",
-    "word_count": 127,
-    "out_of_level_pct": 0.1654
+    "word_count": 218,
+    "out_of_level_pct": 0.2339
   },
   {
     "id": "xiyouji-hsk2-ch06",
-    "title_zh": "第六 一个好人",
-    "title_en": null,
+    "title_zh": "唐僧出发",
+    "title_en": "Tang Seng Sets Out",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14836,13 +14836,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk2/ch6",
-    "word_count": 84,
-    "out_of_level_pct": 0.1548
+    "word_count": 179,
+    "out_of_level_pct": 0.2626
   },
   {
     "id": "xiyouji-hsk2-ch07",
-    "title_zh": "第七 一起上路",
-    "title_en": null,
+    "title_zh": "金箍和三个徒弟",
+    "title_en": "The Golden Band and Three Disciples",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14850,13 +14850,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk2/ch7",
-    "word_count": 108,
-    "out_of_level_pct": 0.1481
+    "word_count": 199,
+    "out_of_level_pct": 0.2312
   },
   {
     "id": "xiyouji-hsk2-ch08",
-    "title_zh": "第八 三打",
-    "title_en": null,
+    "title_zh": "三打白骨精",
+    "title_en": "Three Blows for the White Bone Demon",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14864,13 +14864,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk2/ch8",
-    "word_count": 177,
-    "out_of_level_pct": 0.1808
+    "word_count": 221,
+    "out_of_level_pct": 0.2489
   },
   {
     "id": "xiyouji-hsk2-ch09",
-    "title_zh": "第九 到了",
-    "title_en": null,
+    "title_zh": "没有字的经书",
+    "title_en": "The Books Without Words",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14878,13 +14878,13 @@
     "section": "time",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk2/ch9",
-    "word_count": 141,
-    "out_of_level_pct": 0.1631
+    "word_count": 261,
+    "out_of_level_pct": 0.2031
   },
   {
     "id": "xiyouji-hsk3-ch01",
     "title_zh": "第一章：石猴出世",
-    "title_en": null,
+    "title_en": "Chapter 1: The Stone Monkey",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14898,7 +14898,7 @@
   {
     "id": "xiyouji-hsk3-ch02",
     "title_zh": "第二章：拜师学艺",
-    "title_en": null,
+    "title_en": "Chapter 2: Finding a Master",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14906,13 +14906,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk3/ch2",
-    "word_count": 579,
-    "out_of_level_pct": 0.2349
+    "word_count": 577,
+    "out_of_level_pct": 0.2322
   },
   {
     "id": "xiyouji-hsk3-ch03",
     "title_zh": "第三章：龙宫取宝",
-    "title_en": null,
+    "title_en": "Chapter 3: Treasure from the Dragon Palace",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14920,13 +14920,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk3/ch3",
-    "word_count": 413,
-    "out_of_level_pct": 0.3002
+    "word_count": 411,
+    "out_of_level_pct": 0.3017
   },
   {
     "id": "xiyouji-hsk3-ch04",
     "title_zh": "第四章：大闹地府",
-    "title_en": null,
+    "title_en": "Chapter 4: Trouble in the Underworld",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14934,13 +14934,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk3/ch4",
-    "word_count": 286,
-    "out_of_level_pct": 0.2413
+    "word_count": 289,
+    "out_of_level_pct": 0.2457
   },
   {
     "id": "xiyouji-hsk3-ch05",
     "title_zh": "第五章：弼马温",
-    "title_en": null,
+    "title_en": "Chapter 5: Keeper of the Heavenly Horses",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14954,7 +14954,7 @@
   {
     "id": "xiyouji-hsk3-ch06",
     "title_zh": "第六章：齐天大圣",
-    "title_en": null,
+    "title_en": "Chapter 6: The Great Sage Equal to Heaven",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14962,13 +14962,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk3/ch6",
-    "word_count": 324,
-    "out_of_level_pct": 0.2407
+    "word_count": 321,
+    "out_of_level_pct": 0.2368
   },
   {
     "id": "xiyouji-hsk3-ch07",
     "title_zh": "第七章：偷桃盗丹",
-    "title_en": null,
+    "title_en": "Chapter 7: Stolen Peaches and Golden Pills",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14976,13 +14976,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk3/ch7",
-    "word_count": 370,
-    "out_of_level_pct": 0.2108
+    "word_count": 367,
+    "out_of_level_pct": 0.2125
   },
   {
     "id": "xiyouji-hsk3-ch08",
     "title_zh": "第八章：大闹天宫",
-    "title_en": null,
+    "title_en": "Chapter 8: Havoc in Heaven",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -14990,13 +14990,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk3/ch8",
-    "word_count": 478,
-    "out_of_level_pct": 0.2594
+    "word_count": 479,
+    "out_of_level_pct": 0.261
   },
   {
     "id": "xiyouji-hsk3-ch09",
     "title_zh": "第九章：佛祖降猴",
-    "title_en": null,
+    "title_en": "Chapter 9: The Buddha's Palm",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -15004,13 +15004,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk3/ch9",
-    "word_count": 522,
-    "out_of_level_pct": 0.2318
+    "word_count": 524,
+    "out_of_level_pct": 0.2309
   },
   {
     "id": "xiyouji-hsk3-ch10",
     "title_zh": "第十章：唐僧出发",
-    "title_en": null,
+    "title_en": "Chapter 10: Tang Sanzang Sets Out",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -15019,12 +15019,12 @@
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk3/ch10",
     "word_count": 265,
-    "out_of_level_pct": 0.2189
+    "out_of_level_pct": 0.2151
   },
   {
     "id": "xiyouji-hsk3-ch11",
     "title_zh": "第十一章：收孙悟空",
-    "title_en": null,
+    "title_en": "Chapter 11: Sun Wukong Joins",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -15038,7 +15038,7 @@
   {
     "id": "xiyouji-hsk3-ch12",
     "title_zh": "第十二章：收猪八戒和沙僧",
-    "title_en": null,
+    "title_en": "Chapter 12: Zhu Bajie and Sha Seng Join",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -15046,13 +15046,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk3/ch12",
-    "word_count": 552,
-    "out_of_level_pct": 0.2319
+    "word_count": 550,
+    "out_of_level_pct": 0.2345
   },
   {
     "id": "xiyouji-hsk3-ch13",
     "title_zh": "第十三章：三打白骨精",
-    "title_en": null,
+    "title_en": "Chapter 13: Three Blows at the White Bone Demon",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -15060,13 +15060,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk3/ch13",
-    "word_count": 917,
-    "out_of_level_pct": 0.2061
+    "word_count": 908,
+    "out_of_level_pct": 0.2104
   },
   {
     "id": "xiyouji-hsk3-ch14",
     "title_zh": "第十四章：火焰山",
-    "title_en": null,
+    "title_en": "Chapter 14: The Flaming Mountain",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -15074,13 +15074,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk3/ch14",
-    "word_count": 631,
-    "out_of_level_pct": 0.233
+    "word_count": 656,
+    "out_of_level_pct": 0.2317
   },
   {
     "id": "xiyouji-hsk3-ch15",
     "title_zh": "第十五章：女儿国",
-    "title_en": null,
+    "title_en": "Chapter 15: The Women's Kingdom",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -15088,13 +15088,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk3/ch15",
-    "word_count": 525,
-    "out_of_level_pct": 0.1924
+    "word_count": 533,
+    "out_of_level_pct": 0.1895
   },
   {
     "id": "xiyouji-hsk3-ch16",
     "title_zh": "第十六章：真假猴王",
-    "title_en": null,
+    "title_en": "Chapter 16: The True Monkey King and the False",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -15102,13 +15102,13 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk3/ch16",
-    "word_count": 396,
-    "out_of_level_pct": 0.2601
+    "word_count": 405,
+    "out_of_level_pct": 0.2617
   },
   {
     "id": "xiyouji-hsk3-ch17",
     "title_zh": "第十七章：其他历险",
-    "title_en": null,
+    "title_en": "Chapter 17: Other Adventures",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -15116,13 +15116,13 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk3/ch17",
-    "word_count": 358,
-    "out_of_level_pct": 0.2821
+    "word_count": 374,
+    "out_of_level_pct": 0.2861
   },
   {
     "id": "xiyouji-hsk3-ch18",
     "title_zh": "第十八章：西天取经",
-    "title_en": null,
+    "title_en": "Chapter 18: The Western Heaven",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -15136,7 +15136,7 @@
   {
     "id": "xiyouji-hsk3-ch19",
     "title_zh": "讨论问题",
-    "title_en": null,
+    "title_en": "Questions to Discuss",
     "book_id": "xiyouji",
     "book_title_zh": "西游记",
     "book_title_en": "Journey to the West",
@@ -16672,5 +16672,145 @@
     "source_ref": "zhenshi/hsk7/ch15",
     "word_count": 880,
     "out_of_level_pct": 0.1818
+  },
+  {
+    "id": "zhenshi2-hsk7-ch01",
+    "title_zh": "七米以下",
+    "title_en": "Seven Meters Down",
+    "book_id": "zhenshi2",
+    "book_title_zh": "真有其事（二）",
+    "book_title_en": "It Really Happened 2",
+    "hsk_level": 7,
+    "section": "people",
+    "source": "original",
+    "source_ref": "zhenshi2/hsk7/ch01",
+    "word_count": 796,
+    "out_of_level_pct": 0.142
+  },
+  {
+    "id": "zhenshi2-hsk7-ch02",
+    "title_zh": "五百日元",
+    "title_en": "Five Hundred Yen",
+    "book_id": "zhenshi2",
+    "book_title_zh": "真有其事（二）",
+    "book_title_en": "It Really Happened 2",
+    "hsk_level": 7,
+    "section": "work",
+    "source": "original",
+    "source_ref": "zhenshi2/hsk7/ch02",
+    "word_count": 829,
+    "out_of_level_pct": 0.1725
+  },
+  {
+    "id": "zhenshi2-hsk7-ch03",
+    "title_zh": "女皇的和尚",
+    "title_en": "The Empress's Monk",
+    "book_id": "zhenshi2",
+    "book_title_zh": "真有其事（二）",
+    "book_title_en": "It Really Happened 2",
+    "hsk_level": 7,
+    "section": "people",
+    "source": "original",
+    "source_ref": "zhenshi2/hsk7/ch03",
+    "word_count": 852,
+    "out_of_level_pct": 0.1784
+  },
+  {
+    "id": "zhenshi2-hsk7-ch04",
+    "title_zh": "棉衣里的信",
+    "title_en": "The Letter in the Coat",
+    "book_id": "zhenshi2",
+    "book_title_zh": "真有其事（二）",
+    "book_title_en": "It Really Happened 2",
+    "hsk_level": 7,
+    "section": "people",
+    "source": "original",
+    "source_ref": "zhenshi2/hsk7/ch04",
+    "word_count": 986,
+    "out_of_level_pct": 0.1278
+  },
+  {
+    "id": "zhenshi2-hsk7-ch05",
+    "title_zh": "写给总统的信",
+    "title_en": "A Letter to the President",
+    "book_id": "zhenshi2",
+    "book_title_zh": "真有其事（二）",
+    "book_title_en": "It Really Happened 2",
+    "hsk_level": 7,
+    "section": "work",
+    "source": "original",
+    "source_ref": "zhenshi2/hsk7/ch05",
+    "word_count": 871,
+    "out_of_level_pct": 0.1757
+  },
+  {
+    "id": "zhenshi2-hsk7-ch06",
+    "title_zh": "一千个字",
+    "title_en": "A Thousand Characters",
+    "book_id": "zhenshi2",
+    "book_title_zh": "真有其事（二）",
+    "book_title_en": "It Really Happened 2",
+    "hsk_level": 7,
+    "section": "school",
+    "source": "original",
+    "source_ref": "zhenshi2/hsk7/ch06",
+    "word_count": 877,
+    "out_of_level_pct": 0.1551
+  },
+  {
+    "id": "zhenshi2-hsk7-ch07",
+    "title_zh": "一把铁锹",
+    "title_en": "The Spade",
+    "book_id": "zhenshi2",
+    "book_title_zh": "真有其事（二）",
+    "book_title_en": "It Really Happened 2",
+    "hsk_level": 7,
+    "section": "travel",
+    "source": "original",
+    "source_ref": "zhenshi2/hsk7/ch07",
+    "word_count": 914,
+    "out_of_level_pct": 0.1794
+  },
+  {
+    "id": "zhenshi2-hsk7-ch08",
+    "title_zh": "一棵松树",
+    "title_en": "One Tree",
+    "book_id": "zhenshi2",
+    "book_title_zh": "真有其事（二）",
+    "book_title_en": "It Really Happened 2",
+    "hsk_level": 7,
+    "section": "nature",
+    "source": "original",
+    "source_ref": "zhenshi2/hsk7/ch08",
+    "word_count": 888,
+    "out_of_level_pct": 0.1903
+  },
+  {
+    "id": "zhenshi2-hsk7-ch09",
+    "title_zh": "苍蝇作证",
+    "title_en": "The Flies Testify",
+    "book_id": "zhenshi2",
+    "book_title_zh": "真有其事（二）",
+    "book_title_en": "It Really Happened 2",
+    "hsk_level": 7,
+    "section": "work",
+    "source": "original",
+    "source_ref": "zhenshi2/hsk7/ch09",
+    "word_count": 864,
+    "out_of_level_pct": 0.1412
+  },
+  {
+    "id": "zhenshi2-hsk7-ch10",
+    "title_zh": "十二个水手",
+    "title_en": "Twelve Sailors",
+    "book_id": "zhenshi2",
+    "book_title_zh": "真有其事（二）",
+    "book_title_en": "It Really Happened 2",
+    "hsk_level": 7,
+    "section": "health",
+    "source": "original",
+    "source_ref": "zhenshi2/hsk7/ch10",
+    "word_count": 897,
+    "out_of_level_pct": 0.2007
   }
 ]

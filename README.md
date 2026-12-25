@@ -74,7 +74,10 @@ money. The other scripts don't use it.
 - Character breakdowns:
   [Make Me a Hanzi](https://github.com/skishore/makemeahanzi).
 - Stories: [graded-readers](https://github.com/lbm364dl/graded-readers)
-  and [Chinese Wikisource](https://zh.wikisource.org). *Old Street Stories*
+  and [Chinese Wikisource](https://zh.wikisource.org). The graded-readers
+  stories for HSK 1 to 3 keep that project's books and chapters, but most
+  of their text was written again with Claude from the classics and tales they
+  retell, and the rest corrected, because the Chinese had mistakes. *Old Street Stories*
   (老街故事), *The Bowls of White Water County* (白水县的碗), *The Unfinished
   Novel* (没有写完的小说) and *The Clockwork Tower* (机关楼) were written with
   Claude for this app's lessons. So were *It Really Happened* (真有其事) and

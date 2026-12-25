@@ -7,7 +7,8 @@
 // Writes: data/stories/<book>-hsk<N>-ch<K>.json + updated index.
 //
 // Flags:
-//   --only-hsk=1,2         comma list (1-6); default "1,2,3"
+//   --only-hsk=4,5         comma list (4-6); default "4,5,6". Levels 1-3
+//                          were rewritten by hand, so they are never imported.
 //   --limit=N              cap total stories imported
 //   --dry-run              print counts/coverage, don't write
 //   --clean                remove data/stories/ before running
@@ -30,7 +31,7 @@ const DEFAULT_CACHE = join(homedir(), ".cache", "graded-readers");
 
 function parseArgs(argv) {
   const opts = {
-    onlyHsk: new Set([1, 2, 3]),
+    onlyHsk: new Set([4, 5, 6]),
     limit: Infinity,
     dryRun: false,
     clean: false,
@@ -44,7 +45,7 @@ function parseArgs(argv) {
         .slice("--only-hsk=".length)
         .split(",")
         .map((s) => Number(s.trim()))
-        .filter((n) => [1, 2, 3, 4, 5, 6].includes(n));
+        .filter((n) => [4, 5, 6].includes(n));
       opts.onlyHsk = new Set(levels);
     } else if (a.startsWith("--limit=")) {
       opts.limit = Number(a.slice("--limit=".length));
@@ -184,7 +185,7 @@ function run() {
     const metaPath = join(root, bookId, "metadata.json");
     if (!existsSync(metaPath)) continue;
     const bookMeta = JSON.parse(readFileSync(metaPath, "utf8"));
-    for (const hskLevel of [1, 2, 3, 4, 5, 6]) {
+    for (const hskLevel of [4, 5, 6]) {
       if (!opts.onlyHsk.has(hskLevel)) continue;
       const mdPath = join(root, bookId, `hsk${hskLevel}_${bookId}.md`);
       if (!existsSync(mdPath)) continue;
