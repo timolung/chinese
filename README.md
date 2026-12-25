@@ -5,7 +5,7 @@ Personal Chinese learning site, built around the HSK 3.0 word list
 
 - **Learn**: SM-2 flashcards, five-word lessons, sentence practice, games.
 - **Dictionary**: every word with its breakdown, example sentences and
-  audio, plus a grammar browser.
+  audio, plus a grammar browser for every level.
 - **Stories**: about 1,100 chapters from HSK 1 up, with tap-to-define,
   read-along, and how much of each one you can read. Long ones open where
   you left off.
@@ -66,6 +66,9 @@ money. The other scripts don't use it.
   `tat-`; the English of about 900 was written with Claude), and from
   [Wiktionary](https://en.wiktionary.org) (CC BY-SA 4.0; `wik-` ids).
 - Dictionary: [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict).
+- Grammar points for HSK 3 and up: the official list, from
+  [ivankra/hsk30](https://github.com/ivankra/hsk30) (MIT code). The English
+  names and notes were written with Claude.
 - Character breakdowns:
   [Make Me a Hanzi](https://github.com/skishore/makemeahanzi).
 - Stories: [graded-readers](https://github.com/lbm364dl/graded-readers)

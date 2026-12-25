@@ -32,7 +32,7 @@ flowchart LR
     VIDS[(videos.json<br/>+ captions/)]
     STOR[(stories/*<br/>+ index)]
     VOC[(vocab.json<br/>sentences.json<br/>sections.json<br/>enrichment.json)]
-    DER[(sentence-literal.json<br/>lookalikes.json<br/>similar-words.json<br/>char-*.json)]
+    DER[(sentence-literal.json<br/>lookalikes.json<br/>similar-words.json<br/>grammar-notes.json<br/>char-*.json)]
     CED[(cedict.json<br/>gitignored)]
   end
 
@@ -95,7 +95,8 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/sentence-corpus.json` | `import-sentence-corpus.mjs` | 9,931 tokenized sentences, 2.8 MB | `src/sentences`, sentence practice, lessons |
 | `data/sentences-tatoeba.json` | `import-tatoeba.mjs` | 9,216 more in the same form, for HSK 3–9 words that had too few; no recordings, no grammar tags, 2.1 MB | loaded with the corpus by `src/sentences/corpusStore.ts` |
 | `data/sentences-wiktionary.json` | `import-wiktionary.mjs` | 412 more, for HSK 5–9 words still short; no recordings | as above |
-| `data/grammar-points.json` | `import-sentence-corpus.mjs` | grammar points with sentence counts | grammar browser |
+| `data/grammar-points.json` | `import-sentence-corpus.mjs` | 70 grammar points for HSK 1–2 with sentence counts | grammar browser |
+| `data/grammar-notes.json` | `import-grammar-notes.mjs` | 421 grammar points for HSK 3–9, each with a note and the ids of up to 40 sentences, 170 KB | grammar browser (lazy) |
 | `data/sentence-literal.json` | `build-sentence-literal.mjs` | `{ [sentenceId]: gloss per tok }`, 1.6 MB | sentence practice, lessons (lazy) |
 | `data/lookalikes.json` | `build-lookalikes.mjs` | groups of easily confused characters | look-alikes game, lessons |
 | `data/similar-words.json` | `import-similar-words.mjs` | 518 sets of easily mixed-up words, each word with when to use it and a real sentence, 380 KB | `src/similar-words` (lazy) |
@@ -431,6 +432,13 @@ comes from `data/similar-words.json`. The notes on when to use which word are
 written by hand and added with `scripts/import-similar-words.mjs`. It finds
 the sentence for each word in the app's own sentence files, and a note can
 name another one when the first shows the wrong sense.
+
+The grammar browser (`/library/grammar`) shows one HSK level at a time. HSK
+1–2 points come tagged in the sentence corpus. For HSK 3 and up the points are
+those of the official list; their English names and notes are written by hand
+and added with `scripts/import-grammar-notes.mjs`, which finds the sentences in
+the app's own files by a rule per point (a word or a pattern). 53 points, most
+of them spoken patterns, have no sentence yet and show only the note.
 
 The sheet:
 
