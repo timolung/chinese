@@ -1,7 +1,8 @@
 // Comprehensibility ranking: sentences whose other words the learner
-// already knows (learned/learning) come first.
+// already knows (learned/learning) come first, then ones with a recording.
 
 import type { ProgressRow, Vocab } from "../data/types.ts";
+import { hasRecording } from "./recording.ts";
 import type { Sentence } from "./types.ts";
 
 export type RankedSentence = { sentence: Sentence; unknown: number };
@@ -40,6 +41,7 @@ export function rankSentences(
     .sort(
       (a, b) =>
         a.unknown - b.unknown ||
+        Number(hasRecording(b.sentence.id)) - Number(hasRecording(a.sentence.id)) ||
         a.sentence.lvl - b.sentence.lvl ||
         a.sentence.zh.length - b.sentence.zh.length,
     );

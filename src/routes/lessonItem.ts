@@ -3,7 +3,8 @@
 //   2. one it hasn't had in this lesson or earlier times through it, then
 //      the one from an earlier time it had longest ago, if easy enough
 //   3. any it hasn't had in this lesson, then the one it had longest ago
-// Always the ones with the fewest unfamiliar words, and in 3 with any number
+// Always the ones with the fewest unfamiliar words, or one more for a natural
+// recording (preferRecorded.ts), and in 3 with any number
 // of them; otherwise most new words would never reach translate.
 
 import type { Vocab } from "../data/types.ts";

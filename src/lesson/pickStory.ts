@@ -1,5 +1,7 @@
 // The story that closes a lesson: of those the learner can read, the one with
-// the most of its words.
+// the most of its words. A long story opens in parts, and a lesson asks for one
+// of them, so there a word only counts if it is used often enough to be in most
+// parts.
 
 import type { Vocab } from "../data/types.ts";
 
@@ -29,6 +31,12 @@ export function readableStories(
   return stories.filter((s) => pctOf(s.id) >= MIN_READABLE);
 }
 
+// About how many parts the story opens in (src/stories/storyParts.ts cuts by
+// characters, which the index doesn't have).
+export function partsIn(story: StoryMeta): number {
+  return story.word_count > 2200 ? Math.round(story.word_count / 1300) : 1;
+}
+
 function commonest(values: Array<string | undefined>): string | undefined {
   const n = new Map<string, number>();
   for (const v of values) if (v) n.set(v, (n.get(v) ?? 0) + 1);
@@ -44,7 +52,8 @@ export function pickStory(
   const level = words.reduce((n, w) => n + w.hsk_level, 0) / words.length;
   const scored = stories.map((story) => {
     const counts = storyWords[story.id] ?? {};
-    const wordIds = words.map((w) => w.id).filter((id) => counts[id]);
+    const enough = partsIn(story);
+    const wordIds = words.map((w) => w.id).filter((id) => counts[id] >= enough);
     return {
       story,
       wordIds,

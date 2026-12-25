@@ -4,14 +4,17 @@ import type { ReactNode } from "react";
 import type { StoryGroup } from "./groupStories.ts";
 import { StoryCard } from "./StoryCard.tsx";
 import { StoryCardMenu } from "./StoryCardMenu.tsx";
+import type { Place } from "./storyPlaces.ts";
 
 export function StoryGroups({
   groups,
   isRead,
+  places,
   badgeFor,
 }: {
   groups: StoryGroup[];
   isRead: (id: string) => boolean;
+  places: Map<string, Place>;
   badgeFor: (id: string) => ReactNode;
 }) {
   return groups.map((g) => (
@@ -28,7 +31,7 @@ export function StoryGroups({
       <ul className="grid gap-2 sm:grid-cols-2">
         {g.entries.map((e) => (
           <li key={e.id} className="min-w-0">
-            <StoryCardMenu storyId={e.id} read={isRead(e.id)}>
+            <StoryCardMenu storyId={e.id} read={isRead(e.id)} hasPlace={places.has(e.id)}>
               <StoryCard entry={e} read={isRead(e.id)} badge={badgeFor(e.id)} />
             </StoryCardMenu>
           </li>

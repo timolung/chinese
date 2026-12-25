@@ -9,6 +9,15 @@ const UPHILL = /^(山|楼|台阶|树|雪山)$/;
 const DEVICE = /^(灯|电灯|台灯|空调|电视|电视机|电脑|机器|收音机|水龙头|火|暖气)$/;
 const NUMBER = /^([一二三四五六七八九十百千万亿零两半几]+|\d+)$/;
 const HAN = /\p{Script=Han}/u;
+const DAYTIME = /^(早上|上午|中午|下午|晚上|半夜|凌晨)$/;
+
+// 一点 at i: "a bit" or "this point", unless it tells the time (下午一点, 十一点, 一点半).
+const notOneOClock = (tok, i) =>
+  tok[i] === "一" &&
+  tok[i + 1] === "点" &&
+  !/^(半|钟|整)$/.test(tok[i + 2] ?? "") &&
+  !NUMBER.test(tok[i - 1] ?? "") &&
+  !DAYTIME.test(tok[i - 1] ?? "");
 
 // `pos` gives a word's part of speech ("n", "v", …) or undefined.
 export function contextGloss(tok, i, pos) {
@@ -66,6 +75,7 @@ export function contextGloss(tok, i, pos) {
       return afterNoun ? "under" : null;
     case "一":
       if (next === "下") return "a";
+      if (notOneOClock(tok, i)) return /^[这那]$/.test(prev) ? "one" : "a";
       // 一 A 就 B: "as soon as".
       return tok.slice(i + 2, i + 7).includes("就") && /^v/.test(pos(next) ?? "") ? "as soon as" : null;
     case "前":
@@ -89,6 +99,7 @@ export function contextGloss(tok, i, pos) {
     case "几":
       return question ? "how many" : null;
     case "点":
+      if (notOneOClock(tok, i - 1)) return /^[这那]$/.test(tok[i - 2] ?? "") ? "point" : "bit";
       if (NUMBER.test(prev)) return "o'clock";
       return /^(菜|了)$/.test(next) && !/^(一|有|早|快)$/.test(prev) ? "order" : null;
     case "分":

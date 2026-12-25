@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Word-by-word literal English glosses for every corpus sentence, so
+// Word-by-word literal English glosses for every example sentence, so
 // Translate can show "if · you · have · time …" under a loose English
 // translation. Local, free. For each word, the first of: measure word after
 // a number; lib/literal-context.mjs (meaning set by neighbours);
@@ -15,7 +15,7 @@ import { cleanGlosses, loadCedict, pickEntry } from "./lib/cedict.mjs";
 import { contextGloss } from "./lib/literal-context.mjs";
 
 const REPO_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-const CORPUS = join(REPO_ROOT, "data", "sentence-corpus.json");
+const CORPUS = ["sentence-corpus.json", "sentences-tatoeba.json", "sentences-wiktionary.json"];
 // Short glosses where vocab.json's first sense reads badly in a sentence:
 // { word: gloss }, or "word:reading" for one reading of it.
 const GLOSSES = JSON.parse(readFileSync(join(REPO_ROOT, "data", "literal-glosses.json"), "utf8"));
@@ -107,7 +107,9 @@ function readings(tok, py) {
 }
 
 const cedict = await loadCedict();
-const { sentences } = JSON.parse(readFileSync(CORPUS, "utf8"));
+const sentences = CORPUS.flatMap(
+  (name) => JSON.parse(readFileSync(join(REPO_ROOT, "data", name), "utf8")).sentences,
+);
 const out = {};
 let words = 0, empty = 0;
 for (const s of sentences) {

@@ -7,7 +7,8 @@ Personal Chinese learning site, built around the HSK 3.0 word list
 - **Dictionary**: every word with its breakdown, example sentences and
   audio, plus a grammar browser.
 - **Stories**: about 1,100 chapters from HSK 1 up, with tap-to-define,
-  read-along, and how much of each one you can read.
+  read-along, and how much of each one you can read. Long ones open where
+  you left off.
 - **Feed**: subtitled Chinese shorts, refreshed every 5 days.
 - **Profile**: streaks, totals and charts, and a leaderboard.
 
@@ -59,12 +60,21 @@ money. The other scripts don't use it.
   CC BY 4.0 corpus).
 - Sentences and audio:
   [no7z/hsk-sentences-audio](https://github.com/no7z/hsk-sentences-audio)
-  (MIT code, CC BY-SA 4.0 data).
+  (MIT code, CC BY-SA 4.0 data). About 9,600 more, read out by the
+  browser's own voice: from [Tatoeba](https://tatoeba.org) (CC BY 2.0 FR;
+  each one's page is `tatoeba.org/sentences/show/<id>`, its id without the
+  `tat-`; the English of about 900 was written with Claude), and from
+  [Wiktionary](https://en.wiktionary.org) (CC BY-SA 4.0; `wik-` ids).
 - Dictionary: [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict).
 - Character breakdowns:
   [Make Me a Hanzi](https://github.com/skishore/makemeahanzi).
 - Stories: [graded-readers](https://github.com/lbm364dl/graded-readers)
-  and [Chinese Wikisource](https://zh.wikisource.org).
+  and [Chinese Wikisource](https://zh.wikisource.org). *Old Street Stories*
+  (老街故事), *The Bowls of White Water County* (白水县的碗), *The Unfinished
+  Novel* (没有写完的小说) and *The Clockwork Tower* (机关楼) were written with
+  Claude for this app's lessons. So were *It Really Happened* (真有其事) and
+  *The Hundred and Twenty* (一百二十个孩子), but they retell true events:
+  [their sources](data/stories/SOURCES.md).
 
 ## License
 

@@ -92,10 +92,12 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/char-readings.json` | `build-char-readings.mjs` | `{ [char]: Reading[] }` for characters read more than one way | character popup (lazy) |
 | `data/sentences.json` | `import-sentences.mjs` | one example sentence per word, 3.2 MB | `ExamplePanel` |
 | `data/sentence-corpus.json` | `import-sentence-corpus.mjs` | 9,931 tokenized sentences, 2.8 MB | `src/sentences`, sentence practice, lessons |
+| `data/sentences-tatoeba.json` | `import-tatoeba.mjs` | 9,216 more in the same form, for HSK 3–9 words that had too few; no recordings, no grammar tags, 2.1 MB | loaded with the corpus by `src/sentences/corpusStore.ts` |
+| `data/sentences-wiktionary.json` | `import-wiktionary.mjs` | 412 more, for HSK 5–9 words still short; no recordings | as above |
 | `data/grammar-points.json` | `import-sentence-corpus.mjs` | grammar points with sentence counts | grammar browser |
-| `data/sentence-literal.json` | `build-sentence-literal.mjs` | `{ [sentenceId]: gloss per tok }`, 0.9 MB | sentence practice, lessons (lazy) |
+| `data/sentence-literal.json` | `build-sentence-literal.mjs` | `{ [sentenceId]: gloss per tok }`, 1.6 MB | sentence practice, lessons (lazy) |
 | `data/lookalikes.json` | `build-lookalikes.mjs` | groups of easily confused characters | look-alikes game, lessons |
-| `data/stories/*.json` | `import-stories.mjs` (HSK 1–6), `import-wikisource.mjs` (HSK 7+, Lu Xun) | ~1,100 story chapters | `StoryReader` |
+| `data/stories/*.json` | `import-stories.mjs` (HSK 1–6), `import-wikisource.mjs` (HSK 7+, Lu Xun); `source: "original"` ones are written by hand, so `import-stories.mjs --clean` loses them | ~1,100 story chapters | `StoryReader` |
 | `data/stories.index.json` | `rebuild-stories-index.mjs` | index of all stories | story list, lessons |
 | `data/story-chars.json` | `rebuild-stories-index.mjs` | `{ [storyId]: "的12一5人" }` character counts, 1.2 MB | `src/coverage` "% readable" (lazy) |
 | `data/story-words.json` | `rebuild-stories-index.mjs` | words in each story, 3.3 MB | picks a lesson's closing story |
@@ -107,6 +109,20 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 `rebuild-stories-index.mjs` runs by itself before `npm run dev` and
 `npm run build`; the other scripts are run by hand.
 
+Six books are written to close lessons, most for the first words of an
+HSK level: `laojie-hsk3` (老街故事, 20 chapters), `baishui-hsk4` (白水县的碗, 20),
+`shenshu-hsk5` (没有写完的小说, 10), `jiguanlou-hsk6` (机关楼, 10),
+`zhenshi-hsk7` (真有其事, 15) and `youtong-hsk7` (一百二十个孩子, 10), which
+carries on from the 16th lesson of HSK 7+. Chapter n uses ten words in
+`learnOrder`, starting at the 5(n-1)th of the level (or of the book's first
+lesson, `from`), so any five words learned together share a chapter. The
+middle three tell one story each, and every chapter opens with what happened
+before. The HSK 7+ books are true, with sources in `data/stories/SOURCES.md`:
+in 真有其事 each chapter is an event on its own, 一百二十个孩子 is one long story. `check-stories.mjs
+[book] [chapter ...]` checks them: every word used 3 times or more, and at
+least 95% of the text made of words learned by then. Run it after editing
+one. A new book goes in its `BOOKS`.
+
 Read by scripts only, never shipped. The hand-curated ones are where to
 correct a wrong meaning or reading, followed by rerunning the script:
 
@@ -116,6 +132,9 @@ correct a wrong meaning or reading, followed by rerunning the script:
 | `data/vocab-pinyin-choices.json` | `fix-vocab-pinyin.mjs` | which reading, when CEDICT has several |
 | `data/vocab-gloss-overrides.json` | `enrich-vocab.mjs` | English overrides at import |
 | `data/sentences-overrides.json` | `import-sentences.mjs` | example sentence overrides |
+| `data/tatoeba-english.json` | `import-tatoeba.mjs` | `{ id: English }` for good sentences by native speakers that Tatoeba has no English for; written with Claude |
+| `data/wiktionary-edits.json` | `import-wiktionary.mjs` | `{ sentence: null }` leaves out a bad one, `{ sentence: { en, py } }` corrects it |
+| `data/tatoeba-rejects.json` | `import-tatoeba.mjs` | ids of bad sentences to leave out (names, wrong word splits, English that doesn't match) |
 | `data/literal-glosses.json` | `build-sentence-literal.mjs` | short meaning of a word inside a sentence |
 | `data/literal-measure-words.json` | `build-sentence-literal.mjs` | meanings after a number (杯 "cup") |
 | `data/lookalike-pairs.json` | `build-lookalikes.mjs` | groups to add, pairs to exclude |
@@ -135,7 +154,7 @@ matters most: lists, hints and games show it.
 
 ### Word-by-word sentence translations (manual, local, free)
 
-`build-sentence-literal.mjs` gives each word of each corpus sentence
+`build-sentence-literal.mjs` gives each word of each example sentence
 one short gloss. The first of these that has one wins:
 
 1. After a number: `literal-measure-words.json`, or CEDICT's
@@ -320,7 +339,9 @@ don't use it.
   two right, that sentence and another, instead of going back a stage. A word
   rated Again on its first flashcard gets two fill-ins, if it has two
   sentences. Redoing a lesson
-  prefers sentences it hasn't had (`lessonItem.ts`). The closing story (`pickStory.ts`) has
+  prefers sentences it hasn't had (`lessonItem.ts`). Sentences with a
+  recording are favoured over ones the browser reads out
+  (`sentence-practice/preferRecorded.ts`). The closing story (`pickStory.ts`) has
   the most of the lesson's words among those at least 90% readable by
   `coverage`, so it can change as you learn more. With none that readable,
   the lesson finishes without one.
@@ -344,7 +365,13 @@ don't use it.
   old scores from rounds without a time limit; nothing reads it.)
 - **Stories** (`stories`): split into words in the browser with
   `cedict.json`. Over 4,000 characters, a story opens in parts
-  (`storyParts.ts`) to keep phones fast. `coverage` scores how much of
+  (`storyParts.ts`) to keep phones fast. Turning a part saves your place in
+  the `reading:` row; with one saved and not marked read, a story is in
+  progress (`storyPlaces.ts`), which the gallery can filter by and reset.
+  A lesson's closing story asks for one part: Done, on every part, saves the
+  next one as your place and shows the summary of that part (`?part=`).
+  `pickStory.ts` only counts a long story's words that are in most parts.
+  `coverage` scores how much of
   a story you can read, by character. Tapped words
   (`useLookups.ts`) lead the summary page.
 - **Read-along** (`story-audio`): `pieces.ts` cuts text into sentences,

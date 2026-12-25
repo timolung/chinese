@@ -127,6 +127,24 @@ export function Profile() {
         >
           no7z/hsk-sentences-audio
         </a>{" "}
+        (CC-BY-SA 4.0), and sentences from{" "}
+        <a
+          href="https://tatoeba.org"
+          target="_blank"
+          rel="noreferrer"
+          className="underline"
+        >
+          Tatoeba
+        </a>{" "}
+        (CC-BY 2.0 FR) and{" "}
+        <a
+          href="https://en.wiktionary.org"
+          target="_blank"
+          rel="noreferrer"
+          className="underline"
+        >
+          Wiktionary
+        </a>{" "}
         (CC-BY-SA 4.0).
       </p>
     </div>

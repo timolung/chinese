@@ -1,17 +1,19 @@
-// Post-read summary page. Thin orchestrator: loads the story JSON
+// Post-read summary page. With ?part=2, about only the second part of a long
+// story: a lesson can stop there. Thin orchestrator: loads the story JSON
 // and current progress snapshot, delegates bucket derivation to
 // summaryBuckets, and composes the coverage bar, growth sparkline,
 // and word lists. Each child concern lives in its own module so
 // breakpoints land in the right file.
 
 import { useCallback, useMemo, useState } from "react";
-import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useProgress } from "../data/useProgress.ts";
 import { useVocab } from "../data/useVocab.ts";
 import type { Vocab } from "../data/types.ts";
 import type { CaptionToken } from "../video/types.ts";
 import { WordPopup } from "../word-card/WordPopup.tsx";
 import { useCedict } from "../stories/useCedict.ts";
+import { onlyPart } from "../stories/rawText.ts";
 import { useStory } from "../stories/useStory.ts";
 import { LoadFailed } from "../ui/LoadFailed.tsx";
 import { getMaxKeyLen } from "../stories/cedictStore.ts";
@@ -31,6 +33,7 @@ import { SummaryWordList } from "../stories/SummaryWordList.tsx";
 export function StorySummary() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const part = Number(useSearchParams()[0].get("part")); // from 1; 0 = all of it
   const { story, status } = useStory(id);
   const { data: progress } = useProgress();
   const vocab = useVocab();
@@ -83,11 +86,11 @@ export function StorySummary() {
     // CEDICT stays in the segmenter dict so multi-char non-HSK words
     // don't get split into HSK single chars, but only HSK (vocab-backed)
     // words are shown in the summary.
-    const surfaces = uniqueWordsInStory(story, dict).filter((w) =>
+    const surfaces = uniqueWordsInStory(part ? onlyPart(story, part - 1) : story, dict).filter((w) =>
       vocabByHeadword.has(w),
     );
     return toWords(surfaces);
-  }, [story, dict, vocabByHeadword, toWords]);
+  }, [story, part, dict, vocabByHeadword, toWords]);
 
   const counts = useMemo(() => countBuckets(words), [words]);
   const learningCount = useMemo(
@@ -97,7 +100,9 @@ export function StorySummary() {
 
   // Looked-up words have their own section, so leave them out of these.
   const others = words.filter((w) => !lookups[w.surface]);
-  const newWords = others.filter((w) => w.bucket === "new");
+  // Words are counted as seen once the whole story is read, so after only a part
+  // some are still "unknown".
+  const newWords = others.filter((w) => w.bucket === "new" || w.bucket === "unknown");
   const familiarWords = others.filter(
     (w) => w.bucket === "familiar" || w.bucket === "known",
   );
@@ -145,6 +150,7 @@ export function StorySummary() {
           </p>
         ) : null}
         <p className="text-xs text-text-dim">
+          {part ? `Part ${part} · ` : ""}
           {words.length} unique words
           {!cedictReady ? " · loading dictionary…" : ""}
         </p>
@@ -159,7 +165,7 @@ export function StorySummary() {
 
       <section className="space-y-3 rounded-lg border border-border bg-surface p-4">
         <h2 className="text-sm font-medium text-text-muted">
-          This story's words
+          {part ? "This part's words" : "This story's words"}
         </h2>
         <StoryCoverageBar
           counts={counts}
@@ -173,7 +179,7 @@ export function StorySummary() {
       <SummaryWordList
         title={`New words (${newWords.length})`}
         words={newWords}
-        emptyLabel={lookedUp.length ? "No other new words." : "No new words in this story."}
+        emptyLabel={lookedUp.length ? "No other new words." : `No new words in this ${part ? "part" : "story"}.`}
         onTap={onWordTap}
       />
 

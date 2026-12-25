@@ -44,4 +44,9 @@ describe("rankSentences", () => {
     );
     expect(r.map((x) => x.sentence.id)).toEqual(["short", "long", "hi"]);
   });
+
+  it("puts recorded sentences first among equally easy ones", () => {
+    const r = rankSentences([s("tat-1", ["我"]), s("a", ["我", "我"], 2)], null, progress, vocab);
+    expect(r.map((x) => x.sentence.id)).toEqual(["a", "tat-1"]);
+  });
 });

@@ -3,6 +3,8 @@
 // on idle prefetch, never bundled into app JS.
 
 import corpusUrl from "../../data/sentence-corpus.json?url";
+import tatoebaUrl from "../../data/sentences-tatoeba.json?url";
+import wiktionaryUrl from "../../data/sentences-wiktionary.json?url";
 import type { Sentence, SentenceCorpusFile } from "./types.ts";
 
 export type Corpus = {
@@ -22,31 +24,34 @@ function push<K>(m: Map<K, Sentence[]>, k: K, s: Sentence) {
   else m.set(k, [s]);
 }
 
-function index(file: SentenceCorpusFile): Corpus {
+// srcRef is the first file's: only its sentences have recordings.
+function index(files: SentenceCorpusFile[]): Corpus {
   const byId = new Map<string, Sentence>();
   const byWord = new Map<string, Sentence[]>();
   const byGrammar = new Map<string, Sentence[]>();
-  for (const s of file.sentences) {
+  for (const s of files.flatMap((f) => f.sentences)) {
     byId.set(s.id, s);
     for (const w of new Set(s.tok)) push(byWord, w, s);
     for (const g of s.g) push(byGrammar, g, s);
   }
-  return { srcRef: file.src_ref, byId, byWord, byGrammar };
+  return { srcRef: files[0].src_ref, byId, byWord, byGrammar };
 }
 
 export function getCorpusReady(): Corpus | null {
   return ready;
 }
 
+async function fetchFile(url: string): Promise<SentenceCorpusFile> {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`sentence corpus fetch failed: ${r.status}`);
+  return r.json();
+}
+
 export function loadCorpus(): Promise<Corpus> {
   if (loadPromise) return loadPromise;
-  loadPromise = fetch(corpusUrl)
-    .then((r) => {
-      if (!r.ok) throw new Error(`sentence corpus fetch failed: ${r.status}`);
-      return r.json() as Promise<SentenceCorpusFile>;
-    })
-    .then((file) => {
-      ready = index(file);
+  loadPromise = Promise.all([corpusUrl, tatoebaUrl, wiktionaryUrl].map(fetchFile))
+    .then((files) => {
+      ready = index(files);
       for (const fn of subs) fn();
       return ready;
     })

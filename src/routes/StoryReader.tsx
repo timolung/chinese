@@ -15,7 +15,9 @@ import { useProgress } from "../data/useProgress.ts";
 import { useVocab } from "../data/useVocab.ts";
 import type { CaptionToken } from "../video/types.ts";
 import { WordPopup } from "../word-card/WordPopup.tsx";
-import type { Story } from "../stories/types.ts";
+import { useLessonStory } from "../lesson/useLessonStory.ts";
+import { DoneButton } from "../stories/DoneButton.tsx";
+import { rawParagraphs, rawTitle } from "../stories/rawText.ts";
 import { useStarted } from "../stories/useStarted.ts";
 import { LEAVE, useLeaveGuard } from "../ui/leaveGuard.ts";
 import { useLookups } from "../stories/useLookups.ts";
@@ -42,22 +44,6 @@ import { SpeakerIcon } from "../speech/SpeakButton.tsx";
 import { autoSpeak } from "../speech/autoSpeak.ts";
 import type { Vocab } from "../data/types.ts";
 
-// Legacy stories bake tokens; new stories ship raw strings. Either
-// way we need a flat string per paragraph for the segmenter.
-function rawTitle(story: Story): string {
-  if (story.title_raw) return story.title_raw;
-  if (story.title_tokens)
-    return story.title_tokens.map((t) => t.text).join("");
-  return story.title_zh;
-}
-
-function rawParagraphs(story: Story): string[] {
-  if (story.paragraphs_raw) return story.paragraphs_raw;
-  if (story.paragraphs)
-    return story.paragraphs.map((p) => p.tokens.map((t) => t.text).join(""));
-  return [];
-}
-
 export function StoryReader() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -69,6 +55,7 @@ export function StoryReader() {
   const { story, status } = useStory(id);
   const [pressedToken, setPressedToken] = useState<CaptionToken | null>(null);
   const isRead = id ? has(id) : false;
+  const inLesson = useLessonStory()?.storyId === id;
   const started = useStarted(id);
   useLeaveGuard(
     started && !isRead ? "You haven't marked this story as read, and will lose your spot on the page." : null,
@@ -122,7 +109,7 @@ export function StoryReader() {
     [story, dict],
   );
   const parts = useMemo(() => toParts(story ? rawParagraphs(story) : []), [story]);
-  const { part, goTo } = useStoryPart(id ?? "", parts.length);
+  const { part, save: savePart, goTo } = useStoryPart(id ?? "", parts.length);
   const paragraphs = parts[part];
   const paragraphTokens: DisplayToken[][] = useMemo(
     () => paragraphs.map((p) => segment(p, dict).map(resolve)),
@@ -152,13 +139,29 @@ export function StoryReader() {
   if (status === "failed")
     return <LoadFailed message="Couldn't load this story." />;
   const score = id ? scoreOf(id) : null;
-  if (!story) {
+  if (!id || !story) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center text-sm text-text-dim">
         Loading story…
       </div>
     );
   }
+
+  const lastPart = part === parts.length - 1;
+  const finishStory = () => {
+    // Check before markRead writes the row: an existing one means
+    // this story's words were already counted, here or elsewhere.
+    const readBefore = !!progress[`story:${id}`];
+    finishLookups();
+    markRead(id);
+    if (!readBefore) void countStoryWords(story, vocabByHeadword);
+    navigate(`/stories/${id}/summary`, { state: LEAVE });
+  };
+  // A lesson asks for one part only: the next one waits for another day.
+  const finishPart = () => {
+    savePart(part + 1);
+    navigate(`/stories/${id}/summary?part=${part + 1}`, { state: LEAVE });
+  };
 
   return (
     <div className="space-y-4">
@@ -235,23 +238,13 @@ export function StoryReader() {
 
       <PartNav part={part} count={parts.length} goTo={turnTo} />
 
-      {isRead || part === parts.length - 1 ? (
+      {inLesson ? (
+        <DoneButton onClick={lastPart ? finishStory : finishPart} />
+      ) : isRead || lastPart ? (
         <ReadToggleButton
           read={isRead}
-          onMarkRead={() => {
-            if (!id || !story) return;
-            // Check before markRead writes the row: an existing one means
-            // this story's words were already counted, here or elsewhere.
-            const readBefore = !!progress[`story:${id}`];
-            finishLookups();
-            markRead(id);
-            if (!readBefore) void countStoryWords(story, vocabByHeadword);
-            navigate(`/stories/${id}/summary`, { state: LEAVE });
-          }}
-          onMarkUnread={() => {
-            if (!id) return;
-            markUnread(id);
-          }}
+          onMarkRead={finishStory}
+          onMarkUnread={() => markUnread(id)}
         />
       ) : null}
 

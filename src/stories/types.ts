@@ -18,7 +18,7 @@ export type StoryIndexEntry = {
   // split into 7, 8, 9). Stories at that tier are tagged with 7.
   hsk_level: 1 | 2 | 3 | 4 | 5 | 6 | 7;
   section: string;
-  source: "graded-readers" | "wikisource";
+  source: "graded-readers" | "wikisource" | "original";
   source_ref: string;
   word_count: number;
   out_of_level_pct: number;

@@ -11,6 +11,7 @@
 //   Boosting during the duck was rejected too (duck length is OS-controlled).
 
 import { speak, type SpeakOpts } from "../speech/speak.ts";
+import { hasRecording } from "./recording.ts";
 import type { Sentence } from "./types.ts";
 
 const DEDUPE_MS = 600;
@@ -86,6 +87,13 @@ export function playSentence(
     endCurrent = null;
     speak(s.zh, opts);
   };
+
+  // Speak inside the tap: trying a missing recording first would lose it on iOS.
+  if (!hasRecording(s.id)) {
+    a.pause();
+    fallback();
+    return;
+  }
 
   a.onplaying = () => {
     if (my === token) opts?.onStart?.();

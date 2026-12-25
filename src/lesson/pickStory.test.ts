@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Vocab } from "../data/types.ts";
-import { pickStory, readableStories, type StoryMeta } from "./pickStory.ts";
+import { partsIn, pickStory, readableStories, type StoryMeta } from "./pickStory.ts";
 
 const W = (id: string, hsk_level: Vocab["hsk_level"] = 2, section = "food"): Vocab => ({
   id,
@@ -31,6 +31,15 @@ describe("pickStory", () => {
     });
     expect(got?.story.id).toBe("three");
     expect(got?.wordIds).toEqual(["a", "c", "e"]);
+  });
+
+  it("counts a word of a long story only if it is in most parts", () => {
+    const long = St("long", { word_count: 13000 });
+    expect(partsIn(long)).toBe(10);
+    expect(partsIn(St("short", { word_count: 2000 }))).toBe(1);
+    const counts = { long: { a: 12, b: 9, c: 1, d: 1 }, short: { a: 1, b: 1 } };
+    expect(pick([long], counts)?.wordIds).toEqual(["a"]);
+    expect(pick([long, St("short")], counts)?.story.id).toBe("short");
   });
 
   it("breaks ties by level, then uses, then length", () => {

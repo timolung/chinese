@@ -7,6 +7,7 @@ import type { Vocab } from "../data/types.ts";
 import { PARTS } from "./engine.ts";
 import {
   MIN_READABLE,
+  partsIn,
   pickStory,
   readableStories,
   type StoryMeta,
@@ -132,6 +133,7 @@ export function StoryStep({
             : covered.length === words.length
               ? "It uses every word from this lesson."
               : `It uses ${covered.length} of your ${words.length} words.`}
+          {partsIn(story) > 1 ? " It's a long one, so one part is enough." : ""}
         </p>
       </div>
       <div className="space-y-3 rounded-lg border border-border bg-surface p-5">
