@@ -64,7 +64,9 @@ money. The other scripts don't use it.
   browser's own voice: from [Tatoeba](https://tatoeba.org) (CC BY 2.0 FR;
   each one's page is `tatoeba.org/sentences/show/<id>`, its id without the
   `tat-`; the English of about 900 was written with Claude), and from
-  [Wiktionary](https://en.wiktionary.org) (CC BY-SA 4.0; `wik-` ids).
+  [Wiktionary](https://en.wiktionary.org) (CC BY-SA 4.0; `wik-` ids). About 2,400 more (`ada-` ids) were written
+  with Claude around how a word is used in Wiktionary's examples, the
+  stories or CC-CEDICT, and are shared under CC BY-SA 4.0.
 - Dictionary: [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict).
 - Grammar points for HSK 3 and up: the official list, from
   [ivankra/hsk30](https://github.com/ivankra/hsk30) (MIT code). The English

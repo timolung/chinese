@@ -95,6 +95,7 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/sentence-corpus.json` | `import-sentence-corpus.mjs` | 9,931 tokenized sentences, 2.8 MB | `src/sentences`, sentence practice, lessons |
 | `data/sentences-tatoeba.json` | `import-tatoeba.mjs` | 9,216 more in the same form, for HSK 3–9 words that had too few; no recordings, no grammar tags, 2.1 MB | loaded with the corpus by `src/sentences/corpusStore.ts` |
 | `data/sentences-wiktionary.json` | `import-wiktionary.mjs` | 412 more, for HSK 5–9 words still short; no recordings | as above |
+| `data/sentences-adapted.json` | `import-adapted-sentences.mjs` | 2,429 more, a second sentence for HSK 5–9 words that had one, written around a real use of the word (`for`); no recordings, 600 KB | as above |
 | `data/grammar-points.json` | `import-sentence-corpus.mjs` | 70 grammar points for HSK 1–2 with sentence counts | grammar browser |
 | `data/grammar-notes.json` | `import-grammar-notes.mjs` | 421 grammar points for HSK 3–9, each with a note and the ids of up to 40 sentences, 170 KB | grammar browser (lazy) |
 | `data/sentence-literal.json` | `build-sentence-literal.mjs` | `{ [sentenceId]: gloss per tok }`, 1.6 MB | sentence practice, lessons (lazy) |
