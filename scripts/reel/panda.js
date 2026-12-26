@@ -1,7 +1,8 @@
-// The app's own panda (public/panda.svg), with feelings.
+// The app's own panda (src/panda), with feelings.
 
 const INK = "#1a1613";
 const WHITE = "#fbf7ef";
+const PINK = "#f0a49a";
 
 const eyesOf = {
   open: (x, y) => [20, 44].map((cx, i) => `<circle cx="${cx + (i ? -2 : 2) + x * 2.6}" cy="${31 + y * 2.8}" r="2.7" fill="${WHITE}"/>`).join(""),
@@ -16,22 +17,39 @@ const mouthOf = {
   grin: `<path d="M25.5 45.5 Q32 47 38.5 45.5 Q37 53 32 53 Q27 53 25.5 45.5Z" fill="${INK}"/><path d="M29 50.6 Q32 48.8 35 50.6 Q33.5 52.4 32 52.4 Q30.5 52.4 29 50.6Z" fill="#e8705f"/>`,
 };
 
-const glasses = `<path d="M9 26 H55 V29 Q53 38.5 44 38.5 Q35.5 38.5 34 30 H30 Q28.5 38.5 20 38.5 Q11 38.5 9 29Z" fill="#0b0a09"/><path d="M14 29 L20 29 L15.5 35Z M38.5 29 L44.5 29 L40 35Z" fill="#fff5"/>`;
-// On their own, in a picture of the same size as the panda's.
-export const shades = `<svg viewBox="4 2 56 56" width="100%" height="100%" style="overflow:visible">${glasses}</svg>`;
+// The left ear and the left lens as the same four curves, so that one can turn
+// into the other; the right one is its mirror image. As in src/panda/shape.ts.
+const EAR = [17, 7, 21.7, 7, 25.5, 11, 25.5, 16, 25.5, 21, 21.7, 25, 17, 25, 12.3, 25, 8.5, 21, 8.5, 16, 8.5, 11, 12.3, 7, 17, 7];
+const LENS = [20, 26, 28, 26, 31, 26, 31, 29, 30, 35.5, 26, 38.5, 20, 38.5, 14, 38.5, 10, 35.5, 9, 29, 9, 26, 12, 26, 20, 26];
+const shade = (drop, mirror) => {
+  const n = EAR.map((ear, i) => {
+    const v = ear + (LENS[i] - ear) * drop;
+    return i % 2 === 0 && mirror ? 64 - v : v;
+  });
+  return `<path d="M${n[0]} ${n[1]}C${n.slice(2).join(" ")}Z"/>`;
+};
+const innerEar = (cx) => `<ellipse cx="${cx}" cy="16" rx="8.5" ry="9"/><ellipse cx="${cx + (cx < 32 ? 0.6 : -0.6)}" cy="15.6" rx="4.6" ry="5" fill="${PINK}" stroke="none"/>`;
 
 // The ears are outlined, or they would vanish on a dark background. In the `dark`
-// only the eyes show, and the rest just barely.
-export function panda({ eyes = "open", mouth = "smile", look = [0, 0], shades = null, dark = false } = {}) {
+// only the eyes show, and the rest just barely. `nod`: 1 = its head tipped down,
+// below 0 = thrown back. `drop`: 0 = the shades are its ears, 1 = they are on its
+// eyes, and what was under them shows.
+export function panda({ eyes = "open", mouth = "smile", look = [0, 0], nod = 0, drop = 0, dark = false } = {}) {
   const fur = dark ? "#5e4d47" : WHITE;
   return `<svg viewBox="4 2 56 56" width="100%" height="100%" style="overflow:visible">
-    <g fill="${INK}" stroke="${fur}" stroke-width="1.8"><ellipse cx="17" cy="16" rx="8.5" ry="9"/><ellipse cx="47" cy="16" rx="8.5" ry="9"/></g>
-    <ellipse cx="32" cy="34" rx="23" ry="21.5" fill="${fur}"/>
+    ${drop > 0 ? `<g transform="translate(0 ${3 * nod})" fill="${INK}" stroke="${fur}" stroke-width="1.8">${innerEar(17)}${innerEar(47)}</g>` : ""}
+    <ellipse cx="32" cy="${34 + 1.5 * nod}" rx="23" ry="${21.5 - 0.8 * nod}" fill="${fur}"/>
+    <g transform="translate(0 ${5 * nod})">
     <ellipse cx="20" cy="32" rx="7" ry="8" fill="${INK}" transform="rotate(-20 20 32)"/>
     <ellipse cx="44" cy="32" rx="7" ry="8" fill="${INK}" transform="rotate(20 44 32)"/>
     ${eyesOf[eyes](...look)}
     <ellipse cx="32" cy="42" rx="3.2" ry="2.3" fill="${INK}"/>${mouthOf[mouth]}
-    ${shades === null ? "" : `<g transform="translate(0 ${-60 * (1 - shades)})">${glasses}</g>`}
+    </g>
+    <g transform="translate(0 ${(6 - drop) * nod})">
+      <g fill="${INK}" stroke="${fur}" stroke-width="${1.8 * Math.min(1, 2 - 2 * drop)}">${shade(drop)}${shade(drop, true)}</g>
+      ${drop > 0.9 ? `<rect x="29.6" y="26" width="4.8" height="3.6" fill="${INK}"/>` : ""}
+      ${drop > 0.8 ? `<path d="M14 29 L20 29 L15.5 35Z M38.5 29 L44.5 29 L40 35Z" fill="#fff5"/>` : ""}
+    </g>
   </svg>`;
 }
 

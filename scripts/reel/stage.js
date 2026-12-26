@@ -3,7 +3,7 @@
 // order.
 
 import { AT, BEAT, COMPARE, CONGRATS, COUNT, JOKE, LENGTH, MONTH, SWEEP } from "./timeline.mjs";
-import { flame, flameTip, panda, paw, shades } from "./panda.js";
+import { flame, flameTip, panda, paw } from "./panda.js";
 
 const clips = await (await fetch("/clips/clips.json")).json();
 const { total, stories, wall } = await (await fetch("/clips/words.json")).json();
@@ -23,6 +23,8 @@ const bump = (f) => (f <= 0 ? 0 : (f / 2) * Math.exp(1 - f / 2));
 // Squashed by a hit, then springing back a few times.
 const spring = (f, size) => (f < 0 ? 0 : size * Math.exp(-f / 4) * Math.cos(f * 0.9));
 const shake = (f, size) => (f < 0 || f > 14 ? 0 : Math.sin(f * 2.6) * size * (1 - f / 14));
+// The panda tips its head and its ears slide onto its eyes, where they land at 0.
+const earsDown = (f) => ({ nod: f < 0 ? inOut(over(f, -9, -2)) : spring(f, 1), drop: over(f, -5, 0) ** 2 });
 
 // Random, but the same for the same number.
 const chance = (i) => Math.abs(Math.sin(i * 127.1 + 3.7) * 43758.5) % 1;
@@ -373,8 +375,6 @@ scene(AT.game, AT.timed, NIGHT, (root) => {
   const depth = Array.from({ length: 9 }, (_, i) => `0 ${2 * i + 2}px 0 #7a1408`).join(",");
   const line = make(`<div class="big abs" style="left:0;top:452px;width:1080px;text-align:center;white-space:pre;font-size:268px;color:var(--sun);text-shadow:${depth}">${[..."a game!"].map((c) => `<span style="display:inline-block">${c}</span>`).join("")}</div>`, type);
   const letters = [...line.children];
-  // In front of the words, as they fall past them.
-  const pair = make(`<div class="abs" style="width:900px;height:900px;${PANDA}">${shades}</div>`, type);
   const gleam = make(`<div class="abs" style="left:640px;top:1190px;width:230px;height:230px"><svg viewBox="-10 -10 20 20" width="100%"><path d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10Z" fill="#fff"/></svg></div>`, type);
 
   return (f) => {
@@ -419,12 +419,13 @@ scene(AT.game, AT.timed, NIGHT, (root) => {
     move(line, 0, 0, pop(on + 1, 13));
     letters.forEach((l, i) => (l.style.transform = `translateY(${-26 * pulse(on - i * 1.2) * over(on, 12, 18)}px) rotate(${(i % 2 ? 1 : -1) * 3}deg)`));
 
-    // ---- the panda: up for joy, and down with the shades on
-    const jump = Math.sin(Math.PI * over(on, 1, 13)) * 120;
-    const squash = spring(on - 13, 0.03) + spring(worn, 0.07);
-    const drop = over(worn, -8, 0) ** 2;
-    [me, pair].forEach((el) => (el.style.transform = `translateY(${-jump - (el === pair ? 1500 * (1 - drop) : 0)}px) scale(${1 + squash}, ${1 - squash})`));
-    me.feel({ eyes: drop < 0.4 ? "shock" : "open", mouth: worn >= 0 ? "grin" : "o" });
+    // ---- the panda: up for joy, and as it lands its head tips down and its
+    // ears slide onto its eyes
+    const jump = Math.sin(Math.PI * over(on, 1, 12)) * 120;
+    const squash = (worn < 0 ? spring(on - 12, 0.03) : spring(worn, 0.07));
+    const ears = earsDown(worn);
+    me.style.transform = `translateY(${-jump}px) scale(${1 + squash}, ${1 - squash})`;
+    me.feel({ ...ears, eyes: ears.drop < 0.4 ? "shock" : "open", mouth: worn >= 0 ? "grin" : "o" });
     set(gleam, { opacity: worn < 1 ? 0 : 1 - over(worn, 9, 14) });
     move(gleam, 0, 0, pop(worn - 1, 8), worn * 9);
   };
@@ -535,7 +536,7 @@ shot(AT.timed, AT.lookalikes, "var(--green)", "timed", {
 shot(AT.lookalikes, AT.board, "var(--yellow)", "lookalikes", { caption: "Spot<br>the twin.", moods: good });
 shot(AT.board, AT.flashcard, "var(--pink)", "board", {
   caption: "Pass your<br>friends.",
-  moods: (t) => (t > 36 ? { shades: 1, mouth: "grin" } : {}),
+  moods: (t) => ({ ...earsDown(t - 40), ...(t >= 40 ? { mouth: "grin" } : {}) }),
   zoom: (t) => [1 + 0.05 * inOut(over(t, 6, 40)), 450, 900],
 });
 shot(AT.flashcard, AT.lesson, "var(--blue)", "flashcard", { caption: "Smart<br>flashcards.", moods: good });

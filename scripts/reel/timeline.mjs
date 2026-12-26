@@ -48,5 +48,5 @@ export const MONTH = { passes: 60, done: 75, crossing: 0.745 };
 
 // Within `game`: in the dark, "So we", "made it" and three dots. The last dot
 // opens into the light, which is everywhere when the beat drops on "a game!".
-// The shades land on the beat after.
+// The ears land on the eyes on the beat after.
 export const JOKE = { lead: [15, 30], dots: [38, 45, 52], opens: 54, line: 60, shades: 75 };
