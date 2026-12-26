@@ -319,7 +319,7 @@ work to a feature folder.
 ```mermaid
 flowchart TB
   R[src/routes] --> F[Feature folders<br/>lesson, sentence-practice, timed,<br/>lookalikes, stories, feed, ...]
-  F --> B[Shared pieces<br/>ui, word-card, sentences, speech,<br/>breakdown-drilldown, similar-words, games]
+  F --> B[Shared pieces<br/>ui, word-card, sentences, speech,<br/>breakdown-drilldown, similar-words, games, feedback]
   B --> D[src/data<br/>useVocab, useProgress, useEnrichment]
   D --> J[(data/*.json)]
   D <-. sync.ts .-> AS[Apps Script Web App]
@@ -411,6 +411,14 @@ don't use it.
   `player.ts` reads them in turn, `charClock.ts` follows each character,
   `usePartsPlayer.ts` carries on into the next part.
 - **Speech** (`speech`): the device's own voice (`speechSynthesis`).
+- **Answer feedback** (`feedback`): a sound for each right or wrong answer,
+  made with Web Audio. Each right one in a row is a step higher, up to the
+  tenth, and every fifth runs further; a miss or a new round starts over. The pick
+  pops or shakes with `.animate-right` and `.animate-wrong` (`index.css`); in
+  games the question box shakes too. Only for answers the app judges itself:
+  never for flashcard ratings or Missed / Close / Got it. A silent phone stays
+  silent until a word has been read aloud. "Sound effects" in Settings turns the
+  sounds off.
 
 ## Google Sheets backend
 

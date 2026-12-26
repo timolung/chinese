@@ -24,7 +24,9 @@ export function QuestionCard({
   const about = (c: string) => lookup(c, c === answer && !meaning ? word.simplified : c);
   return (
     <div className="space-y-5">
-      <div className="space-y-3 rounded-lg border border-border bg-surface p-5 text-center">
+      <div
+        className={`space-y-3 rounded-lg border border-border bg-surface p-5 text-center ${missed ? "animate-wrong" : ""}`}
+      >
         {meaning ? (
           <>
             <p className={`zh text-7xl leading-none ${picked ? "text-accent" : ""}`}>{answer}</p>
@@ -70,9 +72,9 @@ export function QuestionCard({
               (picked === null
                 ? "border-border bg-surface hover:border-accent-border hover:text-accent"
                 : c === answer
-                  ? "border-accent bg-accent-bg text-accent-fg"
+                  ? `border-accent bg-accent-bg text-accent-fg ${missed ? "" : "animate-right"}`
                   : c === picked
-                    ? "border-[var(--warn)] bg-[var(--warn)]/15 text-[var(--warn)]"
+                    ? "animate-wrong border-[var(--warn)] bg-[var(--warn)]/15 text-[var(--warn)]"
                     : `border-border bg-surface ${missed ? "" : "opacity-40"}`)
             }
           >

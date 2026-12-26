@@ -4,6 +4,7 @@
 
 import { useRef, useState } from "react";
 import { useVocab } from "../data/useVocab.ts";
+import { answerSound } from "../feedback/answerSound.ts";
 import { HintButton, nextHint, shortGloss, type HintLevel } from "./HintButton.tsx";
 import { segmentSentence } from "../sentences/segments.ts";
 import type { ExerciseProps } from "./exerciseProps.ts";
@@ -46,7 +47,9 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
 
   function submit(next: (string | null)[]) {
     const f = next.map((x) => x ?? "");
-    onAnswer(gradeBlanks(answers, f, item.word), f.join("|"));
+    const grade = gradeBlanks(answers, f, item.word);
+    answerSound(grade === "correct"); // every blank
+    onAnswer(grade, f.join("|"));
   }
 
   function pick(c: string) {
@@ -157,8 +160,10 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
                 {
                   idle: "border-border bg-surface hover:border-accent-border",
                   used: "border-border bg-surface text-transparent",
-                  right: "border-[var(--accent)]/60 bg-[var(--accent)]/15 text-[var(--accent)]",
-                  wrong: "border-[var(--warn)]/60 bg-[var(--warn)]/15 text-[var(--warn)]",
+                  right:
+                    "border-[var(--accent)]/60 bg-[var(--accent)]/15 text-[var(--accent)]" +
+                    (result?.grade === "correct" ? " animate-right" : ""),
+                  wrong: "animate-wrong border-[var(--warn)]/60 bg-[var(--warn)]/15 text-[var(--warn)]",
                   dim: "border-border bg-surface opacity-50",
                 }[state]
               }

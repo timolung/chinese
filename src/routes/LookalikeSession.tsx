@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { recordActivity } from "../data/activity.ts";
+import { newStreak } from "../feedback/answerSound.ts";
 import { getAnswerIn } from "../games/answerIn.tsx";
 import { LivesLeft } from "../games/LivesLeft.tsx";
 import { recordAnswer, totalMs } from "../games/scores.ts";
@@ -35,6 +36,8 @@ function Session({ deck }: { deck: Deck }) {
   const picked = last?.picked ?? null;
   const missed = last !== null && last.picked !== last.question.answer;
 
+  useEffect(newStreak, []);
+
   // Its pinyin is part of the question, unless the answers are in English.
   const aloud = question && !deck.meaning && !isOver(round) ? question.word.simplified : null;
   useEffect(() => {
@@ -57,7 +60,10 @@ function Session({ deck }: { deck: Deck }) {
       <Recap
         round={round}
         deck={deck}
-        onAgain={() => setRound(startRound(deck))}
+        onAgain={() => {
+          newStreak();
+          setRound(startRound(deck));
+        }}
         onDone={() => navigate("/review/games")}
       />
     );

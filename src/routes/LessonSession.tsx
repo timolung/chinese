@@ -4,7 +4,7 @@
 // exercises). Each result is saved as soon as it is graded, so closing the
 // app never loses one; the graded exercise stays up until Next.
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { recordActivity } from "../data/activity.ts";
 import {
@@ -12,6 +12,7 @@ import {
   getProgress,
   updateProgress,
 } from "../data/useProgress.ts";
+import { newStreak } from "../feedback/answerSound.ts";
 import {
   exercisesDone,
   grade,
@@ -59,6 +60,8 @@ export function LessonSession() {
   // Picked once per turn, so a sync doesn't swap the exercise on screen.
   const picked = useRef<{ key: string; item: Item | null }>(null);
   const pickedCard = useRef<{ key: string; card: Vocab | null }>(null);
+
+  useEffect(newStreak, [activeId]);
 
   const going = !finished && activeId ? runs[activeId]?.run : undefined;
   useLeaveGuard(

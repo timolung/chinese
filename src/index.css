@@ -115,6 +115,28 @@ select.text-accent-fg {
   animation: login-shake 0.4s ease-in-out;
 }
 
+/* Answers: a right pick pops, a wrong one shakes. The pop is as long as
+   look-alikes shows a right answer; the shake stays inside the gap between
+   choices. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes answer-right {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 var(--accent); }
+    45% { transform: scale(1.03); }
+    100% { transform: scale(1); box-shadow: 0 0 0 10px transparent; }
+  }
+  @keyframes answer-wrong {
+    0%, 100% { transform: translateX(0); }
+    15%, 55% { transform: translateX(-4px); }
+    35%, 75% { transform: translateX(4px); }
+  }
+  .animate-right {
+    animation: answer-right 0.25s ease-out;
+  }
+  .animate-wrong {
+    animation: answer-wrong 0.35s ease-in-out;
+  }
+}
+
 /* Daily streak banner slide-in (keeps the -50% x centering). */
 @keyframes streak-in {
   from { opacity: 0; transform: translate(-50%, -12px); }

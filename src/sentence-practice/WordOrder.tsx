@@ -3,6 +3,7 @@
 // bottom bar to self-grade, and a grade moves on.
 
 import { useState } from "react";
+import { answerSound } from "../feedback/answerSound.ts";
 import { HintButton, nextHint, shortGloss, type HintLevel } from "./HintButton.tsx";
 import { useDragReorder } from "./useDragReorder.ts";
 import { autoSpeak } from "../speech/autoSpeak.ts";
@@ -60,8 +61,15 @@ export function WordOrder({
 
   function check() {
     const text = placed.map((i) => tiles[i].text);
-    if (isCorrectOrder(text, sentence.tok)) onAnswer("correct");
-    else setMissed(true);
+    if (isCorrectOrder(text, sentence.tok)) {
+      answerSound(true);
+      onAnswer("correct");
+      return;
+    }
+    // Another order may be fine too, so only a tile that doesn't belong is
+    // surely wrong.
+    if (placed.some((i) => tiles[i].decoy)) answerSound(false);
+    setMissed(true);
   }
 
   // Self-grade: record and move on in one tap.
@@ -95,7 +103,7 @@ export function WordOrder({
             ? "border-border"
             : missed
               ? "border-[var(--warn)]"
-              : "border-[var(--accent)]")
+              : "animate-right border-[var(--accent)]")
         }
         {...(done ? {} : container)}
       >
@@ -109,7 +117,7 @@ export function WordOrder({
               " touch-none select-none [-webkit-touch-callout:none]" +
               (dragging === pos ? " scale-110 shadow-md" : "") +
               (done && tiles[i].decoy
-                ? " border-[var(--warn)]/60 text-[var(--warn)] line-through"
+                ? " animate-wrong border-[var(--warn)]/60 text-[var(--warn)] line-through"
                 : " border-accent-border bg-accent-bg")
             }
           >

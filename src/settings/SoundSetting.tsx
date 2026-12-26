@@ -1,8 +1,9 @@
-// Settings section: one auto-play toggle per context.
+// Settings section: sound effects, and one auto-play toggle per context.
 
 import { setSoundOn, useSoundPrefs, type SoundKind } from "./useSoundPref.ts";
 
 const ROWS: Array<[SoundKind, string, string]> = [
+  ["effects", "Sound effects", "A short sound for right and wrong answers in games, lessons and sentence practice."],
   ["sentenceWords", "Sentence words", "Say a word when you tap it in a sentence or place a word-order tile."],
   ["practiceAnswers", "Practice answers", "Play the sentence when a practice answer is shown."],
   ["flashcards", "Flashcards", "Say the word when you flip a card."],

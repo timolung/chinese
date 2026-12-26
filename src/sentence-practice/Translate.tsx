@@ -5,6 +5,7 @@
 // reference after checking.
 
 import { useState } from "react";
+import { answerSound } from "../feedback/answerSound.ts";
 import { segmentSentence } from "../sentences/segments.ts";
 import { SentencePlayButton } from "../sentences/SentencePlayButton.tsx";
 import { getSoundOn } from "../settings/useSoundPref.ts";
@@ -35,7 +36,10 @@ export function Translate({
   function check() {
     setChecked(true);
     // Exact match grades itself: same answer tile, shell shows Next.
-    if (isExactTranslation(text, sentence.zh)) onAnswer("correct", text);
+    if (isExactTranslation(text, sentence.zh)) {
+      answerSound(true);
+      onAnswer("correct", text);
+    }
   }
 
   // Self-grade: record and move on in one tap (like flashcard ratings).
@@ -64,7 +68,12 @@ export function Translate({
         onSkip={onSkip}
       />
       {showCompare ? (
-        <div className="space-y-1 rounded-lg border border-border bg-surface p-3">
+        <div
+          className={
+            "space-y-1 rounded-lg border border-border bg-surface p-3 " +
+            (result?.grade === "correct" ? "animate-right" : "")
+          }
+        >
           <div className="flex items-center justify-between">
             <span className="text-xs uppercase tracking-wide text-text-dim">
               Reference

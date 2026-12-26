@@ -4,6 +4,7 @@
 // bottom bar to self-grade, and a grade moves on.
 
 import { useState } from "react";
+import { answerSound } from "../feedback/answerSound.ts";
 import { stopSentence } from "../sentences/playSentence.ts";
 import { segmentSentence } from "../sentences/segments.ts";
 import { SentencePlayButton } from "../sentences/SentencePlayButton.tsx";
@@ -34,7 +35,10 @@ export function Read({
 
   function check() {
     setChecked(true);
-    if (isExactEnglish(text, sentence.en)) onAnswer("correct", text);
+    if (isExactEnglish(text, sentence.en)) {
+      answerSound(true);
+      onAnswer("correct", text);
+    }
   }
 
   // Self-grade: record and move on in one tap (like flashcard ratings).
@@ -67,7 +71,12 @@ export function Read({
         onSkip={onSkip}
       />
       {done ? (
-        <div className="space-y-1 rounded-lg border border-border bg-surface p-3">
+        <div
+          className={
+            "space-y-1 rounded-lg border border-border bg-surface p-3 " +
+            (result?.grade === "correct" ? "animate-right" : "")
+          }
+        >
           <div className="flex items-center justify-between">
             <span className="text-xs uppercase tracking-wide text-text-dim">Reference</span>
             {srcRef ? (

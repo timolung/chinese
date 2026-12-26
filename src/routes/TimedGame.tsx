@@ -6,6 +6,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { recordActivity } from "../data/activity.ts";
 import { useProgress } from "../data/useProgress.ts";
 import { useVocab } from "../data/useVocab.ts";
+import { newStreak, readyAnswerSound } from "../feedback/answerSound.ts";
 import { getAnswerIn } from "../games/answerIn.tsx";
 import { LivesLeft } from "../games/LivesLeft.tsx";
 import { levelOf, recordAnswer, recordSpeed, totalMs } from "../games/scores.ts";
@@ -31,6 +32,8 @@ export function TimedGame() {
 
   const last = game?.answers[index] ?? null; // answer to the current word
   const over = game !== null && index >= game.answers.length && isOver(game);
+
+  useEffect(newStreak, [game?.startedAt]);
 
   // Show the result for a moment, then drop the next word (or finish).
   useEffect(() => {
@@ -96,7 +99,12 @@ export function TimedGame() {
         <LivesLeft left={livesLeft(game)} />
       </div>
 
-      <div className="relative min-h-32 flex-1 overflow-hidden rounded-lg border border-border bg-surface">
+      <div
+        className={
+          "relative min-h-32 flex-1 overflow-hidden rounded-lg border border-border bg-surface " +
+          (last && !isRight(last) ? "animate-wrong" : "")
+        }
+      >
         <FallingWord
           key={`${game.startedAt}-${index}`}
           ref={fall}
@@ -111,7 +119,10 @@ export function TimedGame() {
         {paused ? (
           <button
             type="button"
-            onClick={() => setPaused(false)}
+            onClick={() => {
+              readyAnswerSound();
+              setPaused(false);
+            }}
             className="absolute inset-0 bg-bg/90 text-sm text-text"
           >
             Paused. Tap to continue
@@ -132,9 +143,9 @@ export function TimedGame() {
               (last === null
                 ? "border-border bg-surface active:border-accent-border"
                 : c === right
-                  ? "border-accent bg-accent-bg text-accent-fg"
+                  ? `border-accent bg-accent-bg text-accent-fg ${c === last.picked ? "animate-right" : ""}`
                   : c === last.picked
-                    ? "border-[var(--warn)] bg-[var(--warn)]/15 text-[var(--warn)]"
+                    ? "animate-wrong border-[var(--warn)] bg-[var(--warn)]/15 text-[var(--warn)]"
                     : "border-border bg-surface opacity-40")
             }
           >

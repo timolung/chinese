@@ -1,7 +1,8 @@
 // Say the word in a game: as it appears (look-alikes only, where its sound is
 // part of the question), and after right or wrong answers. All off to begin
-// with.
+// with. Each answer also gets its sound effect.
 
+import { answerSound } from "../feedback/answerSound.ts";
 import { getSoundOn, setSoundOn, useSoundPrefs } from "../settings/useSoundPref.ts";
 import { speak } from "../speech/speak.ts";
 import { Chip } from "../ui/Chip.tsx";
@@ -10,6 +11,7 @@ import { useAnswerIn } from "./answerIn.tsx";
 // `questionNext`: a question that is said aloud follows, at once if this was
 // right, which would cut the answer off.
 export function speakAnswer(word: string, right: boolean, questionNext = false): void {
+  answerSound(right);
   if (right && questionNext && getSoundOn("gamesQuestion")) allowSpeakQuestion();
   else if (getSoundOn(right ? "gamesRight" : "gamesWrong")) speak(word);
 }

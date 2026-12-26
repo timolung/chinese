@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { flushProgressNow } from "../data/useProgress.ts";
 import { Navigate, useNavigate } from "react-router-dom";
+import { newStreak } from "../feedback/answerSound.ts";
 import { useSentenceSize } from "../review/sizeSetting.ts";
 import { WordPopup, type WordPopupToken } from "../word-card/WordPopup.tsx";
 import { requeueItems } from "../sentence-practice/buildItems.ts";
@@ -32,6 +33,7 @@ export function SentencePracticeSession() {
     session.results.length > 0 && !done ? "This round will end, and its results aren't kept." : null,
     { closing: true },
   );
+  useEffect(newStreak, [session.startedAt]);
   // Push any miss-driven flashcard updates as soon as the round ends.
   useEffect(() => {
     if (done) void flushProgressNow();
