@@ -1,6 +1,8 @@
-// A short sound for a right or wrong answer, made in the browser. Call it only
-// when the app itself judges the answer, not when the user does.
+// A short sound for a right or wrong answer, made in the browser, and the
+// panda's reaction to it. Call it only when the app itself judges the answer,
+// not when the user does.
 
+import { pandaReacts, pandaRests } from "../panda/mood.ts";
 import { getSoundOn } from "../settings/useSoundPref.ts";
 import { playClick, playNote, withAudio } from "./audio.ts";
 import { rightNotes, WRONG_NOTES, type Note } from "./notes.ts";
@@ -17,10 +19,17 @@ function play(notes: Note[], click = false): void {
 
 export function answerSound(right: boolean): void {
   play(right ? rightNotes(inARow) : WRONG_NOTES, right);
+  countAnswer(right);
+}
+
+// All but the sound, for when another one takes its place.
+export function countAnswer(right: boolean): void {
   inARow = right ? inARow + 1 : 0;
+  pandaReacts(right, inARow);
 }
 
 // Call when a game, lesson or practice round is opened or started again.
 export function newStreak(): void {
   inARow = 0;
+  pandaRests();
 }

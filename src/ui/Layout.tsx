@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { ErrorBoundary } from "./ErrorBoundary.tsx";
+import { HeaderPanda } from "../panda/HeaderPanda.tsx";
 import { SyncButton } from "./SyncButton.tsx";
 import { openSettings } from "../settings/settingsOpen.ts";
 import { ProfileAvatar } from "../profile/ProfileAvatar.tsx";
@@ -114,17 +115,17 @@ export function Layout() {
             aria-label="Home"
             className="-m-1 inline-flex items-center justify-center rounded-full p-1 focus:outline-none focus-visible:outline-none"
           >
-            <img
+            <span
               key={pandaNonce}
-              src="./panda.svg"
-              alt=""
               className={
-                "h-6 w-6 " +
+                "h-7 w-7 " +
                 (pandaBoing
                   ? "[animation:panda-roll_0.5s_cubic-bezier(0.22,1,0.36,1)]"
                   : "")
               }
-            />
+            >
+              <HeaderPanda />
+            </span>
           </NavLink>
           <NavLink
             to="/"

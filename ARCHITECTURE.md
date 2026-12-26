@@ -324,7 +324,7 @@ work to a feature folder.
 ```mermaid
 flowchart TB
   R[src/routes] --> F[Feature folders<br/>lesson, sentence-practice, timed,<br/>lookalikes, stories, feed, ...]
-  F --> B[Shared pieces<br/>ui, word-card, sentences, speech,<br/>breakdown-drilldown, similar-words, games, feedback, tap]
+  F --> B[Shared pieces<br/>ui, word-card, sentences, speech,<br/>breakdown-drilldown, similar-words, games, feedback, panda, tap]
   B --> D[src/data<br/>useVocab, useProgress, useEnrichment]
   D --> J[(data/*.json)]
   D <-. sync.ts .-> AS[Apps Script Web App]
@@ -437,6 +437,12 @@ don't use it.
   never for flashcard ratings or Missed / Close / Got it. A silent phone stays
   silent until a word has been read aloud. "Sound effects" turns the sounds
   off, in Settings, during practice and on the Games page.
+- **Panda** (`panda`): the one in the header reacts to the same answers as the
+  sounds: a nod and a smile, or a startled face. The fifth right one in a row
+  drops its ears onto its eyes as sunglasses, which stay on until a miss.
+  `answerSound` tells it (`countAnswer` when another sound plays instead).
+  `moves.ts` gives the pose at a time in ms, `mood.ts` holds what it is doing.
+  `PandaCheer` is a large one for a perfect lesson or a game that was won.
 - **Tap feedback** (`tap`): `press.ts` listens to every tap in the app, so a new
   button needs nothing: it shrinks a few pixels and springs back, to the end
   however short the tap. Two attributes say more:

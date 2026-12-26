@@ -1,6 +1,7 @@
 // End of a lesson: how each word went, most missed first.
 
 import type { Vocab } from "../data/types.ts";
+import { PandaCheer } from "../panda/PandaCheer.tsx";
 import { Rings } from "../tap/Rings.tsx";
 import { AwardBadge } from "./AwardBadge.tsx";
 import type { Run } from "./engine.ts";
@@ -25,11 +26,11 @@ export function LessonRecap({
       <div>
         <div className="flex items-center justify-between gap-3">
           <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
-            Lesson done
+            {results.award === "perfect" ? "Perfect lesson" : "Lesson done"}
           </h1>
           {results.award ? (
             <Rings>
-              <AwardBadge award={results.award} />
+              {results.award === "perfect" ? <PandaCheer /> : <AwardBadge award={results.award} />}
             </Rings>
           ) : null}
         </div>

@@ -2,7 +2,7 @@
 // (useGameMusic.ts), and the word can be said: as it appears (look-alikes only, where its sound is part of the
 // question), and after right or wrong answers. Saying it is off to begin with.
 
-import { answerSound } from "../feedback/answerSound.ts";
+import { answerSound, countAnswer } from "../feedback/answerSound.ts";
 import { wakeAudio } from "../feedback/audio.ts";
 import { getSoundOn, setSoundOn, useSoundPrefs } from "../settings/useSoundPref.ts";
 import { speak } from "../speech/speak.ts";
@@ -15,7 +15,8 @@ import { lowerMusic } from "./music.ts";
 // answer, and GameEnd plays the sound for that instead.
 export function speakAnswer(word: string, right: boolean, questionNext = false, ends = false): void {
   wakeAudio(); // for the music, also with sound effects off
-  if (!ends) {
+  if (ends) countAnswer(right);
+  else {
     answerSound(right);
     if (!right) lowerMusic();
   }
