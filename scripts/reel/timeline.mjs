@@ -4,7 +4,7 @@
 
 export const FPS = 30;
 export const BEAT = 15;
-export const LENGTH = 1530;
+export const LENGTH = 1560;
 
 export const AT = {
   grid: 0,
@@ -14,19 +14,19 @@ export const AT = {
   read: 330, // "Congrats! You just read Chinese."
   wall: 420,
   game: 480,
-  timed: 540,
-  lookalikes: 720,
-  board: 810,
-  flashcard: 870,
-  lesson: 930,
-  breakdown: 990,
-  story: 1050,
-  listen: 1110,
-  feed: 1170,
-  streak: 1230,
-  growth: 1275,
-  yourTurn: 1380,
-  again: 1500, // the first picture slides back in
+  timed: 570,
+  lookalikes: 750,
+  board: 840,
+  flashcard: 900,
+  lesson: 960,
+  breakdown: 1020,
+  story: 1080,
+  listen: 1140,
+  feed: 1200,
+  streak: 1260,
+  growth: 1305,
+  yourTurn: 1410,
+  again: 1530, // the first picture slides back in
 };
 
 // Within `pair`: what is pointed out, and when.
@@ -35,13 +35,18 @@ export const COMPARE = { long: 15, mo: 30, short: 60, lines: 66, gap: 80, wei: 9
 // Within `read`: how long after "Congrats!" the rest comes.
 export const CONGRATS = 30;
 
-// Within `wall`: the number climbs, the sound with it, and then it is on fire.
+// Within `wall`: the number climbs, a rising tone and small embers with it. Both
+// top out together, with a crash, and from then on there is only fire.
 export const COUNT = { done: 30, climb: (p) => 1 - (1 - p) ** 1.5 };
+
+// Flames sweep up over the cut to `game`, in frames before and after it.
+export const SWEEP = { before: 12, after: 13 };
 
 // Within `growth`: "learned" passes "new words", which happens `crossing` of the
 // way along the chart, and the lines are done.
 export const MONTH = { passes: 60, done: 75, crossing: 0.745 };
 
-// Within `game`: the music builds from `wall` until "a game.", where the beat
-// drops. The shades land on the beat after.
-export const JOKE = { lands: 6, line: 30, shades: 45 };
+// Within `game`: in the dark, "So we", "made it" and three dots. The last dot
+// opens into the light, which is everywhere when the beat drops on "a game!".
+// The shades land on the beat after.
+export const JOKE = { lead: [15, 30], dots: [38, 45, 52], opens: 54, line: 60, shades: 75 };

@@ -2,7 +2,7 @@
 // 120 beats a minute in a pentatonic scale, on a plucked string.
 
 import { writeFileSync } from "node:fs";
-import { AT, COMPARE, CONGRATS, COUNT, FPS, JOKE, LENGTH, MONTH } from "./timeline.mjs";
+import { AT, COMPARE, CONGRATS, COUNT, FPS, JOKE, LENGTH, MONTH, SWEEP } from "./timeline.mjs";
 
 const RATE = 44100;
 const TAU = Math.PI * 2;
@@ -122,6 +122,24 @@ export function makeSound(path, clips) {
     }, { gain });
   };
 
+  const crash = (t, gain = 0.4, len = 1.4) => {
+    const h = hiss(0.45);
+    put(t, len, (s) => h() * (Math.exp(-s * 4.2) + 0.6 * Math.exp(-s * 40)) * Math.min(1, (len - s) * 8), { gain });
+  };
+  // An old games console.
+  const chip = (t, step, len, gain = 0.1) => {
+    const f = note(step);
+    put(t, len, (s) => (((f * s) % 1) < 0.5 ? 1 : -1) * Math.exp(-s * 5) * Math.min(1, s * 600) * Math.min(1, (len - s) * 60), { gain });
+  };
+  // Runs at a rate that goes up from `slow` to `fast` a second: a roll.
+  const roll = (from, to, slow, fast, hit) => {
+    for (let t = from; t < to; ) {
+      const p = (t - from) / (to - from);
+      hit(t, p);
+      t += 1 / (slow + (fast - slow) * p);
+    }
+  };
+
   // ---- the puzzle: a clock, and air building up
   const clock = (AT.miss - AT.grid) / 15;
   for (let i = 0; i < clock; i++) {
@@ -143,19 +161,25 @@ export function makeSound(path, clips) {
   const ROOTS = [0, 0, 3, 4, 0, 0, 2, 3]; // two beats each
   const from = AT.pair;
   const beats = (AT.yourTurn - from) / 15;
-  const building = (f) => f >= AT.wall && f < AT.game + JOKE.line;
-  // How loud the band plays: it rests twice, and thins out under the build-up.
+  const top = AT.wall + COUNT.done; // 10,943
+  const dropped = AT.game + JOKE.line;
+  // How loud the band plays: it thins out under the count, leaves the fire and
+  // the dark alone, and rests twice more.
   const level = (f) => {
-    if (building(f)) return Math.max(0, 0.85 - (0.75 * (f - AT.wall)) / (AT.game - AT.wall));
+    if (f >= top && f < dropped) return 0;
+    if (f >= AT.wall && f < top) return 0.7 - (0.4 * (f - AT.wall)) / COUNT.done;
     const rests = (f >= AT.read + CONGRATS - 15 && f < AT.read + CONGRATS) || (f >= AT.timed + 90 && f < AT.timed + 98);
     return rests ? 0 : 1;
   };
+  // Eight beats are a phrase. The one after the drop waits for it.
+  const PHRASE = 8 * 15;
+  const wait = (dropped - from) % PHRASE;
   for (let b = 0; b < beats; b++) {
     const f = from + b * 15;
     const loud = level(f);
     if (!loud) continue;
-    const root = ROOTS[Math.floor(b / 2) % 8];
-    if (!building(f)) kick(at(f)); // the build-up has its own
+    const root = ROOTS[Math.floor((f - from - (f < dropped ? 0 : wait)) / 30) % 8];
+    kick(at(f));
     if (b % 2 && f >= AT.read) clap(at(f), 0.6 * loud); // held back while there is something to read
     hat(beat(f, 0.5), 0.34 * loud);
     if (f >= AT.timed) [0.25, 0.75].forEach((x) => hat(beat(f, x), 0.18, -0.3));
@@ -167,7 +191,8 @@ export function makeSound(path, clips) {
   const TUNE = [[0, 10], [0.5, 12], [1, 13], [1.75, 12], [2, 10], [2.75, 9], [3, 10], [4, 12], [4.5, 13], [5, 15], [5.75, 13], [6, 12], [6.5, 10], [7, 9]];
   for (let bar = 0; bar < beats / 8; bar++)
     for (const [b, step] of TUNE) {
-      const f = from + (bar * 8 + b) * 15;
+      const start = from + bar * PHRASE;
+      const f = start + b * 15 + (start + wait < dropped ? 0 : wait);
       // The timed game plays its own.
       if (f >= AT.yourTurn || !level(f) || (f >= AT.timed && f < AT.lookalikes)) continue;
       pluck(at(f), step, { gain: 0.3 * level(f), bend: b % 2 ? 0 : 2, pan: b % 2 ? 0.25 : -0.25 });
@@ -189,39 +214,100 @@ export function makeSound(path, clips) {
   boom(at(AT.read + CONGRATS), 0.6);
   [10, 12, 14, 15].forEach((s, i) => bell(at(AT.read + CONGRATS) + i * 0.045, s, 0.16));
 
-  // ---- the wall builds up to "a game.", and the beat drops on it
-  const drop = at(AT.game + JOKE.line);
-  const build = drop - at(AT.wall);
-  // A chord held from the win to the drop, and air that starts a beat early,
-  // so nothing stops at the cut.
-  pad(at(AT.read + CONGRATS), drop - at(AT.read + CONGRATS), [0, 5, 7, 10], 0.055);
-  whoosh(at(AT.wall) - 0.5, build + 0.5, { rise: true, gain: 1 });
-  bell(at(AT.wall), 10, 0.2);
-  // The zip: up with the number, then on up while it burns.
+  // ---- the number: everything goes up with it, and stops with it
+  const peak = at(top);
   const counted = at(COUNT.done);
-  const rise = (s) => (s < counted ? COUNT.climb(s / counted) : 1 + 2 * ((s - counted) / (build - counted)) ** 1.4);
-  let siren = 0;
-  put(at(AT.wall), build, (s) => {
-    siren += (TAU * note(5) * 2 ** rise(s)) / RATE;
-    return Math.tanh(1.4 * Math.sin(siren) + 0.5 * Math.sin(siren * 2)) * (0.4 + 0.6 * (s / build)) * Math.min(1, s * 8) * Math.min(1, (build - s) * 60);
-  }, { gain: 0.12 });
-  for (let f = 0; f < COUNT.done; f += 2) tock(at(AT.wall + f), 700 + 1100 * COUNT.climb(f / COUNT.done), 0.2);
-  for (let i = 0; i < 24; i++) tock(at(AT.wall) + counted + (build - counted) * (1 - (1 - i / 24) ** 1.7), 1800 + i * 40, 0.12);
-  // It catches fire: a gust, then crackling until the panda lands.
-  bell(at(AT.wall + COUNT.done), 15, 0.24);
-  whoosh(at(AT.wall + COUNT.done) - 0.06, 0.8, { gain: 0.5 });
-  for (let i = 0; i < 34; i++) {
+  // A chord and air that start before the cut, so nothing stops at it.
+  pad(at(AT.read + CONGRATS), peak - at(AT.read + CONGRATS), [0, 5, 7, 10], 0.055);
+  whoosh(at(AT.wall) - 0.5, counted + 0.5, { rise: true, gain: 1 });
+  bell(at(AT.wall), 10, 0.2);
+  // The zip: two octaves, as fast as the number.
+  let zip = 0;
+  put(at(AT.wall), counted, (s) => {
+    zip += (TAU * note(5) * 2 ** (2 * COUNT.climb(s / counted))) / RATE;
+    return Math.tanh(1.4 * Math.sin(zip) + 0.5 * Math.sin(zip * 2)) * (0.4 + 0.6 * (s / counted)) * Math.min(1, s * 8) * Math.min(1, (counted - s) * 80);
+  }, { gain: 0.13 });
+  for (let f = 0; f < COUNT.done; f += 2) tock(at(AT.wall + f), 700 + 1400 * COUNT.climb(f / COUNT.done), 0.2);
+  roll(at(AT.wall + 15), peak - 0.02, 8, 24, (t, p) => clap(t, 0.06 + 0.24 * p));
+  // The embers crackle under the count, more and louder as they grow.
+  const crackle = (t, len, gain) => {
     const h = hiss(0.6);
-    put(at(AT.wall + COUNT.done) + (Math.abs(noise()) * (AT.game - AT.wall - COUNT.done)) / FPS, 0.03, (s) => h() * Math.exp(-s * 160), { gain: 0.2 + 0.25 * Math.abs(noise()), pan: noise() * 0.7 });
+    put(t, len, (s) => h() * Math.exp((-s * 4.5) / len), { gain, pan: noise() * 0.6 });
+  };
+  for (let i = 0; i < 16; i++) {
+    const p = Math.sqrt((i + Math.abs(noise())) / 16);
+    crackle(at(AT.wall) + counted * p, 0.02, 0.06 + 0.2 * p);
   }
-  for (let b = 0; b < build * 2; b++) kick(beat(AT.wall, b), 0.55);
-  for (let i = 0; i < 12; i++) clap(drop - 1 + i / 12, 0.08 + 0.035 * i);
-  kick(at(AT.game + JOKE.lands), 0.5);
-  boom(drop, 0.9);
-  [0, 5, 7, 8, 10].forEach((s) => pluck(drop, s, { gain: 0.2, len: 1.4, bend: 3 }));
-  bell(drop, 15, 0.2);
-  tock(at(AT.game + JOKE.shades), 2100, 0.35); // the shades land
-  bell(at(AT.game + JOKE.shades), 20, 0.14);
+
+  // ---- 10,943: the hit that ends it, and a jackpot
+  kick(peak, 0.8);
+  boom(peak, 0.9);
+  crash(peak, 0.5);
+  [0, 5, 10, 12].forEach((s) => pluck(peak, s, { gain: 0.24, len: 1.2, bend: 3 }));
+  [10, 12, 14, 15, 17, 19, 20].forEach((s, i) => bell(peak + i * 0.045, s, 0.15, 0.9));
+
+  // ---- only the fire: it roars up, sweeps over the cut and dies down slowly
+  const cut = at(AT.game);
+  const drop = at(dropped);
+  const swept = at(AT.game - SWEEP.before + 4); // loudest
+  const embersOut = at(AT.game + JOKE.lead[1]);
+  let low = 0;
+  let mid = 0;
+  put(peak, embersOut - peak, (s) => {
+    const p = s / (swept - peak);
+    const fade = p < 1 ? 0 : (s - (swept - peak)) / (embersOut - swept);
+    // It gets duller as it gets quieter, like something moving away.
+    low += 0.05 * (1 - 0.7 * fade) * (noise() - low);
+    mid += 0.3 * (low - mid);
+    return mid * 5 * (0.75 + 0.25 * Math.sin(s * 47)) * (p < 1 ? 0.25 + 0.75 * p ** 1.5 : (1 - fade) ** 1.7) * Math.min(1, s * 6);
+  }, { gain: 0.8 });
+  for (let i = 0; i < 40; i++) crackle(peak + Math.abs(noise()) * (swept - peak), 0.03, 0.15 + 0.25 * Math.abs(noise()));
+  // Fewer and softer, on into the dark.
+  for (let i = 0; i < 26; i++) {
+    const p = (i / 26) ** 1.6;
+    crackle(swept + p * (at(AT.game + JOKE.opens) - swept), 0.025, 0.24 * (1 - p) + 0.03);
+  }
+  // One for each colour that goes by, from side to side, each softer and longer.
+  [0, 3.5, 7, 10.5].forEach((f, i) => whoosh(at(AT.game - SWEEP.before + f), 0.36 + 0.12 * i, { gain: 0.85 - 0.19 * i, pan: i % 2 ? 0.5 : -0.5 }));
+
+  // ---- in the dark: two hits, three ticks and a roll
+  // Two notes too close together, trembling faster and faster. They come up from
+  // under the fire, and go as the light comes.
+  let shiver = 0;
+  put(swept, drop - swept, (s) => {
+    const len = drop - swept;
+    const p = s / len;
+    shiver += (TAU * (4 + 9 * p)) / RATE;
+    const tone = [73.4, 146.8, 155.6, 220].reduce((sum, f, i) => sum + Math.sin(TAU * f * s) / (i ? 1.6 : 1), 0);
+    return Math.tanh(tone) * (0.75 + 0.25 * Math.sin(shiver)) * (0.3 + 0.7 * p) * Math.min(1, s / 0.9) ** 1.5 * Math.min(1, (len - s) * 5);
+  }, { gain: 0.15 });
+  JOKE.lead.forEach((f, i) => {
+    kick(at(AT.game + f), 0.42 + 0.24 * i);
+    boom(at(AT.game + f), 0.26 + 0.2 * i);
+    pluck(at(AT.game + f), i, { gain: 0.24 + 0.06 * i, len: 0.8, dull: 0.9 });
+  });
+  JOKE.dots.forEach((f, i) => {
+    tock(at(AT.game + f), 900 + 250 * i, 0.34);
+    pluck(at(AT.game + f), 6 + i, { gain: 0.16, len: 0.3 });
+  });
+  roll(embersOut, at(AT.game + JOKE.opens), 8, 22, (t, p) => clap(t, 0.03 + 0.14 * p ** 1.5));
+  // Air that is drawn in from the second hit on, and lets go right on the drop.
+  const swell = hiss(0.35);
+  put(embersOut, drop - embersOut, (s) => swell() * Math.exp((s - (drop - embersOut)) * 4.5) * Math.min(1, (drop - embersOut - s) * 200), { gain: 0.34 });
+  whoosh(embersOut, drop - embersOut, { rise: true, gain: 0.8 });
+
+  // ---- "a game!": the beat drops with the light
+  boom(drop, 1);
+  crash(drop, 0.5);
+  clap(drop, 0.6);
+  [0, 5, 7, 8, 10].forEach((s) => pluck(drop, s, { gain: 0.22, len: 1.4, bend: 3 }));
+  [10, 12, 15, 20].forEach((s, i) => chip(drop + i * 0.07, s, i === 3 ? 0.4 : 0.08, 0.13));
+  // The shades fall, land and glint.
+  const shades = at(AT.game + JOKE.shades);
+  whoosh(shades - 0.2, 0.24, { gain: 0.6 });
+  tock(shades, 2100, 0.45);
+  clap(shades, 0.4);
+  [20, 22, 25].forEach((s, i) => bell(shades + 0.05 + i * 0.05, s, 0.12, 1));
 
   // ---- a note on every tap; right answers climb
   let climb = 5;

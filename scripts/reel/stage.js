@@ -2,8 +2,8 @@
 // and depends on nothing but its number, so frames can be captured in any
 // order.
 
-import { AT, BEAT, COMPARE, CONGRATS, COUNT, JOKE, LENGTH, MONTH } from "./timeline.mjs";
-import { flame, panda, paw } from "./panda.js";
+import { AT, BEAT, COMPARE, CONGRATS, COUNT, JOKE, LENGTH, MONTH, SWEEP } from "./timeline.mjs";
+import { flame, flameTip, panda, paw, shades } from "./panda.js";
 
 const clips = await (await fetch("/clips/clips.json")).json();
 const { total, stories, wall } = await (await fetch("/clips/words.json")).json();
@@ -16,6 +16,12 @@ const inOut = (p) => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);
 // 0 → 1 with a bounce past it.
 const pop = (f, len = 12) => (f <= 0 ? 0 : 1 - Math.exp((-5.5 * f) / len) * Math.cos((f / len) * 7.5));
 const pulse = (f, len = BEAT) => 1 - out(clamp((((f % len) + len) % len) / (len * 0.7)));
+// Comes down hard: from too big to its size in 5 frames.
+const slam = (f) => (f < 0 ? 0 : 1 + 1.4 * (1 - out(clamp(f / 5))));
+// Up in 2 frames and gently back, without a jump anywhere.
+const bump = (f) => (f <= 0 ? 0 : (f / 2) * Math.exp(1 - f / 2));
+// Squashed by a hit, then springing back a few times.
+const spring = (f, size) => (f < 0 ? 0 : size * Math.exp(-f / 4) * Math.cos(f * 0.9));
 const shake = (f, size) => (f < 0 || f > 14 ? 0 : Math.sin(f * 2.6) * size * (1 - f / 14));
 
 // Random, but the same for the same number.
@@ -59,6 +65,15 @@ const confetti = (parent) => {
       set(bit, { visibility: t < 0 ? "hidden" : "" });
       move(bit, x + Math.cos(angle) * speed * slow, y + (Math.sin(angle) * speed - 14) * slow + 0.42 * t * t, 1, i * 40 + t * (9 + (i % 7)) * (i % 2 ? 1 : -1));
     });
+};
+
+// A ring that runs outwards from a hit.
+const shockwave = (parent, colour) => {
+  const el = make(`<div class="abs" style="left:-300px;top:-300px;width:600px;height:600px;border-radius:50%;border:60px solid ${colour}"></div>`, parent);
+  return (t, x, y) => {
+    set(el, { opacity: t < 0 || t > 12 ? 0 : 1 - t / 12 });
+    move(el, x, y, 0.2 + 3.2 * out(clamp(t / 12)));
+  };
 };
 
 // ---- the puzzle
@@ -278,9 +293,12 @@ scene(AT.wall, AT.game, "var(--ink)", (root) => {
     return { size, tall: 1.15 + chance(i + 40) * 0.75, el: make(`<div class="abs" style="left:${60 + i * 80 - size / 2}px;top:${935 + chance(i + 20) * 60 - size * 1.375}px;width:${size}px;height:${size * 1.375}px;transform-origin:50% 100%">${flame}</div>`, hot) };
   });
   const count = make(`<div class="big abs" style="left:0;width:1080px;top:660px;text-align:center;font-size:290px;font-variant-numeric:tabular-nums;paint-order:stroke fill"></div>`, hot);
-  const sparks = Array.from({ length: 46 }, () => make(`<div class="abs" style="left:540px;top:900px;width:14px;height:14px;border-radius:50%"></div>`, root));
+  // The first few come with the first numbers, then more and more of them.
+  const sparks = Array.from({ length: 60 }, (_, i) => ({ born: COUNT.done * Math.sqrt(i / 60), el: make(`<div class="abs" style="left:540px;top:900px;width:14px;height:14px;border-radius:50%"></div>`, root) }));
   const just = make(`<div class="big abs" style="left:0;width:1080px;top:510px;text-align:center;font-size:150px;paint-order:stroke fill">Just</div>`, root);
   const words = make(`<div class="big abs" style="left:0;width:1080px;top:970px;text-align:center;font-size:150px">words to go.</div>`, root);
+  const wave = shockwave(root, "#fff3c4");
+  const flash = make(`<div class="fill" style="background:#fff3c4"></div>`, root);
 
   return (f) => {
     const t = f - AT.wall;
@@ -291,19 +309,31 @@ scene(AT.wall, AT.game, "var(--ink)", (root) => {
     const lit = t - COUNT.done;
     const heat = over(lit, 0, length - COUNT.done);
     const catches = pop(lit, 10); // the moment it goes up in flames
-    const burst = over(t, length - 6, length) ** 2; // towards the viewer, into the next scene
+    const burst = over(t, length - 9, length) ** 2; // towards the viewer, as the flames sweep up
     const shiver = lit > 0 ? 3 + 9 * heat : 0;
-    set(glow, { opacity: lit < 0 ? 0 : 0.35 + 0.5 * heat });
-    move(hot, Math.sin(t * 2.7) * shiver, Math.cos(t * 3.4) * shiver, 0.86 + 0.06 * over(t, 0, COUNT.done) + (lit > 0 ? 0.08 * catches + 0.14 * heat : 0) + 1.5 * burst);
+    const warm = over(t, 0, COUNT.done) ** 1.3; // embers and small flames, before it catches
+    set(glow, { opacity: lit < 0 ? 0.3 * warm : 0.35 + 0.5 * heat });
+    move(hot, Math.sin(t * 2.7) * shiver, Math.cos(t * 3.4) * shiver, lit < 0 ? 0.64 + 0.3 * over(t, 0, COUNT.done) : 0.96 + 0.24 * (1 - out(over(lit, 0, 8))) + 0.12 * heat + 1.5 * burst);
+    // The number is there: everything is hit at once.
+    move(root, shake(lit, 30), shake(lit - 1, 18));
+    wave(lit, 540, 830);
+    set(flash, { opacity: lit < 0 ? 0 : 0.85 * (1 - over(lit, 0, 3)) });
     fires.forEach(({ el, tall }, i) => {
       const flicker = 1 + 0.16 * Math.sin(t * 1.3 + i * 2.1) + 0.1 * Math.sin(t * 2.3 + i);
-      el.style.transform = `scale(${lit > 0 ? 0.75 + 0.35 * heat : 0}, ${lit > 0 ? catches * tall * flicker * (0.8 + 0.6 * heat) : 0}) skewX(${6 * Math.sin(t * 0.9 + i)}deg)`;
+      const width = lerp(0.5 * warm, 0.75 + 0.35 * heat, clamp(catches));
+      const height = lerp(0.32 * warm, 0.8 + 0.6 * heat, catches) * tall * flicker;
+      el.style.transform = `scale(${width}, ${height}) skewX(${6 * Math.sin(t * 0.9 + i)}deg)`;
     });
-    set(count, { color: lit < 0 ? "var(--yellow)" : lit < 3 ? "#fff" : "#fff3c4", webkitTextStroke: lit < 0 ? "0" : "22px #7a1408" });
-    sparks.forEach((s, i) => {
-      const life = ((t * (0.035 + 0.03 * chance(i)) + chance(i + 9)) % 1);
-      set(s, { opacity: lit > 0 ? (1 - life) * Math.min(1, lit / 5) : 0, background: ["#ffd23c", "#ff9a2e", "#fff3c4"][i % 3] });
-      move(s, (chance(i + 70) - 0.5) * 1100 + 40 * Math.sin(t / 4 + i), -life * 980, 0.5 + chance(i + 5) * 1.3);
+    set(count, { color: lit < 0 ? "var(--yellow)" : lit < 3 ? "#fff" : "#fff3c4", webkitTextStroke: `${lit < 0 ? 22 * warm : 22}px #7a1408` });
+    // Small and low at first; they spread, climb and swell with the fire.
+    const wide = lerp(620, 1100, warm);
+    const high = lerp(420, 980, warm);
+    const swell = lerp(0.75, 1.15, warm) + 1.25 * heat;
+    sparks.forEach(({ born, el }, i) => {
+      const age = t - born;
+      const life = (Math.max(0, age) * (0.035 + 0.03 * chance(i))) % 1;
+      set(el, { opacity: age < 0 ? 0 : 1 - life ** 2, background: ["#ffd23c", "#ff9a2e", "#fff3c4"][i % 3] });
+      move(el, (chance(i + 70) - 0.5) * wide + 40 * Math.sin(t / 4 + i), -life * high, (0.5 + chance(i + 5) * 1.3) * swell);
     });
     just.style.webkitTextStroke = lit < 0 ? "0" : "16px #7a1408";
     move(just, 0, -(lit > 0 ? 60 * catches + 130 * heat : 0) - 700 * burst);
@@ -311,21 +341,113 @@ scene(AT.wall, AT.game, "var(--ink)", (root) => {
   };
 });
 
-scene(AT.game, AT.timed, "var(--red)", (root) => {
-  const rays = make(`<div class="abs" style="left:-760px;top:-140px;width:2600px;height:2600px;background:repeating-conic-gradient(#f05c44 0 10deg, var(--red) 10deg 20deg)"></div>`, root);
-  const me = face(root, 900, "left:90px;top:830px");
-  const text = make(`<div class="big abs" style="left:40px;width:1000px;top:210px;text-align:center;white-space:nowrap;font-size:158px">So we made it<div style="font-size:236px;margin-top:10px">a game.</div></div>`, root);
-  const line = text.lastElementChild;
+const NIGHT = "#150705";
+
+// The light goes out, and "So we made it..." is left hanging in the dark until
+// its last dot opens into the light. One camera for all of it, and no cuts.
+scene(AT.game, AT.timed, NIGHT, (root) => {
+  const layer = (parent) => make(`<div class="fill" style="overflow:visible;transform-origin:540px 800px"></div>`, parent);
+  const rays = (parent, a, b) => make(`<div class="fill"><div class="abs" style="left:-760px;top:-140px;width:2600px;height:2600px;background:repeating-conic-gradient(${a} 0 10deg, ${b} 10deg 20deg)"></div></div>`, parent);
+  const PANDA = "left:90px;top:830px;transform-origin:50% 100%";
+
+  const lamp = make(`<div class="fill" style="background:radial-gradient(ellipse 60% 46% at 50% 100%, #8c2412 0, #8c241200 100%)"></div>`, root);
+  const dark = layer(root);
+  const asleep = face(dark, 900, PANDA);
+  const embers = Array.from({ length: 26 }, (_, i) => make(`<div class="abs" style="left:${chance(i + 3) * 1080}px;top:1960px;width:${8 + (i % 4) * 4}px;height:${8 + (i % 4) * 4}px;border-radius:50%;background:${["#ff9a2e", "#ffd23c", "#e8452f"][i % 3]}"></div>`, root));
+
+  // The dot's yellow goes ahead of the light.
+  const glare = make(`<div class="fill" style="background:var(--sun)"></div>`, root);
+  const light = make(`<div class="fill"></div>`, root);
+  const hot = rays(light, "#f05c44", "var(--red)");
+  const cool = rays(light, "#6d3ff0", "var(--violet)"); // with the shades
+  const lit = layer(light);
+  const me = face(lit, 900, PANDA);
+
+  const type = layer(root);
+  const lead = make(`<div class="abs" style="left:0;top:200px;width:1080px;height:400px;transform-origin:50% 0"></div>`, type);
+  const [soWe, madeIt] = ["So we", `made it${"<span style=\"display:inline-block;color:var(--sun);transform-origin:50% 78%\">.</span>".repeat(3)}`].map((html, i) =>
+    make(`<div class="big abs" style="left:0;top:${i * 196}px;width:1080px;text-align:center;white-space:nowrap;font-size:208px">${html}</div>`, lead),
+  );
+  const dots = [...madeIt.children];
+  // Like the title of an old arcade game: thick, yellow and bouncing.
+  const depth = Array.from({ length: 9 }, (_, i) => `0 ${2 * i + 2}px 0 #7a1408`).join(",");
+  const line = make(`<div class="big abs" style="left:0;top:452px;width:1080px;text-align:center;white-space:pre;font-size:268px;color:var(--sun);text-shadow:${depth}">${[..."a game!"].map((c) => `<span style="display:inline-block">${c}</span>`).join("")}</div>`, type);
+  const letters = [...line.children];
+  // In front of the words, as they fall past them.
+  const pair = make(`<div class="abs" style="width:900px;height:900px;${PANDA}">${shades}</div>`, type);
+  const gleam = make(`<div class="abs" style="left:640px;top:1190px;width:230px;height:230px"><svg viewBox="-10 -10 20 20" width="100%"><path d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10Z" fill="#fff"/></svg></div>`, type);
+
   return (f) => {
     const t = f - AT.game;
-    rays.style.transform = `rotate(${t * 1.2}deg)`;
-    const land = out(over(t, 0, JOKE.lands));
-    const squash = shake(t - JOKE.lands, 0.12) + shake(t - JOKE.shades, 0.05);
-    me.style.transform = `translateY(${lerp(-1700, 0, land)}px) scale(${1 + squash}, ${1 - squash})`;
-    const cool = over(t, JOKE.shades - 6, JOKE.shades);
-    me.feel({ look: [0, t < JOKE.line ? 0 : -1], mouth: cool === 1 ? "grin" : "flat", shades: cool ? Math.round(cool ** 2 * 20) / 20 : null });
-    move(text, 0, shake(t - JOKE.lands, 22), pop(t - JOKE.lands, 10));
-    move(line, 0, 0, pop(t - JOKE.line, 10));
+    const on = t - JOKE.line;
+    const worn = t - JOKE.shades;
+    const [first, second] = JOKE.lead;
+    const tense = over(t, second, JOKE.opens);
+    // From the dark to the light: everything below follows this.
+    const turn = inOut(over(t, JOKE.opens - 2, JOKE.line + 6));
+
+    // Closer with every word, and back out as the light opens.
+    const near = 0.06 * out(over(t - first, 0, 12)) + 0.06 * out(over(t - second, 0, 12)) + 0.08 * inOut(tense);
+    const camera = 1 + near * (1 - turn) + 0.05 * bump(on) + 0.05 * bump(worn);
+    const jolt = shake(t - first, 9) + shake(t - second, 14);
+    [dark, lit, type].forEach((l) => move(l, jolt, 0, camera));
+
+    // ---- in the dark
+    const night = over(t, SWEEP.after - 2, first + 8) * (1 - turn);
+    set(lamp, { opacity: night * (0.45 + 0.55 * tense + 0.08 * Math.sin(t * 0.9)) });
+    embers.forEach((e, i) => {
+      const life = (t * (0.012 + 0.014 * chance(i + 50)) + chance(i + 60)) % 1;
+      set(e, { opacity: (1 - life) * night });
+      move(e, 50 * Math.sin(t / 7 + i), -life * 1300);
+    });
+    set(asleep, { opacity: over(t, SWEEP.after - 1, SWEEP.after + 4) });
+    asleep.feel({ dark: true, eyes: t < SWEEP.after + 3 || (t > 33 && t < 36) ? "flat" : "open", mouth: "flat", look: t < JOKE.dots[0] ? [0, -1] : [[-1, 0], [1, 0], [0, -1]][dots.filter((_, i) => t >= JOKE.dots[i]).length - 1] });
+
+    // ---- the words, which make room for the big one
+    [soWe, madeIt].forEach((el, i) => move(el, 0, 0, slam(t - JOKE.lead[i])));
+    dots.forEach((d, i) => (d.style.transform = `scale(${pop(t - JOKE.dots[i], 8)})`));
+    move(lead, 0, -100 * turn, 1 - 0.3 * turn);
+
+    // ---- the last dot opens
+    const { left, width, top, height } = dots[2].getBoundingClientRect();
+    const open = (p) => `circle(${p <= 0 ? 0 : 20 * 110 ** p}px at ${left + width / 2}px ${top + height * 0.78}px)`;
+    set(glare, { clipPath: open(over(t, JOKE.opens, JOKE.line + 2)) });
+    set(light, { clipPath: open(over(t, JOKE.opens + 1.5, JOKE.line + 3.5)) });
+    set(cool, { visibility: worn >= 0 ? "" : "hidden", clipPath: `circle(${2100 * inOut(over(worn, -2, 8))}px at 540px 1270px)` });
+    [hot, cool].forEach((r) => (r.firstElementChild.style.transform = `rotate(${t * 1.6}deg)`));
+
+    move(line, 0, 0, pop(on + 1, 13));
+    letters.forEach((l, i) => (l.style.transform = `translateY(${-26 * pulse(on - i * 1.2) * over(on, 12, 18)}px) rotate(${(i % 2 ? 1 : -1) * 3}deg)`));
+
+    // ---- the panda: up for joy, and down with the shades on
+    const jump = Math.sin(Math.PI * over(on, 1, 13)) * 120;
+    const squash = spring(on - 13, 0.03) + spring(worn, 0.07);
+    const drop = over(worn, -8, 0) ** 2;
+    [me, pair].forEach((el) => (el.style.transform = `translateY(${-jump - (el === pair ? 1500 * (1 - drop) : 0)}px) scale(${1 + squash}, ${1 - squash})`));
+    me.feel({ eyes: drop < 0.4 ? "shock" : "open", mouth: worn >= 0 ? "grin" : "o" });
+    set(gleam, { opacity: worn < 1 ? 0 : 1 - over(worn, 9, 14) });
+    move(gleam, 0, 0, pop(worn - 1, 8), worn * 9);
+  };
+});
+
+// Flames in one colour after another sweep up over the cut, and the last of them
+// is the dark.
+scene(AT.game - SWEEP.before, AT.game + SWEEP.after, "none", (root) => {
+  const GAP = 3.5; // between two of them
+  const waves = ["var(--red)", "#ff8a1f", "var(--sun)", NIGHT].map((colour, w) => {
+    const el = make(`<div class="abs" style="left:0;top:0;width:1080px;height:2700px;background:${colour}"></div>`, root);
+    const tips = Array.from({ length: 7 }, (_, i) => {
+      const tall = 300 + chance(i * 3 + w * 11) * 380;
+      return make(`<div class="abs" style="left:${i * 180 - 140 + 50 * chance(i + w * 7)}px;top:${2 - tall}px;width:300px;height:${tall}px;transform-origin:50% 100%">${flameTip(colour)}</div>`, el);
+    });
+    return { el, tips };
+  });
+  return (f) => {
+    const t = f - AT.game + SWEEP.before;
+    waves.forEach(({ el, tips }, w) => {
+      move(el, 0, lerp(2650, -20, over(t - w * GAP, 0, SWEEP.before - 1) ** 1.2));
+      tips.forEach((tip, i) => (tip.style.transform = `scaleY(${1 + 0.2 * Math.sin(t * 1.4 + i * 2 + w)}) skewX(${8 * Math.sin(t * 0.9 + i + w)}deg)`));
+    });
   };
 });
 

@@ -39,7 +39,7 @@ makeSound(sound, JSON.parse(readFileSync(join(clips, "clips.json"), "utf8")));
 ffmpeg(
   "-framerate", String(FPS), "-i", join(frames, "%04d.jpg"), "-i", sound,
   "-vf", "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p",
-  "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+  "-c:v", "libx264", "-preset", "slow", "-crf", "24", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
   "-af", "volume=-2.5dB", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-shortest",
   join(REPO, "public/demo.mp4"),
 );
