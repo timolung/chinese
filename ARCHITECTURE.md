@@ -493,6 +493,9 @@ Key client-side pieces (in `src/data/`):
 Profile (`src/profile/` + `routes/Profile.tsx`): streak and total
 tiles, Perfect and Great lesson counts, game records, 30-day activity chart, the stories growth chart, a once-a-day
 `StreakBanner` (mounted in `App.tsx`), and the header `ProfileAvatar`.
+Tapping or dragging across either chart picks a day and shows its
+amounts: `src/ui/DayChart.tsx`, which the story summary's growth chart
+uses too.
 
 Login UI (`src/login/`): `LoginGate` (mounted in `App.tsx`) shows the
 non-dismissible `LoginModal` until logged in. Named profiles → URLs

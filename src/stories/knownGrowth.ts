@@ -1,99 +1,95 @@
-// Pure month-bucketing for the cumulative-Known sparkline. Given the
-// current progress snapshot, returns an array of { label, cumulative }
-// points covering the most recent N months of activity. Bucketed by
-// month of `last_reviewed` when present, else `updated_at`. Rows with
-// neither go into a leading "unknown" bucket.
+// The two lines of the growth chart, day by day: words learned, and words seen
+// (in a story or on a flashcard) but not learned yet. Pure.
 //
-// Kept DOM-free and side-effect-free so the renderer is a thin pass-
-// through and this function is unit-testable.
+// Worked out from the words as they are now, as no history is kept. So a
+// learned word counts from its last review, and a word that was new before it
+// was learned no longer shows as new.
 
+import { addDays, localDateKey } from "../data/streak.ts";
 import type { Progress, ProgressRow } from "../data/types.ts";
 
-export type GrowthPoint = {
-  label: string; // "2026-12" or "?"
-  learned: number; // cumulative count where status === "learned"
-  newWords: number; // seen through reading or in SRS but NOT yet learned
-};
+export type GrowthPoint = { day: string; learned: number; newWords: number };
 
-function monthKeyFromIso(iso: string | undefined): string | null {
-  if (!iso) return null;
-  const t = Date.parse(iso);
-  if (Number.isNaN(t)) return null;
-  const d = new Date(t);
-  const m = String(d.getUTCMonth() + 1).padStart(2, "0");
-  return `${d.getUTCFullYear()}-${m}`;
+function dayOf(iso: string | undefined): string | null {
+  const d = new Date(iso || NaN);
+  return Number.isNaN(d.getTime()) ? null : localDateKey(d);
 }
 
-function learnedMonth(row: ProgressRow): string | null {
-  return monthKeyFromIso(row.last_reviewed) ?? monthKeyFromIso(row.updated_at);
-}
+const learnedDay = (row: ProgressRow) => dayOf(row.last_reviewed) ?? dayOf(row.updated_at);
 
-function firstTouchMonth(row: ProgressRow): string | null {
-  // First month we have any contact signal for — reading exposure,
-  // SRS review, or the row's updated_at.
-  const candidates = [row.story_last_seen, row.last_reviewed, row.updated_at]
-    .map(monthKeyFromIso)
-    .filter((k): k is string => k !== null);
-  if (candidates.length === 0) return null;
-  candidates.sort();
-  return candidates[0];
-}
+const firstSeenDay = (row: ProgressRow) =>
+  [row.story_last_seen, row.last_reviewed, row.updated_at]
+    .map(dayOf)
+    .filter((d) => d !== null)
+    .sort()[0] ?? null;
 
-function isNewWordSeen(row: ProgressRow): boolean {
-  if (row.status === "learned") return false;
-  return (row.story_seen_count ?? 0) > 0 || row.status !== "new";
-}
+const isSeen = (row: ProgressRow) => (row.story_seen_count ?? 0) > 0 || row.status !== "new";
 
+// Every day from the one before the first word, so the lines start from what
+// was there already, up to today. At most `maxDays` back.
 export function deriveGrowthPoints(
   progress: Progress,
-  maxMonths = 12,
+  today = localDateKey(),
+  maxDays = 365,
 ): GrowthPoint[] {
-  // Per-month new additions for each series, then turn into
-  // cumulative totals over the trailing window. "newWords" is the
-  // count of words seen (via reading or SRS) that have NOT yet been
-  // learned — a word that later graduates to "learned" stops counting
-  // toward newWords from the current snapshot's perspective.
-  const learnedByMonth = new Map<string, number>();
-  const newByMonth = new Map<string, number>();
-  let unknownLearned = 0;
-  let unknownNew = 0;
+  const added = new Map<string, { learned: number; newWords: number }>(); // "" = no date
   for (const row of Object.values(progress)) {
-    if (row.status === "learned") {
-      const k = learnedMonth(row);
-      if (k) learnedByMonth.set(k, (learnedByMonth.get(k) ?? 0) + 1);
-      else unknownLearned += 1;
-      continue;
-    }
-    if (isNewWordSeen(row)) {
-      const k = firstTouchMonth(row);
-      if (k) newByMonth.set(k, (newByMonth.get(k) ?? 0) + 1);
-      else unknownNew += 1;
-    }
+    if (!isSeen(row)) continue;
+    const learned = row.status === "learned";
+    const found = (learned ? learnedDay(row) : firstSeenDay(row)) ?? "";
+    const day = found > today ? today : found; // another device's clock
+    const n = added.get(day) ?? { learned: 0, newWords: 0 };
+    n[learned ? "learned" : "newWords"]++;
+    added.set(day, n);
   }
-  const allMonths = new Set<string>([
-    ...learnedByMonth.keys(),
-    ...newByMonth.keys(),
-  ]);
-  const sortedMonths = Array.from(allMonths).sort();
-  const window = sortedMonths.slice(-maxMonths);
-  const points: GrowthPoint[] = [];
-  let runningLearned = unknownLearned;
-  let runningNew = unknownNew;
-  if (unknownLearned > 0 || unknownNew > 0) {
-    points.push({
-      label: "?",
-      learned: runningLearned,
-      newWords: runningNew,
-    });
-  }
-  for (const m of window) {
-    runningLearned += learnedByMonth.get(m) ?? 0;
-    runningNew += newByMonth.get(m) ?? 0;
-    points.push({
-      label: m,
-      learned: runningLearned,
-      newWords: runningNew,
-    });
+  if (added.size === 0) return [];
+
+  const first = [...added.keys()].filter((day) => day !== "").sort()[0] ?? today;
+  const oldest = addDays(today, -maxDays);
+  const start = addDays(first, -1) > oldest ? addDays(first, -1) : oldest;
+  const now = { learned: 0, newWords: 0 };
+  const add = (n: typeof now | undefined) => {
+    now.learned += n?.learned ?? 0;
+    now.newWords += n?.newWords ?? 0;
+  };
+  for (const [day, n] of added) if (day <= start) add(n);
+  const points = [{ day: start, ...now }];
+  for (let day = addDays(start, 1); day <= today; day = addDays(day, 1)) {
+    add(added.get(day));
+    points.push({ day, ...now });
   }
   return points;
+}
+
+// `x` counts in points; a crossing lies between two of them.
+export type GrowthRun = {
+  learnedOnTop: boolean;
+  points: { x: number; learned: number; newWords: number }[];
+};
+
+// The lines cut where they cross, so each part has one of them on top
+// throughout and the area between can take its color.
+export function splitAtCrossings(
+  points: Pick<GrowthPoint, "learned" | "newWords">[],
+): GrowthRun[] {
+  const runs: GrowthRun[] = [];
+  points.forEach(({ learned, newWords }, x) => {
+    const point = { x, learned, newWords };
+    const lead = learned - newWords;
+    const run = runs.at(-1);
+    if (!run) {
+      runs.push({ learnedOnTop: lead >= 0, points: [point] });
+    } else if (lead === 0 || lead > 0 === run.learnedOnTop) {
+      run.points.push(point);
+    } else {
+      const prev = points[x - 1];
+      const before = prev.learned - prev.newWords;
+      const part = before / (before - lead);
+      const level = prev.learned + part * (learned - prev.learned);
+      const crossing = { x: x - 1 + part, learned: level, newWords: level };
+      run.points.push(crossing);
+      runs.push({ learnedOnTop: lead > 0, points: [crossing, point] });
+    }
+  });
+  return runs;
 }

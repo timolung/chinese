@@ -1,10 +1,13 @@
-// Month-bucketing tests for the sparkline helper.
+// The lines of the growth chart.
 // Run with: node --test --experimental-strip-types src/stories/knownGrowth.test.ts
 
 import { describe, it } from "node:test";
 import { strict as assert } from "node:assert";
-import { deriveGrowthPoints } from "./knownGrowth.ts";
+import { deriveGrowthPoints, splitAtCrossings } from "./knownGrowth.ts";
 import type { Progress, ProgressRow } from "../data/types.ts";
+
+const TODAY = "2026-12-22";
+const noon = (day: string) => new Date(`${day}T12:00`).toISOString();
 
 function mkRow(id: string, overrides: Partial<ProgressRow>): ProgressRow {
   return {
@@ -21,99 +24,74 @@ function mkRow(id: string, overrides: Partial<ProgressRow>): ProgressRow {
     ...overrides,
   };
 }
+const progress = (...rows: Partial<ProgressRow>[]): Progress =>
+  Object.fromEntries(rows.map((r, i) => [`w${i}`, mkRow(`w${i}`, r)]));
+const learned = (day: string): Partial<ProgressRow> => ({ status: "learned", last_reviewed: noon(day) });
+const read = (day: string): Partial<ProgressRow> => ({ story_seen_count: 2, story_last_seen: noon(day) });
+const learnedLine = (p: Progress, today = TODAY) => deriveGrowthPoints(p, today).map((x) => x.learned);
+const newLine = (p: Progress, today = TODAY) => deriveGrowthPoints(p, today).map((x) => x.newWords);
 
 describe("deriveGrowthPoints", () => {
-  it("counts only learned words on the Learned line", () => {
-    const progress: Progress = {
-      a: mkRow("a", { status: "learned", last_reviewed: "2026-10-05" }),
-      b: mkRow("b", { status: "learned", last_reviewed: "2026-11-01" }),
-    };
-    const pts = deriveGrowthPoints(progress);
-    assert.deepEqual(pts.map((p) => p.learned), [1, 2]);
-    assert.deepEqual(pts.map((p) => p.newWords), [0, 0]);
+  it("has a point for every day, from the one before the first word to today", () => {
+    const pts = deriveGrowthPoints(progress(learned("2026-12-19"), learned("2026-12-21")), TODAY);
+    assert.deepEqual(pts.map((p) => p.day), [
+      "2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22",
+    ]);
+    assert.deepEqual(pts.map((p) => p.learned), [0, 1, 1, 2, 2]);
   });
 
-  it("counts seen-but-not-yet-learned words on the New Words line", () => {
-    const progress: Progress = {
-      a: mkRow("a", {
-        status: "new",
-        story_seen_count: 2,
-        story_last_seen: "2026-11-01T00:00:00.000Z",
-      }),
-      b: mkRow("b", {
-        status: "learning",
-        last_reviewed: "2026-11-15",
-      }),
-    };
-    const pts = deriveGrowthPoints(progress);
-    assert.deepEqual(pts.map((p) => p.learned), [0]);
-    assert.deepEqual(pts.map((p) => p.newWords), [2]);
+  it("is a line from the first day on", () => {
+    assert.deepEqual(learnedLine(progress(learned(TODAY))), [0, 1]);
   });
 
-  it("excludes learned words from the New Words line", () => {
-    const progress: Progress = {
-      a: mkRow("a", {
-        status: "learned",
-        last_reviewed: "2026-12-01",
-        story_seen_count: 5,
-        story_last_seen: "2026-11-01T00:00:00.000Z",
-      }),
-    };
-    const pts = deriveGrowthPoints(progress);
-    assert.equal(pts.length, 1);
-    assert.equal(pts[0].learned, 1);
-    assert.equal(pts[0].newWords, 0);
+  it("counts words read or being learned as new, and learned ones only as learned", () => {
+    const p = progress(
+      read("2026-12-20"),
+      { status: "learning", last_reviewed: noon("2026-12-21") },
+      { ...learned(TODAY), ...read("2026-12-20") },
+      { status: "new" },
+    );
+    assert.deepEqual(newLine(p), [0, 1, 2, 2]);
+    assert.deepEqual(learnedLine(p), [0, 0, 0, 1]);
   });
 
-  it("ignores rows that are still status=new with no reading exposure", () => {
-    const progress: Progress = {
-      a: mkRow("a", { status: "new" }),
-      b: mkRow("b", { status: "learned", last_reviewed: "2026-12-01" }),
-    };
-    const pts = deriveGrowthPoints(progress);
-    assert.equal(pts.length, 1);
-    assert.equal(pts[0].learned, 1);
-    assert.equal(pts[0].newWords, 0);
+  it("starts from the words without a date", () => {
+    assert.deepEqual(learnedLine(progress({ status: "learned" }, learned(TODAY))), [1, 2]);
+    assert.deepEqual(learnedLine(progress({ status: "learned" })), [1, 1]);
   });
 
-  it("buckets rows with no usable timestamp under '?' at the front", () => {
-    const progress: Progress = {
-      a: mkRow("a", { status: "learned", last_reviewed: "", updated_at: "" }),
-      b: mkRow("b", { status: "learned", last_reviewed: "2026-12-01" }),
-    };
-    const pts = deriveGrowthPoints(progress);
-    assert.equal(pts[0].label, "?");
-    assert.equal(pts[0].learned, 1);
-    assert.equal(pts[1].label, "2026-12");
-    assert.equal(pts[1].learned, 2);
+  it("counts a date in the future as today", () => {
+    assert.deepEqual(learnedLine(progress(learned("2026-12-24"))), [0, 1]);
   });
 
-  it("caps the trailing window to maxMonths", () => {
-    const progress: Progress = {};
-    for (let i = 0; i < 20; i++) {
-      const m = String((i % 12) + 1).padStart(2, "0");
-      const year = 2024 + Math.floor(i / 12);
-      progress[`w${i}`] = mkRow(`w${i}`, {
-        status: "learned",
-        last_reviewed: `${year}-${m}-15`,
-      });
-    }
-    const pts = deriveGrowthPoints(progress, 6);
-    assert.equal(pts.length, 6);
+  it("goes back a year at most, starting from what was known by then", () => {
+    const pts = deriveGrowthPoints(progress(learned("2024-03-01"), learned("2026-12-21")), TODAY);
+    assert.equal(pts.length, 366);
+    assert.deepEqual([pts[0].learned, pts.at(-1)?.learned], [1, 2]);
   });
 
-  it("ignores day: activity rows", () => {
-    const base: Progress = {
-      a: mkRow("a", { status: "learned", last_reviewed: "2026-11-01" }),
-    };
-    const withDay: Progress = {
-      ...base,
-      "day:2026-12-22": mkRow("day:2026-12-22", {
-        updated_at: "2026-12-22T10:00:00.000Z",
-        cards_done: 4,
-        sentences_done: 2,
-      }),
-    };
-    assert.deepEqual(deriveGrowthPoints(withDay), deriveGrowthPoints(base));
+  it("is empty without words, whatever other rows there are", () => {
+    const day = mkRow("day:2026-12-22", { updated_at: noon(TODAY), cards_done: 4, sentences_done: 2 });
+    assert.deepEqual(deriveGrowthPoints({ [day.id]: day }, TODAY), []);
+  });
+});
+
+describe("splitAtCrossings", () => {
+  const split = (...pairs: [number, number][]) =>
+    splitAtCrossings(pairs.map(([learned, newWords]) => ({ learned, newWords }))).map((r) => [
+      r.learnedOnTop,
+      r.points.map((p) => [p.x, p.learned, p.newWords]),
+    ]);
+
+  it("keeps lines that never cross in one part, also when they touch", () => {
+    assert.deepEqual(split([1, 0], [2, 2], [4, 3]), [[true, [[0, 1, 0], [1, 2, 2], [2, 4, 3]]]]);
+  });
+
+  it("cuts where they cross, between two days, each time", () => {
+    assert.deepEqual(split([0, 2], [4, 2], [4, 8]), [
+      [false, [[0, 0, 2], [0.5, 2, 2]]],
+      [true, [[0.5, 2, 2], [1, 4, 2], [1 + 1 / 3, 4, 4]]],
+      [false, [[1 + 1 / 3, 4, 4], [2, 4, 8]]],
+    ]);
   });
 });
