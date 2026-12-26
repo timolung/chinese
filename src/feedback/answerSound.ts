@@ -24,7 +24,3 @@ export function answerSound(right: boolean): void {
 export function newStreak(): void {
   inARow = 0;
 }
-
-// Call in a tap when the next sound may come without one: an iPhone only lets
-// sound start in a tap.
-export const readyAnswerSound = () => play([]);

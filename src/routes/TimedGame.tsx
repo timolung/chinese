@@ -6,7 +6,8 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { recordActivity } from "../data/activity.ts";
 import { useProgress } from "../data/useProgress.ts";
 import { useVocab } from "../data/useVocab.ts";
-import { newStreak, readyAnswerSound } from "../feedback/answerSound.ts";
+import { newStreak } from "../feedback/answerSound.ts";
+import { wakeAudio } from "../feedback/audio.ts";
 import { getAnswerIn } from "../games/answerIn.tsx";
 import { LivesLeft } from "../games/LivesLeft.tsx";
 import { gameRecord, isNewHigh, levelOf, recordAnswer, recordSpeed, totalMs } from "../games/scores.ts";
@@ -123,7 +124,7 @@ export function TimedGame() {
           <button
             type="button"
             onClick={() => {
-              readyAnswerSound();
+              wakeAudio();
               setPaused(false);
             }}
             className="absolute inset-0 bg-bg/90 text-sm text-text"

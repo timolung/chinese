@@ -36,7 +36,18 @@ export function withAudio(sound: (c: AudioContext) => void): void {
   }
 }
 
-export function playNote(c: BaseAudioContext, { hz, to, at, len, gain, wave }: Note): void {
+// Call in a tap when the next sound may come without one: an iPhone only lets
+// sound start in a tap.
+export const wakeAudio = () => withAudio(() => {});
+
+// For sound that goes on by itself: null while it can't be heard.
+export const runningAudio = () => (ctx?.state === "running" ? ctx : null);
+
+export function playNote(
+  c: BaseAudioContext,
+  { hz, to, at, len, gain, wave }: Note,
+  out: AudioNode = c.destination,
+): void {
   const start = c.currentTime + at;
   const volume = new GainNode(c, { gain: 0 });
   volume.gain.setValueAtTime(0, start);
@@ -47,7 +58,7 @@ export function playNote(c: BaseAudioContext, { hz, to, at, len, gain, wave }: N
     tone.frequency.setValueAtTime(hz, start);
     tone.frequency.exponentialRampToValueAtTime(to, start + len * 0.6);
   }
-  tone.connect(volume).connect(c.destination);
+  tone.connect(volume).connect(out);
   tone.start(start);
   tone.stop(start + len);
 }

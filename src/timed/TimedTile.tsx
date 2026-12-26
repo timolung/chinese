@@ -2,7 +2,7 @@
 
 import { useNavigate } from "react-router-dom";
 import type { Vocab } from "../data/types.ts";
-import { readyAnswerSound } from "../feedback/answerSound.ts";
+import { wakeAudio } from "../feedback/audio.ts";
 import { HighScore } from "../games/HighScore.tsx";
 import { ModeCard } from "../review/ModeCard.tsx";
 import { MIN_WORDS } from "./game.ts";
@@ -21,7 +21,7 @@ export function TimedTile({ words }: { words: Vocab[] }) {
       disabled={!enough}
       aside={<HighScore game="timed" />}
       onClick={() => {
-        readyAnswerSound(); // the first word may land before a tap
+        wakeAudio(); // the first word may land before a tap
         navigate("/review/games/timed");
       }}
     />
