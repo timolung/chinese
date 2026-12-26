@@ -19,6 +19,7 @@ const navItems: NavItem[] = [
     children: [
       { to: "/review/sentences", label: "Sentences" },
       { to: "/review/lessons", label: "Lessons" },
+      { to: "/library", label: "Dictionary" },
     ],
   },
   {
