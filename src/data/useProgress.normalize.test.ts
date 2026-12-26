@@ -1,7 +1,6 @@
 // Hydration tests for the two reading-exposure fields on ProgressRow.
-// Run with: node --test --experimental-strip-types src/data/useProgress.normalize.test.ts
 
-import { describe, it } from "node:test";
+import { describe, it } from "vitest";
 import { strict as assert } from "node:assert";
 import { normalizeProgressRow } from "./normalizeProgressRow.ts";
 

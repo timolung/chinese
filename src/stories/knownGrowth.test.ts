@@ -1,7 +1,6 @@
 // The lines of the growth chart.
-// Run with: node --test --experimental-strip-types src/stories/knownGrowth.test.ts
 
-import { describe, it } from "node:test";
+import { describe, it } from "vitest";
 import { strict as assert } from "node:assert";
 import { deriveGrowthPoints, splitAtCrossings } from "./knownGrowth.ts";
 import type { Progress, ProgressRow } from "../data/types.ts";

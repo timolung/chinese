@@ -1,7 +1,6 @@
 // Audit tests for isDue / countDue / starred-due behavior.
-// Run with: node --test --experimental-strip-types src/review/queries.due.test.ts
 
-import { describe, it } from "node:test";
+import { describe, it } from "vitest";
 import { strict as assert } from "node:assert";
 import type { ProgressRow, Vocab } from "../data/types.ts";
 import { isDue } from "./sm2.ts";

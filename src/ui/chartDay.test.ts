@@ -1,7 +1,6 @@
 // Picking a day on a chart.
-// Run with: node --test --experimental-strip-types src/ui/chartDay.test.ts
 
-import { describe, it } from "node:test";
+import { describe, it } from "vitest";
 import { strict as assert } from "node:assert";
 import { centerOf, dayAt, dayLabel, spreadLabels } from "./chartDay.ts";
 

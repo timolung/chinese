@@ -1,7 +1,6 @@
 // Tests for first-time reading-exposure counter.
-// Run with: node --test --experimental-strip-types src/stories/useStorySeenCounter.test.ts
 
-import { describe, it } from "node:test";
+import { describe, it } from "vitest";
 import { strict as assert } from "node:assert";
 import {
   incrementCountersForStory,

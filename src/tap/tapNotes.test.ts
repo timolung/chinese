@@ -1,6 +1,4 @@
-// Run with: node --test --experimental-strip-types src/tap/tapNotes.test.ts
-
-import { describe, it } from "node:test";
+import { describe, it } from "vitest";
 import { strict as assert } from "node:assert";
 import { WRONG_NOTES } from "../feedback/notes.ts";
 import { TAP_NOTES } from "./tapNotes.ts";

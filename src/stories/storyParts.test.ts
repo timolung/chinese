@@ -1,6 +1,5 @@
-// Run with: node --test --experimental-strip-types src/stories/storyParts.test.ts
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, it } from "vitest";
 import { toParts } from "./storyParts.ts";
 
 const story = (count: number, length: number) =>

@@ -1,6 +1,4 @@
-// Run with: node --test --experimental-strip-types src/feedback/notes.test.ts
-
-import { describe, it } from "node:test";
+import { describe, it } from "vitest";
 import { strict as assert } from "node:assert";
 import { rightNotes, WRONG_NOTES, type Note } from "./notes.ts";
 

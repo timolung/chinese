@@ -1,4 +1,4 @@
-import { describe, it } from "node:test";
+import { describe, it } from "vitest";
 import { strict as assert } from "node:assert";
 import { onlyPart, rawParagraphs } from "./rawText.ts";
 import type { Story } from "./types.ts";

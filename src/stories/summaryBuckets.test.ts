@@ -1,7 +1,6 @@
 // Bucket derivation tests.
-// Run with: node --test --experimental-strip-types src/stories/summaryBuckets.test.ts
 
-import { describe, it } from "node:test";
+import { describe, it } from "vitest";
 import { strict as assert } from "node:assert";
 import {
   countBuckets,

@@ -1,6 +1,4 @@
-// Run with: node --test --experimental-strip-types src/data/auth.test.ts
-
-import { describe, it, beforeEach } from "node:test";
+import { describe, it, beforeEach } from "vitest";
 import { strict as assert } from "node:assert";
 
 const store = new Map<string, string>();

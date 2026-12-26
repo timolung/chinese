@@ -2,9 +2,8 @@
 // story_last_seen is serialized as JSON with those fields present when
 // set and absent when undefined. Prevents a future refactor from
 // accidentally serializing `"story_seen_count": null` or similar.
-// Run with: node --test --experimental-strip-types src/data/sync.serialize.test.ts
 
-import { describe, it } from "node:test";
+import { describe, it } from "vitest";
 import { strict as assert } from "node:assert";
 import type { ProgressRow } from "./types.ts";
 
