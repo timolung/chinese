@@ -43,6 +43,7 @@ import { useStoryEnglish } from "../story-english/useStoryEnglish.ts";
 import { PlayerBar } from "../story-audio/PlayerBar.tsx";
 import { usePartsPlayer } from "../story-audio/usePartsPlayer.ts";
 import { SpeakerIcon } from "../speech/SpeakButton.tsx";
+import { SettingsButton } from "../settings/SettingsButton.tsx";
 import { autoSpeak } from "../speech/autoSpeak.ts";
 import type { Vocab } from "../data/types.ts";
 
@@ -185,10 +186,13 @@ export function StoryReader() {
         >
           ← Stories
         </Link>
-        <span className="text-xs text-text-dim">
-          HSK {story.hsk_level === 7 ? "7+" : story.hsk_level} · {story.word_count} words
-          {!cedictReady ? " · loading dictionary…" : ""}
-        </span>
+        <div className="flex items-center gap-2 text-xs text-text-dim">
+          <span>
+            HSK {story.hsk_level === 7 ? "7+" : story.hsk_level} · {story.word_count} words
+            {!cedictReady ? " · loading dictionary…" : ""}
+          </span>
+          <SettingsButton place="story" />
+        </div>
       </div>
 
       <header className="space-y-1">

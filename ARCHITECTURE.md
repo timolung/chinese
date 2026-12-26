@@ -422,8 +422,9 @@ don't use it.
   pops or shakes with `.animate-right` and `.animate-wrong` (`index.css`); in
   games the question box shakes too. Only for answers the app judges itself:
   never for flashcard ratings or Missed / Close / Got it. A silent phone stays
-  silent until a word has been read aloud. "Sound effects" in Settings turns the
-  sounds off. `audio.ts` holds the one audio context, also for the tap sounds.
+  silent until a word has been read aloud. "Sound effects" turns the sounds
+  off, in Settings, during practice and on the Games page. `audio.ts` holds the
+  one audio context, also for the tap sounds.
 - **Tap feedback** (`tap`): `press.ts` listens to every tap in the app, so a new
   button needs nothing: it shrinks a few pixels and springs back, to the end
   however short the tap. Two attributes say more:
@@ -572,7 +573,12 @@ non-dismissible `LoginModal` until logged in. Named profiles → URLs
 live in `src/login/profiles.ts`. `/profile` shows the active profile
 and logs out (flush → reset progress cache → clear auth). Settings is
 a popup (`src/settings/SettingsModal.tsx`), not a route, so opening it
-never unmounts a session.
+never unmounts a session. From the menu it lists everything. Flashcards,
+sentence practice, lessons and the story reader also have a
+`SettingsButton` at the end of their top row, which shows only what affects
+that screen. To give another screen one, list its settings in
+`src/settings/places.ts` and add the button. Settings for games are on the
+Games page (`src/games/GameSettings.tsx`), as a game is timed.
 
 localStorage holds only per-device settings (sound, speeds, filters, feed
 position, …), the login, and the offline copy of progress with its unsent

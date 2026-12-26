@@ -1,0 +1,33 @@
+// The settings of one screen, and a way to all of them.
+
+import { PLACES, type Place, type SettingKey } from "./places.ts";
+import { SettingRow } from "./SettingRow.tsx";
+import { openSettings } from "./settingsOpen.ts";
+import { setShowFrontHints, useReviewPrefs } from "./useReviewPrefs.ts";
+import { setSoundOn, useSoundPrefs } from "./useSoundPref.ts";
+
+export function PlaceSettings({ place }: { place: Place }) {
+  const sounds = useSoundPrefs();
+  const { showFrontHints } = useReviewPrefs();
+  const isOn = (key: SettingKey) => (key === "frontHints" ? showFrontHints : sounds[key]);
+  const change = (key: SettingKey, on: boolean) =>
+    key === "frontHints" ? setShowFrontHints(on) : setSoundOn(key, on);
+  return (
+    <>
+      <section className="space-y-3 rounded-lg border border-border bg-surface p-4">
+        {PLACES[place].settings.map(([key, label]) => (
+          <SettingRow key={key} title={label} on={isOn(key)} onChange={(on) => change(key, on)} />
+        ))}
+      </section>
+      <div className="text-center">
+        <button
+          type="button"
+          onClick={openSettings}
+          className="px-3 py-1 text-xs text-text-muted underline decoration-dotted underline-offset-4 hover:text-accent"
+        >
+          All settings
+        </button>
+      </div>
+    </>
+  );
+}

@@ -1,14 +1,19 @@
 // Settings popup over the current page, so opening it never unmounts
-// an in-progress review or practice session.
+// an in-progress review or practice session. From inside a session it shows
+// only the settings for that screen.
 
 import { useEffect } from "react";
-import { closeSettings, useSettingsOpen } from "./settingsOpen.ts";
+import { PLACES } from "./places.ts";
+import { PlaceSettings } from "./PlaceSettings.tsx";
+import { closeSettings, useSettingsOpen, useSettingsPlace } from "./settingsOpen.ts";
 import { SoundSetting } from "./SoundSetting.tsx";
 import { FrontHintsSetting } from "./FrontHintsSetting.tsx";
 import { ThemeSetting } from "./ThemeSetting.tsx";
 
 export function SettingsModal() {
   const open = useSettingsOpen();
+  const place = useSettingsPlace();
+  const title = place ? PLACES[place].title : "Settings";
 
   useEffect(() => {
     if (!open) return;
@@ -27,12 +32,12 @@ export function SettingsModal() {
     >
       <div
         role="dialog"
-        aria-label="Settings"
+        aria-label={title}
         className="rise w-full max-w-md space-y-4 rounded-lg border border-border bg-bg p-4 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-xl font-medium text-text">Settings</h2>
+          <h2 className="font-display text-xl font-medium text-text">{title}</h2>
           <button
             type="button"
             onClick={closeSettings}
@@ -42,9 +47,15 @@ export function SettingsModal() {
             Close
           </button>
         </div>
-        <ThemeSetting />
-        <SoundSetting />
-        <FrontHintsSetting />
+        {place ? (
+          <PlaceSettings place={place} />
+        ) : (
+          <>
+            <ThemeSetting />
+            <SoundSetting />
+            <FrontHintsSetting />
+          </>
+        )}
       </div>
     </div>
   );

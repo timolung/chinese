@@ -25,6 +25,7 @@ import { SessionRecap } from "../review/SessionRecap.tsx";
 import { buildQueue } from "../review/queries.ts";
 import { NEW_BATCH } from "../review/sizeSetting.ts";
 import { createLesson } from "../lesson/lessons.ts";
+import { SettingsButton } from "../settings/SettingsButton.tsx";
 import { useLeaveGuard } from "../ui/leaveGuard.ts";
 import { autoSpeak } from "../speech/autoSpeak.ts";
 
@@ -104,9 +105,7 @@ export function ReviewSession() {
               </span>
             ) : null}
           </span>
-          <span>
-            HSK {card.hsk_level} · {card.section ?? "—"}
-          </span>
+          <SettingsButton place="flashcards" />
         </div>
         <div className="h-1 w-full overflow-hidden rounded-full bg-border">
           <div

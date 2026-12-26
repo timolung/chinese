@@ -2,9 +2,19 @@
 // bar for the whole lesson. Never names the words, since one of them is
 // usually the answer on screen.
 
+import type { Place } from "../settings/places.ts";
+import { SettingsButton } from "../settings/SettingsButton.tsx";
 import { exercisesDone, partNumber, PARTS, progressOf, wordsThrough, type Run } from "./engine.ts";
 
-export function LessonHeader({ run, onExit }: { run: Run; onExit: () => void }) {
+export function LessonHeader({
+  run,
+  place,
+  onExit,
+}: {
+  run: Run;
+  place?: Place; // whose settings apply to what is on screen, if any
+  onExit: () => void;
+}) {
   return (
     <div className="mb-3 space-y-2">
       <div className="flex items-center justify-between text-xs text-text-muted">
@@ -14,10 +24,13 @@ export function LessonHeader({ run, onExit }: { run: Run; onExit: () => void }) 
         >
           ← Exit
         </button>
-        <span>
-          Part {partNumber(run)} of {PARTS}
-          {exercisesDone(run) ? "" : ` · ${wordsThrough(run)} of ${run.words.length} words done`}
-        </span>
+        <div className="flex items-center gap-2">
+          <span>
+            Part {partNumber(run)} of {PARTS}
+            {exercisesDone(run) ? "" : ` · ${wordsThrough(run)} of ${run.words.length} words done`}
+          </span>
+          {place ? <SettingsButton place={place} /> : null}
+        </div>
       </div>
       <div className="h-1 w-full overflow-hidden rounded-full bg-border">
         <div

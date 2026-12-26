@@ -46,6 +46,7 @@ import type { Vocab } from "../data/types.ts";
 import type { Item } from "../sentence-practice/types.ts";
 import { LEAVE, useLeaveGuard } from "../ui/leaveGuard.ts";
 import { stopSentence } from "../sentences/playSentence.ts";
+import type { Place } from "../settings/places.ts";
 import { hasOtherFill, isChineseFirst, stageItem } from "./lessonItem.ts";
 import { lessonCard, lessonReviewItem, lookalikeIn } from "./lessonReviewItem.ts";
 import { LessonSentenceStep } from "./LessonSentenceStep.tsx";
@@ -111,9 +112,10 @@ export function LessonSession() {
     if (!nextWord(next)) void flushProgressNow();
   }
 
-  const header = (
+  const header = (place?: Place) => (
     <LessonHeader
       run={run}
+      place={place}
       onExit={() => {
         stopSentence();
         void flushProgressNow();
@@ -141,7 +143,7 @@ export function LessonSession() {
   if (!word)
     return (
       <>
-        {header}
+        {header()}
         <LessonStoryStep
           words={run.words.flatMap((w) => ctx.vocabById.get(w.id) ?? [])}
           openedId={runs[lessonId].storyId}
@@ -165,7 +167,7 @@ export function LessonSession() {
       const like = lookalikeIn(peers, card);
       return (
         <div className="flex min-h-[70vh] flex-col">
-          {header}
+          {header("flashcards")}
           <FlashStep
             key={key}
             card={card}
@@ -199,7 +201,7 @@ export function LessonSession() {
           ctx={ctx}
           build={() => item}
           turn={run.turn}
-          header={header}
+          header={header("sentences")}
           onAnswer={() => {
             setAnswered(run);
             recordActivity("sentence");
@@ -219,7 +221,7 @@ export function LessonSession() {
   if (stage === "flash" && card)
     return (
       <div className="flex min-h-[70vh] flex-col">
-        {header}
+        {header("flashcards")}
         <FlashStep
           key={key}
           card={card}
@@ -238,7 +240,7 @@ export function LessonSession() {
         stage === "flash" ? null : stageItem(ctx, word, stage, isChineseFirst(run), peers)
       }
       turn={run.turn}
-      header={header}
+      header={header("sentences")}
       onAnswer={(outcome, from) => {
         setAnswered(run);
         commit(outcome, from);

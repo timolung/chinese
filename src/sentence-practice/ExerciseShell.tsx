@@ -5,6 +5,7 @@ import type { Sentence } from "../sentences/types.ts";
 import type { Result } from "./types.ts";
 import { SentenceReveal } from "./SentenceReveal.tsx";
 import { stopSentence } from "../sentences/playSentence.ts";
+import { SettingsButton } from "../settings/SettingsButton.tsx";
 
 const TITLE = {
   fill: "Fill in the blank",
@@ -68,10 +69,13 @@ export function ExerciseShell({
             >
               ← Exit
             </button>
-            <span>
-              {position} / {total}
-              {retry ? " · retry" : ""}
-            </span>
+            <div className="flex items-center gap-2">
+              <span>
+                {position} / {total}
+                {retry ? " · retry" : ""}
+              </span>
+              <SettingsButton place="sentences" />
+            </div>
           </div>
           <div className="h-1 w-full overflow-hidden rounded-full bg-border">
             <div

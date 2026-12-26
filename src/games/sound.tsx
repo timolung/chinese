@@ -1,6 +1,6 @@
-// Say the word in a game: as it appears (look-alikes only, where its sound is
-// part of the question), and after right or wrong answers. All off to begin
-// with. Each answer also gets its sound effect.
+// The sounds of the games. Each answer gets a sound effect, and the word can be
+// said: as it appears (look-alikes only, where its sound is part of the
+// question), and after right or wrong answers. Saying it is off to begin with.
 
 import { answerSound } from "../feedback/answerSound.ts";
 import { getSoundOn, setSoundOn, useSoundPrefs } from "../settings/useSoundPref.ts";
@@ -25,11 +25,17 @@ export function speakQuestion(word: string): void {
 export const allowSpeakQuestion = () => speakQuestion("");
 
 export function SoundBar() {
-  const { gamesQuestion, gamesRight, gamesWrong } = useSoundPrefs();
+  const { effects, gamesQuestion, gamesRight, gamesWrong } = useSoundPrefs();
   const answerIn = useAnswerIn("chinese"); // in English, the sound is a secret
   return (
     <section aria-label="Sound" className="space-y-2">
-      <p className="text-xs text-text-dim">Say the word after</p>
+      <p className="text-xs text-text-dim">Sounds</p>
+      <Chip
+        label="Sound effects"
+        active={effects}
+        onClick={() => setSoundOn("effects", !effects)}
+      />
+      <p className="pt-2 text-xs text-text-dim">Say the word after</p>
       <div className="flex flex-wrap gap-2">
         <Chip
           label="Right answers"
