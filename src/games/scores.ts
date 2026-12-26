@@ -1,7 +1,7 @@
-// The records in each game: the best score, and for Timed the best average
-// time per right answer. One synced progress row per game, "game:<name>", plus
-// one per HSK level, "game:<name>:<level>", for games where only words of that
-// level and up came up.
+// The records in each game: the best score, and the best average time per right
+// answer. One synced progress row per game, "game:<name>", plus one per HSK
+// level, "game:<name>:<level>", for games where only words of that level and up
+// came up.
 // The score is in correct_count, the times in `data`.
 
 import { normalizeProgressRow } from "../data/normalizeProgressRow.ts";

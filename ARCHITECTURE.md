@@ -389,7 +389,7 @@ don't use it.
   used only here; a test fails when a word's answer is too long. Timed goes through every
   word chosen; look-alikes is how many you get in a minute, with what you
   mixed up compared at the end. `scores.ts` keeps the most right in each
-  (the faster one wins a tie), saved after every answer, and for Timed the
+  (the faster one wins a tie), saved after every answer, and the
   lowest average time per right answer, saved when a game ends with at least
   10 right. The rows are `game:timed` and `game:lookalikes-1m`, plus
   `…:<level>` for the lowest HSK level among the words that came up, so harder

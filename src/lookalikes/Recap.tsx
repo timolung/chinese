@@ -2,12 +2,13 @@
 // that were right.
 
 import { useState } from "react";
+import { Average } from "../games/Average.tsx";
 import { BottomBar, PRIMARY_BUTTON, SECONDARY_BUTTON } from "../ui/BottomBar.tsx";
 import type { WordPopupToken } from "../word-card/WordPopup.tsx";
 import { WordPopupOverlay } from "../word-card/WordPopupOverlay.tsx";
 import { CharacterRow } from "./CharacterRow.tsx";
 import { Compare } from "./Compare.tsx";
-import { isRight, livesLeft, mixUpsIn, msLeft, type Deck, type Round } from "./round.ts";
+import { isRight, livesLeft, mixUpsIn, msLeft, msTaken, type Deck, type Round } from "./round.ts";
 
 export function Recap({
   round,
@@ -33,6 +34,8 @@ export function Recap({
         <p className="mt-2 text-sm text-text-muted">
           {right.length} right
           {secondsLeft > 0 ? `, with ${secondsLeft} ${secondsLeft === 1 ? "second" : "seconds"} left` : ""}
+          {right.length > 0 ? ", " : ""}
+          <Average ms={msTaken(round)} right={right.length} />
         </p>
       </div>
       {mixUps.length > 0 ? (

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Progress, Vocab } from "../data/types.ts";
 import { toMeaning } from "../games/meaning.ts";
-import { answer, askable, isOver, livesLeft, MISS_MS, mixUpsIn, msLeft, next, rightCount, ROUND_MS, startRound, type Deck, type Lookalikes, type Rng, type Round } from "./round.ts";
+import { answer, askable, isOver, livesLeft, MISS_MS, mixUpsIn, msLeft, msTaken, next, rightCount, ROUND_MS, startRound, type Deck, type Lookalikes, type Rng, type Round } from "./round.ts";
 
 const word = (simplified: string, pinyin = simplified) =>
   ({ id: simplified, simplified, pinyin }) as Vocab;
@@ -167,6 +167,13 @@ describe("a round", () => {
   it("lasts a minute", () => {
     const r = play(120, [], 2500);
     expect([rightCount(r), msLeft(r)]).toEqual([24, 0]);
+  });
+  it("counts the whole minute once time is up, also without a last answer", () => {
+    const r = answer(start, "情", 900, deck);
+    expect(msTaken(r)).toBe(900);
+    expect(msTaken({ ...next(r), timeUp: true })).toBe(ROUND_MS);
+    expect(msTaken(play(120, [0], 2000))).toBe(ROUND_MS);
+    expect(msTaken(play(120, [0, 1, 2], 1000))).toBe(3 * (1000 + MISS_MS));
   });
   it("takes longer for a miss", () => {
     expect(msLeft(answer(start, "情", 900, deck))).toBe(ROUND_MS - 900);

@@ -8,13 +8,13 @@ import { recordActivity } from "../data/activity.ts";
 import { newStreak } from "../feedback/answerSound.ts";
 import { getAnswerIn } from "../games/answerIn.tsx";
 import { LivesLeft } from "../games/LivesLeft.tsx";
-import { recordAnswer, totalMs } from "../games/scores.ts";
+import { levelOf, recordAnswer, recordSpeed } from "../games/scores.ts";
 import { speakAnswer, speakQuestion } from "../games/sound.tsx";
 import { useGameFilter } from "../games/useGameFilter.ts";
 import { Clock } from "../lookalikes/Clock.tsx";
 import { QuestionCard } from "../lookalikes/QuestionCard.tsx";
 import { Recap } from "../lookalikes/Recap.tsx";
-import { answer, isOver, livesLeft, MISS_MS, msLeft, next, rightCount, ROUND_MS, startRound, type Deck } from "../lookalikes/round.ts";
+import { answer, isOver, livesLeft, MISS_MS, msLeft, msTaken, next, rightCount, startRound, type Deck } from "../lookalikes/round.ts";
 import { useDeck } from "../lookalikes/useDeck.ts";
 import { BackLink } from "../ui/BackLink.tsx";
 
@@ -52,6 +52,15 @@ function Session({ deck }: { deck: Deck }) {
     const t = setTimeout(() => setRound((r) => r && next(r)), missed ? MISS_MS : RIGHT_PAUSE);
     return () => clearTimeout(t);
   }, [last, missed]);
+
+  // Time can run out without an answer, so not in onPick.
+  const over = round !== null && isOver(round);
+  useEffect(() => {
+    if (!over) return;
+    const level = levelOf(round.answers.map((a) => a.question.word));
+    recordSpeed("lookalikes", { ms: msTaken(round), right: rightCount(round), level });
+    // Once a round, when it ends.
+  }, [over]);
 
   if (!round) return <Navigate to="/review/games" replace />;
   // Over, and past the result of the last answer.
@@ -99,7 +108,7 @@ function Session({ deck }: { deck: Deck }) {
             "lookalikes",
             answered.answers.map((a) => a.question.word),
             rightCount(answered),
-            Math.min(ROUND_MS, totalMs(answered.answers)),
+            msTaken(answered),
           );
         }}
       />

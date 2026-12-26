@@ -187,6 +187,9 @@ export const isRight = (a: Answer) => a.picked === a.question.answer;
 export const rightCount = (round: Round) => round.answers.filter(isRight).length;
 export const livesLeft = (round: Round) => livesAfter(round.answers.map(isRight));
 export const msLeft = (round: Round) => ROUND_MS - totalMs(round.answers);
+// Up to the full minute, with any time spent on a question left unanswered.
+export const msTaken = (round: Round) =>
+  round.timeUp ? ROUND_MS : Math.min(ROUND_MS, totalMs(round.answers));
 export const isOver = (round: Round) =>
   round.timeUp ||
   msLeft(round) <= 0 ||
