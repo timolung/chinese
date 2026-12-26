@@ -189,14 +189,14 @@ export function Review() {
         </p>
         <div className="grid gap-3 sm:grid-cols-2">
           <ModeCard
-            title="Review learned words"
+            title="Review all learning"
             hint={
-              learnedTotal > 0
-                ? `${learnedTotal.toLocaleString()} learned available`
-                : "Nothing learned yet"
+              learningTotal > 0
+                ? `${learningTotal} learning cards`
+                : "No learning cards yet"
             }
-            disabled={learnedTotal === 0}
-            onClick={() => go({ kind: "learned" })}
+            disabled={learningTotal === 0}
+            onClick={() => go({ kind: "learning" })}
           />
           <ModeCard
             title="Practice all starred"
@@ -209,14 +209,14 @@ export function Review() {
             onClick={() => go({ kind: "starred-all" })}
           />
           <ModeCard
-            title="Review all learning"
+            title="Review learned words"
             hint={
-              learningTotal > 0
-                ? `${learningTotal} learning cards`
-                : "No learning cards yet"
+              learnedTotal > 0
+                ? `${learnedTotal.toLocaleString()} learned available`
+                : "Nothing learned yet"
             }
-            disabled={learningTotal === 0}
-            onClick={() => go({ kind: "learning" })}
+            disabled={learnedTotal === 0}
+            onClick={() => go({ kind: "learned" })}
           />
         </div>
         <div className="flex flex-wrap gap-2">
