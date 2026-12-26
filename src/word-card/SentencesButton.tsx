@@ -14,7 +14,7 @@ export function SentencesButton({ id, word }: { id: string; word: string }) {
         <>
           <div
             onClick={() => setOpen(false)}
-            className="fixed inset-0 z-40 bg-black/40"
+            className="dim fixed inset-0 z-40 bg-black/40"
           />
           <WordPopup
             token={{ text: word, vocab_id: id }}

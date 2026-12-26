@@ -12,6 +12,7 @@ export function ProfileAvatar({ onClick }: { onClick?: () => void }) {
       to="/profile"
       onClick={onClick}
       aria-label="Profile"
+      data-sound="open"
       className={({ isActive }) =>
         "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-display text-sm font-medium transition-colors duration-200 " +
         (isActive

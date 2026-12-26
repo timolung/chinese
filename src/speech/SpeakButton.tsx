@@ -50,7 +50,7 @@ export function SpeakButton({ text, size = "md", label }: Props) {
       aria-label={label ?? `Play pronunciation of ${text}`}
       aria-pressed={playing}
       className={
-        "inline-flex touch-manipulation items-center justify-center rounded-full border transition-all duration-150 active:scale-90 " +
+        "inline-flex touch-manipulation items-center justify-center rounded-full border transition-all duration-150 " +
         sizeClass[size] +
         " " +
         (playing

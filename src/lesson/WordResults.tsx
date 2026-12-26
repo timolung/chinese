@@ -41,6 +41,7 @@ export function WordResults({
               <button
                 type="button"
                 onClick={() => setOpenId(w.id)}
+                data-tap="tint"
                 className="flex w-full text-left items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-surface-raised"
               >
                 <div className="min-w-0">

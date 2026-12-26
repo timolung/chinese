@@ -55,7 +55,9 @@ function Tile({
     <Link
       to={to}
       onClick={onClick}
-      className={`${cls} transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.99]`}
+      data-tap="drop"
+      data-sound="open"
+      className={`${cls} transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0`}
     >
       {body}
     </Link>

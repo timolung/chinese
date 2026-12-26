@@ -110,6 +110,7 @@ export function Layout() {
           <NavLink
             to="/"
             onClick={pokePanda}
+            data-sound="open"
             aria-label="Home"
             className="-m-1 inline-flex items-center justify-center rounded-full p-1 focus:outline-none focus-visible:outline-none"
           >
@@ -131,6 +132,7 @@ export function Layout() {
               closeMenu();
               triggerHop();
             }}
+            data-sound="open"
             className="text-text transition-colors duration-200 hover:text-accent"
           >
             HSK
@@ -154,6 +156,7 @@ export function Layout() {
                 <NavLink
                   key={item.to}
                   to={item.to}
+                  data-sound="open"
                   className={({ isActive }) =>
                     "transition-colors duration-200 " +
                     (isActive ? "text-accent" : "hover:text-accent")
@@ -166,6 +169,7 @@ export function Layout() {
             <button
               type="button"
               onClick={openSettings}
+              data-sound="open"
               className="transition-colors duration-200 hover:text-accent"
             >
               Settings
@@ -183,7 +187,7 @@ export function Layout() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-sm border border-border text-text transition-colors duration-200 hover:border-accent-border hover:text-accent active:scale-95 md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-sm border border-border text-text transition-colors duration-200 hover:border-accent-border hover:text-accent md:hidden"
           >
             <span className="relative block h-4 w-5">
               <span
@@ -212,7 +216,7 @@ export function Layout() {
         {menuOpen && (
           <div
             key={location.pathname}
-            className="absolute inset-x-0 top-full border-b border-border bg-surface shadow-md md:hidden"
+            className="dim absolute inset-x-0 top-full border-b border-border bg-surface shadow-md md:hidden"
           >
             <nav className="flex flex-col">
               {menuItems.map((item) => {
@@ -231,6 +235,8 @@ export function Layout() {
                     key={item.to}
                     to={item.to}
                     onClick={closeMenu}
+                    data-tap="tint"
+                    data-sound="open"
                     className={({ isActive }) =>
                       "border-t border-border px-4 py-3 text-sm transition-colors " +
                       (isActive
@@ -248,6 +254,8 @@ export function Layout() {
                   closeMenu();
                   openSettings();
                 }}
+                data-tap="tint"
+                data-sound="open"
                 className="border-t border-border px-4 py-3 text-left text-sm text-text transition-colors hover:bg-surface-raised hover:text-accent"
               >
                 Settings
@@ -362,6 +370,7 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
         <Link
           to={item.to}
           onClick={onLabelClick}
+          data-sound="open"
           aria-current={current ? "page" : undefined}
           className={
             "transition-colors duration-200 " +
@@ -383,12 +392,14 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
         {open ? (
           <div
             role="menu"
-            className="absolute left-0 top-full z-50 mt-1 min-w-[8rem] overflow-hidden rounded-md border border-border bg-surface shadow-md"
+            className="dim absolute left-0 top-full z-50 mt-1 min-w-[8rem] overflow-hidden rounded-md border border-border bg-surface shadow-md"
           >
             {item.children.map((c) => (
               <button
                 key={c.to}
                 role="menuitem"
+                data-tap="tint"
+                data-sound="open"
                 onClick={() => {
                   setOpen(false);
                   onNavigate?.();
@@ -425,6 +436,8 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
       <Link
         to={item.to}
         onClick={onLabelClick}
+        data-tap="tint"
+        data-sound="open"
         aria-current={current ? "page" : undefined}
         className={
           "flex-1 px-4 py-3 transition-colors " +
@@ -448,12 +461,14 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
       {open ? (
         <div
           role="menu"
-          className="absolute inset-x-0 top-full z-10 bg-surface"
+          className="dim absolute inset-x-0 top-full z-10 bg-surface"
         >
           {item.children.map((c) => (
             <button
               key={c.to}
               role="menuitem"
+              data-tap="tint"
+              data-sound="open"
               onClick={() => {
                 setOpen(false);
                 onNavigate?.();

@@ -270,6 +270,7 @@ export function Review() {
                     onClick={() =>
                       go({ kind: "learned", scope: { section: s } })
                     }
+                    data-tap="tint"
                     className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm text-text transition-colors hover:bg-surface-raised hover:text-accent"
                   >
                     <span className="truncate">{s}</span>
@@ -297,6 +298,7 @@ export function Review() {
                 <button
                   onClick={() => go({ kind: "section", section: s })}
                   disabled={actionable === 0}
+                  data-tap="tint"
                   className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-surface-raised disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <span className="truncate text-sm font-medium text-text">

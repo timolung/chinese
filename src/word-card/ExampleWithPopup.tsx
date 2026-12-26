@@ -26,7 +26,7 @@ export function ExampleWithPopup({ wordId }: { wordId: string }) {
         <>
           <div
             onClick={() => setOpen(null)}
-            className="fixed inset-0 z-40 bg-black/40"
+            className="dim fixed inset-0 z-40 bg-black/40"
           />
           <WordPopup token={open} onClose={() => setOpen(null)} />
         </>

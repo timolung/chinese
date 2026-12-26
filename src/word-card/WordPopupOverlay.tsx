@@ -13,7 +13,7 @@ export function WordPopupOverlay({
   if (!token) return null;
   return (
     <>
-      <div onClick={onClose} className="fixed inset-0 z-40 bg-black/40" />
+      <div onClick={onClose} className="dim fixed inset-0 z-40 bg-black/40" />
       <WordPopup token={token} onClose={onClose} />
     </>
   );

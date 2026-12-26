@@ -26,6 +26,7 @@ export function SizeChips({
             e.stopPropagation();
             onChange(opt);
           }}
+          aria-current={opt === value}
           className={
             "rounded-sm border px-2 py-0.5 text-[11px] transition-colors duration-200 " +
             (opt === value

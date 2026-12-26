@@ -38,6 +38,7 @@ export function SentenceRow({
             <button
               key={i}
               type="button"
+              data-tap="tint"
               onClick={() => {
                 onTokenTap(seg.text);
                 autoSpeak("sentenceWords", seg.text);

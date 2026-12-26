@@ -15,7 +15,7 @@ type Props = {
 
 export function CharBreakdownPopup({ glyph, lookup, onClose }: Props) {
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-32 z-[60] flex justify-center p-3 sm:bottom-40">
+    <div className="rise pointer-events-none fixed inset-x-0 bottom-32 z-[60] flex justify-center p-3 sm:bottom-40">
       <div
         onClick={(e) => {
           e.stopPropagation();

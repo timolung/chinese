@@ -21,13 +21,13 @@ export function SettingsModal() {
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4 sm:items-center"
+      className="dim fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4 sm:items-center"
       onClick={closeSettings}
     >
       <div
         role="dialog"
         aria-label="Settings"
-        className="w-full max-w-md space-y-4 rounded-lg border border-border bg-bg p-4 shadow-xl"
+        className="rise w-full max-w-md space-y-4 rounded-lg border border-border bg-bg p-4 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">

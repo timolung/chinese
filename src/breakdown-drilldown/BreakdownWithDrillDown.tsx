@@ -71,7 +71,7 @@ export function BreakdownWithDrillDown({ word, breakdown }: Props) {
               e.stopPropagation();
               close();
             }}
-            className="fixed inset-0 z-[55] bg-black/40"
+            className="dim fixed inset-0 z-[55] bg-black/40"
           />
           <CharBreakdownPopup
             glyph={activeGlyph}

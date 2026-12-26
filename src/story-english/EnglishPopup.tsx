@@ -5,8 +5,8 @@ type Props = { chinese: string; english: string; onClose: () => void };
 export function EnglishPopup({ chinese, english, onClose }: Props) {
   return (
     <>
-      <div onClick={onClose} className="fixed inset-0 z-40 bg-black/40" />
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center p-3 sm:bottom-4">
+      <div onClick={onClose} className="dim fixed inset-0 z-40 bg-black/40" />
+      <div className="rise pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center p-3 sm:bottom-4">
         <div
           role="dialog"
           aria-label="English"

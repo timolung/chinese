@@ -39,6 +39,7 @@ export function CharacterRow({
               : undefined,
           })
         }
+        data-tap="tint"
         className="flex w-full items-center gap-4 px-4 py-3 text-left hover:bg-surface-raised"
       >
         <span className={`zh text-4xl leading-none ${color}`}>{char}</span>
@@ -52,6 +53,7 @@ export function CharacterRow({
         <button
           type="button"
           onClick={() => onOpen({ text: example.simplified, vocab_id: example.id })}
+          data-tap="tint"
           className="-mt-2 block w-full truncate pb-3 pl-[4.25rem] pr-4 pt-1 text-left text-sm text-text-dim hover:bg-surface-raised"
         >
           <span className="zh text-text-muted">{example.simplified}</span> {example.english[0]}

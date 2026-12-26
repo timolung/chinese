@@ -119,7 +119,7 @@ export function VideoPlayer() {
           {/* Tap-outside backdrop to close + resume */}
           <div
             onClick={closePopupAndResume}
-            className="fixed inset-0 z-40 bg-black/40"
+            className="dim fixed inset-0 z-40 bg-black/40"
           />
           <WordPopup token={pressedToken} onClose={closePopupAndResume} />
         </>

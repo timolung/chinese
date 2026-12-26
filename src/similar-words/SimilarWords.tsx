@@ -24,6 +24,7 @@ export function SimilarWords({
         type="button"
         onClick={() => setOpen(!open)}
         aria-expanded={open}
+        data-tap="tint"
         className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm text-text-muted transition-colors hover:text-accent"
       >
         <span className="min-w-0 truncate">

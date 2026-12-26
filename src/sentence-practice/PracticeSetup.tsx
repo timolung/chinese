@@ -79,7 +79,12 @@ export function PracticeSetup() {
         </h2>
         <div className="flex flex-wrap gap-2">
           {DECKS.map(([k, label]) => (
-            <button key={k} className={pill(deckKey === k)} onClick={() => setDeckKey(k)}>
+            <button
+              key={k}
+              aria-current={deckKey === k}
+              className={pill(deckKey === k)}
+              onClick={() => setDeckKey(k)}
+            >
               {label}
             </button>
           ))}
@@ -110,6 +115,7 @@ export function PracticeSetup() {
             <button
               key={t.key}
               onClick={() => setType(t.key)}
+              aria-current={type === t.key}
               className={
                 "rounded-lg border px-3 py-2 text-left transition-colors " +
                 (type === t.key

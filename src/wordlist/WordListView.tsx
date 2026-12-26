@@ -79,7 +79,8 @@ export function WordListView({ bucket, items, progress }: Props) {
                 <Link
                   to={`/word/${v.id}`}
                   state={{ back: { href: backHref, label: backLabel } }}
-                  className="flex items-baseline justify-between gap-3 px-3 py-3 active:bg-surface-raised sm:px-4"
+                  data-tap="tint"
+                  className="flex items-baseline justify-between gap-3 px-3 py-3 sm:px-4"
                 >
                   <div className="flex min-w-0 flex-1 items-baseline gap-2">
                     <span className="zh text-2xl text-text">{v.simplified}</span>

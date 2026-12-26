@@ -97,6 +97,7 @@ export function ExamplePanel({
               <button
                 key={i}
                 type="button"
+                data-tap="tint"
                 onClick={(e) => {
                   e.stopPropagation();
                   onTokenTap(seg.text);

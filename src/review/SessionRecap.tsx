@@ -111,7 +111,7 @@ export function SessionRecap({
         <>
           <div
             onClick={closePopup}
-            className="fixed inset-0 z-40 bg-black/40"
+            className="dim fixed inset-0 z-40 bg-black/40"
           />
           <WordPopup token={popupToken} onClose={closePopup} />
         </>
@@ -127,6 +127,7 @@ function RecapRow({ row, onTap }: { row: Row; onTap: (r: Row) => void }) {
       <button
         type="button"
         onClick={() => onTap(row)}
+        data-tap="tint"
         className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-surface-raised"
       >
         <div className="min-w-0">

@@ -18,6 +18,7 @@ export function FrontHintsSetting() {
         <button
           type="button"
           role="switch"
+          data-sound="pick"
           aria-checked={showFrontHints}
           aria-label="Toggle front-of-card hints"
           onClick={() => setShowFrontHints(!showFrontHints)}

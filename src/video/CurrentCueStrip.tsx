@@ -58,6 +58,7 @@ export function CurrentCueStrip({
               onTokenTap(tok);
             }}
             onContextMenu={(e) => e.preventDefault()}
+            data-tap="tint"
             className={`zh ${tokenClass(state)}`}
             style={{
               userSelect: "none",

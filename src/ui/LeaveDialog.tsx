@@ -23,7 +23,7 @@ export function LeaveDialog() {
   return (
     <div
       onClick={stay}
-      className="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 p-4"
+      className="dim fixed inset-0 z-[90] flex items-center justify-center bg-black/70 p-4"
     >
       <div
         role="alertdialog"
@@ -31,7 +31,7 @@ export function LeaveDialog() {
         aria-labelledby="leave-title"
         aria-describedby="leave-message"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-sm space-y-4 rounded-lg border border-border bg-surface p-5 shadow-xl"
+        className="rise w-full max-w-sm space-y-4 rounded-lg border border-border bg-surface p-5 shadow-xl"
       >
         <div>
           <h2 id="leave-title" className="font-display text-xl font-medium text-text">

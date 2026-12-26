@@ -110,6 +110,8 @@ function LessonRow({
           {lesson.completed ? (
             <Link
               to={summary}
+              data-tap="card"
+              data-sound="open"
               // Stretched over the card, so tapping anywhere but a word or
               // another button opens the summary.
               className="rounded-md after:absolute after:inset-0 border border-border px-3 py-1.5 text-sm text-text-muted transition-colors hover:border-accent-border hover:text-accent"

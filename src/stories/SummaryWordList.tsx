@@ -63,6 +63,7 @@ function WordRow({
       <button
         type="button"
         onClick={() => onTap(word)}
+        data-tap="tint"
         className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-surface-raised"
       >
         <div className="min-w-0">

@@ -137,6 +137,60 @@ select.text-accent-fg {
   }
 }
 
+/* Taps (src/tap): the drop on a tile, its place and size set by press.ts. */
+[data-tap="drop"] {
+  position: relative;
+  overflow: clip;
+}
+[data-tap="drop"]::after {
+  content: "";
+  position: absolute;
+  left: var(--drop-x, 0);
+  top: var(--drop-y, 0);
+  width: var(--drop-size, 0);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--sage-200);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Popups: the page behind dims while the card rises. They close at once. */
+@keyframes dim {
+  from { opacity: 0; }
+}
+.dim,
+.rise {
+  animation: dim 0.15s ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+  }
+  .rise {
+    animation: rise 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Rings.tsx */
+  @keyframes ring-out {
+    from { opacity: 0.7; transform: scale(0.5); }
+    to { opacity: 0; transform: scale(var(--ring-to)); }
+  }
+  .ring-out {
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    animation: ring-out 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ring-out-1 { --ring-to: 2; }
+  .ring-out-2 { --ring-to: 2.45; animation-delay: 0.09s; }
+  .ring-out-3 { --ring-to: 2.9; animation-delay: 0.18s; }
+}
+
 /* Daily streak banner slide-in (keeps the -50% x centering). */
 @keyframes streak-in {
   from { opacity: 0; transform: translate(-50%, -12px); }

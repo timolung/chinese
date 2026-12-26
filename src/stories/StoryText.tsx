@@ -108,6 +108,7 @@ function Token({
         e.stopPropagation();
         onTap(token);
       }}
+      data-tap="tint"
       className={`touch-manipulation ${tokenClass(tokenStateFrom(token, progress, isActive))}`}
     >
       {char === null ? (

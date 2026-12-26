@@ -60,6 +60,7 @@ export function Ranking({
                 ) : null}
                 <button
                   type="button"
+                  data-tap="tint"
                   aria-expanded={open === name}
                   onClick={() => setOpen(open === name ? null : name)}
                   className={

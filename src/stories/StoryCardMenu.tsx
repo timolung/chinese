@@ -47,7 +47,7 @@ export function StoryCardMenu({ storyId, read, hasPlace, children }: Props) {
             }}
             className="fixed inset-0 z-40"
           />
-          <div className="absolute right-1.5 top-8 z-50 overflow-hidden rounded-md border border-border bg-surface text-sm shadow-md">
+          <div className="rise absolute right-1.5 top-8 z-50 overflow-hidden rounded-md border border-border bg-surface text-sm shadow-md">
             {read ? (
               <>
                 <Link
@@ -56,6 +56,7 @@ export function StoryCardMenu({ storyId, read, hasPlace, children }: Props) {
                     e.stopPropagation();
                     setOpen(false);
                   }}
+                  data-tap="tint"
                   className="block whitespace-nowrap px-3 py-2 text-left text-text transition-colors hover:bg-surface-raised hover:text-accent"
                 >
                   View summary
@@ -68,6 +69,7 @@ export function StoryCardMenu({ storyId, read, hasPlace, children }: Props) {
                     markUnread(storyId);
                     setOpen(false);
                   }}
+                  data-tap="tint"
                   className="block w-full whitespace-nowrap px-3 py-2 text-left text-text transition-colors hover:bg-surface-raised hover:text-accent"
                 >
                   Mark unread
@@ -83,6 +85,7 @@ export function StoryCardMenu({ storyId, read, hasPlace, children }: Props) {
                   resetPlace(storyId);
                   setOpen(false);
                 }}
+                data-tap="tint"
                 className="block w-full whitespace-nowrap px-3 py-2 text-left text-text transition-colors hover:bg-surface-raised hover:text-accent"
               >
                 Reset progress

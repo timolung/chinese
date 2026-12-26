@@ -112,6 +112,7 @@ export function WordOrder({
             key={i}
             disabled={done}
             {...tile(pos)}
+            data-tap="none"
             className={
               tileCls +
               " touch-none select-none [-webkit-touch-callout:none]" +

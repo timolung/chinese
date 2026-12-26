@@ -19,7 +19,7 @@ export function AwardBadge({ award }: { award: Award | null | undefined }) {
         type="button"
         aria-label={text}
         onClick={() => setTaps((n) => n + 1)}
-        className="flex h-11 w-11 items-center justify-center text-2xl transition-transform active:scale-90"
+        className="flex h-11 w-11 items-center justify-center text-2xl transition-transform"
       >
         {emoji}
       </button>

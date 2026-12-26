@@ -35,6 +35,7 @@ export function Tap({
   return (
     <button
       type="button"
+      data-tap="tint"
       onClick={(e) => {
         e.stopPropagation();
         onWordTap(word);

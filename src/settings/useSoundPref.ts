@@ -1,11 +1,12 @@
 // Per-context "read aloud" preferences (all default off), and the sounds for
-// right and wrong answers (on). Per-browser, like the other UI prefs;
+// right and wrong answers and for taps (on). Per-browser, like the other UI prefs;
 // singleton + localStorage.
 
 import { useSyncExternalStore } from "react";
 
 export type SoundKind =
   | "effects"
+  | "taps"
   | "sentenceWords"
   | "practiceAnswers"
   | "flashcards"
@@ -19,6 +20,7 @@ export type SoundPrefs = Record<SoundKind, boolean>;
 const KEY = "sound.prefs.v1";
 const DEFAULTS: SoundPrefs = {
   effects: true,
+  taps: true,
   sentenceWords: false,
   practiceAnswers: false,
   flashcards: false,

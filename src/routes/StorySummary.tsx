@@ -204,7 +204,7 @@ export function StorySummary() {
         <>
           <div
             onClick={closePopup}
-            className="fixed inset-0 z-40 bg-black/40"
+            className="dim fixed inset-0 z-40 bg-black/40"
           />
           <WordPopup token={popupToken} onClose={closePopup} />
         </>

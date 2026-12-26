@@ -45,7 +45,7 @@ export function SentencePlayButton({
         play();
       }}
       className={
-        "inline-flex touch-manipulation items-center justify-center gap-1.5 border transition-all duration-150 active:scale-90 " +
+        "inline-flex touch-manipulation items-center justify-center gap-1.5 border transition-all duration-150 " +
         (playing
           ? "border-accent bg-accent text-accent-fg shadow-[0_0_0_4px_var(--accent-bg)] "
           : "border-border bg-surface text-text-muted hover:border-accent-border hover:text-accent ") +

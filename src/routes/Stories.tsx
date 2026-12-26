@@ -276,6 +276,7 @@ function Chip({ active, onClick, label, size = "default" }: ChipProps) {
   return (
     <button
       onClick={onClick}
+      aria-pressed={active}
       className={`${pad} whitespace-nowrap rounded-sm border transition-colors duration-200 ${
         active
           ? "border-accent bg-accent-bg text-accent-fg"

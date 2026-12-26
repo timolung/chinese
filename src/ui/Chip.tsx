@@ -12,7 +12,11 @@ export function Chip({ label, active, onClick, size = "md" }: Props) {
     ? "border-accent bg-accent-bg text-accent-fg"
     : "border-border bg-surface text-text-muted hover:border-accent-border hover:text-accent";
   return (
-    <button onClick={onClick} className={`${base} ${sz} ${state}`}>
+    <button
+      onClick={onClick}
+      aria-pressed={active}
+      className={`${base} ${sz} ${state}`}
+    >
       {label}
     </button>
   );

@@ -84,7 +84,9 @@ export function Video() {
               <li key={v.id}>
                 <Link
                   to={`/video/${v.id}`}
-                  className="flex gap-3 rounded-lg border border-border bg-surface p-3 transition-colors active:border-accent-border"
+                  data-tap="drop"
+                  data-sound="open"
+                  className="flex gap-3 rounded-lg border border-border bg-surface p-3"
                 >
                   <img
                     src={`https://i.ytimg.com/vi/${v.youtube_id}/mqdefault.jpg`}

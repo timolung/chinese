@@ -22,6 +22,7 @@ export function WordSentences({
         type="button"
         onClick={() => setOpen(!open)}
         aria-expanded={open}
+        data-tap="tint"
         className="flex w-full items-center justify-between px-4 py-3 text-left text-sm text-text-muted transition-colors hover:text-accent"
       >
         <span>Sentences{sentences ? ` (${sentences.length})` : ""}</span>

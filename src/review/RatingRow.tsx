@@ -51,7 +51,7 @@ function RatingRow({ onRate, waits }: Props) {
         <button
           key={b.rating}
           onClick={() => onRate(b.rating)}
-          className={`min-h-[62px] rounded-lg border px-3 py-3 text-sm font-medium transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.99] ${b.style}`}
+          className={`min-h-[62px] rounded-lg border px-3 py-3 text-sm font-medium transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 ${b.style}`}
         >
           <div className="font-display">{b.label}</div>
           {waits[b.rating] && <div className="text-xs opacity-70">{waits[b.rating]}</div>}

@@ -1,9 +1,11 @@
 // Settings section: sound effects, and one auto-play toggle per context.
 
+import { tapSound } from "../tap/press.ts";
 import { setSoundOn, useSoundPrefs, type SoundKind } from "./useSoundPref.ts";
 
 const ROWS: Array<[SoundKind, string, string]> = [
   ["effects", "Sound effects", "A short sound for right and wrong answers in games, lessons and sentence practice."],
+  ["taps", "Tap sounds", "A soft drop when you open something, a tick for tabs and switches."],
   ["sentenceWords", "Sentence words", "Say a word when you tap it in a sentence or place a word-order tile."],
   ["practiceAnswers", "Practice answers", "Play the sentence when a practice answer is shown."],
   ["flashcards", "Flashcards", "Say the word when you flip a card."],
@@ -27,9 +29,13 @@ export function SoundSetting() {
             <button
               type="button"
               role="switch"
+              data-sound="pick"
               aria-checked={on}
               aria-label={`Toggle sound: ${title}`}
-              onClick={() => setSoundOn(kind, !on)}
+              onClick={() => {
+                setSoundOn(kind, !on);
+                if (kind === "taps" && !on) tapSound("on"); // to hear what it does
+              }}
               className={
                 "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors duration-150 " +
                 (on ? "border-accent-border bg-accent-bg" : "border-border bg-surface-raised")

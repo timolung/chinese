@@ -12,7 +12,9 @@ export function StoryCard({ entry, read, badge }: Props) {
   return (
     <Link
       to={`/stories/${entry.id}`}
-      className="group flex items-start gap-3 rounded-lg border border-border bg-surface p-3 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent-border hover:shadow-md active:translate-y-0 active:scale-[0.99]"
+      data-tap="drop"
+      data-sound="open"
+      className="group flex items-start gap-3 rounded-lg border border-border bg-surface p-3 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent-border hover:shadow-md active:translate-y-0"
     >
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">

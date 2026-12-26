@@ -2,6 +2,7 @@
 
 export type Note = {
   hz: number;
+  to?: number; // slides here from hz
   at: number; // seconds from the start
   len: number;
   gain: number;

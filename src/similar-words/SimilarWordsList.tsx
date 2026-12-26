@@ -51,6 +51,7 @@ function Row({
         <button
           type="button"
           onClick={() => onWordTap(w)}
+          data-tap="tint"
           className="text-text underline decoration-text-dim/50 decoration-dotted underline-offset-[6px] transition-colors hover:text-accent"
         >
           {name}

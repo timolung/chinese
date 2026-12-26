@@ -312,6 +312,7 @@ export function Library() {
                     to={`/word/${v.id}`}
                     state={{ fromLibrarySearch: sp.toString() }}
                     onClick={() => autoSpeak("library", v.simplified)}
+                    data-tap="tint"
                     className="flex min-w-0 flex-1 items-baseline gap-2"
                   >
                     <span className="zh text-2xl text-text">{v.simplified}</span>

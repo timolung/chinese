@@ -62,7 +62,7 @@ export function WordPopup({ token: tokenProp, onClose, initialView }: Props) {
   const meta = v ? vocabMeta(v) : token.cedict ? "CEDICT" : "No dictionary entry";
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center p-3 sm:bottom-4">
+    <div className="rise pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center p-3 sm:bottom-4">
       <div
         onClick={onClose}
         className="pointer-events-auto w-full max-w-md cursor-pointer space-y-3 rounded-lg border border-border bg-surface/95 p-4 shadow-md backdrop-blur"

@@ -84,7 +84,7 @@ function IconButton({
       aria-label={label}
       onClick={onClick}
       disabled={disabled}
-      className={`${narrow ? "w-9" : "w-11"} flex h-11 touch-manipulation items-center justify-center rounded-md text-text transition-colors hover:text-accent active:scale-95 disabled:opacity-30`}
+      className={`${narrow ? "w-9" : "w-11"} flex h-11 touch-manipulation items-center justify-center rounded-md text-text transition-colors hover:text-accent disabled:opacity-30`}
     >
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
         {children}

@@ -28,8 +28,8 @@ export function RecapSentence({
   };
   return (
     <>
-      <div onClick={close} className="fixed inset-0 z-30 bg-black/40" />
-      <div className="fixed inset-x-3 top-1/4 z-30 mx-auto max-w-lg rounded-xl border border-border bg-surface p-4 shadow-xl">
+      <div onClick={close} className="dim fixed inset-0 z-30 bg-black/40" />
+      <div className="rise fixed inset-x-3 top-1/4 z-30 mx-auto max-w-lg rounded-xl border border-border bg-surface p-4 shadow-xl">
         <div className="flex items-center justify-between">
           <span className="text-xs uppercase tracking-wide text-text-dim">Sentence</span>
           <button onClick={close} className="text-sm text-text-muted hover:text-accent">

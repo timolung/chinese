@@ -324,7 +324,7 @@ work to a feature folder.
 ```mermaid
 flowchart TB
   R[src/routes] --> F[Feature folders<br/>lesson, sentence-practice, timed,<br/>lookalikes, stories, feed, ...]
-  F --> B[Shared pieces<br/>ui, word-card, sentences, speech,<br/>breakdown-drilldown, similar-words, games, feedback]
+  F --> B[Shared pieces<br/>ui, word-card, sentences, speech,<br/>breakdown-drilldown, similar-words, games, feedback, tap]
   B --> D[src/data<br/>useVocab, useProgress, useEnrichment]
   D --> J[(data/*.json)]
   D <-. sync.ts .-> AS[Apps Script Web App]
@@ -423,7 +423,32 @@ don't use it.
   games the question box shakes too. Only for answers the app judges itself:
   never for flashcard ratings or Missed / Close / Got it. A silent phone stays
   silent until a word has been read aloud. "Sound effects" in Settings turns the
-  sounds off.
+  sounds off. `audio.ts` holds the one audio context, also for the tap sounds.
+- **Tap feedback** (`tap`): `press.ts` listens to every tap in the app, so a new
+  button needs nothing: it shrinks a few pixels and springs back, to the end
+  however short the tap. Two attributes say more:
+
+  | `data-tap` | For | Motion |
+  |---|---|---|
+  | (none) | buttons, chips, tabs, answers | shrinks and springs back |
+  | `drop` | tiles that open something | also a drop from the finger; the page opens no sooner than 0.12 s after the touch, so it is seen |
+  | `tint` | words in a text, rows in a list | a tint, nothing moves |
+  | `card` | a link stretched over its card with `::after` | a tint on the card |
+  | `none` | what is dragged | nothing |
+
+  | `data-sound` | For | Sound |
+  |---|---|---|
+  | (none) | everything else: filters, sizes, all of a lesson, game or review | silent |
+  | `open` | menu entries, tiles | a deep drop |
+  | `pick` | tabs, switches in Settings | a tick, for a switch up when it turns on and down when off (from `aria-checked`) |
+
+  Keep it that way: the more often something is tapped, the less it should do.
+  The Learn pages share a frame (`ui/LearnLayout.tsx`) that holds their tabs, so
+  the highlight can slide. Other pages fade in (`PageFade.tsx`, opacity only, as a
+  transform would move the bars fixed to the bottom). Popups get `.dim` and
+  `.rise` (`index.css`) and close at once. `Rings.tsx` is for rare moments: a new
+  high score, a perfect or great lesson. With Reduce Motion on, only colors, fades
+  and sounds are left. "Tap sounds" in Settings turns the sounds off.
 
 ## Google Sheets backend
 
