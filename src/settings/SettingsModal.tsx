@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { closeSettings, useSettingsOpen } from "./settingsOpen.ts";
 import { SoundSetting } from "./SoundSetting.tsx";
 import { FrontHintsSetting } from "./FrontHintsSetting.tsx";
+import { ThemeSetting } from "./ThemeSetting.tsx";
 
 export function SettingsModal() {
   const open = useSettingsOpen();
@@ -41,6 +42,7 @@ export function SettingsModal() {
             Close
           </button>
         </div>
+        <ThemeSetting />
         <SoundSetting />
         <FrontHintsSetting />
       </div>

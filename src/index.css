@@ -67,8 +67,6 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* Dark-mode native chrome (scrollbars, native calendar, etc.). */
-  color-scheme: dark;
 }
 
 /* Mobile Safari / Android Chrome render the native <select> caret in

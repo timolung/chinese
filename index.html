@@ -12,6 +12,20 @@
       rel="stylesheet"
     />
     <title>HSK</title>
+    <meta name="theme-color" content="#0f0d0a" />
+    <script>
+      // The look, before anything is drawn. Same as lookOf in src/theme/theme.ts.
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem("theme.v1");
+        } catch (e) {}
+        var light =
+          theme === "light" ||
+          (theme === "auto" && matchMedia("(prefers-color-scheme: light)").matches);
+        document.documentElement.dataset.theme = light ? "light" : "dark";
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

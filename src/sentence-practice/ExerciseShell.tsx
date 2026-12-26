@@ -73,7 +73,7 @@ export function ExerciseShell({
               {retry ? " · retry" : ""}
             </span>
           </div>
-          <div className="h-1 w-full overflow-hidden rounded-full bg-surface">
+          <div className="h-1 w-full overflow-hidden rounded-full bg-border">
             <div
               className="h-full bg-accent transition-[width] duration-200"
               style={{ width: `${(position / total) * 100}%` }}

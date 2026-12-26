@@ -124,7 +124,9 @@ export function PracticeSetup() {
               }
             >
               <div className="text-sm font-medium text-text">{t.label}</div>
-              <div className="text-xs text-text-dim">{t.hint}</div>
+              <div className={`text-xs ${type === t.key ? "text-accent-soft" : "text-text-dim"}`}>
+                {t.hint}
+              </div>
             </button>
           ))}
         </div>

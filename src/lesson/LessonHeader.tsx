@@ -19,7 +19,7 @@ export function LessonHeader({ run, onExit }: { run: Run; onExit: () => void }) 
           {exercisesDone(run) ? "" : ` · ${wordsThrough(run)} of ${run.words.length} words done`}
         </span>
       </div>
-      <div className="h-1 w-full overflow-hidden rounded-full bg-surface">
+      <div className="h-1 w-full overflow-hidden rounded-full bg-border">
         <div
           className="h-full bg-accent transition-[width] duration-200"
           style={{ width: `${progressOf(run) * 100}%` }}

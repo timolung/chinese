@@ -1,5 +1,5 @@
 /* What this app adds to the shared design tokens (design-tokens.dark.css, an exact copy):
-   a third color, clay, a burnt orange.
+   a third color, clay, a burnt orange, and the light look.
 
    What each color means, on every screen:
      sage  --accent     right, learned, the main action, where you are
@@ -9,7 +9,7 @@
      blue  --info       easy
 
    Text uses the colors above. --mark (clay) and --mark-sage are for what is large or a
-   shape: stars, big numbers, icons, charts. */
+   shape: stars, big numbers, icons, charts. In light those can be brighter than text. */
 
 :root {
   --highlight: #de9969;
@@ -26,4 +26,57 @@
   /* The arrow of a <select>, in the colors of its label. */
   --chevron: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b5ac9e' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
   --chevron-on: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eff4ee' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+}
+
+/* Light: the neutrals and shadows of the shared light tokens on a whiter page, and colors
+   deep enough for small text (4.5 to 1, also on a 15% tint of themselves). */
+:root[data-theme="light"] {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --surface-raised: #f3efe8;
+  --border: #e3dcd2;
+  --border-hover: #c9bfb2;
+  --text: #1a1714;
+  --text-muted: #5a4f42;
+  --text-dim: #746b61;
+
+  --accent: #4b674a;
+  --accent-hover: var(--sage-900);
+  --accent-active: var(--sage-900);
+  --accent-bg: #e2ebe0;
+  --accent-border: #b4c6b2;
+  --accent-fg: var(--sage-900);
+  --accent-soft: var(--sage-800);
+  --warn: #8f4a59;
+  --info: #466184;
+
+  --highlight: #924d11;
+  --highlight-bg: #f8ebe0;
+  --highlight-border: #e4c0a2;
+  --mark: #c06d2e;
+  --mark-soft: #f3d3ba;
+  --mark-sage: #738d72;
+  --faded: 1;
+
+  --tap-tint: rgb(75 103 74 / 0.38);
+  --drop: var(--sage-800);
+  --chevron: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a4f42' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  --chevron-on: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a3a2d' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+
+  --shadow-sm: 0 1px 2px 0 rgba(26, 23, 20, 0.08);
+  --shadow-md: 0 4px 12px -2px rgba(26, 23, 20, 0.12);
+  --shadow-lg: 0 12px 32px -8px rgba(26, 23, 20, 0.16);
+}
+
+/* The browser's own parts: scrollbars, select menus. */
+:root {
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Set for the moment the look changes, or every button would fade at its own pace. */
+.changing-look * {
+  transition: none !important;
 }

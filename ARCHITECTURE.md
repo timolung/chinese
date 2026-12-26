@@ -449,6 +449,17 @@ don't use it.
   `.rise` (`index.css`) and close at once. `Rings.tsx` is for rare moments: a new
   high score, a perfect or great lesson. With Reduce Motion on, only colors, fades
   and sounds are left. "Tap sounds" in Settings turns the sounds off.
+- **Colors and light mode** (`src/theme/`): `colors.css` goes on top of the
+  shared dark tokens. It adds clay and holds the light look, under
+  `data-theme="light"` on `<html>`. Sage is right, learned, the main action and
+  where you are. Clay is still to learn, starred, almost right and what you
+  earned, never a main button or link. Rose is wrong, blue is easy. `--mark` is
+  the clay for shapes and large numbers, `--highlight` the one for text. The
+  choice (dark, light or as the device) is in localStorage under `theme.v1` and
+  isn't synced; a script in `index.html` sets it before the first paint. A new
+  color goes into `colors.css` in both looks and gets a name in the `@theme` of
+  `index.css`. Tests fail when text gets too pale in either look and when a
+  component has a color of its own.
 
 ## Google Sheets backend
 

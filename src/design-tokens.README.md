@@ -11,6 +11,10 @@
 
 Both CSS files declare the **same token names** — a consumer site imports exactly one. There is no runtime toggle.
 
+> **In the chinese app:** it has a dark and light switch and a third color, clay, which
+> takes the place of the sand `--highlight`. Both are in `src/theme/colors.css`, on top of the
+> dark tokens; these shared files stay an exact copy. See `ARCHITECTURE.md`.
+
 ## Variants and scope
 
 | Site | Variant |

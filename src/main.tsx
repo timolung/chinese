@@ -4,7 +4,9 @@ import "./index.css";
 import { App } from "./App.tsx";
 import { prefetchCorpusOnIdle } from "./sentences/corpusStore.ts";
 import { startTapFeedback } from "./tap/press.ts";
+import { startTheme } from "./theme/theme.ts";
 
+startTheme();
 startTapFeedback();
 
 createRoot(document.getElementById("root")!).render(
