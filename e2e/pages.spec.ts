@@ -1,0 +1,52 @@
+import { readFileSync } from "node:fs";
+import { expect, learned, test, vocab } from "./phone.ts";
+
+const [video] = JSON.parse(readFileSync("data/videos.json", "utf8"));
+const story = "chengyugushi-hsk1-ch01";
+const [word] = vocab;
+
+// The page, and something only it shows once its data is there.
+const PAGES: [path: string, shows: string][] = [
+  ["/review", "Due today"],
+  ["/review/sentences", "Sentence practice"],
+  ["/review/lessons", "New lesson"],
+  ["/review/games", "Look-alikes"],
+  ["/library", `${vocab.length.toLocaleString("en")} shown`],
+  ["/library/grammar", "Pick a pattern"],
+  [`/word/${word.id}`, word.pinyin],
+  ["/words/learned", "300 total"],
+  ["/video", video.title_zh],
+  [`/video/${video.id}`, video.title_zh],
+  ["/feed", "·"],
+  ["/stories", "Section filter"],
+  [`/stories/${story}`, "守株待兔"],
+  [`/stories/${story}/summary`, "This story's words"],
+  ["/profile", "Current streak"],
+  ["/leaderboard", "Leaderboard"],
+];
+
+for (const look of ["dark", "light"])
+  test(`every page opens, in ${look}`, async ({ cloud, phone }) => {
+    cloud.add(...learned(vocab.slice(0, 300)));
+    const page = await phone("/review", { "theme.v1": look });
+    await expect(page.locator("html")).toHaveAttribute("data-theme", look);
+    for (const [path, shows] of PAGES)
+      await test.step(path, async () => {
+        await page.goto(`./#${path}`);
+        await expect(page.getByText(shows).filter({ visible: true }).first()).toBeVisible();
+        expect(new URL(page.url()).hash).toBe(`#${path}`); // not sent elsewhere
+      });
+  });
+
+test("logs in, and says so when the password is wrong", async ({ phone, cloud }) => {
+  cloud.add(...learned(vocab.slice(0, 41)));
+  const page = await phone("/profile", { "auth.v1": "" });
+  await page.getByRole("button", { name: "Demo" }).click();
+  await page.getByPlaceholder("Password").fill("wrong");
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("Password incorrect")).toBeVisible();
+  await page.getByPlaceholder("Password").fill("test");
+  await page.keyboard.press("Enter");
+  await expect(page.getByPlaceholder("Password")).toHaveCount(0);
+  await expect(page.locator("main")).toContainText("41"); // words learned, from the sheet
+});

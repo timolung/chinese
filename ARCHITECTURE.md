@@ -668,8 +668,19 @@ Pages serves one site, so only `main` publishes.
 
 ## Tests
 
-Not in CI and no `npm test`; two runners:
+`npm test` runs both kinds and builds in between. The deploy runs it too, and a
+failure stops it: the site stays as it was.
 
-- `node --test $(grep -rl node:test src --include='*.test.ts')`
-- `npx vitest run src/<folder>` for the rest, and `npx vitest run scripts` for
-  the two Apps Scripts (vitest isn't installed)
+- **Unit tests** (`npm run test:unit`, vitest): next to the code they test, and
+  for the two Apps Scripts in `scripts/`.
+- **Feature tests** (`npm run test:e2e`, Playwright with WebKit at iPhone size, in
+  `e2e/`): only what must never break, not how things look or sound. Every page
+  opens, login, a flashcard session, the sentence exercises, a whole lesson, both
+  games, a word card in a story, settings after a reload, progress made offline or
+  on two devices.
+
+`e2e/phone.ts` gives each test a phone that is logged in, and a Google that is the
+real Apps Scripts over sheets in memory (`scripts/lib/fake-google.mjs`). Nothing
+reaches the internet. `e2e/answers.ts` finds the right answers in the app's own
+data. When one fails, `npx playwright show-trace` with the file it names replays it.
+On a new machine run `npx playwright install webkit` once.

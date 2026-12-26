@@ -1,0 +1,94 @@
+// Finds the right answer to what is on screen, in the app's own data.
+
+import { readFileSync } from "node:fs";
+import { expect, type Page } from "@playwright/test";
+import { shortMeaning } from "../src/games/meaning.ts";
+import { vocab } from "./phone.ts";
+
+type Sentence = { zh: string; en: string; tok: string[] };
+const FILES = ["sentence-corpus", "sentences-tatoeba", "sentences-wiktionary", "sentences-adapted"];
+const sentences: Sentence[] = FILES.flatMap(
+  (file) => JSON.parse(readFileSync(`data/${file}.json`, "utf8")).sentences,
+);
+
+const button = (page: Page, name: string | RegExp) =>
+  page.getByRole("button", { name, exact: typeof name === "string" });
+
+// Turns over the card on screen and rates it.
+export async function rateCard(page: Page, rating: "Again" | "Hard" | "Good" | "Easy") {
+  const turn = page.getByText("Tap the card to reveal.");
+  await page.locator("main .zh").first().click();
+  await expect(turn).toBeHidden();
+  await button(page, new RegExp(`^${rating}`)).click();
+}
+
+// Answers the sentence exercise on screen, right, and goes on to the next.
+export async function answerSentence(page: Page) {
+  const main = page.locator("main");
+  const kind = await main.locator("h1").innerText();
+  if (/blank/i.test(kind)) {
+    if (await button(page, "Show English").isVisible()) await button(page, "Show English").click();
+    const line = (await main.locator("p.zh").first().innerText()).replace(/\s/g, "");
+    const choices = await main.locator(".grid button").allInnerTexts();
+    for (const choice of blanksOf(line, choices, await main.innerText()))
+      await main.locator(".grid").getByText(choice, { exact: true }).click();
+  } else if (/order/i.test(kind)) {
+    const tiles = main.locator("button.zh");
+    const words = await tiles.allInnerTexts();
+    const shown = await main.innerText();
+    const fits = sentences.filter((s) => s.tok.every((t) => words.includes(t)));
+    const sentence = fits.find((s) => shown.includes(s.en)) ?? fits.find((s) => s.tok.length === words.length)!;
+    if (!sentence) throw new Error(`no sentence for ${words} in: ${shown}`);
+    const used = new Set<number>();
+    for (const [placed, word] of sentence.tok.entries()) {
+      const i = words.findIndex((w, n) => w === word && !used.has(n));
+      used.add(i);
+      await tiles.nth(placed + i).click(); // the placed ones come first
+    }
+    await button(page, "Check").click();
+  } else {
+    const shown = await main.innerText();
+    const toChinese = /into Chinese/i.test(kind);
+    const sentence = sentences.find((s) => shown.includes(toChinese ? s.en : s.zh))!;
+    await main.locator("textarea").fill(toChinese ? sentence.zh : sentence.en);
+    await button(page, "Check").click();
+  }
+  // Marked right. Two sentences can have the same meaning; then the learner grades.
+  await expect(main.locator(".animate-right").or(button(page, "Got it")).first()).toBeVisible();
+  await button(page, /^(Next|Got it)$/).click();
+}
+
+function blanksOf(line: string, choices: string[], shown: string): string[] {
+  const parts = line.split("＿");
+  for (const { zh, en } of sentences) {
+    if (!shown.includes(en)) continue;
+    let rest = zh.replace(/\s/g, "");
+    const picks: string[] = [];
+    for (const [i, part] of parts.entries()) {
+      if (!rest.startsWith(part)) break;
+      rest = rest.slice(part.length);
+      if (i === parts.length - 1) return rest === "" ? picks : [];
+      const pick = choices.find((c) => rest.startsWith(c + (parts[i + 1] || "")));
+      if (!pick) break;
+      picks.push(pick);
+      rest = rest.slice(pick.length);
+    }
+  }
+  throw new Error(`no sentence for ${line}`);
+}
+
+// Which button is right in a game.
+export async function rightChoice(page: Page, game: "timed" | "lookalikes"): Promise<string> {
+  const main = page.locator("main");
+  const choices = await main.locator(".grid button").allInnerTexts();
+  const word = (await main.locator(".zh").first().innerText()).trim();
+  if (game === "timed") {
+    const meanings = vocab.filter((v) => v.simplified === word).map((v) => shortMeaning(v.english, word));
+    return choices.find((c) => meanings.includes(c.trim()))!;
+  }
+  // The word with a gap, and how it sounds.
+  const pinyin = await main.locator("p.font-display").first().innerText();
+  return choices.find((c) =>
+    vocab.some((v) => v.pinyin === pinyin && v.simplified.replace(c.trim(), "") === word.replace(/\s/g, "")),
+  )!;
+}
