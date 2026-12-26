@@ -54,7 +54,7 @@ export function SpeakButton({ text, size = "md", label }: Props) {
         sizeClass[size] +
         " " +
         (playing
-          ? "border-accent bg-accent text-accent-fg shadow-[0_0_0_4px_var(--accent-bg)]"
+          ? "border-accent bg-accent text-bg shadow-[0_0_0_4px_var(--accent-bg)]"
           : "border-border bg-surface text-text-muted hover:border-accent-border hover:text-accent")
       }
     >

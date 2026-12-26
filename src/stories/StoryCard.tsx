@@ -22,7 +22,7 @@ export function StoryCard({ entry, read, badge }: Props) {
             {entry.title_zh}
           </span>
           {read ? (
-            <span className="shrink-0 rounded-sm border border-accent-border bg-accent-bg px-1.5 py-0.5 text-[10px] text-sage-200">
+            <span className="shrink-0 rounded-sm border border-accent-border bg-accent-bg px-1.5 py-0.5 text-[10px] text-accent-soft">
               read
             </span>
           ) : null}

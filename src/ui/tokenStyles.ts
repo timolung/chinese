@@ -5,7 +5,7 @@
 //
 // Signal design: known words read like normal body text (full white,
 // no decoration). In-HSK words you haven't learned yet get a subtle
-// amber tint so the eye lands on them without fighting the baseline
+// clay tint so the eye lands on them without fighting the baseline
 // typography. CEDICT-only words (proper nouns, names) render as plain
 // text — they're still tappable for a lookup but they can't be marked
 // known, so tinting them would signal "learn this" at something the
@@ -36,8 +36,8 @@ export function tokenClass(state: TokenState): string {
     return `${base} text-text hover:bg-surface-raised`;
   }
   if (state.inHsk) {
-    // In the HSK goal, not yet learned. Primary tap target — warm
-    // sand highlight so the eye lands on learnable words.
+    // In the HSK goal, not yet learned. Primary tap target: a clay
+    // highlight so the eye lands on learnable words.
     return `${base} bg-[var(--highlight)]/15 text-text hover:bg-[var(--highlight)]/25`;
   }
   if (state.hasDict) {

@@ -96,7 +96,7 @@ export function Membership({
   const isLost = takenName !== null && (!saved || saved.name === takenName);
   const isOpen = !isFixed && (isEditing || isLost);
   const status = message ? (
-    <p role="status" className="text-xs text-[#e0c488]">
+    <p role="status" className="text-xs text-highlight">
       {message}
       {takenName && isOpen ? " Please choose another name." : ""}
     </p>

@@ -29,7 +29,7 @@ export function AwardTiles({
             onClick={() => setOpen((o) => ({ award, taps: (o?.taps ?? 0) + 1 }))}
             className="rounded-lg border border-border bg-surface px-3 py-2 text-left text-text transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0"
           >
-            <span className="block text-xs uppercase tracking-wide opacity-70">
+            <span className="block text-xs uppercase tracking-wide opacity-(--faded)">
               {AWARDS[award].label}
             </span>
             <span className="flex items-center gap-1.5 font-display text-2xl font-medium">

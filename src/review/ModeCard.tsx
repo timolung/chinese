@@ -29,7 +29,7 @@ export function ModeCard({
         className="rounded-lg border border-accent-border bg-accent-bg p-5 text-left text-accent-fg transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent hover:shadow-md active:translate-y-0"
       >
         <div className="font-display text-lg font-medium">{title}</div>
-        <div className="mt-1 text-sm text-sage-200">{hint}</div>
+        <div className="mt-1 text-sm text-accent-soft">{hint}</div>
       </button>
     );
   }

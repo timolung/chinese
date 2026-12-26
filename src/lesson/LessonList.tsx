@@ -15,8 +15,8 @@ import { LESSON_PATH } from "./useNewLesson.ts";
 import { missLabel } from "./WordResults.tsx";
 
 const CHIP: Record<ReviewStatus, string> = {
-  learned: "border-accent-border bg-accent-bg/60 text-sage-200",
-  learning: "border-[#5a4a2f] bg-[#3a2f1f]/50 text-[#e0c488]",
+  learned: "border-accent-border bg-accent-bg/60 text-accent-soft",
+  learning: "border-highlight-border bg-highlight-bg text-highlight",
   new: "border-border text-text-muted",
 };
 

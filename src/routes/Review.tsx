@@ -329,7 +329,7 @@ function SectionCountsLine({
   return (
     <span className="flex shrink-0 items-center gap-1.5 text-xs">
       {c.due > 0 ? (
-        <span className="rounded-sm border border-accent-border bg-accent-bg px-1.5 py-0.5 text-sage-200">
+        <span className="rounded-sm border border-accent-border bg-accent-bg px-1.5 py-0.5 text-accent-soft">
           {c.due} due
         </span>
       ) : null}

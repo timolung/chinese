@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./design-tokens.dark.css";
+@import "./theme/colors.css";
 
 /* Re-export the Lung Family design tokens into Tailwind v4's theme
    so utility classes (`bg-bg`, `text-accent`, `font-display`,
@@ -32,6 +33,12 @@
   --color-warn: var(--warn);
   --color-info: var(--info);
   --color-highlight: var(--highlight);
+  --color-highlight-bg: var(--highlight-bg);
+  --color-highlight-border: var(--highlight-border);
+  --color-mark: var(--mark);
+  --color-mark-soft: var(--mark-soft);
+  --color-mark-sage: var(--mark-sage);
+  --color-accent-soft: var(--accent-soft);
 
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
@@ -73,14 +80,14 @@ body {
 select {
   appearance: none;
   -webkit-appearance: none;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b5ac9e' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-image: var(--chevron);
   background-repeat: no-repeat;
   background-position: right 0.5rem center;
   background-size: 0.7rem 0.7rem;
   padding-right: 1.6rem !important;
 }
 select.text-accent-fg {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eff4ee' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-image: var(--chevron-on);
 }
 
 .zh {
@@ -151,7 +158,7 @@ select.text-accent-fg {
   aspect-ratio: 1;
   translate: -50% -50%;
   border-radius: 50%;
-  background: var(--sage-200);
+  background: var(--drop);
   opacity: 0;
   pointer-events: none;
 }
@@ -180,7 +187,7 @@ select.text-accent-fg {
   .ring-out {
     position: absolute;
     inset: 0;
-    border: 2px solid var(--accent);
+    border: 2px solid var(--mark);
     border-radius: 50%;
     opacity: 0;
     pointer-events: none;

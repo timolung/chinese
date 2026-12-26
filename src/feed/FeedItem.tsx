@@ -139,7 +139,7 @@ export function FeedItem({ entry, active, mount, muted }: Props) {
           className={
             "shrink-0 rounded-sm border px-3 py-2 text-base transition-colors " +
             (starred
-              ? "border-accent-border bg-accent-bg text-highlight"
+              ? "border-accent-border bg-accent-bg text-mark"
               : "border-border bg-surface text-text-muted")
           }
         >

@@ -18,9 +18,8 @@ export type ProgressTotals = {
 };
 
 const TONE = {
-  emerald: "bg-accent-bg/60 border-accent-border text-sage-200",
-  amber: "bg-[#3a2f1f]/50 border-[#5a4a2f] text-[#e0c488]",
-  sky: "bg-[#1f2a3a]/60 border-[#2f3f5a] text-[#9cb3d0]",
+  learned: "bg-accent-bg/60 border-accent-border text-accent-soft",
+  learning: "bg-highlight-bg border-highlight-border text-highlight",
   neutral: "bg-surface border-border text-text",
 };
 
@@ -42,7 +41,7 @@ function Tile({
 }) {
   const body = (
     <>
-      <div className="text-xs uppercase tracking-wide opacity-70">{label}</div>
+      <div className="text-xs uppercase tracking-wide opacity-(--faded)">{label}</div>
       <div className="flex items-center gap-1.5 font-display text-2xl font-medium">
         {value.toLocaleString()}
         {icon}
@@ -96,9 +95,9 @@ export function ProgressStats({
         <Tile label="Longest streak" value={longest} icon={longest > 0 ? <StreakIcon days={longest} /> : null} />
       </div>
       <div className="grid grid-cols-3 gap-2">
-        <Tile label="Learned" value={totals.learned} tone="emerald" to="/words/learned?from=profile" />
-        <Tile label="Learning" value={totals.learning} tone="amber" to="/words/learning?from=profile" />
-        <Tile label="Starred" value={totals.starred} tone="sky" to="/words/starred?from=profile" />
+        <Tile label="Learned" value={totals.learned} tone="learned" to="/words/learned?from=profile" />
+        <Tile label="Learning" value={totals.learning} tone="learning" to="/words/learning?from=profile" />
+        <Tile label="Starred" value={totals.starred} icon={<span className="text-lg text-mark">★</span>} to="/words/starred?from=profile" />
       </div>
       <div className="grid grid-cols-2 gap-2">
         <Tile label="Sentences" value={totals.sentences} to="/review/sentences" />

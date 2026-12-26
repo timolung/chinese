@@ -99,7 +99,7 @@ export function ReviewSession() {
             {index + 1} / {queue.length}
             {correctRate !== null ? ` · ${correctRate}% correct` : ""}
             {practice ? (
-              <span className="ml-2 rounded-sm border border-accent-border bg-accent-bg px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-sage-200">
+              <span className="ml-2 rounded-sm border border-accent-border bg-accent-bg px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-accent-soft">
                 Practice
               </span>
             ) : null}

@@ -36,7 +36,7 @@ export function CardActions({ id }: { id: string }) {
         className={
           "touch-manipulation rounded-sm border px-3 py-1.5 text-sm transition-colors duration-200 " +
           (starred
-            ? "border-[var(--highlight)]/70 bg-[var(--highlight)]/40 text-white"
+            ? "border-[var(--highlight)]/70 bg-[var(--highlight)]/40 text-text"
             : "border-border bg-surface text-text-muted hover:border-accent-border hover:text-accent")
         }
       >

@@ -7,7 +7,7 @@ export function ReadableChip({ score }: { score: Score | null }) {
       className={
         "rounded-sm border px-1.5 py-0.5 " +
         (score.pct >= READY_PCT
-          ? "border-accent-border bg-accent-bg text-sage-200"
+          ? "border-accent-border bg-accent-bg text-accent-soft"
           : "border-border text-text-muted")
       }
     >

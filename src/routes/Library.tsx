@@ -367,7 +367,7 @@ function StatusBadge({
 }) {
   const cls =
     status === "learned"
-      ? "bg-accent-bg text-sage-200"
+      ? "bg-accent-bg text-accent-soft"
       : status === "learning"
         ? "bg-surface-raised text-highlight"
         : "bg-surface-raised text-text-muted";
@@ -393,7 +393,7 @@ function RowActions({
         }
         className={
           "rounded-sm px-2 py-1 text-lg transition-colors " +
-          (starred ? "text-highlight" : "text-text-dim")
+          (starred ? "text-mark" : "text-text-dim")
         }
       >
         {starred ? "★" : "☆"}

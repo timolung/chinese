@@ -1,0 +1,29 @@
+/* What this app adds to the shared design tokens (design-tokens.dark.css, an exact copy):
+   a third color, clay, a burnt orange.
+
+   What each color means, on every screen:
+     sage  --accent     right, learned, the main action, where you are
+     clay  --highlight  still to learn, starred, almost right, not saved yet, and what
+                        you earned (streak, high score). Never a main button, link or tab
+     rose  --warn       wrong or failed
+     blue  --info       easy
+
+   Text uses the colors above. --mark (clay) and --mark-sage are for what is large or a
+   shape: stars, big numbers, icons, charts. */
+
+:root {
+  --highlight: #de9969;
+  --highlight-bg: #302119;
+  --highlight-border: #63422b;
+  --mark: var(--highlight);
+  --mark-soft: #eec4a9;
+  --mark-sage: var(--accent);
+  --accent-soft: var(--sage-200);
+  --faded: 0.7; /* small text inside a colored tile or button */
+
+  --tap-tint: rgb(155 184 154 / 0.34);
+  --drop: var(--sage-200);
+  /* The arrow of a <select>, in the colors of its label. */
+  --chevron: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b5ac9e' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  --chevron-on: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eff4ee' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+}

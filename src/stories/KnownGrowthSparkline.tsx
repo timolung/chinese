@@ -12,8 +12,8 @@ const TOP = 4;
 const BOTTOM = 2;
 
 const SERIES = {
-  learned: { label: "Learned", line: "stroke-emerald-500", area: "fill-emerald-500/45", key: "bg-emerald-500/70", dot: "bg-emerald-500" },
-  newWords: { label: "New words", line: "stroke-sky-500", area: "fill-sky-500/45", key: "bg-sky-500/70", dot: "bg-sky-500" },
+  learned: { label: "Learned", line: "stroke-mark-sage", area: "fill-mark-sage/45", dot: "bg-mark-sage" },
+  newWords: { label: "New words", line: "stroke-mark", area: "fill-mark/45", dot: "bg-mark" },
 };
 type Series = keyof typeof SERIES;
 const NAMES: Series[] = ["newWords", "learned"];
@@ -92,7 +92,7 @@ export function KnownGrowthSparkline({ progress }: { progress: Progress }) {
       <ul className="flex gap-4 text-xs text-text-dim">
         {[...NAMES].reverse().map((s) => (
           <li key={s} className="flex items-center gap-1.5">
-            <span aria-hidden className={`inline-block h-2 w-2 rounded-sm ${SERIES[s].key}`} />
+            <span aria-hidden className={`inline-block h-2 w-2 rounded-sm ${SERIES[s].dot}`} />
             {SERIES[s].label}
             <span className="tabular-nums text-text">{last[s].toLocaleString()}</span>
           </li>

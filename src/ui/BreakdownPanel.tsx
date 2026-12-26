@@ -66,9 +66,9 @@ export function BreakdownPanel({ breakdown, renderDrillDown }: Props) {
 function matchClass(m: "exact" | "approx" | "lost"): string {
   switch (m) {
     case "exact":
-      return "bg-accent-bg text-sage-200";
+      return "bg-accent-bg text-accent-soft";
     case "approx":
-      return "bg-[var(--highlight)]/20 text-[var(--highlight)]";
+      return "bg-highlight-bg text-highlight";
     case "lost":
       return "bg-surface-raised text-text-dim";
   }

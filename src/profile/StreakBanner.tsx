@@ -48,14 +48,14 @@ export function StreakBanner() {
     <button
       type="button"
       onClick={() => setVisible(false)}
-      className="animate-streak-in fixed left-1/2 top-[calc(var(--header-h)+0.75rem)] z-50 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-full border border-[#5a4a2f] bg-[#2a2218]/95 px-5 py-2.5 shadow-lg backdrop-blur"
+      className="animate-streak-in fixed left-1/2 top-[calc(var(--header-h)+0.75rem)] z-50 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-full border border-highlight-border bg-highlight-bg/95 px-5 py-2.5 shadow-lg backdrop-blur"
     >
       <StreakIcon days={days} />
-      <span className="font-display text-lg font-medium text-[#f0d9a8]">
+      <span className="font-display text-lg font-medium text-highlight">
         {days}-day streak
       </span>
       {days === 1 ? (
-        <span className="text-xs text-[#c9b48a]">Keep it going</span>
+        <span className="text-xs text-text-muted">Keep it going</span>
       ) : null}
     </button>
   );

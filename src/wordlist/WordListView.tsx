@@ -101,7 +101,7 @@ export function WordListView({ bucket, items, progress }: Props) {
                       </span>
                     ) : null}
                     {p?.starred ? (
-                      <span className="text-highlight">★</span>
+                      <span className="text-mark">★</span>
                     ) : null}
                   </div>
                 </Link>

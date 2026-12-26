@@ -21,7 +21,6 @@ const PRESS_MS = 150;
 const TINT_MS = 220;
 const DROP_MS = 300;
 const DROP_OPACITY = 0.32;
-const TINT = "rgb(155 184 154 / 0.34)";
 // A tile opens no sooner than this after the finger lands, so its drop is seen.
 const DROP_SEEN_MS = 120;
 
@@ -45,7 +44,8 @@ function onDown(e: PointerEvent): void {
   // Links within a line of text can't shrink.
   if (kind === "tint" || kind === "card" || getComputedStyle(el).display === "inline") {
     const pseudoElement = kind === "card" ? "::after" : undefined;
-    animate(el, [{ backgroundColor: TINT }, {}], { duration: TINT_MS, pseudoElement });
+    const tint = getComputedStyle(el).getPropertyValue("--tap-tint");
+    animate(el, [{ backgroundColor: tint }, {}], { duration: TINT_MS, pseudoElement });
     return;
   }
   if (lessMotion()) return;

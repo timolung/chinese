@@ -9,7 +9,7 @@ export function NewHighScore({ score, children }: { score: number; children: Rea
     <div className="space-y-3 overflow-x-clip pt-8 text-center">
       <div className="flex justify-center">
         <Rings>
-          <span className="flex h-24 w-24 items-center justify-center font-display text-6xl font-medium tabular-nums">
+          <span className="flex h-24 w-24 items-center justify-center font-display text-6xl font-medium tabular-nums text-mark">
             {score}
           </span>
         </Rings>

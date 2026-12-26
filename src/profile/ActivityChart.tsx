@@ -1,4 +1,4 @@
-// Last-30-days activity: stacked bars, cards (emerald) + sentences
+// Last-30-days activity: stacked bars, cards (sage) + sentences
 // (sky). Empty days keep a faint baseline tick so gaps are visible.
 
 import { addDays } from "../data/streak.ts";
@@ -43,8 +43,8 @@ export function ActivityChart({
     const yOf = (n: number) => baseY - (n / max) * plotH;
     return {
       dots: [
-        { y: yOf(cards + sentences), amount: sentences, name: sentences === 1 ? "sentence" : "sentences", color: "bg-sky-500" },
-        { y: yOf(cards), amount: cards, name: cards === 1 ? "card" : "cards", color: "bg-emerald-500" },
+        { y: yOf(cards + sentences), amount: sentences, name: sentences === 1 ? "sentence" : "sentences", color: "bg-mark" },
+        { y: yOf(cards), amount: cards, name: cards === 1 ? "card" : "cards", color: "bg-mark-sage" },
       ],
     };
   }
@@ -86,8 +86,8 @@ export function ActivityChart({
             const minH = v.cards + v.sentences === 0 ? 2 : 0;
             return (
               <g key={k}>
-                <rect x={x} y={baseY - cardsH - minH} width={barW} height={cardsH + minH} rx={1} className="fill-emerald-500/70" />
-                <rect x={x} y={baseY - cardsH - sentH - minH} width={barW} height={sentH} rx={1} className="fill-sky-500/60" />
+                <rect x={x} y={baseY - cardsH - minH} width={barW} height={cardsH + minH} rx={1} className="fill-mark-sage" />
+                <rect x={x} y={baseY - cardsH - sentH - minH} width={barW} height={sentH} rx={1} className="fill-mark" />
               </g>
             );
           })}
@@ -98,11 +98,11 @@ export function ActivityChart({
       </p>
       <ul className="flex gap-4 text-xs text-text-dim">
         <li className="flex items-center gap-1.5">
-          <span aria-hidden className="inline-block h-2 w-2 rounded-sm bg-emerald-500/70" />
+          <span aria-hidden className="inline-block h-2 w-2 rounded-sm bg-mark-sage" />
           Cards
         </li>
         <li className="flex items-center gap-1.5">
-          <span aria-hidden className="inline-block h-2 w-2 rounded-sm bg-sky-500/60" />
+          <span aria-hidden className="inline-block h-2 w-2 rounded-sm bg-mark" />
           Sentences
         </li>
       </ul>

@@ -17,7 +17,7 @@ export function ProfileAvatar({ onClick }: { onClick?: () => void }) {
         "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-display text-sm font-medium transition-colors duration-200 " +
         (isActive
           ? "border-accent bg-accent-bg text-accent"
-          : "border-accent-border bg-accent-bg/60 text-sage-200 hover:border-accent hover:text-accent")
+          : "border-accent-border bg-accent-bg/60 text-accent-soft hover:border-accent hover:text-accent")
       }
     >
       {initial}

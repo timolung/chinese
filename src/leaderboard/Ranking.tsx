@@ -21,7 +21,7 @@ function Value({ member, choice, today }: { member: Member; choice: Choice; toda
   return (
     <>
       {score.toLocaleString()}{" "}
-      {ms > 0 ? <span className="text-xs opacity-70">in {clock(ms)}</span> : null}
+      {ms > 0 ? <span className="text-xs opacity-(--faded)">in {clock(ms)}</span> : null}
     </>
   );
 }
@@ -68,11 +68,11 @@ export function Ranking({
                     (you ? "bg-accent-bg text-accent-fg" : "text-text hover:bg-surface-raised")
                   }
                 >
-                  <span className="w-10 shrink-0 text-right tabular-nums opacity-70">
+                  <span className="w-10 shrink-0 text-right tabular-nums opacity-(--faded)">
                     {rank.toLocaleString()}
                   </span>
                   <span className="min-w-0 flex-1 truncate">
-                    {name} {you ? <span className="text-xs opacity-70">you</span> : null}
+                    {name} {you ? <span className="text-xs opacity-(--faded)">you</span> : null}
                   </span>
                   <span className={`shrink-0 tabular-nums ${isGame(choice.measure) ? "font-medium" : ""}`}>
                     <Value member={member} choice={choice} today={today} />
