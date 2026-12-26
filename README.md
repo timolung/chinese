@@ -77,7 +77,9 @@ money. The other scripts don't use it.
   and [Chinese Wikisource](https://zh.wikisource.org). The graded-readers
   stories for HSK 1 to 3 keep that project's books and chapters, but most
   of their text was written again with Claude from the classics and tales they
-  retell, and the rest corrected, because the Chinese had mistakes. *Old Street Stories*
+  retell, and the rest corrected, because the Chinese had mistakes. The ones for
+  HSK 6 were corrected with Claude in the same way, and the books of poems
+  (诗经, 唐诗, 楚辞) written again. *Old Street Stories*
   (老街故事), *The Bowls of White Water County* (白水县的碗), *The Unfinished
   Novel* (没有写完的小说) and *The Clockwork Tower* (机关楼) were written with
   Claude for this app's lessons. So were *It Really Happened* (真有其事) and

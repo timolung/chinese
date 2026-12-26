@@ -101,7 +101,7 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/sentence-literal.json` | `build-sentence-literal.mjs` | `{ [sentenceId]: gloss per tok }`, 1.6 MB | sentence practice, lessons (lazy) |
 | `data/lookalikes.json` | `build-lookalikes.mjs` | groups of easily confused characters | look-alikes game, lessons |
 | `data/similar-words.json` | `import-similar-words.mjs` | 518 sets of easily mixed-up words, each word with when to use it and a real sentence, 380 KB | `src/similar-words` (lazy) |
-| `data/stories/*.json` | `import-stories.mjs` (HSK 4–6; it skips HSK 1–3, which were rewritten by hand), `import-wikisource.mjs` (HSK 7+, Lu Xun); HSK 1–3 and `source: "original"` ones are written by hand, so `import-stories.mjs --clean` loses them | ~1,100 story chapters | `StoryReader` |
+| `data/stories/*.json` | `import-stories.mjs` (HSK 4–5; it skips HSK 1–3 and 6, which were corrected by hand), `import-wikisource.mjs` (HSK 7+, Lu Xun); HSK 1–3, 6 and `source: "original"` ones are written by hand, so `import-stories.mjs --clean` loses them | ~1,100 story chapters | `StoryReader` |
 | `data/story-english/<id>.json` | `story-english.mjs` | `{ [paragraph]: English }`, for some stories so far; written with Claude | `src/story-english` (lazy) |
 | `data/stories.index.json` | `rebuild-stories-index.mjs` | index of all stories | story list, lessons |
 | `data/story-chars.json` | `rebuild-stories-index.mjs` | `{ [storyId]: "的12一5人" }` character counts, 1.2 MB | `src/coverage` "% readable" (lazy) |

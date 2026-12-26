@@ -7,8 +7,8 @@
 // Writes: data/stories/<book>-hsk<N>-ch<K>.json + updated index.
 //
 // Flags:
-//   --only-hsk=4,5         comma list (4-6); default "4,5,6". Levels 1-3
-//                          were rewritten by hand, so they are never imported.
+//   --only-hsk=4           comma list (4-5); default "4,5". Levels 1-3 and 6
+//                          were corrected by hand, so they are never imported.
 //   --limit=N              cap total stories imported
 //   --dry-run              print counts/coverage, don't write
 //   --clean                remove data/stories/ before running
@@ -31,7 +31,7 @@ const DEFAULT_CACHE = join(homedir(), ".cache", "graded-readers");
 
 function parseArgs(argv) {
   const opts = {
-    onlyHsk: new Set([4, 5, 6]),
+    onlyHsk: new Set([4, 5]),
     limit: Infinity,
     dryRun: false,
     clean: false,
@@ -45,7 +45,7 @@ function parseArgs(argv) {
         .slice("--only-hsk=".length)
         .split(",")
         .map((s) => Number(s.trim()))
-        .filter((n) => [4, 5, 6].includes(n));
+        .filter((n) => [4, 5].includes(n));
       opts.onlyHsk = new Set(levels);
     } else if (a.startsWith("--limit=")) {
       opts.limit = Number(a.slice("--limit=".length));
@@ -99,9 +99,6 @@ function splitParagraphs(body) {
     .filter((p) => p.length > 0);
 }
 
-// Appendices that are tables, not text: nothing left to read once imported.
-const SKIP = new Set(["tangshi-hsk6-ch13", "tangshi-hsk6-ch14"]);
-
 function slugId(book, hsk, chapterIdx) {
   return `${book}-hsk${hsk}-ch${String(chapterIdx).padStart(2, "0")}`;
 }
@@ -118,7 +115,6 @@ function processMarkdownFile({
   const chapters = splitChapters(markdown);
   const stories = [];
   for (let i = 0; i < chapters.length; i++) {
-    if (SKIP.has(slugId(bookId, hskLevel, i + 1))) continue;
     const { title, body } = chapters[i];
     const { zh, en } = parseTitle(title);
     const paragraphs = splitParagraphs(body);
@@ -185,7 +181,7 @@ function run() {
     const metaPath = join(root, bookId, "metadata.json");
     if (!existsSync(metaPath)) continue;
     const bookMeta = JSON.parse(readFileSync(metaPath, "utf8"));
-    for (const hskLevel of [4, 5, 6]) {
+    for (const hskLevel of [4, 5]) {
       if (!opts.onlyHsk.has(hskLevel)) continue;
       const mdPath = join(root, bookId, `hsk${hskLevel}_${bookId}.md`);
       if (!existsSync(mdPath)) continue;
