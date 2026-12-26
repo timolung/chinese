@@ -10,6 +10,8 @@ import { matchesQuery, scoreQuery } from "../library/search.ts";
 import { SearchInput } from "../library/SearchInput.tsx";
 import { useSavedFilters } from "../library/useSavedFilters.ts";
 import { LibraryTabs } from "../ui/LibraryTabs.tsx";
+import { Pager } from "../ui/Pager.tsx";
+import { ReviewTabs } from "../ui/ReviewTabs.tsx";
 import { autoSpeak } from "../speech/autoSpeak.ts";
 import { toggleStarred } from "../review/sm2.ts";
 import { toggleKnown } from "../review/toggleKnown.ts";
@@ -146,6 +148,7 @@ export function Library() {
   const page = Math.min(parsed.page, totalPages);
   const start = (page - 1) * PAGE_SIZE;
   const pageItems = filtered.slice(start, start + PAGE_SIZE);
+  const pager = <Pager page={page} totalPages={totalPages} onGo={(n) => patch({ page: n })} />;
 
   function toggleHsk(lvl: HskLevel) {
     const next = new Set(parsed.hsk);
@@ -189,6 +192,7 @@ export function Library() {
 
   return (
     <div className="space-y-5">
+      <ReviewTabs />
       <LibraryTabs />
       <div>
         <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
@@ -295,6 +299,7 @@ export function Library() {
         </FilterRow>
       </section>
 
+      {pager}
       <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface">
         {pageItems.length === 0 ? (
           <li className="px-4 py-8 text-center text-sm text-text-dim">
@@ -335,13 +340,7 @@ export function Library() {
         )}
       </ul>
 
-      {totalPages > 1 ? (
-        <Pager
-          page={page}
-          totalPages={totalPages}
-          onGo={(n) => patch({ page: n })}
-        />
-      ) : null}
+      {pager}
     </div>
   );
 }
@@ -413,50 +412,6 @@ function RowActions({
         {isLearned ? "☑" : "☐"}
       </button>
     </div>
-  );
-}
-
-function Pager({
-  page,
-  totalPages,
-  onGo,
-}: {
-  page: number;
-  totalPages: number;
-  onGo: (n: number) => void;
-}) {
-  return (
-    <nav className="flex items-center justify-between gap-2 text-sm">
-      <button
-        onClick={() => onGo(Math.max(1, page - 1))}
-        disabled={page === 1}
-        className="rounded-sm border border-border bg-surface px-3 py-1.5 text-text disabled:opacity-40"
-      >
-        ← prev
-      </button>
-      <span className="text-text-muted">
-        page{" "}
-        <input
-          type="number"
-          min={1}
-          max={totalPages}
-          value={page}
-          onChange={(e) => {
-            const n = Number(e.target.value);
-            if (!Number.isNaN(n)) onGo(Math.min(totalPages, Math.max(1, n)));
-          }}
-          className="w-14 rounded-sm border border-border bg-surface px-2 py-0.5 text-center text-text"
-        />{" "}
-        / {totalPages}
-      </span>
-      <button
-        onClick={() => onGo(Math.min(totalPages, page + 1))}
-        disabled={page === totalPages}
-        className="rounded-sm border border-border bg-surface px-3 py-1.5 text-text disabled:opacity-40"
-      >
-        next →
-      </button>
-    </nav>
   );
 }
 

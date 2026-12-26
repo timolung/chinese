@@ -20,7 +20,7 @@ export type Answer = {
 export type Game = {
   answerIn: AnswerIn;
   words: Vocab[];
-  extra: Vocab[]; // only for wrong choices, when `words` has too few
+  extra: Vocab[]; // only for wrong choices, when too few of `words` fit
   queue: Vocab[]; // still to fall
   drop: Drop;
   answers: Answer[];
@@ -60,15 +60,17 @@ function makeDrop(
 ): Drop {
   const mixed = shuffle(words, rng);
   const wrong: Vocab[] = [];
+  const fillFrom = (candidates: Vocab[]) => {
+    for (const v of candidates) {
+      if (wrong.length === 3) return;
+      if (![word, ...wrong].some((w) => clash(w, v))) wrong.push(v);
+    }
+  };
   // Same part of speech first, so "to …" doesn't give verbs away.
-  for (const v of [
-    ...mixed.filter((v) => v.pos === word.pos),
-    ...mixed.filter((v) => v.pos !== word.pos),
-    ...extra,
-  ]) {
-    if (wrong.length === 3) break;
-    if (![word, ...wrong].some((w) => clash(w, v))) wrong.push(v);
-  }
+  fillFrom(mixed.filter((v) => v.pos === word.pos));
+  fillFrom(mixed.filter((v) => v.pos !== word.pos));
+  // Harder ones than the word asked would stand out.
+  if (wrong.length < 3) fillFrom(extra.filter((v) => v.hsk_level <= word.hsk_level));
   const label = (v: Vocab) => (answerIn === "english" ? meaningOf(v) : v.simplified);
   return { word, right: label(word), choices: shuffle([word, ...wrong].map(label), rng) };
 }
@@ -82,7 +84,7 @@ export function startGame(
   now = Date.now(),
 ): Game | null {
   if (words.length < MIN_WORDS) return null;
-  const extra = shuffle(vocab.filter((v) => v.hsk_level === 1), rng);
+  const extra = shuffle(vocab, rng);
   // Words that get missed in flashcards tend to come sooner.
   const [first, ...queue] = shuffle(words, rng, ({ id }) => {
     const row = progress[id];

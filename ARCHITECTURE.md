@@ -286,7 +286,7 @@ work to a feature folder.
 | `/review/lessons`, `…/session`, `…/summary/:lessonId` | lessons | `lesson` |
 | `/review/sentences`, `…/session` | sentence practice | `sentence-practice` |
 | `/review/games`, `…/timed`, `…/lookalikes` | games | `games`, `timed`, `lookalikes` |
-| `/library`, `/library/grammar` | Dictionary tab | `library`, `sentences` |
+| `/library`, `/library/grammar` | Dictionary, the last tab in Learn | `library`, `sentences` |
 | `/word/:id`, `/words/:bucket` | one word; a list of words | `word-card`, `similar-words`, `wordlist` |
 | `/stories`, `/stories/:id`, `…/summary` | stories | `stories`, `story-audio`, `story-english`, `coverage` |
 | `/feed`, `/video`, `/video/:id` | feed, saved videos | `feed`, `video` |
@@ -366,8 +366,9 @@ don't use it.
   (the faster one wins a tie), saved after every answer, and for Timed the
   lowest average time per right answer, saved when a game ends with at least
   10 right. The rows are `game:timed` and `game:lookalikes-1m`, plus
-  `…:<level>` for the lowest HSK level among the words, so harder ones may be
-  mixed in but not easier ones. (`game:lookalikes` holds
+  `…:<level>` for the lowest HSK level among the words that came up, so harder
+  ones may be mixed in but not easier ones. The leaderboard's 6+ also takes in
+  games with only HSK 7 words. (`game:lookalikes` holds
   old scores from rounds without a time limit; nothing reads it.)
 - **Stories** (`stories`): split into words in the browser with
   `cedict.json`. Over 4,000 characters, a story opens in parts

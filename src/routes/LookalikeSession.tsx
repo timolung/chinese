@@ -7,8 +7,8 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { recordActivity } from "../data/activity.ts";
 import { getAnswerIn } from "../games/answerIn.tsx";
 import { LivesLeft } from "../games/LivesLeft.tsx";
-import { levelOf, recordScore, totalMs } from "../games/scores.ts";
-import { speakAnswer } from "../games/sound.tsx";
+import { recordAnswer, totalMs } from "../games/scores.ts";
+import { speakAnswer, speakQuestion } from "../games/sound.tsx";
 import { useGameFilter } from "../games/useGameFilter.ts";
 import { Clock } from "../lookalikes/Clock.tsx";
 import { QuestionCard } from "../lookalikes/QuestionCard.tsx";
@@ -35,8 +35,12 @@ function Session({ deck }: { deck: Deck }) {
   const picked = last?.picked ?? null;
   const missed = last !== null && last.picked !== last.question.answer;
 
+  // Its pinyin is part of the question, unless the answers are in English.
+  const aloud = question && !deck.meaning && !isOver(round) ? question.word.simplified : null;
   useEffect(() => {
     shownAt.current = performance.now();
+    if (aloud) speakQuestion(aloud);
+    // Only when a question appears, not once it is answered.
   }, [question]);
 
   // Show the result for a moment, then move on.
@@ -81,13 +85,16 @@ function Session({ deck }: { deck: Deck }) {
         meaning={deck.meaning}
         onPick={(choice) => {
           recordActivity("drill");
-          speakAnswer(deck.meaning ? question.answer : question.word.simplified, choice === question.answer);
+          const said = deck.meaning ? question.answer : question.word.simplified;
+          speakAnswer(said, choice === question.answer, !deck.meaning);
           const answered = answer(round, choice, performance.now() - shownAt.current, deck);
           setRound(answered);
-          recordScore("lookalikes", rightCount(answered), {
-            ms: Math.min(ROUND_MS, totalMs(answered.answers)),
-            level: levelOf(deck.words),
-          });
+          recordAnswer(
+            "lookalikes",
+            answered.answers.map((a) => a.question.word),
+            rightCount(answered),
+            Math.min(ROUND_MS, totalMs(answered.answers)),
+          );
         }}
       />
     </div>

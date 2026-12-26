@@ -1,7 +1,7 @@
 // The records in each game: the best score, and for Timed the best average
 // time per right answer. One synced progress row per game, "game:<name>", plus
-// one per HSK level, "game:<name>:<level>", for games with words of that level
-// and up.
+// one per HSK level, "game:<name>:<level>", for games where only words of that
+// level and up came up.
 // The score is in correct_count, the times in `data`.
 
 import { normalizeProgressRow } from "../data/normalizeProgressRow.ts";
@@ -27,8 +27,9 @@ export const totalMs = (answers: { ms: number }[]) =>
   Math.round(answers.reduce((n, a) => n + a.ms, 0));
 export const seconds = (ms: number) => `${(ms / 1000).toFixed(1)}s`;
 
-// The level a game with these words counts for: the lowest one. Harder words may
-// be mixed in, easier ones not. null = no words.
+// The level a game counts for: the lowest one among the words asked so far, not
+// all it could have asked, or one easy word among hundreds would decide it.
+// null = no words.
 export const levelOf = (words: Vocab[]): number | null =>
   words.length > 0 ? words.reduce((low, w) => Math.min(low, w.hsk_level), Infinity) : null;
 
@@ -38,6 +39,13 @@ function recordIn(row: ProgressRow | null | undefined): GameRecord {
 }
 
 const faster = (ms: number, best: number) => ms > 0 && (best === 0 || ms < best);
+
+const save = (id: string, { score, ms, avg }: GameRecord) =>
+  updateProgress(id, (prev) => ({
+    ...(prev ?? normalizeProgressRow({ id })),
+    correct_count: score,
+    data: JSON.stringify({ ms, avg }),
+  }));
 
 // `better` returns the record it was given when there is nothing to improve.
 function improve(
@@ -49,18 +57,11 @@ function improve(
   for (const id of ids) {
     const best = recordIn(getProgress(id));
     if (better(best) === best) continue;
-    updateProgress(id, (prev) => {
-      const { score, ms, avg } = better(recordIn(prev));
-      return {
-        ...(prev ?? normalizeProgressRow({ id })),
-        correct_count: score,
-        data: JSON.stringify({ ms, avg }),
-      };
-    });
+    save(id, better(best));
   }
 }
 
-// Called after every answer, so leaving a game early still counts.
+// After every answer, so leaving a game early still counts.
 export function recordScore(
   game: GameName,
   score: number,
@@ -72,6 +73,29 @@ export function recordScore(
       ? { ...best, score, ms }
       : best,
   );
+}
+
+// The game being played: the level of the words asked so far, that level's record
+// before the game, and what the game has made of it.
+let playing: { level: number; before: GameRecord; mine: GameRecord | null } | null = null;
+
+// Called after every answer with the target words asked so far, never the wrong
+// choices. An easier word moves the whole game to its level, so what it had
+// recorded for the harder one is taken back.
+export function recordAnswer(game: GameName, asked: Vocab[], score: number, ms: number): void {
+  const level = levelOf(asked);
+  if (!level) return;
+  const record = (of: number) => recordIn(getProgress(recordRow(game, of)));
+  const same = (a: GameRecord, b: GameRecord) => a.score === b.score && a.ms === b.ms;
+  if (asked.length === 1) playing = null; // a new game
+  if (playing?.level !== level) {
+    // Unless a sync has brought in another device's record since.
+    if (playing?.mine && same(record(playing.level), playing.mine))
+      save(recordRow(game, playing.level), playing.before);
+    playing = { level, before: record(level), mine: null };
+  }
+  recordScore(game, score, { ms, level });
+  if (same(record(level), { score, ms, avg: 0 })) playing.mine = record(level);
 }
 
 // Called once a game has ended, so nobody stops while the average looks good.

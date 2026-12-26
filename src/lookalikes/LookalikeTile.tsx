@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import type { Vocab } from "../data/types.ts";
 import { useAnswerIn } from "../games/answerIn.tsx";
 import { HighScore } from "../games/HighScore.tsx";
+import { allowSpeakQuestion } from "../games/sound.tsx";
 import { ModeCard } from "../review/ModeCard.tsx";
 import { askable, MIN_QUESTIONS } from "./round.ts";
 import { useDeck } from "./useDeck.ts";
@@ -25,7 +26,10 @@ export function LookalikeTile({ words }: { words: Vocab[] }) {
       }
       disabled={!enough}
       aside={<HighScore game="lookalikes" />}
-      onClick={() => navigate("/review/games/lookalikes")}
+      onClick={() => {
+        allowSpeakQuestion();
+        navigate("/review/games/lookalikes");
+      }}
     />
   );
 }

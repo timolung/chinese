@@ -8,7 +8,7 @@ import { useProgress } from "../data/useProgress.ts";
 import { useVocab } from "../data/useVocab.ts";
 import { getAnswerIn } from "../games/answerIn.tsx";
 import { LivesLeft } from "../games/LivesLeft.tsx";
-import { levelOf, recordScore, recordSpeed, totalMs } from "../games/scores.ts";
+import { levelOf, recordAnswer, recordSpeed, totalMs } from "../games/scores.ts";
 import { speakAnswer } from "../games/sound.tsx";
 import { useGameFilter } from "../games/useGameFilter.ts";
 import { FallingWord, type FallHandle } from "../timed/FallingWord.tsx";
@@ -77,9 +77,10 @@ export function TimedGame() {
     const answered = answer(game, picked, fall.current?.elapsed() ?? 0);
     setGame(answered);
     const score = rightCount(answered);
-    const result = { ms: totalMs(answered.answers), level: levelOf(answered.words) };
-    recordScore("timed", score, result);
-    if (isOver(answered)) recordSpeed("timed", { ...result, right: score });
+    const asked = answered.answers.map((a) => a.word);
+    const ms = totalMs(answered.answers);
+    recordAnswer("timed", asked, score, ms);
+    if (isOver(answered)) recordSpeed("timed", { ms, right: score, level: levelOf(asked) });
   };
 
   return (

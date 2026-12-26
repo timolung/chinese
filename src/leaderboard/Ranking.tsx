@@ -3,9 +3,9 @@
 
 import { useState, type ReactNode } from "react";
 import type { Member } from "./api.ts";
-import { clock, seconds } from "./format.ts";
+import { clock } from "./format.ts";
 import { MemberStats } from "./MemberStats.tsx";
-import { bySpeed, isGame, ranking, streakNow, type Choice } from "./rank.ts";
+import { gameStats, isGame, ranking, streakNow, type Choice } from "./rank.ts";
 
 function Value({ member, choice, today }: { member: Member; choice: Choice; today: string }) {
   const { stats } = member;
@@ -15,10 +15,9 @@ function Value({ member, choice, today }: { member: Member; choice: Choice; toda
     return `${days.toLocaleString()} ${days === 1 ? "day" : "days"}`;
   }
   if (measure === "stories" || measure === "lessons") return stats[measure].toLocaleString();
-  const part = level ? stats.levels[level] : stats.overall;
-  if (measure === "words") return part.learned.toLocaleString();
-  const [score, ms, avg] = part[measure];
-  if (bySpeed(choice)) return seconds(avg);
+  if (measure === "words")
+    return (level ? stats.levels[level] : stats.overall).learned.toLocaleString();
+  const [score, ms] = gameStats(member, measure, level);
   return (
     <>
       {score.toLocaleString()}{" "}

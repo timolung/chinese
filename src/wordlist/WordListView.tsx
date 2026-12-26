@@ -5,6 +5,7 @@
 
 import { Link, useSearchParams } from "react-router-dom";
 import type { Progress, Vocab } from "../data/types.ts";
+import { Pager } from "../ui/Pager.tsx";
 import type { Bucket } from "./queries.ts";
 import { BUCKET_LABELS } from "./queries.ts";
 
@@ -46,6 +47,7 @@ export function WordListView({ bucket, items, progress }: Props) {
     else next.set("p", String(n));
     setSp(next);
   }
+  const pager = <Pager page={page} totalPages={totalPages} onGo={goto} />;
 
   return (
     <div className="mx-auto max-w-3xl space-y-4 px-4 py-6">
@@ -62,6 +64,7 @@ export function WordListView({ bucket, items, progress }: Props) {
         {BUCKET_LABELS[bucket]}
       </h1>
 
+      {pager}
       <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface">
         {rows.length === 0 ? (
           <li className="px-4 py-8 text-center text-sm text-text-dim">
@@ -107,27 +110,7 @@ export function WordListView({ bucket, items, progress }: Props) {
         )}
       </ul>
 
-      {totalPages > 1 ? (
-        <nav className="flex items-center justify-between text-sm text-text">
-          <button
-            onClick={() => goto(page - 1)}
-            disabled={page <= 1}
-            className="rounded-sm border border-border bg-surface px-3 py-1.5 disabled:opacity-40"
-          >
-            ← Prev
-          </button>
-          <span className="text-xs text-text-dim tabular-nums">
-            Page {page} / {totalPages}
-          </span>
-          <button
-            onClick={() => goto(page + 1)}
-            disabled={page >= totalPages}
-            className="rounded-sm border border-border bg-surface px-3 py-1.5 disabled:opacity-40"
-          >
-            Next →
-          </button>
-        </nav>
-      ) : null}
+      {pager}
     </div>
   );
 }

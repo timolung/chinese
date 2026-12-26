@@ -4,7 +4,6 @@
 // meaning; there is always room for them, so nothing moves.
 
 import { useCharBreakdown } from "../breakdown-drilldown/useCharBreakdown.ts";
-import { SpeakButton } from "../speech/SpeakButton.tsx";
 import type { Deck, Question } from "./round.ts";
 
 export function QuestionCard({
@@ -29,12 +28,9 @@ export function QuestionCard({
         {meaning ? (
           <>
             <p className={`zh text-7xl leading-none ${picked ? "text-accent" : ""}`}>{answer}</p>
-            <div
-              className={`flex items-center justify-center gap-2 ${picked ? "" : "invisible"}`}
-            >
-              <p className="font-display text-xl">{about(answer)?.pinyin}</p>
-              <SpeakButton text={answer} size="md" label="Hear the character" />
-            </div>
+            <p className={`h-7 font-display text-xl ${picked ? "" : "invisible"}`}>
+              {about(answer)?.pinyin}
+            </p>
           </>
         ) : (
           <>
@@ -54,11 +50,8 @@ export function QuestionCard({
                 ),
               )}
             </p>
-            <div className="flex items-center justify-center gap-2">
-              <p className="font-display text-xl">{word.pinyin}</p>
-              <SpeakButton text={word.simplified} size="md" label="Hear the word" />
-            </div>
-            <p className="text-sm text-text-muted">{word.english.slice(0, 3).join("; ")}</p>
+            <p className="font-display text-xl">{word.pinyin}</p>
+            <p className="text-sm">{word.english.slice(0, 3).join("; ")}</p>
           </>
         )}
       </div>

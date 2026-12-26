@@ -3,14 +3,20 @@ import type { Vocab } from "../data/types.ts";
 import { levelOf, recordRow, totalMs, type GameName } from "./scores.ts";
 
 let disk: Map<string, string>;
+const words = (...levels: number[]) => levels.map((hsk_level) => ({ hsk_level }) as Vocab);
 
 // Fresh modules over the same disk = a page reload.
 async function boot() {
   vi.resetModules();
   const { getProgress } = await import("../data/useProgress.ts");
-  const { recordRow, recordScore, recordSpeed } = await import("./scores.ts");
+  const { recordRow, recordAnswer, recordScore, recordSpeed } = await import("./scores.ts");
   const row = (game: GameName, level?: number) => getProgress(recordRow(game, level));
+  // The last of these words is answered; all were right, in a second each.
+  const answer = (...levels: number[]) =>
+    recordAnswer("timed", words(...levels), levels.length, levels.length * 1000);
   return {
+    answer,
+    play: (...levels: number[]) => levels.forEach((_, i) => answer(...levels.slice(0, i + 1))),
     recordScore,
     recordSpeed,
     best: (game: GameName, level?: number) => row(game, level)?.correct_count,
@@ -100,7 +106,6 @@ describe("speed record", () => {
 });
 
 describe("HSK level", () => {
-  const words = (...levels: number[]) => levels.map((hsk_level) => ({ hsk_level }) as Vocab);
   it("is the lowest one of the words", () => {
     expect(levelOf(words(4, 4, 4))).toBe(4);
     expect(levelOf(words(6, 4))).toBe(4);
@@ -108,6 +113,26 @@ describe("HSK level", () => {
     expect(levelOf(words(4, 3))).toBe(3);
     expect(levelOf(words(1, 2, 3, 4))).toBe(1);
     expect(levelOf([])).toBeNull();
+  });
+  it("is that of the easiest word asked, for the whole game", async () => {
+    const app = await boot();
+    app.play(6, 7, 6);
+    expect([app.best("timed", 6), app.best("timed", 7), app.best("timed")]).toEqual([3, undefined, 3]);
+    app.play(6, 6, 7, 6, 1, 6);
+    expect([app.best("timed", 1), app.best("timed", 6), app.best("timed")]).toEqual([6, 3, 6]);
+    expect(app.times("timed", 6).ms).toBe(3000);
+  });
+  it("leaves nothing at a harder level it started at", async () => {
+    const app = await boot();
+    app.play(7, 7, 6, 2, 6);
+    expect([7, 6, 2].map((n) => app.best("timed", n) ?? 0)).toEqual([0, 0, 5]);
+  });
+  it("keeps a better record another device made meanwhile", async () => {
+    const app = await boot();
+    app.play(6, 6);
+    app.recordScore("timed", 40, { ms: 9000, level: 6 }); // as if synced mid-game
+    app.answer(6, 6, 1);
+    expect([app.best("timed", 6), app.best("timed", 1)]).toEqual([40, 3]);
   });
   it("has records of its own, besides the overall ones", async () => {
     const app = await boot();

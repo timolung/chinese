@@ -1,16 +1,30 @@
-// Say the word after answering in a game: separate switches for right and
-// wrong answers, both off to begin with.
+// Say the word in a game: as it appears (look-alikes only, where its sound is
+// part of the question), and after right or wrong answers. All off to begin
+// with.
 
 import { getSoundOn, setSoundOn, useSoundPrefs } from "../settings/useSoundPref.ts";
 import { speak } from "../speech/speak.ts";
 import { Chip } from "../ui/Chip.tsx";
+import { useAnswerIn } from "./answerIn.tsx";
 
-export function speakAnswer(word: string, right: boolean): void {
-  if (getSoundOn(right ? "gamesRight" : "gamesWrong")) speak(word);
+// `questionNext`: a question that is said aloud follows, at once if this was
+// right, which would cut the answer off.
+export function speakAnswer(word: string, right: boolean, questionNext = false): void {
+  if (right && questionNext && getSoundOn("gamesQuestion")) allowSpeakQuestion();
+  else if (getSoundOn(right ? "gamesRight" : "gamesWrong")) speak(word);
 }
 
+export function speakQuestion(word: string): void {
+  if (getSoundOn("gamesQuestion")) speak(word);
+}
+
+// Call in the tap before a question appears. An iPhone only lets a page speak
+// by itself once it has spoken in a tap, if only nothing.
+export const allowSpeakQuestion = () => speakQuestion("");
+
 export function SoundBar() {
-  const { gamesRight, gamesWrong } = useSoundPrefs();
+  const { gamesQuestion, gamesRight, gamesWrong } = useSoundPrefs();
+  const answerIn = useAnswerIn("chinese"); // in English, the sound is a secret
   return (
     <section aria-label="Sound" className="space-y-2">
       <p className="text-xs text-text-dim">Say the word after</p>
@@ -26,6 +40,16 @@ export function SoundBar() {
           onClick={() => setSoundOn("gamesWrong", !gamesWrong)}
         />
       </div>
+      {answerIn === "chinese" ? (
+        <>
+          <p className="pt-2 text-xs text-text-dim">In Look-alikes</p>
+          <Chip
+            label="Say each word as it appears"
+            active={gamesQuestion}
+            onClick={() => setSoundOn("gamesQuestion", !gamesQuestion)}
+          />
+        </>
+      ) : null}
     </section>
   );
 }

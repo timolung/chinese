@@ -1,7 +1,7 @@
 // Games page: choose which words every game uses.
 
 import { Chip } from "../ui/Chip.tsx";
-import type { GameFilter } from "./filter.ts";
+import { NO_FILTER, type GameFilter } from "./filter.ts";
 
 const STATUSES = [
   ["learned", "Known"],
@@ -54,7 +54,20 @@ export function FilterBar({
       <p aria-live="polite" className="text-sm text-text-muted">
         <span className="font-medium text-text">{count.toLocaleString()}</span>{" "}
         {count === 1 ? "word" : "words"} in the pool
-        {any ? "" : " (everything you've studied)"}
+        {any ? (
+          <>
+            {" · "}
+            <button
+              type="button"
+              onClick={() => onChange(NO_FILTER)}
+              className="text-accent underline"
+            >
+              clear filters
+            </button>
+          </>
+        ) : (
+          " (everything you've studied)"
+        )}
       </p>
     </section>
   );

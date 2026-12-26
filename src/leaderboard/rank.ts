@@ -2,19 +2,17 @@
 
 import { addDays } from "../data/streak.ts";
 import type { Member } from "./api.ts";
+import type { GameStats } from "./publicProfile.ts";
 
 export type Measure = "words" | "streak" | "stories" | "lessons" | "timed" | "lookalikes";
 export type Choice = {
   measure: Measure;
-  speed: boolean; // for Timed: by average time instead of score
   level: number; // 1 to 7, 0 = overall; for words and games
 };
 export type Ranked = { member: Member; rank: number };
 
-export const isGame = (m: Measure): m is "timed" | "lookalikes" =>
-  m === "timed" || m === "lookalikes";
-// Look-alikes gives everyone the same minute, so its score is the speed.
-export const bySpeed = ({ measure, speed }: Choice) => speed && measure === "timed";
+type Game = "timed" | "lookalikes";
+export const isGame = (m: Measure): m is Game => m === "timed" || m === "lookalikes";
 export const hasLevels = (m: Measure) => isGame(m) || m === "words";
 
 const TOP = 10;
@@ -24,6 +22,21 @@ const TOP = 10;
 export const streakNow = ({ stats }: Member, today: string) =>
   stats.lastDay >= addDays(today, -2) ? stats.streak : 0;
 
+// Most right first, then the faster. Scores from before times were kept have
+// none, and come last among equals.
+const gameOrder = ([score, ms]: GameStats) => [-score, ms || Infinity];
+
+// The best score at a level, which harder levels count for too: a game with only
+// HSK 7 words is also one of HSK 6+. All count for HSK 1+, also those from
+// before levels were kept, which are only in the overall record.
+export function gameStats({ stats }: Member, game: Game, level: number): GameStats {
+  if (level <= 1) return stats.overall[game];
+  return Object.entries(stats.levels)
+    .filter(([n]) => Number(n) >= level)
+    .map(([, part]) => part[game])
+    .reduce((a, b) => (compare(gameOrder(b), gameOrder(a)) < 0 ? b : a), [0, 0, 0]);
+}
+
 // Lowest first, the second number deciding between equal first ones. null:
 // nothing to rank.
 function orderBy(member: Member, choice: Choice, today: string): number[] | null {
@@ -32,13 +45,10 @@ function orderBy(member: Member, choice: Choice, today: string): number[] | null
   const most = (n: number) => (n > 0 ? [-n] : null);
   if (measure === "streak") return most(streakNow(member, today));
   if (measure === "stories" || measure === "lessons") return most(stats[measure]);
-  const part = level ? stats.levels[level] : stats.overall;
-  if (!part) return null;
-  if (measure === "words") return most(part.learned);
-  const [score, ms, avg] = part[measure];
-  if (bySpeed(choice)) return avg > 0 ? [avg] : null;
-  // Scores from before times were kept have none, and come last among equals.
-  return score > 0 ? [-score, ms || Infinity] : null;
+  if (measure === "words")
+    return most((level ? stats.levels[level]?.learned : stats.overall.learned) ?? 0);
+  const game = gameStats(member, measure, level);
+  return game[0] > 0 ? gameOrder(game) : null;
 }
 
 const compare = (a: number[], b: number[]) =>

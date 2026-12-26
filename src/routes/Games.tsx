@@ -1,8 +1,7 @@
 // Learn → Games tab: quick drills that never change the flashcard schedule.
 
-import { AnswerInBar } from "../games/answerIn.tsx";
 import { FilterBar } from "../games/FilterBar.tsx";
-import { SoundBar } from "../games/sound.tsx";
+import { GameSettings } from "../games/GameSettings.tsx";
 import { useGameFilter } from "../games/useGameFilter.ts";
 import { GamesLeaderboards } from "../leaderboard/GamesLeaderboards.tsx";
 import { LookalikeTile } from "../lookalikes/LookalikeTile.tsx";
@@ -23,8 +22,7 @@ export function Games() {
         </p>
       </div>
       <FilterBar filter={filter} count={words.length} onChange={setFilter} />
-      <AnswerInBar />
-      <SoundBar />
+      <GameSettings />
       <section className="grid auto-rows-fr gap-3 sm:grid-cols-2">
         <TimedTile words={words} />
         <LookalikeTile words={words} />

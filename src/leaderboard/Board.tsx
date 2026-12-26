@@ -1,5 +1,4 @@
-// Rankings with their choices: what to rank by, score or speed, and HSK
-// level, remembered under `saveAs`. Loads the list when it appears.
+// Rankings with their choices: what to rank by and HSK level, remembered under `saveAs`. Loads the list when it appears.
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -11,7 +10,7 @@ import { fetchBoard, type Member } from "./api.ts";
 import { levelLabel } from "./format.ts";
 import { nameKey } from "./name.ts";
 import { useUsername } from "./publicProfile.ts";
-import { bySpeed, hasLevels, isGame, type Choice, type Measure } from "./rank.ts";
+import { hasLevels, isGame, type Choice, type Measure } from "./rank.ts";
 import { Ranking } from "./Ranking.tsx";
 
 const LABELS: Record<Measure, string> = {
@@ -28,11 +27,11 @@ export function Board({ measures, saveAs }: { measures: Measure[]; saveAs: strin
   const [members, setMembers] = useState<Member[] | "failed" | null>(null);
   const [tries, setTries] = useState(0);
   const [choice, setChoice] = useSavedChoice<Choice>(
-    `leaderboard.${saveAs}.v1`,
-    { measure: measures[0], speed: false, level: 0 },
+    `leaderboard.${saveAs}.v2`,
+    { measure: measures[0], level: 0 },
     (c) => measures.includes(c.measure) && (c.level === 0 || LEVELS.includes(c.level)),
   );
-  const { measure, speed, level } = choice;
+  const { measure, level } = choice;
   // Only a name the leaderboard has accepted is surely yours.
   const username = useUsername();
   const myName = username?.joining ? username.was : username?.name;
@@ -61,12 +60,10 @@ export function Board({ measures, saveAs }: { measures: Measure[]; saveAs: strin
       );
     if (Array.isArray(members) && !members.some(isViewer))
       return "You aren't on the leaderboard at the moment. Your Profile page says why.";
-    if (isGame(measure)) {
-      const from = level ? ` with HSK ${levelLabel(level)} as the lowest level` : "";
-      return bySpeed(choice)
-        ? `You have no speed yet. It takes a game played to the end${from}, and at least 10 right.`
-        : `You have no score yet${from ? `. Play${from} to get one` : ""}.`;
-    }
+    if (isGame(measure))
+      return level > 1
+        ? `You have no score yet. Play with only HSK ${levelLabel(level, true)} words to get one.`
+        : "You have no score yet.";
     return "You have nothing to rank here yet.";
   };
 
@@ -82,13 +79,6 @@ export function Board({ measures, saveAs }: { measures: Measure[]; saveAs: strin
           />
         ))}
       </div>
-      {measure === "timed" ? (
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs text-text-dim">By</span>
-          <Chip size="sm" label="Score" active={!speed} onClick={() => setChoice({ ...choice, speed: false })} />
-          <Chip size="sm" label="Speed" active={speed} onClick={() => setChoice({ ...choice, speed: true })} />
-        </div>
-      ) : null}
       {hasLevels(measure) ? (
         <div className="flex flex-wrap items-center gap-1 sm:gap-2">
           <Chip size="sm" label="All" active={level === 0} onClick={() => setChoice({ ...choice, level: 0 })} />
@@ -97,7 +87,7 @@ export function Board({ measures, saveAs }: { measures: Measure[]; saveAs: strin
             <Chip
               key={n}
               size="sm"
-              // A game counts for its lowest level.
+              // A game counts for its lowest level, and those below.
               label={levelLabel(n, isGame(measure) || n === 7)}
               active={level === n}
               onClick={() => setChoice({ ...choice, level: n })}

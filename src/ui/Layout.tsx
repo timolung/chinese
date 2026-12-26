@@ -26,20 +26,17 @@ const navItems: NavItem[] = [
     label: "Games",
     children: [{ to: "/leaderboard", label: "Leaderboard" }],
   },
-  {
-    to: "/library",
-    label: "Dictionary",
-    children: [{ to: "/library/grammar", label: "Grammar" }],
-  },
-  { to: "/feed", label: "Feed", children: [{ to: "/video", label: "Saved" }] },
   { to: "/stories", label: "Stories" },
+  { to: "/feed", label: "Feed", children: [{ to: "/video", label: "Saved" }] },
 ];
 // The hamburger menu. The desktop bar has the avatar for Profile.
 const menuItems: NavItem[] = [{ to: "/profile", label: "Profile" }, ...navItems];
 
-// The games' addresses are inside Learn's, but they have their own entry.
+// The games' addresses are inside Learn's, but they have their own entry. The
+// dictionary is a tab in Learn with its own address.
 function isCurrent(to: string, pathname: string): boolean {
   if (to === "/review" && isCurrent("/review/games", pathname)) return false;
+  if (to === "/review" && isCurrent("/library", pathname)) return true;
   return pathname === to || pathname.startsWith(`${to}/`);
 }
 

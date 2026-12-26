@@ -53,6 +53,20 @@ describe("a game", () => {
       }
     }
   });
+  it("fills up with words up to the level of the one asked", () => {
+    const levels = new Map<string, number>();
+    for (const { simplified: w, hsk_level } of vocab)
+      levels.set(w, Math.min(hsk_level, levels.get(w) ?? 7));
+    const filledUp = (level: number) => {
+      const word = vocab.find((v) => v.hsk_level === level)!;
+      const same = Array.from({ length: 8 }, () => word); // none can be a wrong choice
+      return Array.from({ length: 40 }, (_, seed) => startGame(same, vocab, {}, "chinese", seeded(seed))!)
+        .flatMap(({ drop }) => drop.choices.filter((c) => c !== drop.right))
+        .map((c) => levels.get(c)!);
+    };
+    expect(new Set(filledUp(1))).toEqual(new Set([1]));
+    expect(new Set(filledUp(4))).toEqual(new Set([1, 2, 3, 4]));
+  });
   it("can ask for the Chinese word instead", () => {
     const rng = seeded(5);
     let game = startGame(vocab.slice(0, 60), vocab, {}, "chinese", rng)!;

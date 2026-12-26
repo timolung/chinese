@@ -19,7 +19,7 @@ const timed = (name: string, ...game: GameStats) => member(name, { timed: game }
 const show = (members: Member[], choice: Partial<Choice> = {}, viewer = "") => {
   const { rows, mine } = ranking(
     members,
-    { measure: "words", speed: false, level: 0, ...choice },
+    { measure: "words", level: 0, ...choice },
     (m) => m.name === viewer,
     TODAY,
   );
@@ -65,19 +65,9 @@ describe("games", () => {
     expect(show(members, { measure: "timed" }).rows).toEqual(["1 best", "2 Shay", "3 Timo", "4 old", "4 old 2"]);
   });
 
-  it("by speed: the lowest average first, without those who have none", () => {
-    const members = [timed("Shay", 100, 240_000, 2400), timed("none", 200, 1, 0), timed("Timo", 10, 21_000, 2100)];
-    expect(show(members, { measure: "timed", speed: true }).rows).toEqual(["1 Timo", "2 Shay"]);
-  });
-
   it("keeps the two games apart", () => {
     const members = [member("a", { timed: [5, 1, 1] }), member("b", { lookalikes: [5, 1, 1] })];
     expect(show(members, { measure: "lookalikes" }).rows).toEqual(["1 b"]);
-  });
-
-  it("ranks look-alikes by score even when speed was chosen for timed", () => {
-    const members = [member("a", { lookalikes: [20, 60_000, 0] }), member("b", { lookalikes: [25, 60_000, 0] })];
-    expect(show(members, { measure: "lookalikes", speed: true }).rows).toEqual(["1 b", "2 a"]);
   });
 });
 
@@ -101,6 +91,25 @@ describe("HSK levels", () => {
   it("leave a mixed game out of a level, but not out of the overall ranking", () => {
     expect(show(members, { measure: "timed", level: 4 }).rows).toEqual(["1 only 4", "2 all levels"]);
     expect(show(members, { measure: "timed" }).rows).toHaveLength(3);
+  });
+
+  it("take in games with only harder words, by the best of them", () => {
+    const players = [
+      at("only 7", 0, { 7: { timed: [15, 1, 1] } }),
+      at("6 and 7", 0, { 6: { timed: [12, 1, 1] }, 7: { timed: [20, 9, 1] } }),
+      at("equal", 0, { 6: { timed: [20, 5, 1] }, 7: { timed: [20, 9, 1] } }),
+      at("too easy", 0, { 5: { timed: [50, 1, 1] } }),
+    ];
+    const timedAt = (level: number) => show(players, { measure: "timed", level }).rows;
+    expect(timedAt(6)).toEqual(["1 equal", "2 6 and 7", "3 only 7"]);
+    expect(timedAt(5)[0]).toBe("1 too easy");
+    expect(timedAt(7)).toEqual(["1 6 and 7", "1 equal", "3 only 7"]);
+  });
+
+  it("have every game in 1+, also one saved before levels were", () => {
+    const players = [timed("old", 20, 0, 0), at("only 4", 0, { 4: { timed: [80, 1, 1] } })];
+    expect(show(players, { measure: "timed", level: 1 }).rows).toEqual(["1 only 4", "2 old"]);
+    expect(show(players, { measure: "timed", level: 2 }).rows).toEqual(["1 only 4"]);
   });
 
   it("don't apply to a streak", () => {

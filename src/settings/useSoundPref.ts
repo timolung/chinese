@@ -9,6 +9,7 @@ export type SoundKind =
   | "flashcards"
   | "stories"
   | "library"
+  | "gamesQuestion"
   | "gamesRight"
   | "gamesWrong";
 export type SoundPrefs = Record<SoundKind, boolean>;
@@ -20,6 +21,7 @@ const DEFAULTS: SoundPrefs = {
   flashcards: false,
   stories: false,
   library: false,
+  gamesQuestion: false,
   gamesRight: false,
   gamesWrong: false,
 };
