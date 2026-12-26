@@ -21,6 +21,10 @@ const vocab = JSON.parse(readFileSync(data("vocab.json"), "utf8"));
 const charGloss = JSON.parse(readFileSync(data("char-gloss.json"), "utf8"));
 const cedict = await loadCedict();
 
+// CEDICT's only meaning is a rare one that has nothing to do with our word:
+// 佛 fú is "head ornament", but we only have it in 仿佛.
+const NO_MEANING = new Set(["佛 fú"]);
+
 const TONES = /[̀́̄̌]/g;
 const toneless = (p) => p.normalize("NFD").replace(TONES, "");
 
@@ -58,7 +62,7 @@ for (const c of [...byReading.keys()].sort()) {
   out[c] = [
     { pinyin: usual, english: [], words: words(usualRows) },
     ...others.map(([pinyin, rows]) => {
-      const all = cedict.get(c).filter((e) => e.pinyin.toLowerCase() === pinyin && glosses(e).length);
+      const all = cedict.get(c).filter((e) => e.pinyin.toLowerCase() === pinyin && glosses(e).length && !NO_MEANING.has(`${c} ${pinyin}`));
       const ordinary = all.filter((e) => !e.proper); // 藏 "storehouse" over "Tibet"
       const entries = ordinary.length ? ordinary : all;
       // Breakdowns describe the usual reading, so only the words count.

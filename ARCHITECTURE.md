@@ -91,6 +91,7 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/char-breakdowns.json` | `import-char-hooks.mjs` | `{ [char]: Breakdown }` for characters that aren't HSK words on their own, 330 KB | character popup (lazy) |
 | `data/char-gloss.json` | `build-char-gloss.mjs` | `{ [char]: { pinyin, english[] } }` for characters that aren't HSK words on their own | character popup (lazy) |
 | `data/char-readings.json` | `build-char-readings.mjs` | `{ [char]: Reading[] }` for characters read more than one way | character popup (lazy) |
+| `data/word-readings.json` | hand-written | `{ [word]: { pinyin, english[] }[] }`: the other readings of 188 words that have more than one (地 dì, also de); the usual one is in `vocab.json` | `src/word-card` under the meanings, dictionary search (lazy) |
 | `data/sentences.json` | `import-sentences.mjs` | one example sentence per word, 3.2 MB | `ExamplePanel` |
 | `data/sentence-corpus.json` | `import-sentence-corpus.mjs` | 9,931 tokenized sentences, 2.8 MB | `src/sentences`, sentence practice, lessons |
 | `data/sentences-tatoeba.json` | `import-tatoeba.mjs` | 9,216 more in the same form, for HSK 3–9 words that had too few; no recordings, no grammar tags, 2.1 MB | loaded with the corpus by `src/sentences/corpusStore.ts` |
@@ -157,6 +158,10 @@ The HSK source list has wrong tones and odd first meanings, so
 `fix-vocab-glosses.mjs` correct `vocab.json` against CC-CEDICT. They
 only print changes unless run with `--write`. The first English gloss
 matters most: lists, hints and games show it.
+
+A word in `vocab.json` has one reading, and its English should only hold
+meanings of that reading. Other common readings go in
+`word-readings.json`; `src/word-card/wordReadings.test.ts` checks them.
 
 ### Word-by-word sentence translations (manual, local, free)
 

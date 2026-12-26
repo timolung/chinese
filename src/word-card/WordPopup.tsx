@@ -14,6 +14,7 @@ import { SimilarWordsEntry } from "../similar-words/SimilarWordsEntry.tsx";
 import { SimilarWordsPanel } from "../similar-words/SimilarWordsPanel.tsx";
 import { WordStats } from "../ui/WordStats.tsx";
 import { SentenceListPanel } from "../sentences/SentenceListPanel.tsx";
+import { OtherReadings } from "./OtherReadings.tsx";
 
 // Structural subset of video's CaptionToken, so this folder doesn't
 // import from a feature folder.
@@ -88,6 +89,7 @@ export function WordPopup({ token: tokenProp, onClose, initialView }: Props) {
               size="md"
             />
             <WordGlosses english={english} size="md" />
+            <OtherReadings word={token.text} size="md" />
             {v && <CardActions id={v.id} />}
             {v && (
               <BreakdownWithDrillDown

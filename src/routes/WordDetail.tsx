@@ -9,6 +9,7 @@ import { WordHeader } from "../ui/WordHeader.tsx";
 import { WordGlosses } from "../ui/WordGlosses.tsx";
 import { vocabMeta } from "../ui/vocabMeta.ts";
 import { WordSentences } from "../sentences/WordSentences.tsx";
+import { OtherReadings } from "../word-card/OtherReadings.tsx";
 import { SimilarWordsWithPopup } from "../word-card/SimilarWordsWithPopup.tsx";
 
 export function WordDetail() {
@@ -51,6 +52,7 @@ export function WordDetail() {
         size="lg"
       />
       <WordGlosses english={v.english} size="lg" />
+      <OtherReadings word={v.simplified} />
       <CardActions id={v.id} />
       <BreakdownWithDrillDown
         word={v.simplified}

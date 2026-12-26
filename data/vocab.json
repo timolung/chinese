@@ -1279,8 +1279,7 @@
     "pinyin": "duōshao",
     "english": [
       "how many",
-      "how much",
-      "many"
+      "how much"
     ],
     "hsk_level": 1,
     "section": "measurements",
@@ -1493,10 +1492,8 @@
     "simplified": "干",
     "pinyin": "gàn",
     "english": [
-      "do",
-      "work",
-      "fight",
-      "old variant of 乾|干[gan1]"
+      "to do",
+      "to work"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -1768,8 +1765,7 @@
     "english": [
       "to pass",
       "to cross",
-      "to spend (time)",
-      "particle for past experience"
+      "to spend (time)"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -1884,10 +1880,8 @@
     "pinyin": "hǎochī",
     "english": [
       "delicious",
-      "good to eat",
       "tasty",
-      "enjoy eating good food",
-      "gluttonous"
+      "good to eat"
     ],
     "hsk_level": 1,
     "section": "food",
@@ -3861,8 +3855,8 @@
     "simplified": "起来",
     "pinyin": "qǐlai",
     "english": [
-      "to stand up; to get up",
-      "also pr. [qi3lai2]"
+      "to stand up",
+      "to get up"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -6569,7 +6563,6 @@
     "simplified": "子",
     "pinyin": "zǐ",
     "english": [
-      "noun suffix",
       "son",
       "child"
     ],
@@ -7475,9 +7468,7 @@
     "pinyin": "cháng",
     "english": [
       "long",
-      "to grow",
-      "head",
-      "chief"
+      "length"
     ],
     "hsk_level": 2,
     "section": "adjectives-size",
@@ -8269,10 +8260,7 @@
     "simplified": "得",
     "pinyin": "de",
     "english": [
-      "particle linking a verb to how it is done",
-      "to have to",
-      "must",
-      "to get"
+      "particle linking a verb to how it is done"
     ],
     "hsk_level": 2,
     "section": "function-words",
@@ -9536,8 +9524,7 @@
     "english": [
       "to pass",
       "to cross",
-      "to spend (time)",
-      "particle for past experience"
+      "to spend (time)"
     ],
     "hsk_level": 2,
     "section": "function-words",
@@ -10490,7 +10477,7 @@
   {
     "id": "hsk3-2-278",
     "simplified": "教学",
-    "pinyin": "jiāoxué",
+    "pinyin": "jiàoxué",
     "english": [
       "teaching",
       "instruction"
@@ -13421,7 +13408,6 @@
     "pinyin": "shù",
     "english": [
       "number",
-      "to count",
       "several"
     ],
     "hsk_level": 2,
@@ -14344,9 +14330,7 @@
     "pinyin": "wèi",
     "english": [
       "for",
-      "because of",
-      "to be",
-      "to act as"
+      "because of"
     ],
     "hsk_level": 2,
     "section": "function-words",
@@ -14402,9 +14386,8 @@
     "simplified": "喂",
     "pinyin": "wèi",
     "english": [
-      "hello",
-      "hey",
-      "hello (when answering the phone)"
+      "hey; hello",
+      "to feed"
     ],
     "hsk_level": 2,
     "section": "greetings",
@@ -16485,8 +16468,7 @@
     "pinyin": "zhǐ",
     "english": [
       "only",
-      "merely",
-      "measure word for animals or one of a pair"
+      "merely"
     ],
     "hsk_level": 2,
     "section": "function-words",
@@ -27344,9 +27326,7 @@
     "pinyin": "wèi",
     "english": [
       "for",
-      "because of",
-      "to be",
-      "to act as"
+      "because of"
     ],
     "hsk_level": 3,
     "section": "function-words",
@@ -27625,9 +27605,7 @@
     "pinyin": "xì",
     "english": [
       "department (in a university)",
-      "system",
-      "to tie",
-      "to fasten"
+      "system"
     ],
     "hsk_level": 3,
     "section": "function-words",
@@ -29453,8 +29431,7 @@
     "pinyin": "zhǐ",
     "english": [
       "only",
-      "merely",
-      "measure word for animals or one of a pair"
+      "merely"
     ],
     "hsk_level": 3,
     "section": "adjectives-quality",
@@ -29817,7 +29794,6 @@
     "english": [
       "kind",
       "type",
-      "to plant",
       "seed"
     ],
     "hsk_level": 3,
@@ -30056,9 +30032,9 @@
     "simplified": "转",
     "pinyin": "zhuǎn",
     "english": [
-      "turn",
-      "revolve",
-      "rotate"
+      "to turn",
+      "to change direction",
+      "to pass on"
     ],
     "hsk_level": 3,
     "section": "actions-motion",
@@ -30669,9 +30645,7 @@
     "simplified": "薄",
     "pinyin": "báo",
     "english": [
-      "thin",
-      "weak",
-      "slight"
+      "thin"
     ],
     "hsk_level": 4,
     "pos": "adj",
@@ -31835,8 +31809,7 @@
     "english": [
       "place",
       "part",
-      "department",
-      "to deal with"
+      "department"
     ],
     "hsk_level": 4,
     "pos": "m",
@@ -32541,8 +32514,6 @@
     "simplified": "倒车",
     "pinyin": "dàochē",
     "english": [
-      "to change buses",
-      "trains etc",
       "to reverse (a vehicle)",
       "to drive backwards"
     ],
@@ -32566,10 +32537,7 @@
     "simplified": "得",
     "pinyin": "de",
     "english": [
-      "particle linking a verb to how it is done",
-      "to have to",
-      "must",
-      "to get"
+      "particle linking a verb to how it is done"
     ],
     "hsk_level": 4,
     "pos": "part",
@@ -35039,9 +35007,7 @@
     "pinyin": "xì",
     "english": [
       "department (in a university)",
-      "system",
-      "to tie",
-      "to fasten"
+      "system"
     ],
     "hsk_level": 4,
     "pos": "v",
@@ -35469,8 +35435,7 @@
     "simplified": "教授",
     "pinyin": "jiàoshòu",
     "english": [
-      "professor",
-      "to teach (a subject)"
+      "professor"
     ],
     "hsk_level": 4,
     "pos": "n",
@@ -35882,11 +35847,9 @@
     "simplified": "卷",
     "pinyin": "juǎn",
     "english": [
-      "volume",
-      "coil",
-      "furl",
+      "to roll up",
       "roll",
-      "spool"
+      "to sweep along"
     ],
     "hsk_level": 4,
     "pos": "m",
@@ -36494,11 +36457,7 @@
     "simplified": "量",
     "pinyin": "liáng",
     "english": [
-      "to measure",
-      "capacity",
-      "quantity",
-      "amount",
-      "to estimate"
+      "to measure"
     ],
     "hsk_level": 4,
     "pos": "abbr",
@@ -36794,11 +36753,9 @@
     "simplified": "落",
     "pinyin": "luò",
     "english": [
-      "come down",
-      "have",
-      "remain where one is",
-      "go under",
-      "leave behind"
+      "to fall, to drop",
+      "to go down",
+      "to fall behind"
     ],
     "hsk_level": 4,
     "pos": "v",
@@ -38081,7 +38038,6 @@
     "english": [
       "other people",
       "someone else",
-      "household",
       "I (playful, used by women)"
     ],
     "hsk_level": 4,
@@ -40124,9 +40080,8 @@
     "simplified": "喂",
     "pinyin": "wèi",
     "english": [
-      "hello",
-      "hey",
-      "hello (when answering the phone)"
+      "hey; hello",
+      "to feed"
     ],
     "hsk_level": 4,
     "pos": "v",
@@ -42756,7 +42711,6 @@
     "english": [
       "kind",
       "type",
-      "to plant",
       "seed"
     ],
     "hsk_level": 4,
@@ -42910,8 +42864,8 @@
     "simplified": "转动",
     "pinyin": "zhuǎndòng",
     "english": [
-      "turn (round)",
-      "move"
+      "to turn (sth)",
+      "to move"
     ],
     "hsk_level": 4,
     "pos": "v",
@@ -45573,10 +45527,8 @@
     "pinyin": "dāngnián",
     "english": [
       "in those days",
-      "then",
       "in those years",
-      "during that time",
-      "that very same year"
+      "then"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -45662,9 +45614,7 @@
     "pinyin": "déle",
     "english": [
       "all right!",
-      "that's enough!",
-      "(emphatically",
-      "in rhetorical questions) possible"
+      "that's enough!"
     ],
     "hsk_level": 5,
     "pos": "part"
@@ -46742,11 +46692,9 @@
     "simplified": "跟前",
     "pinyin": "gēnqián",
     "english": [
-      "the front (of)",
-      "(in) front",
-      "(in) sb's presence",
-      "just before (a date)",
-      "(of children"
+      "in front of",
+      "near",
+      "just before (a date)"
     ],
     "hsk_level": 5,
     "pos": "n",
@@ -48810,8 +48758,7 @@
     "simplified": "咳",
     "pinyin": "ké",
     "english": [
-      "sound of sighing",
-      "cough"
+      "to cough"
     ],
     "hsk_level": 5,
     "pos": "v",
@@ -49073,11 +49020,9 @@
     "simplified": "落",
     "pinyin": "luò",
     "english": [
-      "come down",
-      "have",
-      "remain where one is",
-      "go under",
-      "leave behind"
+      "to fall, to drop",
+      "to go down",
+      "to fall behind"
     ],
     "hsk_level": 5,
     "pos": "v",
@@ -49536,9 +49481,7 @@
     "simplified": "买卖",
     "pinyin": "mǎimài",
     "english": [
-      "buying and selling",
-      "business deal/transaction",
-      "(small) merchant enterprise"
+      "buying and selling"
     ],
     "hsk_level": 5,
     "pos": "v",
@@ -52020,9 +51963,8 @@
     "simplified": "拾",
     "pinyin": "shí",
     "english": [
-      "to ascend in light steps",
       "to pick up",
-      "to collate or arrange",
+      "to tidy up",
       "ten (banker's anti-fraud numeral)"
     ],
     "hsk_level": 5,
@@ -56644,9 +56586,7 @@
     "pinyin": "zhuǎnxiàng",
     "english": [
       "to change direction",
-      "fig. to change one's stance",
-      "to get lost",
-      "to lose one's way"
+      "(fig.) to change one's stance"
     ],
     "hsk_level": 5,
     "pos": "v",
@@ -56941,8 +56881,7 @@
     "english": [
       "next to",
       "close to",
-      "one by one",
-      "to suffer (a beating)"
+      "one by one"
     ],
     "hsk_level": 6,
     "pos": "v",
@@ -57256,8 +57195,7 @@
     "simplified": "背着",
     "pinyin": "bēizhe",
     "english": [
-      "carrying on one's back",
-      "behind someone's back"
+      "carrying on one's back"
     ],
     "hsk_level": 6,
     "pos": "v",
@@ -57464,9 +57402,7 @@
     "pinyin": "biǎn",
     "english": [
       "flat",
-      "(coll.) to beat (sb) up",
-      "old variant of 匾[bian3]",
-      "small boat"
+      "(coll.) to beat (sb) up"
     ],
     "hsk_level": 6,
     "pos": "adj",
@@ -59460,9 +59396,9 @@
   {
     "id": "hsk3-6-201",
     "simplified": "当天",
-    "pinyin": "dāngtiān",
+    "pinyin": "dàngtiān",
     "english": [
-      "on that day",
+      "that day",
       "the same day"
     ],
     "hsk_level": 6,
@@ -60470,7 +60406,7 @@
   {
     "id": "hsk3-6-281",
     "simplified": "佛",
-    "pinyin": "fú",
+    "pinyin": "fó",
     "english": [
       "Buddha",
       "Buddhism",
@@ -60667,10 +60603,7 @@
     "pinyin": "gān",
     "english": [
       "pole",
-      "根[gen1]",
-      "stick",
-      "pole",
-      "lever"
+      "post"
     ],
     "hsk_level": 6,
     "pos": "m",
@@ -61698,9 +61631,7 @@
     "english": [
       "horizontal",
       "across",
-      "(horizontal character stroke)",
-      "harsh and unreasonable",
-      "unexpected"
+      "horizontal stroke (in writing)"
     ],
     "hsk_level": 6,
     "pos": "v",
@@ -63209,12 +63140,10 @@
   {
     "id": "hsk3-6-494",
     "simplified": "开通",
-    "pinyin": "kāi tong",
+    "pinyin": "kāitōng",
     "english": [
-      "to open up (windows for air",
-      "ideas for discussion",
-      "transport routes etc)",
-      "open-minded"
+      "to open (a road or line)",
+      "to start (a service)"
     ],
     "hsk_level": 6,
     "pos": "v",
@@ -64169,13 +64098,11 @@
   {
     "id": "hsk3-6-569",
     "simplified": "蒙",
-    "pinyin": "mēng",
+    "pinyin": "méng",
     "english": [
       "to cover",
-      "ignorant",
-      "to suffer (misfortune)",
-      "to receive (a favor)",
-      "to cheat"
+      "to suffer; to receive",
+      "ignorant"
     ],
     "hsk_level": 6,
     "pos": "abbr",
@@ -64438,9 +64365,10 @@
     "simplified": "磨",
     "pinyin": "mó",
     "english": [
-      "grind",
-      "mill",
-      "turn round/about"
+      "to grind",
+      "to sharpen",
+      "to rub",
+      "to wear down"
     ],
     "hsk_level": 6,
     "pos": "v",
@@ -64645,8 +64573,7 @@
       "mud",
       "clay",
       "paste",
-      "pulp",
-      "restrained"
+      "pulp"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -64736,11 +64663,9 @@
     "simplified": "炮",
     "pinyin": "pào",
     "english": [
-      "to sauté",
-      "to fry",
-      "to dry by heating",
-      "to prepare herbal medicine by roasting or parching (in a pan)",
-      "variant of 炮[pao4]"
+      "cannon",
+      "artillery",
+      "firecracker"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -67211,10 +67136,7 @@
     "simplified": "同行",
     "pinyin": "tóngháng",
     "english": [
-      "person of the same profession",
-      "of the same trade",
-      "occupation or industry",
-      "to journey together"
+      "person of the same profession"
     ],
     "hsk_level": 6,
     "pos": "abbr",
@@ -69968,8 +69890,7 @@
     "pinyin": "zhā",
     "english": [
       "to prick",
-      "to plunge into",
-      "to tie"
+      "to plunge into"
     ],
     "hsk_level": 6,
     "pos": "v",
@@ -69992,8 +69913,8 @@
     "simplified": "炸",
     "pinyin": "zhà",
     "english": [
-      "to deep fry",
-      "to explode"
+      "to explode",
+      "to blow up"
     ],
     "hsk_level": 6,
     "pos": "n",
@@ -70139,9 +70060,7 @@
     "pinyin": "cháng",
     "english": [
       "long",
-      "to grow",
-      "head",
-      "chief"
+      "length"
     ],
     "hsk_level": 6,
     "pos": "adj",
@@ -70350,8 +70269,8 @@
     "simplified": "正当",
     "pinyin": "zhèngdàng",
     "english": [
-      "timely",
-      "just (when needed)"
+      "proper",
+      "legitimate"
     ],
     "hsk_level": 6,
     "pos": "adj",
@@ -70914,9 +70833,9 @@
     "simplified": "转",
     "pinyin": "zhuǎn",
     "english": [
-      "turn",
-      "revolve",
-      "rotate"
+      "to turn",
+      "to change direction",
+      "to pass on"
     ],
     "hsk_level": 6,
     "pos": "v",
@@ -70927,8 +70846,8 @@
     "simplified": "转动",
     "pinyin": "zhuǎndòng",
     "english": [
-      "turn (round)",
-      "move"
+      "to turn (sth)",
+      "to move"
     ],
     "hsk_level": 6,
     "pos": "v",
@@ -71267,8 +71186,6 @@
     "simplified": "钻",
     "pinyin": "zuān",
     "english": [
-      "an auger",
-      "diamond",
       "to drill",
       "to bore",
       "to get into"
@@ -71768,7 +71685,7 @@
   {
     "id": "hsk3-7-031",
     "simplified": "熬",
-    "pinyin": "āo",
+    "pinyin": "áo",
     "english": [
       "to simmer",
       "to endure",
@@ -71871,10 +71788,9 @@
     "pinyin": "bā",
     "english": [
       "to peel",
-      "to skin",
-      "to tear",
+      "to strip off",
       "to pull down",
-      "to cling to (sth on which one is climbing)"
+      "to cling to"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -72109,7 +72025,7 @@
     "simplified": "摆设",
     "pinyin": "bǎishè",
     "english": [
-      "furnish and decorate (room)"
+      "to furnish and decorate (a room)"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -73227,8 +73143,7 @@
       "inherent qualities",
       "natural qualities",
       "distinctive character",
-      "true qualities",
-      "natural color"
+      "true qualities"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -73278,11 +73193,9 @@
     "simplified": "奔",
     "pinyin": "bēn",
     "english": [
-      "hurry",
-      "rush",
-      "be getting on for",
-      "head for",
-      "flee"
+      "to run",
+      "to rush",
+      "to flee"
     ],
     "hsk_level": 7,
     "pos": "adj",
@@ -73330,13 +73243,10 @@
   {
     "id": "hsk3-7-153",
     "simplified": "绷",
-    "pinyin": "běng",
+    "pinyin": "bēng",
     "english": [
-      "to stretch",
-      "taut",
-      "to tie",
-      "to bind",
-      "to have a taut face"
+      "to stretch tight",
+      "taut"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -78653,11 +78563,8 @@
     "simplified": "揣",
     "pinyin": "chuāi",
     "english": [
-      "to put into (one's pockets",
-      "clothes)",
-      "Taiwan pr. [chuai3]",
-      "to estimate",
-      "to guess"
+      "to put in one's pocket",
+      "to tuck into one's clothes"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -80465,11 +80372,10 @@
   {
     "id": "hsk3-7-718",
     "simplified": "大意",
-    "pinyin": "dà yi",
+    "pinyin": "dàyì",
     "english": [
       "general idea",
-      "main idea",
-      "careless"
+      "main idea"
     ],
     "hsk_level": 7,
     "pos": "adv",
@@ -80518,11 +80424,7 @@
     "simplified": "逮",
     "pinyin": "dǎi",
     "english": [
-      "(coll.) to catch",
-      "to seize",
-      "(literary) to arrest",
-      "to seize",
-      "to overtake"
+      "to catch"
     ],
     "hsk_level": 7,
     "pos": "adj",
@@ -80673,8 +80575,7 @@
       "to undertake",
       "to carry",
       "to shoulder",
-      "to take responsibility",
-      "picul (100 catties"
+      "to take responsibility"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -80928,10 +80829,9 @@
   {
     "id": "hsk3-7-754",
     "simplified": "当日",
-    "pinyin": "dāngrì",
+    "pinyin": "dàngrì",
     "english": [
-      "on that day",
-      "that very day",
+      "that day",
       "the same day"
     ],
     "hsk_level": 7,
@@ -81032,9 +80932,9 @@
   {
     "id": "hsk3-7-762",
     "simplified": "当晚",
-    "pinyin": "dāngwǎn",
+    "pinyin": "dàngwǎn",
     "english": [
-      "on that evening",
+      "that evening",
       "the same evening"
     ],
     "hsk_level": 7,
@@ -81267,11 +81167,9 @@
     "simplified": "倒数",
     "pinyin": "dàoshǔ",
     "english": [
-      "to count backwards (from 10 down to 0)",
+      "to count backwards",
       "to count down",
-      "from the bottom (lines on a page)",
-      "from the back (rows of seats)",
-      "inverse number"
+      "from the bottom; from the back"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -82667,11 +82565,8 @@
     "simplified": "钉",
     "pinyin": "dìng",
     "english": [
-      "nail",
-      "to follow closely",
-      "to keep at sb (to do sth)",
-      "variant of 盯[ding1]",
-      "to join things together by fixing them in place at one or more points"
+      "to nail",
+      "to sew on (a button)"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -85745,12 +85640,11 @@
   {
     "id": "hsk3-7-1131",
     "simplified": "分量",
-    "pinyin": "fēnliàng",
+    "pinyin": "fènliàng",
     "english": [
-      "(vector) component",
-      "quantity",
       "weight",
-      "measure"
+      "quantity",
+      "(fig.) weight, importance"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -86251,10 +86145,7 @@
     "pinyin": "féng",
     "english": [
       "to sew",
-      "to stitch",
-      "seam",
-      "crack",
-      "narrow slit"
+      "to stitch"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -88370,10 +88261,7 @@
     "pinyin": "gōngdào",
     "english": [
       "justice",
-      "fairness",
-      "public highway",
-      "fair",
-      "equitable"
+      "fairness"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -92259,9 +92147,7 @@
     "english": [
       "horizontal",
       "across",
-      "(horizontal character stroke)",
-      "harsh and unreasonable",
-      "unexpected"
+      "horizontal stroke (in writing)"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -92313,11 +92199,9 @@
     "simplified": "哄",
     "pinyin": "hǒng",
     "english": [
-      "roar of laughter (onom.)",
-      "hubbub",
-      "to roar (as a crowd)",
-      "to deceive",
-      "to coax"
+      "to coax",
+      "to humor",
+      "to fool"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -94334,11 +94218,8 @@
     "simplified": "豁",
     "pinyin": "huō",
     "english": [
-      "to play Chinese finger-guessing game",
-      "opening",
-      "stake all",
-      "sacrifice",
-      "crack"
+      "to slit, to tear open",
+      "to stake everything"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -100322,7 +100203,7 @@
   {
     "id": "hsk3-7-2294",
     "simplified": "卷子",
-    "pinyin": "juǎnzi",
+    "pinyin": "juànzi",
     "english": [
       "exam paper"
     ],
@@ -103391,13 +103272,10 @@
   {
     "id": "hsk3-7-2537",
     "simplified": "勒",
-    "pinyin": "lè",
+    "pinyin": "lēi",
     "english": [
-      "to rein in",
-      "to compel",
-      "to force",
-      "to carve",
-      "to engrave"
+      "to tie tight",
+      "to strangle"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -105450,11 +105328,8 @@
     "simplified": "搂",
     "pinyin": "lǒu",
     "english": [
-      "to draw towards oneself",
-      "to gather",
-      "to gather up (one's gown",
-      "sleeves etc)",
-      "to grab (money)"
+      "to hug",
+      "to put one's arms around"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -106963,13 +106838,11 @@
   {
     "id": "hsk3-7-2821",
     "simplified": "闷",
-    "pinyin": "mèn",
+    "pinyin": "mēn",
     "english": [
       "stuffy",
-      "shut indoors",
-      "to smother",
-      "to cover tightly",
-      "bored"
+      "to keep covered",
+      "to shut oneself in"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -109905,8 +109778,7 @@
     "simplified": "刨",
     "pinyin": "páo",
     "english": [
-      "to dig",
-      "to plane (wood)"
+      "to dig"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -110566,10 +110438,7 @@
     "pinyin": "piāo",
     "english": [
       "to float",
-      "to drift",
-      "to bleach",
-      "elegant",
-      "polished"
+      "to drift"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -110604,11 +110473,8 @@
     "simplified": "撇",
     "pinyin": "piē",
     "english": [
-      "to cast away",
-      "to fling aside",
-      "to throw",
-      "to cast",
-      "left-slanting downward brush stroke (calligraphy)"
+      "to cast aside",
+      "to skim off"
     ],
     "hsk_level": 7,
     "pos": "adj",
@@ -112588,11 +112454,7 @@
     "simplified": "呛",
     "pinyin": "qiāng",
     "english": [
-      "to choke (because of swallowing the wrong way)",
-      "to irritate the nose",
-      "to choke (of smoke",
-      "smell etc)",
-      "pungent"
+      "to choke (on water or food)"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -112836,10 +112698,8 @@
     "simplified": "翘",
     "pinyin": "qiào",
     "english": [
-      "outstanding",
-      "to raise",
       "to stick up",
-      "to rise on one end",
+      "to rise at one end",
       "to tilt"
     ],
     "hsk_level": 7,
@@ -113786,10 +113646,8 @@
     "simplified": "曲",
     "pinyin": "qǔ",
     "english": [
-      "yeast",
-      "Aspergillus (includes many common molds)",
-      "Taiwan pr. [qu2]",
-      "tune"
+      "tune",
+      "song"
     ],
     "hsk_level": 7,
     "pos": "m",
@@ -118170,9 +118028,7 @@
     "simplified": "世故",
     "pinyin": "shìgù",
     "english": [
-      "the ways of the world",
-      "sophisticated",
-      "worldly-wise"
+      "the ways of the world"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -124352,8 +124208,7 @@
     "simplified": "驮",
     "pinyin": "tuó",
     "english": [
-      "to carry on one's back",
-      "load carried by a pack animal"
+      "to carry on one's back"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -125281,9 +125136,7 @@
     "english": [
       "to conduct oneself",
       "behavior",
-      "conduct",
-      "personal character",
-      "for sb"
+      "personal character"
     ],
     "hsk_level": 7,
     "pos": "prep"
@@ -127318,11 +127171,8 @@
     "simplified": "下场",
     "pinyin": "xiàchǎng",
     "english": [
-      "to leave (the stage",
-      "an exam room",
-      "the playing field etc)",
-      "to take part in some activity",
-      "to take an examination (in the imperial examination system)"
+      "to leave (the stage, a field, an exam room)",
+      "to take part"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -127511,13 +127361,10 @@
   {
     "id": "hsk3-7-4451",
     "simplified": "下调",
-    "pinyin": "xiàdiào",
+    "pinyin": "xiàtiáo",
     "english": [
-      "to demote",
-      "to pass down to a lower unit",
-      "to adjust downwards",
-      "to lower (prices",
-      "wages etc)"
+      "to lower (prices, wages etc)",
+      "to adjust downwards"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -128597,10 +128444,7 @@
     "pinyin": "xiāo",
     "english": [
       "to peel with a knife",
-      "to pare",
-      "to cut (a ball at tennis etc)",
-      "to pare",
-      "to reduce"
+      "to cut (a ball at tennis etc)"
     ],
     "hsk_level": 7,
     "pos": "adj",
@@ -131807,13 +131651,9 @@
   {
     "id": "hsk3-7-4790",
     "simplified": "咽",
-    "pinyin": "yān",
+    "pinyin": "yàn",
     "english": [
-      "narrow pass",
-      "throat",
-      "pharynx",
-      "to swallow",
-      "to choke (in crying)"
+      "to swallow"
     ],
     "hsk_level": 7,
     "pos": "v",
@@ -137034,8 +136874,8 @@
     "simplified": "炸",
     "pinyin": "zhà",
     "english": [
-      "to deep fry",
-      "to explode"
+      "to explode",
+      "to blow up"
     ],
     "hsk_level": 7,
     "pos": "n",
@@ -140665,7 +140505,7 @@
     "simplified": "幢",
     "pinyin": "zhuàng",
     "english": [
-      "banner; pennant (in ancient China)"
+      "measure word for buildings"
     ],
     "hsk_level": 7,
     "pos": "m",
@@ -142034,11 +141874,8 @@
     "simplified": "琢磨",
     "pinyin": "zuó mo",
     "english": [
-      "to carve and polish (jade)",
-      "to polish and refine a literary work",
       "to ponder",
-      "to mull over",
-      "to think through"
+      "to think over"
     ],
     "hsk_level": 7,
     "pos": "v",

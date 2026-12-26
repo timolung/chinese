@@ -53,7 +53,3 @@ export function scoreQuery(v: Vocab, q: string): number {
   }
   return best;
 }
-
-export function matchesQuery(v: Vocab, q: string): boolean {
-  return scoreQuery(v, q) > 0;
-}

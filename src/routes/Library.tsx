@@ -6,9 +6,9 @@ import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useVocab } from "../data/useVocab.ts";
 import { updateProgress, useProgress } from "../data/useProgress.ts";
-import { matchesQuery, scoreQuery } from "../library/search.ts";
 import { SearchInput } from "../library/SearchInput.tsx";
 import { useSavedFilters } from "../library/useSavedFilters.ts";
+import { useWordSearch } from "../library/useWordSearch.ts";
 import { LibraryTabs } from "../ui/LibraryTabs.tsx";
 import { Pager } from "../ui/Pager.tsx";
 import { ReviewTabs } from "../ui/ReviewTabs.tsx";
@@ -84,6 +84,7 @@ export function Library() {
   const [sp, setSp] = useSearchParams();
   useSavedFilters(sp, setSp);
   const parsed = parseParams(sp);
+  const score = useWordSearch(parsed.q);
   const sections = (sectionsJson as SectionsDoc).sections;
 
   function patch(
@@ -112,16 +113,16 @@ export function Library() {
       if (parsed.status.size && !parsed.status.has(status)) return false;
       if (parsed.starred === "yes" && !p?.starred) return false;
       if (parsed.starred === "no" && p?.starred) return false;
-      if (!matchesQuery(v, parsed.q)) return false;
+      if (!score(v)) return false;
       return true;
     });
     if (!parsed.q) return list;
     return list
-      .map((v) => ({ v, s: scoreQuery(v, parsed.q) }))
+      .map((v) => ({ v, s: score(v) }))
       .sort((a, b) => b.s - a.s)
       .map((x) => x.v);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [vocab, progress, spKey]);
+  }, [vocab, progress, spKey, score]);
 
   // Per-HSK counts for the chip labels. Counts respect every active
   // filter except HSK itself, so each chip shows how many rows would
@@ -138,11 +139,11 @@ export function Library() {
       if (parsed.status.size && !parsed.status.has(status)) continue;
       if (parsed.starred === "yes" && !p?.starred) continue;
       if (parsed.starred === "no" && p?.starred) continue;
-      if (!matchesQuery(v, parsed.q)) continue;
+      if (!score(v)) continue;
       out[v.hsk_level]++;
     }
     return out;
-  }, [vocab, progress, spKey]);
+  }, [vocab, progress, spKey, score]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const page = Math.min(parsed.page, totalPages);

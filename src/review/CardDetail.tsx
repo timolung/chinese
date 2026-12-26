@@ -4,6 +4,7 @@ import type { Vocab } from "../data/types.ts";
 import { useEnrichment } from "../data/useEnrichment.ts";
 import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
 import { ExampleWithPopup } from "../word-card/ExampleWithPopup.tsx";
+import { OtherReadings } from "../word-card/OtherReadings.tsx";
 import { SentencesButton } from "../word-card/SentencesButton.tsx";
 import { SimilarWordsWithPopup } from "../word-card/SimilarWordsWithPopup.tsx";
 import { CardActions } from "../ui/CardActions.tsx";
@@ -25,6 +26,7 @@ export function CardDetail({ card }: { card: Vocab }) {
         showGlyph={false}
       />
       <WordGlosses english={card.english} size="lg" />
+      <OtherReadings word={card.simplified} />
       <CardActions id={card.id} />
       <BreakdownWithDrillDown
         word={card.simplified}
