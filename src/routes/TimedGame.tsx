@@ -9,6 +9,7 @@ import { useVocab } from "../data/useVocab.ts";
 import { newStreak } from "../feedback/answerSound.ts";
 import { wakeAudio } from "../feedback/audio.ts";
 import { getAnswerIn } from "../games/answerIn.tsx";
+import { GameEnd } from "../games/GameEnd.tsx";
 import { LivesLeft } from "../games/LivesLeft.tsx";
 import { gameRecord, isNewHigh, levelOf, recordAnswer, recordSpeed, totalMs } from "../games/scores.ts";
 import { speakAnswer } from "../games/sound.tsx";
@@ -61,22 +62,31 @@ export function TimedGame() {
   useGameMusic(game !== null && !paused && !isOver(game), () => (game ? paceOf(index, goalOf(game)) : 0));
 
   if (!game) return <Navigate to="/review/games" replace />;
+  const ending = (
+    <GameEnd
+      end={!isOver(game) ? null : hasWon(game) ? "completed" : "gameOver"}
+      lastRight={hasWon(game)}
+    />
+  );
   if (over)
     return (
-      <Review
-        answers={game.answers}
-        won={hasWon(game)}
-        newHigh={isNewHigh(rightCount(game), before)}
-        onAgain={() => {
-          wakeAudio();
-          setGame(startGame(words, vocab, progress, getAnswerIn("english")));
-          setBefore(gameRecord(progress, "timed").score);
-          setIndex(0);
-          setPaused(false);
-          window.scrollTo(0, 0);
-        }}
-        onBack={() => navigate("/review/games")}
-      />
+      <>
+        {ending}
+        <Review
+          answers={game.answers}
+          won={hasWon(game)}
+          newHigh={isNewHigh(rightCount(game), before)}
+          onAgain={() => {
+            wakeAudio();
+            setGame(startGame(words, vocab, progress, getAnswerIn("english")));
+            setBefore(gameRecord(progress, "timed").score);
+            setIndex(0);
+            setPaused(false);
+            window.scrollTo(0, 0);
+          }}
+          onBack={() => navigate("/review/games")}
+        />
+      </>
     );
 
   const { word, right, choices } = game.drop;
@@ -84,8 +94,8 @@ export function TimedGame() {
   const settle = (picked: string | null) => {
     if (last || paused) return;
     recordActivity("drill");
-    speakAnswer(word.simplified, picked === right);
     const answered = answer(game, picked, fall.current?.elapsed() ?? 0);
+    speakAnswer(word.simplified, picked === right, false, isOver(answered));
     setGame(answered);
     const score = rightCount(answered);
     const asked = answered.answers.map((a) => a.word);
@@ -95,72 +105,75 @@ export function TimedGame() {
   };
 
   return (
-    <div
-      className="-my-6 flex h-[calc(100dvh-var(--header-h))] flex-col gap-3 pt-4"
-      style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom))" }}
-    >
-      <div className="flex items-center justify-between gap-3 text-sm">
-        <BackLink to="/review/games" label="Games" />
-        <span className="tabular-nums text-text-muted">
-          {rightCount(game)} / {goalOf(game)}
-        </span>
-        <LivesLeft left={livesLeft(game)} />
-      </div>
-
+    <>
+      {ending}
       <div
-        className={
-          "relative min-h-32 flex-1 overflow-hidden rounded-lg border border-border bg-surface " +
-          (last && !isRight(last) ? "animate-wrong" : "")
-        }
+        className="-my-6 flex h-[calc(100dvh-var(--header-h))] flex-col gap-3 pt-4"
+        style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom))" }}
       >
-        <FallingWord
-          key={`${game.startedAt}-${index}`}
-          ref={fall}
-          text={inEnglish ? word.simplified : meaningOf(word)}
-          chinese={inEnglish}
-          pinyin={word.pinyin}
-          ms={fallMs(index, goalOf(game))}
-          paused={paused}
-          result={last && (isRight(last) ? "right" : "wrong")}
-          onLand={() => settle(null)}
-        />
-        {paused ? (
-          <button
-            type="button"
-            onClick={() => {
-              wakeAudio();
-              setPaused(false);
-            }}
-            className="absolute inset-0 bg-bg/90 text-sm text-text"
-          >
-            Paused. Tap to continue
-          </button>
-        ) : null}
-      </div>
+        <div className="flex items-center justify-between gap-3 text-sm">
+          <BackLink to="/review/games" label="Games" />
+          <span className="tabular-nums text-text-muted">
+            {rightCount(game)} / {goalOf(game)}
+          </span>
+          <LivesLeft left={livesLeft(game)} />
+        </div>
 
-      <div className="grid grid-cols-2 gap-2">
-        {choices.map((c) => (
-          <button
-            key={`${index}-${c}`}
-            type="button"
-            disabled={last !== null || paused}
-            onClick={() => settle(c)}
-            className={
-              "flex h-16 touch-manipulation items-center justify-center rounded-lg border px-2 leading-tight " +
-              (inEnglish ? "text-sm " : "zh text-2xl ") +
-              (last === null
-                ? "border-border bg-surface active:border-accent-border"
-                : c === right
-                  ? `border-accent bg-accent-bg text-accent-fg ${c === last.picked ? "animate-right" : ""}`
-                  : c === last.picked
-                    ? "animate-wrong border-[var(--warn)] bg-[var(--warn)]/15 text-[var(--warn)]"
-                    : "border-border bg-surface opacity-40")
-            }
-          >
-            <span className="line-clamp-2">{c}</span>
-          </button>
-        ))}
+        <div
+          className={
+            "relative min-h-32 flex-1 overflow-hidden rounded-lg border border-border bg-surface " +
+            (last && !isRight(last) ? "animate-wrong" : "")
+          }
+        >
+          <FallingWord
+            key={`${game.startedAt}-${index}`}
+            ref={fall}
+            text={inEnglish ? word.simplified : meaningOf(word)}
+            chinese={inEnglish}
+            pinyin={word.pinyin}
+            ms={fallMs(index, goalOf(game))}
+            paused={paused}
+            result={last && (isRight(last) ? "right" : "wrong")}
+            onLand={() => settle(null)}
+          />
+          {paused ? (
+            <button
+              type="button"
+              onClick={() => {
+                wakeAudio();
+                setPaused(false);
+              }}
+              className="absolute inset-0 bg-bg/90 text-sm text-text"
+            >
+              Paused. Tap to continue
+            </button>
+          ) : null}
+        </div>
+
+        <div className="grid grid-cols-2 gap-2">
+          {choices.map((c) => (
+            <button
+              key={`${index}-${c}`}
+              type="button"
+              disabled={last !== null || paused}
+              onClick={() => settle(c)}
+              className={
+                "flex h-16 touch-manipulation items-center justify-center rounded-lg border px-2 leading-tight " +
+                (inEnglish ? "text-sm " : "zh text-2xl ") +
+                (last === null
+                  ? "border-border bg-surface active:border-accent-border"
+                  : c === right
+                    ? `border-accent bg-accent-bg text-accent-fg ${c === last.picked ? "animate-right" : ""}`
+                    : c === last.picked
+                      ? "animate-wrong border-[var(--warn)] bg-[var(--warn)]/15 text-[var(--warn)]"
+                      : "border-border bg-surface opacity-40")
+              }
+            >
+              <span className="line-clamp-2">{c}</span>
+            </button>
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
 }

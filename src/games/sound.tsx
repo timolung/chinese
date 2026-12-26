@@ -11,11 +11,14 @@ import { useAnswerIn } from "./answerIn.tsx";
 import { lowerMusic } from "./music.ts";
 
 // `questionNext`: a question that is said aloud follows, at once if this was
-// right, which would cut the answer off.
-export function speakAnswer(word: string, right: boolean, questionNext = false): void {
+// right, which would cut the answer off. `ends`: the game is over with this
+// answer, and GameEnd plays the sound for that instead.
+export function speakAnswer(word: string, right: boolean, questionNext = false, ends = false): void {
   wakeAudio(); // for the music, also with sound effects off
-  answerSound(right);
-  if (!right) lowerMusic();
+  if (!ends) {
+    answerSound(right);
+    if (!right) lowerMusic();
+  }
   if (right && questionNext && getSoundOn("gamesQuestion")) allowSpeakQuestion();
   else if (getSoundOn(right ? "gamesRight" : "gamesWrong")) speak(word);
 }

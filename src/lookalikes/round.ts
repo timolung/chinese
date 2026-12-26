@@ -196,6 +196,14 @@ export const isOver = (round: Round) =>
   livesLeft(round) === 0 ||
   rightCount(round) === round.goal;
 
+// Over, for the player too: a miss can use up the time that is left, but the
+// clock runs on while its result shows.
+export function hasEnded(round: Round): boolean {
+  const last = round.answers[round.index];
+  const showsMiss = last !== undefined && !isRight(last);
+  return isOver(round) && !(showsMiss && livesLeft(round) > 0 && !round.timeUp);
+}
+
 export type MixUp = { question: Question; picked: string };
 
 // Each pair once, whichever way round.

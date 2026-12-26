@@ -20,7 +20,7 @@ export function SoundSetting() {
       <section className="space-y-3 rounded-lg border border-border bg-surface p-4">
         <SettingRow
           title="Sound effects"
-          desc="A short sound for right and wrong answers."
+          desc="For right and wrong answers, and when a game ends."
           on={prefs.effects}
           onChange={(on) => setSoundOn("effects", on)}
         />

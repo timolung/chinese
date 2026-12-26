@@ -205,6 +205,21 @@ select.text-accent-fg {
   animation: streak-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* GameEnd.tsx: comes down from the top, holds, goes back up. */
+@keyframes game-end {
+  0%, 100% { opacity: 0; }
+  10%, 88% { opacity: 1; }
+}
+.game-end {
+  animation: game-end 2.6s ease-out forwards;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes game-end {
+    0%, 100% { opacity: 0; transform: translateY(-3rem); }
+    10%, 88% { opacity: 1; transform: none; }
+  }
+}
+
 /* Lesson award message: pops up, holds, fades away. */
 @keyframes award {
   0% { opacity: 0; transform: translateY(-6px); }

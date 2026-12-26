@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Progress, Vocab } from "../data/types.ts";
 import { toMeaning } from "../games/meaning.ts";
-import { answer, askable, isOver, livesLeft, MISS_MS, mixUpsIn, msLeft, msTaken, next, rightCount, ROUND_MS, startRound, type Deck, type Lookalikes, type Rng, type Round } from "./round.ts";
+import { answer, askable, hasEnded, isOver, livesLeft, MISS_MS, mixUpsIn, msLeft, msTaken, next, rightCount, ROUND_MS, startRound, type Deck, type Lookalikes, type Rng, type Round } from "./round.ts";
 
 const word = (simplified: string, pinyin = simplified) =>
   ({ id: simplified, simplified, pinyin }) as Vocab;
@@ -188,6 +188,15 @@ describe("a round", () => {
   it("is over when the time is up with a question open", () => {
     expect(isOver(start)).toBe(false);
     expect(isOver({ ...start, timeUp: true })).toBe(true);
+  });
+  it("has only ended once the clock has, after a miss near the end", () => {
+    const late = ROUND_MS - 1000;
+    const miss = answer(start, "请", late, deck);
+    expect([isOver(miss), hasEnded(miss)]).toEqual([true, false]);
+    expect(hasEnded({ ...miss, timeUp: true })).toBe(true);
+    expect(hasEnded(next(miss))).toBe(true);
+    expect(hasEnded(answer(start, "情", ROUND_MS, deck))).toBe(true);
+    expect(hasEnded(start)).toBe(false);
   });
   it("ends on the third miss", () => {
     const r = play(120, [3, 9, 16]);

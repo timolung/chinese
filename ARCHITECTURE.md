@@ -402,6 +402,10 @@ don't use it.
   `musicNotes.ts` says what to play at each step, `music.ts` keeps the beat and
   gets quieter for a miss or a word read aloud. It has its own setting on the
   Games page.
+  `GameEnd` plays a sound when a game ends and shows "Game over" (out of lives)
+  or "Completed" (time is up, or everything right) in the empty part of the
+  header. Render it first in a fragment both in the game and in its results, so
+  the message carries over from one to the other.
 - **Stories** (`stories`): split into words in the browser with
   `cedict.json`. Over 4,000 characters, a story opens in parts
   (`storyParts.ts`) to keep phones fast. Turning a part saves your place in
