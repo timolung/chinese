@@ -37,7 +37,7 @@ test("a review done offline is kept and saved once online", async ({ cloud, phon
   const [word] = vocab;
   cloud.add(...learned([word], { due: "2026-01-01T00:00:00.000Z" }));
   const page = await phone();
-  await expect(page.getByText(/^1 cards? —/)).toBeVisible();
+  await expect(page.getByText("1 card —")).toBeVisible();
   cloud.isUp = false;
   await page.getByText("Due today").click();
   await rateCard(page, "Good");

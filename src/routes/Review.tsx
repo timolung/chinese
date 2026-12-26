@@ -151,7 +151,7 @@ export function Review() {
           title="Due today"
           hint={
             dueCounts.total > 0
-              ? `${dueCounts.total} cards — learning ${dueCounts.byStatus.learning ?? 0}, learned ${dueCounts.byStatus.learned ?? 0}`
+              ? `${dueCounts.total} ${dueCounts.total === 1 ? "card" : "cards"} — learning ${dueCounts.byStatus.learning ?? 0}, learned ${dueCounts.byStatus.learned ?? 0}`
               : "Nothing due right now"
           }
           disabled={dueCounts.total === 0}

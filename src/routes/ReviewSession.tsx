@@ -181,7 +181,7 @@ function SessionSummary() {
           Session done
         </h1>
         <p className="mt-2 text-sm text-text-muted">
-          {reviewed} cards reviewed · {accuracy}% correct · {seconds}s
+          {reviewed} {reviewed === 1 ? "card" : "cards"} reviewed · {accuracy}% correct · {seconds}s
         </p>
       </div>
       <div className="flex gap-2">
