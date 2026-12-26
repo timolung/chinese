@@ -20,7 +20,6 @@ import { useSession } from "../review/session.ts";
 import { limitFor, useSessionSize } from "../review/sessionSize.ts";
 import { SessionSizePicker } from "../review/SessionSizePicker.tsx";
 import sectionsJson from "../../data/sections.json";
-import { ReviewTabs } from "../ui/ReviewTabs.tsx";
 import { ModeCard } from "../review/ModeCard.tsx";
 import { createLesson } from "../lesson/lessons.ts";
 import { LessonTile } from "../lesson/LessonTile.tsx";
@@ -138,7 +137,6 @@ export function Review() {
 
   return (
     <div className="space-y-6">
-      <ReviewTabs />
       <div>
         <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
           Learn

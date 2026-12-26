@@ -4,14 +4,12 @@ import { LessonList } from "../lesson/LessonList.tsx";
 import { useNewLesson } from "../lesson/useNewLesson.ts";
 import { useReviewLesson } from "../lesson/useReviewLesson.ts";
 import { ModeCard } from "../review/ModeCard.tsx";
-import { ReviewTabs } from "../ui/ReviewTabs.tsx";
 
 export function Lessons() {
   const fresh = useNewLesson();
   const review = useReviewLesson();
   return (
     <div className="space-y-6">
-      <ReviewTabs />
       <div>
         <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
           Lessons

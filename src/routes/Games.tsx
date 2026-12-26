@@ -6,13 +6,11 @@ import { useGameFilter } from "../games/useGameFilter.ts";
 import { GamesLeaderboards } from "../leaderboard/GamesLeaderboards.tsx";
 import { LookalikeTile } from "../lookalikes/LookalikeTile.tsx";
 import { TimedTile } from "../timed/TimedTile.tsx";
-import { ReviewTabs } from "../ui/ReviewTabs.tsx";
 
 export function Games() {
   const { filter, setFilter, words } = useGameFilter();
   return (
     <div className="space-y-6">
-      <ReviewTabs />
       <div>
         <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
           Games

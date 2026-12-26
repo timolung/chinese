@@ -9,9 +9,7 @@ import { updateProgress, useProgress } from "../data/useProgress.ts";
 import { SearchInput } from "../library/SearchInput.tsx";
 import { useSavedFilters } from "../library/useSavedFilters.ts";
 import { useWordSearch } from "../library/useWordSearch.ts";
-import { LibraryTabs } from "../ui/LibraryTabs.tsx";
 import { Pager } from "../ui/Pager.tsx";
-import { ReviewTabs } from "../ui/ReviewTabs.tsx";
 import { autoSpeak } from "../speech/autoSpeak.ts";
 import { toggleStarred } from "../review/sm2.ts";
 import { toggleKnown } from "../review/toggleKnown.ts";
@@ -193,8 +191,6 @@ export function Library() {
 
   return (
     <div className="space-y-5">
-      <ReviewTabs />
-      <LibraryTabs />
       <div>
         <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
           Dictionary

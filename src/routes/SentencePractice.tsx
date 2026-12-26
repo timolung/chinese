@@ -1,12 +1,10 @@
 // Review → Sentences tab: practice setup.
 
-import { ReviewTabs } from "../ui/ReviewTabs.tsx";
 import { PracticeSetup } from "../sentence-practice/PracticeSetup.tsx";
 
 export function SentencePractice() {
   return (
     <div className="space-y-6">
-      <ReviewTabs />
       <div>
         <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
           Sentence practice

@@ -4,8 +4,6 @@
 import { useCallback, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useVocab } from "../data/useVocab.ts";
-import { LibraryTabs } from "../ui/LibraryTabs.tsx";
-import { ReviewTabs } from "../ui/ReviewTabs.tsx";
 import { WordPopup, type WordPopupToken } from "../word-card/WordPopup.tsx";
 import { useSentenceCorpus } from "../sentences/useSentenceCorpus.ts";
 import { GrammarBrowser } from "../sentences/GrammarBrowser.tsx";
@@ -28,8 +26,6 @@ export function GrammarLibrary() {
 
   return (
     <div className="space-y-5">
-      <ReviewTabs />
-      <LibraryTabs />
       <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
         Grammar
       </h1>
