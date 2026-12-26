@@ -9,7 +9,7 @@ import { useVocab } from "../data/useVocab.ts";
 import { newStreak, readyAnswerSound } from "../feedback/answerSound.ts";
 import { getAnswerIn } from "../games/answerIn.tsx";
 import { LivesLeft } from "../games/LivesLeft.tsx";
-import { levelOf, recordAnswer, recordSpeed, totalMs } from "../games/scores.ts";
+import { gameRecord, isNewHigh, levelOf, recordAnswer, recordSpeed, totalMs } from "../games/scores.ts";
 import { speakAnswer } from "../games/sound.tsx";
 import { useGameFilter } from "../games/useGameFilter.ts";
 import { FallingWord, type FallHandle } from "../timed/FallingWord.tsx";
@@ -26,6 +26,7 @@ export function TimedGame() {
   const { data: progress } = useProgress();
   const { words } = useGameFilter();
   const [game, setGame] = useState(() => startGame(words, vocab, progress, getAnswerIn("english")));
+  const [before, setBefore] = useState(() => gameRecord(progress, "timed").score); // to beat
   const [index, setIndex] = useState(0); // which word is falling
   const [paused, setPaused] = useState(false);
   const fall = useRef<FallHandle>(null);
@@ -61,8 +62,10 @@ export function TimedGame() {
       <Review
         answers={game.answers}
         won={hasWon(game)}
+        newHigh={isNewHigh(rightCount(game), before)}
         onAgain={() => {
           setGame(startGame(words, vocab, progress, getAnswerIn("english")));
+          setBefore(gameRecord(progress, "timed").score);
           setIndex(0);
           setPaused(false);
           window.scrollTo(0, 0);

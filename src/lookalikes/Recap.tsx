@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { Average } from "../games/Average.tsx";
+import { NewHighScore } from "../games/NewHighScore.tsx";
 import { BottomBar, PRIMARY_BUTTON, SECONDARY_BUTTON } from "../ui/BottomBar.tsx";
 import type { WordPopupToken } from "../word-card/WordPopup.tsx";
 import { WordPopupOverlay } from "../word-card/WordPopupOverlay.tsx";
@@ -13,11 +14,13 @@ import { isRight, livesLeft, mixUpsIn, msLeft, msTaken, type Deck, type Round } 
 export function Recap({
   round,
   deck,
+  newHigh,
   onAgain,
   onDone,
 }: {
   round: Round;
   deck: Deck;
+  newHigh: boolean;
   onAgain: () => void;
   onDone: () => void;
 }) {
@@ -25,19 +28,26 @@ export function Recap({
   const right = round.answers.filter(isRight);
   const secondsLeft = round.timeUp ? 0 : Math.max(0, Math.floor(msLeft(round) / 1000));
   const mixUps = mixUpsIn(round);
+  const summary = (
+    <>
+      {right.length} right
+      {secondsLeft > 0 ? `, with ${secondsLeft} ${secondsLeft === 1 ? "second" : "seconds"} left` : ""}
+      {right.length > 0 ? ", " : ""}
+      <Average ms={msTaken(round)} right={right.length} />
+    </>
+  );
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
-          {livesLeft(round) === 0 ? "Out of lives" : right.length === round.goal ? "All of them!" : "Time's up"}
-        </h1>
-        <p className="mt-2 text-sm text-text-muted">
-          {right.length} right
-          {secondsLeft > 0 ? `, with ${secondsLeft} ${secondsLeft === 1 ? "second" : "seconds"} left` : ""}
-          {right.length > 0 ? ", " : ""}
-          <Average ms={msTaken(round)} right={right.length} />
-        </p>
-      </div>
+      {newHigh ? (
+        <NewHighScore score={right.length}>{summary}</NewHighScore>
+      ) : (
+        <div>
+          <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
+            {livesLeft(round) === 0 ? "Out of lives" : right.length === round.goal ? "All of them!" : "Time's up"}
+          </h1>
+          <p className="mt-2 text-sm text-text-muted">{summary}</p>
+        </div>
+      )}
       {mixUps.length > 0 ? (
         <section className="space-y-2">
           <h2 className="text-sm font-medium text-text-muted">Mixed up · {mixUps.length}</h2>

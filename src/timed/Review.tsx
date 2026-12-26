@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Average } from "../games/Average.tsx";
+import { NewHighScore } from "../games/NewHighScore.tsx";
 import { seconds, totalMs } from "../games/scores.ts";
 import { BottomBar, PRIMARY_BUTTON, SECONDARY_BUTTON } from "../ui/BottomBar.tsx";
 import type { WordPopupToken } from "../word-card/WordPopup.tsx";
@@ -11,17 +12,27 @@ import { isRight, meaningOf, type Answer } from "./game.ts";
 export function Review({
   answers,
   won,
+  newHigh,
   onAgain,
   onBack,
 }: {
   answers: Answer[];
   won: boolean;
+  newHigh: boolean;
   onAgain: () => void;
   onBack: () => void;
 }) {
   const [popup, setPopup] = useState<WordPopupToken | null>(null);
   const right = answers.filter(isRight);
   const missed = answers.filter((a) => !isRight(a));
+
+  const summary = (
+    <>
+      {won && newHigh ? "You won: " : ""}
+      {won ? `${right.length} words right, ${missed.length || "none"} missed, ` : ""}
+      <Average ms={totalMs(answers)} right={right.length} />
+    </>
+  );
 
   const list = (title: string, items: Answer[]) =>
     items.length > 0 ? (
@@ -35,6 +46,7 @@ export function Review({
               <button
                 type="button"
                 onClick={() => setPopup({ text: a.word.simplified, vocab_id: a.word.id })}
+                data-tap="tint"
                 className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-surface-raised"
               >
                 <span className="min-w-0 flex-1">
@@ -59,15 +71,16 @@ export function Review({
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
-          {won ? "You won" : `${right.length} ${right.length === 1 ? "word" : "words"} right`}
-        </h1>
-        {right.length > 0 ? (
-          <p className="mt-2 text-sm text-text-muted">{won ? `${right.length} words right, ${missed.length || "none"} missed, ` : ""}
-            <Average ms={totalMs(answers)} right={right.length} /></p>
-        ) : null}
-      </div>
+      {newHigh ? (
+        <NewHighScore score={right.length}>{summary}</NewHighScore>
+      ) : (
+        <div>
+          <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
+            {won ? "You won" : `${right.length} ${right.length === 1 ? "word" : "words"} right`}
+          </h1>
+          {right.length > 0 ? <p className="mt-2 text-sm text-text-muted">{summary}</p> : null}
+        </div>
+      )}
       {list("Missed", missed)}
       {list("Right", right)}
       <BottomBar>

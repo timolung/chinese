@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Vocab } from "../data/types.ts";
-import { levelOf, recordRow, totalMs, type GameName } from "./scores.ts";
+import { isNewHigh, levelOf, recordRow, totalMs, type GameName } from "./scores.ts";
 
 let disk: Map<string, string>;
 const words = (...levels: number[]) => levels.map((hsk_level) => ({ hsk_level }) as Vocab);
@@ -144,5 +144,14 @@ describe("HSK level", () => {
     expect(app.times("timed", 4)).toEqual({ ms: 50_000, avg: 2500 });
     app.recordScore("timed", 31, { ms: 90_000, level: 4 });
     expect([app.best("timed"), app.best("timed", 4)]).toEqual([31, 31]);
+  });
+});
+
+describe("new high score", () => {
+  it("needs a score to beat, and more than that", () => {
+    expect(isNewHigh(41, 40)).toBe(true);
+    expect(isNewHigh(40, 40)).toBe(false);
+    expect(isNewHigh(12, 40)).toBe(false);
+    expect(isNewHigh(12, 0)).toBe(false);
   });
 });

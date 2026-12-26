@@ -5,10 +5,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { recordActivity } from "../data/activity.ts";
+import { useProgress } from "../data/useProgress.ts";
 import { newStreak } from "../feedback/answerSound.ts";
 import { getAnswerIn } from "../games/answerIn.tsx";
 import { LivesLeft } from "../games/LivesLeft.tsx";
-import { levelOf, recordAnswer, recordSpeed } from "../games/scores.ts";
+import { gameRecord, isNewHigh, levelOf, recordAnswer, recordSpeed } from "../games/scores.ts";
 import { speakAnswer, speakQuestion } from "../games/sound.tsx";
 import { useGameFilter } from "../games/useGameFilter.ts";
 import { Clock } from "../lookalikes/Clock.tsx";
@@ -29,7 +30,9 @@ export function LookalikeSession() {
 
 function Session({ deck }: { deck: Deck }) {
   const navigate = useNavigate();
+  const { data: progress } = useProgress();
   const [round, setRound] = useState(() => startRound(deck));
+  const [before, setBefore] = useState(() => gameRecord(progress, "lookalikes").score); // to beat
   const shownAt = useRef(0); // when the question appeared
   const question = round?.questions[round.index];
   const last = round?.answers[round.index] ?? null; // the answer to it
@@ -69,8 +72,10 @@ function Session({ deck }: { deck: Deck }) {
       <Recap
         round={round}
         deck={deck}
+        newHigh={isNewHigh(rightCount(round), before)}
         onAgain={() => {
           newStreak();
+          setBefore(gameRecord(progress, "lookalikes").score);
           setRound(startRound(deck));
         }}
         onDone={() => navigate("/review/games")}

@@ -38,6 +38,10 @@ function recordIn(row: ProgressRow | null | undefined): GameRecord {
   return { score: row?.correct_count ?? 0, ms, avg };
 }
 
+// `before`: the high score when the game started, as every answer saves it. The
+// first game has nothing to beat.
+export const isNewHigh = (score: number, before: number): boolean => before > 0 && score > before;
+
 const faster = (ms: number, best: number) => ms > 0 && (best === 0 || ms < best);
 
 const save = (id: string, { score, ms, avg }: GameRecord) =>
