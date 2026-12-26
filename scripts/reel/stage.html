@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>reel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,100..900,0..100&family=Inter:wght@400..800&display=swap" />
+<style>
+  :root {
+    --cream: #f7f0e3; --ink: #15120e; --red: #e8452f; --green: #7cc48a; --yellow: #f4b942; --blue: #7fb2ea; --pink: #f2a0a0; --violet: #5b2be0; --hot: #ff3f74; --sun: #ffd23c; --mint: #b6ffd8;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); color: var(--cream); font-family: Inter, sans-serif; }
+  .scene, .fill { position: absolute; inset: 0; overflow: hidden; }
+  .zh { font-family: "PingFang SC", "Noto Sans SC", sans-serif; font-weight: 600; }
+  .big { font-family: Fraunces, serif; font-weight: 900; font-variation-settings: "SOFT" 100, "opsz" 144; letter-spacing: -0.03em; line-height: 0.95; }
+  .abs { position: absolute; }
+  .phone { position: absolute; left: 90px; top: 420px; width: 900px; height: 1523px; border-radius: 54px 54px 0 0; overflow: hidden; background: #0f0d0a; box-shadow: 0 0 0 10px #0f0d0a, 0 30px 90px #0008; }
+  .phone img { display: block; width: 100%; }
+  .caption { position: absolute; left: 84px; width: 760px; top: 0; height: 400px; display: flex; flex-direction: column; justify-content: center; font-size: 132px; color: var(--ink); }
+  .caption small { display: block; margin-top: 18px; font: 700 44px Inter, sans-serif; letter-spacing: -0.01em; opacity: 0.8; }
+  .cell { position: absolute; display: flex; align-items: center; justify-content: center; line-height: 1; color: var(--ink); border-radius: 34px; }
+</style>
+<svg width="0" height="0" style="position: absolute">
+  <filter id="whip" x="-30%" width="160%"><feGaussianBlur id="whipBlur" stdDeviation="0 0" /></filter>
+</svg>
+<div id="stage"></div>
+<script type="module" src="stage.js"></script>

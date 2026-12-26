@@ -1,5 +1,15 @@
 # chinese
 
+<table align="center"><tr><td>
+
+https://github.com/user-attachments/assets/5b74648f-54da-4e32-b19d-1dc060ac9aea
+
+</td></tr></table>
+<p align="center">
+  Press play, then unmute it ·
+  <a href="https://timolung.github.io/chinese/">Try it</a>: log in as Demo, password <code>demo</code>
+</p>
+
 Personal Chinese learning site, built around the HSK 3.0 word list
 (levels 1 to 9, about 11,000 words).
 

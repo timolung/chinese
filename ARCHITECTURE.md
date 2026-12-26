@@ -260,6 +260,27 @@ flowchart LR
 Uses the residential IP on the user's Mac, so yt-dlp and whisper
 work where the GHA pipeline currently can't.
 
+### README video (manual, local, free)
+
+`node scripts/reel/make.mjs` remakes `public/demo.mp4` in about three
+minutes. It needs ffmpeg and a Chrome.
+
+1. `record.mjs` plays a local build in a headless Chrome and saves every
+   frame. `pageClock.js` runs the app's clock by hand and stands in for the
+   backend, leaderboard and voice; `demoData.mjs` makes up the progress and
+   the names. It finds buttons by their text and classes, so a changed
+   screen can stop it with "nothing to tap".
+2. `render.mjs` draws the video around them (`stage.html`, `stage.js`,
+   `panda.js`), frame by frame.
+3. `sound.mjs` makes the music and effects from nothing.
+
+`timeline.mjs` says when each scene starts; picture and music both use it.
+
+The player in the README is a copy that GitHub hosts, as it removes players
+of other files. After a remake, drop `public/demo.mp4` (under 10 MB) into the
+README editor on github.com and put the link it gives in the README. The
+file's name is shown above the player.
+
 ### Deploy (automated, GHA)
 
 ```mermaid
