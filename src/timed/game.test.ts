@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import vocabJson from "../../data/vocab.json";
 import type { Vocab } from "../data/types.ts";
-import { answer, fallMs, hasWon, isOver, livesLeft, meaningOf, nextDrop, startGame, type Game, type Rng } from "./game.ts";
+import { answer, fallMs, hasWon, isOver, livesLeft, meaningOf, nextDrop, paceOf, startGame, type Game, type Rng } from "./game.ts";
 
 const vocab = vocabJson as Vocab[];
 const seeded = (seed: number): Rng => () => {
@@ -33,6 +33,19 @@ describe("fallMs", () => {
     expect(fallMs(0, 18)).toBe(8000);
     expect(fallMs(14, 18)).toBe(2000);
     expect(fallMs(7, 8)).toBeGreaterThan(2500);
+  });
+});
+
+describe("paceOf", () => {
+  it("goes from 0 to 1 as words speed up, and stays there", () => {
+    for (const goal of [8, 18, 30, 1000]) {
+      expect(paceOf(0, goal)).toBe(0);
+      for (let i = 1; i < 60; i++) {
+        expect(paceOf(i, goal)).toBeGreaterThanOrEqual(paceOf(i - 1, goal));
+        expect(paceOf(i, goal) === 1).toBe(fallMs(i, goal) === 2000);
+      }
+      expect(paceOf(59, goal)).toBe(1);
+    }
   });
 });
 

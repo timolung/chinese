@@ -35,8 +35,13 @@ export const MIN_WORDS = 8;
 const SLOWEST = 8000;
 const FASTEST = 2000;
 export function fallMs(index: number, goal: number): number {
+  return Math.round(SLOWEST * (FASTEST / SLOWEST) ** paceOf(index, goal));
+}
+
+// From 0 for the first word to 1 at top speed.
+export function paceOf(index: number, goal: number): number {
   const steps = Math.max(12, Math.min(29, Math.round(goal * 0.8)));
-  return Math.round(SLOWEST * (FASTEST / SLOWEST) ** Math.min(1, index / steps));
+  return Math.min(1, index / steps);
 }
 
 export const meaningOf = (word: Vocab) => shortMeaning(word.english, word.simplified);

@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import type { Vocab } from "../data/types.ts";
+import { wakeAudio } from "../feedback/audio.ts";
 import { useAnswerIn } from "../games/answerIn.tsx";
 import { HighScore } from "../games/HighScore.tsx";
 import { allowSpeakQuestion } from "../games/sound.tsx";
@@ -27,6 +28,7 @@ export function LookalikeTile({ words }: { words: Vocab[] }) {
       disabled={!enough}
       aside={<HighScore game="lookalikes" />}
       onClick={() => {
+        wakeAudio();
         allowSpeakQuestion();
         navigate("/review/games/lookalikes");
       }}

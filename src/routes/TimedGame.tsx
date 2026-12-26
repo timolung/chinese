@@ -13,8 +13,9 @@ import { LivesLeft } from "../games/LivesLeft.tsx";
 import { gameRecord, isNewHigh, levelOf, recordAnswer, recordSpeed, totalMs } from "../games/scores.ts";
 import { speakAnswer } from "../games/sound.tsx";
 import { useGameFilter } from "../games/useGameFilter.ts";
+import { useGameMusic } from "../games/useGameMusic.ts";
 import { FallingWord, type FallHandle } from "../timed/FallingWord.tsx";
-import { answer, fallMs, goalOf, hasWon, isOver, isRight, livesLeft, meaningOf, nextDrop, rightCount, startGame } from "../timed/game.ts";
+import { answer, fallMs, goalOf, hasWon, isOver, isRight, livesLeft, meaningOf, nextDrop, paceOf, rightCount, startGame } from "../timed/game.ts";
 import { Review } from "../timed/Review.tsx";
 import { BackLink } from "../ui/BackLink.tsx";
 
@@ -57,6 +58,8 @@ export function TimedGame() {
     return () => document.removeEventListener("visibilitychange", onHide);
   }, []);
 
+  useGameMusic(game !== null && !paused && !isOver(game), () => (game ? paceOf(index, goalOf(game)) : 0));
+
   if (!game) return <Navigate to="/review/games" replace />;
   if (over)
     return (
@@ -65,6 +68,7 @@ export function TimedGame() {
         won={hasWon(game)}
         newHigh={isNewHigh(rightCount(game), before)}
         onAgain={() => {
+          wakeAudio();
           setGame(startGame(words, vocab, progress, getAnswerIn("english")));
           setBefore(gameRecord(progress, "timed").score);
           setIndex(0);

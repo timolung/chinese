@@ -1,6 +1,6 @@
 // Per-context "read aloud" preferences (all default off), and the sounds for
-// right and wrong answers and for taps (on). Per-browser, like the other UI prefs;
-// singleton + localStorage.
+// right and wrong answers, for taps, and the game music (on). Per-browser, like
+// the other UI prefs; singleton + localStorage.
 
 import { useSyncExternalStore } from "react";
 
@@ -12,6 +12,7 @@ export type SoundKind =
   | "flashcards"
   | "stories"
   | "library"
+  | "gameMusic"
   | "gamesQuestion"
   | "gamesRight"
   | "gamesWrong";
@@ -26,6 +27,7 @@ const DEFAULTS: SoundPrefs = {
   flashcards: false,
   stories: false,
   library: false,
+  gameMusic: true,
   gamesQuestion: false,
   gamesRight: false,
   gamesWrong: false,

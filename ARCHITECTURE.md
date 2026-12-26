@@ -396,6 +396,12 @@ don't use it.
   ones may be mixed in but not easier ones. The leaderboard's 6+ also takes in
   games with only HSK 7 words. (`game:lookalikes` holds
   old scores from rounds without a time limit; nothing reads it.)
+  **Music** plays while a game runs: `useGameMusic(playing, pace)` is all a game
+  needs, with `pace` from 0 (calm) to 1. In timed that is `paceOf`, which also
+  sets how fast words fall; in look-alikes, how much of the minute is gone.
+  `musicNotes.ts` says what to play at each step, `music.ts` keeps the beat and
+  gets quieter for a miss or a word read aloud. It has its own setting on the
+  Games page.
 - **Stories** (`stories`): split into words in the browser with
   `cedict.json`. Over 4,000 characters, a story opens in parts
   (`storyParts.ts`) to keep phones fast. Turning a part saves your place in
@@ -417,14 +423,16 @@ don't use it.
   `usePartsPlayer.ts` carries on into the next part.
 - **Speech** (`speech`): the device's own voice (`speechSynthesis`).
 - **Answer feedback** (`feedback`): a sound for each right or wrong answer,
-  made with Web Audio. Each right one in a row is a step higher, up to the
-  tenth, and every fifth runs further; a miss or a new round starts over. The pick
+  made with Web Audio. `audio.ts` holds the one audio context, also for the
+  tap sounds and the game music; call `wakeAudio` in a tap if the next sound may
+  come without one.
+  Each right one in a row is a step higher, up to the tenth, and every fifth runs
+  further; a miss or a new round starts over. The pick
   pops or shakes with `.animate-right` and `.animate-wrong` (`index.css`); in
   games the question box shakes too. Only for answers the app judges itself:
   never for flashcard ratings or Missed / Close / Got it. A silent phone stays
   silent until a word has been read aloud. "Sound effects" turns the sounds
-  off, in Settings, during practice and on the Games page. `audio.ts` holds the
-  one audio context, also for the tap sounds.
+  off, in Settings, during practice and on the Games page.
 - **Tap feedback** (`tap`): `press.ts` listens to every tap in the app, so a new
   button needs nothing: it shrinks a few pixels and springs back, to the end
   however short the tap. Two attributes say more:

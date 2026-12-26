@@ -7,15 +7,17 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { recordActivity } from "../data/activity.ts";
 import { useProgress } from "../data/useProgress.ts";
 import { newStreak } from "../feedback/answerSound.ts";
+import { wakeAudio } from "../feedback/audio.ts";
 import { getAnswerIn } from "../games/answerIn.tsx";
 import { LivesLeft } from "../games/LivesLeft.tsx";
 import { gameRecord, isNewHigh, levelOf, recordAnswer, recordSpeed } from "../games/scores.ts";
 import { speakAnswer, speakQuestion } from "../games/sound.tsx";
 import { useGameFilter } from "../games/useGameFilter.ts";
+import { useGameMusic } from "../games/useGameMusic.ts";
 import { Clock } from "../lookalikes/Clock.tsx";
 import { QuestionCard } from "../lookalikes/QuestionCard.tsx";
 import { Recap } from "../lookalikes/Recap.tsx";
-import { answer, isOver, livesLeft, MISS_MS, msLeft, msTaken, next, rightCount, startRound, type Deck } from "../lookalikes/round.ts";
+import { answer, isOver, livesLeft, MISS_MS, msLeft, msTaken, next, rightCount, ROUND_MS, startRound, type Deck } from "../lookalikes/round.ts";
 import { useDeck } from "../lookalikes/useDeck.ts";
 import { BackLink } from "../ui/BackLink.tsx";
 
@@ -65,6 +67,13 @@ function Session({ deck }: { deck: Deck }) {
     // Once a round, when it ends.
   }, [over]);
 
+  // More intense as the minute runs out, also while a question is open.
+  useGameMusic(round !== null && !over, () => {
+    if (!round) return 0;
+    const open = last ? 0 : performance.now() - shownAt.current;
+    return 1 - (msLeft(round) - open) / ROUND_MS;
+  });
+
   if (!round) return <Navigate to="/review/games" replace />;
   // Over, and past the result of the last answer.
   if (!question || (isOver(round) && !picked))
@@ -74,6 +83,7 @@ function Session({ deck }: { deck: Deck }) {
         deck={deck}
         newHigh={isNewHigh(rightCount(round), before)}
         onAgain={() => {
+          wakeAudio();
           newStreak();
           setBefore(gameRecord(progress, "lookalikes").score);
           setRound(startRound(deck));
