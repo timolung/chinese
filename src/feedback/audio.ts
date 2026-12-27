@@ -19,6 +19,10 @@ if (typeof document !== "undefined")
     ctx = null;
   });
 
+// While the phone or computer switches its speaker, the clock can be no number, and
+// a sound set to it throws.
+const hasClock = (c: AudioContext) => Number.isFinite(c.currentTime);
+
 // Runs `sound` once audio is ready. Dropped if that takes too long.
 export function withAudio(sound: (c: AudioContext) => void): void {
   try {
@@ -27,7 +31,7 @@ export function withAudio(sound: (c: AudioContext) => void): void {
     // Without a tap this can wait for the next one. Then it is too late.
     c.resume().then(
       () => {
-        if (performance.now() - asked < TOO_LATE) sound(c);
+        if (performance.now() - asked < TOO_LATE && hasClock(c)) sound(c);
       },
       () => {},
     );
@@ -41,7 +45,7 @@ export function withAudio(sound: (c: AudioContext) => void): void {
 export const wakeAudio = () => withAudio(() => {});
 
 // For sound that goes on by itself: null while it can't be heard.
-export const runningAudio = () => (ctx?.state === "running" ? ctx : null);
+export const runningAudio = () => (ctx?.state === "running" && hasClock(ctx) ? ctx : null);
 
 export function playNote(
   c: BaseAudioContext,
