@@ -1,7 +1,7 @@
 // The panda of the app's icon, in any pose. Fills its parent.
 
 import type { Pose } from "./moves.ts";
-import { FUR, INK, PINK, shadePath, TONGUE } from "./shape.ts";
+import { framePath, FUR, INK, PINK, shadePath, TONGUE } from "./shape.ts";
 
 const LEFT_RIGHT = [22, 42];
 
@@ -67,8 +67,12 @@ export function Panda({ pose }: { pose: Pose }) {
             <path d={shadePath(drop, false)} />
             <path d={shadePath(drop, true)} />
           </g>
-          {drop > 0.9 ? <rect x="29.6" y="26" width="4.8" height="3.6" fill={INK} /> : null}
-          {drop > 0.8 ? <path d="M14 29H20L15.5 35ZM38.5 29H44.5L40 35Z" fill={FUR} opacity="0.33" /> : null}
+          {drop > 0 ? (
+            <path d={framePath(drop, 3.7 * nod)} stroke={INK} strokeWidth={1.6 + 0.8 * drop} fill="none" strokeLinecap="round" />
+          ) : null}
+          {drop > 0.8 ? (
+            <path d="M14.6 32A5.8 5.8 0 0 1 19.4 26.4M38.4 32A5.8 5.8 0 0 1 43.2 26.4" stroke={FUR} strokeWidth="1.9" fill="none" strokeLinecap="round" opacity="0.6" />
+          ) : null}
         </g>
         {gleam > 0 && gleam < 1 ? (
           <path

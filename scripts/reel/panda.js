@@ -23,13 +23,19 @@ const mouthOf = {
 // The left ear and the left lens as the same four curves, so that one can turn
 // into the other; the right one is its mirror image. As in src/panda/shape.ts.
 const EAR = [17, 7, 21.7, 7, 25.5, 11, 25.5, 16, 25.5, 21, 21.7, 25, 17, 25, 12.3, 25, 8.5, 21, 8.5, 16, 8.5, 11, 12.3, 7, 17, 7];
-const LENS = [20, 26, 28, 26, 31, 26, 31, 29, 30, 35.5, 26, 38.5, 20, 38.5, 14, 38.5, 10, 35.5, 9, 29, 9, 26, 12, 26, 20, 26];
+const LENS = [20.2, 23, 25.2, 23, 29.2, 27, 29.2, 32, 29.2, 37, 25.2, 41, 20.2, 41, 15.2, 41, 11.2, 37, 11.2, 32, 11.2, 27, 15.2, 23, 20.2, 23];
+const between = (from, to, p) => from.map((v, i) => v + (to[i] - v) * p);
 const shade = (drop, mirror) => {
-  const n = EAR.map((ear, i) => {
-    const v = ear + (LENS[i] - ear) * drop;
-    return i % 2 === 0 && mirror ? 64 - v : v;
-  });
+  const n = between(EAR, LENS, drop).map((v, i) => (i % 2 === 0 && mirror ? 64 - v : v));
   return `<path d="M${n[0]} ${n[1]}C${n.slice(2).join(" ")}Z"/>`;
+};
+// The bridge and the arms are the head's own outline, which the ears take along.
+// `up`: how much higher than the ears it still is.
+const OUTLINE = [23.4, 14.1, 32, 10.9, 40.6, 14.1, 12, 23.5, 10.9, 25.6];
+const FRAME = [28.6, 30.2, 32, 27, 35.4, 30.2, 11.6, 30.2, 9.9, 29.8];
+const framePath = (drop, up) => {
+  const [x1, y1, x2, y2, x3, y3, ax, ay, bx, by] = between(OUTLINE, FRAME, drop).map((v, i) => (i % 2 ? v - up * (1 - drop) : v));
+  return `M${x1} ${y1}Q${x2} ${y2} ${x3} ${y3}M${ax} ${ay}L${bx} ${by}M${64 - ax} ${ay}L${64 - bx} ${by}`;
 };
 const innerEar = (cx) => `<ellipse cx="${cx}" cy="16" rx="8.5" ry="9"/><ellipse cx="${cx + (cx < 32 ? 0.6 : -0.6)}" cy="15.6" rx="4.6" ry="5" fill="${PINK}" stroke="none"/>`;
 
@@ -41,7 +47,7 @@ export function panda({ eyes = "open", mouth = "smile", look = [0, 0], nod = 0, 
   const fur = dark ? "#5e4d47" : WHITE;
   return `<svg viewBox="4 2 56 56" width="100%" height="100%" style="overflow:visible">
     ${drop > 0 ? `<g transform="translate(0 ${3 * nod})" fill="${INK}" stroke="${fur}" stroke-width="1.8">${innerEar(17)}${innerEar(47)}</g>` : ""}
-    <ellipse cx="32" cy="${34 + 1.5 * nod}" rx="23" ry="${21.5 - 0.8 * nod}" fill="${fur}"/>
+    <ellipse cx="32" cy="${34 + 1.5 * nod}" rx="23" ry="${21.5 - 0.8 * nod}" fill="${fur}" stroke="${INK}" stroke-width="1.6"/>
     <g transform="translate(0 ${5 * nod})">
     <ellipse cx="20" cy="32" rx="7" ry="8" fill="${INK}" transform="rotate(-20 20 32)"/>
     <ellipse cx="44" cy="32" rx="7" ry="8" fill="${INK}" transform="rotate(20 44 32)"/>
@@ -50,8 +56,8 @@ export function panda({ eyes = "open", mouth = "smile", look = [0, 0], nod = 0, 
     </g>
     <g transform="translate(0 ${(6 - drop) * nod})">
       <g fill="${INK}" stroke="${fur}" stroke-width="${1.8 * Math.min(1, 2 - 2 * drop)}">${shade(drop)}${shade(drop, true)}</g>
-      ${drop > 0.9 ? `<rect x="29.6" y="26" width="4.8" height="3.6" fill="${INK}"/>` : ""}
-      ${drop > 0.8 ? `<path d="M14 29 L20 29 L15.5 35Z M38.5 29 L44.5 29 L40 35Z" fill="#fff5"/>` : ""}
+      ${drop > 0 ? `<path d="${framePath(drop, 3.7 * nod)}" stroke="${INK}" stroke-width="${1.6 + 0.8 * drop}" fill="none" stroke-linecap="round"/>` : ""}
+      ${drop > 0.8 ? `<path d="M14.6 32A5.8 5.8 0 0 1 19.4 26.4M38.4 32A5.8 5.8 0 0 1 43.2 26.4" stroke="${WHITE}" stroke-width="1.9" fill="none" stroke-linecap="round" opacity="0.6"/>` : ""}
     </g>
   </svg>`;
 }

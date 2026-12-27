@@ -444,7 +444,8 @@ don't use it.
   off, in Settings, during practice and on the Games page.
 - **Panda** (`panda`): the one in the header reacts to the same answers as the
   sounds: a nod and a smile, or a startled face. The fifth right one in a row
-  drops its ears onto its eyes as sunglasses, which stay on until a miss.
+  drops its ears, and the outline between them, onto its eyes as sunglasses,
+  which stay on until a miss.
   `answerSound` tells it (`countAnswer` when another sound plays instead).
   `moves.ts` gives the pose at a time in ms, `mood.ts` holds what it is doing.
   `PandaCheer` is a large one for a perfect lesson or a game that was won.
