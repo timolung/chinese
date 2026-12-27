@@ -23,12 +23,7 @@ const GRADES: Array<[Grade, string, string]> = [
 export function GradeBar({ onGrade }: { onGrade: (grade: Grade) => void }) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-bg/95 backdrop-blur">
-      <div
-        className="mx-auto grid max-w-3xl grid-cols-3 gap-2 px-4 pt-4"
-        style={{
-          paddingBottom: "calc(1rem + env(safe-area-inset-bottom))",
-        }}
-      >
+      <div className="pb-thumb mx-auto grid max-w-3xl grid-cols-3 gap-2 px-4 pt-4">
         {GRADES.map(([g, label, cls]) => (
           <button
             key={g}

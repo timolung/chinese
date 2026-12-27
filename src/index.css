@@ -88,6 +88,12 @@ select.text-accent-fg {
   background-image: var(--chevron-on);
 }
 
+/* Under buttons at the bottom of the screen, so that a tap on them isn't taken
+   for the phone's swipe up. */
+@utility pb-thumb {
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+}
+
 .zh {
   font-family: var(--font-zh);
   font-feature-settings: "ss01" on;

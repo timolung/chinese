@@ -107,10 +107,7 @@ export function TimedGame() {
   return (
     <>
       {ending}
-      <div
-        className="-my-6 flex h-[calc(100dvh-var(--header-h))] flex-col gap-3 pt-4"
-        style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom))" }}
-      >
+      <div className="pb-thumb -my-6 flex h-[calc(100dvh-var(--header-h))] flex-col gap-3 pt-4">
         <div className="flex items-center justify-between gap-3 text-sm">
           <BackLink to="/review/games" label="Games" />
           <span className="tabular-nums text-text-muted">

@@ -102,10 +102,7 @@ export function ExerciseShell({
 
       {result ? (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-bg/95 backdrop-blur">
-          <div
-            className="mx-auto max-w-3xl px-4 pt-4"
-            style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom))" }}
-          >
+          <div className="pb-thumb mx-auto max-w-3xl px-4 pt-4">
             <button
               onClick={() => {
                 stopSentence(); // cut off any audio still playing
