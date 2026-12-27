@@ -1,10 +1,13 @@
 // One question and its choices. Answering in Chinese: the word's sound and
 // meaning with a gap for the character. In English: the character alone, its
 // sound shown once answered. After a miss, every choice gets its sound and
-// meaning; there is always room for them, so nothing moves.
+// meaning. There is always room for them, or they go above a centered answer, so
+// nothing moves.
 
 import { useCharBreakdown } from "../breakdown-drilldown/useCharBreakdown.ts";
 import type { Deck, Question } from "./round.ts";
+
+const LONG = 16; // letters in a meaning; more would need three lines on a small phone
 
 export function QuestionCard({
   question,
@@ -22,6 +25,7 @@ export function QuestionCard({
   const missed = picked !== null && picked !== answer;
   // The right character as this word reads it, the others on their own.
   const about = (c: string) => lookup(c, c === answer && !meaning ? word.simplified : c);
+  const label = (c: string) => meaning?.(c)?.label ?? "";
   return (
     <div className="space-y-5">
       <div
@@ -69,6 +73,7 @@ export function QuestionCard({
             onClick={() => onPick(c)}
             className={
               "touch-manipulation rounded-lg border px-2 py-2 leading-tight transition-colors " +
+              (meaning ? "relative h-28 " : "") +
               (picked === null
                 ? "border-border bg-surface hover:border-accent-border hover:text-accent"
                 : c === answer
@@ -78,7 +83,9 @@ export function QuestionCard({
                     : `border-border bg-surface ${missed ? "" : "opacity-40"}`)
             }
           >
-            <span className="block h-6 truncate font-display text-base">
+            <span
+              className={`block h-6 truncate font-display text-base ${meaning ? "absolute inset-x-2 top-1.5" : ""}`}
+            >
               {missed ? (
                 <>
                   {meaning ? <span className="zh mr-1.5">{c}</span> : null}
@@ -87,8 +94,8 @@ export function QuestionCard({
               ) : null}
             </span>
             {meaning ? (
-              <span className="flex min-h-12 items-center justify-center text-sm">
-                {meaning(c)?.label}
+              <span className={`text-balance leading-tight ${label(c).length > LONG ? "text-base" : "text-xl"}`}>
+                {label(c)}
               </span>
             ) : (
               <>
