@@ -1,18 +1,16 @@
-// Emoji for a lesson with everything right. Tap it for a short message that
+// Panda for a lesson with everything right: with shades, and on fire when perfect. Tap it for a short message that
 // fades away. Sits at the right edge of its row, so the message opens leftward.
 
 import { useState } from "react";
+import { AwardPanda } from "../panda/AwardPanda.tsx";
 import type { Award } from "./lessonResults.ts";
 
-const AWARDS: Record<Award, { emoji: string; text: string }> = {
-  perfect: { emoji: "🎆", text: "Perfect lesson!" },
-  great: { emoji: "🔥", text: "Great lesson!" },
-};
+const TEXT: Record<Award, string> = { perfect: "Perfect lesson!", great: "Great lesson!" };
 
 export function AwardBadge({ award }: { award: Award | null | undefined }) {
   const [taps, setTaps] = useState(0); // 0 = message hidden
   if (!award) return null;
-  const { emoji, text } = AWARDS[award];
+  const text = TEXT[award];
   return (
     <span className="relative z-20 block shrink-0">
       <button
@@ -21,7 +19,7 @@ export function AwardBadge({ award }: { award: Award | null | undefined }) {
         onClick={() => setTaps((n) => n + 1)}
         className="flex h-11 w-11 items-center justify-center text-2xl transition-transform"
       >
-        {emoji}
+        <AwardPanda fire={award === "perfect"} className="w-10" />
       </button>
       {taps > 0 ? (
         <span

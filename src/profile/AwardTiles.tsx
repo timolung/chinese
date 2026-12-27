@@ -2,10 +2,11 @@
 // for what it means; the message fades away by itself.
 
 import { useState, type ReactNode } from "react";
+import { AwardPanda } from "../panda/AwardPanda.tsx";
 
 const AWARDS = {
-  perfect: { label: "Perfect", emoji: "🎆", text: "Everything right, including translations!" },
-  great: { label: "Great", emoji: "🔥", text: "Everything right, except translations!" },
+  perfect: { label: "Perfect", text: "Everything right, including translations!" },
+  great: { label: "Great", text: "Everything right, except translations!" },
 };
 type Award = keyof typeof AWARDS;
 
@@ -34,7 +35,7 @@ export function AwardTiles({
             </span>
             <span className="flex items-center gap-1.5 font-display text-2xl font-medium">
               {counts[award].toLocaleString()}
-              <span aria-hidden="true" className="text-xl">{AWARDS[award].emoji}</span>
+              <AwardPanda fire={award === "perfect"} className="w-7" />
             </span>
           </button>
         ))}

@@ -1,0 +1,127 @@
+/* The town: colors by region, night in the dark look, and the signs under the buildings. */
+
+.town {
+  --ground: #17211f;
+  --field: #1c2b27;
+  --road-c: #3b4341;
+  --water: #1c3c50;
+  --ripple: #33607a;
+  --sky: #0e1829;
+  --h1: #16252f;
+  --h2: #1b302e;
+  --tree: #21402f;
+  --tree2: #2c513a;
+  --wall: #626b78;
+  --roof: #29303b;
+  --tile: #414a59;
+  --ridge: #171c24;
+  --trim: #38281f;
+  --stone: #4a5055;
+  --lit: #ffc06a;
+  --win: #1c222a;
+  --glow: #ffb45e88;
+  --cast: #0006;
+  --lan: #ea5540;
+  --cloth: #b06a3d;
+  --cloth2: #d9bfa6;
+  --thatch: #61512f;
+  --thatch2: #453a22;
+  --gilt: #7d6029;
+  --gilt2: #5c4519;
+}
+:root[data-theme="light"] .town {
+  --ground: #dfe7cd;
+  --field: #cbdab3;
+  --road-c: #f4ecd8;
+  --water: #a5ced8;
+  --ripple: #d5eaee;
+  --sky: #d3e7ea;
+  --h1: #b7d0c9;
+  --h2: #93b7a4;
+  --tree: #6a9862;
+  --tree2: #8bb47d;
+  --wall: #fdfaf3;
+  --roof: #4d545c;
+  --tile: #747c85;
+  --ridge: #33383e;
+  --trim: #7d5439;
+  --stone: #b5b0a2;
+  --lit: #f2aa58;
+  --win: #7f8688;
+  --glow: #f2aa5800;
+  --cast: #4d5f3c40;
+  --lan: #cf3b2b;
+  --cloth: #c06d2e;
+  --cloth2: #fbeedd;
+  --thatch: #cda95f;
+  --thatch2: #a8853f;
+  --gilt: #dba63a;
+  --gilt2: #b27f1d;
+}
+.town[data-style="north"] {
+  --ground: #241f19;
+  --field: #2e271c;
+  --sky: #14131f;
+  --h1: #2a2523;
+  --h2: #352c20;
+  --tree: #343d25;
+  --tree2: #434d2e;
+  --wall: #5c5b62;
+  --roof: #2b2a30;
+  --tile: #45434b;
+  --ridge: #19181c;
+  --trim: #742f26;
+}
+:root[data-theme="light"] .town[data-style="north"] {
+  --ground: #ecdfbd;
+  --field: #dfcd98;
+  --sky: #f3e7cd;
+  --h1: #e0caa0;
+  --h2: #c8ab74;
+  --tree: #86934f;
+  --tree2: #a4ad68;
+  --wall: #bcb3a7;
+  --roof: #6b6765;
+  --tile: #8b8683;
+  --ridge: #4b4745;
+  --trim: #a53a29;
+}
+.town[data-style="west"] {
+  --ground: #14241a;
+  --field: #1b3223;
+  --sky: #0d1b23;
+  --h1: #163029;
+  --h2: #1c4031;
+  --tree: #1b432c;
+  --tree2: #28573a;
+  --wall: #66492f;
+  --roof: #272021;
+  --tile: #42363a;
+  --ridge: #171214;
+  --trim: #33211a;
+}
+:root[data-theme="light"] .town[data-style="west"] {
+  --ground: #cfe2ba;
+  --field: #b3d197;
+  --sky: #dcebe9;
+  --h1: #96c2a7;
+  --h2: #5f9b78;
+  --tree: #437f56;
+  --tree2: #66a06e;
+  --wall: #c8955f;
+  --roof: #574843;
+  --tile: #7a6860;
+  --ridge: #3b2f2b;
+  --trim: #6b3f24;
+}
+.town:not([data-style="water"]) .town-gable {
+  display: none;
+}
+/* With .gold or .silver, which set the metal. */
+.sign-metal {
+  border: 2.5px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(115deg, var(--metal-1), var(--metal-2) 30%, var(--metal-glint) 46%, var(--metal-3) 60%, var(--metal-4)) border-box;
+  box-shadow: 0 0 16px -4px var(--metal-halo);
+}

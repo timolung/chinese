@@ -1,5 +1,6 @@
 // Learn → Lessons tab: start a lesson, or go back to an earlier one.
 
+import { useNavigate } from "react-router-dom";
 import { LessonList } from "../lesson/LessonList.tsx";
 import { useNewLesson } from "../lesson/useNewLesson.ts";
 import { useReviewLesson } from "../lesson/useReviewLesson.ts";
@@ -8,6 +9,7 @@ import { YourWordsTile } from "../lesson/YourWordsTile.tsx";
 import { ModeCard } from "../review/ModeCard.tsx";
 
 export function Lessons() {
+  const navigate = useNavigate();
   const fresh = useNewLesson();
   const review = useReviewLesson();
   return (
@@ -46,6 +48,12 @@ export function Lessons() {
           }
           disabled={!review.available}
           onClick={review.start}
+        />
+        <ModeCard
+          title="Your towns"
+          hint="Every lesson is a building"
+          disabled={false}
+          onClick={() => navigate("/review/lessons/town")}
         />
       </section>
       <LessonList />

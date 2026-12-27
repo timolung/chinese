@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./design-tokens.dark.css";
 @import "./theme/colors.css";
+@import "./theme/town.css";
 
 /* Re-export the Lung Family design tokens into Tailwind v4's theme
    so utility classes (`bg-bg`, `text-accent`, `font-display`,

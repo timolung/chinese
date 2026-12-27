@@ -491,7 +491,7 @@ don't use it.
   where you are. Clay is still to learn, starred, almost right, what you
   earned and the lives in a game, never a main button or link. Rose is wrong,
   blue is easy. Gold and silver are only for a game question that earns a life or
-  time. `--mark` is the clay for shapes and large numbers, `--highlight`
+  time, and for the sign of a perfect or great lesson in the town. `--mark` is the clay for shapes and large numbers, `--highlight`
   the one for text. The choice (dark, light or as the device) is in localStorage
   under `theme.v1` and isn't synced; a script in `index.html` sets it before the first paint. A new
   color goes into `colors.css` in both looks and gets a name in the `@theme` of

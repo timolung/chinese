@@ -1,0 +1,86 @@
+// One town: a river, its name board and ten buildings with signs along a street. Has the
+// same height whatever is in it, and is only drawn near the screen.
+
+import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { A, build, L, tree } from "./kit.ts";
+import { kindAt, PER_TOWN, townAt, type Style } from "./route.ts";
+
+const STEP = 196; // from one building to the next on the same side
+const TOP = 270;
+const HEIGHT = TOP + 4 * STEP + 98 + 108;
+const spot = (i: number) => ({ x: i % 2 ? 268 : 92, y: TOP + (i >> 1) * STEP + (i % 2) * 98 });
+const TREES: Record<Style, [number, number]> = { water: [2, 0], north: [0, 1], west: [1, 2] };
+
+function ground(style: Style): string {
+  const fields = [[60, 300], [320, 420], [40, 640], [330, 820], [60, 1010]];
+  const trees = [[250, 214, 0], [336, 222, 1], [300, 250, 0], [14, 214, 1], [344, 1130, 0], [30, 1168, 1], [74, 1160, 0], [120, 1172, 1], [10, 470, 1], [350, 560, 0], [8, 860, 0], [352, 760, 1]];
+  return (
+    `<rect width="360" height="${HEIGHT}" fill="var(--ground)"/>` +
+    fields.map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="86" ry="25" fill="var(--field)"/>`).join("") +
+    L(`M180 0V${HEIGHT}`, "stone", 22) + L(`M180 0V${HEIGHT}`, "road-c", 18) +
+    A("M0 10Q60 0 120 9T240 7T360 9V50Q300 58 240 49T120 51T0 48Z", "water") +
+    L("M24 24q10 -4 20 0t20 0M286 36q10 -4 20 0t20 0M96 40q8 -3 16 0", "ripple", 1.6) +
+    A("M106 52Q132 14 180 14T254 52H214Q206 26 180 26T146 52Z", "stone") +
+    trees.map(([x, y, i]) => tree(x, y, TREES[style][i])).join("")
+  );
+}
+
+export type Building = { stage: number; sign: ReactNode; label: string };
+
+export const Town = memo(function Town({ n, buildings, onOpen }: {
+  n: number;
+  buildings: Building[];
+  onOpen: (place: number) => void;
+}) {
+  const box = useRef<HTMLElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const seen = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: "1200px 0px" });
+    seen.observe(box.current!);
+    return () => seen.disconnect();
+  }, []);
+  const { zh, py, style } = townAt(n);
+  const land = useMemo(() => (near ? ground(style) : ""), [near, style]);
+  const done = buildings.filter((b) => b.stage === 4).length;
+  return (
+    <section ref={box} data-style={style} className="town relative bg-[var(--ground)]" style={{ aspectRatio: `360 / ${HEIGHT}` }}>
+      {near ? (
+        <>
+          <svg viewBox={`0 0 360 ${HEIGHT}`} aria-hidden="true" className="absolute inset-0 h-full w-full">
+            <defs>
+              <radialGradient id="town-glow">
+                <stop offset="0" stopColor="var(--glow)" />
+                <stop offset="1" stopColor="var(--glow)" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <g dangerouslySetInnerHTML={{ __html: land }} />
+            {buildings.map((b, i) => (
+              <g key={i} onClick={() => onOpen(n * PER_TOWN + i)} className="cursor-pointer"
+                dangerouslySetInnerHTML={{ __html: build(kindAt(n * PER_TOWN + i).kind, spot(i).x, spot(i).y, b.stage) }} />
+            ))}
+          </svg>
+          <header className="absolute inset-x-[4%] top-[5.1%] rounded-lg border border-border bg-surface px-3.5 py-2.5 text-xs text-text-muted">
+            <p className="flex items-baseline justify-between gap-2">
+              <span><b className="zh mr-2 text-xl font-medium text-text">{zh}</b>{py}</span>
+              <span>Town {n + 1}</span>
+            </p>
+            <p className="flex justify-between gap-2"><span>{done} of {PER_TOWN} lessons</span><span>{done * 5} of 50 words</span></p>
+            <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-border">
+              <div className="h-full bg-accent" style={{ width: `${(done / PER_TOWN) * 100}%` }} />
+            </div>
+          </header>
+          {buildings.map((b, i) => (
+            <button key={i} type="button" aria-label={b.label} onClick={() => onOpen(n * PER_TOWN + i)}
+              className="absolute block w-[43%] text-left"
+              style={{ left: i % 2 ? "52.6%" : "4.2%", top: `${((spot(i).y + 7) / HEIGHT) * 100}%` }}>
+              {b.sign}
+            </button>
+          ))}
+        </>
+      ) : null}
+    </section>
+  );
+});
+
+// Where a building stands, for scrolling to it before its town is drawn.
+export const depthOf = (place: number) => (spot(place % PER_TOWN).y + 40) / HEIGHT;
