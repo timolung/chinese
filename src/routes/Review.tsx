@@ -23,6 +23,7 @@ import sectionsJson from "../../data/sections.json";
 import { ModeCard } from "../review/ModeCard.tsx";
 import { createLesson } from "../lesson/lessons.ts";
 import { LessonTile } from "../lesson/LessonTile.tsx";
+import { useNextFive } from "../lesson/useNextFive.ts";
 import { NEW_BATCH } from "../review/sizeSetting.ts";
 
 type SectionsDoc = { sections: string[] };
@@ -42,6 +43,7 @@ export function Review() {
   const vocab = useVocab();
   const { data: progress } = useProgress();
   const start = useSession((s) => s.start);
+  const { path: nextFive } = useNextFive();
 
   const dueCounts = useMemo(
     () => countDue(vocab, progress, endOfLocalDay()),
@@ -128,7 +130,8 @@ export function Review() {
       mode.kind === "learning"
         ? { limit: practiceLimitN }
         : {};
-    const queue = buildQueue(vocab, progress, mode, clock, opts);
+    const queue =
+      mode.kind === "new" ? nextFive : buildQueue(vocab, progress, mode, clock, opts);
     if (queue.length === 0) return;
     if (mode.kind === "new") createLesson(queue);
     start(queue, mode);
@@ -165,7 +168,7 @@ export function Review() {
               ? `HSK ${anchor.hskLevel} · ${newCount.toLocaleString()} unseen`
               : "Every word has been seen"
           }
-          disabled={anchor === null}
+          disabled={nextFive.length === 0}
           onClick={() => go({ kind: "new", limit: NEW_BATCH })}
         />
         <div className="grid sm:col-start-2">

@@ -377,6 +377,12 @@ don't use it.
   the most of the lesson's words among those at least 90% readable by
   `coverage`, so it can change as you learn more. With none that readable,
   the lesson finishes without one.
+  `nextFive.ts` picks the words of the lessons to come, live: the next ones on the set
+  path (`learnOrder`), passing over words met elsewhere and those of a lesson in
+  progress, or five starred ones ("Your words"). Never mixed: chapters written for the
+  lessons cover ten words in a row on the path, so skipping some hardly matters, but each
+  one from elsewhere is a word less in the closing story. `useStartLesson` starts
+  a lesson on any words.
 - **Sentence practice** (`sentence-practice`): fill-in, word order,
   translate. A miss brings the sentence back at the end, then a different
   one. Words that need it most come up more (`review/need.ts`).

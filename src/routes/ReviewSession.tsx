@@ -22,9 +22,9 @@ import { ReviewCard } from "../review/ReviewCard.tsx";
 import { CardDetail } from "../review/CardDetail.tsx";
 import { RatingBar } from "../review/RatingRow.tsx";
 import { SessionRecap } from "../review/SessionRecap.tsx";
-import { buildQueue } from "../review/queries.ts";
 import { NEW_BATCH } from "../review/sizeSetting.ts";
 import { createLesson } from "../lesson/lessons.ts";
+import { useNextFive } from "../lesson/useNextFive.ts";
 import { SettingsButton } from "../settings/SettingsButton.tsx";
 import { useLeaveGuard } from "../ui/leaveGuard.ts";
 import { autoSpeak } from "../speech/autoSpeak.ts";
@@ -158,20 +158,19 @@ function SessionSummary() {
     ((finishedAt ?? Date.now()) - startedAt) / 1000,
   );
   const accuracy = reviewed > 0 ? Math.round((correct / reviewed) * 100) : 0;
-  const { data: progress } = useProgress();
+  const { path: nextFive } = useNextFive();
   const start = useSession((s) => s.start);
 
   // Straight into another batch of new cards; back to Review if none left.
   function learnMore() {
     const newMode = { kind: "new", limit: NEW_BATCH } as const;
-    const queue = buildQueue(vocab, progress, newMode, new Date());
-    if (queue.length === 0) {
+    if (nextFive.length === 0) {
       reset();
       navigate("/review");
       return;
     }
-    createLesson(queue);
-    start(queue, newMode);
+    createLesson(nextFive);
+    start(nextFive, newMode);
   }
 
   return (

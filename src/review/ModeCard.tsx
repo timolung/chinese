@@ -11,7 +11,7 @@ export function ModeCard({
   onClick,
 }: {
   title: string;
-  hint: string;
+  hint: ReactNode;
   disabled: boolean;
   // Green "act now" style, matching Home's resume-review tile.
   highlight?: boolean;

@@ -3,6 +3,8 @@
 import { LessonList } from "../lesson/LessonList.tsx";
 import { useNewLesson } from "../lesson/useNewLesson.ts";
 import { useReviewLesson } from "../lesson/useReviewLesson.ts";
+import { WordsPreview } from "../lesson/WordsPreview.tsx";
+import { YourWordsTile } from "../lesson/YourWordsTile.tsx";
 import { ModeCard } from "../review/ModeCard.tsx";
 
 export function Lessons() {
@@ -23,13 +25,16 @@ export function Lessons() {
         <ModeCard
           title="New lesson"
           hint={
-            fresh.available
-              ? "Words you haven't seen yet"
-              : "Every word has been seen"
+            fresh.available ? (
+              <WordsPreview ids={fresh.wordIds} />
+            ) : (
+              "Every word has been seen"
+            )
           }
           disabled={!fresh.available}
           onClick={fresh.start}
         />
+        <YourWordsTile />
         <ModeCard
           title={
             review.section ? `Review lesson · ${review.section}` : "Review lesson"
