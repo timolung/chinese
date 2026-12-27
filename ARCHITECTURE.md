@@ -394,10 +394,11 @@ don't use it.
   numbers are at the top of `timed/game.ts` and `lookalikes/round.ts`. What was
   earned rises from the answer (`EarnedLabel.tsx`), with its own sound in place of
   the right one: for time, for a life, or for both at once (`earned.ts`). A question
-  that would earn something shines until it is answered (`Shine.tsx`): gold for a
-  life, silver for time only. `prizeOf` in each game says what it would bring, by
-  trying a right answer. Once answered, the card's outline is sage or rose, without a
-  glow. `scores.ts` keeps the most right in each
+  that would earn something has a gold outline for a life, silver for time only
+  (`Shine.tsx`). Right, it lights up; any other right answer gives the card a plain
+  sage outline, and every wrong one a rose one. In each game `prizeOf` says what the
+  question would bring, by trying a right answer, and `prizeWon` what it did.
+  `scores.ts` keeps the most right in each
   (the faster one wins a tie), saved after every answer, and the
   lowest average time per right answer, saved when a game ends with at least
   10 right. The rows are `game:timed` and `game:lookalikes-1m`, plus

@@ -20,7 +20,7 @@ export function QuestionCard({
 }: {
   question: Question;
   picked: string | null;
-  prize: Earned | null; // for a right answer; null once answered
+  prize: Earned | null; // for a right answer, or won by it
   meaning: Deck["meaning"]; // set when answering in English
   onPick: (choice: string, button: Element) => void;
 }) {
@@ -40,15 +40,10 @@ export function QuestionCard({
             ? `border-border ${shineOf(prize)}`
             : missed
               ? "animate-wrong border-[var(--warn)]"
-              : "border-accent")
+              : `border-accent ${shineOf(prize, true)}`)
         }
       >
-        {prize ? (
-          <>
-            <Sparks />
-            <PrizeLabel prize={prize} />
-          </>
-        ) : null}
+        {!prize ? null : picked ? <Sparks /> : <PrizeLabel prize={prize} />}
         {meaning ? (
           <>
             <p className={`zh text-7xl leading-none ${picked ? "text-accent" : ""}`}>
@@ -66,7 +61,7 @@ export function QuestionCard({
                   c !== answer ? (
                     <span key={i}>{c}</span>
                   ) : picked ? (
-                    <span key={i} className="text-accent">{c}</span>
+                    <span key={i} className={prize ? "" : "text-accent"}>{c}</span>
                   ) : (
                     <span
                       key={i}

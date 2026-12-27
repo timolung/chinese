@@ -19,14 +19,14 @@ import { useGameMusic } from "../games/useGameMusic.ts";
 import { Clock } from "../lookalikes/Clock.tsx";
 import { QuestionCard } from "../lookalikes/QuestionCard.tsx";
 import { Recap } from "../lookalikes/Recap.tsx";
-import { answer, earnedSince, hasEnded, isOver, livesLeft, MISS_MS, msEarned, msLeft, msTaken, next, paceOf, prizeOf, RIGHT_PER_BONUS, rightCount, startRound, type Deck } from "../lookalikes/round.ts";
+import { answer, earnedSince, hasEnded, isOver, livesLeft, MISS_MS, msEarned, msLeft, msTaken, next, paceOf, prizeOf, prizeWon, RIGHT_PER_BONUS, rightCount, startRound, type Deck } from "../lookalikes/round.ts";
 import { useDeck } from "../lookalikes/useDeck.ts";
 import { BackLink } from "../ui/BackLink.tsx";
 
 // To see that it was right; the clock stops. A touch longer when it earned
 // something, so that is fading by the time the next choices come up under it.
 const RIGHT_PAUSE = 250;
-const EARNED_PAUSE = 350;
+const EARNED_PAUSE = 1000; // long enough to see it shine; the clock is stopped
 
 export function LookalikeSession() {
   const { words } = useGameFilter();
@@ -131,7 +131,7 @@ function Session({ deck }: { deck: Deck }) {
           key={round.index}
           question={question}
           picked={picked}
-          prize={prizeOf(round)}
+          prize={last ? prizeWon(round) : prizeOf(round)}
           meaning={deck.meaning}
           onPick={(choice, button) => {
             recordActivity("drill");

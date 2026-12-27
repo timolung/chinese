@@ -222,6 +222,10 @@ export function prizeOf(round: Round): Earned | null {
   });
 }
 
+// What the last answer did bring.
+export const prizeWon = (round: Round): Earned | null =>
+  earnedSince({ ...round, answers: round.answers.slice(0, -1) }, round);
+
 // Over, for the player too: a miss can use up the time that is left, but the
 // clock runs on while its result shows.
 export function hasEnded(round: Round): boolean {

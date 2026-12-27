@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Progress, Vocab } from "../data/types.ts";
 import { toMeaning } from "../games/meaning.ts";
-import { answer, askable, BONUS_MS, earnedSince, hasEnded, isOver, livesLeft, MISS_MS, mixUpsIn, msEarned, msLeft, msTaken, next, paceOf, prizeOf, rightCount, ROUND_MS, startRound, type Deck, type Lookalikes, type Rng, type Round } from "./round.ts";
+import { answer, askable, BONUS_MS, earnedSince, hasEnded, isOver, livesLeft, MISS_MS, mixUpsIn, msEarned, msLeft, msTaken, next, paceOf, prizeOf, prizeWon, rightCount, ROUND_MS, startRound, type Deck, type Lookalikes, type Rng, type Round } from "./round.ts";
 
 const word = (simplified: string, pinyin = simplified) =>
   ({ id: simplified, simplified, pinyin }) as Vocab;
@@ -191,6 +191,7 @@ describe("a round", () => {
         const after = answer(r, missAt.includes(i) ? "龘" : r.questions[r.index].answer, 900, big, seeded(1));
         if (rightCount(after) > rightCount(r)) expect(prizeOf(r)).toEqual(earnedSince(r, after));
         expect(prizeOf(after)).toBeNull(); // answered
+        expect(prizeWon(after)).toEqual(earnedSince(r, after));
         if (rightCount(after) === size) return earnedSince(r, after);
         r = next(after);
       }

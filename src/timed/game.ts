@@ -123,6 +123,10 @@ export const earnedSince = (before: Game, now: Game): Earned | null =>
 // What the word falling now would bring if it is answered right.
 export const prizeOf = (game: Game): Earned | null => earnedSince(game, answer(game, game.drop.right, 0));
 
+// What the last answer did bring.
+export const prizeWon = (game: Game): Earned | null =>
+  earnedSince({ ...game, answers: game.answers.slice(0, -1) }, game);
+
 export function answer(game: Game, picked: string | null, ms: number): Game {
   const { word, right } = game.drop;
   return { ...game, answers: [...game.answers, { word, right, picked, ms }] };

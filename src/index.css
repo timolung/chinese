@@ -241,14 +241,15 @@ select.text-accent-fg {
 }
 
 /* Shine.tsx: a question that wins a life or time. The characters are filled with the
-   metal, and a glint passes over them. Without motion they keep the metal and the glow. */
+   metal, and a glint passes over them once. Calm while it is open; won, it lights up. */
 .gold {
   --metal-1: var(--gold-1);
   --metal-2: var(--gold-2);
   --metal-3: var(--gold-3);
   --metal-4: var(--gold-4);
   --metal-glint: var(--gold-glint);
-  --metal-text: var(--gold-text);
+  --metal-halo: var(--gold-halo);
+  color: var(--gold-text);
 }
 .silver {
   --metal-1: var(--silver-1);
@@ -256,17 +257,20 @@ select.text-accent-fg {
   --metal-3: var(--silver-3);
   --metal-4: var(--silver-4);
   --metal-glint: var(--silver-glint);
-  --metal-text: var(--silver-text);
+  --metal-halo: var(--silver-halo);
+  color: var(--silver-text);
 }
-.shiny {
+.at-stake,
+.won {
   isolation: isolate;
   border-color: var(--metal-2);
+  color: inherit;
 }
-div.shiny {
-  box-shadow: 0 0 24px -4px var(--metal-2), inset 0 0 30px -14px var(--metal-2);
+.at-stake {
+  box-shadow: 0 0 14px -5px var(--metal-halo);
 }
-p.shiny {
-  color: var(--metal-text);
+.won {
+  box-shadow: 0 0 24px -4px var(--metal-halo), inset 0 0 30px -14px var(--metal-halo);
 }
 .metal {
   /* Room for strokes that reach past the line, as only what is inside gets filled. */
@@ -278,7 +282,9 @@ p.shiny {
     linear-gradient(var(--metal-1) 12%, var(--metal-2) 46%, var(--metal-3) 54%, var(--metal-4) 88%);
   -webkit-background-clip: text;
   background-clip: text;
-  filter: drop-shadow(0 0 9px var(--metal-2));
+}
+.won .metal {
+  filter: drop-shadow(0 0 9px var(--metal-halo));
 }
 /* The gap for a missing character. */
 .metal > [role="img"] {
@@ -294,13 +300,28 @@ p.shiny {
     to { background-position: 0 0, 0 0; }
   }
   .metal {
-    animation: glint 1.5s 0.2s ease-in-out infinite;
+    animation: glint 1.1s 0.3s ease-in-out both;
+  }
+  /* The same again, by another name, or it wouldn't start over. */
+  @keyframes glint-won {
+    to { background-position: 0 0, 0 0; }
+  }
+  .won .metal {
+    animation: glint-won 0.7s ease-in-out both;
+  }
+  @keyframes won {
+    0% { box-shadow: 0 0 0 0 var(--metal-halo), inset 0 0 0 0 var(--metal-halo); }
+    35% { box-shadow: 0 0 46px 4px var(--metal-halo), inset 0 0 46px -8px var(--metal-halo); }
+  }
+  .won {
+    animation: won 0.7s ease-out;
   }
   @keyframes spark {
-    50% { transform: scale(1) rotate(45deg); }
+    45% { transform: scale(1.15) rotate(45deg); }
+    100% { transform: scale(0) rotate(90deg); }
   }
   .spark {
-    animation: spark 1.3s ease-in-out infinite;
+    animation: spark 0.75s ease-out;
   }
 }
 

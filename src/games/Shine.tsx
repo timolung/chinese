@@ -1,19 +1,23 @@
-// A question worth more than a point shines until it is answered: gold when it
-// wins a life back, silver when it wins time. `shineOf` goes on the card, the
-// class `metal` on the characters in it. The label sits on the card's top edge,
-// where no word reaches.
+// A question worth more than a point: gold when it wins a life back, silver when
+// it wins time. A calm outline and a label while it is open, the full shine once
+// it is won. `shineOf` goes on the card, the class `metal` on the characters in
+// it. The label sits on the card's top edge, where no word reaches.
 
 import type { Earned } from "./earned.ts";
 import { HEART } from "./LivesLeft.tsx";
 
-export const shineOf = (prize: Earned | null): string =>
-  !prize ? "" : prize.life ? "shiny gold" : "shiny silver";
+const metalOf = (prize: Earned) => (prize.life ? "gold" : "silver");
+
+export const shineOf = (prize: Earned | null, won = false): string =>
+  prize ? `${won ? "won" : "at-stake"} ${metalOf(prize)}` : "";
 
 const SPARKS = [
-  { left: "18%", top: "30%" },
-  { left: "78%", top: "28%" },
-  { left: "72%", top: "72%" },
-  { left: "25%", top: "76%" },
+  { left: "14%", top: "26%" },
+  { left: "84%", top: "24%" },
+  { left: "80%", top: "76%" },
+  { left: "17%", top: "78%" },
+  { left: "50%", top: "12%" },
+  { left: "50%", top: "90%" },
 ];
 
 export function Sparks() {
@@ -22,8 +26,8 @@ export function Sparks() {
       key={i}
       viewBox="-10 -10 20 20"
       aria-hidden
-      style={{ ...at, animationDelay: `${i * 0.33}s` }}
-      className="spark pointer-events-none absolute h-5 w-5"
+      style={{ ...at, animationDelay: `${i * 0.06}s` }}
+      className="spark pointer-events-none absolute -m-[11px] h-[22px] w-[22px]"
     >
       <path d="M0-10Q1-1 10 0Q1 1 0 10Q-1 1-10 0Q-1-1 0-10Z" />
     </svg>
@@ -33,7 +37,7 @@ export function Sparks() {
 export function PrizeLabel({ prize }: { prize: Earned }) {
   return (
     <p
-      className={`${shineOf(prize)} pointer-events-none absolute -top-[11px] right-4 flex h-[22px] items-center gap-1.5 rounded-full border bg-surface px-2.5 text-xs font-semibold`}
+      className={`${metalOf(prize)} pointer-events-none absolute -top-[11px] right-4 flex h-[22px] items-center gap-1.5 rounded-full border border-current bg-surface px-2.5 text-xs font-semibold`}
     >
       {prize.life ? (
         <span className="flex items-center gap-0.5">

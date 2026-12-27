@@ -18,11 +18,12 @@ import { speakAnswer } from "../games/sound.tsx";
 import { useGameFilter } from "../games/useGameFilter.ts";
 import { useGameMusic } from "../games/useGameMusic.ts";
 import { FallingWord, type FallHandle } from "../timed/FallingWord.tsx";
-import { answer, earnedSince, fallMs, goalOf, hasWon, isOver, isRight, livesLeft, meaningOf, nextDrop, paceOf, prizeOf, rightCount, startGame } from "../timed/game.ts";
+import { answer, earnedSince, fallMs, goalOf, hasWon, isOver, isRight, livesLeft, meaningOf, nextDrop, paceOf, prizeOf, prizeWon, rightCount, startGame } from "../timed/game.ts";
 import { Review } from "../timed/Review.tsx";
 import { BackLink } from "../ui/BackLink.tsx";
 
 const RIGHT_PAUSE = 700; // long enough to read the pinyin
+const WON_PAUSE = 1000; // long enough to see it shine
 const WRONG_PAUSE = 1500; // long enough to read the right answer
 
 export function TimedGame() {
@@ -44,13 +45,13 @@ export function TimedGame() {
 
   // Show the result for a moment, then drop the next word (or finish).
   useEffect(() => {
-    if (!last) return;
+    if (!last || !game) return;
     const t = setTimeout(
       () => {
         setGame((g) => g && (isOver(g) ? g : nextDrop(g)));
         setIndex((i) => i + 1);
       },
-      isRight(last) ? RIGHT_PAUSE : WRONG_PAUSE,
+      prizeWon(game) ? WON_PAUSE : isRight(last) ? RIGHT_PAUSE : WRONG_PAUSE,
     );
     return () => clearTimeout(t);
   }, [last]);
@@ -93,7 +94,7 @@ export function TimedGame() {
     );
 
   const { word, right, choices } = game.drop;
-  const prize = last ? null : prizeOf(game);
+  const prize = last ? prizeWon(game) : prizeOf(game);
   const inEnglish = game.answerIn === "english";
   const settle = (picked: string | null, button?: Element) => {
     if (last || paused) return;
@@ -129,11 +130,11 @@ export function TimedGame() {
               (!last
                 ? `border-border ${shineOf(prize)}`
                 : isRight(last)
-                  ? "border-accent"
+                  ? `border-accent ${shineOf(prize, true)}`
                   : "animate-wrong border-[var(--warn)]")
             }
           >
-            {prize ? <Sparks /> : null}
+            {prize && last ? <Sparks /> : null}
             <FallingWord
               key={`${game.startedAt}-${index}`}
               ref={fall}
@@ -159,7 +160,7 @@ export function TimedGame() {
               </button>
             ) : null}
           </div>
-          {prize ? <PrizeLabel prize={prize} /> : null}
+          {prize && !last ? <PrizeLabel prize={prize} /> : null}
         </div>
 
         <div className="grid grid-cols-2 gap-2">
