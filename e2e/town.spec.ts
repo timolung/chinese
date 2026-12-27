@@ -48,3 +48,30 @@ test("due flashcards come first, and lead back to the town", async ({ cloud, pho
   await expect(page.getByText("Next lesson")).toBeInViewport();
   await expect(page.getByText("to review first")).toBeHidden();
 });
+
+test("a lesson can be marked as complete, and a restart taken back", async ({ cloud, phone }) => {
+  const words = learnOrder(vocab);
+  const ids = words.slice(0, 5).map((v) => v.id);
+  cloud.add(...learned(words.slice(0, 5)), {
+    id: `lesson:${ids}`, status: "new", due: "2026-12-20T10:00:00.000Z", last_reviewed: "2026-12-20T11:00:00.000Z",
+    review_count: 28, reps: 100000, correct_count: 300000, updated_at: "2026-12-20T11:00:00.000Z",
+  });
+  const page = await phone("/review/lessons");
+  await page.locator(".sign-metal.gold").click();
+  await page.getByRole("button", { name: "Redo lesson" }).click();
+  await rateCard(page, "Good");
+  await page.getByText(/Exit/).click();
+  await expect(page.getByText("In progress")).toBeVisible();
+  await page.getByRole("button", { name: /^Gate/ }).click();
+  await page.getByRole("button", { name: "Undo restart" }).click();
+  await expect(page.getByRole("button", { name: "Redo lesson" })).toBeVisible();
+  await page.goBack();
+  await expect(page.locator(".sign-metal.gold")).toBeVisible();
+
+  await page.getByRole("button", { name: `Hut: ${words[5].simplified}` }).click();
+  await page.getByRole("button", { name: "Mark as complete" }).click();
+  await expect(page.getByText("Its words count as known")).toBeVisible();
+  await expect.poll(() => cloud.row(words[5].id)?.status).toBe("learned");
+  await page.goBack();
+  await expect(page.getByRole("button", { name: /^Start lesson/ })).toContainText(words[10].simplified);
+});

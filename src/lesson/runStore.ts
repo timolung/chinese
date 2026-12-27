@@ -9,12 +9,13 @@ import { readData, writeData } from "../data/rowData.ts";
 import type { ProgressRow } from "../data/types.ts";
 import { getAllProgress, getProgress, subscribeProgress } from "../data/useProgress.ts";
 import { seenIn, startRun, type Run, type Seen } from "./engine.ts";
-import { LESSON_ID_PREFIX, wordIdsOf } from "./lessonRows.ts";
+import { isMarked, LESSON_ID_PREFIX, wordIdsOf } from "./lessonRows.ts";
 
 export type SavedRun = {
   run: Run;
   at: number; // ms, last touched
   storyId?: string; // set once the closing story has been opened
+  marked?: true; // it was marked as complete before (markComplete.ts)
 };
 
 type State = {
@@ -28,6 +29,8 @@ type State = {
   restart: (lessonId: string) => void;
   save: (lessonId: string, patch: Partial<Omit<SavedRun, "at">>) => void;
   finish: (lessonId: string) => void;
+  // Take back a restart: a finished lesson still has its last results.
+  drop: (lessonId: string) => void;
 };
 
 const ACTIVE_KEY = "lesson.active";
@@ -82,6 +85,7 @@ export const useLessonRuns = create<State>((set, get) => {
   const fresh = (id: string): SavedRun => ({
     run: startRun(wordIdsOf(id), seenBefore(id)),
     at: Date.now(),
+    ...(isMarked(getProgress(id)) ? { marked: true as const } : {}),
   });
   return {
     activeId: savedActive(),
@@ -104,6 +108,12 @@ export const useLessonRuns = create<State>((set, get) => {
       if (!done) return;
       set({ ...setActive(null), finished: { id, run: done.run } });
       writeData(id, { seen: seenIn(done.run) });
+    },
+    drop(id) {
+      const begun = get().runs[id];
+      if (!begun) return;
+      if (get().activeId === id) set(setActive(null));
+      writeData(id, begun.marked ? { marked: true } : { seen: seenIn(begun.run) });
     },
   };
 });

@@ -28,6 +28,7 @@ describe("lesson rows", () => {
       created: mon.toISOString(),
       completed: null,
       results: null,
+      marked: false,
     });
   });
 

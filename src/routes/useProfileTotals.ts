@@ -20,7 +20,7 @@ export function useProfileTotals() {
   const allLessons = useLessons();
 
   return useMemo(() => {
-    const lessons = allLessons.filter((l) => l.completed);
+    const lessons = allLessons.filter((l) => l.completed && !l.marked);
     const awarded = (award: "perfect" | "great") =>
       lessons.filter((l) => l.results?.award === award).length;
     let sentences = 0;

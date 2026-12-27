@@ -36,7 +36,7 @@ function Sign({ b }: { b: TownLesson }) {
   return (
     <span className={`relative block min-h-16 rounded-md px-2.5 py-1.5 ${award ? `sign-metal ${award === "perfect" ? "gold" : "silver"}` : BOX[b.state]}`}>
       <span className="block text-xs font-medium text-text-muted">
-        {completed ? `${day(completed)}${award || !results ? "" : ` · ${missLabel(misses)}`}` : HEAD[b.state]}
+        {b.lesson?.marked ? HEAD.knew : completed ? `${day(completed)}${award || !results ? "" : ` · ${missLabel(misses)}`}` : HEAD[b.state]}
       </span>
       <span className={`zh flex flex-wrap gap-x-2 text-[15px] leading-snug ${b.state === "todo" ? "" : "text-text"}`}>
         {textOf(b.words).map((w, i) => <span key={i}>{w}</span>)}

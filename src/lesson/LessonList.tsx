@@ -10,6 +10,7 @@ import { partNumber, PARTS } from "./engine.ts";
 import type { Lesson } from "./lessonRows.ts";
 import { LessonWordPopup } from "./LessonWordPopup.tsx";
 import { useLessons } from "./lessons.ts";
+import { LessonUndo } from "./LessonUndo.tsx";
 import { inProgress, useLessonRuns } from "./runStore.ts";
 import { LESSON_PATH } from "./useNewLesson.ts";
 import { missLabel } from "./WordResults.tsx";
@@ -106,7 +107,7 @@ function LessonRow({
           {lesson.results ? ` · ${missLabel(total)}` : ""}
           {going ? ` · Part ${partNumber(runs[lesson.id].run)} of ${PARTS}` : ""}
         </p>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {lesson.completed ? (
             <Link
               to={summary}
@@ -119,7 +120,7 @@ function LessonRow({
               Summary
             </Link>
           ) : null}
-          {going ? (
+          {going && !lesson.completed ? (
             <button
               onClick={act(restart)}
               className="relative z-10 rounded-md border border-border px-3 py-1.5 text-sm text-text-muted transition-colors hover:border-accent-border hover:text-accent"
@@ -133,6 +134,11 @@ function LessonRow({
           >
             {going ? "Continue" : lesson.completed ? "Redo" : "Start"}
           </button>
+          <LessonUndo
+            id={lesson.id}
+            completed={lesson.completed}
+            className="relative z-10 rounded-md border border-border px-3 py-1.5 text-sm text-text-muted transition-colors hover:border-accent-border hover:text-accent"
+          />
           <span className="-my-2 ml-auto">
             <AwardBadge award={lesson.results?.award} />
           </span>

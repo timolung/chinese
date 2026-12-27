@@ -180,3 +180,58 @@ describe("lessons in progress", () => {
     expect(JSON.parse(disk.get("lesson.runs.v1")!)).toEqual({ u2: theirs });
   });
 });
+
+describe("leaving a lesson for good", () => {
+  it("undoing a restart leaves the lesson finished, with its earlier results", async () => {
+    const app = await boot();
+    const { completeLesson, createLesson } = await import("./lessons.ts");
+    const { lessonFromRow } = await import("./lessonRows.ts");
+    createLesson(["a1", "a2"]);
+    completeLesson(A, { exercises: 9, award: "great", words: ["a1", "a2"].map((id) => ({ id, misses: 0, aside: false })) });
+    const before = lessonFromRow(app.progress.getProgress(A)!);
+    app.s().open(A);
+    answer(app, A);
+    expect(app.inProgress(app.s().runs, A)).toBe(true);
+    app.s().drop(A);
+    expect(app.inProgress(app.s().runs, A)).toBe(false);
+    expect(app.s().activeId).toBeNull();
+    expect(lessonFromRow(app.progress.getProgress(A)!)).toEqual(before);
+  });
+
+  it("marking as complete makes its words known, and can be taken back", async () => {
+    const app = await boot();
+    const { canUnmark, markComplete, unmark } = await import("./markComplete.ts");
+    const { lessonFromRow } = await import("./lessonRows.ts");
+    const lesson = () => lessonFromRow(app.progress.getProgress(A)!);
+    const status = () => ["a1", "a2"].map((id) => app.progress.getProgress(id)?.status);
+    app.s().open(A);
+    answer(app, A);
+    markComplete(A);
+    expect(lesson()).toMatchObject({ marked: true, results: null, completed: expect.any(String) });
+    expect(status()).toEqual(["learned", "learned"]);
+    expect(app.inProgress(app.s().runs, A)).toBe(false);
+    unmark(A);
+    expect(lesson()).toMatchObject({ marked: false, completed: null });
+    expect(status()).toEqual(["new", "new"]);
+    expect(app.inProgress(app.s().runs, A)).toBe(true); // where it was left
+    expect(canUnmark(A)).toBe(false);
+  });
+
+  it("a marked lesson that is begun and left again is still only marked", async () => {
+    const app = await boot();
+    const { canUnmark, markComplete } = await import("./markComplete.ts");
+    const { lessonFromRow } = await import("./lessonRows.ts");
+    const lesson = () => lessonFromRow(app.progress.getProgress(A)!);
+    markComplete(A);
+    expect(canUnmark(A)).toBe(true);
+    app.s().open(A);
+    answer(app, A);
+    expect(lesson().marked).toBe(true);
+    expect(canUnmark(A)).toBe(false);
+    app.s().drop(A);
+    expect(lesson()).toMatchObject({ marked: true, results: null });
+    app.s().open(A);
+    app.s().finish(A);
+    expect(lesson().marked).toBe(false); // done for real
+  });
+});

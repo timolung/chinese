@@ -12,6 +12,10 @@ import { normalizeProgressRow } from "../data/normalizeProgressRow.ts";
 import { packResults, unpackResults, type LessonResults } from "./lessonResults.ts";
 
 export const LESSON_ID_PREFIX = "lesson:";
+// The `data` of a lesson marked as complete without doing it (markComplete.ts).
+export const MARKED = '{"marked":true}';
+// Also while it is being done after all, until it is finished.
+export const isMarked = (row: ProgressRow | null): boolean => !!row?.data?.includes('"marked":true');
 
 export type Lesson = {
   id: string;
@@ -19,6 +23,7 @@ export type Lesson = {
   created: string; // ISO
   completed: string | null; // ISO
   results: LessonResults | null;
+  marked: boolean; // completed without doing it
 };
 
 export function lessonIdFor(wordIds: string[]): string {
@@ -54,6 +59,7 @@ export function lessonFromRow(row: ProgressRow): Lesson {
     created: row.due,
     completed: row.last_reviewed || null,
     results: unpackResults(row, wordIds),
+    marked: isMarked(row),
   };
 }
 
