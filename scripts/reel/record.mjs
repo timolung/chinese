@@ -66,7 +66,7 @@ export async function record({ app, out, only }) {
         }
       },
       // Tap the nth element that matches and starts with the text.
-      async tap(sel, { text = "", nth = 0, right = true, quiet = false } = {}) {
+      async tap(sel, { text = "", nth = 0, right = true, prize, quiet = false } = {}) {
         const at = await page.run(
           (sel, text, nth) => {
             const el = [...document.querySelectorAll(sel)].filter((e) => e.textContent.trim().startsWith(text))[nth];
@@ -78,7 +78,7 @@ export async function record({ app, out, only }) {
           sel, text, nth,
         );
         if (!at) throw new Error(`${name}: nothing to tap: ${sel} ${text}`);
-        if (!quiet) clip.taps.push({ frame: clip.frames, right, ...at });
+        if (!quiet) clip.taps.push({ frame: clip.frames, right, prize, ...at });
         await self.tick(1);
       },
       note: (note) => clip.notes.push({ frame: clip.frames, ...note }),
@@ -87,46 +87,52 @@ export async function record({ app, out, only }) {
   }
 
   const shots = {
-    // One tap on each hit of the music, closer and closer together.
+    // One tap on each hit of the music, closer and closer together. The 60th right
+    // answer wins a life back: that question is missed at first, and got next.
     async timed() {
-      const s = await shot("timed", "/review/games/timed", { seed: 11 });
+      const s = await shot("timed", "/review/games/timed", { seed: 27 });
       const look = () =>
         s.run(() => ({
           word: document.querySelector("main .zh.whitespace-nowrap")?.textContent,
           choices: [...document.querySelectorAll("main .grid button")].map((b) => b.textContent),
           score: Number(document.querySelector("main .tabular-nums")?.textContent.split("/")[0]),
+          gold: !!document.querySelector("main .at-stake.gold"),
           ms: document.querySelector("main .absolute.inset-x-0")?.getAnimations()[0]?.effect.getTiming().duration,
         }));
       const pick = async (right, opts) => {
-        const { word, choices, score } = await look();
+        const { word, choices, score, gold } = await look();
+        const prize = right && gold ? "gold" : undefined;
         const good = choices.indexOf(meaningOf(bySimplified.get(word)));
         if (good < 0) throw new Error(`timed: no answer for ${word}: ${choices}`);
-        await s.tap("main .grid button", { nth: right ? good : (good + 1) % choices.length, right, ...opts });
-        return score;
+        await s.tap("main .grid button", { nth: right ? good : (good + 1) % choices.length, right, prize, ...opts });
+        return { score, prize };
       };
-      for (let i = 0; i < 55; i++) {
+      for (let i = 0; i < 57; i++) {
         await pick(true, { quiet: true });
         await s.tick(750);
       }
       await pick(false, { quiet: true });
       await s.tick(1600);
-      const hits = [30, 30, -30, 30, 15, 15, 8, 7, 4, 4, 3, 4]; // frames; minus = a miss
+      const hits = [30, 30, -30, 30, 22, 8, 8, 7, 4, 4, 3, 4]; // frames; minus = a miss
       let pause = 0; // what is left of showing the last result
+      let won = false;
       for (const n of hits) {
         const frames = Math.abs(n);
-        const shown = pause ? Math.max(1, Math.round(frames * 0.34)) : 0;
+        const shown = pause ? Math.max(1, Math.round(frames * (won ? 0.55 : 0.34))) : 0;
         if (shown) await s.film(shown, pause / shown);
         const { ms } = await look();
         const far = frames > 8 ? 0.62 : 0.8; // how far it falls before the tap
         await s.film(frames - shown, (ms * far) / (frames - shown));
-        s.note({ score: await pick(n > 0) });
-        pause = n > 0 ? 705 : 1505;
+        const { score, prize } = await pick(n > 0);
+        s.note({ score });
+        won = prize !== undefined;
+        pause = n < 0 ? 1505 : won ? 1005 : 705;
       }
       await s.film(2, 1);
     },
 
     async lookalikes() {
-      const s = await shot("lookalikes", "/review/games/lookalikes", { seed: 115 });
+      const s = await shot("lookalikes", "/review/games/lookalikes", { seed: 137 });
       const pick = async (opts) => {
         const q = await s.run(() => {
           const gap = document.querySelector('[aria-label="missing character"]');
@@ -141,24 +147,25 @@ export async function record({ app, out, only }) {
         );
         await s.tap("main .grid button", { nth, ...opts });
       };
-      // The three after these are answered in the middle, right and left.
-      for (let i = 0; i < 20; i++) {
+      // Of the three after these, the last wins time.
+      for (let i = 0; i < 22; i++) {
         await s.tick(1000);
         await pick({ quiet: true });
         await s.tick(260);
       }
-      await s.tick(400); // what the 20th earned is gone
       await s.film(30, 60);
-      for (const n of [23, 22, 17]) {
+      for (const n of [23, 22]) {
         await pick();
         await s.film(9, 28); // the answer in green, which the app shows for 250 ms
         await s.film(n - 9, 60);
       }
+      await pick({ prize: "silver" });
+      await s.film(17, 58); // it shines for a second
     },
 
     // The app's own list, with the viewer's row moved up from fourth place.
     async board() {
-      const s = await shot("board", "/leaderboard", { score: [66, 124_000] });
+      const s = await shot("board", "/leaderboard", { score: [68, 124_000] });
       const place = (p) =>
         s.run((p) => {
           const rows = [...document.querySelectorAll("main ol > li")];

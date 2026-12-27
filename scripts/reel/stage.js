@@ -526,7 +526,7 @@ function shot(from, to, colour, clip, { caption, moods = () => ({}), extra = () 
 const good = (t, last, since) => (last && since < 12 ? { eyes: "happy", mouth: "grin" } : {});
 
 shot(AT.timed, AT.lookalikes, "var(--green)", "timed", {
-  caption: [[0, "Catch<br>the word."], [90, "Ouch."], [101, "Last life."], [135, "Faster."], [158, "FASTER."]],
+  caption: [[0, "Catch<br>the word."], [90, "Ouch."], [101, "Last life."], [120, "Phew."], [142, "Faster."], [158, "FASTER."]],
   moods: (t, last, since) => (last?.right === false && since < 8 ? { eyes: "shock", mouth: "o" } : t > 150 ? { eyes: "shock", mouth: "grin" } : good(t, last, since)),
   // The score, on a sticker.
   extra(world) {

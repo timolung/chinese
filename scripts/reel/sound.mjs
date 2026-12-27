@@ -322,6 +322,12 @@ export function makeSound(path, clips) {
         climb = 5;
         continue;
       }
+      // What it won: a run up for time, a chord for a life.
+      if (tap.prize === "silver") [10, 12, 13, 15, 17].forEach((s, i) => bell(t + 0.05 + i * 0.05, s, 0.14, 0.8));
+      if (tap.prize === "gold") {
+        [5, 8, 10, 13, 15].forEach((s, i) => bell(t + i * 0.05, s, 0.17, 1.4));
+        boom(t, 0.5);
+      }
       if (name === "timed") pluck(t, climb++, { gain: 0.4, len: 0.5 });
       else bell(t, 15, 0.16, 0.6);
       tock(t, 1500, 0.24);

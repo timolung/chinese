@@ -42,7 +42,7 @@ export function demoData(repo, { days = 30 } = {}) {
   }
   const stories = JSON.parse(readFileSync(join(repo, "data/stories.index.json"), "utf8"));
   for (const { id } of stories.slice(0, 24)) put(row(`story:${id}`, { starred: true }));
-  put(row("game:timed", { correct_count: 66, data: JSON.stringify({ ms: 124_000, avg: 1880 }) }));
+  put(row("game:timed", { correct_count: 68, data: JSON.stringify({ ms: 124_000, avg: 1880 }) }));
   put(row("game:lookalikes-1m", { correct_count: 23, data: JSON.stringify({ ms: 58_000, avg: 0 }) }));
   for (let n = 0; n < 16; n++) {
     const words = pool.slice(n * 5, n * 5 + 5).map((v) => v.id);

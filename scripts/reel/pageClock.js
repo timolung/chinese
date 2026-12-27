@@ -96,6 +96,13 @@
       }
       advance(ms);
       await settle();
+      // The ones that just began would run in real time until the next tick.
+      for (const a of document.getAnimations()) {
+        if (held.has(a) || mine.has(a)) continue;
+        mine.add(a);
+        real.pause.call(a);
+        a.currentTime = 0;
+      }
     },
   };
 
