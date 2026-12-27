@@ -87,8 +87,8 @@ export async function record({ app, out, only }) {
   }
 
   const shots = {
-    // One tap on each hit of the music, closer and closer together. The 60th right
-    // answer wins a life back: that question is missed at first, and got next.
+    // One tap on each hit of the music, closer and closer together. A miss leaves
+    // the last life, and the 60th right answer wins one back.
     async timed() {
       const s = await shot("timed", "/review/games/timed", { seed: 27 });
       const look = () =>
@@ -113,7 +113,7 @@ export async function record({ app, out, only }) {
       }
       await pick(false, { quiet: true });
       await s.tick(1600);
-      const hits = [30, 30, -30, 30, 22, 8, 8, 7, 4, 4, 3, 4]; // frames; minus = a miss
+      const hits = [30, -30, 30, 30, 22, 8, 8, 7, 4, 4, 3, 4]; // frames; minus = a miss
       let pause = 0; // what is left of showing the last result
       let won = false;
       for (const n of hits) {

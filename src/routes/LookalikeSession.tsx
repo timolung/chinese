@@ -19,7 +19,7 @@ import { useGameMusic } from "../games/useGameMusic.ts";
 import { Clock } from "../lookalikes/Clock.tsx";
 import { QuestionCard } from "../lookalikes/QuestionCard.tsx";
 import { Recap } from "../lookalikes/Recap.tsx";
-import { answer, earnedSince, hasEnded, isOver, livesLeft, MISS_MS, msEarned, msLeft, msTaken, next, paceOf, prizeOf, prizeWon, RIGHT_PER_BONUS, rightCount, startRound, type Deck } from "../lookalikes/round.ts";
+import { answer, earnedSince, hasEnded, isOver, livesLeft, MISS_MS, msEarned, msLeft, msTaken, next, paceOf, prizeOf, prizeWon, rightCount, startRound, type Deck } from "../lookalikes/round.ts";
 import { useDeck } from "../lookalikes/useDeck.ts";
 import { BackLink } from "../ui/BackLink.tsx";
 
@@ -60,8 +60,7 @@ function Session({ deck }: { deck: Deck }) {
   // Show the result for a moment, then move on.
   useEffect(() => {
     if (!last || !round) return;
-    const earned = rightCount(round) % RIGHT_PER_BONUS === 0;
-    const pause = missed ? MISS_MS : earned ? EARNED_PAUSE : RIGHT_PAUSE;
+    const pause = missed ? MISS_MS : prizeWon(round) ? EARNED_PAUSE : RIGHT_PAUSE;
     const t = setTimeout(() => setRound((r) => r && next(r)), pause);
     return () => clearTimeout(t);
   }, [last, missed]);

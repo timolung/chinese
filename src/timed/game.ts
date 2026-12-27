@@ -6,7 +6,7 @@
 import type { Progress, Vocab } from "../data/types.ts";
 import type { AnswerIn } from "../games/answerIn.tsx";
 import type { Earned } from "../games/earned.ts";
-import { livesAfter } from "../games/lives.ts";
+import { tally } from "../games/lives.ts";
 import { overlaps, shortMeaning, toMeaning } from "../games/meaning.ts";
 
 export type Rng = () => number;
@@ -110,7 +110,7 @@ export function startGame(
 
 export const isRight = (a: Answer) => a.picked === a.right;
 
-export const livesLeft = (game: Game) => livesAfter(game.answers.map(isRight), RIGHT_PER_LIFE);
+export const livesLeft = (game: Game) => tally(game.answers.map(isRight), { perLife: RIGHT_PER_LIFE }).lives;
 export const rightCount = (game: Game) => game.answers.filter(isRight).length;
 export const goalOf = (game: Game) => game.words.length;
 export const hasWon = (game: Game) => rightCount(game) === goalOf(game);
