@@ -1,8 +1,7 @@
-// The time left in a round. Stops for the moment after a right answer. Time that
-// is earned shows next to it for a moment.
+// The time left in a round. Stops for the moment after a right answer, and jumps
+// a little when time is earned.
 
 import { useLayoutEffect, useRef, useState } from "react";
-import { BONUS_MS } from "./round.ts";
 
 export function Clock({
   left, // ms, from when this or `running` changes
@@ -36,18 +35,11 @@ export function Clock({
   return (
     <span
       role="timer"
-      className={`relative font-display text-xl tabular-nums ${seconds <= 10 ? "text-[var(--warn)]" : "text-text"}`}
+      className={`font-display text-xl tabular-nums ${seconds <= 10 ? "text-[var(--warn)]" : "text-text"}`}
     >
-      {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
-      {earned > 0 ? (
-        <span
-          key={earned}
-          aria-hidden="true"
-          className="earned pointer-events-none absolute left-full top-0 pl-1 text-base text-accent"
-        >
-          +{BONUS_MS / 1000}
-        </span>
-      ) : null}
+      <span key={earned} className={earned > 0 ? "more-time inline-block" : ""}>
+        {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
+      </span>
     </span>
   );
 }

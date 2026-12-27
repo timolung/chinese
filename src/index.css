@@ -211,21 +211,32 @@ select.text-accent-fg {
   animation: streak-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Clock.tsx: seconds earned, rising past the clock. */
+/* EarnedLabel.tsx: comes up out of the answer, holds, fades as it goes on
+   rising. `translate` puts its middle at the top edge of the answer. */
 @keyframes earned {
   0%, 100% { opacity: 0; }
-  12%, 65% { opacity: 1; }
+  15%, 55% { opacity: 1; }
 }
 .earned {
-  opacity: 0;
-  animation: earned 1.4s ease-out;
+  translate: -50% -50%;
+  animation: earned 0.6s ease-out forwards;
+}
+/* Clock.tsx */
+@keyframes more-time {
+  30% { color: var(--accent); }
+}
+.more-time {
+  animation: more-time 0.5s ease-out;
 }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes earned {
-    0% { opacity: 0; transform: translateY(8px) scale(0.6); }
-    12% { opacity: 1; transform: scale(1.35); }
-    25%, 65% { opacity: 1; transform: none; }
-    100% { opacity: 0; transform: translateY(-8px); }
+    0% { opacity: 0; transform: translateY(1rem) scale(0.7); }
+    15% { opacity: 1; transform: translateY(-0.5rem) scale(1.08); }
+    55% { opacity: 1; transform: translateY(-2.25rem); }
+    100% { opacity: 0; transform: translateY(-3.25rem); }
+  }
+  @keyframes more-time {
+    30% { color: var(--accent); transform: scale(1.3); }
   }
 }
 

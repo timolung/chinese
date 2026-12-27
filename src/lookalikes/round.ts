@@ -6,6 +6,7 @@
 
 import type { Progress, Vocab } from "../data/types.ts";
 import { charactersOf } from "../data/knownCharacters.ts";
+import type { Earned } from "../games/earned.ts";
 import { livesAfter } from "../games/lives.ts";
 import { overlaps, type Meaning } from "../games/meaning.ts";
 import { totalMs } from "../games/scores.ts";
@@ -203,6 +204,13 @@ export const isOver = (round: Round) =>
   msLeft(round) <= 0 ||
   livesLeft(round) === 0 ||
   rightCount(round) === round.goal;
+
+// What the last answer brought, if the round goes on.
+export function earnedSince(before: Round, now: Round): Earned | null {
+  const seconds = (msEarned(now) - msEarned(before)) / 1000;
+  const life = livesLeft(now) > livesLeft(before);
+  return !isOver(now) && (seconds > 0 || life) ? { seconds, life } : null;
+}
 
 // Over, for the player too: a miss can use up the time that is left, but the
 // clock runs on while its result shows.

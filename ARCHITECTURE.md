@@ -391,7 +391,9 @@ don't use it.
   you mixed up compared at the end. Right answers earn more: in timed a life back
   every 10, in look-alikes 5 seconds every 5 and a life back every 30. A second per
   right answer means only a perfect player that quick could go on forever; the
-  numbers are at the top of `timed/game.ts` and `lookalikes/round.ts`. `scores.ts` keeps the most right in each
+  numbers are at the top of `timed/game.ts` and `lookalikes/round.ts`. What was
+  earned rises from the answer (`EarnedLabel.tsx`), with its own sound in place of
+  the right one: for time, for a life, or for both at once (`earned.ts`). `scores.ts` keeps the most right in each
   (the faster one wins a tie), saved after every answer, and the
   lowest average time per right answer, saved when a game ends with at least
   10 right. The rows are `game:timed` and `game:lookalikes-1m`, plus

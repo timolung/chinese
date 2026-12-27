@@ -5,6 +5,7 @@
 
 import type { Progress, Vocab } from "../data/types.ts";
 import type { AnswerIn } from "../games/answerIn.tsx";
+import type { Earned } from "../games/earned.ts";
 import { livesAfter } from "../games/lives.ts";
 import { overlaps, shortMeaning, toMeaning } from "../games/meaning.ts";
 
@@ -114,6 +115,10 @@ export const rightCount = (game: Game) => game.answers.filter(isRight).length;
 export const goalOf = (game: Game) => game.words.length;
 export const hasWon = (game: Game) => rightCount(game) === goalOf(game);
 export const isOver = (game: Game) => livesLeft(game) === 0 || hasWon(game);
+
+// What the last answer brought, if the game goes on.
+export const earnedSince = (before: Game, now: Game): Earned | null =>
+  !isOver(now) && livesLeft(now) > livesLeft(before) ? { seconds: 0, life: true } : null;
 
 export function answer(game: Game, picked: string | null, ms: number): Game {
   const { word, right } = game.drop;

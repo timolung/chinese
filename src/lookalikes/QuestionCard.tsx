@@ -18,7 +18,7 @@ export function QuestionCard({
   question: Question;
   picked: string | null;
   meaning: Deck["meaning"]; // set when answering in English
-  onPick: (choice: string) => void;
+  onPick: (choice: string, button: Element) => void;
 }) {
   const { word, answer, choices } = question;
   const { lookup } = useCharBreakdown();
@@ -70,7 +70,7 @@ export function QuestionCard({
             key={c}
             type="button"
             disabled={picked !== null}
-            onClick={() => onPick(c)}
+            onClick={(e) => onPick(c, e.currentTarget)}
             className={
               "touch-manipulation rounded-lg border px-2 py-2 leading-tight transition-colors " +
               (meaning ? "relative h-28 " : "") +

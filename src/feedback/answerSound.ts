@@ -9,7 +9,8 @@ import { rightNotes, WRONG_NOTES, type Note } from "./notes.ts";
 
 let inARow = 0;
 
-function play(notes: Note[], click = false): void {
+// With sound effects off, nothing.
+export function playNotes(notes: Note[], click = false): void {
   if (!getSoundOn("effects")) return;
   withAudio((c) => {
     if (click) playClick(c);
@@ -18,7 +19,7 @@ function play(notes: Note[], click = false): void {
 }
 
 export function answerSound(right: boolean): void {
-  play(right ? rightNotes(inARow) : WRONG_NOTES, right);
+  playNotes(right ? rightNotes(inARow) : WRONG_NOTES, right);
   countAnswer(right);
 }
 

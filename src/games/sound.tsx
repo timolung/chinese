@@ -2,24 +2,30 @@
 // (useGameMusic.ts), and the word can be said: as it appears (look-alikes only, where its sound is part of the
 // question), and after right or wrong answers. Saying it is off to begin with.
 
-import { answerSound, countAnswer } from "../feedback/answerSound.ts";
+import { answerSound, countAnswer, playNotes } from "../feedback/answerSound.ts";
 import { wakeAudio } from "../feedback/audio.ts";
 import { getSoundOn, setSoundOn, useSoundPrefs } from "../settings/useSoundPref.ts";
 import { speak } from "../speech/speak.ts";
 import { Chip } from "../ui/Chip.tsx";
 import { useAnswerIn } from "./answerIn.tsx";
+import { earnedNotes, type Earned } from "./earned.ts";
 import { lowerMusic } from "./music.ts";
 
 // `questionNext`: a question that is said aloud follows, at once if this was
 // right, which would cut the answer off. `ends`: the game is over with this
-// answer, and GameEnd plays the sound for that instead.
-export function speakAnswer(word: string, right: boolean, questionNext = false, ends = false): void {
+// answer, and GameEnd plays the sound for that instead. `earned` has its own, too.
+export function speakAnswer(
+  word: string,
+  right: boolean,
+  questionNext = false,
+  ends = false,
+  earned: Earned | null = null,
+): void {
   wakeAudio(); // for the music, also with sound effects off
-  if (ends) countAnswer(right);
-  else {
-    answerSound(right);
-    if (!right) lowerMusic();
-  }
+  if (ends || earned) countAnswer(right);
+  else answerSound(right);
+  if (earned) playNotes(earnedNotes(earned));
+  if (earned || (!ends && !right)) lowerMusic();
   if (right && questionNext && getSoundOn("gamesQuestion")) allowSpeakQuestion();
   else if (getSoundOn(right ? "gamesRight" : "gamesWrong")) speak(word);
 }

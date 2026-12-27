@@ -9,6 +9,7 @@ import { useVocab } from "../data/useVocab.ts";
 import { newStreak } from "../feedback/answerSound.ts";
 import { wakeAudio } from "../feedback/audio.ts";
 import { getAnswerIn } from "../games/answerIn.tsx";
+import { useEarnedLabel } from "../games/EarnedLabel.tsx";
 import { GameEnd } from "../games/GameEnd.tsx";
 import { LivesLeft } from "../games/LivesLeft.tsx";
 import { gameRecord, isNewHigh, levelOf, recordAnswer, recordSpeed, totalMs } from "../games/scores.ts";
@@ -16,7 +17,7 @@ import { speakAnswer } from "../games/sound.tsx";
 import { useGameFilter } from "../games/useGameFilter.ts";
 import { useGameMusic } from "../games/useGameMusic.ts";
 import { FallingWord, type FallHandle } from "../timed/FallingWord.tsx";
-import { answer, fallMs, goalOf, hasWon, isOver, isRight, livesLeft, meaningOf, nextDrop, paceOf, rightCount, startGame } from "../timed/game.ts";
+import { answer, earnedSince, fallMs, goalOf, hasWon, isOver, isRight, livesLeft, meaningOf, nextDrop, paceOf, rightCount, startGame } from "../timed/game.ts";
 import { Review } from "../timed/Review.tsx";
 import { BackLink } from "../ui/BackLink.tsx";
 
@@ -33,6 +34,7 @@ export function TimedGame() {
   const [index, setIndex] = useState(0); // which word is falling
   const [paused, setPaused] = useState(false);
   const fall = useRef<FallHandle>(null);
+  const { earnedLabel, showEarned } = useEarnedLabel();
 
   const last = game?.answers[index] ?? null; // answer to the current word
   const over = game !== null && index >= game.answers.length && isOver(game);
@@ -91,11 +93,13 @@ export function TimedGame() {
 
   const { word, right, choices } = game.drop;
   const inEnglish = game.answerIn === "english";
-  const settle = (picked: string | null) => {
+  const settle = (picked: string | null, button?: Element) => {
     if (last || paused) return;
     recordActivity("drill");
     const answered = answer(game, picked, fall.current?.elapsed() ?? 0);
-    speakAnswer(word.simplified, picked === right, false, isOver(answered));
+    const earned = earnedSince(game, answered);
+    speakAnswer(word.simplified, picked === right, false, isOver(answered), earned);
+    if (earned && button) showEarned(earned, button);
     setGame(answered);
     const score = rightCount(answered);
     const asked = answered.answers.map((a) => a.word);
@@ -153,7 +157,7 @@ export function TimedGame() {
               key={`${index}-${c}`}
               type="button"
               disabled={last !== null || paused}
-              onClick={() => settle(c)}
+              onClick={(e) => settle(c, e.currentTarget)}
               className={
                 "flex h-16 touch-manipulation items-center justify-center rounded-lg border px-2 leading-tight " +
                 (inEnglish ? "text-sm " : "zh text-2xl ") +
@@ -171,6 +175,7 @@ export function TimedGame() {
           ))}
         </div>
       </div>
+      {earnedLabel}
     </>
   );
 }

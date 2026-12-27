@@ -9,6 +9,7 @@ import { useProgress } from "../data/useProgress.ts";
 import { newStreak } from "../feedback/answerSound.ts";
 import { wakeAudio } from "../feedback/audio.ts";
 import { getAnswerIn } from "../games/answerIn.tsx";
+import { useEarnedLabel } from "../games/EarnedLabel.tsx";
 import { GameEnd } from "../games/GameEnd.tsx";
 import { LivesLeft } from "../games/LivesLeft.tsx";
 import { gameRecord, isNewHigh, levelOf, recordAnswer, recordSpeed } from "../games/scores.ts";
@@ -18,11 +19,14 @@ import { useGameMusic } from "../games/useGameMusic.ts";
 import { Clock } from "../lookalikes/Clock.tsx";
 import { QuestionCard } from "../lookalikes/QuestionCard.tsx";
 import { Recap } from "../lookalikes/Recap.tsx";
-import { answer, hasEnded, isOver, livesLeft, MISS_MS, msEarned, msLeft, msTaken, next, paceOf, rightCount, startRound, type Deck } from "../lookalikes/round.ts";
+import { answer, earnedSince, hasEnded, isOver, livesLeft, MISS_MS, msEarned, msLeft, msTaken, next, paceOf, RIGHT_PER_BONUS, rightCount, startRound, type Deck } from "../lookalikes/round.ts";
 import { useDeck } from "../lookalikes/useDeck.ts";
 import { BackLink } from "../ui/BackLink.tsx";
 
-const RIGHT_PAUSE = 250; // to see that it was right; the clock stops
+// To see that it was right; the clock stops. A touch longer when it earned
+// something, so that is fading by the time the next choices come up under it.
+const RIGHT_PAUSE = 250;
+const EARNED_PAUSE = 350;
 
 export function LookalikeSession() {
   const { words } = useGameFilter();
@@ -37,6 +41,7 @@ function Session({ deck }: { deck: Deck }) {
   const [round, setRound] = useState(() => startRound(deck));
   const [before, setBefore] = useState(() => gameRecord(progress, "lookalikes").score); // to beat
   const shownAt = useRef(0); // when the question appeared
+  const { earnedLabel, showEarned } = useEarnedLabel();
   const question = round?.questions[round.index];
   const last = round?.answers[round.index] ?? null; // the answer to it
   const picked = last?.picked ?? null;
@@ -54,8 +59,10 @@ function Session({ deck }: { deck: Deck }) {
 
   // Show the result for a moment, then move on.
   useEffect(() => {
-    if (!last) return;
-    const t = setTimeout(() => setRound((r) => r && next(r)), missed ? MISS_MS : RIGHT_PAUSE);
+    if (!last || !round) return;
+    const earned = rightCount(round) % RIGHT_PER_BONUS === 0;
+    const pause = missed ? MISS_MS : earned ? EARNED_PAUSE : RIGHT_PAUSE;
+    const t = setTimeout(() => setRound((r) => r && next(r)), pause);
     return () => clearTimeout(t);
   }, [last, missed]);
 
@@ -103,6 +110,7 @@ function Session({ deck }: { deck: Deck }) {
   return (
     <>
       {ending}
+      {earnedLabel}
       <div className="space-y-5">
         <div className="flex items-center justify-between gap-3">
           <BackLink to="/review/games" label="Games" />
@@ -124,11 +132,13 @@ function Session({ deck }: { deck: Deck }) {
           question={question}
           picked={picked}
           meaning={deck.meaning}
-          onPick={(choice) => {
+          onPick={(choice, button) => {
             recordActivity("drill");
             const said = deck.meaning ? question.answer : question.word.simplified;
             const answered = answer(round, choice, performance.now() - shownAt.current, deck);
-            speakAnswer(said, choice === question.answer, !deck.meaning, hasEnded(answered));
+            const earned = earnedSince(round, answered);
+            speakAnswer(said, choice === question.answer, !deck.meaning, hasEnded(answered), earned);
+            if (earned) showEarned(earned, button);
             setRound(answered);
             recordAnswer(
               "lookalikes",
