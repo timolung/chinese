@@ -69,6 +69,26 @@ component that can bridge instead.
 - **Do not add paid third-party APIs.** $60/mo total budget; prefer
   $0.
 
+## Design
+
+Mostly used on a phone, in short sessions many times a day.
+
+- **Phone first.** Check at 320 and 393 px, in dark and light. Tap
+  targets are at least 44 px; nothing depends on hover.
+- **Taps feel instant.** Motion is short and never makes the user wait.
+  The more often something is tapped, the less it does.
+  - Yes: filters, tabs, tiles, buttons. New ones get it by themselves
+    (`src/tap/`); tiles that open something add `data-tap="drop"`.
+  - No: flashcard reviews, typing, scrolling, words in a text (a tint
+    at most).
+- **Colors:** black or white ground, sage and clay. Sage is right,
+  learned and the main action; clay is still to learn, starred and
+  earned. Take them from `src/theme/colors.css`, never write one into a
+  component.
+
+The details are in `ARCHITECTURE.md`. Keep this file lean: only rules
+that apply to most changes belong here.
+
 ## Style
 
 - No emoji in code or commits unless the user asks.

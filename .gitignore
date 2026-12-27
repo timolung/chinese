@@ -16,3 +16,4 @@ missing-*.txt
 vocab-export*.tsv
 test-results
 playwright-report
+.claude
