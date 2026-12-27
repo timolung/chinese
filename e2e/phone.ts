@@ -69,7 +69,10 @@ export const test = base.extend<{ cloud: Cloud; phone: OpenPhone }>({
         { "auth.v1": auth, "streakBanner.lastShown": today(), ...storage },
       );
       const page = await context.newPage();
-      page.on("pageerror", (e) => errors.push(`${e}\n${e.stack}`));
+      page.on("pageerror", (e) => {
+        // Playwright's own check of where a click landed, which can fail in WebKit.
+        if (!e.stack?.includes("expectHitTarget")) errors.push(`${e}\n${e.stack}`);
+      });
       page.on("console", (m) => {
         if (m.type() === "error" && cloud.isUp) errors.push(m.text());
       });

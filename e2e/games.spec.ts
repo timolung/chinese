@@ -47,8 +47,14 @@ for (const { name, tile, row } of GAMES)
       await expect(choices.first()).toBeEnabled();
       const right = await rightChoice(page, name);
       const all = await choices.allInnerTexts();
-      await choices.nth(all.findIndex((c) => (c === right) === turn < 2)).click();
-      await expect(choices.first()).not.toBeEnabled();
+      const choice = choices.nth(all.findIndex((c) => (c === right) === turn < 2));
+      // In one go too: a busy computer looks too late to see it taken.
+      const taken = await choice.evaluate(async (b: HTMLButtonElement) => {
+        b.click();
+        await new Promise(requestAnimationFrame);
+        return b.disabled;
+      });
+      expect(taken).toBe(true);
     }
     await expect(page.getByRole("heading", { name: "New high score" })).toBeVisible();
     await expect.poll(() => cloud.row(row)?.correct_count).toBe(2);

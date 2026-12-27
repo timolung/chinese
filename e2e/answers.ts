@@ -17,6 +17,7 @@ const button = (page: Page, name: string | RegExp) =>
 // Turns over the card on screen and rates it.
 export async function rateCard(page: Page, rating: "Again" | "Hard" | "Good" | "Easy") {
   const turn = page.getByText("Tap the card to reveal.");
+  await turn.waitFor(); // or this taps a word on the page before
   await page.locator("main .zh").first().click();
   await expect(turn).toBeHidden();
   await button(page, new RegExp(`^${rating}`)).click();
