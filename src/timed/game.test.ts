@@ -134,9 +134,11 @@ describe("a game", () => {
     expect(earnedSince(right(start, 9), right(start, 10))).toBeNull(); // none lost
     const missed = right(answer(start, null, 1500), 9);
     expect(earnedSince(missed, right(missed, 1))).toEqual({ seconds: 0, life: true });
-    // Known before it is answered, and still there after a miss.
+    // Known before it is answered, and gone after a miss, until the 20th.
     expect(prizeOf(missed)).toEqual({ seconds: 0, life: true });
-    expect(prizeOf(answer(missed, null, 1500))).toEqual({ seconds: 0, life: true });
+    expect(prizeOf(answer(missed, null, 1500))).toBeNull();
+    expect(livesLeft(right(answer(missed, null, 1500), 10))).toBe(1); // 19 right
+    expect(livesLeft(right(answer(missed, null, 1500), 11))).toBe(2);
     expect(prizeOf(right(start, 9))).toBeNull(); // none lost
     expect(prizeOf(right(missed, 1))).toBeNull();
     // Won by the right answer only, and only until the next one.

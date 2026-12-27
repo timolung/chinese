@@ -7,7 +7,7 @@
 import type { Progress, Vocab } from "../data/types.ts";
 import { charactersOf } from "../data/knownCharacters.ts";
 import type { Earned } from "../games/earned.ts";
-import { livesAfter } from "../games/lives.ts";
+import { tally } from "../games/lives.ts";
 import { overlaps, type Meaning } from "../games/meaning.ts";
 import { totalMs } from "../games/scores.ts";
 
@@ -191,9 +191,10 @@ export function next(round: Round): Round {
 
 export const isRight = (a: Answer) => a.picked === a.question.answer;
 export const rightCount = (round: Round) => round.answers.filter(isRight).length;
-export const livesLeft = (round: Round) => livesAfter(round.answers.map(isRight), RIGHT_PER_LIFE);
-export const msEarned = (round: Round) =>
-  Math.floor(rightCount(round) / RIGHT_PER_BONUS) * BONUS_MS;
+const tallyOf = (round: Round) =>
+  tally(round.answers.map(isRight), { perLife: RIGHT_PER_LIFE, perBonus: RIGHT_PER_BONUS });
+export const livesLeft = (round: Round) => tallyOf(round).lives;
+export const msEarned = (round: Round) => tallyOf(round).bonuses * BONUS_MS;
 const msGiven = (round: Round) => ROUND_MS + msEarned(round);
 export const msLeft = (round: Round) => msGiven(round) - totalMs(round.answers);
 // Up to all there was, with any time spent on a question left unanswered.

@@ -396,8 +396,10 @@ don't use it.
   the right one: for time, for a life, or for both at once (`earned.ts`). A question
   that would earn something has a gold outline for a life, silver for time only
   (`Shine.tsx`). Right, it lights up; any other right answer gives the card a plain
-  sage outline, and every wrong one a rose one. In each game `prizeOf` says what the
-  question would bring, by trying a right answer, and `prizeWon` what it did.
+  sage outline, and every wrong one a rose one. It is the one chance: missed, the next
+  comes as many right answers further (`tally` in `lives.ts`). In each game
+  `prizeOf` says what the question would bring, by trying a right answer, and
+  `prizeWon` what it did.
   `scores.ts` keeps the most right in each
   (the faster one wins a tie), saved after every answer, and the
   lowest average time per right answer, saved when a game ends with at least
