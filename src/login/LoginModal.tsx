@@ -1,8 +1,10 @@
 // Login popup: pick a profile (or paste a custom backend URL), enter the
-// password, verify against the backend, save. Can only be closed when opened
-// while logged in, to switch profile (`onClose`).
+// password, verify against the backend, save. When opened while logged in, to
+// switch profile (`onClose`), it can be closed, and whoever is logged in stays
+// so, without a password, until someone else has logged in.
 
 import { useEffect, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
 import { isLoggedIn, setAuth, type Auth, type ProfileId } from "../data/auth.ts";
 import { checkAuth } from "../data/sync.ts";
 import { resetProgressCache } from "../data/useProgress.ts";
@@ -47,7 +49,9 @@ export function LoginModal({ previous, onClose }: Props) {
   const url = named ? named.url : customUrl.trim();
   const hint = named?.hint;
   const urlOk = isValidUrl(url);
-  const canSubmit = !busy && urlOk && password.length > 0;
+  // Not while busy: the new one is logged in just before the page reloads.
+  const isCurrent = !!onClose && !busy && isLoggedIn(previous) && url === previous?.url;
+  const canSubmit = isCurrent || (!busy && urlOk && password.length > 0);
 
   // Not while checking: it would still switch afterwards.
   const close = busy ? undefined : onClose;
@@ -61,6 +65,7 @@ export function LoginModal({ previous, onClose }: Props) {
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (!canSubmit) return;
+    if (isCurrent) return onClose?.();
     setBusy(true);
     setError(null);
     const result = await checkAuth(url, password);
@@ -92,7 +97,8 @@ export function LoginModal({ previous, onClose }: Props) {
     ["custom", "Custom URL"],
   ];
 
-  return (
+  // In the body, as a blurred or moving parent would keep it inside itself.
+  return createPortal(
     <div
       onClick={close}
       className={
@@ -114,11 +120,12 @@ export function LoginModal({ previous, onClose }: Props) {
       >
         <div>
           <h2 id="login-title" className="font-display text-xl font-medium text-text">
-            Log in
+            {onClose ? "Switch profile" : "Log in"}
           </h2>
           <p className="mt-1 text-sm text-text-muted">
-            {onClose && previous ? `Logged in as ${profileLabel(previous.profile)}. ` : ""}
-            Choose whose progress to sync with.
+            {onClose && previous
+              ? `${profileLabel(previous.profile)} stays logged in until someone else logs in.`
+              : "Choose whose progress to sync with."}
           </p>
         </div>
 
@@ -161,38 +168,40 @@ export function LoginModal({ previous, onClose }: Props) {
           </div>
         ) : null}
 
-        <div className="space-y-1">
-          <div className="relative">
-            <input
-              type={showPassword ? "text" : "password"}
-              autoComplete="current-password"
-              autoCapitalize="off"
-              spellCheck={false}
-              value={password}
-              onChange={(e) => {
-                setPassword(e.target.value);
-                setError(null);
-              }}
-              placeholder="Password"
-              className="w-full rounded-sm border border-border bg-bg py-2 pl-3 pr-10 text-base text-text placeholder:text-text-dim outline-none focus:border-accent-border"
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword((v) => !v)}
-              aria-label={showPassword ? "Hide password" : "Show password"}
-              aria-pressed={showPassword}
-              className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-text-muted hover:text-text"
-            >
-              {/* Hidden → eye (tap to show); shown → slashed eye (tap to hide). */}
-              <EyeIcon slashed={showPassword} />
-            </button>
+        {isCurrent ? null : (
+          <div className="space-y-1">
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
+                autoCapitalize="off"
+                spellCheck={false}
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  setError(null);
+                }}
+                placeholder="Password"
+                className="w-full rounded-sm border border-border bg-bg py-2 pl-3 pr-10 text-base text-text placeholder:text-text-dim outline-none focus:border-accent-border"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-pressed={showPassword}
+                className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-text-muted hover:text-text"
+              >
+                {/* Hidden → eye (tap to show); shown → slashed eye (tap to hide). */}
+                <EyeIcon slashed={showPassword} />
+              </button>
+            </div>
+            {hint ? <p className="text-xs text-text-dim">{hint}</p> : null}
+            {error ? <p className="text-sm text-[var(--warn)]">{error}</p> : null}
           </div>
-          {hint ? <p className="text-xs text-text-dim">{hint}</p> : null}
-          {error ? <p className="text-sm text-[var(--warn)]">{error}</p> : null}
-        </div>
+        )}
 
         <div className="flex gap-2">
-          {onClose ? (
+          {onClose && !isCurrent ? (
             <button
               type="button"
               onClick={close}
@@ -207,10 +216,15 @@ export function LoginModal({ previous, onClose }: Props) {
             disabled={!canSubmit}
             className="flex-1 rounded-md border border-accent-border bg-accent-bg py-2.5 text-sm font-medium text-accent-fg disabled:opacity-40"
           >
-            {busy ? "Checking…" : "Log in"}
+            {isCurrent && previous
+              ? `Continue as ${profileLabel(previous.profile)}`
+              : busy
+                ? "Checking…"
+                : "Log in"}
           </button>
         </div>
       </form>
-    </div>
+    </div>,
+    document.body,
   );
 }

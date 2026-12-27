@@ -2,7 +2,6 @@
 // popup over the current page, to switch profile.
 
 import { useCallback, useState } from "react";
-import { createPortal } from "react-dom";
 import { useAuth } from "../data/auth.ts";
 import { LoginModal } from "../login/LoginModal.tsx";
 import { profileLabel } from "../login/profiles.ts";
@@ -27,10 +26,7 @@ export function ProfileAvatar({ onClick }: { onClick?: () => void }) {
       >
         {initial}
       </button>
-      {/* Outside the header, whose blur would keep the popup inside it. */}
-      {open
-        ? createPortal(<LoginModal previous={auth} onClose={close} />, document.body)
-        : null}
+      {open ? <LoginModal previous={auth} onClose={close} /> : null}
     </>
   );
 }

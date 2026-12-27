@@ -594,7 +594,9 @@ uses too.
 
 Login UI (`src/login/`): `LoginGate` (mounted in `App.tsx`) shows the
 `LoginModal` until logged in, and it can't be closed. The header avatar opens
-the same popup over the current page, where it can. Named profiles → URLs
+the same popup over the current page, where it can, and so does "Switch
+profile" on `/profile`: you stay logged in, with no password asked, until
+someone else has logged in. Named profiles → URLs
 live in `src/login/profiles.ts`. `/profile` shows the active profile
 and logs out with `leaveAccount.ts` (flush → reset progress cache → clear
 auth). Switching in the popup does that too, then reloads the page, as a

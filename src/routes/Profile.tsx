@@ -2,10 +2,11 @@
 // progress history (streaks, totals, charts), backend setup notes,
 // sentence/audio attribution (CC-BY-SA requires it).
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../data/auth.ts";
 import { leaveAccount } from "../login/leaveAccount.ts";
+import { LoginModal } from "../login/LoginModal.tsx";
 import { loginName, profileLabel } from "../login/profiles.ts";
 import { useProgress } from "../data/useProgress.ts";
 import { presetReadStories } from "../stories/storyFilters.ts";
@@ -19,9 +20,14 @@ import { useProfileTotals } from "./useProfileTotals.ts";
 const BACKEND_TEMPLATE_URL =
   "https://docs.google.com/spreadsheets/d/16nwWRbFlkDiuLfUH8KJnMlvUxc9TZi3HDdZGjOw-3fk/edit?usp=sharing";
 
+const BUTTON =
+  "rounded-md border border-border px-4 py-2 text-sm text-text hover:border-accent-border hover:text-accent disabled:opacity-40";
+
 export function Profile() {
   const auth = useAuth();
   const [busy, setBusy] = useState(false);
+  const [switching, setSwitching] = useState(false);
+  const stopSwitching = useCallback(() => setSwitching(false), []);
   const { data: progress } = useProgress();
   const { totals, records, activity, stats } = useProfileTotals();
 
@@ -58,14 +64,21 @@ export function Profile() {
         <Link to="/leaderboard" className="block text-sm text-accent underline">
           Leaderboard →
         </Link>
-        <button
-          type="button"
-          onClick={handleLogout}
-          disabled={busy}
-          className="rounded-md border border-border px-4 py-2 text-sm text-text hover:border-accent-border hover:text-accent disabled:opacity-40"
-        >
-          {busy ? "Syncing…" : "Switch profile / Log out"}
-        </button>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => setSwitching(true)}
+            disabled={busy}
+            aria-haspopup="dialog"
+            className={BUTTON}
+          >
+            Switch profile
+          </button>
+          <button type="button" onClick={handleLogout} disabled={busy} className={BUTTON}>
+            {busy ? "Syncing…" : "Log out"}
+          </button>
+        </div>
+        {switching ? <LoginModal previous={auth} onClose={stopSwitching} /> : null}
       </section>
 
       <ProgressStats
@@ -96,7 +109,7 @@ export function Profile() {
           <code className="rounded-sm bg-surface-raised px-1 py-0.5 text-[11px] text-text">
             WRITE_PWD_HASH
           </code>{" "}
-          script property, then log out and log in with{" "}
+          script property, then switch profile to{" "}
           <em>Custom URL</em> using the
           <code className="mx-1 rounded-sm bg-surface-raised px-1 py-0.5 text-[11px] text-text">
             /exec
