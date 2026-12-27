@@ -2,7 +2,7 @@
 // and depends on nothing but its number, so frames can be captured in any
 // order.
 
-import { AT, BEAT, COMPARE, CONGRATS, COUNT, JOKE, LENGTH, MONTH, SWEEP } from "./timeline.mjs";
+import { AT, BEAT, BYE, COMPARE, CONGRATS, COUNT, JOKE, LENGTH, MONTH, SWEEP } from "./timeline.mjs";
 import { flame, flameTip, panda, paw } from "./panda.js";
 
 const clips = await (await fetch("/clips/clips.json")).json();
@@ -51,6 +51,15 @@ const face = (parent, size, style = "") => {
     shown = key;
   };
   return el;
+};
+
+// A star of light on the shades, for half a second from when they land.
+const glint = (parent, x, y, size) => {
+  const el = make(`<div class="abs" style="left:${x}px;top:${y}px;width:${size}px;height:${size}px"><svg viewBox="-10 -10 20 20" width="100%"><path d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10Z" fill="#fff"/></svg></div>`, parent);
+  return (t) => {
+    set(el, { opacity: t < 1 ? 0 : 1 - over(t, 9, 14) });
+    move(el, 0, 0, pop(t - 1, 8), t * 9);
+  };
 };
 
 // Thrown up and out from one point, then falling.
@@ -375,7 +384,7 @@ scene(AT.game, AT.timed, NIGHT, (root) => {
   const depth = Array.from({ length: 9 }, (_, i) => `0 ${2 * i + 2}px 0 #7a1408`).join(",");
   const line = make(`<div class="big abs" style="left:0;top:452px;width:1080px;text-align:center;white-space:pre;font-size:268px;color:var(--sun);text-shadow:${depth}">${[..."a game!"].map((c) => `<span style="display:inline-block">${c}</span>`).join("")}</div>`, type);
   const letters = [...line.children];
-  const gleam = make(`<div class="abs" style="left:640px;top:1190px;width:230px;height:230px"><svg viewBox="-10 -10 20 20" width="100%"><path d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10Z" fill="#fff"/></svg></div>`, type);
+  const gleam = glint(type, 640, 1190, 230);
 
   return (f) => {
     const t = f - AT.game;
@@ -426,8 +435,7 @@ scene(AT.game, AT.timed, NIGHT, (root) => {
     const ears = earsDown(worn);
     me.style.transform = `translateY(${-jump}px) scale(${1 + squash}, ${1 - squash})`;
     me.feel({ ...ears, eyes: ears.drop < 0.4 ? "shock" : "open", mouth: worn >= 0 ? "grin" : "o" });
-    set(gleam, { opacity: worn < 1 ? 0 : 1 - over(worn, 9, 14) });
-    move(gleam, 0, 0, pop(worn - 1, 8), worn * 9);
+    gleam(worn);
   };
 });
 
@@ -664,6 +672,7 @@ shot(AT.growth, AT.yourTurn, "var(--green)", "growth", {
 scene(AT.yourTurn, LENGTH, "var(--red)", (root) => {
   const text = make(`<div class="big abs" style="left:0;width:1080px;top:150px;text-align:center;font-size:250px">Your<br>turn.</div>`, root);
   const me = face(root, 640, "left:220px;top:660px");
+  const gleam = glint(root, 611, 916, 164);
   const card = make(
     `<div class="abs" style="left:110px;top:1240px;width:860px;padding:52px 40px 56px;border-radius:56px;background:var(--cream);color:var(--ink);text-align:center"><div class="big" style="font-size:112px">Log in as Demo</div><div style="margin-top:26px;font:600 58px Inter">password: <b style="font-weight:800;color:var(--red)">demo</b></div></div>`,
     root,
@@ -677,9 +686,13 @@ scene(AT.yourTurn, LENGTH, "var(--red)", (root) => {
     move(text, 0, 0, pop(t, 11));
     move(card, 0, lerp(900, 0, out(over(t, 12, 22))), 1 + 0.02 * pulse(f, 30));
     set(link, { opacity: over(t, 24, 30) });
-    const blink = t % 50 > 45;
-    me.feel(t > 88 && t < 118 ? { eyes: "happy", mouth: "grin" } : { eyes: blink ? "flat" : "open" });
-    move(me, 0, lerp(500, 0, pop(t - 4)) - 12 * pulse(f, 30));
+    const worn = t - BYE.shades;
+    // Into the wink and out of it as the head goes down for the shades.
+    const wink = over(t, BYE.wink - 3, BYE.wink) * (1 - over(worn, -5, -1));
+    const eyes = wink > 0.5 ? "wink" : t > 28 && t < 32 ? "flat" : "open";
+    me.feel({ ...earsDown(worn), eyes, mouth: t >= BYE.wink ? "grin" : "smile" });
+    move(me, 0, lerp(500, 0, pop(t - 4)) - 12 * pulse(f, 30), 1 + 0.05 * bump(worn), 7 * wink);
+    gleam(worn);
     drawPuzzle(p, 0);
     const slide = out(over(f, AT.again, AT.again + 16));
     move(next, 0, 1920 * (1 - slide));

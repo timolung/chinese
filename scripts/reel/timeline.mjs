@@ -50,3 +50,7 @@ export const MONTH = { passes: 60, done: 75, crossing: 0.745 };
 // opens into the light, which is everywhere when the beat drops on "a game!".
 // The ears land on the eyes on the beat after.
 export const JOKE = { lead: [15, 30], dots: [38, 45, 52], opens: 54, line: 60, shades: 75 };
+
+// Within `yourTurn`: with everything there to read, it winks, and its ears land on
+// its eyes on the beat after.
+export const BYE = { wink: 60, shades: 75 };

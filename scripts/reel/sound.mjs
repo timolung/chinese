@@ -2,7 +2,7 @@
 // 120 beats a minute in a pentatonic scale, on a plucked string.
 
 import { writeFileSync } from "node:fs";
-import { AT, COMPARE, CONGRATS, COUNT, FPS, JOKE, LENGTH, MONTH, SWEEP } from "./timeline.mjs";
+import { AT, BYE, COMPARE, CONGRATS, COUNT, FPS, JOKE, LENGTH, MONTH, SWEEP } from "./timeline.mjs";
 
 const RATE = 44100;
 const TAU = Math.PI * 2;
@@ -138,6 +138,14 @@ export function makeSound(path, clips) {
       hit(t, p);
       t += 1 / (slow + (fast - slow) * p);
     }
+  };
+
+  // The shades fall, land and glint.
+  const shadesOn = (t) => {
+    whoosh(t - 0.2, 0.24, { gain: 0.6 });
+    tock(t, 2100, 0.45);
+    clap(t, 0.4);
+    [20, 22, 25].forEach((s, i) => bell(t + 0.05 + i * 0.05, s, 0.12, 1));
   };
 
   // ---- the puzzle: a clock, and air building up
@@ -302,12 +310,7 @@ export function makeSound(path, clips) {
   clap(drop, 0.6);
   [0, 5, 7, 8, 10].forEach((s) => pluck(drop, s, { gain: 0.22, len: 1.4, bend: 3 }));
   [10, 12, 15, 20].forEach((s, i) => chip(drop + i * 0.07, s, i === 3 ? 0.4 : 0.08, 0.13));
-  // The shades fall, land and glint.
-  const shades = at(AT.game + JOKE.shades);
-  whoosh(shades - 0.2, 0.24, { gain: 0.6 });
-  tock(shades, 2100, 0.45);
-  clap(shades, 0.4);
-  [20, 22, 25].forEach((s, i) => bell(shades + 0.05 + i * 0.05, s, 0.12, 1));
+  shadesOn(at(AT.game + JOKE.shades));
 
   // ---- a note on every tap; right answers climb
   let climb = 5;
@@ -353,6 +356,10 @@ export function makeSound(path, clips) {
   whoosh(at(AT.yourTurn + 9), 0.4, { gain: 0.6 });
   tock(at(AT.yourTurn + 22), 900, 0.3);
   [[2, 10], [2.5, 12], [3, 13], [4, 12], [4.5, 10], [5, 9], [6, 10], [7, 12]].forEach(([b, s]) => pluck(beat(AT.yourTurn, b), s, { gain: 0.24, len: 1.3, bend: 2 }));
+  // The wink: two quick ones up.
+  [17, 20].forEach((s, i) => bell(at(AT.yourTurn + BYE.wink) + i * 0.07, s, 0.13, 0.7));
+  kick(at(AT.yourTurn + BYE.shades), 0.5);
+  shadesOn(at(AT.yourTurn + BYE.shades));
   whoosh(at(AT.again) - 0.05, 0.55, { gain: 0.8 });
   tock(beat(AT.again, 1), 1175, 0.35);
 

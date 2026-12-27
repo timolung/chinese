@@ -4,10 +4,13 @@ const INK = "#1a1613";
 const WHITE = "#fbf7ef";
 const PINK = "#f0a49a";
 
+const openEye = (cx) => `<circle cx="${cx}" cy="31" r="2.7" fill="${WHITE}"/>`;
+const happyEye = (cx) => `<path d="M${cx - 3.6} 33 Q${cx} 27.5 ${cx + 3.6} 33" stroke="${WHITE}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`;
 const eyesOf = {
   open: (x, y) => [20, 44].map((cx, i) => `<circle cx="${cx + (i ? -2 : 2) + x * 2.6}" cy="${31 + y * 2.8}" r="2.7" fill="${WHITE}"/>`).join(""),
+  wink: () => openEye(22) + happyEye(43),
   shock: () => [22, 42].map((cx) => `<circle cx="${cx}" cy="31" r="5" fill="${WHITE}"/><circle cx="${cx}" cy="31" r="1.5" fill="${INK}"/>`).join(""),
-  happy: () => [21, 43].map((cx) => `<path d="M${cx - 3.6} 33 Q${cx} 27.5 ${cx + 3.6} 33" stroke="${WHITE}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`).join(""),
+  happy: () => [21, 43].map(happyEye).join(""),
   flat: () => [21, 43].map((cx) => `<path d="M${cx - 3.4} 31.5 H${cx + 3.4}" stroke="${WHITE}" stroke-width="1.9" stroke-linecap="round"/>`).join(""),
 };
 const mouthOf = {

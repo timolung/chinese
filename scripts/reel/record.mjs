@@ -147,6 +147,7 @@ export async function record({ app, out, only }) {
         await pick({ quiet: true });
         await s.tick(260);
       }
+      await s.tick(400); // what the 20th earned is gone
       await s.film(30, 60);
       for (const n of [23, 22, 17]) {
         await pick();
