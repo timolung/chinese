@@ -10,22 +10,28 @@ test("a question that wins time is silver, shines once it is right, and nothing 
   cloud.add(...learned(vocab.slice(0, 300)), { id: "game:lookalikes-1m", correct_count: 1, updated_at: "2026-01-01T00:00:00.000Z" });
   const page = await phone("/review/games");
   await page.locator("main button").filter({ hasText: /^Look-alikes/ }).filter({ hasText: "High score" }).click();
-  await expect(page.getByText("0 right")).toBeVisible();
   const choices = page.locator("main .grid button");
-  const atStake = page.locator("main .at-stake.silver");
-  const won = page.locator("main .won.silver");
+  const atStake = page.locator("main .at-stake.silver").getByText("+5 sec");
   for (let right = 0; right < 5; right++) {
-    await expect(page.getByText(`${right} right`)).toBeVisible();
+    // Exactly, or it is also in "every 10 right" on the Games page.
+    await expect(page.getByText(`${right} right`, { exact: true })).toBeVisible();
     await expect(choices.first()).toBeEnabled();
-    await expect(atStake.getByText("+5 sec")).toHaveCount(right === 4 ? 1 : 0);
-    const { y } = (await choices.first().boundingBox())!;
+    await expect(atStake).toHaveCount(right === 4 ? 1 : 0);
     const all = await choices.allInnerTexts();
-    await choices.nth(all.indexOf(await rightChoice(page, "lookalikes"))).click();
-    await expect(choices.first()).not.toBeEnabled();
-    await expect(atStake).toHaveCount(0);
-    await expect(won).toHaveCount(right === 4 ? 1 : 0);
-    // The one picked grows for a moment, so look at where its row starts.
-    expect(await page.locator("main .grid").last().boundingBox()).toMatchObject({ y });
+    const button = choices.nth(all.indexOf(await rightChoice(page, "lookalikes")));
+    // Tapped and looked at in one go, as the next question comes a quarter second later.
+    const result = await button.evaluate(async (b: HTMLElement) => {
+      const y = () => b.parentElement!.getBoundingClientRect().y;
+      const before = y();
+      b.click();
+      await new Promise(requestAnimationFrame);
+      return {
+        atStake: document.querySelector(".at-stake") !== null,
+        won: document.querySelector(".won.silver") !== null,
+        moved: y() - before,
+      };
+    });
+    expect(result).toEqual({ atStake: false, won: right === 4, moved: 0 });
   }
 });
 
