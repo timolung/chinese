@@ -12,6 +12,7 @@ export function FallingWord({
   ms,
   paused,
   result,
+  shiny,
   onLand,
   ref,
 }: {
@@ -21,6 +22,7 @@ export function FallingWord({
   ms: number;
   paused: boolean;
   result: "right" | "wrong" | null; // null = not answered yet
+  shiny: boolean;
   onLand: () => void;
   ref: Ref<FallHandle>;
 }) {
@@ -64,9 +66,10 @@ export function FallingWord({
       >
         <span
           className={
-            chinese
+            (shiny ? "metal " : "") +
+            (chinese
               ? `zh whitespace-nowrap leading-tight ${text.length > 5 ? "text-3xl" : "text-5xl"}`
-              : `line-clamp-2 px-4 text-center leading-tight ${text.length > 24 ? "text-lg" : "text-2xl"}`
+              : `line-clamp-2 px-4 text-center leading-tight ${text.length > 24 ? "text-lg" : "text-2xl"}`)
           }
         >
           {text}

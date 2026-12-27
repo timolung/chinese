@@ -6,6 +6,27 @@ const GAMES = [
   { name: "lookalikes", tile: /^Look-alikes/, row: "game:lookalikes-1m" },
 ] as const;
 
+test("a question that wins time shines until it is answered, and nothing moves", async ({ cloud, phone }) => {
+  cloud.add(...learned(vocab.slice(0, 300)), { id: "game:lookalikes-1m", correct_count: 1, updated_at: "2026-01-01T00:00:00.000Z" });
+  const page = await phone("/review/games");
+  await page.locator("main button").filter({ hasText: /^Look-alikes/ }).filter({ hasText: "High score" }).click();
+  await expect(page.getByText("0 right")).toBeVisible();
+  const choices = page.locator("main .grid button");
+  const prize = page.locator("main .shiny").getByText("+5 sec");
+  for (let right = 0; right < 5; right++) {
+    await expect(page.getByText(`${right} right`)).toBeVisible();
+    await expect(choices.first()).toBeEnabled();
+    await expect(prize).toHaveCount(right === 4 ? 1 : 0);
+    const { y } = (await choices.first().boundingBox())!;
+    const all = await choices.allInnerTexts();
+    await choices.nth(all.indexOf(await rightChoice(page, "lookalikes"))).click();
+    await expect(choices.first()).not.toBeEnabled();
+    await expect(prize).toHaveCount(0);
+    // The one picked grows for a moment, so look at where its row starts.
+    expect(await page.locator("main .grid").last().boundingBox()).toMatchObject({ y });
+  }
+});
+
 for (const { name, tile, row } of GAMES)
   test(`${name} ends after three misses and saves the high score`, async ({ cloud, phone }) => {
     test.setTimeout(60_000);

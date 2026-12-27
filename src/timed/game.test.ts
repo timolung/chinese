@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import vocabJson from "../../data/vocab.json";
 import type { Vocab } from "../data/types.ts";
-import { answer, earnedSince, fallMs, hasWon, isOver, livesLeft, meaningOf, nextDrop, paceOf, startGame, type Game, type Rng } from "./game.ts";
+import { answer, earnedSince, fallMs, hasWon, isOver, livesLeft, meaningOf, nextDrop, paceOf, prizeOf, startGame, type Game, type Rng } from "./game.ts";
 
 const vocab = vocabJson as Vocab[];
 const seeded = (seed: number): Rng => () => {
@@ -134,6 +134,11 @@ describe("a game", () => {
     expect(earnedSince(right(start, 9), right(start, 10))).toBeNull(); // none lost
     const missed = right(answer(start, null, 1500), 9);
     expect(earnedSince(missed, right(missed, 1))).toEqual({ seconds: 0, life: true });
+    // Known before it is answered, and still there after a miss.
+    expect(prizeOf(missed)).toEqual({ seconds: 0, life: true });
+    expect(prizeOf(answer(missed, null, 1500))).toEqual({ seconds: 0, life: true });
+    expect(prizeOf(right(start, 9))).toBeNull(); // none lost
+    expect(prizeOf(right(missed, 1))).toBeNull();
   });
   it("loses a life for a wrong pick or a landed word only", () => {
     const start = startGame(vocab.slice(0, 20), vocab, {}, "english", seeded(1))!;

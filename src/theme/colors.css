@@ -7,6 +7,8 @@
                         you earned (streak, high score, lives). Never a main button, link or tab
      rose  --warn       wrong or failed
      blue  --info       easy
+     gold, silver       a question in a game that wins a life, or time, until it is
+                        answered. Nowhere else
 
    Text uses the colors above. --mark (clay) and --mark-sage are for what is large or a
    shape: stars, big numbers, icons, charts. In light those can be brighter than text. */
@@ -19,6 +21,19 @@
   --mark-soft: #eec4a9;
   --mark-sage: var(--accent);
   --accent-soft: var(--sage-200);
+  /* From the top of a character to its foot, the glint that passes over it, and text. */
+  --gold-1: #ffe9a6;
+  --gold-2: #f0c24b;
+  --gold-3: #c8911f;
+  --gold-4: #f7d67c;
+  --gold-glint: #fffbe8;
+  --gold-text: #f0c24b;
+  --silver-1: #eef3f8;
+  --silver-2: #a9b7c6;
+  --silver-3: #74859a;
+  --silver-4: #c9d4df;
+  --silver-glint: #ffffff;
+  --silver-text: #b9c6d4;
   --faded: 0.7; /* small text inside a colored tile or button */
 
   /* A stronger sage than the accent, which looks gray when see-through over a tile. */
@@ -57,6 +72,18 @@
   --mark: #c06d2e;
   --mark-soft: #f3d3ba;
   --mark-sage: #738d72;
+  --gold-1: #bd8a10;
+  --gold-2: #a87405;
+  --gold-3: #7f5500;
+  --gold-4: #b17d0a;
+  --gold-glint: #dba92c;
+  --gold-text: #7f5500;
+  --silver-1: #8593a3;
+  --silver-2: #66758a;
+  --silver-3: #46536a;
+  --silver-4: #74839a;
+  --silver-glint: #a3b1c1;
+  --silver-text: #4f5d70;
   --faded: 1;
 
   --tap-tint: rgb(39 118 47 / 0.32);

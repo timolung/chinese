@@ -393,7 +393,11 @@ don't use it.
   right answer means only a perfect player that quick could go on forever; the
   numbers are at the top of `timed/game.ts` and `lookalikes/round.ts`. What was
   earned rises from the answer (`EarnedLabel.tsx`), with its own sound in place of
-  the right one: for time, for a life, or for both at once (`earned.ts`). `scores.ts` keeps the most right in each
+  the right one: for time, for a life, or for both at once (`earned.ts`). A question
+  that would earn something shines until it is answered (`Shine.tsx`): gold for a
+  life, silver for time only. `prizeOf` in each game says what it would bring, by
+  trying a right answer. Once answered, the card's outline is sage or rose, without a
+  glow. `scores.ts` keeps the most right in each
   (the faster one wins a tie), saved after every answer, and the
   lowest average time per right answer, saved when a game ends with at least
   10 right. The rows are `game:timed` and `game:lookalikes-1m`, plus
@@ -479,7 +483,8 @@ don't use it.
   `data-theme="light"` on `<html>`. Sage is right, learned, the main action and
   where you are. Clay is still to learn, starred, almost right, what you
   earned and the lives in a game, never a main button or link. Rose is wrong,
-  blue is easy. `--mark` is the clay for shapes and large numbers, `--highlight`
+  blue is easy. Gold and silver are only for a game question that earns a life or
+  time. `--mark` is the clay for shapes and large numbers, `--highlight`
   the one for text. The choice (dark, light or as the device) is in localStorage
   under `theme.v1` and isn't synced; a script in `index.html` sets it before the first paint. A new
   color goes into `colors.css` in both looks and gets a name in the `@theme` of

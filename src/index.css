@@ -240,6 +240,70 @@ select.text-accent-fg {
   }
 }
 
+/* Shine.tsx: a question that wins a life or time. The characters are filled with the
+   metal, and a glint passes over them. Without motion they keep the metal and the glow. */
+.gold {
+  --metal-1: var(--gold-1);
+  --metal-2: var(--gold-2);
+  --metal-3: var(--gold-3);
+  --metal-4: var(--gold-4);
+  --metal-glint: var(--gold-glint);
+  --metal-text: var(--gold-text);
+}
+.silver {
+  --metal-1: var(--silver-1);
+  --metal-2: var(--silver-2);
+  --metal-3: var(--silver-3);
+  --metal-4: var(--silver-4);
+  --metal-glint: var(--silver-glint);
+  --metal-text: var(--silver-text);
+}
+.shiny {
+  isolation: isolate;
+  border-color: var(--metal-2);
+}
+div.shiny {
+  box-shadow: 0 0 24px -4px var(--metal-2), inset 0 0 30px -14px var(--metal-2);
+}
+p.shiny {
+  color: var(--metal-text);
+}
+.metal {
+  /* Room for strokes that reach past the line, as only what is inside gets filled. */
+  padding-block: 0.1em;
+  margin-block: -0.1em;
+  color: transparent;
+  background:
+    linear-gradient(110deg, transparent 42%, var(--metal-glint) 50%, transparent 58%) 100% 0 / 300% 100% no-repeat,
+    linear-gradient(var(--metal-1) 12%, var(--metal-2) 46%, var(--metal-3) 54%, var(--metal-4) 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 9px var(--metal-2));
+}
+/* The gap for a missing character. */
+.metal > [role="img"] {
+  border-color: var(--metal-2);
+}
+.spark {
+  z-index: -1;
+  fill: var(--metal-1);
+  transform: scale(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes glint {
+    to { background-position: 0 0, 0 0; }
+  }
+  .metal {
+    animation: glint 1.5s 0.2s ease-in-out infinite;
+  }
+  @keyframes spark {
+    50% { transform: scale(1) rotate(45deg); }
+  }
+  .spark {
+    animation: spark 1.3s ease-in-out infinite;
+  }
+}
+
 /* GameEnd.tsx: comes down from the top, holds, goes back up. */
 @keyframes game-end {
   0%, 100% { opacity: 0; }

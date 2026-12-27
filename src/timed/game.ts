@@ -120,6 +120,9 @@ export const isOver = (game: Game) => livesLeft(game) === 0 || hasWon(game);
 export const earnedSince = (before: Game, now: Game): Earned | null =>
   !isOver(now) && livesLeft(now) > livesLeft(before) ? { seconds: 0, life: true } : null;
 
+// What the word falling now would bring if it is answered right.
+export const prizeOf = (game: Game): Earned | null => earnedSince(game, answer(game, game.drop.right, 0));
+
 export function answer(game: Game, picked: string | null, ms: number): Game {
   const { word, right } = game.drop;
   return { ...game, answers: [...game.answers, { word, right, picked, ms }] };

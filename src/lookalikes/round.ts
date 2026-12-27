@@ -212,6 +212,16 @@ export function earnedSince(before: Round, now: Round): Earned | null {
   return !isOver(now) && (seconds > 0 || life) ? { seconds, life } : null;
 }
 
+// What the question on screen would bring if it is answered right.
+export function prizeOf(round: Round): Earned | null {
+  const question = round.questions[round.index];
+  if (!question || round.answers.length > round.index) return null;
+  return earnedSince(round, {
+    ...round,
+    answers: [...round.answers, { question, picked: question.answer, ms: 0 }],
+  });
+}
+
 // Over, for the player too: a miss can use up the time that is left, but the
 // clock runs on while its result shows.
 export function hasEnded(round: Round): boolean {

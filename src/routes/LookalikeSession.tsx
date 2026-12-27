@@ -19,7 +19,7 @@ import { useGameMusic } from "../games/useGameMusic.ts";
 import { Clock } from "../lookalikes/Clock.tsx";
 import { QuestionCard } from "../lookalikes/QuestionCard.tsx";
 import { Recap } from "../lookalikes/Recap.tsx";
-import { answer, earnedSince, hasEnded, isOver, livesLeft, MISS_MS, msEarned, msLeft, msTaken, next, paceOf, RIGHT_PER_BONUS, rightCount, startRound, type Deck } from "../lookalikes/round.ts";
+import { answer, earnedSince, hasEnded, isOver, livesLeft, MISS_MS, msEarned, msLeft, msTaken, next, paceOf, prizeOf, RIGHT_PER_BONUS, rightCount, startRound, type Deck } from "../lookalikes/round.ts";
 import { useDeck } from "../lookalikes/useDeck.ts";
 import { BackLink } from "../ui/BackLink.tsx";
 
@@ -131,6 +131,7 @@ function Session({ deck }: { deck: Deck }) {
           key={round.index}
           question={question}
           picked={picked}
+          prize={prizeOf(round)}
           meaning={deck.meaning}
           onPick={(choice, button) => {
             recordActivity("drill");

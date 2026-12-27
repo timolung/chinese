@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Progress, Vocab } from "../data/types.ts";
 import { toMeaning } from "../games/meaning.ts";
-import { answer, askable, BONUS_MS, earnedSince, hasEnded, isOver, livesLeft, MISS_MS, mixUpsIn, msEarned, msLeft, msTaken, next, paceOf, rightCount, ROUND_MS, startRound, type Deck, type Lookalikes, type Rng, type Round } from "./round.ts";
+import { answer, askable, BONUS_MS, earnedSince, hasEnded, isOver, livesLeft, MISS_MS, mixUpsIn, msEarned, msLeft, msTaken, next, paceOf, prizeOf, rightCount, ROUND_MS, startRound, type Deck, type Lookalikes, type Rng, type Round } from "./round.ts";
 
 const word = (simplified: string, pinyin = simplified) =>
   ({ id: simplified, simplified, pinyin }) as Vocab;
@@ -183,12 +183,14 @@ describe("a round", () => {
       r = next(answer(r, r.questions[r.index].answer, ms, big));
     expect([rightCount(r), msLeft(r), isOver(r)]).toEqual([5, BONUS_MS, false]);
   });
-  it("says what an answer earned: seconds, a life, both or nothing", () => {
+  it("says what an answer earned, and before it what it would: seconds, a life, both or nothing", () => {
     const big = bigDeck(60);
     const earned = (size: number, missAt: number[]) => {
       let r = startRound(big, seeded(1))!;
       for (let i = 0; ; i++) {
         const after = answer(r, missAt.includes(i) ? "龘" : r.questions[r.index].answer, 900, big, seeded(1));
+        if (rightCount(after) > rightCount(r)) expect(prizeOf(r)).toEqual(earnedSince(r, after));
+        expect(prizeOf(after)).toBeNull(); // answered
         if (rightCount(after) === size) return earnedSince(r, after);
         r = next(after);
       }

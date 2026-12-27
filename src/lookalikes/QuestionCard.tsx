@@ -5,6 +5,8 @@
 // nothing moves.
 
 import { useCharBreakdown } from "../breakdown-drilldown/useCharBreakdown.ts";
+import type { Earned } from "../games/earned.ts";
+import { PrizeLabel, shineOf, Sparks } from "../games/Shine.tsx";
 import type { Deck, Question } from "./round.ts";
 
 const LONG = 16; // letters in a meaning; more would need three lines on a small phone
@@ -12,49 +14,69 @@ const LONG = 16; // letters in a meaning; more would need three lines on a small
 export function QuestionCard({
   question,
   picked,
+  prize,
   meaning,
   onPick,
 }: {
   question: Question;
   picked: string | null;
+  prize: Earned | null; // for a right answer; null once answered
   meaning: Deck["meaning"]; // set when answering in English
   onPick: (choice: string, button: Element) => void;
 }) {
   const { word, answer, choices } = question;
   const { lookup } = useCharBreakdown();
   const missed = picked !== null && picked !== answer;
+  const metal = prize ? "metal" : "";
   // The right character as this word reads it, the others on their own.
   const about = (c: string) => lookup(c, c === answer && !meaning ? word.simplified : c);
   const label = (c: string) => meaning?.(c)?.label ?? "";
   return (
     <div className="space-y-5">
       <div
-        className={`space-y-3 rounded-lg border border-border bg-surface p-5 text-center ${missed ? "animate-wrong" : ""}`}
+        className={
+          "relative space-y-3 rounded-lg border bg-surface p-5 text-center " +
+          (picked === null
+            ? `border-border ${shineOf(prize)}`
+            : missed
+              ? "animate-wrong border-[var(--warn)]"
+              : "border-accent")
+        }
       >
+        {prize ? (
+          <>
+            <Sparks />
+            <PrizeLabel prize={prize} />
+          </>
+        ) : null}
         {meaning ? (
           <>
-            <p className={`zh text-7xl leading-none ${picked ? "text-accent" : ""}`}>{answer}</p>
+            <p className={`zh text-7xl leading-none ${picked ? "text-accent" : ""}`}>
+              <span className={`mx-auto block w-fit ${metal}`}>{answer}</span>
+            </p>
             <p className={`h-7 font-display text-xl ${picked ? "" : "invisible"}`}>
               {about(answer)?.pinyin}
             </p>
           </>
         ) : (
           <>
-            <p className="zh flex justify-center gap-1 text-5xl leading-none">
-              {[...word.simplified].map((c, i) =>
-                c !== answer ? (
-                  <span key={i}>{c}</span>
-                ) : picked ? (
-                  <span key={i} className="text-accent">{c}</span>
-                ) : (
-                  <span
-                    key={i}
-                    role="img"
-                    aria-label="missing character"
-                    className="inline-block h-[1em] w-[1em] rounded-md border-2 border-dashed border-text-dim"
-                  />
-                ),
-              )}
+            <p className="zh text-5xl leading-none">
+              <span className={`mx-auto flex w-fit gap-1 ${metal}`}>
+                {[...word.simplified].map((c, i) =>
+                  c !== answer ? (
+                    <span key={i}>{c}</span>
+                  ) : picked ? (
+                    <span key={i} className="text-accent">{c}</span>
+                  ) : (
+                    <span
+                      key={i}
+                      role="img"
+                      aria-label="missing character"
+                      className="inline-block h-[1em] w-[1em] rounded-md border-2 border-dashed border-text-dim"
+                    />
+                  ),
+                )}
+              </span>
             </p>
             <p className="font-display text-xl">{word.pinyin}</p>
             <p className="text-sm">{word.english.slice(0, 3).join("; ")}</p>

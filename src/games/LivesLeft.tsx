@@ -2,7 +2,7 @@
 
 import { LIVES } from "./lives.ts";
 
-const HEART = "M12 20.6C5.4 15.8 2.4 12.4 2.4 8.7A5 5 0 0 1 12 6.8A5 5 0 0 1 21.6 8.7C21.6 12.4 18.6 15.8 12 20.6Z";
+export const HEART = "M12 20.6C5.4 15.8 2.4 12.4 2.4 8.7A5 5 0 0 1 12 6.8A5 5 0 0 1 21.6 8.7C21.6 12.4 18.6 15.8 12 20.6Z";
 
 export function LivesLeft({ left }: { left: number }) {
   return (

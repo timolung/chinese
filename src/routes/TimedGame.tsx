@@ -13,11 +13,12 @@ import { useEarnedLabel } from "../games/EarnedLabel.tsx";
 import { GameEnd } from "../games/GameEnd.tsx";
 import { LivesLeft } from "../games/LivesLeft.tsx";
 import { gameRecord, isNewHigh, levelOf, recordAnswer, recordSpeed, totalMs } from "../games/scores.ts";
+import { PrizeLabel, shineOf, Sparks } from "../games/Shine.tsx";
 import { speakAnswer } from "../games/sound.tsx";
 import { useGameFilter } from "../games/useGameFilter.ts";
 import { useGameMusic } from "../games/useGameMusic.ts";
 import { FallingWord, type FallHandle } from "../timed/FallingWord.tsx";
-import { answer, earnedSince, fallMs, goalOf, hasWon, isOver, isRight, livesLeft, meaningOf, nextDrop, paceOf, rightCount, startGame } from "../timed/game.ts";
+import { answer, earnedSince, fallMs, goalOf, hasWon, isOver, isRight, livesLeft, meaningOf, nextDrop, paceOf, prizeOf, rightCount, startGame } from "../timed/game.ts";
 import { Review } from "../timed/Review.tsx";
 import { BackLink } from "../ui/BackLink.tsx";
 
@@ -92,6 +93,7 @@ export function TimedGame() {
     );
 
   const { word, right, choices } = game.drop;
+  const prize = last ? null : prizeOf(game);
   const inEnglish = game.answerIn === "english";
   const settle = (picked: string | null, button?: Element) => {
     if (last || paused) return;
@@ -120,35 +122,44 @@ export function TimedGame() {
           <LivesLeft left={livesLeft(game)} />
         </div>
 
-        <div
-          className={
-            "relative min-h-32 flex-1 overflow-hidden rounded-lg border border-border bg-surface " +
-            (last && !isRight(last) ? "animate-wrong" : "")
-          }
-        >
-          <FallingWord
-            key={`${game.startedAt}-${index}`}
-            ref={fall}
-            text={inEnglish ? word.simplified : meaningOf(word)}
-            chinese={inEnglish}
-            pinyin={word.pinyin}
-            ms={fallMs(index, goalOf(game))}
-            paused={paused}
-            result={last && (isRight(last) ? "right" : "wrong")}
-            onLand={() => settle(null)}
-          />
-          {paused ? (
-            <button
-              type="button"
-              onClick={() => {
-                wakeAudio();
-                setPaused(false);
-              }}
-              className="absolute inset-0 bg-bg/90 text-sm text-text"
-            >
-              Paused. Tap to continue
-            </button>
-          ) : null}
+        <div className="relative flex min-h-32 flex-1 flex-col">
+          <div
+            className={
+              "relative flex-1 overflow-hidden rounded-lg border bg-surface " +
+              (!last
+                ? `border-border ${shineOf(prize)}`
+                : isRight(last)
+                  ? "border-accent"
+                  : "animate-wrong border-[var(--warn)]")
+            }
+          >
+            {prize ? <Sparks /> : null}
+            <FallingWord
+              key={`${game.startedAt}-${index}`}
+              ref={fall}
+              text={inEnglish ? word.simplified : meaningOf(word)}
+              chinese={inEnglish}
+              pinyin={word.pinyin}
+              ms={fallMs(index, goalOf(game))}
+              paused={paused}
+              shiny={prize !== null}
+              result={last && (isRight(last) ? "right" : "wrong")}
+              onLand={() => settle(null)}
+            />
+            {paused ? (
+              <button
+                type="button"
+                onClick={() => {
+                  wakeAudio();
+                  setPaused(false);
+                }}
+                className="absolute inset-0 bg-bg/90 text-sm text-text"
+              >
+                Paused. Tap to continue
+              </button>
+            ) : null}
+          </div>
+          {prize ? <PrizeLabel prize={prize} /> : null}
         </div>
 
         <div className="grid grid-cols-2 gap-2">

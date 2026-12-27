@@ -50,4 +50,10 @@ describe.each(Object.entries(LOOKS))("%s", (look, vars) => {
     check("mark", [...PAGES, "highlight-bg", "accent-bg"], 3);
     check("mark-sage", PAGES, 3);
   });
+  it("has readable gold and silver in the games", () => {
+    for (const metal of ["gold", "silver"]) {
+      for (const part of [1, 2, 3, 4]) check(`${metal}-${part}`, ["surface"], 3);
+      check(`${metal}-text`, ["surface"], 4.5);
+    }
+  });
 });
