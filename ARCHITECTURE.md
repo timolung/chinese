@@ -337,7 +337,7 @@ and several folders use helpers from `review`.
 
 ### Leaving a page by accident
 
-`ui/leaveGuard.ts` asks "Are you sure?" before the logo, menu, profile or
+`ui/leaveGuard.ts` asks "Are you sure?" before the logo, menu or
 browser back leaves a flashcard session, sentence round, lesson or story
 that is under way. A page opts in with `useLeaveGuard(message)`; buttons
 meant to leave navigate with the state `LEAVE`. Pages with nothing to lose
@@ -586,15 +586,19 @@ Key client-side pieces (in `src/data/`):
 
 Profile (`src/profile/` + `routes/Profile.tsx`): streak and total
 tiles, Perfect and Great lesson counts, game records, 30-day activity chart, the stories growth chart, a once-a-day
-`StreakBanner` (mounted in `App.tsx`), and the header `ProfileAvatar`.
+`StreakBanner` (mounted in `App.tsx`), and the header `ProfileAvatar`,
+which opens the login popup. The page itself is in the menu.
 Tapping or dragging across either chart picks a day and shows its
 amounts: `src/ui/DayChart.tsx`, which the story summary's growth chart
 uses too.
 
 Login UI (`src/login/`): `LoginGate` (mounted in `App.tsx`) shows the
-non-dismissible `LoginModal` until logged in. Named profiles → URLs
+`LoginModal` until logged in, and it can't be closed. The header avatar opens
+the same popup over the current page, where it can. Named profiles → URLs
 live in `src/login/profiles.ts`. `/profile` shows the active profile
-and logs out (flush → reset progress cache → clear auth). Settings is
+and logs out with `leaveAccount.ts` (flush → reset progress cache → clear
+auth). Switching in the popup does that too, then reloads the page, as a
+session may be under way with the other account's words. Settings is
 a popup (`src/settings/SettingsModal.tsx`), not a route, so opening it
 never unmounts a session. From the menu it lists everything. Flashcards,
 sentence practice, lessons and the story reader also have a
@@ -681,8 +685,8 @@ failure stops it: the site stays as it was.
 - **Feature tests** (`npm run test:e2e`, Playwright with WebKit at iPhone size, in
   `e2e/`): only what must never break, not how things look or sound. Every page
   opens, login, a flashcard session, the sentence exercises, a whole lesson, both
-  games, a word card in a story, settings after a reload, progress made offline or
-  on two devices.
+  games, a word card in a story, settings after a reload, progress made offline,
+  on two devices or before switching profile.
 
 `e2e/phone.ts` gives each test a phone that is logged in, and a Google that is the
 real Apps Scripts over sheets in memory (`scripts/lib/fake-google.mjs`). Nothing

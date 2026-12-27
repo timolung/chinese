@@ -1,26 +1,36 @@
-// Header avatar: circle with the logged-in profile's initial → /profile.
+// Header avatar: circle with the logged-in profile's initial. Opens the login
+// popup over the current page, to switch profile.
 
-import { NavLink } from "react-router-dom";
+import { useCallback, useState } from "react";
+import { createPortal } from "react-dom";
 import { useAuth } from "../data/auth.ts";
+import { LoginModal } from "../login/LoginModal.tsx";
 import { profileLabel } from "../login/profiles.ts";
 
 export function ProfileAvatar({ onClick }: { onClick?: () => void }) {
   const auth = useAuth();
+  const [open, setOpen] = useState(false);
+  const close = useCallback(() => setOpen(false), []);
   const initial = auth ? profileLabel(auth.profile).charAt(0).toUpperCase() : "?";
   return (
-    <NavLink
-      to="/profile"
-      onClick={onClick}
-      aria-label="Profile"
-      data-sound="open"
-      className={({ isActive }) =>
-        "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-display text-sm font-medium transition-colors duration-200 " +
-        (isActive
-          ? "border-accent bg-accent-bg text-accent"
-          : "border-accent-border bg-accent-bg/60 text-accent-soft hover:border-accent hover:text-accent")
-      }
-    >
-      {initial}
-    </NavLink>
+    <>
+      <button
+        type="button"
+        onClick={() => {
+          onClick?.();
+          setOpen(true);
+        }}
+        aria-label="Switch profile"
+        aria-haspopup="dialog"
+        data-sound="open"
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-accent-border bg-accent-bg/60 font-display text-sm font-medium text-accent-soft transition-colors duration-200 hover:border-accent hover:text-accent"
+      >
+        {initial}
+      </button>
+      {/* Outside the header, whose blur would keep the popup inside it. */}
+      {open
+        ? createPortal(<LoginModal previous={auth} onClose={close} />, document.body)
+        : null}
+    </>
   );
 }

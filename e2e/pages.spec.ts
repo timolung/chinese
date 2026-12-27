@@ -50,3 +50,18 @@ test("logs in, and says so when the password is wrong", async ({ phone, cloud })
   await expect(page.getByPlaceholder("Password")).toHaveCount(0);
   await expect(page.locator("main")).toContainText("41"); // words learned, from the sheet
 });
+
+test("the profile button opens the login popup over the page, the menu goes to Profile", async ({ phone }) => {
+  const page = await phone("/library");
+  const popup = page.getByRole("dialog", { name: "Log in" });
+  await page.getByRole("button", { name: "Switch profile" }).click();
+  await expect(popup).toContainText("Logged in as Demo");
+  await expect(page).toHaveURL(/#\/library$/);
+  await popup.getByRole("button", { name: "Cancel" }).click();
+  await expect(popup).toHaveCount(0);
+  await expect(page).toHaveURL(/#\/library$/);
+  await page.getByLabel("Open menu").click();
+  await page.getByRole("link", { name: "Profile" }).filter({ visible: true }).click();
+  await expect(page).toHaveURL(/#\/profile$/);
+  await expect(popup).toHaveCount(0);
+});

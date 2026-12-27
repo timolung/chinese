@@ -31,8 +31,9 @@ const navItems: NavItem[] = [
   { to: "/stories", label: "Stories" },
   { to: "/feed", label: "Feed", children: [{ to: "/video", label: "Saved" }] },
 ];
-// The hamburger menu. The desktop bar has the avatar for Profile.
-const menuItems: NavItem[] = [{ to: "/profile", label: "Profile" }, ...navItems];
+const profileItem: NavItem = { to: "/profile", label: "Profile" };
+const barItems = [...navItems, profileItem]; // desktop
+const menuItems = [profileItem, ...navItems]; // the hamburger menu
 
 // The games' addresses are inside Learn's, but they have their own entry. The
 // dictionary is a tab in Learn with its own address.
@@ -143,7 +144,7 @@ export function Layout() {
         {/* Desktop nav */}
         <div className="hidden items-center gap-3 md:flex">
           <nav className="flex gap-4 text-sm text-text-muted">
-            {navItems.map((item) => {
+            {barItems.map((item) => {
               if (item.children) {
                 return (
                   <HoldMenuItem

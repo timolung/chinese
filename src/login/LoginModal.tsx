@@ -1,11 +1,14 @@
-// Non-dismissible login popup: pick a profile (or paste a custom
-// backend URL), enter the password, verify against the backend, save.
+// Login popup: pick a profile (or paste a custom backend URL), enter the
+// password, verify against the backend, save. Can only be closed when opened
+// while logged in, to switch profile (`onClose`).
 
-import { useState, type FormEvent } from "react";
-import { setAuth, type Auth, type ProfileId } from "../data/auth.ts";
+import { useEffect, useState, type FormEvent } from "react";
+import { isLoggedIn, setAuth, type Auth, type ProfileId } from "../data/auth.ts";
 import { checkAuth } from "../data/sync.ts";
 import { resetProgressCache } from "../data/useProgress.ts";
-import { PROFILES } from "./profiles.ts";
+import { dropLeaveGuard } from "../ui/leaveGuard.ts";
+import { leaveAccount } from "./leaveAccount.ts";
+import { PROFILES, profileLabel } from "./profiles.ts";
 import { EyeIcon } from "./EyeIcon.tsx";
 
 function isValidUrl(input: string): boolean {
@@ -21,7 +24,9 @@ const CHIP = "flex-1 rounded-md border px-3 py-2 text-sm transition-colors ";
 const CHIP_ON = "border-accent-border bg-accent-bg text-accent-fg";
 const CHIP_OFF = "border-border bg-bg text-text-muted hover:text-text";
 
-export function LoginModal({ previous }: { previous: Auth | null }) {
+type Props = { previous: Auth | null; onClose?: () => void };
+
+export function LoginModal({ previous, onClose }: Props) {
   const [profile, setProfile] = useState<ProfileId>(
     previous?.profile ?? "timo",
   );
@@ -31,7 +36,9 @@ export function LoginModal({ previous }: { previous: Auth | null }) {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(
-    previous ? "Your saved password was rejected. Log in again." : null,
+    previous && !isLoggedIn(previous)
+      ? "Your saved password was rejected. Log in again."
+      : null,
   );
   const [shaking, setShaking] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -42,19 +49,36 @@ export function LoginModal({ previous }: { previous: Auth | null }) {
   const urlOk = isValidUrl(url);
   const canSubmit = !busy && urlOk && password.length > 0;
 
+  // Not while checking: it would still switch afterwards.
+  const close = busy ? undefined : onClose;
+  useEffect(() => {
+    if (!close) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [close]);
+
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (!canSubmit) return;
     setBusy(true);
     setError(null);
     const result = await checkAuth(url, password);
-    setBusy(false);
     if (result === "ok") {
+      const isOther = previous?.url !== url;
+      const switching = isOther && isLoggedIn(previous);
+      if (switching) await leaveAccount();
       // Someone else after a rejected password: what is cached here isn't theirs.
-      if (previous?.url !== url) resetProgressCache();
+      else if (isOther) resetProgressCache();
       setAuth({ profile, url, password });
+      if (switching) {
+        // The page behind may be in the middle of the other one's session.
+        dropLeaveGuard();
+        window.location.reload();
+      } else onClose?.();
       return;
     }
+    setBusy(false);
     setError(
       result === "unauthorized"
         ? "Password incorrect"
@@ -69,9 +93,19 @@ export function LoginModal({ previous }: { previous: Auth | null }) {
   ];
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4">
+    <div
+      onClick={close}
+      className={
+        "fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4" +
+        (onClose ? " dim" : "")
+      }
+    >
       <form
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="login-title"
         onSubmit={submit}
+        onClick={(e) => e.stopPropagation()}
         onAnimationEnd={() => setShaking(false)}
         className={
           "w-full max-w-sm space-y-4 rounded-lg border border-border bg-surface p-5 shadow-xl" +
@@ -79,8 +113,11 @@ export function LoginModal({ previous }: { previous: Auth | null }) {
         }
       >
         <div>
-          <h2 className="font-display text-xl font-medium text-text">Log in</h2>
+          <h2 id="login-title" className="font-display text-xl font-medium text-text">
+            Log in
+          </h2>
           <p className="mt-1 text-sm text-text-muted">
+            {onClose && previous ? `Logged in as ${profileLabel(previous.profile)}. ` : ""}
             Choose whose progress to sync with.
           </p>
         </div>
@@ -154,13 +191,25 @@ export function LoginModal({ previous }: { previous: Auth | null }) {
           {error ? <p className="text-sm text-[var(--warn)]">{error}</p> : null}
         </div>
 
-        <button
-          type="submit"
-          disabled={!canSubmit}
-          className="w-full rounded-md border border-accent-border bg-accent-bg py-2.5 text-sm font-medium text-accent-fg disabled:opacity-40"
-        >
-          {busy ? "Checking…" : "Log in"}
-        </button>
+        <div className="flex gap-2">
+          {onClose ? (
+            <button
+              type="button"
+              onClick={close}
+              disabled={busy}
+              className="flex-1 rounded-md border border-border py-2.5 text-sm font-medium text-text hover:text-accent disabled:opacity-40"
+            >
+              Cancel
+            </button>
+          ) : null}
+          <button
+            type="submit"
+            disabled={!canSubmit}
+            className="flex-1 rounded-md border border-accent-border bg-accent-bg py-2.5 text-sm font-medium text-accent-fg disabled:opacity-40"
+          >
+            {busy ? "Checking…" : "Log in"}
+          </button>
+        </div>
       </form>
     </div>
   );

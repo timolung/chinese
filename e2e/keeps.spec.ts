@@ -1,8 +1,9 @@
 // What must still be there afterwards: a word card over the story, settings after
-// a reload, progress made offline or on two devices.
+// a reload, progress made offline, on two devices or before switching profile.
 
 import { rateCard } from "./answers.ts";
 import { expect, learned, test, vocab } from "./phone.ts";
+import { PROFILES } from "../src/login/profiles.ts";
 
 test("a word tapped in a story opens its card, and can be starred", async ({ cloud, phone }) => {
   const page = await phone("/stories/chengyugushi-hsk1-ch01");
@@ -59,4 +60,36 @@ test("two devices both keep what the other did", async ({ cloud, phone }) => {
   await first.reload();
   await first.goto("./#/words/starred");
   await expect(first.getByText("2 total")).toBeVisible();
+});
+
+test("switching profile in the middle of a session mixes nothing up", async ({ cloud, phone }) => {
+  const words = vocab.slice(0, 2);
+  cloud.add(...learned(words, { due: "2026-01-01T00:00:00.000Z" }));
+  const page = await phone();
+  const shay = PROFILES.find((p) => p.id === "shay")!;
+  const sentToShay: { action: string; data?: unknown }[] = [];
+  await page.context().route(`${shay.url}**`, (route) => {
+    sentToShay.push(route.request().postDataJSON());
+    return route.fulfill({
+      json: { ok: true, data: {} },
+      headers: { "access-control-allow-origin": "*" },
+    });
+  });
+  const asked: string[] = [];
+  page.on("dialog", (d) => (asked.push(d.type()), d.accept()));
+
+  await page.getByText("Due today").click();
+  await rateCard(page, "Good");
+  await page.getByRole("button", { name: "Switch profile" }).click();
+  await page.getByRole("button", { name: "Shay" }).click();
+  await page.getByPlaceholder("Password").fill("test");
+  await page.keyboard.press("Enter");
+
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Switch profile" })).toHaveText("S");
+  await expect.poll(() => sentToShay.filter((r) => r.action === "read").length).toBeGreaterThan(0);
+  await page.waitForTimeout(2500); // longer than a save waits
+  expect(words.map(({ id }) => cloud.row(id)!.review_count).sort()).toEqual([6, 7]);
+  expect(sentToShay.filter((r) => r.action === "progress")).toEqual([]);
+  expect(asked).toEqual([]);
 });

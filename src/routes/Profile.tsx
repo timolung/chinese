@@ -4,8 +4,8 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { logout, useAuth } from "../data/auth.ts";
-import { flushProgressNow, resetProgressCache } from "../data/useProgress.ts";
+import { useAuth } from "../data/auth.ts";
+import { leaveAccount } from "../login/leaveAccount.ts";
 import { loginName, profileLabel } from "../login/profiles.ts";
 import { useProgress } from "../data/useProgress.ts";
 import { presetReadStories } from "../stories/storyFilters.ts";
@@ -27,11 +27,7 @@ export function Profile() {
 
   async function handleLogout() {
     setBusy(true);
-    // Land outstanding writes at the current backend before switching.
-    // Best effort: failing doesn't throw.
-    await flushProgressNow();
-    resetProgressCache();
-    logout();
+    await leaveAccount();
     setBusy(false);
   }
 
