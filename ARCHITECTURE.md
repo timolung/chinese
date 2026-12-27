@@ -330,7 +330,7 @@ flowchart TB
   D <-. sync.ts .-> AS[Apps Script Web App]
 ```
 
-Rule from `CLAUDE.md`: sibling features don't import each other; they
+Rule from `AGENTS.md`: sibling features don't import each other; they
 share through `src/data/*`, `src/ui/*` and the other shared folders.
 Existing exceptions: `lesson` uses `review` (scheduling) and `stories`,
 and several folders use helpers from `review`.
@@ -675,7 +675,7 @@ uses. Tests run the real scripts over `scripts/lib/fake-google.mjs`.
   dispatches `deploy.yml` via `gh workflow run` (the bot's
   `GITHUB_TOKEN` push wouldn't otherwise trigger it).
 
-Features are built on a branch and merged to `main` (see `CLAUDE.md`).
+Features are built on a branch and merged to `main` (see `AGENTS.md`).
 Pages serves one site, so only `main` publishes.
 
 ## Tests
