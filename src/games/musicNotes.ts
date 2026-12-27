@@ -31,6 +31,12 @@ const TUNE = [
 
 export const stepSeconds = (pace: number) => 60 / (100 + 70 * pace) / 4;
 
+// The pace the music plays at, `seconds` later: it glides to where the game is, as
+// that can jump, both up and down.
+const PER_SECOND = 0.06;
+export const glide = (pace: number, to: number, seconds: number) =>
+  pace + Math.max(-PER_SECOND * seconds, Math.min(PER_SECOND * seconds, to - pace));
+
 // How far something that joins in at this pace has faded in.
 const joined = (pace: number, from: number) => Math.min(1, Math.max(0, (pace - from) / 0.14));
 

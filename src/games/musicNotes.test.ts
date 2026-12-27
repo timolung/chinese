@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { rightNotes } from "../feedback/notes.ts";
-import { MUSIC_STEPS, stepNotes, stepSeconds, type MusicNote } from "./musicNotes.ts";
+import { glide, MUSIC_STEPS, stepNotes, stepSeconds, type MusicNote } from "./musicNotes.ts";
 
 const PACES = Array.from({ length: 101 }, (_, i) => i / 100);
 const STEPS = Array.from({ length: MUSIC_STEPS }, (_, i) => i);
@@ -22,6 +22,20 @@ describe("game music", () => {
     for (const step of STEPS)
       for (let i = 1; i < PACES.length; i++)
         expect(total(stepNotes(step, PACES[i])) - total(stepNotes(step, PACES[i - 1]))).toBeLessThan(0.01);
+  });
+  it("glides to a new pace, up or down, and stays there", () => {
+    const after = (from: number, to: number, seconds: number) => {
+      let pace = from;
+      for (let s = 0; s < seconds * 10; s++) {
+        const next = glide(pace, to, 0.1);
+        expect(Math.abs(next - pace)).toBeLessThan(0.01);
+        pace = next;
+      }
+      return pace;
+    };
+    expect(after(0.9, 0.9 - 5 / 60, 1)).toBeGreaterThan(0.82); // 5 seconds earned
+    expect(after(0.9, 0.9 - 5 / 60, 2)).toBeCloseTo(0.9 - 5 / 60);
+    expect(after(0.5, 0.55, 2)).toBeCloseTo(0.55);
   });
   it("is never silent for long", () => {
     for (let s = 0; s < MUSIC_STEPS; s += 8) expect(stepNotes(s, 0).length).toBeGreaterThan(0);

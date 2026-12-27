@@ -119,18 +119,18 @@ describe("a game", () => {
       }
     }
   });
-  it("gives a life back every 50 right, never above three", () => {
+  it("gives a life back every 10 right, never above three", () => {
     const start = startGame(vocab.slice(0, 20), vocab, {}, "english", seeded(1))!;
     const right = (game: Game, n: number) => {
       for (let i = 0; i < n; i++) game = answer(game, start.drop.right, 900);
       return game;
     };
-    expect(livesLeft(right(start, 50))).toBe(3);
-    let game = answer(answer(right(start, 10), null, 1500), null, 1500);
-    expect(livesLeft(right(game, 39))).toBe(1);
-    game = right(game, 40);
+    expect(livesLeft(right(start, 10))).toBe(3);
+    let game = answer(answer(right(start, 4), null, 1500), null, 1500);
+    expect(livesLeft(right(game, 5))).toBe(1);
+    game = right(game, 6);
     expect(livesLeft(game)).toBe(2);
-    expect(livesLeft(right(game, 150))).toBe(3);
+    expect(livesLeft(right(game, 30))).toBe(3);
   });
   it("loses a life for a wrong pick or a landed word only", () => {
     const start = startGame(vocab.slice(0, 20), vocab, {}, "english", seeded(1))!;

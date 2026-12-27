@@ -3,7 +3,7 @@
 // that are due soon.
 
 import { playNote, runningAudio } from "../feedback/audio.ts";
-import { MUSIC_STEPS, stepNotes, stepSeconds, type MusicNote } from "./musicNotes.ts";
+import { glide, MUSIC_STEPS, stepNotes, stepSeconds, type MusicNote } from "./musicNotes.ts";
 
 const EVERY = 50; // ms between looks at what is due
 const AHEAD = 0.15; // seconds
@@ -12,7 +12,8 @@ const LOWER_MS = 500;
 const SAYING_MS = 2500; // at most: some browsers never say that speech ended
 
 let timer: ReturnType<typeof setInterval> | undefined;
-let paceNow = () => 0;
+let paceNow = () => 0; // of the game
+let pace = 0; // of the music
 let step = 0;
 let due = 0; // when the next step sounds, on the audio clock
 let volume: GainNode | null = null; // for all of the music
@@ -20,9 +21,9 @@ let lowered = false;
 let lowUntil = 0;
 let sayingUntil = 0;
 
-export function startMusic(pace: () => number): void {
+export function startMusic(paceOfGame: () => number): void {
   stopMusic();
-  paceNow = pace;
+  paceNow = () => Math.min(1, Math.max(0, paceOfGame()));
   step = 0;
   timer = setInterval(tick, EVERY);
 }
@@ -62,13 +63,14 @@ function tick(): void {
     volume.connect(c.destination);
     lowered = false;
     due = 0;
+    pace = paceNow();
   }
   setVolume();
   if (due < c.currentTime) due = c.currentTime + 0.03; // late: go on from here
   while (due < c.currentTime + AHEAD) {
-    const pace = Math.min(1, Math.max(0, paceNow()));
     for (const note of stepNotes(step, pace)) play(c, note, volume);
     due += stepSeconds(pace);
+    pace = glide(pace, paceNow(), stepSeconds(pace));
     step = (step + 1) % MUSIC_STEPS;
   }
 }

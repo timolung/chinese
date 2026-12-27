@@ -211,6 +211,24 @@ select.text-accent-fg {
   animation: streak-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Clock.tsx: seconds earned, rising past the clock. */
+@keyframes earned {
+  0%, 100% { opacity: 0; }
+  12%, 65% { opacity: 1; }
+}
+.earned {
+  opacity: 0;
+  animation: earned 1.4s ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes earned {
+    0% { opacity: 0; transform: translateY(8px) scale(0.6); }
+    12% { opacity: 1; transform: scale(1.35); }
+    25%, 65% { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: translateY(-8px); }
+  }
+}
+
 /* GameEnd.tsx: comes down from the top, holds, goes back up. */
 @keyframes game-end {
   0%, 100% { opacity: 0; }

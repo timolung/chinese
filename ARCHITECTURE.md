@@ -387,8 +387,11 @@ don't use it.
   are the games. They never change word progress. Answers in English are the
   first meaning in the dictionary, or a shorter one from `shortMeanings.ts`,
   used only here; a test fails when a word's answer is too long. Timed goes through every
-  word chosen; look-alikes is how many you get in a minute, with what you
-  mixed up compared at the end. `scores.ts` keeps the most right in each
+  word chosen; look-alikes is how many you get before the time is up, with what
+  you mixed up compared at the end. Right answers earn more: in timed a life back
+  every 10, in look-alikes 5 seconds every 5 and a life back every 30. A second per
+  right answer means only a perfect player that quick could go on forever; the
+  numbers are at the top of `timed/game.ts` and `lookalikes/round.ts`. `scores.ts` keeps the most right in each
   (the faster one wins a tie), saved after every answer, and the
   lowest average time per right answer, saved when a game ends with at least
   10 right. The rows are `game:timed` and `game:lookalikes-1m`, plus
@@ -398,9 +401,9 @@ don't use it.
   old scores from rounds without a time limit; nothing reads it.)
   **Music** plays while a game runs: `useGameMusic(playing, pace)` is all a game
   needs, with `pace` from 0 (calm) to 1. In timed that is `paceOf`, which also
-  sets how fast words fall; in look-alikes, how much of the minute is gone.
-  `musicNotes.ts` says what to play at each step, `music.ts` keeps the beat and
-  gets quieter for a miss or a word read aloud. It has its own setting on the
+  sets how fast words fall; in look-alikes, how far the clock is down or how many
+  are right. `musicNotes.ts` says what to play at each step, `music.ts` keeps the
+  beat, glides to a new pace and gets quieter for a miss or a word read aloud. It has its own setting on the
   Games page.
   `GameEnd` plays a sound when a game ends and shows "Game over" (out of lives)
   or "Completed" (time is up, or everything right) in the empty part of the

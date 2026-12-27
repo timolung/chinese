@@ -1,5 +1,5 @@
-// Look-alike drill: how many similar characters can you tell apart in a
-// minute? The round lives only on this page, and results never touch
+// Look-alike drill: how many similar characters can you tell apart before the
+// time is up? The round lives only on this page, and results never touch
 // flashcard scheduling.
 
 import { useEffect, useRef, useState } from "react";
@@ -18,7 +18,7 @@ import { useGameMusic } from "../games/useGameMusic.ts";
 import { Clock } from "../lookalikes/Clock.tsx";
 import { QuestionCard } from "../lookalikes/QuestionCard.tsx";
 import { Recap } from "../lookalikes/Recap.tsx";
-import { answer, hasEnded, isOver, livesLeft, MISS_MS, msLeft, msTaken, next, rightCount, ROUND_MS, startRound, type Deck } from "../lookalikes/round.ts";
+import { answer, hasEnded, isOver, livesLeft, MISS_MS, msEarned, msLeft, msTaken, next, paceOf, rightCount, startRound, type Deck } from "../lookalikes/round.ts";
 import { useDeck } from "../lookalikes/useDeck.ts";
 import { BackLink } from "../ui/BackLink.tsx";
 
@@ -68,12 +68,10 @@ function Session({ deck }: { deck: Deck }) {
     // Once a round, when it ends.
   }, [over]);
 
-  // More intense as the minute runs out, also while a question is open.
-  useGameMusic(round !== null && !hasEnded(round), () => {
-    if (!round) return 0;
-    const open = last ? 0 : performance.now() - shownAt.current;
-    return 1 - (msLeft(round) - open) / ROUND_MS;
-  });
+  // More intense also while a question is open.
+  useGameMusic(round !== null && !hasEnded(round), () =>
+    round ? paceOf(round, last ? 0 : performance.now() - shownAt.current) : 0,
+  );
 
   if (!round) return <Navigate to="/review/games" replace />;
   const ending = (
@@ -116,6 +114,7 @@ function Session({ deck }: { deck: Deck }) {
             // A miss already counts the time its result is shown.
             left={msLeft(round) + (missed ? MISS_MS : 0)}
             running={!last || missed}
+            earned={msEarned(round)}
             onEnd={() => setRound((r) => r && (r.timeUp ? r : { ...r, timeUp: true }))}
           />
           <LivesLeft left={livesLeft(round)} />

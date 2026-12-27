@@ -28,6 +28,7 @@ export type Game = {
 };
 
 export const MIN_WORDS = 8;
+export const RIGHT_PER_LIFE = 10;
 
 // Each word falls a bit faster than the last, from 8 s down to 2 s. Top
 // speed comes at word 30, or four fifths through a smaller pool, though never
@@ -108,7 +109,7 @@ export function startGame(
 
 export const isRight = (a: Answer) => a.picked === a.right;
 
-export const livesLeft = (game: Game) => livesAfter(game.answers.map(isRight));
+export const livesLeft = (game: Game) => livesAfter(game.answers.map(isRight), RIGHT_PER_LIFE);
 export const rightCount = (game: Game) => game.answers.filter(isRight).length;
 export const goalOf = (game: Game) => game.words.length;
 export const hasWon = (game: Game) => rightCount(game) === goalOf(game);

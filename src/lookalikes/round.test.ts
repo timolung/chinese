@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Progress, Vocab } from "../data/types.ts";
 import { toMeaning } from "../games/meaning.ts";
-import { answer, askable, hasEnded, isOver, livesLeft, MISS_MS, mixUpsIn, msLeft, msTaken, next, rightCount, ROUND_MS, startRound, type Deck, type Lookalikes, type Rng, type Round } from "./round.ts";
+import { answer, askable, BONUS_MS, hasEnded, isOver, livesLeft, MISS_MS, mixUpsIn, msEarned, msLeft, msTaken, next, paceOf, rightCount, ROUND_MS, startRound, type Deck, type Lookalikes, type Rng, type Round } from "./round.ts";
 
 const word = (simplified: string, pinyin = simplified) =>
   ({ id: simplified, simplified, pinyin }) as Vocab;
@@ -91,11 +91,11 @@ describe("startRound", () => {
   it("needs four characters to ask about", () => {
     expect(startRound(deckOf(vocab, learn("请", "买", "很"), lookalikes))).toBeNull();
   });
-  it("asks about every character there is, more than a minute's worth", () => {
-    for (const [size, goal] of [[7, 7], [120, 120], [500, 200]]) {
+  it("asks about every character there is", () => {
+    for (const size of [7, 120, 500]) {
       const round = startRound(bigDeck(size), seeded(size))!;
-      expect(round.goal).toBe(goal);
-      expect(new Set(round.questions.map((q) => q.answer)).size).toBe(goal);
+      expect(round.goal).toBe(size);
+      expect(new Set(round.questions.map((q) => q.answer)).size).toBe(size);
     }
   });
   it("asks earlier about words that get missed", () => {
@@ -153,33 +153,57 @@ describe("a round", () => {
     expect(mixUpsIn({ ...start, answers, index: 2 })).toHaveLength(1);
   });
 
-  // Answers until the round is over, missing the ones listed.
+  // Answers until the round is over, missing the ones listed. Stops when the
+  // clock does.
   const play = (size: number, missAt: number[], ms = 900) => {
     const big = bigDeck(size);
     let r = startRound(big, seeded(size))!;
     for (;;) {
+      if (ms > msLeft(r)) return { ...r, timeUp: true };
       const { answer: right } = r.questions[r.index];
       r = answer(r, missAt.includes(r.answers.length) ? "龘" : right, ms, big, seeded(1));
       if (isOver(r)) return r;
       r = next(r);
     }
   };
-  it("lasts a minute", () => {
+  it("lasts a minute, and 5 seconds more for every 5 right", () => {
     const r = play(120, [], 2500);
-    expect([rightCount(r), msLeft(r)]).toEqual([24, 0]);
+    expect([rightCount(r), msEarned(r), msLeft(r)]).toEqual([38, 35_000, 0]);
+    expect(msEarned(play(120, [0, 5, 6]))).toBe(0); // 4 right
   });
-  it("counts the whole minute once time is up, also without a last answer", () => {
+  it("only goes on forever at a second an answer, without a miss", () => {
+    expect(msLeft(play(500, [], 1000))).toBe(ROUND_MS); // all 500 right
+    expect(rightCount(play(500, [], 1200))).toBeLessThan(300);
+    expect(livesLeft(play(500, Array.from({ length: 50 }, (_, i) => i * 10), 1000))).toBe(0);
+  });
+  it("goes on when the time earned comes just as it runs out", () => {
+    const big = bigDeck(40);
+    let r = startRound(big, seeded(1))!;
+    for (const ms of [1000, 1000, 1000, 1000, ROUND_MS])
+      r = next(answer(r, r.questions[r.index].answer, ms, big));
+    expect([rightCount(r), msLeft(r), isOver(r)]).toEqual([5, BONUS_MS, false]);
+  });
+  it("gets more intense as the clock runs down and with every right answer", () => {
+    expect(paceOf(start, 0)).toBe(0);
+    expect(paceOf(start, ROUND_MS / 2)).toBe(0.5);
+    expect(paceOf(start, ROUND_MS * 2)).toBe(1);
+    const quick = play(40, [], 500); // more time left than at the start
+    expect(msLeft(quick)).toBeGreaterThan(ROUND_MS);
+    expect(paceOf(quick, 0)).toBeCloseTo(40 / 60);
+    expect(paceOf(play(120, [], 700), 0)).toBe(1);
+  });
+  it("counts all the time there was once it is up, also without a last answer", () => {
     const r = answer(start, "情", 900, deck);
     expect(msTaken(r)).toBe(900);
     expect(msTaken({ ...next(r), timeUp: true })).toBe(ROUND_MS);
-    expect(msTaken(play(120, [0], 2000))).toBe(ROUND_MS);
+    const late = play(120, [0], 2000);
+    expect(msTaken(late)).toBe(ROUND_MS + msEarned(late));
     expect(msTaken(play(120, [0, 1, 2], 1000))).toBe(3 * (1000 + MISS_MS));
   });
   it("takes longer for a miss", () => {
     expect(msLeft(answer(start, "情", 900, deck))).toBe(ROUND_MS - 900);
     expect(msLeft(answer(start, "请", 900, deck))).toBe(ROUND_MS - 900 - MISS_MS);
-    expect(rightCount(play(120, [], 2000))).toBe(30);
-    expect(rightCount(play(120, [2, 5], 2000))).toBe(26);
+    expect(rightCount(play(120, [2, 5], 2000))).toBeLessThan(rightCount(play(120, [], 2000)) - 4);
   });
   it("counts an answer just as time runs out, but no time beyond", () => {
     const r = answer(start, "情", ROUND_MS + 80, deck);
@@ -201,7 +225,7 @@ describe("a round", () => {
   it("ends on the third miss", () => {
     const r = play(120, [3, 9, 16]);
     expect([rightCount(r), livesLeft(r), r.answers.length]).toEqual([14, 0, 17]);
-    expect(msLeft(r)).toBe(ROUND_MS - 17 * 900 - 3 * MISS_MS);
+    expect(msLeft(r)).toBe(ROUND_MS + 2 * BONUS_MS - 17 * 900 - 3 * MISS_MS);
   });
   it("ends when every character is right, so a few easy ones can't be farmed", () => {
     const r = play(10, [0, 4]);
@@ -212,8 +236,8 @@ describe("a round", () => {
     expect(questions[9]).toMatchObject({ retry: true, answer: answers[3].question.answer });
     expect(questions.filter((q) => q.retry)).toHaveLength(1);
   });
-  it("gives a life back at 50 right", () => {
-    expect(livesLeft(play(50, [4]))).toBe(3);
-    expect(livesLeft(play(25, [4]))).toBe(2);
+  it("gives a life back at 30 right", () => {
+    expect(livesLeft(play(30, [4]))).toBe(3);
+    expect(livesLeft(play(29, [4]))).toBe(2);
   });
 });

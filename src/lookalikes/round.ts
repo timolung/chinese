@@ -1,8 +1,8 @@
-// A round of look-alike questions: how many in a minute? A studied word with
-// one character missing, and similar characters to choose from. Or, answering
-// in English, the character alone with the meanings of similar ones. Three
-// lives; a missed character comes back until it is right. Pure; never touches
-// word progress.
+// A round of look-alike questions: how many before the time is up? A studied
+// word with one character missing, and similar characters to choose from. Or,
+// answering in English, the character alone with the meanings of similar ones.
+// One minute and three lives, and right answers earn more of both; a missed
+// character comes back until it is right. Pure; never touches word progress.
 
 import type { Progress, Vocab } from "../data/types.ts";
 import { charactersOf } from "../data/knownCharacters.ts";
@@ -37,11 +37,16 @@ export type Deck = {
   meaning?: (char: string) => Meaning | null;
 };
 
-export const ROUND_MS = 60_000;
+export const ROUND_MS = 60_000; // to start with
+// A second for each right answer, so only a perfect player who needs no longer
+// than that could go on forever.
+export const RIGHT_PER_BONUS = 5;
+export const BONUS_MS = 5000;
+export const RIGHT_PER_LIFE = 30;
+const RIGHT_AT_FULL_PACE = 60;
 // How long a miss shows what each choice was, while the clock runs on.
 export const MISS_MS = 2500;
 export const MIN_QUESTIONS = 4;
-const MAX_QUESTIONS = 200; // more than anyone answers in a minute
 const BEFORE_RETRY = 5; // other questions, if there are any left
 const MAX_WRONG = 3;
 
@@ -124,7 +129,7 @@ export function startRound(deck: Deck, rng: Rng = Math.random): Round | null {
   }));
   if (left.length < MIN_QUESTIONS) return null;
   const questions: Question[] = [];
-  while (questions.length < MAX_QUESTIONS && left.length > 0) {
+  while (left.length > 0) {
     const next = pickWeighted(left, rng);
     left = left.filter((c) => c !== next);
     const { word, wrong } = pickWeighted(next.words, rng);
@@ -185,11 +190,14 @@ export function next(round: Round): Round {
 
 export const isRight = (a: Answer) => a.picked === a.question.answer;
 export const rightCount = (round: Round) => round.answers.filter(isRight).length;
-export const livesLeft = (round: Round) => livesAfter(round.answers.map(isRight));
-export const msLeft = (round: Round) => ROUND_MS - totalMs(round.answers);
-// Up to the full minute, with any time spent on a question left unanswered.
+export const livesLeft = (round: Round) => livesAfter(round.answers.map(isRight), RIGHT_PER_LIFE);
+export const msEarned = (round: Round) =>
+  Math.floor(rightCount(round) / RIGHT_PER_BONUS) * BONUS_MS;
+const msGiven = (round: Round) => ROUND_MS + msEarned(round);
+export const msLeft = (round: Round) => msGiven(round) - totalMs(round.answers);
+// Up to all there was, with any time spent on a question left unanswered.
 export const msTaken = (round: Round) =>
-  round.timeUp ? ROUND_MS : Math.min(ROUND_MS, totalMs(round.answers));
+  round.timeUp ? msGiven(round) : Math.min(msGiven(round), totalMs(round.answers));
 export const isOver = (round: Round) =>
   round.timeUp ||
   msLeft(round) <= 0 ||
@@ -203,6 +211,13 @@ export function hasEnded(round: Round): boolean {
   const showsMiss = last !== undefined && !isRight(last);
   return isOver(round) && !(showsMiss && livesLeft(round) > 0 && !round.timeUp);
 }
+
+// How intense it is, from 0 to 1: how far down the clock is, or how many are
+// right, whichever is further. Time earned gives some relief, but every right
+// answer builds it up, also for a quick player whose clock hardly moves.
+// `open`: how long the question on screen has been up.
+export const paceOf = (round: Round, open: number) =>
+  Math.min(1, Math.max(1 - (msLeft(round) - open) / ROUND_MS, rightCount(round) / RIGHT_AT_FULL_PACE));
 
 export type MixUp = { question: Question; picked: string };
 
