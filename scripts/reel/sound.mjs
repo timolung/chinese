@@ -176,7 +176,7 @@ export function makeSound(path, clips) {
   const level = (f) => {
     if (f >= top && f < dropped) return 0;
     if (f >= AT.wall && f < top) return 0.7 - (0.4 * (f - AT.wall)) / COUNT.done;
-    const rests = (f >= AT.read + CONGRATS - 15 && f < AT.read + CONGRATS) || (f >= AT.timed + 90 && f < AT.timed + 98);
+    const rests = (f >= AT.read + CONGRATS - 15 && f < AT.read + CONGRATS) || (f >= AT.timed + 60 && f < AT.timed + 68);
     return rests ? 0 : 1;
   };
   // Eight beats are a phrase. The one after the drop waits for it.
