@@ -309,7 +309,7 @@ work to a feature folder.
 |---|---|---|
 | `/` | redirects to `/review` | |
 | `/review`, `/review/session` | Learn tab, flashcards | `review` |
-| `/review/lessons`, `…/session`, `…/summary/:lessonId` | lessons | `lesson` |
+| `/review/lessons` (the towns), `…/more`, `…/session`, `…/summary/:lessonId` | lessons | `town`, `lesson` |
 | `/review/sentences`, `…/session` | sentence practice | `sentence-practice` |
 | `/review/games`, `…/timed`, `…/lookalikes` | games | `games`, `timed`, `lookalikes` |
 | `/library`, `/library/grammar` | Dictionary, the last tab in Learn | `library`, `sentences` |

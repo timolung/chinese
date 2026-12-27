@@ -1,19 +1,20 @@
-// Lessons as towns: every lesson is a building with its words on a sign. Opens at the
-// lesson to do now, with finished ones above and those to come below.
+// The Lessons tab: towns where every lesson is a building with its words on a sign. Opens
+// at the lesson to do now, with finished ones above and those to come below.
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useNavigationType } from "react-router-dom";
 import { useProgress } from "../data/useProgress.ts";
 import { useVocab, vocabById } from "../data/useVocab.ts";
 import { exercisesDone, partNumber, PARTS } from "../lesson/engine.ts";
+import { lessonIdFor } from "../lesson/lessonRows.ts";
 import { useLessons } from "../lesson/lessons.ts";
 import { inProgress, useLessonRuns } from "../lesson/runStore.ts";
 import { LESSON_PATH, useStartLesson } from "../lesson/useStartLesson.ts";
 import { missLabel } from "../lesson/WordResults.tsx";
+import { DueFirst } from "../review/DueFirst.tsx";
 import { AwardPanda } from "../panda/AwardPanda.tsx";
 import { kindAt, PER_TOWN } from "../town/route.ts";
 import { depthOf, Town, type Building } from "../town/Town.tsx";
-import { BackLink } from "../ui/BackLink.tsx";
 import { townLessons, type TownLesson } from "./townLessons.ts";
 
 const HEAD = { knew: "Knew before", done: "", going: "In progress", next: "Next lesson", todo: "To come" };
@@ -24,6 +25,7 @@ const BOX = {
   next: "border-2 border-accent bg-accent-bg",
   todo: "border border-dashed border-border-hover text-text-muted",
 };
+const LANTERNS = { none: 0, great: 1, perfect: 3 };
 const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 const textOf = (ids: string[]) => ids.map((id) => vocabById().get(id)?.simplified ?? "?");
 
@@ -59,13 +61,12 @@ export function LessonTown() {
     [vocab, progress, lessons, runs],
   );
   const towns = useMemo(() => {
-    const buildings = all.map((b, i): Building => ({ stage: b.stage, sign: <Sign b={b} />, label: `${kindAt(i).en}: ${textOf(b.words).join(" ")}` }));
+    const buildings = all.map((b, i): Building => ({ stage: b.stage, lanterns: LANTERNS[b.lesson?.results?.award ?? "none"], sign: <Sign b={b} />, label: `${kindAt(i).en}: ${textOf(b.words).join(" ")}` }));
     return Array.from({ length: Math.ceil(all.length / PER_TOWN) }, (_, n) => buildings.slice(n * PER_TOWN, (n + 1) * PER_TOWN));
   }, [all]);
   const found = all.findIndex((b) => b.state === "going" || b.state === "next");
   const now = found < 0 ? all.length - 1 : found;
 
-  const [picked, setPicked] = useState<number | null>(null);
   const road = useRef<HTMLDivElement>(null);
   const spot = useRef<HTMLDivElement>(null);
   const [away, setAway] = useState(false);
@@ -73,7 +74,17 @@ export function LessonTown() {
     const town = road.current?.children[Math.floor(place / PER_TOWN)]?.getBoundingClientRect();
     if (town) window.scrollBy({ top: town.top + depthOf(place) * town.height - innerHeight * 0.45, behavior: smooth ? "smooth" : "instant" });
   };
-  useEffect(() => show(cameBack && lastOpened !== null ? lastOpened : now), []);
+  // Opens at a building, and stays with it while progress loads, until the road is touched.
+  const touched = useRef(false);
+  useEffect(() => {
+    const touch = () => void (touched.current = true);
+    const on = ["pointerdown", "wheel", "keydown"];
+    on.forEach((type) => window.addEventListener(type, touch, { passive: true }));
+    return () => on.forEach((type) => window.removeEventListener(type, touch));
+  }, []);
+  useEffect(() => {
+    if (!touched.current) show(cameBack && lastOpened !== null ? lastOpened : now);
+  }, [now]);
   useEffect(() => {
     const seen = new IntersectionObserver(([e]) => setAway(!e.isIntersecting));
     seen.observe(spot.current!);
@@ -81,31 +92,27 @@ export function LessonTown() {
   }, []);
 
   const tap = (place: number) => {
-    const b = all[place];
     lastOpened = place;
-    if (b.state === "done") navigate(`/review/lessons/summary/${encodeURIComponent(b.id!)}`);
-    else setPicked(place === now ? null : place);
+    navigate(`/review/lessons/summary/${encodeURIComponent(all[place].id ?? lessonIdFor(all[place].words))}`);
   };
-  const place = picked ?? now;
-  const b = all[place] as TownLesson | undefined;
+  const b = all[now] as TownLesson | undefined;
   const run = b?.id ? runs[b.id]?.run : undefined;
-  const title = !b ? "" : b.state === "going" && run
-    ? exercisesDone(run) ? "Read the story" : `Continue part ${partNumber(run)} of ${PARTS}`
-    : b.state === "knew" ? "Do this lesson" : b.state === "todo" ? "Still to come" : "Start lesson";
+  const ready = b?.state === "going" || b?.state === "next";
+  const title = !ready ? "Every word has been seen"
+    : !run ? "Start lesson"
+    : exercisesDone(run) ? "Read the story" : `Continue part ${partNumber(run)} of ${PARTS}`;
   const act = () => {
-    if (!b) return;
     lastOpened = null; // back from a lesson: to where it goes on
-    if (b.state === "going") {
+    if (b?.state === "going") {
       open(b.id!);
       navigate(LESSON_PATH);
-    } else start(b.words);
+    } else if (b) start(b.words);
   };
   const townNow = Math.floor(now / PER_TOWN);
 
   return (
     <div className="mx-auto max-w-md">
-      <BackLink to="/review/lessons" label="Lessons" />
-      <div className="relative -mx-4 mt-3 sm:mx-0">
+      <div className="relative -mx-4 sm:mx-0">
         <div ref={road}>
           {towns.map((buildings, n) => <Town key={n} n={n} buildings={buildings} onOpen={tap} />)}
         </div>
@@ -113,16 +120,23 @@ export function LessonTown() {
       </div>
       <div className="sticky bottom-0 z-10 -mx-4 border-t border-border bg-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:mx-0">
         {away ? (
-          <button type="button" onClick={() => { setPicked(null); show(now, true); }}
+          <button type="button" onClick={() => show(now, true)}
             className="absolute -top-14 right-4 min-h-11 rounded-full border border-border bg-surface px-4 text-sm text-text shadow-md">
             Now
           </button>
         ) : null}
-        <button type="button" onClick={act} disabled={!b || b.state === "todo"} data-tap="drop"
-          className="block w-full rounded-lg border border-accent-border bg-accent-bg px-4 py-2.5 text-left text-accent-fg disabled:opacity-60">
-          <span className="block font-display text-lg font-medium">{title}</span>
-          <span className="zh block text-sm text-accent-soft">{b ? textOf(b.words).join("  ") : ""}</span>
-        </button>
+        <DueFirst home="/review/lessons" />
+        <div className="flex gap-2">
+          <button type="button" onClick={act} disabled={!ready} data-tap="drop"
+            className="block min-w-0 flex-1 rounded-lg border border-accent-border bg-accent-bg px-4 py-2 text-left text-accent-fg disabled:opacity-60">
+            <span className="block font-display text-lg font-medium">{title}</span>
+            <span className="zh block truncate text-sm text-accent-soft">{ready ? textOf(b.words).join("  ") : ""}</span>
+          </button>
+          <button type="button" onClick={() => navigate("/review/lessons/more")}
+            className="rounded-lg border border-border bg-surface px-4 text-sm text-text">
+            More
+          </button>
+        </div>
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 // The flip-and-rate review loop.
 
 import { useEffect, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useVocab } from "../data/useVocab.ts";
 import { recordActivity } from "../data/activity.ts";
 import {
@@ -29,7 +29,11 @@ import { SettingsButton } from "../settings/SettingsButton.tsx";
 import { useLeaveGuard } from "../ui/leaveGuard.ts";
 import { autoSpeak } from "../speech/autoSpeak.ts";
 
+// Where Home and Exit lead: Learn, or the page that started the session and said so.
+const useHome = (): string => useLocation().state?.home ?? "/review";
+
 export function ReviewSession() {
+  const home = useHome();
   const navigate = useNavigate();
   const vocab = useVocab();
   const vocabById = useMemo(
@@ -42,8 +46,8 @@ export function ReviewSession() {
   const { queue, index, flipped } = session;
 
   useEffect(() => {
-    if (queue.length === 0) navigate("/review", { replace: true });
-  }, [queue.length, navigate]);
+    if (queue.length === 0) navigate(home, { replace: true });
+  }, [queue.length, navigate, home]);
 
   // In an effect, not while rendering: a failed save re-renders this page,
   // which would try again at once, forever.
@@ -82,7 +86,7 @@ export function ReviewSession() {
 
   function exit() {
     void flushProgressNow();
-    navigate("/review");
+    navigate(home);
   }
 
   return (
@@ -145,6 +149,7 @@ export function ReviewSession() {
 }
 
 function SessionSummary() {
+  const home = useHome();
   const navigate = useNavigate();
   const { reviewed, correct, mode, startedAt, finishedAt, log } =
     useSession();
@@ -166,7 +171,7 @@ function SessionSummary() {
     const newMode = { kind: "new", limit: NEW_BATCH } as const;
     if (nextFive.length === 0) {
       reset();
-      navigate("/review");
+      navigate(home);
       return;
     }
     createLesson(nextFive);
@@ -187,11 +192,11 @@ function SessionSummary() {
         <button
           onClick={() => {
             reset();
-            navigate("/review");
+            navigate(home);
           }}
           className="rounded-md border border-border bg-surface px-4 py-2 text-sm text-text transition-colors duration-200 hover:border-accent-border hover:text-accent"
         >
-          Home
+          {home === "/review" ? "Home" : "Back to lessons"}
         </button>
         <button
           onClick={learnMore}

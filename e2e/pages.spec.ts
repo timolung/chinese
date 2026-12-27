@@ -9,7 +9,8 @@ const [word] = vocab;
 const PAGES: [path: string, shows: string][] = [
   ["/review", "Due today"],
   ["/review/sentences", "Sentence practice"],
-  ["/review/lessons", "New lesson"],
+  ["/review/lessons", "Next lesson"],
+  ["/review/lessons/more", "New lesson"],
   ["/review/games", "Look-alikes"],
   ["/library", `${vocab.length.toLocaleString("en")} shown`],
   ["/library/grammar", "Pick a pattern"],

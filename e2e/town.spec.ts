@@ -11,7 +11,6 @@ test("the towns open at the next lesson, and lead to summaries and back", async 
     cloud.add({ id: `lesson:${ids}`, status: "new", due: `2026-12-2${i}T10:00:00.000Z`, last_reviewed: `2026-12-2${i}T11:00:00.000Z`, review_count: 28, reps: lead === 1 ? 102010 : 100000, correct_count: lead * 100000, updated_at: "2026-12-25T10:00:00.000Z" });
   }
   const page = await phone("/review/lessons");
-  await page.getByText("Your towns").click();
   await page.getByText("Next lesson").waitFor();
   await expect(page.getByText("Next lesson")).toBeInViewport();
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -26,6 +25,26 @@ test("the towns open at the next lesson, and lead to summaries and back", async 
   await page.getByText("Tap the card to reveal.").waitFor();
   await rateCard(page, "Good");
   await page.getByText(/Exit/).click();
-  await page.getByText("Your towns").click();
   await expect(page.getByText(/In progress/)).toBeInViewport();
+});
+
+test("a building of known words shows what they mean", async ({ cloud, phone }) => {
+  const [word] = learnOrder(vocab);
+  cloud.add(...learned(learnOrder(vocab).slice(0, 10)));
+  const page = await phone("/review/lessons");
+  await page.getByRole("button", { name: `Gate: ${word.simplified}` }).click();
+  await expect(page.getByText(word.english[0], { exact: true }).first()).toBeVisible();
+  await page.getByRole("button", { name: new RegExp(`^${word.simplified}`) }).click();
+  await expect(page.locator(".rise")).toContainText(word.english[0]);
+});
+
+test("due flashcards come first, and lead back to the town", async ({ cloud, phone }) => {
+  cloud.add(...learned(learnOrder(vocab).slice(0, 10)), ...learned(learnOrder(vocab).slice(10, 12), { due: "2026-01-02T00:00:00.000Z" }));
+  const page = await phone("/review/lessons");
+  await page.getByRole("button", { name: /^2 flashcards to review first/ }).click();
+  await rateCard(page, "Good");
+  await rateCard(page, "Good");
+  await page.getByRole("button", { name: "Back to lessons" }).click();
+  await expect(page.getByText("Next lesson")).toBeInViewport();
+  await expect(page.getByText("to review first")).toBeHidden();
 });

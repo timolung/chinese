@@ -1,21 +1,51 @@
-// Saved summary of a finished lesson, opened from the lessons list.
+// The page of one lesson: the summary of a finished one, or just the words of one that is
+// not, tappable either way. Works for words with no saved lesson too, by the id they
+// would have.
 
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { vocabById } from "../data/useVocab.ts";
 import { AwardBadge } from "../lesson/AwardBadge.tsx";
+import { wordIdsOf } from "../lesson/lessonRows.ts";
 import { useLessons } from "../lesson/lessons.ts";
-import { useLessonRuns } from "../lesson/runStore.ts";
-import { LESSON_PATH } from "../lesson/useNewLesson.ts";
+import { inProgress, useLessonRuns } from "../lesson/runStore.ts";
+import { LESSON_PATH, useStartLesson } from "../lesson/useStartLesson.ts";
 import { missLabel, WordResults } from "../lesson/WordResults.tsx";
 import { BackLink } from "../ui/BackLink.tsx";
+
+const TITLE = "font-display text-3xl font-medium tracking-tight sm:text-4xl";
+const MAIN = "rounded-md border border-accent-border bg-accent-bg px-4 py-2 text-sm font-medium text-accent-fg";
+
+function LessonWords({ lessonId }: { lessonId: string }) {
+  const start = useStartLesson();
+  const navigate = useNavigate();
+  const { runs, open } = useLessonRuns();
+  const begun = inProgress(runs, lessonId);
+  const words = wordIdsOf(lessonId).filter((id) => vocabById().has(id));
+  if (words.length === 0) return <Navigate to="/review/lessons" replace />;
+  return (
+    <div className="space-y-6">
+      <BackLink to="/review/lessons" label="Lessons" />
+      <h1 className={TITLE}>Words in this lesson</h1>
+      <WordResults words={words.map((id) => ({ id, misses: null, aside: false }))} vocabById={vocabById()} />
+      <button onClick={() => {
+          if (!begun) return start(words);
+          open(lessonId);
+          navigate(LESSON_PATH);
+        }}
+        className={MAIN}
+      >
+        {begun ? "Continue lesson" : "Do this lesson"}
+      </button>
+    </div>
+  );
+}
 
 export function LessonSummary() {
   const { lessonId } = useParams<{ lessonId: string }>();
   const navigate = useNavigate();
   const open = useLessonRuns((s) => s.open);
   const lesson = useLessons().find((l) => l.id === lessonId);
-  if (!lesson?.completed)
-    return <Navigate to="/review/lessons" replace />;
+  if (!lesson?.completed) return <LessonWords lessonId={lessonId ?? ""} />;
   const { results } = lesson;
   const total = results?.words.reduce((n, w) => n + w.misses, 0) ?? 0;
   return (
@@ -23,7 +53,7 @@ export function LessonSummary() {
       <BackLink to="/review/lessons" label="Lessons" />
       <div>
         <div className="flex items-center justify-between gap-3">
-          <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
+          <h1 className={TITLE}>
             Lesson summary
           </h1>
           <AwardBadge award={results?.award} />
@@ -54,7 +84,7 @@ export function LessonSummary() {
           open(lesson.id);
           navigate(LESSON_PATH);
         }}
-        className="rounded-md border border-accent-border bg-accent-bg px-4 py-2 text-sm font-medium text-accent-fg"
+        className={MAIN}
       >
         Redo lesson
       </button>

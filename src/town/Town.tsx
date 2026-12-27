@@ -25,7 +25,19 @@ function ground(style: Style): string {
   );
 }
 
-export type Building = { stage: number; sign: ReactNode; label: string };
+// Red lanterns on both sides of a building: one each for a great lesson, three for a perfect.
+function lanterns(x: number, y: number, each: number): string {
+  const lamp = (cx: number, cy: number) =>
+    `<circle cx="${cx}" cy="${cy}" r="15" fill="url(#town-glow)"/>` + L(`M${cx} ${cy - 9}V${cy + 12}`, "lantern-trim", 1.4) +
+    `<ellipse cx="${cx}" cy="${cy}" rx="6.2" ry="5.4" fill="var(--lantern)"/>` +
+    A(`M${cx - 3} ${cy - 6.4}h6v1.8h-6zM${cx - 3} ${cy + 4.6}h6v1.8h-6z`, "lantern-trim");
+  const top = y - 14 - each * 18;
+  return [x - 74, x + 74].map((px) =>
+    L(`M${px} ${y}V${top}`, "trim", 2.6) + Array.from({ length: each }, (_, i) => lamp(px, top + 12 + i * 18)).join(""),
+  ).join("");
+}
+
+export type Building = { stage: number; sign: ReactNode; label: string; lanterns: number };
 
 export const Town = memo(function Town({ n, buildings, onOpen }: {
   n: number;
@@ -56,7 +68,7 @@ export const Town = memo(function Town({ n, buildings, onOpen }: {
             <g dangerouslySetInnerHTML={{ __html: land }} />
             {buildings.map((b, i) => (
               <g key={i} onClick={() => onOpen(n * PER_TOWN + i)} className="cursor-pointer"
-                dangerouslySetInnerHTML={{ __html: build(kindAt(n * PER_TOWN + i).kind, spot(i).x, spot(i).y, b.stage) }} />
+                dangerouslySetInnerHTML={{ __html: build(kindAt(n * PER_TOWN + i).kind, spot(i).x, spot(i).y, b.stage) + (b.lanterns ? lanterns(spot(i).x, spot(i).y, b.lanterns) : "") }} />
             ))}
           </svg>
           <header className="absolute inset-x-[4%] top-[5.1%] rounded-lg border border-border bg-surface px-3.5 py-2.5 text-xs text-text-muted">

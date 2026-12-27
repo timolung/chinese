@@ -38,7 +38,7 @@ for (const type of ["Fill-in", "Word order", "Translate"])
 test("a lesson runs from the first card to the recap", async ({ cloud, phone }) => {
   test.setTimeout(60_000);
   cloud.add(...learned([...hsk(1), ...hsk(2)]));
-  const page = await phone("/review/lessons");
+  const page = await phone("/review/lessons/more");
   await page.getByText("New lesson").first().click();
   const main = page.locator("main");
   const card = page.getByText("Tap the card to reveal.");
@@ -63,14 +63,14 @@ const path = learnOrder(vocab).filter((v) => v.hsk_level > 1); // with HSK 1 lea
 test("five starred words get a lesson of their own, and the next five stay", async ({ cloud, phone }) => {
   const yours = learnOrder(hsk(5)).slice(20, 25);
   cloud.add(...learned(hsk(1)), ...yours.slice(1).map(({ id }) => ({ id, starred: true, status: "new" })));
-  const page = await phone("/review/lessons");
+  const page = await phone("/review/lessons/more");
   await expect(tile(page, "Your words")).toBeDisabled();
   await expect(tile(page, "Your words")).toContainText("Star 1 more new word");
   await expect(tile(page, "New lesson")).toContainText(simplified(path.slice(0, 5)));
 
   await page.goto(`./#/word/${yours[0].id}`);
   await page.getByRole("button", { name: "Star", exact: true }).click();
-  await page.goto("./#/review/lessons");
+  await page.goto("./#/review/lessons/more");
   await expect(tile(page, "Your words")).toContainText(simplified(yours));
   await tile(page, "Your words").click();
   // Up to the first sentence: the five, and a known word mixed in.
@@ -80,19 +80,19 @@ test("five starred words get a lesson of their own, and the next five stay", asy
   await expect.poll(() => cloud.find("lesson:")?.id).toBe(`lesson:${yours.map((v) => v.id)}`);
   for (const { id } of yours) await expect.poll(() => cloud.row(id)?.status).toBe("learning");
 
-  await page.goto("./#/review/lessons");
+  await page.goto("./#/review/lessons/more");
   await expect(tile(page, "Your words")).toContainText("Star five words");
   await expect(tile(page, "New lesson")).toContainText(simplified(path.slice(0, 5)));
 });
 
 test("a lesson left early keeps its words out of the next one", async ({ cloud, phone }) => {
   cloud.add(...learned(hsk(1)));
-  const page = await phone("/review/lessons");
+  const page = await phone("/review/lessons/more");
   await tile(page, "New lesson").click();
   await rateCard(page, "Good");
   await rateCard(page, "Again");
   await expect(page.getByText("Tap the card to reveal.")).toBeVisible();
-  await page.goto("./#/review/lessons");
+  await page.goto("./#/review/lessons/more");
   await expect(tile(page, "New lesson")).toContainText(simplified(path.slice(5, 10)));
   await page.goto("./#/review");
   await page.getByText("Learn 5 new").click();

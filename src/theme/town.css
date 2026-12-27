@@ -114,6 +114,14 @@
   --ridge: #3b2f2b;
   --trim: #6b3f24;
 }
+.town {
+  --lantern: #d8402f;
+  --lantern-trim: #e8b54a;
+}
+:root[data-theme="light"] .town {
+  --lantern: #cf3324;
+  --lantern-trim: #b17d0a;
+}
 .town:not([data-style="water"]) .town-gable {
   display: none;
 }
