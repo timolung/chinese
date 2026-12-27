@@ -198,8 +198,8 @@ describe("a round", () => {
     };
     expect(earned(4, [])).toBeNull();
     expect(earned(5, [])).toEqual({ seconds: 5, life: false });
-    expect(earned(30, [])).toEqual({ seconds: 5, life: false }); // none lost
-    expect(earned(30, [2])).toEqual({ seconds: 5, life: true });
+    expect(earned(15, [])).toEqual({ seconds: 5, life: false }); // none lost
+    expect(earned(15, [2])).toEqual({ seconds: 5, life: true });
     expect(earned(60, [2])).toBeNull(); // all right: the round is over
   });
   it("gets more intense as the clock runs down and with every right answer", () => {
@@ -255,8 +255,8 @@ describe("a round", () => {
     expect(questions[9]).toMatchObject({ retry: true, answer: answers[3].question.answer });
     expect(questions.filter((q) => q.retry)).toHaveLength(1);
   });
-  it("gives a life back at 30 right", () => {
-    expect(livesLeft(play(30, [4]))).toBe(3);
-    expect(livesLeft(play(29, [4]))).toBe(2);
+  it("gives a life back at 15 right", () => {
+    expect(livesLeft(play(15, [4]))).toBe(3);
+    expect(livesLeft(play(14, [4]))).toBe(2);
   });
 });

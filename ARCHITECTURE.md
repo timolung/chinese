@@ -389,7 +389,7 @@ don't use it.
   used only here; a test fails when a word's answer is too long. Timed goes through every
   word chosen; look-alikes is how many you get before the time is up, with what
   you mixed up compared at the end. Right answers earn more: in timed a life back
-  every 10, in look-alikes 5 seconds every 5 and a life back every 30. A second per
+  every 10, in look-alikes 5 seconds every 5 and a life back every 15. A second per
   right answer means only a perfect player that quick could go on forever; the
   numbers are at the top of `timed/game.ts` and `lookalikes/round.ts`. What was
   earned rises from the answer (`EarnedLabel.tsx`), with its own sound in place of

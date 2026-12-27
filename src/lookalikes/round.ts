@@ -43,7 +43,7 @@ export const ROUND_MS = 60_000; // to start with
 // than that could go on forever.
 export const RIGHT_PER_BONUS = 5;
 export const BONUS_MS = 5000;
-export const RIGHT_PER_LIFE = 30;
+export const RIGHT_PER_LIFE = 15;
 const RIGHT_AT_FULL_PACE = 60;
 // How long a miss shows what each choice was, while the clock runs on.
 export const MISS_MS = 2500;
