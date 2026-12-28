@@ -25,12 +25,15 @@ for (const width of [320, 393]) {
       await page.goto("./#/stories/chengyugushi-hsk1-ch01");
       const article = page.locator("article");
       await expect(article).toBeVisible();
+      await expect(page.getByText(/loading dictionary/)).toHaveCount(0);
       await checkWidth();
       await article.getByRole("button", { name: "Show in English" }).first().click();
       const english = page.getByRole("dialog", { name: "English", exact: true });
       await expect(english).toBeVisible();
-      const sheet = (await english.boundingBox())!;
-      expect(page.viewportSize()!.height - sheet.y - sheet.height).toBeGreaterThanOrEqual(50);
+      await expect.poll(async () => {
+        const sheet = (await english.boundingBox())!;
+        return page.viewportSize()!.height - sheet.y - sheet.height;
+      }).toBeGreaterThanOrEqual(50);
       await english.getByRole("button", { name: "Close English" }).click();
       await expect(english).toHaveCount(0);
 
