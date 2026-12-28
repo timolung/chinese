@@ -4,8 +4,10 @@ import { basename } from "node:path";
 await mkdir("public/ocr", { recursive: true });
 // v7 selects one of three LSTM cores at runtime. Each includes its WASM.
 for (const asset of [
+  "tesseract.js/LICENSE.md",
   "tesseract.js/dist/worker.min.js",
   "tesseract.js/dist/worker.min.js.LICENSE.txt",
+  "tesseract.js-core/LICENSE",
   "tesseract.js-core/tesseract-core-lstm.wasm.js",
   "tesseract.js-core/tesseract-core-simd-lstm.wasm.js",
   "tesseract.js-core/tesseract-core-relaxedsimd-lstm.wasm.js",
