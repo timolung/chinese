@@ -5,7 +5,7 @@ import { useLayoutEffect, useRef } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { lessMotion } from "../tap/lessMotion.ts";
 
-export type Tab = { to: string; label: string; end?: boolean; state?: unknown };
+export type Tab = { to: string; label: string; end?: boolean };
 
 export function Tabs({
   tabs,
@@ -43,12 +43,11 @@ export function Tabs({
       >
         <span className={`absolute inset-0 rounded-md bg-accent-bg ${highlightClassName}`} />
       </span>
-      {tabs.map(({ to, label, end, state }) => (
+      {tabs.map(({ to, label, end }) => (
         <NavLink
           key={to}
           to={to}
           end={end}
-          state={state}
           data-sound="pick"
           className={({ isActive }) =>
             "relative flex min-h-11 items-center rounded-md transition-colors duration-200 " +

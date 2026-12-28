@@ -5,7 +5,7 @@ import { HeaderPanda } from "../panda/HeaderPanda.tsx";
 import { SyncButton } from "./SyncButton.tsx";
 import { openSettings } from "../settings/settingsOpen.ts";
 import { ProfileAvatar } from "../profile/ProfileAvatar.tsx";
-import { isLessonPage, LESSONS_PATH, lessonsNow, wordsFromLessons } from "./lessonNavigation.ts";
+import { LESSONS_PATH, lessonsNow } from "./lessonNavigation.ts";
 
 type NavItem = {
   to: string;
@@ -346,8 +346,7 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
     setOpen(false);
     onNavigate?.();
     if (to === "/review" && to === location.pathname && !location.search && !location.hash) return;
-    const state = to === "/review" && isLessonPage(location.pathname) ? wordsFromLessons : undefined;
-    navigate(to, { state });
+    navigate(to);
   };
 
   // Dismiss on outside click or route change.

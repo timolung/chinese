@@ -15,6 +15,7 @@ import { DueFirst } from "../review/DueFirst.tsx";
 import { AwardPanda } from "../panda/AwardPanda.tsx";
 import { kindAt, PER_TOWN } from "../town/route.ts";
 import { depthOf, Town, type Building } from "../town/Town.tsx";
+import { LESSONS_PATH, moreFromLessonTown } from "../ui/lessonNavigation.ts";
 import { TownWords } from "./TownWords.tsx";
 import { lessonTheme } from "../lesson/themes.ts";
 import { townLessons, townsOf, type TownLesson } from "./townLessons.ts";
@@ -165,7 +166,7 @@ function Road({ towns, b }: { towns: ReturnType<typeof townsOf>; b?: TownLesson 
             <span className="block font-display text-lg font-medium">{title}</span>
             <span className="zh block truncate text-sm text-accent-soft">{ready ? textOf(b.words).join("  ") : ""}</span>
           </button>
-          <button type="button" onClick={() => navigate("/review/lessons/more")}
+          <button type="button" onClick={() => navigate(`${LESSONS_PATH}/more`, { state: moreFromLessonTown })}
             className="rounded-lg border border-border bg-surface px-4 text-sm text-text">
             More
           </button>

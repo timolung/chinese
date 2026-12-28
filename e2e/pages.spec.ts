@@ -46,8 +46,6 @@ for (const desktop of [false, true])
     const header = page.locator("header");
     const lessons = header.getByRole("link", { name: "Lessons", exact: true });
     const submenu = header.getByRole("button", { name: "Open Lessons submenu" });
-    const back = page.getByRole("button", { name: "Back to Lessons" });
-    await expect(back).toHaveCount(0);
     if (!desktop) await header.getByRole("button", { name: "Open menu" }).click();
     await lessons.click();
     await expect(page).toHaveURL(/#\/review\/lessons$/);
@@ -56,22 +54,24 @@ for (const desktop of [false, true])
     await expect(header.getByRole("menuitem")).toHaveText(["Words", "Sentences", "Dictionary"]);
     await header.getByRole("menuitem", { name: "Words" }).click();
     await expect(page).toHaveURL(/#\/review$/);
-    await back.click();
-    await expect(page).toHaveURL(/#\/review\/lessons$/);
-
-    await page.goto("./#/review/lessons/more");
-    const main = page.locator("main");
-    const words = main.getByRole("link", { name: "Words", exact: true });
-    await expect(main.getByRole("link", { name: "Lessons", exact: true })).toHaveAttribute("aria-current", "page");
-    await words.click();
-    await words.click();
-    await back.click();
-    await expect(page).toHaveURL(/#\/review\/lessons\/more$/);
-    await main.getByRole("link", { name: "Sentences", exact: true }).click();
-    await words.click();
-    await expect(page).toHaveURL(/#\/review$/);
-    await expect(back).toHaveCount(0);
+    await expect(page.getByText("Back to Lessons")).toHaveCount(0);
   });
+
+test("More lessons returns to the town from a direct link or Words", async ({ phone }) => {
+  const page = await phone("/review/lessons/more");
+  const main = page.locator("main");
+  const back = main.getByRole("link", { name: "Back to Lessons" });
+  await expect(main.getByRole("link", { name: "Lessons", exact: true })).toHaveAttribute("aria-current", "page");
+  await back.click();
+  await expect(page).toHaveURL(/#\/review\/lessons$/);
+  await main.getByRole("link", { name: "Words", exact: true }).click();
+  await expect(page).toHaveURL(/#\/review$/);
+  await expect(main.getByText("Back to Lessons")).toHaveCount(0);
+  await main.getByRole("link", { name: "More lessons", exact: true }).click();
+  await expect(page).toHaveURL(/#\/review\/lessons\/more$/);
+  await back.click();
+  await expect(page).toHaveURL(/#\/review\/lessons$/);
+});
 
 test("logs in, and says so when the password is wrong", async ({ phone, cloud }) => {
   cloud.add(...learned(vocab.slice(0, 41)));

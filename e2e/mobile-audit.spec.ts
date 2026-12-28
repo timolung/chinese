@@ -76,9 +76,13 @@ for (const width of [320, 393]) {
         return (highlight?.width ?? 0) - (tab?.width ?? 0);
       }).toBeGreaterThanOrEqual(10);
       await checkWidth();
-      await page.getByRole("button", { name: "Back to Lessons" }).click();
+      await page.goBack();
       await expect(page).toHaveURL(/#\/review\/lessons$/);
       await page.getByRole("button", { name: "More", exact: true }).click();
+      await expect(page).toHaveURL(/#\/review\/lessons\/more$/);
+      await page.getByRole("button", { name: "Back to Lessons" }).click();
+      await expect(page).toHaveURL(/#\/review\/lessons$/);
+      await page.goForward();
       await expect(page).toHaveURL(/#\/review\/lessons\/more$/);
       await page.getByRole("button", { name: /photo/i }).click();
       await page.getByPlaceholder("Paste Chinese text").fill("衣服 裤子 衬衫 鞋 你 我 苹果 汉语");
