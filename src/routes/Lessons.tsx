@@ -1,5 +1,6 @@
-// Behind "More" on the Lessons tab: other ways to start a lesson, and all of them in a list.
+// More ways to start a lesson, and all past lessons in a list.
 
+import { useLocation, useNavigate } from "react-router-dom";
 import { LessonList } from "../lesson/LessonList.tsx";
 import { useNewLesson } from "../lesson/useNewLesson.ts";
 import { useReviewLesson } from "../lesson/useReviewLesson.ts";
@@ -7,19 +8,27 @@ import { WordsPreview } from "../lesson/WordsPreview.tsx";
 import { YourWordsTile } from "../lesson/YourWordsTile.tsx";
 import { ModeCard } from "../review/ModeCard.tsx";
 import { BackLink } from "../ui/BackLink.tsx";
+import { LESSONS_PATH } from "../ui/lessonNavigation.ts";
 
 export function Lessons() {
+  const navigate = useNavigate();
+  const { state } = useLocation();
   const fresh = useNewLesson();
   const review = useReviewLesson();
   return (
     <div className="space-y-6">
-      <BackLink to="/review/lessons" label="Lessons" />
+      <BackLink
+        to={LESSONS_PATH}
+        label="Back to Lessons"
+        historyLabel="Back to Lessons"
+        followHistory={state?.fromLessonTown === true}
+      />
       <div>
         <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
           More lessons
         </h1>
         <p className="mt-1 text-sm text-text-muted">
-          Five words from flashcards to sentences to a story, in three parts.
+          Each part starts with flashcards, then you practise sentences or read a story.
           Words you miss come back; words you know move on.
         </p>
       </div>
@@ -35,6 +44,12 @@ export function Lessons() {
           }
           disabled={!fresh.available}
           onClick={fresh.start}
+        />
+        <ModeCard
+          title="Lesson from a photo"
+          hint="Paste Chinese text and pick your words"
+          disabled={false}
+          onClick={() => navigate("/review/lessons/photo")}
         />
         <YourWordsTile />
         <ModeCard

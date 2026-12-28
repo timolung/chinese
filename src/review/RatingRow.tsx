@@ -1,4 +1,4 @@
-// Again / Hard / Good / Easy, fixed to the bottom of a revealed card.
+// Again / Hard / Good / Easy, below the scrollable card content.
 
 import type { Rating } from "./sm2.ts";
 import type { Waits } from "./waits.ts";
@@ -7,10 +7,8 @@ type Props = { onRate: (r: Rating) => void; waits: Waits };
 
 export function RatingBar(props: Props) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-bg/95 backdrop-blur">
-      <div className="pb-thumb mx-auto max-w-3xl px-4 pt-6">
-        <RatingRow {...props} />
-      </div>
+    <div className="pb-thumb -mx-4 shrink-0 border-t border-border bg-bg px-4 pt-3">
+      <RatingRow {...props} />
     </div>
   );
 }

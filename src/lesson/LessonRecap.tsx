@@ -37,6 +37,9 @@ export function LessonRecap({
         <p className="mt-2 text-sm text-text-muted">
           {results.exercises} exercises. Redo it or see this summary again in Lessons.
         </p>
+        {run.fire?.level ? (
+          <p className="mt-2 text-sm text-highlight">Finished with fire at level {run.fire.level} of 5.</p>
+        ) : null}
       </div>
       <div className="flex gap-2">
         <button

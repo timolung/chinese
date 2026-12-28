@@ -37,7 +37,7 @@ flowchart LR
   end
 
   subgraph App["React app (GH Pages)"]
-    UI[Learn / Dictionary / Stories /<br/>Feed / Saved / Profile]
+    UI[Lessons / Games / Stories /<br/>Reels / Profile]
   end
 
   subgraph Sheets["Google Sheets + Apps Script"]
@@ -108,8 +108,8 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/story-chars.json` | `rebuild-stories-index.mjs` | `{ [storyId]: "的12一5人" }` character counts, 1.2 MB | `src/coverage` "% readable" (lazy) |
 | `data/story-words.json` | `rebuild-stories-index.mjs` | words in each story, 3.3 MB | picks a lesson's closing story |
 | `data/cedict.json` | `build-cedict.mjs` | 11 MB dictionary, **gitignored**, built per deploy | `StoryReader` word lookup |
-| `data/feed.json` | `refresh-feed.mjs` | ~50 recent videos (anything under 14 days old is kept past the cap) | `/feed` |
-| `data/videos.json` | `import-video.mjs` | curated videos | `/video` |
+| `data/feed.json` | `refresh-feed.mjs` | ~50 recent videos (anything under 14 days old is kept past the cap) | `/reels` |
+| `data/videos.json` | `import-video.mjs` | curated videos | `/video/:id` |
 | `data/captions/<id>.json` | `refresh-feed.mjs`, `import-video.mjs` | tokenized cues per video | feed, `VideoPlayer` |
 
 `rebuild-stories-index.mjs` runs by itself before `npm run dev` and
@@ -308,18 +308,21 @@ work to a feature folder.
 | Route | Page | Main folders |
 |---|---|---|
 | `/` | redirects to `/review` | |
-| `/review`, `/review/session` | Learn tab, flashcards | `review` |
-| `/review/lessons` (the towns), `…/more`, `…/session`, `…/summary/:lessonId` | lessons | `town`, `lesson` |
+| `/review`, `/review/session` | Words in Learn, flashcards | `review` |
+| `/review/lessons`, `…/town/:town`, `…/more`, `…/photo`, `…/session`, `…/summary/:lessonId` | lessons, town word lists and photo text | `town`, `lesson` |
 | `/review/sentences`, `…/session` | sentence practice | `sentence-practice` |
 | `/review/games`, `…/timed`, `…/lookalikes` | games | `games`, `timed`, `lookalikes` |
 | `/library`, `/library/grammar` | Dictionary, the last tab in Learn | `library`, `sentences` |
 | `/word/:id`, `/words/:bucket` | one word; a list of words | `word-card`, `similar-words`, `wordlist` |
 | `/stories`, `/stories/:id`, `…/summary` | stories | `stories`, `story-audio`, `story-english`, `coverage` |
-| `/feed`, `/video`, `/video/:id` | feed, saved videos | `feed`, `video` |
+| `/reels`, `/video/:id` | Reels and individual video links | `feed`, `video` |
 | `/profile` | streak, charts, leaderboard name, log out | `profile`, `leaderboard`, `login` |
 | `/leaderboard` | how members compare | `leaderboard` |
 
 "Dictionary" is still called library in the code and URLs.
+Lessons opens the town road. Its menu links to Words, Sentences and
+Dictionary. More on the road opens More lessons and keeps the town in history.
+The old `/feed` and Saved gallery URLs redirect to `/reels`.
 
 ```mermaid
 flowchart TB
@@ -351,11 +354,13 @@ don't use it.
   counts reviews (`missedThisSession`), so the word stays due tomorrow.
   Practice modes leave the schedule alone, except on "Again" and for words
   never studied before (`practice.ts`).
-- **Lessons** (`lesson`): five words, each climbing flashcard → fill-in
+- **Lessons** (`lesson`): usually five words, each climbing flashcard → fill-in
   → build the sentence → translate, in three parts: up to fill-in, the
   rest, then a story. One row and one run hold the whole lesson, and only
   that counts as completed or gets an award; a part is just `run.part`, with
-  a stop after it (`PartDone.tsx`). Every other last step translates into
+  a stop after it (`PartDone.tsx`). Later parts open with a saved flashcard
+  check (`opening.ts`). Again and Hard add up to two or one repeat cards
+  respectively. Easy can advance a word to translation. Every other last step translates into
   English instead of Chinese, and every other fill-in hides its English
   (`stageItem`). `engine.ts` is a pure reducer. An
   unfinished lesson is saved in its row's `data`, so another device can
@@ -365,7 +370,11 @@ don't use it.
   mixed in too (`mixedReview.ts`), by preference ones that look like a lesson
   word: flashcards, which count as a review only if due, and sentences, only
   as fill-ins in part 1, which never affect the schedule. Neither affects the
-  award. A word that
+  award. The flame at the tip of the bar counts all graded sentences, including
+  mixed reviews and self-grades, and skips flashcards. Its level and progress
+  toward the next level are saved in `run.fire` across parts and devices
+  (`fire.ts`). The sounds and panda have a separate streak that leaves out
+  self-grades and resets when the lesson opens. A word that
   misses two sentences or is set aside is due tomorrow (`schedule.ts`). A missed
   sentence comes back once, then others are used. A missed translation takes
   two right, that sentence and another, instead of going back a stage. A word
@@ -377,12 +386,14 @@ don't use it.
   the most of the lesson's words among those at least 90% readable by
   `coverage`, so it can change as you learn more. With none that readable,
   the lesson finishes without one.
-  `nextFive.ts` picks the words of the lessons to come, live: the next ones on the set
-  path (`learnOrder`), passing over words met elsewhere and those of a lesson in
-  progress, or five starred ones ("Your words"). Never mixed: chapters written for the
-  lessons cover ten words in a row on the path, so skipping some hardly matters, but each
-  one from elsewhere is a word less in the closing story. `useStartLesson` starts
-  a lesson on any words.
+  `nextFive.ts` picks the next unseen words within the current HSK level,
+  preferring the first word's section and then its town theme. Untagged
+  vocabulary follows frequency order. Saved lesson IDs follow their original
+  word order. Towns group lessons by theme and put mixed lessons together.
+  Each town board opens its word list, with unfinished lessons first.
+  "Your words" picks five starred words. "Lesson from a photo" uses text
+  copied from a photo and lets the learner select 1–14 words. The text is
+  split locally, and only the selected vocabulary IDs are saved.
 - **Sentence practice** (`sentence-practice`): fill-in, word order,
   translate. A miss brings the sentence back at the end, then a different
   one. Words that need it most come up more (`review/need.ts`).
@@ -436,7 +447,8 @@ don't use it.
   a story you can read, by character. Tapped words
   (`useLookups.ts`) lead the summary page.
 - **Story English** (`story-english`): EN at the end of a paragraph shows its
-  English in a popup; paragraphs without any have no button. To add more:
+  English in the shared bottom sheet. Paragraphs without translations have
+  no button. To add more:
   `story-english.mjs next` prints a batch of a fixed size, `save` checks the
   translated batch and stores it, `check` shows how much is done. Editing a
   paragraph drops its English until it is translated again.
@@ -564,8 +576,8 @@ The sheet:
   | due | last_reviewed | review_count | correct_count | updated_at`.
   SM-2 flashcard state per vocab card. Written often; read every
   ~60s to reconcile across devices.
-  Non-vocab rows share the table by id prefix: `video:<id>` (saved
-  videos), `story:<id>` (stories read), `reading:<story id>` (open part and
+  Non-vocab rows share the table by id prefix: `story:<id>` (stories read),
+  `reading:<story id>` (open part and
   looked-up words of a story), `lesson:<word ids>` (lessons: see `lessonRows.ts` and `lessonResults.ts` for how results
   and the Great / Perfect award fit in the count columns),
   `game:<name>` (best score, in `correct_count`), `day:YYYY-MM-DD` (daily

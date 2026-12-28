@@ -1,6 +1,7 @@
 import { answerSentence, rateCard } from "./answers.ts";
 import type { Page } from "@playwright/test";
 import type { Vocab } from "../src/data/types.ts";
+import { themedLessons } from "../src/lesson/themes.ts";
 import { learnOrder } from "../src/review/queries.ts";
 import { expect, learned, test, vocab } from "./phone.ts";
 
@@ -19,6 +20,44 @@ test("a flashcard session saves every rating", async ({ cloud, phone }) => {
     expect(rows.map((r) => r.correct_count).sort()).toEqual([6, 7, 7, 7]);
     expect(rows.every((r) => Date.parse(String(r.due)) > Date.now() - 1000)).toBe(true);
   }).toPass();
+});
+
+test("closing a sentence word returns to the same sentences on a flashcard", async ({ cloud, phone }) => {
+  const bag = vocab.find(({ simplified }) => simplified === "书包")!;
+  cloud.add(...learned([bag], { due: "2026-01-01T00:00:00.000Z" }));
+  const page = await phone();
+  await page.getByText("Due today").click();
+  await page.getByText(bag.simplified, { exact: true }).click();
+  await page.getByRole("button", { name: /^Sentences \(/ }).click();
+
+  const sheets = page.locator('dialog[open][aria-label="Word definition"]');
+  const row = sheets.first().getByRole("listitem").first();
+  await row.getByRole("button", { name: "Show pinyin" }).click();
+  const word = row.locator("p.zh button").first();
+  const text = await word.innerText();
+  await word.tap();
+  await expect(sheets).toHaveCount(2);
+  const definition = sheets.last();
+  const glyph = definition.getByText(text, { exact: true }).first();
+  await expect(glyph).toBeVisible();
+  await definition.getByRole("button", { name: "Star", exact: true }).tap();
+  await expect(definition.getByRole("button", { name: "Unstar", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(sheets).toHaveCount(2);
+  await glyph.tap();
+
+  await expect(sheets).toHaveCount(1);
+  await expect(row.getByRole("button", { name: "Show English" })).toBeVisible();
+
+  await word.tap();
+  await expect(sheets).toHaveCount(2);
+  await sheets.last().getByRole("button", { name: "Close word definition" }).click();
+
+  await expect(sheets).toHaveCount(1);
+  await expect(word).toHaveText(text);
+  await expect(row.getByRole("button", { name: "Show English" })).toBeVisible();
+  await sheets.first().getByRole("button", { name: "Close word definition" }).click();
+  await expect(sheets).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Sentences \(/ })).toBeVisible();
 });
 
 for (const type of ["Fill-in", "Word order", "Translate"])
@@ -45,20 +84,29 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
   const exercise = main.getByRole("heading", { name: /blank|in order|^Translate/ });
   const onward = page.getByRole("button", { name: /^(Start part \d|Skip story|Finish lesson)$/ });
   const done = page.getByText(/^\d+ exercises\./); // the recap
+  let sentences = 0;
   for (let step = 0; step < 90; step++) {
     await expect(card.or(exercise).or(onward).or(done).first()).toBeVisible();
     if (await done.isVisible()) break;
     if (await card.isVisible()) await rateCard(page, "Good");
-    else if (await exercise.isVisible()) await answerSentence(page);
-    else await onward.click();
+    else if (await exercise.isVisible()) {
+      if (++sentences === 5) {
+        await expect(main.locator(".lesson-flame")).toHaveCount(0);
+        await answerSentence(page, { advance: false });
+        await expect(main.getByRole("img", { name: "Fire level 1 of 5" })).toBeVisible();
+        await page.getByRole("button", { name: "Next", exact: true }).click();
+      } else await answerSentence(page);
+    } else await onward.click();
   }
   await expect(done).toBeVisible();
+  await expect(main.getByText("Finished with fire at level 5 of 5.")).toBeVisible();
   await expect.poll(() => cloud.find("lesson:")?.last_reviewed).toBeTruthy();
 });
 
 const tile = (page: Page, title: string) => page.getByRole("button", { name: new RegExp(`^${title}`) });
 const simplified = (words: Vocab[]) => new RegExp(words.map((v) => v.simplified).join("\\s*"));
-const path = learnOrder(vocab).filter((v) => v.hsk_level > 1); // with HSK 1 learned
+const path = themedLessons(learnOrder(vocab).filter((v) => v.hsk_level > 1), 2).flat()
+  .map((id) => vocab.find((v) => v.id === id)!); // with HSK 1 learned
 
 test("five starred words get a lesson of their own, and the next five stay", async ({ cloud, phone }) => {
   const yours = learnOrder(hsk(5)).slice(20, 25);
@@ -97,4 +145,17 @@ test("a lesson left early keeps its words out of the next one", async ({ cloud, 
   await page.goto("./#/review");
   await page.getByText("Learn 5 new").click();
   await expect.poll(() => cloud.row(`lesson:${path.slice(5, 10).map((v) => v.id)}`)?.id).toBeTruthy();
+});
+
+test("photo words are chosen once and saved in text order", async ({ cloud, phone }) => {
+  const page = await phone("/review/lessons/more");
+  await tile(page, "Lesson from a photo").click();
+  await page.getByPlaceholder("Paste Chinese text").fill("衣服，苹果，衣服");
+  await expect(page.getByText("You know 0% of the characters.")).toBeVisible();
+  await tile(page, "苹果").click();
+  await tile(page, "衣服").click();
+  await tile(page, "Start lesson · 2 of 14").click();
+  await rateCard(page, "Good");
+  const ids = ["衣服", "苹果"].map((s) => vocab.find((v) => v.simplified === s)!.id);
+  await expect.poll(() => cloud.find("lesson:")?.id).toBe(`lesson:${ids}`);
 });

@@ -13,13 +13,14 @@ https://github.com/user-attachments/assets/f06eac07-cb48-4342-a232-791e22647876
 Personal Chinese learning site, built around the HSK 3.0 word list
 (levels 1 to 9, about 11,000 words).
 
-- **Learn**: SM-2 flashcards, five-word lessons, sentence practice, games.
+- **Learn**: SM-2 flashcards, themed lesson towns, lessons from photo text,
+  sentence practice, and games.
 - **Dictionary**: every word with its breakdown, example sentences and
   audio, plus a grammar browser for every level.
 - **Stories**: about 1,100 chapters from HSK 1 up, with tap-to-define,
   read-along, and how much of each one you can read. Long ones open where
   you left off.
-- **Feed**: subtitled Chinese shorts, refreshed every 5 days.
+- **Reels**: subtitled Chinese shorts, refreshed every 5 days.
 - **Profile**: streaks, totals and charts, and a leaderboard.
 
 It is a static React app on GitHub Pages. Progress syncs through a Google

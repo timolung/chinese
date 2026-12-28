@@ -114,7 +114,7 @@ export function TimedGame() {
   return (
     <>
       {ending}
-      <div className="pb-thumb -my-6 flex h-[calc(100dvh-var(--header-h))] flex-col gap-3 pt-4">
+      <div className="session-viewport pb-thumb flex flex-col gap-3 overflow-y-auto pt-3">
         <div className="flex items-center justify-between gap-3 text-sm">
           <BackLink to="/review/games" label="Games" />
           <span className="tabular-nums text-text-muted">
@@ -123,7 +123,7 @@ export function TimedGame() {
           <LivesLeft left={livesLeft(game)} />
         </div>
 
-        <div className="relative flex min-h-32 flex-1 flex-col">
+        <div className="relative flex min-h-24 flex-1 flex-col sm:min-h-32">
           <div
             className={
               "relative flex-1 overflow-hidden rounded-lg border bg-surface " +
@@ -163,7 +163,7 @@ export function TimedGame() {
           {prize && !last ? <PrizeLabel prize={prize} /> : null}
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid shrink-0 grid-cols-2 gap-2">
           {choices.map((c) => (
             <button
               key={`${index}-${c}`}

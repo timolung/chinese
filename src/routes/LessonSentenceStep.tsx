@@ -125,10 +125,7 @@ export function LessonSentenceStep({
         onSkip={onSkip}
       />
       {popup ? (
-        <>
-          <div onClick={() => setPopup(null)} className="dim fixed inset-0 z-40 bg-black/40" />
-          <WordPopup token={popup} onClose={() => setPopup(null)} />
-        </>
+        <WordPopup token={popup} onClose={() => setPopup(null)} />
       ) : null}
     </ExerciseShell>
   );

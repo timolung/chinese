@@ -115,11 +115,10 @@ export function Feed() {
     return (
       <div className="space-y-4 p-4">
         <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
-          Feed
+          Reels
         </h1>
         <div className="rounded-lg border border-dashed border-border bg-surface p-6 text-sm text-text-muted">
-          No feed items yet. The daily refresh workflow populates this.
-          See <code>.github/workflows/refresh-feed.yml</code>.
+          No reels yet.
         </div>
       </div>
     );

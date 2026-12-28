@@ -266,13 +266,7 @@ export function StoryReader() {
       ) : null}
 
       {pressedToken ? (
-        <>
-          <div
-            onClick={closePopup}
-            className="dim fixed inset-0 z-40 bg-black/40"
-          />
-          <WordPopup token={pressedToken} onClose={closePopup} />
-        </>
+        <WordPopup token={pressedToken} onClose={closePopup} />
       ) : null}
       {inEnglish ? (
         <EnglishPopup

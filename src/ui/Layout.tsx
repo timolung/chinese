@@ -5,6 +5,7 @@ import { HeaderPanda } from "../panda/HeaderPanda.tsx";
 import { SyncButton } from "./SyncButton.tsx";
 import { openSettings } from "../settings/settingsOpen.ts";
 import { ProfileAvatar } from "../profile/ProfileAvatar.tsx";
+import { LESSONS_PATH, lessonsNow } from "./lessonNavigation.ts";
 
 type NavItem = {
   to: string;
@@ -12,14 +13,13 @@ type NavItem = {
   children?: { to: string; label: string }[];
 };
 
-// Tap "Feed" → /feed. Press-and-hold "Feed" → submenu with "Saved".
 const navItems: NavItem[] = [
   {
-    to: "/review",
-    label: "Learn",
+    to: LESSONS_PATH,
+    label: "Lessons",
     children: [
+      { to: "/review", label: "Words" },
       { to: "/review/sentences", label: "Sentences" },
-      { to: "/review/lessons", label: "Lessons" },
       { to: "/library", label: "Dictionary" },
     ],
   },
@@ -29,17 +29,17 @@ const navItems: NavItem[] = [
     children: [{ to: "/leaderboard", label: "Leaderboard" }],
   },
   { to: "/stories", label: "Stories" },
-  { to: "/feed", label: "Feed", children: [{ to: "/video", label: "Saved" }] },
+  { to: "/reels", label: "Reels" },
 ];
 const profileItem: NavItem = { to: "/profile", label: "Profile" };
 const barItems = [...navItems, profileItem]; // desktop
 const menuItems = [profileItem, ...navItems]; // the hamburger menu
 
-// The games' addresses are inside Learn's, but they have their own entry. The
-// dictionary is a tab in Learn with its own address.
+// The Lessons menu also covers the other Learn pages. Games has its own entry.
 function isCurrent(to: string, pathname: string): boolean {
-  if (to === "/review" && isCurrent("/review/games", pathname)) return false;
-  if (to === "/review" && isCurrent("/library", pathname)) return true;
+  if (to === LESSONS_PATH)
+    return (isCurrent("/review", pathname) && !isCurrent("/review/games", pathname)) ||
+      isCurrent("/library", pathname);
   return pathname === to || pathname.startsWith(`${to}/`);
 }
 
@@ -109,8 +109,9 @@ export function Layout() {
         className="sticky top-0 z-40 flex h-[var(--header-h)] items-center justify-between gap-3 border-b border-border bg-bg/95 px-4 backdrop-blur"
       >
         <div className="flex items-center gap-2 font-display text-lg font-medium tracking-tight">
-          <NavLink
-            to="/"
+          <Link
+            to={LESSONS_PATH}
+            state={lessonsNow}
             onClick={pokePanda}
             data-sound="open"
             aria-label="Home"
@@ -127,18 +128,16 @@ export function Layout() {
             >
               <HeaderPanda />
             </span>
-          </NavLink>
-          <NavLink
-            to="/"
-            onClick={() => {
-              closeMenu();
-              triggerHop();
-            }}
+          </Link>
+          <Link
+            to={LESSONS_PATH}
+            state={lessonsNow}
+            onClick={pokePanda}
             data-sound="open"
             className="text-text transition-colors duration-200 hover:text-accent"
           >
             HSK
-          </NavLink>
+          </Link>
         </div>
 
         {/* Desktop nav */}
@@ -189,7 +188,7 @@ export function Layout() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-sm border border-border text-text transition-colors duration-200 hover:border-accent-border hover:text-accent md:hidden"
+            className="flex size-11 items-center justify-center rounded-sm border border-border text-text transition-colors duration-200 hover:border-accent-border hover:text-accent md:hidden"
           >
             <span className="relative block h-4 w-5">
               <span
@@ -240,7 +239,7 @@ export function Layout() {
                     data-tap="tint"
                     data-sound="open"
                     className={({ isActive }) =>
-                      "border-t border-border px-4 py-3 text-sm transition-colors " +
+                      "flex min-h-11 items-center border-t border-border px-4 text-sm transition-colors " +
                       (isActive
                         ? "bg-surface-raised text-accent"
                         : "text-text hover:bg-surface-raised hover:text-accent")
@@ -258,7 +257,7 @@ export function Layout() {
                 }}
                 data-tap="tint"
                 data-sound="open"
-                className="border-t border-border px-4 py-3 text-left text-sm text-text transition-colors hover:bg-surface-raised hover:text-accent"
+                className="min-h-11 border-t border-border px-4 text-left text-sm text-text transition-colors hover:bg-surface-raised hover:text-accent"
               >
                 Settings
               </button>
@@ -293,6 +292,7 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const current = isCurrent(item.to, location.pathname);
+  const linkState = item.to === LESSONS_PATH ? lessonsNow : undefined;
   const timerRef = useRef<number | null>(null);
   const heldRef = useRef(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -342,6 +342,13 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
     setOpen((v) => !v);
   };
 
+  const choose = (to: string) => {
+    setOpen(false);
+    onNavigate?.();
+    if (to === "/review" && to === location.pathname && !location.search && !location.hash) return;
+    navigate(to);
+  };
+
   // Dismiss on outside click or route change.
   useEffect(() => {
     if (!open) return;
@@ -371,6 +378,7 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
       >
         <Link
           to={item.to}
+          state={linkState}
           onClick={onLabelClick}
           data-sound="open"
           aria-current={current ? "page" : undefined}
@@ -402,11 +410,7 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
                 role="menuitem"
                 data-tap="tint"
                 data-sound="open"
-                onClick={() => {
-                  setOpen(false);
-                  onNavigate?.();
-                  navigate(c.to);
-                }}
+                onClick={() => choose(c.to)}
                 className="block w-full px-3 py-2 text-left text-sm text-text transition-colors hover:bg-surface-raised hover:text-accent"
               >
                 {c.label}
@@ -437,6 +441,7 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
     >
       <Link
         to={item.to}
+        state={linkState}
         onClick={onLabelClick}
         data-tap="tint"
         data-sound="open"
@@ -471,11 +476,7 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
               role="menuitem"
               data-tap="tint"
               data-sound="open"
-              onClick={() => {
-                setOpen(false);
-                onNavigate?.();
-                navigate(c.to);
-              }}
+              onClick={() => choose(c.to)}
               className="block w-full border-t border-border px-4 py-3 pl-10 text-left text-sm text-text transition-colors hover:bg-surface-raised hover:text-accent"
             >
               {c.label}

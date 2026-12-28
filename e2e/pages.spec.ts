@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, learned, test, vocab } from "./phone.ts";
 
 const [video] = JSON.parse(readFileSync("data/videos.json", "utf8"));
+const [reel] = JSON.parse(readFileSync("data/feed.json", "utf8"));
 const story = "chengyugushi-hsk1-ch01";
 const [word] = vocab;
 
@@ -16,9 +17,8 @@ const PAGES: [path: string, shows: string][] = [
   ["/library/grammar", "Pick a pattern"],
   [`/word/${word.id}`, word.pinyin],
   ["/words/learned", "300 total"],
-  ["/video", video.title_zh],
   [`/video/${video.id}`, video.title_zh],
-  ["/feed", "·"],
+  ["/reels", reel.title_zh],
   ["/stories", "Section filter"],
   [`/stories/${story}`, "守株待兔"],
   [`/stories/${story}/summary`, "This story's words"],
@@ -39,6 +39,40 @@ for (const look of ["dark", "light"])
       });
   });
 
+for (const desktop of [false, true])
+  test(`Lessons link and dropdown in the ${desktop ? "desktop" : "mobile"} header`, async ({ phone }) => {
+    const page = await phone("/review");
+    if (desktop) await page.setViewportSize({ width: 900, height: 800 });
+    const header = page.locator("header");
+    const lessons = header.getByRole("link", { name: "Lessons", exact: true });
+    const submenu = header.getByRole("button", { name: "Open Lessons submenu" });
+    if (!desktop) await header.getByRole("button", { name: "Open menu" }).click();
+    await lessons.click();
+    await expect(page).toHaveURL(/#\/review\/lessons$/);
+    if (!desktop) await header.getByRole("button", { name: "Open menu" }).click();
+    await submenu.click();
+    await expect(header.getByRole("menuitem")).toHaveText(["Words", "Sentences", "Dictionary"]);
+    await header.getByRole("menuitem", { name: "Words" }).click();
+    await expect(page).toHaveURL(/#\/review$/);
+    await expect(page.getByText("Back to Lessons")).toHaveCount(0);
+  });
+
+test("More lessons returns to the town from a direct link or Words", async ({ phone }) => {
+  const page = await phone("/review/lessons/more");
+  const main = page.locator("main");
+  const back = main.getByRole("link", { name: "Back to Lessons" });
+  await expect(main.getByRole("link", { name: "Lessons", exact: true })).toHaveAttribute("aria-current", "page");
+  await back.click();
+  await expect(page).toHaveURL(/#\/review\/lessons$/);
+  await main.getByRole("link", { name: "Words", exact: true }).click();
+  await expect(page).toHaveURL(/#\/review$/);
+  await expect(main.getByText("Back to Lessons")).toHaveCount(0);
+  await main.getByRole("link", { name: "More lessons", exact: true }).click();
+  await expect(page).toHaveURL(/#\/review\/lessons\/more$/);
+  await back.click();
+  await expect(page).toHaveURL(/#\/review\/lessons$/);
+});
+
 test("logs in, and says so when the password is wrong", async ({ phone, cloud }) => {
   cloud.add(...learned(vocab.slice(0, 41)));
   const page = await phone("/profile", { "auth.v1": "" });
@@ -52,25 +86,59 @@ test("logs in, and says so when the password is wrong", async ({ phone, cloud })
   await expect(page.locator("main")).toContainText("41"); // words learned, from the sheet
 });
 
-test("the profile button opens a popup that keeps you logged in, the menu goes to Profile", async ({ phone }) => {
+test("Reels keeps the video feed and redirects its old links", async ({ phone }) => {
+  const page = await phone("/review");
+  await page.getByLabel("Open menu").click();
+  await page.getByRole("link", { name: "Reels", exact: true }).filter({ visible: true }).click();
+  await expect(page).toHaveURL(/#\/reels$/);
+  await expect(page.getByText(reel.title_zh, { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^(Unstar|Star)$/ })).toHaveCount(0);
+  await page.getByRole("button", { name: /Tap to unmute/ }).click();
+  await expect(page.getByRole("button", { name: "Mute", exact: true })).toBeVisible();
+  for (const oldPath of ["/feed", "/video"]) {
+    await page.goto(`./#${oldPath}`);
+    await expect(page).toHaveURL(/#\/reels$/);
+  }
+});
+
+test("the avatar opens the switcher on Profile and the streak tiles open Lessons", async ({ phone }) => {
   const page = await phone("/library");
+  const header = page.locator("header");
+  const main = page.locator("main");
   const popup = page.getByRole("dialog", { name: "Switch profile" });
-  await page.getByRole("button", { name: "Switch profile" }).click();
-  await expect(page).toHaveURL(/#\/library$/);
+  await header.getByRole("button", { name: "Switch profile" }).click();
+  await expect(page).toHaveURL(/#\/profile$/);
+  await expect(popup.getByRole("button", { name: "Continue as Demo" })).toBeVisible();
+  await expect(popup.getByRole("button", { name: "Go to profile" })).toHaveCount(0);
+  await popup.getByRole("button", { name: "Close profile popup" }).click();
+  await expect(popup).toHaveCount(0);
+  await header.getByRole("button", { name: "Switch profile" }).click();
   await popup.getByRole("button", { name: "Shay" }).click();
   await expect(popup.getByPlaceholder("Password")).toBeVisible();
   await popup.getByRole("button", { name: "Demo", exact: true }).click();
   await expect(popup.getByPlaceholder("Password")).toHaveCount(0);
   await popup.getByRole("button", { name: "Continue as Demo" }).click();
   await expect(popup).toHaveCount(0);
-  await expect(page).toHaveURL(/#\/library$/);
-  await page.getByLabel("Open menu").click();
-  await page.getByRole("link", { name: "Profile" }).filter({ visible: true }).click();
   await expect(page).toHaveURL(/#\/profile$/);
-  await page.locator("main").getByRole("button", { name: "Switch profile" }).click();
+  await main.getByRole("button", { name: "Switch profile" }).click();
   await popup.getByRole("button", { name: "Shay" }).click();
   await popup.getByRole("button", { name: "Cancel" }).click();
   await page.reload();
-  await expect(page.locator("main")).toContainText("Demo"); // still logged in
+  await expect(main).toContainText("Demo"); // still logged in
   await expect(page.getByRole("dialog")).toHaveCount(0);
+  const current = main.getByRole("link", { name: /^Current streak/ });
+  const longest = main.getByRole("link", { name: /^Longest streak/ });
+  const lessons = main.getByRole("link", { name: /^Lessons/ });
+  const learned = main.getByRole("link", { name: /^Learned/ });
+  const hint = main.getByText("Click to navigate", { exact: true });
+  await expect(hint).toBeVisible();
+  expect((await hint.boundingBox())!.y).toBeLessThan((await current.boundingBox())!.y);
+  expect((await current.boundingBox())!.y).toBeLessThan((await lessons.boundingBox())!.y);
+  expect((await lessons.boundingBox())!.y).toBeLessThan((await learned.boundingBox())!.y);
+  for (const link of [current, longest]) {
+    await link.click();
+    await expect(page).toHaveURL(/#\/review\/lessons$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/#\/profile$/);
+  }
 });

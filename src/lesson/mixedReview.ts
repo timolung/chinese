@@ -5,7 +5,8 @@
 // every one to three lesson exercises, about a quarter of a lesson without
 // misses.
 
-import { nextWord, STAGES, type Run } from "./engine.ts";
+import { nextWord, STAGES, type Outcome, type Run } from "./engine.ts";
+import { afterSentence } from "./fire.ts";
 
 const CARD_GAP = 2;
 export const MAX_CARDS = 5;
@@ -51,6 +52,10 @@ export function reviewDue(run: Run): boolean {
   );
 }
 
-export function addReview(run: Run, wordId: string): Run {
-  return { ...run, reviews: [...(run.reviews ?? []), { id: wordId, turn: run.turn }] };
+export function addReview(run: Run, wordId: string, outcome?: Outcome): Run {
+  return {
+    ...run,
+    ...(outcome ? { fire: afterSentence(run.fire, outcome) } : {}),
+    reviews: [...(run.reviews ?? []), { id: wordId, turn: run.turn }],
+  };
 }

@@ -5,7 +5,6 @@ import { WordPopup } from "../word-card/WordPopup.tsx";
 import { useCaptions } from "../video/useCaptions.ts";
 import type { CaptionToken } from "../video/types.ts";
 import { useSpeedPref } from "../video/useSpeedPref.ts";
-import { useStarredVideos } from "../data/useStarredVideos.ts";
 
 export type FeedEntry = {
   id: string;
@@ -31,7 +30,6 @@ export function FeedItem({ entry, active, mount, muted }: Props) {
   const [currentTime, setCurrentTime] = useState(0);
   const [pressedToken, setPressedToken] = useState<CaptionToken | null>(null);
   const playerApi = useRef<PlayerApi | null>(null);
-  const { has, toggle } = useStarredVideos();
   const [speed] = useSpeedPref();
 
   const handleReady = useCallback(
@@ -87,8 +85,6 @@ export function FeedItem({ entry, active, mount, muted }: Props) {
     setPressedToken(null);
   }, []);
 
-  const starred = has(entry.id);
-
   return (
     <section
       className="relative flex h-[calc(100dvh-var(--header-h))] snap-start snap-always flex-col gap-3 bg-bg p-3"
@@ -126,35 +122,13 @@ export function FeedItem({ entry, active, mount, muted }: Props) {
           {mount ? "Loading captions…" : "·"}
         </div>
       )}
-      <div className="flex items-center justify-between gap-2 text-xs text-text-muted">
-        <div className="min-w-0 flex-1 truncate">
-          <div className="truncate text-text">{entry.title_zh}</div>
-          <div className="truncate text-text-dim">
-            {entry.channel_handle ?? ""} · {entry.section}
-          </div>
+      <div className="min-w-0 text-xs">
+        <div className="truncate text-text">{entry.title_zh}</div>
+        <div className="truncate text-text-dim">
+          {entry.channel_handle ?? ""} · {entry.section}
         </div>
-        <button
-          onClick={() => toggle(entry.id)}
-          aria-label={starred ? "Unstar" : "Star"}
-          className={
-            "shrink-0 rounded-sm border px-3 py-2 text-base transition-colors " +
-            (starred
-              ? "border-accent-border bg-accent-bg text-mark"
-              : "border-border bg-surface text-text-muted")
-          }
-        >
-          {starred ? "★" : "☆"}
-        </button>
       </div>
-      {pressedToken && (
-        <>
-          <div
-            onClick={closePopupAndResume}
-            className="dim fixed inset-0 z-40 bg-black/40"
-          />
-          <WordPopup token={pressedToken} onClose={closePopupAndResume} />
-        </>
-      )}
+      {pressedToken && <WordPopup token={pressedToken} onClose={closePopupAndResume} />}
     </section>
   );
 }

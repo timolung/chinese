@@ -110,7 +110,7 @@ function Session({ deck }: { deck: Deck }) {
     <>
       {ending}
       {earnedLabel}
-      <div className="space-y-5">
+      <div className="session-viewport pb-thumb space-y-3 overflow-y-auto pt-3 sm:space-y-5">
         <div className="flex items-center justify-between gap-3">
           <BackLink to="/review/games" label="Games" />
           <span className="text-sm tabular-nums text-text-muted">

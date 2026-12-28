@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useVocab } from "../data/useVocab.ts";
 import { useEnrichmentEntry } from "../data/useEnrichment.ts";
 import { CardActions } from "../ui/CardActions.tsx";
+import { BottomSheet } from "../ui/BottomSheet.tsx";
 import { WordHeader } from "../ui/WordHeader.tsx";
 import { WordGlosses } from "../ui/WordGlosses.tsx";
 import { vocabMeta } from "../ui/vocabMeta.ts";
@@ -27,30 +28,27 @@ export type WordPopupToken = {
 type Props = {
   token: WordPopupToken;
   onClose?: () => void;
+  dismissOnContentTap?: boolean;
   // Open straight into the sentence list (flashcard entry point).
   initialView?: "word" | "sentences";
 };
 
-export function WordPopup({ token: tokenProp, onClose, initialView }: Props) {
+export function WordPopup({ token, onClose, initialView, dismissOnContentTap }: Props) {
   const vocab = useVocab();
-  // Local view state: sentence list, mixed-up words, or a word tapped
-  // inside either.
   // Reset whenever the caller passes a different token.
-  const [base, setBase] = useState(tokenProp);
+  const [base, setBase] = useState(token);
   const [view, setView] = useState<"word" | "sentences" | "similar">(
     initialView ?? "word",
   );
-  const [override, setOverride] = useState<WordPopupToken | null>(null);
-  if (base !== tokenProp) {
-    setBase(tokenProp);
+  const [child, setChild] = useState<WordPopupToken | null>(null);
+  if (base !== token) {
+    setBase(token);
     setView(initialView ?? "word");
-    setOverride(null);
+    setChild(null);
   }
-  const token = override ?? tokenProp;
-  const onSentenceTokenTap = (word: string) => {
+  const openWord = (word: string) => {
     const hit = vocab.find((x) => x.simplified === word);
-    setOverride({ text: word, vocab_id: hit?.id ?? null });
-    setView("word");
+    setChild({ text: word, vocab_id: hit?.id ?? null });
   };
   const v = token.vocab_id
     ? (vocab.find((x) => x.id === token.vocab_id) ?? null)
@@ -61,23 +59,24 @@ export function WordPopup({ token: tokenProp, onClose, initialView }: Props) {
   const english = v?.english ?? token.cedict?.english ?? [];
   const meta = v ? vocabMeta(v) : token.cedict ? "CEDICT" : "No dictionary entry";
 
-  return (
-    <div className="rise pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center p-3 sm:bottom-4">
-      <div
-        onClick={onClose}
-        className="pointer-events-auto w-full max-w-md cursor-pointer space-y-3 rounded-lg border border-border bg-surface/95 p-4 shadow-md backdrop-blur"
-      >
+  const sheet = (
+    <BottomSheet
+      label="Word definition"
+      onClose={onClose}
+      dismissOnContentTap={dismissOnContentTap && view === "word"}
+    >
+      <div className="space-y-3">
         {view === "sentences" && v ? (
           <SentenceListPanel
             word={v.simplified}
             onBack={() => setView("word")}
-            onTokenTap={onSentenceTokenTap}
+            onTokenTap={openWord}
           />
         ) : view === "similar" && v ? (
           <SimilarWordsPanel
             word={v.simplified}
             onBack={() => setView("word")}
-            onWordTap={onSentenceTokenTap}
+            onWordTap={openWord}
           />
         ) : (
           <>
@@ -113,6 +112,19 @@ export function WordPopup({ token: tokenProp, onClose, initialView }: Props) {
           </>
         )}
       </div>
-    </div>
+    </BottomSheet>
+  );
+
+  return (
+    <>
+      {sheet}
+      {child ? (
+        <WordPopup
+          token={child}
+          onClose={() => setChild(null)}
+          dismissOnContentTap={view === "sentences"}
+        />
+      ) : null}
+    </>
   );
 }

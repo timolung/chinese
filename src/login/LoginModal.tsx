@@ -22,11 +22,14 @@ function isValidUrl(input: string): boolean {
   }
 }
 
-const CHIP = "flex-1 rounded-md border px-3 py-2 text-sm transition-colors ";
+const CHIP = "min-h-11 flex-1 rounded-md border px-3 py-2 text-sm transition-colors ";
 const CHIP_ON = "border-accent-border bg-accent-bg text-accent-fg";
 const CHIP_OFF = "border-border bg-bg text-text-muted hover:text-text";
 
-type Props = { previous: Auth | null; onClose?: () => void };
+type Props = {
+  previous: Auth | null;
+  onClose?: () => void;
+};
 
 export function LoginModal({ previous, onClose }: Props) {
   const [profile, setProfile] = useState<ProfileId>(
@@ -102,7 +105,7 @@ export function LoginModal({ previous, onClose }: Props) {
     <div
       onClick={close}
       className={
-        "fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4" +
+        "login-dialog fixed inset-0 z-[100] flex overflow-y-auto overscroll-contain bg-black/70 p-4" +
         (onClose ? " dim" : "")
       }
     >
@@ -114,11 +117,22 @@ export function LoginModal({ previous, onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
         onAnimationEnd={() => setShaking(false)}
         className={
-          "w-full max-w-sm space-y-4 rounded-lg border border-border bg-surface p-5 shadow-xl" +
+          "relative m-auto w-full max-w-sm space-y-4 rounded-lg border border-border bg-surface p-5 shadow-xl" +
           (shaking ? " animate-shake" : "")
         }
       >
-        <div>
+        {onClose ? (
+          <button
+            type="button"
+            onClick={close}
+            disabled={busy}
+            aria-label="Close profile popup"
+            className="absolute top-2 right-2 grid size-11 place-items-center rounded-md text-xl text-text-muted hover:text-text disabled:opacity-40"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        ) : null}
+        <div className={onClose ? "pr-11" : undefined}>
           <h2 id="login-title" className="font-display text-xl font-medium text-text">
             {onClose ? "Switch profile" : "Log in"}
           </h2>
@@ -182,14 +196,14 @@ export function LoginModal({ previous, onClose }: Props) {
                   setError(null);
                 }}
                 placeholder="Password"
-                className="w-full rounded-sm border border-border bg-bg py-2 pl-3 pr-10 text-base text-text placeholder:text-text-dim outline-none focus:border-accent-border"
+                className="w-full rounded-sm border min-h-11 border-border bg-bg py-2 pl-3 pr-11 text-base text-text placeholder:text-text-dim outline-none focus:border-accent-border"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
                 aria-pressed={showPassword}
-                className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-text-muted hover:text-text"
+                className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-text-muted hover:text-text"
               >
                 {/* Hidden → eye (tap to show); shown → slashed eye (tap to hide). */}
                 <EyeIcon slashed={showPassword} />
@@ -206,7 +220,7 @@ export function LoginModal({ previous, onClose }: Props) {
               type="button"
               onClick={close}
               disabled={busy}
-              className="flex-1 rounded-md border border-border py-2.5 text-sm font-medium text-text hover:text-accent disabled:opacity-40"
+              className="min-h-11 flex-1 rounded-md border border-border py-2.5 text-sm font-medium text-text hover:text-accent disabled:opacity-40"
             >
               Cancel
             </button>
@@ -214,7 +228,7 @@ export function LoginModal({ previous, onClose }: Props) {
           <button
             type="submit"
             disabled={!canSubmit}
-            className="flex-1 rounded-md border border-accent-border bg-accent-bg py-2.5 text-sm font-medium text-accent-fg disabled:opacity-40"
+            className="min-h-11 flex-1 rounded-md border border-accent-border bg-accent-bg py-2.5 text-sm font-medium text-accent-fg disabled:opacity-40"
           >
             {isCurrent && previous
               ? `Continue as ${profileLabel(previous.profile)}`

@@ -30,6 +30,7 @@ import { FlashStep } from "../lesson/FlashStep.tsx";
 import { LessonHeader } from "../lesson/LessonHeader.tsx";
 import { LessonRecap } from "../lesson/LessonRecap.tsx";
 import { addCard, addReview, cardDue, reviewDue } from "../lesson/mixedReview.ts";
+import { beforeStory, gradeOpening, openingWord, openPart } from "../lesson/opening.ts";
 import { PartDone } from "../lesson/PartDone.tsx";
 import { useLessonRuns } from "../lesson/runStore.ts";
 import {
@@ -66,7 +67,7 @@ export function LessonSession() {
 
   const going = !finished && activeId ? runs[activeId]?.run : undefined;
   useLeaveGuard(
-    going && going.turn > 0 && nextWord(going)
+    going && going.turn > 0 && (openingWord(going) || nextWord(going))
       ? "Your lesson is saved. You can carry on with it later from Lessons."
       : null,
   );
@@ -86,7 +87,8 @@ export function LessonSession() {
 
   const lessonId = activeId!;
   const run = answered ?? runs[lessonId].run;
-  const word = nextWord(run);
+  const opening = openingWord(run);
+  const word = opening ?? nextWord(run);
   const available: Available = (wordId, stage) =>
     stage === "flash" || stageItem(ctx, { id: wordId, used: [] }, stage, true) !== null;
 
@@ -100,21 +102,20 @@ export function LessonSession() {
     recordActivity(from.rating ? "card" : "sentence");
     const { sentenceId } = from;
     const another = !!word.isNew && !!sentenceId && hasOtherFill(ctx, word.id, sentenceId);
-    const next = grade(
-      run,
-      { outcome, sentenceId, lapsed: write === "again", another },
-      available,
-    );
+    const next = opening && from.rating
+      ? gradeOpening(run, from.rating, available)
+      : beforeStory(grade(run, { outcome, sentenceId, lapsed: write === "again", another }, available));
     save(lessonId, { run: next });
     const row = getProgress(id);
     if (row && next.words.some((w) => w.id === word.id && reviewTomorrow(w, outcome)))
       updateProgress(id, (prev) => dueByTomorrow(prev ?? row));
-    if (!nextWord(next)) void flushProgressNow();
+    if (!openingWord(next) && !nextWord(next)) void flushProgressNow();
   }
 
   const header = (place?: Place) => (
     <LessonHeader
       run={run}
+      fireLevel={runs[lessonId].run.fire?.level ?? 0}
       place={place}
       onExit={() => {
         stopSentence();
@@ -125,7 +126,7 @@ export function LessonSession() {
   );
 
   if (!word && !exercisesDone(run)) {
-    const nextPart = () => save(lessonId, { run: startNextPart(run) });
+    const nextPart = () => save(lessonId, { run: openPart(startNextPart(run)) });
     return (
       <PartDone
         run={run}
@@ -157,7 +158,7 @@ export function LessonSession() {
     );
 
   const peers = run.words.flatMap((w) => ctx.vocabById.get(w.id) ?? []);
-  if (cardDue(run)) {
+  if (!opening && cardDue(run)) {
     const key = `${lessonId}:${run.turn}:card`;
     if (pickedCard.current?.key !== key)
       pickedCard.current = { key, card: lessonCard(ctx, run, peers) };
@@ -166,7 +167,7 @@ export function LessonSession() {
       const { id } = card;
       const like = lookalikeIn(peers, card);
       return (
-        <div className="flex min-h-[70vh] flex-col">
+        <div className="session-viewport flex flex-col pt-3">
           {header("flashcards")}
           <FlashStep
             key={key}
@@ -184,16 +185,16 @@ export function LessonSession() {
       );
     }
   }
-  if (reviewDue(run)) {
+  if (!opening && reviewDue(run)) {
     const key = `${lessonId}:${run.turn}:review`;
     if (picked.current?.key !== key)
       picked.current = { key, item: lessonReviewItem(ctx, run, peers) };
     const { item } = picked.current;
     // Nothing known yet to review: carry on with the lesson.
     if (item) {
-      const done = () => {
+      const done = (outcome?: Outcome) => {
         if (useLessonRuns.getState().runs[lessonId]?.run !== run) return;
-        save(lessonId, { run: addReview(run, item.wordId) });
+        save(lessonId, { run: addReview(run, item.wordId, outcome) });
       };
       return (
         <LessonSentenceStep
@@ -202,25 +203,25 @@ export function LessonSession() {
           build={() => item}
           turn={run.turn}
           header={header("sentences")}
-          onAnswer={() => {
+          onAnswer={(outcome) => {
             setAnswered(run);
             recordActivity("sentence");
-            done();
+            done(outcome);
           }}
           onNext={() => setAnswered(null)}
-          onSkip={done}
-          onUnavailable={done}
+          onSkip={() => done()}
+          onUnavailable={() => done()}
         />
       );
     }
   }
 
-  const stage = STAGES[word.stage];
+  const stage = opening ? "flash" : STAGES[word.stage];
   const key = `${lessonId}:${run.turn}:${word.id}:${stage}`;
   const card = ctx.vocabById.get(word.id);
   if (stage === "flash" && card)
     return (
-      <div className="flex min-h-[70vh] flex-col">
+      <div className="session-viewport flex flex-col pt-3">
         {header("flashcards")}
         <FlashStep
           key={key}
@@ -247,11 +248,11 @@ export function LessonSession() {
       }}
       onNext={() => setAnswered(null)}
       onSkip={() => {
-        const next = skipTranslate(run);
+        const next = beforeStory(skipTranslate(run));
         save(lessonId, { run: next });
-        if (!nextWord(next)) void flushProgressNow();
+        if (!openingWord(next) && !nextWord(next)) void flushProgressNow();
       }}
-      onUnavailable={() => save(lessonId, { run: skipStage(run, available) })}
+      onUnavailable={() => save(lessonId, { run: opening ? gradeOpening(run, null, available) : beforeStory(skipStage(run, available)) })}
     />
   );
 }

@@ -86,8 +86,8 @@ Mostly used on a phone, in short sessions many times a day.
   earned. Take them from `src/theme/colors.css`, never write one into a
   component.
 
-The details are in `ARCHITECTURE.md`. Keep this file lean: only rules
-that apply to most changes belong here.
+Use [design.md](design.md) to check a new screen or CSS change. The
+implementation details are in `ARCHITECTURE.md`.
 
 ## Style
 

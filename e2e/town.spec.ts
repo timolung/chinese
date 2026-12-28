@@ -1,3 +1,4 @@
+import { themedLessons } from "../src/lesson/themes.ts";
 import { learnOrder } from "../src/review/queries.ts";
 import { rateCard } from "./answers.ts";
 import { expect, learned, test, vocab } from "./phone.ts";
@@ -17,7 +18,24 @@ test("the towns open at the next lesson, and lead to summaries and back", async 
   await expect(page.getByRole("button", { name: "Now", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Now", exact: true }).click();
   await expect(page.getByRole("button", { name: "Now", exact: true })).toBeHidden();
-  await page.locator(".sign-metal").first().click();
+  const header = page.locator("header");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await header.getByRole("button", { name: "Open menu" }).click();
+  await header.getByRole("link", { name: "Lessons", exact: true }).click();
+  await expect(page.getByText("Next lesson")).toBeInViewport({ timeout: 2500 });
+  await page.goto("./#/review");
+  await header.getByRole("link", { name: "HSK", exact: true }).click();
+  await expect(page).toHaveURL(/#\/review\/lessons$/);
+  await expect(page.getByText("Next lesson")).toBeInViewport({ timeout: 2500 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await header.getByRole("link", { name: "Home", exact: true }).click();
+  await expect(page.getByText("Next lesson")).toBeInViewport({ timeout: 2500 });
+  // Awards may be in a different themed town, drawn only when near the screen.
+  for (const town of await page.locator(".town").all()) {
+    await town.scrollIntoViewIfNeeded();
+    if (await page.locator(".sign-metal.gold").count()) break;
+  }
+  await page.locator(".sign-metal.gold").click();
   await page.getByText("Lesson summary").waitFor();
   await page.goBack();
   await expect(page.locator(".sign-metal.gold")).toBeInViewport();
@@ -62,16 +80,30 @@ test("a lesson can be marked as complete, and a restart taken back", async ({ cl
   await rateCard(page, "Good");
   await page.getByText(/Exit/).click();
   await expect(page.getByText("In progress")).toBeVisible();
-  await page.getByRole("button", { name: /^Gate/ }).click();
+  await page.getByText("In progress", { exact: true }).click();
   await page.getByRole("button", { name: "Undo restart" }).click();
   await expect(page.getByRole("button", { name: "Redo lesson" })).toBeVisible();
   await page.goBack();
   await expect(page.locator(".sign-metal.gold")).toBeVisible();
 
-  await page.getByRole("button", { name: `Hut: ${words[5].simplified}` }).click();
+  const [first, second] = themedLessons(words.slice(5), 2);
+  await page.getByText("Next lesson", { exact: true }).click();
   await page.getByRole("button", { name: "Mark as complete" }).click();
   await expect(page.getByText("Its words count as known")).toBeVisible();
-  await expect.poll(() => cloud.row(words[5].id)?.status).toBe("learned");
+  await expect.poll(() => cloud.row(first[0])?.status).toBe("learned");
   await page.goBack();
-  await expect(page.getByRole("button", { name: /^Start lesson/ })).toContainText(words[10].simplified);
+  await expect(page.getByRole("button", { name: /^Start lesson/ })).toContainText(words.find((v) => v.id === second[0])!.simplified);
+});
+
+test("a town board opens its words, with unfinished lessons first", async ({ cloud, phone }) => {
+  const first = learnOrder(vocab)[0];
+  cloud.add(...learned([first]));
+  const page = await phone("/review/lessons");
+  const board = page.getByRole("button", { name: /Town 1 / });
+  await expect(board).toBeVisible();
+  expect((await board.boundingBox())!.width).toBeGreaterThan(page.viewportSize()!.width * 0.8);
+  await board.click();
+  await expect(page.getByRole("heading", { level: 2 }).first()).toContainText(/Next lesson|To come/);
+  await page.getByRole("button", { name: new RegExp(`^${first.simplified} `) }).first().click();
+  await expect(page.locator(".rise")).toContainText(first.english[0]);
 });

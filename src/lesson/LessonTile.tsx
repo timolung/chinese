@@ -18,7 +18,7 @@ export function LessonTile() {
       <ModeCard
         title="Continue lesson"
         hint={
-          exercisesDone(run)
+          exercisesDone(run) && !run.opening?.length
             ? "Only the story left"
             : `Part ${partNumber(run)} of ${PARTS}`
         }

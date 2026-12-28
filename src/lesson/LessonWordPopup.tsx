@@ -16,11 +16,5 @@ export function LessonWordPopup({
     () => (word ? { text: word.simplified, vocab_id: word.id } : null),
     [word],
   );
-  if (!token) return null;
-  return (
-    <>
-      <div onClick={onClose} className="dim fixed inset-0 z-40 bg-black/40" />
-      <WordPopup token={token} onClose={onClose} />
-    </>
-  );
+  return token ? <WordPopup token={token} onClose={onClose} /> : null;
 }

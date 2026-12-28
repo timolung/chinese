@@ -11,10 +11,12 @@ export function Tabs({
   tabs,
   className,
   tabClassName,
+  highlightClassName = "",
 }: {
   tabs: Tab[];
   className: string;
   tabClassName: string;
+  highlightClassName?: string;
 }) {
   const { pathname } = useLocation();
   const row = useRef<HTMLElement>(null);
@@ -37,8 +39,10 @@ export function Tabs({
       <span
         ref={highlight}
         aria-hidden="true"
-        className="absolute inset-y-0 left-0 rounded-md bg-accent-bg"
-      />
+        className="pointer-events-none absolute inset-y-0 left-0"
+      >
+        <span className={`absolute inset-0 rounded-md bg-accent-bg ${highlightClassName}`} />
+      </span>
       {tabs.map(({ to, label, end }) => (
         <NavLink
           key={to}
@@ -46,7 +50,7 @@ export function Tabs({
           end={end}
           data-sound="pick"
           className={({ isActive }) =>
-            "relative rounded-md py-1.5 transition-colors duration-200 " +
+            "relative flex min-h-11 items-center rounded-md transition-colors duration-200 " +
             tabClassName +
             (isActive ? " text-accent-fg" : " text-text-muted hover:text-accent")
           }

@@ -201,13 +201,7 @@ export function StorySummary() {
       </button>
 
       {popupToken ? (
-        <>
-          <div
-            onClick={closePopup}
-            className="dim fixed inset-0 z-40 bg-black/40"
-          />
-          <WordPopup token={popupToken} onClose={closePopup} />
-        </>
+        <WordPopup token={popupToken} onClose={closePopup} />
       ) : null}
     </div>
   );

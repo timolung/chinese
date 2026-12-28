@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useParams, Navigate, Link } from "react-router-dom";
+import { useParams, Navigate } from "react-router-dom";
 import videosData from "../../data/videos.json";
 import feedData from "../../data/feed.json";
 import { YouTubePlayer, type PlayerApi } from "../video/YouTubePlayer.tsx";
@@ -9,6 +9,7 @@ import { useCaptions } from "../video/useCaptions.ts";
 import type { CaptionToken } from "../video/types.ts";
 import { useSpeedPref } from "../video/useSpeedPref.ts";
 import { SpeedButton } from "../video/SpeedButton.tsx";
+import { BackLink } from "../ui/BackLink.tsx";
 
 type VideoEntry = {
   id: string;
@@ -76,16 +77,11 @@ export function VideoPlayer() {
     [],
   );
 
-  if (!video) return <Navigate to="/video" replace />;
+  if (!video) return <Navigate to="/reels" replace />;
 
   return (
     <div className="space-y-3">
-      <Link
-        to="/video"
-        className="inline-block text-sm text-text-muted"
-      >
-        ← Watch
-      </Link>
+      <BackLink to="/reels" label="Reels" />
       <YouTubePlayer
         youtubeId={video.youtube_id}
         onTime={setCurrentTime}
@@ -114,16 +110,7 @@ export function VideoPlayer() {
       <div className="text-xs text-text-dim">
         {video.title_zh} · {video.title_en} · HSK {video.hsk_floor}+
       </div>
-      {pressedToken && (
-        <>
-          {/* Tap-outside backdrop to close + resume */}
-          <div
-            onClick={closePopupAndResume}
-            className="dim fixed inset-0 z-40 bg-black/40"
-          />
-          <WordPopup token={pressedToken} onClose={closePopupAndResume} />
-        </>
-      )}
+      {pressedToken && <WordPopup token={pressedToken} onClose={closePopupAndResume} />}
     </div>
   );
 }

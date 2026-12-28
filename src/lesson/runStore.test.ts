@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { grade, nextWord, startNextPart } from "./engine.ts";
+import { openPart } from "./opening.ts";
 
 const A = "lesson:a1,a2";
 const B = "lesson:b1,b2";
@@ -53,6 +54,40 @@ describe("lessons in progress", () => {
     expect(again.s().runs[A].run).toEqual(app.s().runs[A].run);
     again.s().open(A); // continue, not restart
     expect(again.s().runs[A].run.turn).toBe(1);
+  });
+
+  it("keeps the fire with its part across devices and reloads, then only for the recap", async () => {
+    const app = await boot();
+    app.s().open(A);
+    while (nextWord(app.s().runs[A].run)) answer(app, A);
+    const fire = { level: 3, toward: 2 };
+    const part = openPart(startNextPart({ ...app.s().runs[A].run, fire }));
+    app.progress.updateProgress(A, (row) => ({
+      ...row!,
+      data: JSON.stringify({ run: part, at: 1 }),
+    }));
+    expect(app.s().runs[A].run).toMatchObject({ part: 1, fire });
+    const again = await boot();
+    expect(again.s().runs[A].run.fire).toEqual(fire);
+    again.s().open(B);
+    expect(again.s().runs[B].run.fire).toBeUndefined();
+    again.s().open(A);
+    again.s().finish(A);
+    expect(again.s().finished?.run.fire).toEqual(fire);
+    expect(again.progress.getProgress(A)?.data).not.toContain("fire");
+    again.s().open(A);
+    expect(again.s().runs[A].run.fire).toBeUndefined();
+  });
+
+  it("starts counting from zero for an older saved lesson without fire", async () => {
+    const app = await boot();
+    app.s().open(A);
+    answer(app, A);
+    answer(app, A);
+    const again = await boot();
+    expect(again.s().runs[A].run.fire).toBeUndefined();
+    answer(again, A);
+    expect(again.s().runs[A].run.fire).toEqual({ level: 0, toward: 1 });
   });
 
   it("can be several at once; the last touched is resumed", async () => {
