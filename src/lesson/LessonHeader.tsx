@@ -20,7 +20,7 @@ export function LessonHeader({
       <div className="flex items-center justify-between text-xs text-text-muted">
         <button
           onClick={onExit}
-          className="rounded-sm px-2 py-1 transition-colors hover:bg-surface-raised hover:text-accent"
+          className="min-h-11 rounded-sm px-2 transition-colors hover:bg-surface-raised hover:text-accent"
         >
           ← Exit
         </button>

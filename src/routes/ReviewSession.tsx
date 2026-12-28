@@ -90,12 +90,12 @@ export function ReviewSession() {
   }
 
   return (
-    <div className="flex min-h-[70vh] flex-col">
+    <div className="session-viewport flex flex-col pt-3">
       <div className="mb-3 space-y-2">
         <div className="flex items-center justify-between gap-3 text-xs text-text-muted">
           <button
             onClick={exit}
-            className="rounded-sm px-2 py-1 text-text-muted transition-colors hover:bg-surface-raised hover:text-accent"
+            className="inline-flex min-h-11 items-center rounded-sm px-2 text-text-muted transition-colors hover:bg-surface-raised hover:text-accent"
             aria-label="Exit session"
           >
             ← Exit
@@ -119,22 +119,24 @@ export function ReviewSession() {
         </div>
       </div>
 
-      <ReviewCard
-        card={card}
-        flipped={flipped}
-        onFlip={() => {
-          session.flip();
-          autoSpeak("flashcards", card.simplified);
-        }}
-      />
+      <div key={currentId} className={`flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain ${flipped ? "" : "pb-thumb"}`}>
+        <ReviewCard
+          card={card}
+          flipped={flipped}
+          onFlip={() => {
+            session.flip();
+            autoSpeak("flashcards", card.simplified);
+          }}
+        />
 
-      {flipped ? (
-        <CardDetail card={card} />
-      ) : (
-        <p className="mt-4 text-center text-sm text-text-dim">
-          Tap the card to reveal.
-        </p>
-      )}
+        {flipped ? (
+          <CardDetail card={card} />
+        ) : (
+          <p className="mt-4 text-center text-sm text-text-dim">
+            Tap the card to reveal.
+          </p>
+        )}
+      </div>
 
       {flipped ? (
         <RatingBar

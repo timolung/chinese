@@ -15,8 +15,8 @@ export function ReviewTabs() {
     // Five tabs just fit on a phone.
     <Tabs
       tabs={TABS}
-      className="justify-between sm:justify-start sm:gap-1"
-      tabClassName="px-1.5 text-[13px] sm:px-3 sm:text-sm"
+      className="justify-between gap-2 sm:justify-start"
+      tabClassName="min-w-11 justify-center px-0.5 text-xs sm:px-3 sm:text-sm"
     />
   );
 }

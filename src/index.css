@@ -95,6 +95,20 @@ select.text-accent-fg {
   padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
 }
 
+html:has(.session-viewport, .bottom-sheet[open], .login-dialog),
+html:has(.session-viewport, .bottom-sheet[open], .login-dialog) body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Session content stays between the site header and the phone's bottom edge.
+   Only the content panel can scroll if the display runs out of room. */
+.session-viewport {
+  height: calc(100dvh - var(--header-h));
+  margin-block: -1.5rem;
+  overscroll-behavior: contain;
+}
+
 .zh {
   font-family: var(--font-zh);
   font-feature-settings: "ss01" on;

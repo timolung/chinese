@@ -52,22 +52,28 @@ test("logs in, and says so when the password is wrong", async ({ phone, cloud })
   await expect(page.locator("main")).toContainText("41"); // words learned, from the sheet
 });
 
-test("the profile button opens a popup that keeps you logged in, the menu goes to Profile", async ({ phone }) => {
+test("the profile popup can close or go to Profile for the current account", async ({ phone }) => {
   const page = await phone("/library");
   const popup = page.getByRole("dialog", { name: "Switch profile" });
   await page.getByRole("button", { name: "Switch profile" }).click();
   await expect(page).toHaveURL(/#\/library$/);
+  await expect(popup.getByRole("button", { name: "Go to profile" })).toBeVisible();
+  await popup.getByRole("button", { name: "Close profile popup" }).click();
+  await expect(popup).toHaveCount(0);
+  await page.getByRole("button", { name: "Switch profile" }).click();
   await popup.getByRole("button", { name: "Shay" }).click();
   await expect(popup.getByPlaceholder("Password")).toBeVisible();
+  await expect(popup.getByRole("button", { name: "Go to profile" })).toHaveCount(0);
   await popup.getByRole("button", { name: "Demo", exact: true }).click();
   await expect(popup.getByPlaceholder("Password")).toHaveCount(0);
   await popup.getByRole("button", { name: "Continue as Demo" }).click();
   await expect(popup).toHaveCount(0);
   await expect(page).toHaveURL(/#\/library$/);
-  await page.getByLabel("Open menu").click();
-  await page.getByRole("link", { name: "Profile" }).filter({ visible: true }).click();
+  await page.getByRole("button", { name: "Switch profile" }).click();
+  await popup.getByRole("button", { name: "Go to profile" }).click();
   await expect(page).toHaveURL(/#\/profile$/);
   await page.locator("main").getByRole("button", { name: "Switch profile" }).click();
+  await expect(popup.getByRole("button", { name: "Go to profile" })).toHaveCount(0);
   await popup.getByRole("button", { name: "Shay" }).click();
   await popup.getByRole("button", { name: "Cancel" }).click();
   await page.reload();

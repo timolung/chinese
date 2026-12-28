@@ -13,7 +13,7 @@ export function SettingsButton({ place }: { place: Place }) {
       type="button"
       onClick={() => openSettingsFor(place)}
       aria-label={PLACES[place].title}
-      className="-my-2.5 -mr-[11px] inline-flex h-10 w-10 shrink-0 touch-manipulation items-center justify-center text-text-muted transition-colors hover:text-accent"
+      className="-my-2.5 -mr-[11px] inline-flex size-11 shrink-0 touch-manipulation items-center justify-center text-text-muted transition-colors hover:text-accent"
     >
       <svg
         width="18"

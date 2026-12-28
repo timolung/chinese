@@ -142,7 +142,7 @@ function Road({ towns, b }: { towns: ReturnType<typeof townsOf>; b?: TownLesson 
           ))}
         </div>
       </div>
-      <div className="sticky bottom-0 z-10 -mx-4 border-t border-border bg-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:mx-0">
+      <div className="pb-thumb sticky bottom-0 z-10 -mx-4 border-t border-border bg-surface px-4 pt-3 sm:mx-0">
         {away ? (
           <button type="button" onClick={() => show(now, true)}
             className="absolute -top-14 right-4 min-h-11 rounded-full border border-border bg-surface px-4 text-sm text-text shadow-md">

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useVocab } from "../data/useVocab.ts";
 import { useEnrichmentEntry } from "../data/useEnrichment.ts";
 import { CardActions } from "../ui/CardActions.tsx";
+import { BottomSheet } from "../ui/BottomSheet.tsx";
 import { WordHeader } from "../ui/WordHeader.tsx";
 import { WordGlosses } from "../ui/WordGlosses.tsx";
 import { vocabMeta } from "../ui/vocabMeta.ts";
@@ -62,11 +63,8 @@ export function WordPopup({ token: tokenProp, onClose, initialView }: Props) {
   const meta = v ? vocabMeta(v) : token.cedict ? "CEDICT" : "No dictionary entry";
 
   return (
-    <div className="rise pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center p-3 sm:bottom-4">
-      <div
-        onClick={onClose}
-        className="pointer-events-auto w-full max-w-md cursor-pointer space-y-3 rounded-lg border border-border bg-surface/95 p-4 shadow-md backdrop-blur"
-      >
+    <BottomSheet label="Word definition" onClose={onClose}>
+      <div className="space-y-3">
         {view === "sentences" && v ? (
           <SentenceListPanel
             word={v.simplified}
@@ -113,6 +111,6 @@ export function WordPopup({ token: tokenProp, onClose, initialView }: Props) {
           </>
         )}
       </div>
-    </div>
+    </BottomSheet>
   );
 }

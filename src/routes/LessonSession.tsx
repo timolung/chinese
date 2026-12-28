@@ -166,7 +166,7 @@ export function LessonSession() {
       const { id } = card;
       const like = lookalikeIn(peers, card);
       return (
-        <div className="flex min-h-[70vh] flex-col">
+        <div className="session-viewport flex flex-col pt-3">
           {header("flashcards")}
           <FlashStep
             key={key}
@@ -220,7 +220,7 @@ export function LessonSession() {
   const card = ctx.vocabById.get(word.id);
   if (stage === "flash" && card)
     return (
-      <div className="flex min-h-[70vh] flex-col">
+      <div className="session-viewport flex flex-col pt-3">
         {header("flashcards")}
         <FlashStep
           key={key}

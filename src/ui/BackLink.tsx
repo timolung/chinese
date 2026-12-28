@@ -7,7 +7,7 @@ import { Link, useNavigate } from "react-router-dom";
 export function BackLink({ to, label }: { to: string; label: string }) {
   const navigate = useNavigate();
   const className =
-    "-mx-2 inline-block rounded-sm px-2 py-1 text-sm text-text-muted transition-colors hover:text-accent";
+    "-mx-2 inline-flex min-h-11 items-center rounded-sm px-2 text-sm text-text-muted transition-colors hover:text-accent";
   // React Router numbers its history entries; 0 is the first page opened.
   if ((window.history.state?.idx ?? 0) > 0)
     return (

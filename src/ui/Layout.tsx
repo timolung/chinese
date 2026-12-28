@@ -189,7 +189,7 @@ export function Layout() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-sm border border-border text-text transition-colors duration-200 hover:border-accent-border hover:text-accent md:hidden"
+            className="flex size-11 items-center justify-center rounded-sm border border-border text-text transition-colors duration-200 hover:border-accent-border hover:text-accent md:hidden"
           >
             <span className="relative block h-4 w-5">
               <span
@@ -240,7 +240,7 @@ export function Layout() {
                     data-tap="tint"
                     data-sound="open"
                     className={({ isActive }) =>
-                      "border-t border-border px-4 py-3 text-sm transition-colors " +
+                      "flex min-h-11 items-center border-t border-border px-4 text-sm transition-colors " +
                       (isActive
                         ? "bg-surface-raised text-accent"
                         : "text-text hover:bg-surface-raised hover:text-accent")
@@ -258,7 +258,7 @@ export function Layout() {
                 }}
                 data-tap="tint"
                 data-sound="open"
-                className="border-t border-border px-4 py-3 text-left text-sm text-text transition-colors hover:bg-surface-raised hover:text-accent"
+                className="min-h-11 border-t border-border px-4 text-left text-sm text-text transition-colors hover:bg-surface-raised hover:text-accent"
               >
                 Settings
               </button>

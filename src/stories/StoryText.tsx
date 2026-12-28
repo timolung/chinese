@@ -76,10 +76,10 @@ export const StoryParagraph = memo(function StoryParagraph({
           type="button"
           aria-label="Show in English"
           onClick={() => onEnglish(index)}
-          // Right after the last word. The larger tap area takes no room.
-          className="relative ml-2 inline-flex h-6 touch-manipulation items-center rounded border border-border px-1.5 align-middle font-sans text-[11px] font-medium leading-none text-text-dim transition-colors after:absolute after:-inset-x-1 after:-inset-y-2 hover:border-accent-border hover:text-accent"
+          // Keep the translation control clear of the last tappable word.
+          className="ml-2 inline-flex size-11 touch-manipulation items-center justify-center align-middle font-sans text-xs font-medium leading-none text-text-dim transition-colors hover:border-accent-border hover:text-accent"
         >
-          EN
+          <span className="rounded border border-border px-1.5 py-1">EN</span>
         </button>
       ) : null}
     </p>

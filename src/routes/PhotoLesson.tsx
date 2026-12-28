@@ -48,7 +48,7 @@ export function PhotoLesson() {
               );
             })}
           </div>
-          <div className="sticky bottom-0 bg-surface py-3 pb-[max(.75rem,env(safe-area-inset-bottom))]">
+          <div className="pb-thumb sticky bottom-0 bg-surface pt-3">
             <button className="min-h-11 w-full rounded-lg border border-accent-border bg-accent-bg px-3 text-accent-fg disabled:opacity-50"
               disabled={!chosen.length} onClick={() => start(words.map((v) => v.id).filter((id) => chosen.includes(id)))} data-tap="drop">
               Start lesson · {chosen.length} of {PHOTO_LIMIT} selected

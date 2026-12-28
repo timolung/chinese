@@ -31,10 +31,10 @@ export function QuestionCard({
   const about = (c: string) => lookup(c, context(c));
   const label = (c: string) => meaning?.(c, context(c))?.label ?? shortMeaning(word.english, word.simplified);
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 [@media(max-height:640px)]:space-y-3">
       <div
         className={
-          "relative space-y-3 rounded-lg border bg-surface p-5 text-center " +
+          "relative space-y-3 rounded-lg border bg-surface p-5 text-center [@media(max-height:640px)]:space-y-2 [@media(max-height:640px)]:p-3 " +
           (picked === null
             ? `border-border ${shineOf(prize)}`
             : missed
@@ -82,7 +82,7 @@ export function QuestionCard({
             onClick={(e) => onPick(c, e.currentTarget)}
             className={
               "touch-manipulation rounded-lg border px-2 py-2 leading-tight transition-colors " +
-              (meaning ? "relative h-28 " : "") +
+              (meaning ? "relative h-28 [@media(max-height:640px)]:h-24 " : "") +
               (picked === null
                 ? "border-border bg-surface hover:border-accent-border hover:text-accent"
                 : c === answer
@@ -108,7 +108,7 @@ export function QuestionCard({
               </span>
             ) : (
               <>
-                <span className="zh block text-5xl leading-tight">{c}</span>
+                <span className="zh block text-5xl leading-tight [@media(max-height:640px)]:text-4xl">{c}</span>
                 <span className="mt-1 line-clamp-2 h-8 text-xs leading-4">
                   {missed ? about(c)?.gloss : null}
                 </span>

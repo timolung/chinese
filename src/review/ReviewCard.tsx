@@ -25,11 +25,11 @@ export function ReviewCard({ card, flipped, onFlip }: Props) {
       onClick={() => !flipped && onFlip()}
       className={
         "flex flex-1 flex-col rounded-lg border border-border bg-surface p-5 transition-colors duration-200 " +
-        (flipped ? "" : "cursor-pointer select-none hover:border-accent-border")
+        (flipped ? "min-h-28 shrink-0" : "min-h-48 cursor-pointer select-none hover:border-accent-border")
       }
     >
       <div className="flex flex-1 flex-col items-center justify-center gap-4">
-        <div className="zh text-7xl leading-none text-text">
+        <div className="zh break-all text-center text-[clamp(2.75rem,15vw,4.5rem)] leading-none text-text">
           {card.simplified}
         </div>
         {!flipped && showFrontHints ? (
@@ -46,7 +46,7 @@ export function ReviewCard({ card, flipped, onFlip }: Props) {
       </div>
       {!flipped && showFrontHints ? (
         <div className="flex items-center justify-center gap-2">
-          <SpeakButton text={card.simplified} size="md" />
+          <SpeakButton text={card.simplified} size="lg" />
           <button
             type="button"
             onClick={(e) => {
@@ -55,7 +55,7 @@ export function ReviewCard({ card, flipped, onFlip }: Props) {
             }}
             aria-pressed={peek}
             className={
-              "rounded-full border px-3 py-1.5 text-xs transition-colors duration-150 " +
+              "min-h-11 rounded-full border px-3 text-xs transition-colors duration-150 " +
               (peek
                 ? "border-accent-border bg-accent-bg text-accent-fg"
                 : "border-border bg-surface-raised text-text-muted hover:border-accent-border hover:text-accent")

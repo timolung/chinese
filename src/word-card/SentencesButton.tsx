@@ -11,17 +11,11 @@ export function SentencesButton({ id, word }: { id: string; word: string }) {
     <>
       <SentencesEntry word={word} onOpen={() => setOpen(true)} />
       {open ? (
-        <>
-          <div
-            onClick={() => setOpen(false)}
-            className="dim fixed inset-0 z-40 bg-black/40"
-          />
-          <WordPopup
-            token={{ text: word, vocab_id: id }}
-            initialView="sentences"
-            onClose={() => setOpen(false)}
-          />
-        </>
+        <WordPopup
+          token={{ text: word, vocab_id: id }}
+          initialView="sentences"
+          onClose={() => setOpen(false)}
+        />
       ) : null}
     </>
   );

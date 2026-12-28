@@ -46,7 +46,7 @@ export function Tabs({
           end={end}
           data-sound="pick"
           className={({ isActive }) =>
-            "relative rounded-md py-1.5 transition-colors duration-200 " +
+            "relative flex min-h-11 items-center rounded-md transition-colors duration-200 " +
             tabClassName +
             (isActive ? " text-accent-fg" : " text-text-muted hover:text-accent")
           }

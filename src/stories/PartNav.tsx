@@ -3,7 +3,7 @@
 type Props = { part: number; count: number; goTo: (part: number) => void };
 
 const BUTTON =
-  "touch-manipulation rounded-lg border border-border bg-surface px-4 py-3 text-sm text-text-muted transition-colors hover:border-accent-border hover:text-accent disabled:opacity-30";
+  "min-h-11 touch-manipulation rounded-lg border border-border bg-surface px-4 py-3 text-sm text-text-muted transition-colors hover:border-accent-border hover:text-accent disabled:opacity-30";
 
 export function PartNav({ part, count, goTo }: Props) {
   if (count < 2) return null;

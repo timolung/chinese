@@ -21,7 +21,7 @@ const BACKEND_TEMPLATE_URL =
   "https://docs.google.com/spreadsheets/d/16nwWRbFlkDiuLfUH8KJnMlvUxc9TZi3HDdZGjOw-3fk/edit?usp=sharing";
 
 const BUTTON =
-  "rounded-md border border-border px-4 py-2 text-sm text-text hover:border-accent-border hover:text-accent disabled:opacity-40";
+  "min-h-11 rounded-md border border-border px-4 py-2 text-sm text-text hover:border-accent-border hover:text-accent disabled:opacity-40";
 
 export function Profile() {
   const auth = useAuth();
