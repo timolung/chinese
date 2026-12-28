@@ -23,7 +23,6 @@ import { LessonTown } from "./routes/LessonTown.tsx";
 import { LessonSession } from "./routes/LessonSession.tsx";
 import { LessonSummary } from "./routes/LessonSummary.tsx";
 import { LessonStoryBar } from "./routes/LessonStoryBar.tsx";
-import { Video } from "./routes/Video.tsx";
 import { VideoPlayer } from "./routes/VideoPlayer.tsx";
 import { Feed } from "./routes/Feed.tsx";
 import { Stories } from "./routes/Stories.tsx";
@@ -89,9 +88,10 @@ const router = createHashRouter(
           <Route path="/review/games/timed" element={<TimedGame />} />
           <Route path="/review/games/lookalikes" element={<LookalikeSession />} />
           <Route path="/word/:id" element={<WordDetail />} />
-          <Route path="/video" element={<Video />} />
+          <Route path="/video" element={<Navigate to="/reels" replace />} />
           <Route path="/video/:id" element={<VideoPlayer />} />
-          <Route path="/feed" element={<Feed />} />
+          <Route path="/feed" element={<Navigate to="/reels" replace />} />
+          <Route path="/reels" element={<Feed />} />
           <Route path="/stories" element={<Stories />} />
           <Route path="/stories/:id" element={<StoryReader />} />
           <Route path="/stories/:id/summary" element={<StorySummary />} />

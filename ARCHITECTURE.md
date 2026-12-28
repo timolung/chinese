@@ -37,7 +37,7 @@ flowchart LR
   end
 
   subgraph App["React app (GH Pages)"]
-    UI[Learn / Dictionary / Stories /<br/>Feed / Saved / Profile]
+    UI[Learn / Dictionary / Stories /<br/>Reels / Profile]
   end
 
   subgraph Sheets["Google Sheets + Apps Script"]
@@ -108,8 +108,8 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/story-chars.json` | `rebuild-stories-index.mjs` | `{ [storyId]: "的12一5人" }` character counts, 1.2 MB | `src/coverage` "% readable" (lazy) |
 | `data/story-words.json` | `rebuild-stories-index.mjs` | words in each story, 3.3 MB | picks a lesson's closing story |
 | `data/cedict.json` | `build-cedict.mjs` | 11 MB dictionary, **gitignored**, built per deploy | `StoryReader` word lookup |
-| `data/feed.json` | `refresh-feed.mjs` | ~50 recent videos (anything under 14 days old is kept past the cap) | `/feed` |
-| `data/videos.json` | `import-video.mjs` | curated videos | `/video` |
+| `data/feed.json` | `refresh-feed.mjs` | ~50 recent videos (anything under 14 days old is kept past the cap) | `/reels` |
+| `data/videos.json` | `import-video.mjs` | curated videos | `/video/:id` |
 | `data/captions/<id>.json` | `refresh-feed.mjs`, `import-video.mjs` | tokenized cues per video | feed, `VideoPlayer` |
 
 `rebuild-stories-index.mjs` runs by itself before `npm run dev` and
@@ -315,11 +315,12 @@ work to a feature folder.
 | `/library`, `/library/grammar` | Dictionary, the last tab in Learn | `library`, `sentences` |
 | `/word/:id`, `/words/:bucket` | one word; a list of words | `word-card`, `similar-words`, `wordlist` |
 | `/stories`, `/stories/:id`, `…/summary` | stories | `stories`, `story-audio`, `story-english`, `coverage` |
-| `/feed`, `/video`, `/video/:id` | feed, saved videos | `feed`, `video` |
+| `/reels`, `/video/:id` | Reels and individual video links | `feed`, `video` |
 | `/profile` | streak, charts, leaderboard name, log out | `profile`, `leaderboard`, `login` |
 | `/leaderboard` | how members compare | `leaderboard` |
 
 "Dictionary" is still called library in the code and URLs.
+The old `/feed` and Saved gallery URLs redirect to `/reels`.
 
 ```mermaid
 flowchart TB
@@ -569,8 +570,8 @@ The sheet:
   | due | last_reviewed | review_count | correct_count | updated_at`.
   SM-2 flashcard state per vocab card. Written often; read every
   ~60s to reconcile across devices.
-  Non-vocab rows share the table by id prefix: `video:<id>` (saved
-  videos), `story:<id>` (stories read), `reading:<story id>` (open part and
+  Non-vocab rows share the table by id prefix: `story:<id>` (stories read),
+  `reading:<story id>` (open part and
   looked-up words of a story), `lesson:<word ids>` (lessons: see `lessonRows.ts` and `lessonResults.ts` for how results
   and the Great / Perfect award fit in the count columns),
   `game:<name>` (best score, in `correct_count`), `day:YYYY-MM-DD` (daily

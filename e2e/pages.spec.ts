@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, learned, test, vocab } from "./phone.ts";
 
 const [video] = JSON.parse(readFileSync("data/videos.json", "utf8"));
+const [reel] = JSON.parse(readFileSync("data/feed.json", "utf8"));
 const story = "chengyugushi-hsk1-ch01";
 const [word] = vocab;
 
@@ -16,9 +17,8 @@ const PAGES: [path: string, shows: string][] = [
   ["/library/grammar", "Pick a pattern"],
   [`/word/${word.id}`, word.pinyin],
   ["/words/learned", "300 total"],
-  ["/video", video.title_zh],
   [`/video/${video.id}`, video.title_zh],
-  ["/feed", "·"],
+  ["/reels", reel.title_zh],
   ["/stories", "Section filter"],
   [`/stories/${story}`, "守株待兔"],
   [`/stories/${story}/summary`, "This story's words"],
@@ -50,6 +50,21 @@ test("logs in, and says so when the password is wrong", async ({ phone, cloud })
   await page.keyboard.press("Enter");
   await expect(page.getByPlaceholder("Password")).toHaveCount(0);
   await expect(page.locator("main")).toContainText("41"); // words learned, from the sheet
+});
+
+test("Reels keeps the video feed and redirects its old links", async ({ phone }) => {
+  const page = await phone("/review");
+  await page.getByLabel("Open menu").click();
+  await page.getByRole("link", { name: "Reels", exact: true }).filter({ visible: true }).click();
+  await expect(page).toHaveURL(/#\/reels$/);
+  await expect(page.getByText(reel.title_zh, { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^(Unstar|Star)$/ })).toHaveCount(0);
+  await page.getByRole("button", { name: /Tap to unmute/ }).click();
+  await expect(page.getByRole("button", { name: "Mute", exact: true })).toBeVisible();
+  for (const oldPath of ["/feed", "/video"]) {
+    await page.goto(`./#${oldPath}`);
+    await expect(page).toHaveURL(/#\/reels$/);
+  }
 });
 
 test("the profile popup can close or go to Profile for the current account", async ({ phone }) => {

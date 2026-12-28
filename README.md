@@ -20,7 +20,7 @@ Personal Chinese learning site, built around the HSK 3.0 word list
 - **Stories**: about 1,100 chapters from HSK 1 up, with tap-to-define,
   read-along, and how much of each one you can read. Long ones open where
   you left off.
-- **Feed**: subtitled Chinese shorts, refreshed every 5 days.
+- **Reels**: subtitled Chinese shorts, refreshed every 5 days.
 - **Profile**: streaks, totals and charts, and a leaderboard.
 
 It is a static React app on GitHub Pages. Progress syncs through a Google

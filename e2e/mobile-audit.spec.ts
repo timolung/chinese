@@ -66,7 +66,9 @@ for (const width of [320, 393]) {
       await page.getByRole("button", { name: "More", exact: true }).click();
       await page.getByRole("button", { name: /photo/i }).click();
       await page.getByPlaceholder("Paste Chinese text").fill("衣服 裤子 衬衫 鞋 你 我 苹果 汉语");
-      await expect(page.getByRole("button", { name: /^Start lesson/ })).toBeVisible();
+      for (const word of ["衣服", "裤子", "衬衫", "鞋", "你", "我"])
+        await page.getByRole("button", { name: new RegExp(`^${word} `) }).click();
+      await expect(page.getByRole("button", { name: "Start lesson · 6 of 14 selected" })).toBeEnabled();
       await checkWidth();
     });
   }

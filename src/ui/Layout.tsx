@@ -12,7 +12,6 @@ type NavItem = {
   children?: { to: string; label: string }[];
 };
 
-// Tap "Feed" → /feed. Press-and-hold "Feed" → submenu with "Saved".
 const navItems: NavItem[] = [
   {
     to: "/review",
@@ -29,7 +28,7 @@ const navItems: NavItem[] = [
     children: [{ to: "/leaderboard", label: "Leaderboard" }],
   },
   { to: "/stories", label: "Stories" },
-  { to: "/feed", label: "Feed", children: [{ to: "/video", label: "Saved" }] },
+  { to: "/reels", label: "Reels" },
 ];
 const profileItem: NavItem = { to: "/profile", label: "Profile" };
 const barItems = [...navItems, profileItem]; // desktop

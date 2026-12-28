@@ -10,7 +10,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setAuth } from "../../src/data/auth.ts";
 import { checkAuth, fetchProgress, writeProgress } from "../../src/data/sync.ts";
 import { fakeSheet, runScript } from "../lib/fake-google.mjs";
-import { fetchSavedVideoIds } from "../lib/saved-videos.mjs";
 
 const CODE = new URL("./Code.gs", import.meta.url);
 const PASSWORD = "correct horse";
@@ -290,12 +289,5 @@ describe("with the site's own sync code", () => {
     await expect(writeProgress(word("w1"), "nope")).rejects.toThrow("unauthorized");
     setAuth({ profile: "custom", url, password: "nope" });
     await expect(fetchProgress()).rejects.toThrow("unauthorized");
-  });
-
-  it("tells the feed job which videos are saved", async () => {
-    await writeProgress([word("video:yt-a", { starred: true }), word("video:yt-b")], PASSWORD);
-    expect(await fetchSavedVideoIds(url, PASSWORD)).toEqual(new Set(["yt-a"]));
-    expect(await fetchSavedVideoIds(url, "nope")).toBeNull();
-    expect(await fetchSavedVideoIds(url, "")).toBeNull();
   });
 });

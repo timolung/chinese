@@ -110,18 +110,6 @@ curl -sL -H 'Content-Type: text/plain' \
 `"code":"unauthorized"` means wrong password. An HTML page, 404 or
 redirect error means the deployment isn't set to "Anyone" access.
 
-## 8. Feed refresh (Timo's backend only)
-
-The feed job reads which videos are saved, so it never removes them. Give
-it the password once; it prompts, so nothing lands in shell history:
-
-```bash
-gh secret set SHEETS_PASSWORD
-```
-
-Without it the job still adds videos but removes no old ones. Update it
-whenever the password changes.
-
 ## Rotating the deployment
 
 If you edit `Code.gs`, click **Deploy → Manage deployments → ✏️ Edit**
