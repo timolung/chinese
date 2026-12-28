@@ -53,6 +53,11 @@ describe("a game", () => {
   it("needs a few studied words", () => {
     expect(startGame(vocab.slice(0, 7, vocab, {}, "english"))).toBeNull();
   });
+  it.each(["english", "chinese"] as const)("draws %s choices without favoring the same part of speech", (language) => {
+    const pool = vocab.slice(0, 40);
+    const choices = (words: Vocab[]) => startGame(words, words, {}, language, seeded(7))!.drop.choices;
+    expect(choices(pool)).toEqual(choices(pool.map((word) => ({ ...word, pos: "n" }))));
+  });
   it("always has four different choices with one right, even with 8 words", () => {
     for (const studied of [vocab.slice(0, 8), vocab.filter((v) => v.hsk_level <= 3)]) {
       const rng = seeded(studied.length);
