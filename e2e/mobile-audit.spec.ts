@@ -85,6 +85,10 @@ for (const width of [320, 393]) {
       await page.goForward();
       await expect(page).toHaveURL(/#\/review\/lessons\/more$/);
       await page.getByRole("button", { name: /photo/i }).click();
+      const camera = (await page.getByRole("button", { name: "Take photo" }).boundingBox())!;
+      const library = (await page.getByRole("button", { name: "Choose photo" }).boundingBox())!;
+      expect(Math.min(camera.height, camera.width, library.height, library.width)).toBeGreaterThanOrEqual(44);
+      expect(library.x - camera.x - camera.width).toBeGreaterThanOrEqual(8);
       await page.getByPlaceholder("Paste Chinese text").fill("衣服 裤子 衬衫 鞋 你 我 苹果 汉语");
       for (const word of ["衣服", "裤子", "衬衫", "鞋", "你", "我"])
         await page.getByRole("button", { name: new RegExp(`^${word} `) }).click();

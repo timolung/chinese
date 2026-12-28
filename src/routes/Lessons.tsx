@@ -47,7 +47,7 @@ export function Lessons() {
         />
         <ModeCard
           title="Lesson from a photo"
-          hint="Paste Chinese text and pick your words"
+          hint="Take or choose a photo and pick your words"
           disabled={false}
           onClick={() => navigate("/review/lessons/photo")}
         />

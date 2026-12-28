@@ -3,6 +3,7 @@ import { useKnownCharacters } from "../data/knownCharacters.ts";
 import { useProgress } from "../data/useProgress.ts";
 import { useVocab } from "../data/useVocab.ts";
 import { useStartLesson } from "../lesson/useStartLesson.ts";
+import { PhotoEditor } from "../photo/PhotoEditor.tsx";
 import { BackLink } from "../ui/BackLink.tsx";
 import { photoCoverage, photoDictionary, PHOTO_LIMIT } from "./photoWords.ts";
 
@@ -21,14 +22,10 @@ export function PhotoLesson() {
     <div className="mx-auto max-w-md space-y-4">
       <BackLink to="/review/lessons/more" label="More lessons" />
       <h1 className="font-display text-3xl font-medium">Lesson from a photo</h1>
-      <label className="block text-sm text-text-muted">
-        Copy Chinese text with Live Text in Photos and paste it here. The text stays on this device.
-        <textarea className="zh mt-2 block w-full rounded-lg border border-border bg-surface p-3 text-lg text-text"
-          rows={4} value={text} placeholder="Paste Chinese text" onChange={(e) => {
-            setText(e.target.value);
-            setChosen([]);
-          }} />
-      </label>
+      <PhotoEditor text={text} onChange={(value) => {
+        setText(value);
+        setChosen([]);
+      }} />
       {coverage && <p className="text-sm text-accent-fg">You know {coverage.pct}% of the characters.</p>}
       {words.length ? (
         <>

@@ -159,3 +159,48 @@ test("photo words are chosen once and saved in text order", async ({ cloud, phon
   const ids = ["衣服", "苹果"].map((s) => vocab.find((v) => v.simplified === s)!.id);
   await expect.poll(() => cloud.find("lesson:")?.id).toBe(`lesson:${ids}`);
 });
+
+test("camera and library photos supply editable lesson words", async ({ cloud, phone }) => {
+  const page = await phone("/review/lessons/more");
+  let ocrRequests = 0;
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.startsWith("/chinese/ocr/")) ocrRequests++;
+  });
+  await tile(page, "Lesson from a photo").tap();
+  const editor = page.getByPlaceholder("Paste Chinese text");
+  await expect(editor).toBeVisible();
+  expect(ocrRequests).toBe(0);
+
+  const openPicker = async (name: string) => {
+    const [picker] = await Promise.all([
+      page.waitForEvent("filechooser"),
+      page.getByRole("button", { name }).tap(),
+    ]);
+    expect(await picker.element().getAttribute("accept")).toBe("image/*");
+    return picker;
+  };
+  const camera = await openPicker("Take photo");
+  expect(await camera.element().getAttribute("capture")).toBe("environment");
+  await camera.setFiles({
+    name: "invalid.jpg",
+    mimeType: "image/jpeg",
+    buffer: Buffer.from("invalid image"),
+  });
+  await expect(page.getByRole("alert").filter({ hasText: "Couldn’t open this photo" })).toBeVisible();
+
+  const library = await openPicker("Choose photo");
+  expect(await library.element().getAttribute("capture")).toBeNull();
+  await library.setFiles("e2e/fixtures/photo-lesson.png");
+  await expect(editor).toHaveValue(/苹果[\s\S]*衣服/, { timeout: 20_000 });
+  expect(ocrRequests).toBeGreaterThan(0);
+  await expect(tile(page, "苹果")).toBeVisible();
+  await expect(tile(page, "衣服")).toBeVisible();
+
+  await editor.fill("苹果");
+  await expect(tile(page, "衣服")).toHaveCount(0);
+  await tile(page, "苹果").tap();
+  await tile(page, "Start lesson · 1 of 14").tap();
+  await rateCard(page, "Good");
+  const apple = vocab.find((v) => v.simplified === "苹果")!;
+  await expect.poll(() => cloud.find("lesson:")?.id).toBe(`lesson:${apple.id}`);
+});
