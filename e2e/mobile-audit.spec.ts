@@ -66,9 +66,9 @@ for (const width of [320, 393]) {
       await page.goto("./#/review/lessons");
       await expect(page.getByRole("button", { name: "More", exact: true })).toBeVisible();
       await checkWidth();
-      await page.getByRole("button", { name: "More", exact: true }).click();
-      await expect(page).toHaveURL(/#\/review$/);
       const words = page.getByRole("link", { name: "Words", exact: true });
+      await words.click();
+      await expect(page).toHaveURL(/#\/review$/);
       await expect(words).toHaveAttribute("aria-current", "page");
       await expect.poll(async () => {
         const highlight = await words.locator("..").locator(":scope > span[aria-hidden] > span").boundingBox();
@@ -79,7 +79,7 @@ for (const width of [320, 393]) {
       await page.getByRole("button", { name: "Back to Lessons" }).click();
       await expect(page).toHaveURL(/#\/review\/lessons$/);
       await page.getByRole("button", { name: "More", exact: true }).click();
-      await page.getByRole("link", { name: "More lessons", exact: true }).click();
+      await expect(page).toHaveURL(/#\/review\/lessons\/more$/);
       await page.getByRole("button", { name: /photo/i }).click();
       await page.getByPlaceholder("Paste Chinese text").fill("衣服 裤子 衬衫 鞋 你 我 苹果 汉语");
       for (const word of ["衣服", "裤子", "衬衫", "鞋", "你", "我"])
