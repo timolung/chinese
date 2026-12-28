@@ -22,6 +22,32 @@ test("a flashcard session saves every rating", async ({ cloud, phone }) => {
   }).toPass();
 });
 
+test("closing a sentence word returns to the same sentences on a flashcard", async ({ cloud, phone }) => {
+  const bag = vocab.find(({ simplified }) => simplified === "书包")!;
+  cloud.add(...learned([bag], { due: "2026-01-01T00:00:00.000Z" }));
+  const page = await phone();
+  await page.getByText("Due today").click();
+  await page.getByText(bag.simplified, { exact: true }).click();
+  await page.getByRole("button", { name: /^Sentences \(/ }).click();
+
+  const sheets = page.locator('dialog[open][aria-label="Word definition"]');
+  const row = sheets.first().getByRole("listitem").first();
+  await row.getByRole("button", { name: "Show pinyin" }).click();
+  const word = row.locator("p.zh button").first();
+  const text = await word.innerText();
+  await word.click();
+  await expect(sheets).toHaveCount(2);
+  await expect(sheets.last().getByText(text, { exact: true }).first()).toBeVisible();
+  await sheets.last().getByRole("button", { name: "Close word definition" }).click();
+
+  await expect(sheets).toHaveCount(1);
+  await expect(word).toHaveText(text);
+  await expect(row.getByRole("button", { name: "Show English" })).toBeVisible();
+  await sheets.first().getByRole("button", { name: "Close word definition" }).click();
+  await expect(sheets).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Sentences \(/ })).toBeVisible();
+});
+
 for (const type of ["Fill-in", "Word order", "Translate"])
   test(`sentence practice grades ${type}`, async ({ cloud, phone }) => {
     cloud.add(...learned(hsk(1).slice(0, 200)));

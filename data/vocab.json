@@ -13154,13 +13154,13 @@
     "simplified": "省",
     "pinyin": "shěng",
     "english": [
-      "province",
-      "to save",
-      "to economize"
+      "to save (money, time, or effort)",
+      "to economize",
+      "province"
     ],
     "hsk_level": 2,
     "section": "actions-common",
-    "pos": "n",
+    "pos": "v",
     "classifier": {
       "simplified": "个",
       "pinyin": "ge4"

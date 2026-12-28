@@ -3,18 +3,18 @@
 
 import { useState } from "react";
 import { SentencesEntry } from "../sentences/SentencesEntry.tsx";
-import { WordPopup } from "./WordPopup.tsx";
+import { WordPopup, type WordPopupToken } from "./WordPopup.tsx";
 
 export function SentencesButton({ id, word }: { id: string; word: string }) {
-  const [open, setOpen] = useState(false);
+  const [token, setToken] = useState<WordPopupToken | null>(null);
   return (
     <>
-      <SentencesEntry word={word} onOpen={() => setOpen(true)} />
-      {open ? (
+      <SentencesEntry word={word} onOpen={() => setToken({ text: word, vocab_id: id })} />
+      {token ? (
         <WordPopup
-          token={{ text: word, vocab_id: id }}
+          token={token}
           initialView="sentences"
-          onClose={() => setOpen(false)}
+          onClose={() => setToken(null)}
         />
       ) : null}
     </>

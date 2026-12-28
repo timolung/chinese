@@ -32,26 +32,22 @@ type Props = {
   initialView?: "word" | "sentences";
 };
 
-export function WordPopup({ token: tokenProp, onClose, initialView }: Props) {
+export function WordPopup({ token, onClose, initialView }: Props) {
   const vocab = useVocab();
-  // Local view state: sentence list, mixed-up words, or a word tapped
-  // inside either.
   // Reset whenever the caller passes a different token.
-  const [base, setBase] = useState(tokenProp);
+  const [base, setBase] = useState(token);
   const [view, setView] = useState<"word" | "sentences" | "similar">(
     initialView ?? "word",
   );
-  const [override, setOverride] = useState<WordPopupToken | null>(null);
-  if (base !== tokenProp) {
-    setBase(tokenProp);
+  const [child, setChild] = useState<WordPopupToken | null>(null);
+  if (base !== token) {
+    setBase(token);
     setView(initialView ?? "word");
-    setOverride(null);
+    setChild(null);
   }
-  const token = override ?? tokenProp;
-  const onSentenceTokenTap = (word: string) => {
+  const openWord = (word: string) => {
     const hit = vocab.find((x) => x.simplified === word);
-    setOverride({ text: word, vocab_id: hit?.id ?? null });
-    setView("word");
+    setChild({ text: word, vocab_id: hit?.id ?? null });
   };
   const v = token.vocab_id
     ? (vocab.find((x) => x.id === token.vocab_id) ?? null)
@@ -62,20 +58,20 @@ export function WordPopup({ token: tokenProp, onClose, initialView }: Props) {
   const english = v?.english ?? token.cedict?.english ?? [];
   const meta = v ? vocabMeta(v) : token.cedict ? "CEDICT" : "No dictionary entry";
 
-  return (
+  const sheet = (
     <BottomSheet label="Word definition" onClose={onClose}>
       <div className="space-y-3">
         {view === "sentences" && v ? (
           <SentenceListPanel
             word={v.simplified}
             onBack={() => setView("word")}
-            onTokenTap={onSentenceTokenTap}
+            onTokenTap={openWord}
           />
         ) : view === "similar" && v ? (
           <SimilarWordsPanel
             word={v.simplified}
             onBack={() => setView("word")}
-            onWordTap={onSentenceTokenTap}
+            onWordTap={openWord}
           />
         ) : (
           <>
@@ -112,5 +108,12 @@ export function WordPopup({ token: tokenProp, onClose, initialView }: Props) {
         )}
       </div>
     </BottomSheet>
+  );
+
+  return (
+    <>
+      {sheet}
+      {child ? <WordPopup token={child} onClose={() => setChild(null)} /> : null}
+    </>
   );
 }
