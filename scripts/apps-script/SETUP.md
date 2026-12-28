@@ -4,12 +4,9 @@ One-time setup. After this, writes from the site land in your sheet.
 
 ## 1. Create the spreadsheet
 
-1. Go to [Google Sheets](https://sheets.new) and create a new sheet.
-2. Name it something like `chinese-sync` (name doesn't matter).
-3. You'll see one tab called `Sheet1`. Rename it to **`progress`**.
-   (Enrichment lives in the repo as `data/enrichment.json`, not here.)
+1. Go to [Google Sheets Backend Template]([https://sheets.new](https://docs.google.com/spreadsheets/d/16nwWRbFlkDiuLfUH8KJnMlvUxc9TZi3HDdZGjOw-3fk/edit?usp=sharing)) and duplicate to your own Google Drive.
 
-## 2. Add header rows
+## 2. Ensure headers match the following
 
 In **`progress`** (row 1):
 
@@ -109,18 +106,6 @@ curl -sL -H 'Content-Type: text/plain' \
 `{"ok":true,"data":{}}` means reachable and the password matches;
 `"code":"unauthorized"` means wrong password. An HTML page, 404 or
 redirect error means the deployment isn't set to "Anyone" access.
-
-## 8. Feed refresh (Timo's backend only)
-
-The feed job reads which videos are saved, so it never removes them. Give
-it the password once; it prompts, so nothing lands in shell history:
-
-```bash
-gh secret set SHEETS_PASSWORD
-```
-
-Without it the job still adds videos but removes no old ones. Update it
-whenever the password changes.
 
 ## Rotating the deployment
 
