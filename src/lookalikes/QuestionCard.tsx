@@ -1,5 +1,4 @@
-// Fill the gap with a character or its English meaning. When the whole
-// word is one character, show that character for English answers.
+// Fill the gap with a character or its English meaning.
 // After a miss, show each choice's sound and meaning without moving it.
 
 import { useCharBreakdown } from "../breakdown-drilldown/useCharBreakdown.ts";
@@ -44,44 +43,31 @@ export function QuestionCard({
         }
       >
         {!prize ? null : picked ? <Sparks /> : <PrizeLabel prize={prize} />}
-        {meaning && word.simplified === answer ? (
-          <>
-            <p className={`zh text-7xl leading-none ${picked ? "text-accent" : ""}`}>
-              <span className={`mx-auto block w-fit ${metal}`}>{answer}</span>
-            </p>
-            <p className={`h-7 font-display text-xl ${picked ? "" : "invisible"}`}>
-              {about(answer)?.pinyin}
-            </p>
-          </>
-        ) : (
-          <>
-            <p className="zh text-5xl leading-none">
-              <span className={`mx-auto flex w-fit gap-1 ${metal}`}>
-                {[...word.simplified].map((c, i) =>
-                  c !== answer ? (
-                    <span key={i}>{c}</span>
-                  ) : picked ? (
-                    <span key={i} className={prize ? "" : "text-accent"}>{c}</span>
-                  ) : (
-                    <span
-                      key={i}
-                      role="img"
-                      aria-label="missing character"
-                      className="inline-block h-[1em] w-[1em] rounded-md border-2 border-dashed border-text-dim"
-                    />
-                  ),
-                )}
-              </span>
-            </p>
-            <p className="font-display text-xl">{word.pinyin}</p>
-            {meaning ? (
-              <p className="truncate text-sm text-text-muted">
-                {picked ? shortMeaning(word.english, word.simplified) : "Meaning of the missing character?"}
-              </p>
-            ) : (
-              <p className="text-sm">{word.english.slice(0, 3).join("; ")}</p>
+        <p className="zh text-5xl leading-none">
+          <span className={`mx-auto flex w-fit gap-1 ${metal}`}>
+            {[...word.simplified].map((c, i) =>
+              c !== answer ? (
+                <span key={i}>{c}</span>
+              ) : picked ? (
+                <span key={i} className={prize ? "" : "text-accent"}>{c}</span>
+              ) : (
+                <span
+                  key={i}
+                  role="img"
+                  aria-label="missing character"
+                  className="inline-block h-[1em] w-[1em] rounded-md border-2 border-dashed border-text-dim"
+                />
+              ),
             )}
-          </>
+          </span>
+        </p>
+        <p className="font-display text-xl">{word.pinyin}</p>
+        {meaning || word.simplified === answer ? (
+          <p className="h-5 truncate text-sm text-text-muted">
+            {picked ? shortMeaning(word.english, word.simplified) : null}
+          </p>
+        ) : (
+          <p className="text-sm">{word.english.slice(0, 3).join("; ")}</p>
         )}
       </div>
 

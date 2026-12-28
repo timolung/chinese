@@ -54,6 +54,12 @@ describe("askable", () => {
     const progress = { ...learn("爱情"), 心情: row("new") } as unknown as Progress;
     expect(askable(deckOf(vocab, progress, lookalikes)).get("情")).toHaveLength(1);
   });
+  it("excludes single-character homophones even outside the vocabulary", () => {
+    const game = deckOf([word("包", "bāo")], learn("包"), { 包: "胞泡" });
+    const gloss = { 胞: { pinyin: "bāo" }, 泡: { pinyin: "pào" } };
+    for (const meaning of [undefined, (c: string) => toMeaning([c])])
+      expect(askable({ ...game, gloss, meaning }).get("包")![0].wrong).toEqual(["泡"]);
+  });
   it("never offers a character that makes a word with the same sound", () => {
     expect(askable(deckOf(vocab, learn("工作"), lookalikes)).get("作")![0].wrong).toEqual(["昨"]);
   });

@@ -1,6 +1,5 @@
 // A round of look-alike questions: how many before the time is up? A studied
 // word with one character missing. Choose that character or its meaning.
-// Single characters stay visible when choosing their English meaning.
 // One minute and three lives, and right answers earn more of both; a missed
 // character comes back until it is right. Pure; never touches word progress.
 
@@ -34,6 +33,7 @@ export type Deck = {
   vocab: Vocab[];
   progress: Progress;
   lookalikes: Lookalikes;
+  gloss?: Record<string, { pinyin: string }>; // characters outside the word list
   // Set when answering in English; null = no usable meaning.
   meaning?: (char: string, word?: string) => Meaning | null;
 };
@@ -71,12 +71,17 @@ function distinct(
 }
 
 // Every character that can be asked about, with the words to ask it in.
-export function askable({ words, vocab, progress, lookalikes, meaning }: Deck): Askable {
+export function askable({ words, vocab, progress, lookalikes, gloss, meaning }: Deck): Askable {
   const studied = charactersOf(vocab, progress, ["learned", "learning"]);
   const pinyinOf = new Map<string, Set<string>>();
   for (const v of vocab) {
     if (!pinyinOf.has(v.simplified)) pinyinOf.set(v.simplified, new Set());
     pinyinOf.get(v.simplified)!.add(v.pinyin);
+  }
+
+  // With just a blank and pinyin, a homophone would also be right.
+  for (const [char, info] of Object.entries(gloss ?? {})) {
+    if (!pinyinOf.has(char)) pinyinOf.set(char, new Set([info.pinyin]));
   }
 
   const out: Askable = new Map();
@@ -85,10 +90,8 @@ export function askable({ words, vocab, progress, lookalikes, meaning }: Deck): 
     for (const answer of new Set(word.simplified)) {
       const alike = [...(lookalikes[answer] ?? "")].filter(
         (c) =>
-          (meaning && word.simplified === answer) ||
-          (!word.simplified.includes(c) &&
-            // Would also be right: another word that sounds the same.
-            !pinyinOf.get(word.simplified.replaceAll(answer, c))?.has(word.pinyin)),
+          !word.simplified.includes(c) &&
+          !pinyinOf.get(word.simplified.replaceAll(answer, c))?.has(word.pinyin),
       );
       const sorted = [
         ...alike.filter((c) => studied.has(c)),

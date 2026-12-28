@@ -16,20 +16,21 @@ const lookalikes = raw as Lookalikes;
 export function useDeck(words: Vocab[], answerIn: AnswerIn): Deck | null {
   const vocab = useVocab();
   const { data: progress } = useProgress();
+  const gloss = useCharGloss();
   const meaning = useCharMeaning();
   return useMemo(() => {
-    const deck = { words, vocab, progress, lookalikes };
+    if (!gloss) return null;
+    const deck = { words, vocab, progress, lookalikes, gloss };
     if (answerIn === "chinese") return deck;
     return meaning && { ...deck, meaning };
-  }, [words, vocab, progress, meaning, answerIn]);
+  }, [words, vocab, progress, gloss, meaning, answerIn]);
 }
 
 function useCharMeaning() {
   const { lookup } = useCharBreakdown();
   const readings = useCharReadings();
-  const loaded = useCharGloss() !== null && readings !== null;
   return useMemo(() => {
-    if (!loaded) return null;
+    if (!readings) return null;
     const cache = new Map<string, Meaning | null>();
     return (char: string, word = char): Meaning | null => {
       const key = readings[char] ? char + word : char;
@@ -43,5 +44,5 @@ function useCharMeaning() {
       }
       return cache.get(key)!;
     };
-  }, [loaded, lookup, readings]);
+  }, [lookup, readings]);
 }

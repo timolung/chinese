@@ -30,9 +30,13 @@ for (const language of ["english", "chinese"])
         return copy.textContent;
       });
       const [word, answer, meaning] = examples.find(([w, c]) =>
-        prompt === (language === "english" && w === c ? w : w.replaceAll(c, "_")),
+        prompt === w.replaceAll(c, "_"),
       )!;
       expect(remaining.delete(word)).toBe(true);
+      const card = main.locator("p.zh").first().locator("..");
+      await expect(card).toContainText(words.find((w) => w.simplified === word)!.pinyin);
+      if (language === "english" || word === answer)
+        await expect(card.locator("p.text-sm")).toBeEmpty();
       const right = main.getByRole("button", { name: language === "english" ? meaning : answer, exact: true });
       const revealed = await right.evaluate(async (b: HTMLButtonElement) => {
         b.click();
