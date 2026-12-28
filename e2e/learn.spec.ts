@@ -35,9 +35,21 @@ test("closing a sentence word returns to the same sentences on a flashcard", asy
   await row.getByRole("button", { name: "Show pinyin" }).click();
   const word = row.locator("p.zh button").first();
   const text = await word.innerText();
-  await word.click();
+  await word.tap();
   await expect(sheets).toHaveCount(2);
-  await expect(sheets.last().getByText(text, { exact: true }).first()).toBeVisible();
+  const definition = sheets.last();
+  const glyph = definition.getByText(text, { exact: true }).first();
+  await expect(glyph).toBeVisible();
+  await definition.getByRole("button", { name: "Star", exact: true }).tap();
+  await expect(definition.getByRole("button", { name: "Unstar", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(sheets).toHaveCount(2);
+  await glyph.tap();
+
+  await expect(sheets).toHaveCount(1);
+  await expect(row.getByRole("button", { name: "Show English" })).toBeVisible();
+
+  await word.tap();
+  await expect(sheets).toHaveCount(2);
   await sheets.last().getByRole("button", { name: "Close word definition" }).click();
 
   await expect(sheets).toHaveCount(1);

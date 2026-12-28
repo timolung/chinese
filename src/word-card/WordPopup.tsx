@@ -28,11 +28,12 @@ export type WordPopupToken = {
 type Props = {
   token: WordPopupToken;
   onClose?: () => void;
+  dismissOnContentTap?: boolean;
   // Open straight into the sentence list (flashcard entry point).
   initialView?: "word" | "sentences";
 };
 
-export function WordPopup({ token, onClose, initialView }: Props) {
+export function WordPopup({ token, onClose, initialView, dismissOnContentTap }: Props) {
   const vocab = useVocab();
   // Reset whenever the caller passes a different token.
   const [base, setBase] = useState(token);
@@ -59,7 +60,11 @@ export function WordPopup({ token, onClose, initialView }: Props) {
   const meta = v ? vocabMeta(v) : token.cedict ? "CEDICT" : "No dictionary entry";
 
   const sheet = (
-    <BottomSheet label="Word definition" onClose={onClose}>
+    <BottomSheet
+      label="Word definition"
+      onClose={onClose}
+      dismissOnContentTap={dismissOnContentTap && view === "word"}
+    >
       <div className="space-y-3">
         {view === "sentences" && v ? (
           <SentenceListPanel
@@ -113,7 +118,13 @@ export function WordPopup({ token, onClose, initialView }: Props) {
   return (
     <>
       {sheet}
-      {child ? <WordPopup token={child} onClose={() => setChild(null)} /> : null}
+      {child ? (
+        <WordPopup
+          token={child}
+          onClose={() => setChild(null)}
+          dismissOnContentTap={view === "sentences"}
+        />
+      ) : null}
     </>
   );
 }
