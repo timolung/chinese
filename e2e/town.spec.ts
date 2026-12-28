@@ -87,7 +87,10 @@ test("a town board opens its words, with unfinished lessons first", async ({ clo
   const first = learnOrder(vocab)[0];
   cloud.add(...learned([first]));
   const page = await phone("/review/lessons");
-  await page.getByRole("button", { name: /Town 1 / }).click();
+  const board = page.getByRole("button", { name: /Town 1 / });
+  await expect(board).toBeVisible();
+  expect((await board.boundingBox())!.width).toBeGreaterThan(page.viewportSize()!.width * 0.8);
+  await board.click();
   await expect(page.getByRole("heading", { level: 2 }).first()).toContainText(/Next lesson|To come/);
   await page.getByRole("button", { name: new RegExp(`^${first.simplified} `) }).first().click();
   await expect(page.locator(".rise")).toContainText(first.english[0]);

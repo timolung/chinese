@@ -82,7 +82,7 @@ export const Town = memo(function Town({ n, theme, buildings, onOpen, onBoard, m
             ))}
           </svg>
           <button type="button" onClick={onBoard} data-tap="drop"
-            className="absolute inset-x-[4%] rounded-lg border border-border bg-surface px-3 py-1.5 text-left text-xs text-text-muted"
+            className="absolute! inset-x-[4%] rounded-lg border border-border bg-surface px-3 py-1.5 text-left text-xs text-text-muted"
             style={{ top: `${(60 / HEIGHT) * 100}%` }}>
             <p className="flex items-baseline justify-between gap-2">
               <span><b className="zh mr-2 text-xl font-medium text-text">{zh}</b>{py}</span>
