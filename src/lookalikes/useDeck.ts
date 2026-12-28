@@ -26,18 +26,22 @@ export function useDeck(words: Vocab[], answerIn: AnswerIn): Deck | null {
 
 function useCharMeaning() {
   const { lookup } = useCharBreakdown();
-  const loaded = [useCharGloss(), useCharReadings()].every((d) => d !== null);
+  const readings = useCharReadings();
+  const loaded = useCharGloss() !== null && readings !== null;
   return useMemo(() => {
     if (!loaded) return null;
     const cache = new Map<string, Meaning | null>();
-    return (char: string): Meaning | null => {
-      if (!cache.has(char)) {
-        const info = lookup(char, char);
-        const m = info && toMeaning(info.vocab?.english ?? [info.gloss, ...(info.more ?? [])], char);
+    return (char: string, word = char): Meaning | null => {
+      const key = readings[char] ? char + word : char;
+      if (!cache.has(key)) {
+        const info = lookup(char, word);
+        // A different reading (会 in 会计) has its own meanings.
+        const usual = info?.readIn ? undefined : info?.vocab?.english;
+        const m = info && toMeaning(usual ?? [info.gloss, ...(info.more ?? [])], info.readIn ? "" : char);
         const usable = m && m.label && m.label.length <= 60 && !/\p{Script=Han}/u.test(m.label);
-        cache.set(char, usable ? m : null);
+        cache.set(key, usable ? m : null);
       }
-      return cache.get(char)!;
+      return cache.get(key)!;
     };
-  }, [loaded, lookup]);
+  }, [loaded, lookup, readings]);
 }

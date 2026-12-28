@@ -1,6 +1,6 @@
 // A round of look-alike questions: how many before the time is up? A studied
-// word with one character missing, and similar characters to choose from. Or,
-// answering in English, the character alone with the meanings of similar ones.
+// word with one character missing. Choose that character or its meaning.
+// Single characters stay visible when choosing their English meaning.
 // One minute and three lives, and right answers earn more of both; a missed
 // character comes back until it is right. Pure; never touches word progress.
 
@@ -35,7 +35,7 @@ export type Deck = {
   progress: Progress;
   lookalikes: Lookalikes;
   // Set when answering in English; null = no usable meaning.
-  meaning?: (char: string) => Meaning | null;
+  meaning?: (char: string, word?: string) => Meaning | null;
 };
 
 export const ROUND_MS = 60_000; // to start with
@@ -56,11 +56,10 @@ type Askable = Map<string, { word: Vocab; wrong: string[]; weight: number }[]>;
 // The characters whose meaning can't be confused with the answer's or with
 // each other's.
 function distinct(
-  answer: string,
+  own: Meaning | null,
   chars: string[],
   meaning: (char: string) => Meaning | null,
 ): string[] {
-  const own = meaning(answer);
   if (!own) return [];
   const taken = [own];
   return chars.filter((c) => {
@@ -86,7 +85,7 @@ export function askable({ words, vocab, progress, lookalikes, meaning }: Deck): 
     for (const answer of new Set(word.simplified)) {
       const alike = [...(lookalikes[answer] ?? "")].filter(
         (c) =>
-          meaning !== undefined ||
+          (meaning && word.simplified === answer) ||
           (!word.simplified.includes(c) &&
             // Would also be right: another word that sounds the same.
             !pinyinOf.get(word.simplified.replaceAll(answer, c))?.has(word.pinyin)),
@@ -95,7 +94,8 @@ export function askable({ words, vocab, progress, lookalikes, meaning }: Deck): 
         ...alike.filter((c) => studied.has(c)),
         ...alike.filter((c) => !studied.has(c)),
       ];
-      const wrong = (meaning ? distinct(answer, sorted, meaning) : sorted).slice(0, MAX_WRONG);
+      const options = meaning ? distinct(meaning(answer, word.simplified), sorted, meaning) : sorted;
+      const wrong = options.slice(0, MAX_WRONG);
       if (wrong.length === 0) continue;
       if (!out.has(answer)) out.set(answer, []);
       out.get(answer)!.push({
@@ -161,21 +161,13 @@ export function answer(
   if (right) return { ...round, answers };
 
   const words = askable(deck).get(question.answer) ?? [];
-  const others = words.filter((w) => w.word.simplified !== question.word.simplified);
+  // Keep the mix-up only in a context where it is still a wrong answer.
+  const others = words.filter((w) => w.word.simplified !== question.word.simplified && w.wrong.includes(picked));
   const other = others.length > 0 ? pickWeighted(others, rng) : null;
   const again: Question = {
     word: other?.word ?? question.word,
     answer: question.answer,
-    // Always offer the one it was mistaken for.
-    choices: shuffle(
-      [
-        question.answer,
-        ...new Set([picked, ...(other?.wrong ?? question.choices)]),
-      ]
-        .filter((c, i, all) => all.indexOf(c) === i)
-        .slice(0, MAX_WRONG + 1),
-      rng,
-    ),
+    choices: shuffle(other ? [question.answer, ...other.wrong] : question.choices, rng),
     retry: true,
   };
   const questions = [...round.questions];

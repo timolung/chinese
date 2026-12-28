@@ -74,6 +74,16 @@ describe("answering in English", () => {
   it("skips characters without a usable meaning", () => {
     expect(askable({ ...deck, meaning }).has("很")).toBe(false);
   });
+  it("rules out look-alikes that also fit the word and its pinyin", () => {
+    const game = deckOf(vocab, learn("工作"), lookalikes);
+    const meaning = (c: string) => toMeaning([c]);
+    expect(askable({ ...game, meaning }).get("作")![0].wrong).toEqual(["昨"]);
+  });
+  it("skips a character with no meaning of its own in this word", () => {
+    const game = deckOf([word("便"), word("便宜")], learn("便", "便宜"), { 便: "使" });
+    const meaning = (c: string, word?: string) => word === "便宜" ? null : toMeaning([c]);
+    expect(askable({ ...game, meaning }).get("便")?.map(({ word }) => word.simplified)).toEqual(["便"]);
+  });
 });
 
 describe("startRound", () => {
@@ -139,6 +149,14 @@ describe("a round", () => {
   it("reuses the word when there is no other", () => {
     const first = answer(start, "情", 900, deck);
     expect(answer(next(first), "已", 900, deck).questions[2].word.simplified).toBe("自己");
+  });
+  it("does not retry in a word where the mistaken choice would also fit", () => {
+    const words = [word("他人", "tārén"), word("他们", "tāmen"), word("她们", "tāmen")];
+    const game = deckOf(words, learn("他人", "他们"), { 他: "她地" });
+    const question = { word: words[0], answer: "他", choices: ["他", "她", "地"], retry: false };
+    const again = answer({ ...start, questions: [question] }, "她", 900, game).questions[1];
+    expect(again.word.simplified).toBe("他人");
+    expect(again.choices).toContain("她");
   });
   it("ignores a second tap and waits for an answer", () => {
     const r = answer(start, "情", 900, deck);
