@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { seconds, type GameName, type GameRecord } from "../games/scores.ts";
+import { LESSONS_PATH, lessonsNow } from "../ui/lessonNavigation.ts";
 import { AwardTiles } from "./AwardTiles.tsx";
 import { StreakIcon } from "./icons.tsx";
 
@@ -53,6 +54,7 @@ function Tile({
   return (
     <Link
       to={to}
+      state={to === LESSONS_PATH ? lessonsNow : undefined}
       onClick={onClick}
       data-tap="drop"
       data-sound="open"
@@ -90,10 +92,14 @@ export function ProgressStats({
 }) {
   return (
     <div className="space-y-2">
+      <p className="text-xs text-text-muted">Click to navigate</p>
       <div className="grid grid-cols-2 gap-2">
-        <Tile label="Current streak" value={current} icon={current > 0 ? <StreakIcon days={current} /> : null} />
-        <Tile label="Longest streak" value={longest} icon={longest > 0 ? <StreakIcon days={longest} /> : null} />
+        <Tile label="Current streak" value={current} icon={current > 0 ? <StreakIcon days={current} /> : null} to={LESSONS_PATH} />
+        <Tile label="Longest streak" value={longest} icon={longest > 0 ? <StreakIcon days={longest} /> : null} to={LESSONS_PATH} />
       </div>
+      <AwardTiles counts={totals}>
+        <Tile label="Lessons" value={totals.lessons} to={LESSONS_PATH} />
+      </AwardTiles>
       <div className="grid grid-cols-3 gap-2">
         <Tile label="Learned" value={totals.learned} tone="learned" to="/words/learned?from=profile" />
         <Tile label="Learning" value={totals.learning} tone="learning" to="/words/learning?from=profile" />
@@ -103,9 +109,6 @@ export function ProgressStats({
         <Tile label="Sentences" value={totals.sentences} to="/review/sentences" />
         <Tile label="Stories" value={totals.stories} to="/stories" onClick={onOpenStories} />
       </div>
-      <AwardTiles counts={totals}>
-        <Tile label="Lessons" value={totals.lessons} to="/review/lessons" />
-      </AwardTiles>
       <div className="grid grid-cols-2 gap-2">
         <RecordTile label="Timed record" record={records.timed} />
         <RecordTile label="Look-alikes record" record={records.lookalikes} />

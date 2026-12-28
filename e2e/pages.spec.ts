@@ -101,31 +101,44 @@ test("Reels keeps the video feed and redirects its old links", async ({ phone })
   }
 });
 
-test("the profile popup can close or go to Profile for the current account", async ({ phone }) => {
+test("the avatar opens the switcher on Profile and the streak tiles open Lessons", async ({ phone }) => {
   const page = await phone("/library");
+  const header = page.locator("header");
+  const main = page.locator("main");
   const popup = page.getByRole("dialog", { name: "Switch profile" });
-  await page.getByRole("button", { name: "Switch profile" }).click();
-  await expect(page).toHaveURL(/#\/library$/);
-  await expect(popup.getByRole("button", { name: "Go to profile" })).toBeVisible();
+  await header.getByRole("button", { name: "Switch profile" }).click();
+  await expect(page).toHaveURL(/#\/profile$/);
+  await expect(popup.getByRole("button", { name: "Continue as Demo" })).toBeVisible();
+  await expect(popup.getByRole("button", { name: "Go to profile" })).toHaveCount(0);
   await popup.getByRole("button", { name: "Close profile popup" }).click();
   await expect(popup).toHaveCount(0);
-  await page.getByRole("button", { name: "Switch profile" }).click();
+  await header.getByRole("button", { name: "Switch profile" }).click();
   await popup.getByRole("button", { name: "Shay" }).click();
   await expect(popup.getByPlaceholder("Password")).toBeVisible();
-  await expect(popup.getByRole("button", { name: "Go to profile" })).toHaveCount(0);
   await popup.getByRole("button", { name: "Demo", exact: true }).click();
   await expect(popup.getByPlaceholder("Password")).toHaveCount(0);
   await popup.getByRole("button", { name: "Continue as Demo" }).click();
   await expect(popup).toHaveCount(0);
-  await expect(page).toHaveURL(/#\/library$/);
-  await page.getByRole("button", { name: "Switch profile" }).click();
-  await popup.getByRole("button", { name: "Go to profile" }).click();
   await expect(page).toHaveURL(/#\/profile$/);
-  await page.locator("main").getByRole("button", { name: "Switch profile" }).click();
-  await expect(popup.getByRole("button", { name: "Go to profile" })).toHaveCount(0);
+  await main.getByRole("button", { name: "Switch profile" }).click();
   await popup.getByRole("button", { name: "Shay" }).click();
   await popup.getByRole("button", { name: "Cancel" }).click();
   await page.reload();
-  await expect(page.locator("main")).toContainText("Demo"); // still logged in
+  await expect(main).toContainText("Demo"); // still logged in
   await expect(page.getByRole("dialog")).toHaveCount(0);
+  const current = main.getByRole("link", { name: /^Current streak/ });
+  const longest = main.getByRole("link", { name: /^Longest streak/ });
+  const lessons = main.getByRole("link", { name: /^Lessons/ });
+  const learned = main.getByRole("link", { name: /^Learned/ });
+  const hint = main.getByText("Click to navigate", { exact: true });
+  await expect(hint).toBeVisible();
+  expect((await hint.boundingBox())!.y).toBeLessThan((await current.boundingBox())!.y);
+  expect((await current.boundingBox())!.y).toBeLessThan((await lessons.boundingBox())!.y);
+  expect((await lessons.boundingBox())!.y).toBeLessThan((await learned.boundingBox())!.y);
+  for (const link of [current, longest]) {
+    await link.click();
+    await expect(page).toHaveURL(/#\/review\/lessons$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/#\/profile$/);
+  }
 });

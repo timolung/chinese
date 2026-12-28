@@ -18,6 +18,18 @@ test("the towns open at the next lesson, and lead to summaries and back", async 
   await expect(page.getByRole("button", { name: "Now", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Now", exact: true }).click();
   await expect(page.getByRole("button", { name: "Now", exact: true })).toBeHidden();
+  const header = page.locator("header");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await header.getByRole("button", { name: "Open menu" }).click();
+  await header.getByRole("link", { name: "Lessons", exact: true }).click();
+  await expect(page.getByText("Next lesson")).toBeInViewport({ timeout: 2500 });
+  await page.goto("./#/review");
+  await header.getByRole("link", { name: "HSK", exact: true }).click();
+  await expect(page).toHaveURL(/#\/review\/lessons$/);
+  await expect(page.getByText("Next lesson")).toBeInViewport({ timeout: 2500 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await header.getByRole("link", { name: "Home", exact: true }).click();
+  await expect(page.getByText("Next lesson")).toBeInViewport({ timeout: 2500 });
   // Awards may be in a different themed town, drawn only when near the screen.
   for (const town of await page.locator(".town").all()) {
     await town.scrollIntoViewIfNeeded();

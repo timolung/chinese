@@ -2,8 +2,8 @@
 // progress history (streaks, totals, charts), backend setup notes,
 // sentence/audio attribution (CC-BY-SA requires it).
 
-import { useCallback, useState } from "react";
-import { Link } from "react-router-dom";
+import { useCallback, useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../data/auth.ts";
 import { leaveAccount } from "../login/leaveAccount.ts";
 import { LoginModal } from "../login/LoginModal.tsx";
@@ -25,11 +25,20 @@ const BUTTON =
 
 export function Profile() {
   const auth = useAuth();
+  const navigate = useNavigate();
+  const { state } = useLocation();
+  const switchOnArrival = state?.switchProfile === true;
   const [busy, setBusy] = useState(false);
   const [switching, setSwitching] = useState(false);
   const stopSwitching = useCallback(() => setSwitching(false), []);
   const { data: progress } = useProgress();
   const { totals, records, activity, stats } = useProfileTotals();
+
+  useEffect(() => {
+    if (!switchOnArrival) return;
+    setSwitching(true);
+    navigate("/profile", { replace: true });
+  }, [navigate, switchOnArrival]);
 
   async function handleLogout() {
     setBusy(true);

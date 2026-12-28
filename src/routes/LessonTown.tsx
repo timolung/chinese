@@ -2,7 +2,7 @@
 // at the lesson to do now, with finished ones above and those to come below.
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate, useNavigationType, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useNavigationType, useParams } from "react-router-dom";
 import { useProgress } from "../data/useProgress.ts";
 import { useVocab, vocabById } from "../data/useVocab.ts";
 import { exercisesDone, partNumber, PARTS } from "../lesson/engine.ts";
@@ -71,7 +71,9 @@ export function LessonTown() {
 
 function Road({ towns, b }: { towns: ReturnType<typeof townsOf>; b?: TownLesson }) {
   const navigate = useNavigate();
+  const { key, state } = useLocation();
   const cameBack = useNavigationType() === "POP";
+  const goToNow = !cameBack && state?.lessonsNow === true;
   const { runs, open } = useLessonRuns();
   const start = useStartLesson();
   const townNow = towns.findIndex((t) => b && t.lessons.includes(b));
@@ -102,8 +104,15 @@ function Road({ towns, b }: { towns: ReturnType<typeof townsOf>; b?: TownLesson 
     return () => on.forEach((type) => window.removeEventListener(type, touch));
   }, []);
   useEffect(() => {
-    if (!touched.current) show(cameBack && lastOpened !== null ? lastOpened : now);
-  }, [now, towns]);
+    touched.current = false;
+    if (goToNow) lastOpened = null;
+  }, [key, goToNow]);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      if (!touched.current) show(cameBack && lastOpened !== null ? lastOpened : now);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [key, cameBack, now, towns]);
   useEffect(() => {
     const seen = new IntersectionObserver(([e]) => setAway(!e.isIntersecting));
     if (spot.current) seen.observe(spot.current);

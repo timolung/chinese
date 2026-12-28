@@ -5,7 +5,7 @@ import { HeaderPanda } from "../panda/HeaderPanda.tsx";
 import { SyncButton } from "./SyncButton.tsx";
 import { openSettings } from "../settings/settingsOpen.ts";
 import { ProfileAvatar } from "../profile/ProfileAvatar.tsx";
-import { isLessonPage, LESSONS_PATH, wordsFromLessons } from "./lessonNavigation.ts";
+import { isLessonPage, LESSONS_PATH, lessonsNow, wordsFromLessons } from "./lessonNavigation.ts";
 
 type NavItem = {
   to: string;
@@ -109,8 +109,9 @@ export function Layout() {
         className="sticky top-0 z-40 flex h-[var(--header-h)] items-center justify-between gap-3 border-b border-border bg-bg/95 px-4 backdrop-blur"
       >
         <div className="flex items-center gap-2 font-display text-lg font-medium tracking-tight">
-          <NavLink
-            to="/"
+          <Link
+            to={LESSONS_PATH}
+            state={lessonsNow}
             onClick={pokePanda}
             data-sound="open"
             aria-label="Home"
@@ -127,18 +128,16 @@ export function Layout() {
             >
               <HeaderPanda />
             </span>
-          </NavLink>
-          <NavLink
-            to="/"
-            onClick={() => {
-              closeMenu();
-              triggerHop();
-            }}
+          </Link>
+          <Link
+            to={LESSONS_PATH}
+            state={lessonsNow}
+            onClick={pokePanda}
             data-sound="open"
             className="text-text transition-colors duration-200 hover:text-accent"
           >
             HSK
-          </NavLink>
+          </Link>
         </div>
 
         {/* Desktop nav */}
@@ -293,6 +292,7 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const current = isCurrent(item.to, location.pathname);
+  const linkState = item.to === LESSONS_PATH ? lessonsNow : undefined;
   const timerRef = useRef<number | null>(null);
   const heldRef = useRef(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -379,6 +379,7 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
       >
         <Link
           to={item.to}
+          state={linkState}
           onClick={onLabelClick}
           data-sound="open"
           aria-current={current ? "page" : undefined}
@@ -441,6 +442,7 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
     >
       <Link
         to={item.to}
+        state={linkState}
         onClick={onLabelClick}
         data-tap="tint"
         data-sound="open"

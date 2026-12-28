@@ -29,10 +29,9 @@ const CHIP_OFF = "border-border bg-bg text-text-muted hover:text-text";
 type Props = {
   previous: Auth | null;
   onClose?: () => void;
-  onGoToProfile?: () => void;
 };
 
-export function LoginModal({ previous, onClose, onGoToProfile }: Props) {
+export function LoginModal({ previous, onClose }: Props) {
   const [profile, setProfile] = useState<ProfileId>(
     previous?.profile ?? "timo",
   );
@@ -55,7 +54,6 @@ export function LoginModal({ previous, onClose, onGoToProfile }: Props) {
   const urlOk = isValidUrl(url);
   // Not while busy: the new one is logged in just before the page reloads.
   const isCurrent = !!onClose && !busy && isLoggedIn(previous) && url === previous?.url;
-  const showProfile = isCurrent && profile === previous?.profile && onGoToProfile;
   const canSubmit = isCurrent || (!busy && urlOk && password.length > 0);
 
   // Not while checking: it would still switch afterwards.
@@ -239,15 +237,6 @@ export function LoginModal({ previous, onClose, onGoToProfile }: Props) {
                 : "Log in"}
           </button>
         </div>
-        {showProfile ? (
-          <button
-            type="button"
-            onClick={onGoToProfile}
-            className="min-h-11 w-full rounded-md border border-border px-4 text-sm font-medium text-text hover:text-accent"
-          >
-            Go to profile
-          </button>
-        ) : null}
       </form>
     </div>,
     document.body,
