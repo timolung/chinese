@@ -5,7 +5,6 @@ import { LessonList } from "../lesson/LessonList.tsx";
 import { useNewLesson } from "../lesson/useNewLesson.ts";
 import { useReviewLesson } from "../lesson/useReviewLesson.ts";
 import { WordsPreview } from "../lesson/WordsPreview.tsx";
-import { YourWordsTile } from "../lesson/YourWordsTile.tsx";
 import { ModeCard } from "../review/ModeCard.tsx";
 import { BackLink } from "../ui/BackLink.tsx";
 import { LESSONS_PATH } from "../ui/lessonNavigation.ts";
@@ -51,7 +50,6 @@ export function Lessons() {
           disabled={false}
           onClick={() => navigate("/review/lessons/photo")}
         />
-        <YourWordsTile />
         <ModeCard
           title={
             review.section ? `Review lesson · ${review.section}` : "Review lesson"

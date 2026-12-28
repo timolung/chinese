@@ -108,31 +108,6 @@ const simplified = (words: Vocab[]) => new RegExp(words.map((v) => v.simplified)
 const path = themedLessons(learnOrder(vocab).filter((v) => v.hsk_level > 1), 2).flat()
   .map((id) => vocab.find((v) => v.id === id)!); // with HSK 1 learned
 
-test("five starred words get a lesson of their own, and the next five stay", async ({ cloud, phone }) => {
-  const yours = learnOrder(hsk(5)).slice(20, 25);
-  cloud.add(...learned(hsk(1)), ...yours.slice(1).map(({ id }) => ({ id, starred: true, status: "new" })));
-  const page = await phone("/review/lessons/more");
-  await expect(tile(page, "Your words")).toBeDisabled();
-  await expect(tile(page, "Your words")).toContainText("Star 1 more new word");
-  await expect(tile(page, "New lesson")).toContainText(simplified(path.slice(0, 5)));
-
-  await page.goto(`./#/word/${yours[0].id}`);
-  await page.getByRole("button", { name: "Star", exact: true }).click();
-  await page.goto("./#/review/lessons/more");
-  await expect(tile(page, "Your words")).toContainText(simplified(yours));
-  await tile(page, "Your words").click();
-  // Up to the first sentence: the five, and a known word mixed in.
-  const card = page.getByText("Tap the card to reveal.");
-  const sentence = page.locator("main").getByRole("heading", { name: /blank/ });
-  while (await card.or(sentence).first().waitFor().then(() => card.isVisible())) await rateCard(page, "Good");
-  await expect.poll(() => cloud.find("lesson:")?.id).toBe(`lesson:${yours.map((v) => v.id)}`);
-  for (const { id } of yours) await expect.poll(() => cloud.row(id)?.status).toBe("learning");
-
-  await page.goto("./#/review/lessons/more");
-  await expect(tile(page, "Your words")).toContainText("Star five words");
-  await expect(tile(page, "New lesson")).toContainText(simplified(path.slice(0, 5)));
-});
-
 test("a lesson left early keeps its words out of the next one", async ({ cloud, phone }) => {
   cloud.add(...learned(hsk(1)));
   const page = await phone("/review/lessons/more");
@@ -149,6 +124,7 @@ test("a lesson left early keeps its words out of the next one", async ({ cloud, 
 
 test("photo words are chosen once and saved in text order", async ({ cloud, phone }) => {
   const page = await phone("/review/lessons/more");
+  await expect(tile(page, "Your words")).toHaveCount(0);
   await tile(page, "Lesson from a photo").click();
   await page.getByPlaceholder("Paste Chinese text").fill("衣服，苹果，衣服");
   await expect(page.getByText("You know 0% of the characters.")).toBeVisible();
