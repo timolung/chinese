@@ -62,7 +62,13 @@ export function QuestionCard({
           </span>
         </p>
         <p className="font-display text-xl">{word.pinyin}</p>
-        <p className="text-sm">{word.english.slice(0, 3).join("; ")}</p>
+        {meaning ? (
+          <p className="h-5 truncate text-sm text-text-muted">
+            {picked ? shortMeaning(word.english, word.simplified) : null}
+          </p>
+        ) : (
+          <p className="text-sm">{word.english.slice(0, 3).join("; ")}</p>
+        )}
       </div>
 
       <div

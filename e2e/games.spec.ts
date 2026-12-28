@@ -37,14 +37,17 @@ for (const language of ["english", "chinese"])
       const [word, answer, meaning] = examples.find(([w]) => w === entry.simplified)!;
       expect(remaining.delete(word)).toBe(true);
       expect(prompt).toBe(word.replaceAll(answer, "_"));
-      await expect(card).toContainText(entry.english[0]);
+      if (language === "english") await expect(card).not.toContainText(entry.english[0]);
+      else await expect(card).toContainText(entry.english[0]);
       const right = main.getByRole("button", { name: language === "english" ? meaning : answer, exact: true });
       const revealed = await right.evaluate(async (b: HTMLButtonElement) => {
         b.click();
         await new Promise(requestAnimationFrame);
-        return document.querySelector("main p.zh")?.textContent;
+        const word = document.querySelector("main p.zh");
+        return { word: word?.textContent, card: word?.parentElement?.textContent };
       });
-      expect(revealed).toBe(word);
+      expect(revealed.word).toBe(word);
+      expect(revealed.card).toContain(entry.english[0]);
     }
     await expect(main.getByText(`Right · ${examples.length}`)).toBeVisible();
   });
