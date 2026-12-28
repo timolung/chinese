@@ -76,7 +76,7 @@ export const test = base.extend<{ cloud: Cloud; phone: OpenPhone }>({
       page.on("console", (m) => {
         if (m.type() === "error" && cloud.isUp) errors.push(m.text());
       });
-      await page.goto(`./#${path}`);
+      await page.goto(path ? `./#${path}` : "./");
       return page;
     });
     await Promise.all(open.map((context) => context.close())); // or they slow down the next test

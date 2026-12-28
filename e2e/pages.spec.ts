@@ -39,6 +39,13 @@ for (const look of ["dark", "light"])
       });
   });
 
+test("the bare app URL opens Lessons at Now", async ({ phone }) => {
+  const page = await phone("");
+  await expect(page).toHaveURL(/\/chinese\/#\/review\/lessons$/);
+  expect(await page.evaluate(() => history.state.usr)).toEqual({ lessonsNow: true });
+  await expect(page.getByText("Next lesson", { exact: true })).toBeInViewport();
+});
+
 for (const desktop of [false, true])
   test(`Lessons link and dropdown in the ${desktop ? "desktop" : "mobile"} header`, async ({ phone }) => {
     const page = await phone("/review");
