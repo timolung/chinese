@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { Progress, Vocab } from "../data/types.ts";
 import { toMeaning } from "../games/meaning.ts";
-import { answer, askable, BONUS_MS, earnedSince, hasEnded, isOver, livesLeft, MISS_MS, mixUpsIn, msEarned, msLeft, msTaken, next, paceOf, prizeOf, prizeWon, rightCount, ROUND_MS, startRound, type Deck, type Lookalikes, type Rng, type Round } from "./round.ts";
+import { questionsFor } from "./questions.ts";
+import { answer, BONUS_MS, earnedSince, hasEnded, isOver, livesLeft, MISS_MS, mixUpsIn, msEarned, msLeft, msTaken, next, paceOf, prizeOf, prizeWon, rightCount, ROUND_MS, startRound, type Deck, type Lookalikes, type Rng, type Round } from "./round.ts";
 
 const word = (simplified: string, pinyin = simplified) =>
-  ({ id: simplified, simplified, pinyin }) as Vocab;
+  ({ id: simplified, simplified, pinyin, english: [simplified] }) as Vocab;
 const row = (status: string, misses = 0) => ({
   status,
   review_count: 5 + misses,
@@ -45,69 +46,67 @@ function bigDeck(size: number, misses = 0): Deck {
   );
 }
 
-describe("askable", () => {
+describe("questionsFor", () => {
   it("offers studied look-alikes first, at most three", () => {
     const progress = { ...learn("爱情", "请"), 清楚: row("learning") } as unknown as Progress;
-    expect(askable(deckOf(vocab, progress, lookalikes)).get("情")![0].wrong).toEqual(["清", "请", "晴"]);
+    const qs = questionsFor(deckOf(vocab, progress, lookalikes), seeded(1));
+    expect(qs.find((q) => q.word.id === "爱情")?.choices.sort()).toEqual(["情", "清", "请", "晴"].sort());
+    expect(qs.some((q) => q.word.id === "心情")).toBe(false);
   });
-  it("skips words not studied yet", () => {
-    const progress = { ...learn("爱情"), 心情: row("new") } as unknown as Progress;
-    expect(askable(deckOf(vocab, progress, lookalikes)).get("情")).toHaveLength(1);
+  it("excludes homophones among both similar and random choices", () => {
+    const words = [word("包", "bāo"), word("胞", "bāo"), word("工作", "gōngzuò"), ...vocab.slice(0, 6), word("工做", "gōngzuò")];
+    const game = deckOf(words, learn("包", "工作"), { 包: "泡苞", 作: "昨做" });
+    const gloss = { 苞: { pinyin: "bāo" } };
+    for (const meaning of [undefined, (c: string) => toMeaning([c])]) {
+      for (const q of questionsFor({ ...game, gloss, meaning }, seeded(1))) {
+        expect(q.choices).toHaveLength(4);
+        expect(q.choices).toContain(q.answer === "包" ? "泡" : "昨");
+        const invalid = q.answer === "包" ? ["胞", "苞"] : ["做"];
+        expect(q.choices.some((c) => invalid.includes(c))).toBe(false);
+      }
+    }
   });
-  it("excludes single-character homophones even outside the vocabulary", () => {
-    const game = deckOf([word("包", "bāo")], learn("包"), { 包: "胞泡" });
-    const gloss = { 胞: { pinyin: "bāo" }, 泡: { pinyin: "pào" } };
-    for (const meaning of [undefined, (c: string) => toMeaning([c])])
-      expect(askable({ ...game, gloss, meaning }).get("包")![0].wrong).toEqual(["泡"]);
+  it("excludes overlapping English choices and skips characters without meanings", () => {
+    const english: Record<string, string> = { 情: "feeling", 请: "please", 清: "clear", 晴: "clear", 睛: "eye" };
+    const meaning = (c: string) => english[c] ? toMeaning([english[c]]) : null;
+    const [q] = questionsFor({ ...deckOf(vocab, learn("爱情"), lookalikes), meaning }, seeded(8));
+    expect(q.answer).toBe("情");
+    expect(q.choices.map((c) => english[c]).sort()).toEqual(["clear", "eye", "feeling", "please"]);
   });
-  it("never offers a character that makes a word with the same sound", () => {
-    expect(askable(deckOf(vocab, learn("工作"), lookalikes)).get("作")![0].wrong).toEqual(["昨"]);
+  it("covers ten selected words even with no look-alikes, in either language", () => {
+    const words = vocab.slice(0, 10);
+    const game = { ...deck, words, lookalikes: {} };
+    for (const meaning of [undefined, (c: string) => toMeaning([c])]) {
+      const round = startRound({ ...game, meaning }, seeded(4))!;
+      expect(round.goal).toBe(10);
+      expect(new Set(round.questions.map((q) => q.word))).toEqual(new Set(words));
+      for (const q of round.questions) expect(new Set(q.choices).size).toBe(4);
+    }
   });
-});
-
-describe("answering in English", () => {
-  const english: Record<string, string[]> = {
-    情: ["feeling"], 请: ["please", "to invite"], 清: ["clear"], 晴: ["clear", "fine"], 睛: ["eye"],
-    己: ["oneself"], 已: ["already"],
-  };
-  const meaning = (c: string) => (english[c] ? toMeaning(english[c]) : null);
-  it("offers only characters whose meanings differ from each other", () => {
-    const got = askable({ ...deck, meaning });
-    expect(got.get("情")![0].wrong).toContain("请");
-    expect(got.get("情")![0].wrong.filter((c) => c === "清" || c === "晴")).toHaveLength(1);
-    expect(got.get("己")![0].wrong).toEqual(["已"]);
-  });
-  it("skips characters without a usable meaning", () => {
-    expect(askable({ ...deck, meaning }).has("很")).toBe(false);
-  });
-  it("rules out look-alikes that also fit the word and its pinyin", () => {
-    const game = deckOf(vocab, learn("工作"), lookalikes);
-    const meaning = (c: string) => toMeaning([c]);
-    expect(askable({ ...game, meaning }).get("作")![0].wrong).toEqual(["昨"]);
-  });
-  it("skips a character with no meaning of its own in this word", () => {
-    const game = deckOf([word("便"), word("便宜")], learn("便", "便宜"), { 便: "使" });
-    const meaning = (c: string, word?: string) => word === "便宜" ? null : toMeaning([c]);
-    expect(askable({ ...game, meaning }).get("便")?.map(({ word }) => word.simplified)).toEqual(["便"]);
+  it("varies the blank between games but asks only once per word", () => {
+    const game = { ...deck, lookalikes: { ...lookalikes, 爱: "受" } };
+    const blanks = Array.from({ length: 30 }, (_, i) =>
+      questionsFor(game, seeded(i)).find((q) => q.word.id === "爱情")!.answer);
+    expect(new Set(blanks)).toEqual(new Set(["爱", "情"]));
   });
 });
 
 describe("startRound", () => {
-  it("asks about different characters, each with one right choice", () => {
+  it("asks about different words, each with one right choice", () => {
     for (let seed = 0; seed < 50; seed++) {
       const { questions } = startRound(deck, seeded(seed))!;
-      expect(new Set(questions.map((q) => q.answer)).size).toBe(questions.length);
+      expect(new Set(questions.map((q) => q.word))).toEqual(new Set(deck.words));
       for (const q of questions) {
         expect(q.choices.filter((c) => c === q.answer)).toHaveLength(1);
-        expect(q.choices.length).toBeGreaterThan(1);
+        expect(q.choices.length).toBe(4);
         expect(new Set(q.choices).size).toBe(q.choices.length);
       }
     }
   });
-  it("needs four characters to ask about", () => {
+  it("needs four words to ask about", () => {
     expect(startRound(deckOf(vocab, learn("请", "买", "很"), lookalikes))).toBeNull();
   });
-  it("asks about every character there is", () => {
+  it("asks about every word there is", () => {
     for (const size of [7, 120, 500]) {
       const round = startRound(bigDeck(size), seeded(size))!;
       expect(round.goal).toBe(size);
@@ -136,10 +135,10 @@ describe("a round", () => {
     goal: 2, questions: [q("爱情", "情", "请", "清"), q("自己", "己", "已")], answers: [], index: 0, timeUp: false,
   };
 
-  it("brings a miss back in another word, with the same mix-up, until it is right", () => {
+  it("brings a miss back in the same word, with the same mix-up, until it is right", () => {
     let r = answer(start, "请", 900, deck, seeded(1));
     expect(r.questions).toHaveLength(3);
-    expect(r.questions[2]).toMatchObject({ answer: "情", retry: true, word: { simplified: "心情" } });
+    expect(r.questions[2]).toMatchObject({ answer: "情", retry: true, word: { simplified: "爱情" } });
     expect(r.questions[2].choices).toContain("请");
     r = answer(next(r), "己", 900, deck);
     r = answer(next(r), "清", 900, deck);
@@ -270,7 +269,7 @@ describe("a round", () => {
     expect([rightCount(r), livesLeft(r), r.answers.length]).toEqual([14, 0, 17]);
     expect(msLeft(r)).toBe(ROUND_MS + 2 * BONUS_MS - 17 * 900 - 3 * MISS_MS);
   });
-  it("ends when every character is right, so a few easy ones can't be farmed", () => {
+  it("ends when every word is right, so a few easy ones can't be farmed", () => {
     const r = play(10, [0, 4]);
     expect([rightCount(r), r.answers.length, livesLeft(r)]).toEqual([10, 12, 1]);
   });

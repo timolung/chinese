@@ -4,10 +4,10 @@
 // character comes back until it is right. Pure; never touches word progress.
 
 import type { Progress, Vocab } from "../data/types.ts";
-import { charactersOf } from "../data/knownCharacters.ts";
+import { questionsFor, shuffle } from "./questions.ts";
 import type { Earned } from "../games/earned.ts";
 import { tally } from "../games/lives.ts";
-import { overlaps, type Meaning } from "../games/meaning.ts";
+import type { Meaning } from "../games/meaning.ts";
 import { totalMs } from "../games/scores.ts";
 
 export type Lookalikes = Record<string, string>; // most alike first
@@ -21,7 +21,7 @@ export type Question = {
 };
 export type Answer = { question: Question; picked: string; ms: number };
 export type Round = {
-  goal: number; // characters to ask about, each counting once
+  goal: number; // words to ask about, each counting once
   questions: Question[]; // misses are added again a bit later
   answers: Answer[];
   index: number;
@@ -49,111 +49,19 @@ const RIGHT_AT_FULL_PACE = 60;
 export const MISS_MS = 2500;
 export const MIN_QUESTIONS = 4;
 const BEFORE_RETRY = 5; // other questions, if there are any left
-const MAX_WRONG = 3;
-
-type Askable = Map<string, { word: Vocab; wrong: string[]; weight: number }[]>;
-
-// The characters whose meaning can't be confused with the answer's or with
-// each other's.
-function distinct(
-  own: Meaning | null,
-  chars: string[],
-  meaning: (char: string) => Meaning | null,
-): string[] {
-  if (!own) return [];
-  const taken = [own];
-  return chars.filter((c) => {
-    const m = meaning(c);
-    if (!m || taken.some((t) => overlaps(t, m))) return false;
-    taken.push(m);
-    return true;
-  });
-}
-
-// Every character that can be asked about, with the words to ask it in.
-export function askable({ words, vocab, progress, lookalikes, gloss, meaning }: Deck): Askable {
-  const studied = charactersOf(vocab, progress, ["learned", "learning"]);
-  const pinyinOf = new Map<string, Set<string>>();
-  for (const v of vocab) {
-    if (!pinyinOf.has(v.simplified)) pinyinOf.set(v.simplified, new Set());
-    pinyinOf.get(v.simplified)!.add(v.pinyin);
-  }
-
-  // With just a blank and pinyin, a homophone would also be right.
-  for (const [char, info] of Object.entries(gloss ?? {})) {
-    if (!pinyinOf.has(char)) pinyinOf.set(char, new Set([info.pinyin]));
-  }
-
-  const out: Askable = new Map();
-  for (const word of words) {
-    const row = progress[word.id];
-    for (const answer of new Set(word.simplified)) {
-      const alike = [...(lookalikes[answer] ?? "")].filter(
-        (c) =>
-          !word.simplified.includes(c) &&
-          !pinyinOf.get(word.simplified.replaceAll(answer, c))?.has(word.pinyin),
-      );
-      const sorted = [
-        ...alike.filter((c) => studied.has(c)),
-        ...alike.filter((c) => !studied.has(c)),
-      ];
-      const options = meaning ? distinct(meaning(answer, word.simplified), sorted, meaning) : sorted;
-      const wrong = options.slice(0, MAX_WRONG);
-      if (wrong.length === 0) continue;
-      if (!out.has(answer)) out.set(answer, []);
-      out.get(answer)!.push({
-        word,
-        wrong,
-        weight: row ? 1 + Math.max(0, row.review_count - row.correct_count) : 1,
-      });
-    }
-  }
-  return out;
-}
-
-function pickWeighted<T extends { weight: number }>(items: T[], rng: Rng): T {
-  let at = rng() * items.reduce((n, i) => n + i.weight, 0);
-  return items.find((i) => (at -= i.weight) < 0) ?? items[items.length - 1];
-}
-
-function shuffle<T>(items: T[], rng: Rng): T[] {
-  const a = [...items];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
 
 export function startRound(deck: Deck, rng: Rng = Math.random): Round | null {
-  let left = [...askable(deck)].map(([answer, words]) => ({
-    answer,
-    words,
-    weight: Math.max(...words.map((w) => w.weight)),
-  }));
-  if (left.length < MIN_QUESTIONS) return null;
-  const questions: Question[] = [];
-  while (left.length > 0) {
-    const next = pickWeighted(left, rng);
-    left = left.filter((c) => c !== next);
-    const { word, wrong } = pickWeighted(next.words, rng);
-    questions.push({
-      word,
-      answer: next.answer,
-      choices: shuffle([next.answer, ...wrong], rng),
-      retry: false,
-    });
-  }
+  if (deck.words.length < MIN_QUESTIONS) return null;
+  const questions = questionsFor(deck, rng);
   return { goal: questions.length, questions, answers: [], index: 0, timeUp: false };
 }
 
-// Record an answer. A miss is asked again a few questions later, in another
-// word if there is one.
+// Retry the same word and blank so a miss cannot displace another word.
 export function answer(
   round: Round,
   picked: string,
   ms: number,
-  deck: Deck,
+  _deck: Deck,
   rng: Rng = Math.random,
 ): Round {
   const question = round.questions[round.index];
@@ -163,16 +71,7 @@ export function answer(
   const answers = [...round.answers, { question, picked, ms: took }];
   if (right) return { ...round, answers };
 
-  const words = askable(deck).get(question.answer) ?? [];
-  // Keep the mix-up only in a context where it is still a wrong answer.
-  const others = words.filter((w) => w.word.simplified !== question.word.simplified && w.wrong.includes(picked));
-  const other = others.length > 0 ? pickWeighted(others, rng) : null;
-  const again: Question = {
-    word: other?.word ?? question.word,
-    answer: question.answer,
-    choices: shuffle(other ? [question.answer, ...other.wrong] : question.choices, rng),
-    retry: true,
-  };
+  const again = { ...question, choices: shuffle(question.choices, rng), retry: true };
   const questions = [...round.questions];
   questions.splice(round.index + 1 + BEFORE_RETRY, 0, again);
   return { ...round, answers, questions };

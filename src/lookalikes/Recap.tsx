@@ -72,7 +72,7 @@ export function Recap({
           <ul className="divide-y divide-border rounded-lg border border-border bg-surface">
             {right.map(({ question: { answer, word } }) => (
               <CharacterRow
-                key={answer}
+                key={word.id}
                 char={answer}
                 example={word}
                 color="text-text"

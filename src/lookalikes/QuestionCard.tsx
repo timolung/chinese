@@ -2,6 +2,7 @@
 // After a miss, show each choice's sound and meaning without moving it.
 
 import { useCharBreakdown } from "../breakdown-drilldown/useCharBreakdown.ts";
+import { shortMeaning } from "../games/meaning.ts";
 import type { Earned } from "../games/earned.ts";
 import { PrizeLabel, shineOf, Sparks } from "../games/Shine.tsx";
 import type { Deck, Question } from "./round.ts";
@@ -28,7 +29,7 @@ export function QuestionCard({
   // The right character as this word reads it, the others on their own.
   const context = (c: string) => c === answer ? word.simplified : c;
   const about = (c: string) => lookup(c, context(c));
-  const label = (c: string) => meaning?.(c, context(c))?.label ?? "";
+  const label = (c: string) => meaning?.(c, context(c))?.label ?? shortMeaning(word.english, word.simplified);
   return (
     <div className="space-y-5">
       <div
