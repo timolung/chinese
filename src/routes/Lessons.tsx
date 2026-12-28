@@ -1,4 +1,4 @@
-// Behind "More" on the Lessons tab: other ways to start a lesson, and all of them in a list.
+// More ways to start a lesson, and all past lessons in a list.
 
 import { useNavigate } from "react-router-dom";
 import { LessonList } from "../lesson/LessonList.tsx";

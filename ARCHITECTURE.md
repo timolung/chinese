@@ -37,7 +37,7 @@ flowchart LR
   end
 
   subgraph App["React app (GH Pages)"]
-    UI[Learn / Dictionary / Stories /<br/>Reels / Profile]
+    UI[Lessons / Games / Stories /<br/>Reels / Profile]
   end
 
   subgraph Sheets["Google Sheets + Apps Script"]
@@ -308,7 +308,7 @@ work to a feature folder.
 | Route | Page | Main folders |
 |---|---|---|
 | `/` | redirects to `/review` | |
-| `/review`, `/review/session` | Learn tab, flashcards | `review` |
+| `/review`, `/review/session` | Words in Learn, flashcards | `review` |
 | `/review/lessons`, `…/town/:town`, `…/more`, `…/photo`, `…/session`, `…/summary/:lessonId` | lessons, town word lists and photo text | `town`, `lesson` |
 | `/review/sentences`, `…/session` | sentence practice | `sentence-practice` |
 | `/review/games`, `…/timed`, `…/lookalikes` | games | `games`, `timed`, `lookalikes` |
@@ -320,6 +320,8 @@ work to a feature folder.
 | `/leaderboard` | how members compare | `leaderboard` |
 
 "Dictionary" is still called library in the code and URLs.
+Lessons opens the town road. Its menu links to Words, Sentences and
+Dictionary. More on the road opens Words and keeps the town in history.
 The old `/feed` and Saved gallery URLs redirect to `/reels`.
 
 ```mermaid

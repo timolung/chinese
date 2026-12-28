@@ -5,16 +5,18 @@ import { useLayoutEffect, useRef } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { lessMotion } from "../tap/lessMotion.ts";
 
-export type Tab = { to: string; label: string; end?: boolean };
+export type Tab = { to: string; label: string; end?: boolean; state?: unknown };
 
 export function Tabs({
   tabs,
   className,
   tabClassName,
+  highlightClassName = "",
 }: {
   tabs: Tab[];
   className: string;
   tabClassName: string;
+  highlightClassName?: string;
 }) {
   const { pathname } = useLocation();
   const row = useRef<HTMLElement>(null);
@@ -37,13 +39,16 @@ export function Tabs({
       <span
         ref={highlight}
         aria-hidden="true"
-        className="absolute inset-y-0 left-0 rounded-md bg-accent-bg"
-      />
-      {tabs.map(({ to, label, end }) => (
+        className="pointer-events-none absolute inset-y-0 left-0"
+      >
+        <span className={`absolute inset-0 rounded-md bg-accent-bg ${highlightClassName}`} />
+      </span>
+      {tabs.map(({ to, label, end, state }) => (
         <NavLink
           key={to}
           to={to}
           end={end}
+          state={state}
           data-sound="pick"
           className={({ isActive }) =>
             "relative flex min-h-11 items-center rounded-md transition-colors duration-200 " +

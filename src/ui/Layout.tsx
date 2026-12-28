@@ -5,6 +5,7 @@ import { HeaderPanda } from "../panda/HeaderPanda.tsx";
 import { SyncButton } from "./SyncButton.tsx";
 import { openSettings } from "../settings/settingsOpen.ts";
 import { ProfileAvatar } from "../profile/ProfileAvatar.tsx";
+import { isLessonPage, LESSONS_PATH, wordsFromLessons } from "./lessonNavigation.ts";
 
 type NavItem = {
   to: string;
@@ -14,11 +15,11 @@ type NavItem = {
 
 const navItems: NavItem[] = [
   {
-    to: "/review",
-    label: "Learn",
+    to: LESSONS_PATH,
+    label: "Lessons",
     children: [
+      { to: "/review", label: "Words" },
       { to: "/review/sentences", label: "Sentences" },
-      { to: "/review/lessons", label: "Lessons" },
       { to: "/library", label: "Dictionary" },
     ],
   },
@@ -34,11 +35,11 @@ const profileItem: NavItem = { to: "/profile", label: "Profile" };
 const barItems = [...navItems, profileItem]; // desktop
 const menuItems = [profileItem, ...navItems]; // the hamburger menu
 
-// The games' addresses are inside Learn's, but they have their own entry. The
-// dictionary is a tab in Learn with its own address.
+// The Lessons menu also covers the other Learn pages. Games has its own entry.
 function isCurrent(to: string, pathname: string): boolean {
-  if (to === "/review" && isCurrent("/review/games", pathname)) return false;
-  if (to === "/review" && isCurrent("/library", pathname)) return true;
+  if (to === LESSONS_PATH)
+    return (isCurrent("/review", pathname) && !isCurrent("/review/games", pathname)) ||
+      isCurrent("/library", pathname);
   return pathname === to || pathname.startsWith(`${to}/`);
 }
 
@@ -341,6 +342,14 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
     setOpen((v) => !v);
   };
 
+  const choose = (to: string) => {
+    setOpen(false);
+    onNavigate?.();
+    if (to === "/review" && to === location.pathname && !location.search && !location.hash) return;
+    const state = to === "/review" && isLessonPage(location.pathname) ? wordsFromLessons : undefined;
+    navigate(to, { state });
+  };
+
   // Dismiss on outside click or route change.
   useEffect(() => {
     if (!open) return;
@@ -401,11 +410,7 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
                 role="menuitem"
                 data-tap="tint"
                 data-sound="open"
-                onClick={() => {
-                  setOpen(false);
-                  onNavigate?.();
-                  navigate(c.to);
-                }}
+                onClick={() => choose(c.to)}
                 className="block w-full px-3 py-2 text-left text-sm text-text transition-colors hover:bg-surface-raised hover:text-accent"
               >
                 {c.label}
@@ -470,11 +475,7 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
               role="menuitem"
               data-tap="tint"
               data-sound="open"
-              onClick={() => {
-                setOpen(false);
-                onNavigate?.();
-                navigate(c.to);
-              }}
+              onClick={() => choose(c.to)}
               className="block w-full border-t border-border px-4 py-3 pl-10 text-left text-sm text-text transition-colors hover:bg-surface-raised hover:text-accent"
             >
               {c.label}

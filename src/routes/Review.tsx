@@ -2,7 +2,7 @@
 // Sections show per-section counts and sort by actionable first (unseen+due).
 
 import { useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useVocab } from "../data/useVocab.ts";
 import { useProgress } from "../data/useProgress.ts";
 import {
@@ -25,6 +25,8 @@ import { createLesson } from "../lesson/lessons.ts";
 import { LessonTile } from "../lesson/LessonTile.tsx";
 import { useNextFive } from "../lesson/useNextFive.ts";
 import { NEW_BATCH } from "../review/sizeSetting.ts";
+import { BackLink } from "../ui/BackLink.tsx";
+import { LESSONS_PATH } from "../ui/lessonNavigation.ts";
 
 type SectionsDoc = { sections: string[] };
 
@@ -40,6 +42,7 @@ function hskLabel(lvl: HskLevel): string {
 
 export function Review() {
   const navigate = useNavigate();
+  const { state } = useLocation();
   const vocab = useVocab();
   const { data: progress } = useProgress();
   const start = useSession((s) => s.start);
@@ -141,9 +144,20 @@ export function Review() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
-          Learn
-        </h1>
+        {state?.fromLessons === true ? (
+          <BackLink to={LESSONS_PATH} label="Lessons" historyLabel="Back to Lessons" />
+        ) : null}
+        <div className="flex flex-wrap items-center justify-between gap-x-2">
+          <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
+            Learn
+          </h1>
+          <Link
+            to={`${LESSONS_PATH}/more`}
+            className="inline-flex min-h-11 items-center rounded-sm px-2 text-sm text-text-muted transition-colors hover:text-accent"
+          >
+            More lessons
+          </Link>
+        </div>
         <p className="mt-2 text-sm text-text-muted">
           Pick a queue. Scheduling is SM-2.
         </p>
