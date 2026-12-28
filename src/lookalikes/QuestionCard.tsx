@@ -3,7 +3,6 @@
 
 import { useCharBreakdown } from "../breakdown-drilldown/useCharBreakdown.ts";
 import type { Earned } from "../games/earned.ts";
-import { shortMeaning } from "../games/meaning.ts";
 import { PrizeLabel, shineOf, Sparks } from "../games/Shine.tsx";
 import type { Deck, Question } from "./round.ts";
 
@@ -62,13 +61,7 @@ export function QuestionCard({
           </span>
         </p>
         <p className="font-display text-xl">{word.pinyin}</p>
-        {meaning || word.simplified === answer ? (
-          <p className="h-5 truncate text-sm text-text-muted">
-            {picked ? shortMeaning(word.english, word.simplified) : null}
-          </p>
-        ) : (
-          <p className="text-sm">{word.english.slice(0, 3).join("; ")}</p>
-        )}
+        <p className="text-sm">{word.english.slice(0, 3).join("; ")}</p>
       </div>
 
       <div

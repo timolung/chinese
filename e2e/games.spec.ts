@@ -34,9 +34,9 @@ for (const language of ["english", "chinese"])
       )!;
       expect(remaining.delete(word)).toBe(true);
       const card = main.locator("p.zh").first().locator("..");
-      await expect(card).toContainText(words.find((w) => w.simplified === word)!.pinyin);
-      if (language === "english" || word === answer)
-        await expect(card.locator("p.text-sm")).toBeEmpty();
+      const entry = words.find((w) => w.simplified === word)!;
+      await expect(card).toContainText(entry.pinyin);
+      await expect(card).toContainText(entry.english[0]);
       const right = main.getByRole("button", { name: language === "english" ? meaning : answer, exact: true });
       const revealed = await right.evaluate(async (b: HTMLButtonElement) => {
         b.click();
