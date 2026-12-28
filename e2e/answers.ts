@@ -24,7 +24,7 @@ export async function rateCard(page: Page, rating: "Again" | "Hard" | "Good" | "
 }
 
 // Answers the sentence exercise on screen, right, and goes on to the next.
-export async function answerSentence(page: Page) {
+export async function answerSentence(page: Page, { advance = true } = {}) {
   const main = page.locator("main");
   const kind = await main.locator("h1").innerText();
   if (/blank/i.test(kind)) {
@@ -56,7 +56,7 @@ export async function answerSentence(page: Page) {
   }
   // Marked right. Two sentences can have the same meaning; then the learner grades.
   await expect(main.locator(".animate-right").or(button(page, "Got it")).first()).toBeVisible();
-  await button(page, /^(Next|Got it)$/).click();
+  if (advance) await button(page, /^(Next|Got it)$/).click();
 }
 
 function blanksOf(line: string, choices: string[], shown: string): string[] {

@@ -46,14 +46,22 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
   const exercise = main.getByRole("heading", { name: /blank|in order|^Translate/ });
   const onward = page.getByRole("button", { name: /^(Start part \d|Skip story|Finish lesson)$/ });
   const done = page.getByText(/^\d+ exercises\./); // the recap
+  let sentences = 0;
   for (let step = 0; step < 90; step++) {
     await expect(card.or(exercise).or(onward).or(done).first()).toBeVisible();
     if (await done.isVisible()) break;
     if (await card.isVisible()) await rateCard(page, "Good");
-    else if (await exercise.isVisible()) await answerSentence(page);
-    else await onward.click();
+    else if (await exercise.isVisible()) {
+      if (++sentences === 5) {
+        await expect(main.locator(".lesson-flame")).toHaveCount(0);
+        await answerSentence(page, { advance: false });
+        await expect(main.getByRole("img", { name: "Fire level 1 of 5" })).toBeVisible();
+        await page.getByRole("button", { name: "Next", exact: true }).click();
+      } else await answerSentence(page);
+    } else await onward.click();
   }
   await expect(done).toBeVisible();
+  await expect(main.getByText("Finished with fire at level 5 of 5.")).toBeVisible();
   await expect.poll(() => cloud.find("lesson:")?.last_reviewed).toBeTruthy();
 });
 

@@ -8,6 +8,8 @@
 // The lesson is split into parts with a stop in between, so it can be spread
 // over days. The run is the whole lesson; a part is only how far along it is.
 
+import { afterSentence, type Fire } from "./fire.ts";
+
 // translate goes either way: into Chinese or into English (stageItem in
 // lessonItem.ts).
 export const STAGES = ["flash", "fill", "order", "translate"] as const;
@@ -46,6 +48,7 @@ export type WordRun = {
 // missing on runs saved before they existed.
 export type Run = {
   turn: number;
+  fire?: Fire;
   words: WordRun[];
   reviews?: { id: string; turn: number }[];
   cards?: { id: string; turn: number }[];
@@ -204,7 +207,7 @@ export function grade(
   const shown = w.shown + 1;
   const { sentenceId } = result;
   return replace(
-    run,
+    STAGES[w.stage] === "flash" ? run : { ...run, fire: afterSentence(run.fire, result.outcome) },
     {
       ...n,
       shown,

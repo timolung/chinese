@@ -370,7 +370,11 @@ don't use it.
   mixed in too (`mixedReview.ts`), by preference ones that look like a lesson
   word: flashcards, which count as a review only if due, and sentences, only
   as fill-ins in part 1, which never affect the schedule. Neither affects the
-  award. A word that
+  award. The flame at the tip of the bar counts all graded sentences, including
+  mixed reviews and self-grades, and skips flashcards. Its level and progress
+  toward the next level are saved in `run.fire` across parts and devices
+  (`fire.ts`). The sounds and panda have a separate streak that leaves out
+  self-grades and resets when the lesson opens. A word that
   misses two sentences or is set aside is due tomorrow (`schedule.ts`). A missed
   sentence comes back once, then others are used. A missed translation takes
   two right, that sentence and another, instead of going back a stage. A word

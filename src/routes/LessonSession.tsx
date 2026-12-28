@@ -115,6 +115,7 @@ export function LessonSession() {
   const header = (place?: Place) => (
     <LessonHeader
       run={run}
+      fireLevel={runs[lessonId].run.fire?.level ?? 0}
       place={place}
       onExit={() => {
         stopSentence();
@@ -191,9 +192,9 @@ export function LessonSession() {
     const { item } = picked.current;
     // Nothing known yet to review: carry on with the lesson.
     if (item) {
-      const done = () => {
+      const done = (outcome?: Outcome) => {
         if (useLessonRuns.getState().runs[lessonId]?.run !== run) return;
-        save(lessonId, { run: addReview(run, item.wordId) });
+        save(lessonId, { run: addReview(run, item.wordId, outcome) });
       };
       return (
         <LessonSentenceStep
@@ -202,14 +203,14 @@ export function LessonSession() {
           build={() => item}
           turn={run.turn}
           header={header("sentences")}
-          onAnswer={() => {
+          onAnswer={(outcome) => {
             setAnswered(run);
             recordActivity("sentence");
-            done();
+            done(outcome);
           }}
           onNext={() => setAnswered(null)}
-          onSkip={done}
-          onUnavailable={done}
+          onSkip={() => done()}
+          onUnavailable={() => done()}
         />
       );
     }
