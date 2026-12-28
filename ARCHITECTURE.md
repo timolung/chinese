@@ -391,9 +391,9 @@ don't use it.
   vocabulary follows frequency order. Saved lesson IDs follow their original
   word order. Towns group lessons by theme and put mixed lessons together.
   Each town board opens its word list, with unfinished lessons first.
-  "Your words" picks five starred words. "Lesson from a photo" uses text
-  copied from a photo and lets the learner select 1–14 words. The text is
-  split locally, and only the selected vocabulary IDs are saved.
+  "Lesson from a photo" reads simplified Chinese from the camera or photo
+  library with a local OCR worker. Learners can edit or paste text and select
+  1–14 words. Only the selected vocabulary IDs are saved.
 - **Sentence practice** (`sentence-practice`): fill-in, word order,
   translate. A miss brings the sentence back at the end, then a different
   one. Words that need it most come up more (`review/need.ts`).

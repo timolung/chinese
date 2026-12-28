@@ -74,7 +74,9 @@ export const test = base.extend<{ cloud: Cloud; phone: OpenPhone }>({
         if (!e.stack?.includes("expectHitTarget")) errors.push(`${e}\n${e.stack}`);
       });
       page.on("console", (m) => {
-        if (m.type() === "error" && cloud.isUp) errors.push(m.text());
+        // The Chinese OCR model lists legacy settings that the LSTM engine ignores.
+        const modelWarning = /^Warning: Parameter not found: \w+$/.test(m.text());
+        if (m.type() === "error" && cloud.isUp && !modelWarning) errors.push(m.text());
       });
       await page.goto(path ? `./#${path}` : "./");
       return page;

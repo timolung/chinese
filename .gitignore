@@ -17,3 +17,4 @@ vocab-export*.tsv
 test-results
 playwright-report
 .claude
+/public/ocr/

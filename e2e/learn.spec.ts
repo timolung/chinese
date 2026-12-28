@@ -108,31 +108,6 @@ const simplified = (words: Vocab[]) => new RegExp(words.map((v) => v.simplified)
 const path = themedLessons(learnOrder(vocab).filter((v) => v.hsk_level > 1), 2).flat()
   .map((id) => vocab.find((v) => v.id === id)!); // with HSK 1 learned
 
-test("five starred words get a lesson of their own, and the next five stay", async ({ cloud, phone }) => {
-  const yours = learnOrder(hsk(5)).slice(20, 25);
-  cloud.add(...learned(hsk(1)), ...yours.slice(1).map(({ id }) => ({ id, starred: true, status: "new" })));
-  const page = await phone("/review/lessons/more");
-  await expect(tile(page, "Your words")).toBeDisabled();
-  await expect(tile(page, "Your words")).toContainText("Star 1 more new word");
-  await expect(tile(page, "New lesson")).toContainText(simplified(path.slice(0, 5)));
-
-  await page.goto(`./#/word/${yours[0].id}`);
-  await page.getByRole("button", { name: "Star", exact: true }).click();
-  await page.goto("./#/review/lessons/more");
-  await expect(tile(page, "Your words")).toContainText(simplified(yours));
-  await tile(page, "Your words").click();
-  // Up to the first sentence: the five, and a known word mixed in.
-  const card = page.getByText("Tap the card to reveal.");
-  const sentence = page.locator("main").getByRole("heading", { name: /blank/ });
-  while (await card.or(sentence).first().waitFor().then(() => card.isVisible())) await rateCard(page, "Good");
-  await expect.poll(() => cloud.find("lesson:")?.id).toBe(`lesson:${yours.map((v) => v.id)}`);
-  for (const { id } of yours) await expect.poll(() => cloud.row(id)?.status).toBe("learning");
-
-  await page.goto("./#/review/lessons/more");
-  await expect(tile(page, "Your words")).toContainText("Star five words");
-  await expect(tile(page, "New lesson")).toContainText(simplified(path.slice(0, 5)));
-});
-
 test("a lesson left early keeps its words out of the next one", async ({ cloud, phone }) => {
   cloud.add(...learned(hsk(1)));
   const page = await phone("/review/lessons/more");
@@ -149,6 +124,7 @@ test("a lesson left early keeps its words out of the next one", async ({ cloud, 
 
 test("photo words are chosen once and saved in text order", async ({ cloud, phone }) => {
   const page = await phone("/review/lessons/more");
+  await expect(tile(page, "Your words")).toHaveCount(0);
   await tile(page, "Lesson from a photo").click();
   await page.getByPlaceholder("Paste Chinese text").fill("衣服，苹果，衣服");
   await expect(page.getByText("You know 0% of the characters.")).toBeVisible();
@@ -158,4 +134,49 @@ test("photo words are chosen once and saved in text order", async ({ cloud, phon
   await rateCard(page, "Good");
   const ids = ["衣服", "苹果"].map((s) => vocab.find((v) => v.simplified === s)!.id);
   await expect.poll(() => cloud.find("lesson:")?.id).toBe(`lesson:${ids}`);
+});
+
+test("camera and library photos supply editable lesson words", async ({ cloud, phone }) => {
+  const page = await phone("/review/lessons/more");
+  let ocrRequests = 0;
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.startsWith("/chinese/ocr/")) ocrRequests++;
+  });
+  await tile(page, "Lesson from a photo").tap();
+  const editor = page.getByPlaceholder("Paste Chinese text");
+  await expect(editor).toBeVisible();
+  expect(ocrRequests).toBe(0);
+
+  const openPicker = async (name: string) => {
+    const [picker] = await Promise.all([
+      page.waitForEvent("filechooser"),
+      page.getByRole("button", { name }).tap(),
+    ]);
+    expect(await picker.element().getAttribute("accept")).toBe("image/*");
+    return picker;
+  };
+  const camera = await openPicker("Take photo");
+  expect(await camera.element().getAttribute("capture")).toBe("environment");
+  await camera.setFiles({
+    name: "invalid.jpg",
+    mimeType: "image/jpeg",
+    buffer: Buffer.from("invalid image"),
+  });
+  await expect(page.getByRole("alert").filter({ hasText: "Couldn’t open this photo" })).toBeVisible();
+
+  const library = await openPicker("Choose photo");
+  expect(await library.element().getAttribute("capture")).toBeNull();
+  await library.setFiles("e2e/fixtures/photo-lesson.png");
+  await expect(editor).toHaveValue(/苹果[\s\S]*衣服/, { timeout: 20_000 });
+  expect(ocrRequests).toBeGreaterThan(0);
+  await expect(tile(page, "苹果")).toBeVisible();
+  await expect(tile(page, "衣服")).toBeVisible();
+
+  await editor.fill("苹果");
+  await expect(tile(page, "衣服")).toHaveCount(0);
+  await tile(page, "苹果").tap();
+  await tile(page, "Start lesson · 1 of 14").tap();
+  await rateCard(page, "Good");
+  const apple = vocab.find((v) => v.simplified === "苹果")!;
+  await expect.poll(() => cloud.find("lesson:")?.id).toBe(`lesson:${apple.id}`);
 });

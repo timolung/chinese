@@ -7,9 +7,9 @@
     "node": ">=22"
   },
   "scripts": {
-    "predev": "node scripts/rebuild-stories-index.mjs",
+    "predev": "node scripts/rebuild-stories-index.mjs && node scripts/copy-photo-ocr.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/rebuild-stories-index.mjs",
+    "prebuild": "node scripts/rebuild-stories-index.mjs && node scripts/copy-photo-ocr.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
@@ -20,10 +20,12 @@
     "extract-seed": "node scripts/extract-seed.mjs"
   },
   "dependencies": {
+    "@tesseract.js-data/chi_sim": "1.0.0",
     "idb": "^8.0.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-router-dom": "^7.9.1",
+    "tesseract.js": "7.0.0",
     "zustand": "^5.0.3"
   },
   "devDependencies": {
