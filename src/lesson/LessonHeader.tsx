@@ -27,7 +27,7 @@ export function LessonHeader({
         <div className="flex items-center gap-2">
           <span>
             Part {partNumber(run)} of {PARTS}
-            {exercisesDone(run) ? "" : ` · ${wordsThrough(run)} of ${run.words.length} words done`}
+            {run.opening?.length ? ` · ${run.opening.length} cards left` : exercisesDone(run) ? "" : ` · ${wordsThrough(run)} of ${run.words.length} words done`}
           </span>
           {place ? <SettingsButton place={place} /> : null}
         </div>

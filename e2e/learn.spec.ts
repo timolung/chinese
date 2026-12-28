@@ -1,6 +1,7 @@
 import { answerSentence, rateCard } from "./answers.ts";
 import type { Page } from "@playwright/test";
 import type { Vocab } from "../src/data/types.ts";
+import { themedLessons } from "../src/lesson/themes.ts";
 import { learnOrder } from "../src/review/queries.ts";
 import { expect, learned, test, vocab } from "./phone.ts";
 
@@ -58,7 +59,8 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
 
 const tile = (page: Page, title: string) => page.getByRole("button", { name: new RegExp(`^${title}`) });
 const simplified = (words: Vocab[]) => new RegExp(words.map((v) => v.simplified).join("\\s*"));
-const path = learnOrder(vocab).filter((v) => v.hsk_level > 1); // with HSK 1 learned
+const path = themedLessons(learnOrder(vocab).filter((v) => v.hsk_level > 1), 2).flat()
+  .map((id) => vocab.find((v) => v.id === id)!); // with HSK 1 learned
 
 test("five starred words get a lesson of their own, and the next five stay", async ({ cloud, phone }) => {
   const yours = learnOrder(hsk(5)).slice(20, 25);
@@ -97,4 +99,17 @@ test("a lesson left early keeps its words out of the next one", async ({ cloud, 
   await page.goto("./#/review");
   await page.getByText("Learn 5 new").click();
   await expect.poll(() => cloud.row(`lesson:${path.slice(5, 10).map((v) => v.id)}`)?.id).toBeTruthy();
+});
+
+test("photo words are chosen once and saved in text order", async ({ cloud, phone }) => {
+  const page = await phone("/review/lessons/more");
+  await tile(page, "Lesson from a photo").click();
+  await page.getByPlaceholder("Paste Chinese text").fill("衣服，苹果，衣服");
+  await expect(page.getByText("You know 0% of the characters.")).toBeVisible();
+  await tile(page, "苹果").click();
+  await tile(page, "衣服").click();
+  await tile(page, "Start lesson · 2 of 14").click();
+  await rateCard(page, "Good");
+  const ids = ["衣服", "苹果"].map((s) => vocab.find((v) => v.simplified === s)!.id);
+  await expect.poll(() => cloud.find("lesson:")?.id).toBe(`lesson:${ids}`);
 });

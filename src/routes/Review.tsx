@@ -162,7 +162,7 @@ export function Review() {
           onClick={() => go({ kind: "due" })}
         />
         <ModeCard
-          title={`Learn ${NEW_BATCH} new`}
+          title={`Learn ${nextFive.length || NEW_BATCH} new`}
           hint={
             anchor
               ? `HSK ${anchor.hskLevel} · ${newCount.toLocaleString()} unseen`

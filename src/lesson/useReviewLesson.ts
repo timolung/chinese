@@ -3,13 +3,14 @@
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useProgress } from "../data/useProgress.ts";
-import { useVocab } from "../data/useVocab.ts";
+import { useVocab, vocabById } from "../data/useVocab.ts";
 import { isUnseen } from "../review/sm2.ts";
 import { NEW_BATCH } from "../review/sizeSetting.ts";
 import { createLesson } from "./lessons.ts";
 import { wordIdsOf } from "./lessonRows.ts";
 import { pickReviewWords } from "./pickReviewWords.ts";
 import { useLessonRuns } from "./runStore.ts";
+import { lessonTheme } from "./themes.ts";
 import { LESSON_PATH } from "./useNewLesson.ts";
 
 export function useReviewLesson(): {
@@ -39,7 +40,7 @@ export function useReviewLesson(): {
 
   return {
     available: wordIds.length > 0,
-    section: vocab.find((v) => v.id === wordIds[0])?.section,
+    section: wordIds.length ? lessonTheme(wordIds, vocabById()).label : undefined,
     start() {
       if (wordIds.length === 0) return;
       open(createLesson(wordIds));

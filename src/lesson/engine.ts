@@ -50,6 +50,8 @@ export type Run = {
   reviews?: { id: string; turn: number }[];
   cards?: { id: string; turn: number }[];
   part?: number;
+  firstPass?: number; // first looks left, before the opening repeats
+  opening?: string[]; // remaining flashcards before sentences or the closing story
 };
 
 export type Available = (wordId: string, stage: Stage) => boolean;

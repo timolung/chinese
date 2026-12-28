@@ -92,3 +92,13 @@ describe("yourWords", () => {
     expect(yourWords(vocab, table(...starred("b9", "a4")), new Set(["a4"]))).toEqual(["b9"]);
   });
 });
+
+it("prefers the anchor's section, then related sections within its level", () => {
+  const tagged = ["clothing", "family", "home", "clothing", "clothing", "clothing", "clothing", "clothing"]
+    .map((section, i) => ({ ...word(String(i), 1, i), section }));
+  tagged.push({ ...word("higher", 2, 0), section: "clothing" });
+  expect(pathLessons(tagged, {}, none, 3)).toEqual([
+    ["0", "3", "4", "5", "6"], ["1", "2", "7"], ["higher"],
+  ]);
+  expect(pathLessons(tagged, {}, new Set(["3", "4"]), 1)[0]).toEqual(["0", "5", "6", "7", "2"]);
+});

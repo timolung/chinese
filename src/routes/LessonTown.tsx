@@ -2,7 +2,7 @@
 // at the lesson to do now, with finished ones above and those to come below.
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate, useNavigationType } from "react-router-dom";
+import { useNavigate, useNavigationType, useParams } from "react-router-dom";
 import { useProgress } from "../data/useProgress.ts";
 import { useVocab, vocabById } from "../data/useVocab.ts";
 import { exercisesDone, partNumber, PARTS } from "../lesson/engine.ts";
@@ -15,7 +15,9 @@ import { DueFirst } from "../review/DueFirst.tsx";
 import { AwardPanda } from "../panda/AwardPanda.tsx";
 import { kindAt, PER_TOWN } from "../town/route.ts";
 import { depthOf, Town, type Building } from "../town/Town.tsx";
-import { townLessons, type TownLesson } from "./townLessons.ts";
+import { TownWords } from "./TownWords.tsx";
+import { lessonTheme } from "../lesson/themes.ts";
+import { townLessons, townsOf, type TownLesson } from "./townLessons.ts";
 
 const HEAD = { knew: "Knew before", done: "", going: "In progress", next: "Next lesson", todo: "To come" };
 const BOX = {
@@ -35,11 +37,13 @@ function Sign({ b }: { b: TownLesson }) {
   const misses = results?.words.reduce((n, w) => n + w.misses, 0) ?? 0;
   return (
     <span className={`relative block min-h-16 rounded-md px-2.5 py-1.5 ${award ? `sign-metal ${award === "perfect" ? "gold" : "silver"}` : BOX[b.state]}`}>
-      <span className="block text-xs font-medium text-text-muted">
+      <span className="block truncate text-xs font-medium text-text-muted">
         {b.lesson?.marked ? HEAD.knew : completed ? `${day(completed)}${award || !results ? "" : ` · ${missLabel(misses)}`}` : HEAD[b.state]}
       </span>
-      <span className={`zh flex flex-wrap gap-x-2 text-[15px] leading-snug ${b.state === "todo" ? "" : "text-text"}`}>
-        {textOf(b.words).map((w, i) => <span key={i}>{w}</span>)}
+      <span className="block truncate text-xs text-text-muted">{lessonTheme(b.words, vocabById()).label}</span>
+      <span className={`zh flex max-h-[2.75em] flex-wrap gap-x-2 overflow-hidden text-[15px] leading-snug ${b.state === "todo" ? "" : "text-text"}`}>
+        {textOf(b.words.slice(0, 5)).map((w, i) => <span key={i}>{w}</span>)}
+        {b.words.length > 5 && <span>+{b.words.length - 5}</span>}
       </span>
       {award ? <AwardPanda fire={award === "perfect"} className="absolute! -right-2 -top-5 w-10" /> : null}
     </span>
@@ -49,30 +53,44 @@ function Sign({ b }: { b: TownLesson }) {
 let lastOpened: number | null = null; // to come back to from a summary
 
 export function LessonTown() {
-  const navigate = useNavigate();
-  const cameBack = useNavigationType() === "POP";
+  const { town } = useParams();
   const vocab = useVocab();
   const { data: progress } = useProgress();
   const lessons = useLessons();
-  const { runs, open } = useLessonRuns();
-  const start = useStartLesson();
+  const { runs } = useLessonRuns();
   const all = useMemo(
     () => townLessons(vocab, progress, lessons, Object.entries(runs).filter(([id]) => inProgress(runs, id))),
     [vocab, progress, lessons, runs],
   );
-  const towns = useMemo(() => {
-    const buildings = all.map((b, i): Building => ({ stage: b.stage, lanterns: LANTERNS[b.lesson?.results?.award ?? "none"], sign: <Sign b={b} />, label: `${kindAt(i).en}: ${textOf(b.words).join(" ")}` }));
-    return Array.from({ length: Math.ceil(all.length / PER_TOWN) }, (_, n) => buildings.slice(n * PER_TOWN, (n + 1) * PER_TOWN));
-  }, [all]);
-  const found = all.findIndex((b) => b.state === "going" || b.state === "next");
-  const now = found < 0 ? all.length - 1 : found;
+  const towns = useMemo(() => townsOf(all, vocabById()), [all]);
+  if (town && towns[Number(town)]) return <TownWords n={Number(town)} lessons={towns[Number(town)].lessons} />;
+  const target = all.find((b) => b.state === "going" || b.state === "next") ?? all.at(-1);
+  return <Road towns={towns} b={target} />;
+}
 
+function Road({ towns, b }: { towns: ReturnType<typeof townsOf>; b?: TownLesson }) {
+  const navigate = useNavigate();
+  const cameBack = useNavigationType() === "POP";
+  const { runs, open } = useLessonRuns();
+  const start = useStartLesson();
+  const townNow = towns.findIndex((t) => b && t.lessons.includes(b));
+  const now = b ? townNow * PER_TOWN + towns[townNow].lessons.indexOf(b) : -1;
+  const buildings = useMemo(() => towns.map(({ lessons }, n) =>
+    lessons.map((lesson, i): Building => ({
+      stage: lesson.stage,
+      words: lesson.words.length,
+      lanterns: LANTERNS[lesson.lesson?.results?.award ?? "none"],
+      sign: <Sign b={lesson} />,
+      label: `${kindAt(n * PER_TOWN + i).en}: ${textOf(lesson.words).join(" ")}`,
+    })),
+  ), [towns]);
   const road = useRef<HTMLDivElement>(null);
   const spot = useRef<HTMLDivElement>(null);
   const [away, setAway] = useState(false);
   const show = (place: number, smooth = false) => {
-    const town = road.current?.children[Math.floor(place / PER_TOWN)]?.getBoundingClientRect();
-    if (town) window.scrollBy({ top: town.top + depthOf(place) * town.height - innerHeight * 0.45, behavior: smooth ? "smooth" : "instant" });
+    const index = Math.floor(place / PER_TOWN);
+    const town = road.current?.children[index]?.getBoundingClientRect();
+    if (town) window.scrollBy({ top: town.top + depthOf(place, towns[index].lessons.length) * town.height - innerHeight * 0.45, behavior: smooth ? "smooth" : "instant" });
   };
   // Opens at a building, and stays with it while progress loads, until the road is touched.
   const touched = useRef(false);
@@ -84,23 +102,23 @@ export function LessonTown() {
   }, []);
   useEffect(() => {
     if (!touched.current) show(cameBack && lastOpened !== null ? lastOpened : now);
-  }, [now]);
+  }, [now, towns]);
   useEffect(() => {
     const seen = new IntersectionObserver(([e]) => setAway(!e.isIntersecting));
-    seen.observe(spot.current!);
+    if (spot.current) seen.observe(spot.current);
     return () => seen.disconnect();
-  }, []);
+  }, [townNow]);
 
   const tap = (place: number) => {
     lastOpened = place;
-    navigate(`/review/lessons/summary/${encodeURIComponent(all[place].id ?? lessonIdFor(all[place].words))}`);
+    const lesson = towns[Math.floor(place / PER_TOWN)].lessons[place % PER_TOWN];
+    navigate(`/review/lessons/summary/${encodeURIComponent(lesson.id ?? lessonIdFor(lesson.words))}`);
   };
-  const b = all[now] as TownLesson | undefined;
   const run = b?.id ? runs[b.id]?.run : undefined;
   const ready = b?.state === "going" || b?.state === "next";
   const title = !ready ? "Every word has been seen"
     : !run ? "Start lesson"
-    : exercisesDone(run) ? "Read the story" : `Continue part ${partNumber(run)} of ${PARTS}`;
+    : exercisesDone(run) && !run.opening?.length ? "Read the story" : `Continue part ${partNumber(run)} of ${PARTS}`;
   const act = () => {
     lastOpened = null; // back from a lesson: to where it goes on
     if (b?.state === "going") {
@@ -108,15 +126,21 @@ export function LessonTown() {
       navigate(LESSON_PATH);
     } else if (b) start(b.words);
   };
-  const townNow = Math.floor(now / PER_TOWN);
 
   return (
     <div className="mx-auto max-w-md">
       <div className="relative -mx-4 sm:mx-0">
         <div ref={road}>
-          {towns.map((buildings, n) => <Town key={n} n={n} buildings={buildings} onOpen={tap} />)}
+          {towns.map(({ theme }, n) => (
+            <Town key={n} n={n} theme={theme} buildings={buildings[n]} onOpen={tap}
+              current={now} marker={townNow === n ? <div ref={spot} className="pointer-events-none absolute inset-x-0 h-24" /> : null}
+              onBoard={() => {
+                lastOpened = n * PER_TOWN;
+                navigate(`/review/lessons/town/${n}`);
+              }}
+            />
+          ))}
         </div>
-        <div ref={spot} className="pointer-events-none absolute inset-x-0 h-24" style={{ top: `${((townNow + depthOf(now)) / towns.length) * 100}%` }} />
       </div>
       <div className="sticky bottom-0 z-10 -mx-4 border-t border-border bg-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:mx-0">
         {away ? (
