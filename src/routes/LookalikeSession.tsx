@@ -49,7 +49,7 @@ function Session({ deck }: { deck: Deck }) {
 
   useEffect(newStreak, []);
 
-  // Its pinyin is part of the question, unless the answers are in English.
+  // Speaking the prompt is a Chinese-answer setting.
   const aloud = question && !deck.meaning && !isOver(round) ? question.word.simplified : null;
   useEffect(() => {
     shownAt.current = performance.now();
@@ -134,10 +134,9 @@ function Session({ deck }: { deck: Deck }) {
           meaning={deck.meaning}
           onPick={(choice, button) => {
             recordActivity("drill");
-            const said = deck.meaning ? question.answer : question.word.simplified;
             const answered = answer(round, choice, performance.now() - shownAt.current, deck);
             const earned = earnedSince(round, answered);
-            speakAnswer(said, choice === question.answer, !deck.meaning, hasEnded(answered), earned);
+            speakAnswer(question.word.simplified, choice === question.answer, !deck.meaning, hasEnded(answered), earned);
             if (earned) showEarned(earned, button);
             setRound(answered);
             recordAnswer(

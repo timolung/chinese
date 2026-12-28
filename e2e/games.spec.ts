@@ -6,6 +6,49 @@ const GAMES = [
   { name: "lookalikes", tile: /^Look-alikes/, row: "game:lookalikes-1m" },
 ] as const;
 
+for (const language of ["english", "chinese"])
+  test(`Look-alikes keeps the selected words around the blanks with ${language} answers`, async ({ cloud, phone }) => {
+    // Includes a shared target (请), no look-alikes (书), and a word-only meaning (挣扎).
+    const examples = [
+      ["请", "请", "please"], ["会计", "会", "to reckon accounts"], ["男朋友", "朋", "friend"],
+      ["十字路口", "路", "road"], ["妈妈", "妈", "ma"],
+      ["请假", "请", "please"], ["书", "书", "book"], ["挣扎", "挣", "to struggle"],
+    ];
+    const words = vocab.filter((v) => examples.some(([word]) => word === v.simplified));
+    cloud.add(...learned(words, { starred: true }), ...learned([vocab[0]]));
+    const page = await phone("/review/games", { "games.answerIn.v1": language });
+    await page.getByRole("button", { name: "Starred", exact: true }).click();
+    await page.getByRole("button", { name: /^Look-alikes Tell/ }).click();
+    await expect(page.getByRole("timer")).toBeVisible();
+    const main = page.locator("main");
+    const buttons = main.locator(".grid button");
+    const remaining = new Set(words.map((w) => w.simplified));
+    for (let i = 0; i < examples.length; i++) {
+      await expect(buttons.first()).toBeEnabled();
+      await expect(buttons).toHaveCount(4);
+      const prompt = await main.locator("p.zh").first().evaluate((p) => {
+        const copy = p.cloneNode(true) as HTMLElement;
+        copy.querySelectorAll('[aria-label="missing character"]').forEach((gap) => gap.replaceWith("_"));
+        return copy.textContent;
+      });
+      const card = main.locator("p.zh").first().locator("..");
+      const pinyin = await card.locator("p.font-display").innerText();
+      const entry = words.find((w) => w.pinyin === pinyin)!;
+      const [word, answer, meaning] = examples.find(([w]) => w === entry.simplified)!;
+      expect(remaining.delete(word)).toBe(true);
+      expect(prompt).toBe(word.replaceAll(answer, "_"));
+      await expect(card).toContainText(entry.english[0]);
+      const right = main.getByRole("button", { name: language === "english" ? meaning : answer, exact: true });
+      const revealed = await right.evaluate(async (b: HTMLButtonElement) => {
+        b.click();
+        await new Promise(requestAnimationFrame);
+        return document.querySelector("main p.zh")?.textContent;
+      });
+      expect(revealed).toBe(word);
+    }
+    await expect(main.getByText(`Right · ${examples.length}`)).toBeVisible();
+  });
+
 test("a question that wins time is silver, shines once it is right, and nothing moves", async ({ cloud, phone }) => {
   cloud.add(...learned(vocab.slice(0, 300)), { id: "game:lookalikes-1m", correct_count: 1, updated_at: "2026-01-01T00:00:00.000Z" });
   const page = await phone("/review/games");

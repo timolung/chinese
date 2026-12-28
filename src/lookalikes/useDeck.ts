@@ -16,28 +16,33 @@ const lookalikes = raw as Lookalikes;
 export function useDeck(words: Vocab[], answerIn: AnswerIn): Deck | null {
   const vocab = useVocab();
   const { data: progress } = useProgress();
+  const gloss = useCharGloss();
   const meaning = useCharMeaning();
   return useMemo(() => {
-    const deck = { words, vocab, progress, lookalikes };
+    if (!gloss) return null;
+    const deck = { words, vocab, progress, lookalikes, gloss };
     if (answerIn === "chinese") return deck;
     return meaning && { ...deck, meaning };
-  }, [words, vocab, progress, meaning, answerIn]);
+  }, [words, vocab, progress, gloss, meaning, answerIn]);
 }
 
 function useCharMeaning() {
   const { lookup } = useCharBreakdown();
-  const loaded = [useCharGloss(), useCharReadings()].every((d) => d !== null);
+  const readings = useCharReadings();
   return useMemo(() => {
-    if (!loaded) return null;
+    if (!readings) return null;
     const cache = new Map<string, Meaning | null>();
-    return (char: string): Meaning | null => {
-      if (!cache.has(char)) {
-        const info = lookup(char, char);
-        const m = info && toMeaning(info.vocab?.english ?? [info.gloss, ...(info.more ?? [])], char);
+    return (char: string, word = char): Meaning | null => {
+      const key = readings[char] ? char + word : char;
+      if (!cache.has(key)) {
+        const info = lookup(char, word);
+        // A different reading (会 in 会计) has its own meanings.
+        const usual = info?.readIn ? undefined : info?.vocab?.english;
+        const m = info && toMeaning(usual ?? [info.gloss, ...(info.more ?? [])], info.readIn ? "" : char);
         const usable = m && m.label && m.label.length <= 60 && !/\p{Script=Han}/u.test(m.label);
-        cache.set(char, usable ? m : null);
+        cache.set(key, usable ? m : null);
       }
-      return cache.get(char)!;
+      return cache.get(key)!;
     };
-  }, [loaded, lookup]);
+  }, [lookup, readings]);
 }

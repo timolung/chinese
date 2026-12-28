@@ -90,6 +90,6 @@ export async function rightChoice(page: Page, game: "timed" | "lookalikes"): Pro
   // The word with a gap, and how it sounds.
   const pinyin = await main.locator("p.font-display").first().innerText();
   return choices.find((c) =>
-    vocab.some((v) => v.pinyin === pinyin && v.simplified.replace(c.trim(), "") === word.replace(/\s/g, "")),
+    vocab.some((v) => v.pinyin === pinyin && v.simplified.replaceAll(c.trim(), "") === word.replace(/\s/g, "")),
   )!;
 }

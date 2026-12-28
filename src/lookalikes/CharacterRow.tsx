@@ -23,9 +23,8 @@ export function CharacterRow({
   onOpen: (token: WordPopupToken) => void;
 }) {
   const { lookup } = useCharBreakdown();
-  // Answering in English asks about the character alone, so show the same
-  // reading here.
-  const info = lookup(char, deck.meaning ? char : (example?.simplified ?? char));
+  const context = example?.simplified ?? char;
+  const info = lookup(char, context);
   return (
     <li>
       <button
@@ -45,7 +44,7 @@ export function CharacterRow({
         <span className={`zh text-4xl leading-none ${color}`}>{char}</span>
         <span className="min-w-0 flex-1 text-sm">
           <span className="font-display text-base">{info?.pinyin}</span>{" "}
-          <span className="text-text-muted">{deck.meaning?.(char)?.label ?? info?.gloss}</span>
+          <span className="text-text-muted">{deck.meaning?.(char, context)?.label ?? info?.gloss}</span>
         </span>
         {note}
       </button>

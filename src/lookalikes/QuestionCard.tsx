@@ -1,10 +1,8 @@
-// One question and its choices. Answering in Chinese: the word's sound and
-// meaning with a gap for the character. In English: the character alone, its
-// sound shown once answered. After a miss, every choice gets its sound and
-// meaning. There is always room for them, or they go above a centered answer, so
-// nothing moves.
+// Fill the gap with a character or its English meaning.
+// After a miss, show each choice's sound and meaning without moving it.
 
 import { useCharBreakdown } from "../breakdown-drilldown/useCharBreakdown.ts";
+import { shortMeaning } from "../games/meaning.ts";
 import type { Earned } from "../games/earned.ts";
 import { PrizeLabel, shineOf, Sparks } from "../games/Shine.tsx";
 import type { Deck, Question } from "./round.ts";
@@ -29,8 +27,9 @@ export function QuestionCard({
   const missed = picked !== null && picked !== answer;
   const metal = prize ? "metal" : "";
   // The right character as this word reads it, the others on their own.
-  const about = (c: string) => lookup(c, c === answer && !meaning ? word.simplified : c);
-  const label = (c: string) => meaning?.(c)?.label ?? "";
+  const context = (c: string) => c === answer ? word.simplified : c;
+  const about = (c: string) => lookup(c, context(c));
+  const label = (c: string) => meaning?.(c, context(c))?.label ?? shortMeaning(word.english, word.simplified);
   return (
     <div className="space-y-5">
       <div
@@ -44,39 +43,26 @@ export function QuestionCard({
         }
       >
         {!prize ? null : picked ? <Sparks /> : <PrizeLabel prize={prize} />}
-        {meaning ? (
-          <>
-            <p className={`zh text-7xl leading-none ${picked ? "text-accent" : ""}`}>
-              <span className={`mx-auto block w-fit ${metal}`}>{answer}</span>
-            </p>
-            <p className={`h-7 font-display text-xl ${picked ? "" : "invisible"}`}>
-              {about(answer)?.pinyin}
-            </p>
-          </>
-        ) : (
-          <>
-            <p className="zh text-5xl leading-none">
-              <span className={`mx-auto flex w-fit gap-1 ${metal}`}>
-                {[...word.simplified].map((c, i) =>
-                  c !== answer ? (
-                    <span key={i}>{c}</span>
-                  ) : picked ? (
-                    <span key={i} className={prize ? "" : "text-accent"}>{c}</span>
-                  ) : (
-                    <span
-                      key={i}
-                      role="img"
-                      aria-label="missing character"
-                      className="inline-block h-[1em] w-[1em] rounded-md border-2 border-dashed border-text-dim"
-                    />
-                  ),
-                )}
-              </span>
-            </p>
-            <p className="font-display text-xl">{word.pinyin}</p>
-            <p className="text-sm">{word.english.slice(0, 3).join("; ")}</p>
-          </>
-        )}
+        <p className="zh text-5xl leading-none">
+          <span className={`mx-auto flex w-fit gap-1 ${metal}`}>
+            {[...word.simplified].map((c, i) =>
+              c !== answer ? (
+                <span key={i}>{c}</span>
+              ) : picked ? (
+                <span key={i} className={prize ? "" : "text-accent"}>{c}</span>
+              ) : (
+                <span
+                  key={i}
+                  role="img"
+                  aria-label="missing character"
+                  className="inline-block h-[1em] w-[1em] rounded-md border-2 border-dashed border-text-dim"
+                />
+              ),
+            )}
+          </span>
+        </p>
+        <p className="font-display text-xl">{word.pinyin}</p>
+        <p className="text-sm">{word.english.slice(0, 3).join("; ")}</p>
       </div>
 
       <div

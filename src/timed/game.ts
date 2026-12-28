@@ -65,7 +65,6 @@ function makeDrop(
   { answerIn, words, extra }: Pick<Game, "answerIn" | "words" | "extra">,
   rng: Rng,
 ): Drop {
-  const mixed = shuffle(words, rng);
   const wrong: Vocab[] = [];
   const fillFrom = (candidates: Vocab[]) => {
     for (const v of candidates) {
@@ -73,9 +72,7 @@ function makeDrop(
       if (![word, ...wrong].some((w) => clash(w, v))) wrong.push(v);
     }
   };
-  // Same part of speech first, so "to …" doesn't give verbs away.
-  fillFrom(mixed.filter((v) => v.pos === word.pos));
-  fillFrom(mixed.filter((v) => v.pos !== word.pos));
+  fillFrom(shuffle(words, rng));
   // Harder ones than the word asked would stand out.
   if (wrong.length < 3) fillFrom(extra.filter((v) => v.hsk_level <= word.hsk_level));
   const label = (v: Vocab) => (answerIn === "english" ? meaningOf(v) : v.simplified);
