@@ -1,13 +1,13 @@
 // Games page: choose which words every game uses.
 
 import { Chip } from "../ui/Chip.tsx";
+import { LevelPicker } from "./LevelPicker.tsx";
 import { NO_FILTER, type GameFilter } from "./filter.ts";
 
 const STATUSES = [
   ["learned", "Known"],
   ["learning", "Learning"],
 ] as const;
-const LEVELS = [1, 2, 3, 4, 5, 6, 7];
 
 const toggle = <T,>(items: T[], item: T): T[] =>
   items.includes(item) ? items.filter((i) => i !== item) : [...items, item];
@@ -40,16 +40,11 @@ export function FilterBar({
           onClick={() => onChange({ ...filter, starred: !starred })}
         />
       </div>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex items-center gap-2">
         <span className="text-xs text-text-dim">HSK</span>
-        {LEVELS.map((n) => (
-          <Chip
-            key={n}
-            label={n === 7 ? "7+" : String(n)}
-            active={levels.includes(n)}
-            onClick={() => onChange({ ...filter, levels: toggle(levels, n) })}
-          />
-        ))}
+        <div className="flex-1">
+          <LevelPicker levels={levels} onChange={(next) => onChange({ ...filter, levels: next })} />
+        </div>
       </div>
       <p aria-live="polite" className="text-sm text-text-muted">
         <span className="font-medium text-text">{count.toLocaleString()}</span>{" "}
