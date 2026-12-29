@@ -91,12 +91,6 @@ describe("which way round an exercise goes", () => {
     }
   });
 
-  it("hides the English of fill-ins only", () => {
-    const w = words.find((x) => stageItem(ctx, x, "fill", true) && stageItem(ctx, x, "order", true))!;
-    expect(stageItem(ctx, w, "fill", true)!.hideEnglish).toBe(true);
-    expect(stageItem(ctx, w, "fill", false)!.hideEnglish).toBeUndefined();
-    expect(stageItem(ctx, w, "order", true)!.hideEnglish).toBeUndefined();
-  });
 
   it("alternates, and swaps when the lesson is redone", () => {
     const ways = (seen: Record<string, string[]>) => {

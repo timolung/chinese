@@ -73,8 +73,7 @@ export function stageItem(
     const other = lessonItem(ctx, word, item.type === a ? b : a, peers);
     return other && other.sentenceId !== item.sentenceId ? other : item;
   }
-  const item = lessonItem(ctx, word, stage, peers);
-  return item && stage === "fill" && chineseFirst ? { ...item, hideEnglish: true } : item;
+  return lessonItem(ctx, word, stage, peers);
 }
 
 // Alternates from one exercise to the next. Sentences seen before (three each,

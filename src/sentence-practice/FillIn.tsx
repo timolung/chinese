@@ -20,7 +20,7 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
   const vocab = useVocab();
   const unfamiliar = useUnfamiliar();
   const [hint, setHint] = useState<HintLevel>(0);
-  const [showEnglish, setShowEnglish] = useState(!item.hideEnglish);
+  const [showEnglish, setShowEnglish] = useState(false);
   const line = useRef<HTMLParagraphElement>(null);
   useSpreadHints(line, hint);
 
@@ -76,8 +76,8 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
   return (
     <div className="space-y-5">
       <div className="flex items-start justify-between gap-3">
-        {/* Without it more than one choice could fit the blank, so when it
-            is hidden it is one tap away. */}
+        {/* Without it more than one choice could fit the blank, so it is
+            one tap away. */}
         {showEnglish || result ? (
           <p className="font-display text-xl text-text">{sentence.en}</p>
         ) : (

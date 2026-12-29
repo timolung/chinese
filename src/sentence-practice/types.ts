@@ -17,7 +17,6 @@ export type Item = {
   // fill: indices into sentence.tok that are blanked, ascending. The
   // target's index is always included; a second known word may be too.
   blanks?: number[];
-  hideEnglish?: boolean; // fill: the English shows only when tapped
   tiles?: Tile[]; // order: shuffled real + decoy tiles
 };
 
