@@ -13,6 +13,7 @@ import { Pager } from "../ui/Pager.tsx";
 import { autoSpeak } from "../speech/autoSpeak.ts";
 import { toggleStarred } from "../review/sm2.ts";
 import { toggleKnown } from "../review/toggleKnown.ts";
+import { LevelPicker } from "../ui/LevelPicker.tsx";
 import { Chip } from "../ui/Chip.tsx";
 import sectionsJson from "../../data/sections.json";
 import type { ProgressRow } from "../data/types.ts";
@@ -21,15 +22,8 @@ type SectionsDoc = { sections: string[] };
 
 const PAGE_SIZE = 50;
 
-// HSK 3.0 levels; vocab currently only holds 1–3 but the filter
-// surfaces 4–7 via the dropdown so the UI is ready when higher-tier
-// vocab lands. 7 represents the merged "7+" tier (formerly 7/8/9).
+// HSK 3.0 levels. 7 represents the merged "7+" tier (formerly 7/8/9).
 type HskLevel = 1 | 2 | 3 | 4 | 5 | 6 | 7;
-const HIGHER_LEVELS: HskLevel[] = [4, 5, 6, 7];
-
-function hskLabel(lvl: HskLevel): string {
-  return lvl === 7 ? "HSK 7+" : `HSK ${lvl}`;
-}
 
 type ParsedParams = {
   q: string;
@@ -122,49 +116,11 @@ export function Library() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vocab, progress, spKey, score]);
 
-  // Per-HSK counts for the chip labels. Counts respect every active
-  // filter except HSK itself, so each chip shows how many rows would
-  // appear if that level were added to the current selection.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const hskCounts = useMemo(() => {
-    const out: Record<HskLevel, number> = {
-      1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0,
-    };
-    for (const v of vocab) {
-      if (parsed.section !== "all" && v.section !== parsed.section) continue;
-      const p = progress[v.id];
-      const status = p?.status ?? "new";
-      if (parsed.status.size && !parsed.status.has(status)) continue;
-      if (parsed.starred === "yes" && !p?.starred) continue;
-      if (parsed.starred === "no" && p?.starred) continue;
-      if (!score(v)) continue;
-      out[v.hsk_level]++;
-    }
-    return out;
-  }, [vocab, progress, spKey, score]);
-
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const page = Math.min(parsed.page, totalPages);
   const start = (page - 1) * PAGE_SIZE;
   const pageItems = filtered.slice(start, start + PAGE_SIZE);
   const pager = <Pager page={page} totalPages={totalPages} onGo={(n) => patch({ page: n })} />;
-
-  function toggleHsk(lvl: HskLevel) {
-    const next = new Set(parsed.hsk);
-    if (next.has(lvl)) next.delete(lvl);
-    else next.add(lvl);
-    patch({ hsk: next, resetPage: true });
-  }
-
-  // Dropdown holds at most one 4+ pick at a time; selecting replaces
-  // any prior 4+ pick while preserving the 1–3 chip selections.
-  function setHigherHsk(lvl: HskLevel | null) {
-    const next = new Set<HskLevel>(
-      [...parsed.hsk].filter((l) => l < 4) as HskLevel[],
-    );
-    if (lvl !== null) next.add(lvl);
-    patch({ hsk: next, resetPage: true });
-  }
 
   function toggleStatus(s: "new" | "learning" | "learned") {
     const next = new Set(parsed.status);
@@ -235,22 +191,14 @@ export function Library() {
           />
         </FilterRow>
         <FilterRow label="HSK">
-          {([1, 2, 3] as const).map((n) => (
-            <Chip
-              key={n}
-              label={`HSK ${n} · ${hskCounts[n]}`}
-              active={parsed.hsk.has(n)}
-              onClick={() => toggleHsk(n)}
+          <div className="w-60">
+            <LevelPicker
+              levels={[...parsed.hsk]}
+              // replace: a slide would otherwise add a back step per level.
+              onChange={(next) => patch({ hsk: new Set(next as HskLevel[]), resetPage: true }, { replace: true })}
               size="sm"
             />
-          ))}
-          <HigherLevelSelect
-            selected={
-              [...parsed.hsk].find((l) => l >= 4) as HskLevel | undefined
-            }
-            counts={hskCounts}
-            onChange={setHigherHsk}
-          />
+          </div>
         </FilterRow>
         <FilterRow label="Status">
           {(["new", "learning", "learned"] as const).map((s) => (
@@ -410,40 +358,5 @@ function RowActions({
         {isLearned ? "☑" : "☐"}
       </button>
     </div>
-  );
-}
-
-function HigherLevelSelect({
-  selected,
-  counts,
-  onChange,
-}: {
-  selected: HskLevel | undefined;
-  counts: Record<HskLevel, number>;
-  onChange: (lvl: HskLevel | null) => void;
-}) {
-  const value = selected ? String(selected) : "none";
-  const active = selected !== undefined;
-  return (
-    <select
-      value={value}
-      onChange={(e) => {
-        const v = e.target.value;
-        onChange(v === "none" ? null : (Number(v) as HskLevel));
-      }}
-      className={
-        "rounded-sm border px-2 py-1 text-xs transition-colors " +
-        (active
-          ? "border-accent bg-accent-bg text-accent-fg"
-          : "border-border bg-surface text-text-muted hover:border-accent-border")
-      }
-    >
-      <option value="none">Levels+</option>
-      {HIGHER_LEVELS.map((n) => (
-        <option key={n} value={String(n)}>
-          {hskLabel(n)} · {counts[n]}
-        </option>
-      ))}
-    </select>
   );
 }

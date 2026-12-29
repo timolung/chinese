@@ -14,36 +14,30 @@ import { useProgress } from "../data/useProgress.ts";
 import {
   groupByBook,
   groupByLevel,
-  hskLabel,
   type StoryGroup,
 } from "../stories/groupStories.ts";
 import { StoryGroups } from "../stories/StoryGroups.tsx";
 import { PlaceChip } from "../stories/PlaceChip.tsx";
 import { byLastRead, placesIn } from "../stories/storyPlaces.ts";
 import { useStoriesRead } from "../stories/useStoriesRead.ts";
-import { HSK_KEY, READ_KEY, SECTION_KEY, SORT_KEY, useStoryFilter } from "../stories/storyFilters.ts";
+import { READ_KEY, SECTION_KEY, SORT_KEY, useStoryFilter, useStoryLevels } from "../stories/storyFilters.ts";
 import type { StoryIndexEntry } from "../stories/types.ts";
+import { LevelPicker } from "../ui/LevelPicker.tsx";
 
 const index = storiesIndex as StoryIndexEntry[];
 const sections = [...new Set(index.map((e) => e.section))].sort();
 
-type HskLevel = 1 | 2 | 3 | 4 | 5 | 6 | 7;
-type HskFilter = "all" | HskLevel;
 const READ_FILTERS = ["all", "unread", "started", "read"] as const;
 type ReadFilter = (typeof READ_FILTERS)[number];
 const SORTS = ["level", "story", "ready"] as const;
 type SortBy = (typeof SORTS)[number];
-
-const HSK_LEVELS: HskLevel[] = [1, 2, 3, 4, 5, 6, 7];
 
 export function Stories() {
   const { read, has: isRead } = useStoriesRead();
   const { data: progress } = useProgress();
   const places = useMemo(() => placesIn(progress), [progress]);
   const { status, scoreOf, retry } = useStoryCoverage();
-  const [hskKey, setHskKey] = useStoryFilter<string>(HSK_KEY, "all", ["all", ...HSK_LEVELS.map(String)]);
-  const hsk: HskFilter = hskKey === "all" ? "all" : (Number(hskKey) as HskLevel);
-  const setHsk = (v: HskFilter) => setHskKey(String(v));
+  const [levels, setLevels] = useStoryLevels();
   const [section, setSection] = useStoryFilter<string>(SECTION_KEY, "all", ["all", ...sections]);
   const [readFilter, setReadFilter] = useStoryFilter<ReadFilter>(READ_KEY, "unread", READ_FILTERS);
   const [sortBy, setSortBy] = useStoryFilter<SortBy>(SORT_KEY, "ready", SORTS);
@@ -53,13 +47,13 @@ export function Stories() {
   const byReadiness = sortBy === "ready" && !started;
 
   const anyFilter =
-    hsk !== "all" ||
+    levels.length > 0 ||
     section !== "all" ||
     readFilter !== "all" ||
     sortBy !== "ready";
 
   const clearFilters = () => {
-    setHsk("all");
+    setLevels([]);
     setSection("all");
     // Unread is the default on entry, but "clear" means show
     // everything: read and unread together.
@@ -85,11 +79,9 @@ export function Stories() {
   }, [section, readFilter, places, read.size, sortBy, status, scoreOf]);
 
   const filtered = useMemo(
-    () => anyLevel.filter((e) => hsk === "all" || e.hsk_level === hsk),
-    [anyLevel, hsk],
+    () => anyLevel.filter((e) => !levels.length || levels.includes(e.hsk_level)),
+    [anyLevel, levels],
   );
-  const countAt = (lvl: HskLevel) =>
-    anyLevel.filter((e) => e.hsk_level === lvl).length;
 
   const groups = useMemo((): StoryGroup[] => {
     if (sortBy === "story") return groupByBook(filtered);
@@ -162,30 +154,12 @@ export function Stories() {
             label="Read"
             size="sm"
           />
-          <select
-            aria-label="HSK level"
-            value={hsk === "all" ? "all" : String(hsk)}
-            onChange={(e) => {
-              const v = e.target.value;
-              if (v === "all") setHsk("all");
-              else setHsk(Number(v) as HskLevel);
-            }}
-            className={
-              "rounded-sm border px-2 py-1 text-[11px] transition-colors " +
-              (hsk !== "all"
-                ? "border-accent bg-accent-bg text-accent-fg"
-                : // Sized for "Level", not its longest option, to fit a phone.
-                  "w-16 border-border bg-surface text-text-muted hover:border-accent-border focus:border-accent-border")
-            }
-          >
-            <option value="all">Level</option>
-            {HSK_LEVELS.map((lvl) => (
-              <option key={lvl} value={String(lvl)}>
-                {hskLabel(lvl)}
-                {loading ? "" : ` · ${countAt(lvl)}`}
-              </option>
-            ))}
-          </select>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="text-[11px] text-text-dim">HSK</span>
+          <div className="w-full max-w-xs">
+            <LevelPicker levels={levels} onChange={setLevels} size="sm" />
+          </div>
         </div>
         <details className="rounded-md border border-border bg-surface">
           <summary className="cursor-pointer select-none px-3 py-2 text-xs text-text-muted transition-colors hover:text-accent">

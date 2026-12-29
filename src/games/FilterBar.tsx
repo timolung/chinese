@@ -1,7 +1,7 @@
 // Games page: choose which words every game uses.
 
 import { Chip } from "../ui/Chip.tsx";
-import { LevelPicker } from "./LevelPicker.tsx";
+import { LevelPicker } from "../ui/LevelPicker.tsx";
 import { NO_FILTER, type GameFilter } from "./filter.ts";
 
 const STATUSES = [
@@ -42,7 +42,7 @@ export function FilterBar({
       </div>
       <div className="flex items-center gap-2">
         <span className="text-xs text-text-dim">HSK</span>
-        <div className="flex-1">
+        <div className="w-full max-w-xs">
           <LevelPicker levels={levels} onChange={(next) => onChange({ ...filter, levels: next })} />
         </div>
       </div>
