@@ -92,7 +92,7 @@ export function ProgressStats({
 }) {
   return (
     <div className="space-y-2">
-      <p className="text-xs text-text-muted">Click to navigate</p>
+      <p className="text-xs text-text-muted">Tap to navigate</p>
       <div className="grid grid-cols-2 gap-2">
         <Tile label="Current streak" value={current} icon={current > 0 ? <StreakIcon days={current} /> : null} to={LESSONS_PATH} />
         <Tile label="Longest streak" value={longest} icon={longest > 0 ? <StreakIcon days={longest} /> : null} to={LESSONS_PATH} />

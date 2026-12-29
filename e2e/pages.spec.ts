@@ -137,7 +137,7 @@ test("the avatar opens the switcher on Profile and the streak tiles open Lessons
   const longest = main.getByRole("link", { name: /^Longest streak/ });
   const lessons = main.getByRole("link", { name: /^Lessons/ });
   const learned = main.getByRole("link", { name: /^Learned/ });
-  const hint = main.getByText("Click to navigate", { exact: true });
+  const hint = main.getByText("Tap to navigate", { exact: true });
   await expect(hint).toBeVisible();
   expect((await hint.boundingBox())!.y).toBeLessThan((await current.boundingBox())!.y);
   expect((await current.boundingBox())!.y).toBeLessThan((await lessons.boundingBox())!.y);

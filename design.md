@@ -8,3 +8,4 @@ Use this for new screens, features and CSS changes.
 - Keep the page stationary during games and flashcards. Fit the prompt and actions on screen. Give long explanations their own scroll region and let readers, lists and recaps scroll normally.
 - Open sheets above page controls and the safe area. Use an opaque surface, a clear close control and a scrollable panel for long content. Check that opening and closing the sheet keeps the card or paragraph in place.
 - Test with taps and the software keyboard. Make important actions visible without hovering, keep focus visible and use the shared colors from `src/theme/colors.css`.
+- Write for a phone: "tap", not "click"; "swipe" or "slide", not "drag" or "scroll down".
