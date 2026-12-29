@@ -27,7 +27,7 @@ export function SentenceListPanel({ word, onBack, onTokenTap }: Props) {
           {corpus ? `${sentences.length} sentences` : "loading…"}
         </span>
       </div>
-      <div className="max-h-[60vh] overflow-y-auto overscroll-contain">
+      <div className="clear-both max-h-[60vh] overflow-y-auto overscroll-contain">
         {corpus ? (
           <SentenceList
             sentences={sentences}

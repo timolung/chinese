@@ -18,7 +18,7 @@ export function SimilarWordsPanel({ word, onBack, onWordTap }: Props) {
       >
         ← {word}
       </button>
-      <div className="max-h-[60vh] overflow-y-auto overscroll-contain">
+      <div className="clear-both max-h-[60vh] overflow-y-auto overscroll-contain">
         <SimilarWordsList word={word} onWordTap={onWordTap} />
       </div>
     </div>
