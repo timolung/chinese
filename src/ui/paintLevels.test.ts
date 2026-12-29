@@ -27,6 +27,14 @@ describe("slideLevels", () => {
     expect(slideLevels([1, 2, 3], { on: false, from: 1, to: 2, lo: 1, hi: 3 })).toEqual([3]);
     expect(slideLevels([1, 2], { on: false, from: 1, to: 2, lo: 1, hi: 3 })).toEqual([3]);
   });
+  it("undoes the whole slide back on the first level, then carries on", () => {
+    expect(slideLevels([], { on: true, from: 7, to: 7, lo: 5, hi: 7 })).toEqual([]);
+    expect(slideLevels([7], { on: false, from: 7, to: 7, lo: 5, hi: 7 })).toEqual([5, 6, 7]);
+    expect(slideLevels([], { on: true, from: 4, to: 2, lo: 2, hi: 6 })).toEqual([2, 3, 4]);
+  });
+  it("is a tap on one level", () => {
+    expect(slideLevels([], { on: true, from: 7, to: 7, lo: 7, hi: 7 })).toEqual([7]);
+  });
   it("leaves levels not reached", () => {
     expect(slideLevels([1, 7], { on: true, from: 3, to: 4, lo: 3, hi: 4 })).toEqual([1, 3, 4, 7]);
   });
