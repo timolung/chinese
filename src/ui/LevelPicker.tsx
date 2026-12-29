@@ -1,7 +1,7 @@
 // HSK 1–7+ in one box, the size of the chips beside it. Tap a level to turn
 // it on or off, or slide across several: the first one touched sets whether
-// the slide turns them on or off, and sliding back undoes it up to the finger
-// (slideLevels). None on means every level.
+// the slide turns them on or off, and sliding back undoes it, past the first
+// one too (slideLevels). None on means every level.
 
 import { useRef } from "react";
 import { paintLevels, slideLevels } from "./paintLevels.ts";
@@ -24,6 +24,7 @@ export function LevelPicker({
     shown: number[];
     on: boolean;
     from: number;
+    dir: number;
     lo: number;
     hi: number;
   } | null>(null);
@@ -39,6 +40,7 @@ export function LevelPicker({
   const paint = (level: number | null) => {
     const s = slide.current;
     if (!s || level === null) return;
+    if (!s.dir && level !== s.from) s.dir = level > s.from ? 1 : -1;
     s.lo = Math.min(s.lo, level);
     s.hi = Math.max(s.hi, level);
     const next = slideLevels(s.before, { ...s, to: level });
@@ -60,6 +62,7 @@ export function LevelPicker({
           shown: levels,
           on: !levels.includes(level),
           from: level,
+          dir: 0,
           lo: level,
           hi: level,
         };
