@@ -5,6 +5,7 @@ import { useEnrichment } from "../data/useEnrichment.ts";
 import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
 import { ExampleWithPopup } from "../word-card/ExampleWithPopup.tsx";
 import { OtherReadings } from "../word-card/OtherReadings.tsx";
+import { ReadingsTag } from "../word-card/ReadingsTag.tsx";
 import { SentencesButton } from "../word-card/SentencesButton.tsx";
 import { SimilarWordsWithPopup } from "../word-card/SimilarWordsWithPopup.tsx";
 import { CardActions } from "../ui/CardActions.tsx";
@@ -21,6 +22,7 @@ export function CardDetail({ card }: { card: Vocab }) {
         text={card.simplified}
         pinyin={card.pinyin}
         pos={card.pos}
+        tags={<ReadingsTag word={card.simplified} />}
         meta={vocabMeta(card)}
         size="lg"
         showGlyph={false}

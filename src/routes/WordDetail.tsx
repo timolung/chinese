@@ -5,6 +5,7 @@ import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDril
 import { ExamplePanel } from "../ui/ExamplePanel.tsx";
 import { CardActions } from "../ui/CardActions.tsx";
 import { BackLink } from "../ui/BackLink.tsx";
+import { ReadingsTag } from "../word-card/ReadingsTag.tsx";
 import { WordHeader } from "../ui/WordHeader.tsx";
 import { WordGlosses } from "../ui/WordGlosses.tsx";
 import { vocabMeta } from "../ui/vocabMeta.ts";
@@ -48,6 +49,7 @@ export function WordDetail() {
         text={v.simplified}
         pinyin={v.pinyin}
         pos={v.pos}
+        tags={<ReadingsTag word={v.simplified} />}
         meta={vocabMeta(v) + (reloading ? " · syncing…" : "")}
         size="lg"
       />

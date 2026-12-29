@@ -13,6 +13,8 @@ type Props = {
   pinyin?: string;
   pos?: string | null;
   meta?: ReactNode;
+  // Beside the part of speech, e.g. a "2 readings" tag.
+  tags?: ReactNode;
   size?: WordCardSize;
   // Review back hides the glyph — the flashcard front already shows it.
   showGlyph?: boolean;
@@ -36,6 +38,7 @@ export function WordHeader({
   pinyin,
   pos,
   meta,
+  tags,
   size = "lg",
   showGlyph = true,
   speak = true,
@@ -43,7 +46,7 @@ export function WordHeader({
   const speakBtn = speak ? (
     <SpeakButton text={text} size={size === "lg" ? "lg" : "md"} />
   ) : null;
-  const hasPinyinRow = Boolean(pinyin || pos);
+  const hasPinyinRow = Boolean(pinyin || pos || tags);
   return (
     <div>
       {showGlyph ? (
@@ -68,6 +71,7 @@ export function WordHeader({
             </span>
           ) : null}
           {pos ? <PosBadge pos={pos} /> : null}
+          {tags}
           {!showGlyph ? speakBtn : null}
         </div>
       ) : null}

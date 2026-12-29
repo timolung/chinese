@@ -16,6 +16,7 @@ import { SimilarWordsPanel } from "../similar-words/SimilarWordsPanel.tsx";
 import { WordStats } from "../ui/WordStats.tsx";
 import { SentenceListPanel } from "../sentences/SentenceListPanel.tsx";
 import { OtherReadings } from "./OtherReadings.tsx";
+import { ReadingsTag } from "./ReadingsTag.tsx";
 
 // Structural subset of video's CaptionToken, so this folder doesn't
 // import from a feature folder.
@@ -84,6 +85,7 @@ export function WordPopup({ token, onClose, initialView, dismissOnContentTap }: 
               text={token.text}
               pinyin={pinyin}
               pos={v?.pos}
+              tags={<ReadingsTag word={token.text} />}
               meta={meta}
               size="md"
             />
