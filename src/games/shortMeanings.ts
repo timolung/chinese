@@ -7,6 +7,8 @@ export const MAX_LABEL = 28;
 
 export const SHORT_MEANINGS: Record<string, string> = {
   罢了: "that's all",
+  遍: "times through, start to end",
+  次: "times (how often)",
   吧: "let's… (suggestion)",
   呢: "and what about…?",
   的: "of, 's (possessive)",
