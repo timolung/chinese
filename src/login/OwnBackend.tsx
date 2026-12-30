@@ -10,12 +10,25 @@ export function OwnBackend() {
   return (
     <section className="rounded-md border border-border bg-bg p-3">
       <h3 className="text-sm font-medium text-text">Set up your own backend</h3>
-      <p className="mt-1 text-xs text-text-muted">
-        Copy the template Sheet, deploy it as a Web App from the Apps Script
-        editor (Extensions → Apps Script → Deploy → New deployment →
-        Execute as "Me", access "Anyone"), set the <code className={CODE}>WRITE_PWD_HASH</code>{" "}
-        script property, then paste its <code className={CODE}>/exec</code> URL above.
-      </p>
+      <ol className="mt-1 list-decimal space-y-1 pl-4 text-xs text-text-muted">
+        <li>Copy the template Sheet to your Google Drive.</li>
+        <li>
+          In your copy, open Extensions → Apps Script. Paste in the code from the tab
+          "script instructions" and save. Double-click the cell first, and copy the text in it.
+        </li>
+        <li>
+          In Project Settings, add the script property <code className={CODE}>WRITE_PWD_HASH</code>:
+          the SHA-256 hash of a password you choose. The tab has a command that makes it.
+        </li>
+        <li>
+          Deploy → New deployment → Web app. Execute as "Me", access "Anyone". Allow it when
+          Google asks.
+        </li>
+        <li>
+          Paste the URL it gives you, ending in <code className={CODE}>/exec</code>, above, and log
+          in with your password.
+        </li>
+      </ol>
       <div className="flex flex-wrap gap-x-5">
         <a href={TEMPLATE} target="_blank" rel="noreferrer" className={LINK}>
           Open template Sheet →
