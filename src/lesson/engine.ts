@@ -9,7 +9,7 @@
 // over days. The run is the whole lesson; a part is only how far along it is.
 
 import type { Check } from "./checks.ts";
-import { afterSentence, type Fire } from "./fire.ts";
+import { afterSentence, type SavedFire } from "./fire.ts";
 
 // translate goes either way: into Chinese or into English (stageItem in
 // lessonItem.ts).
@@ -50,7 +50,7 @@ export type WordRun = {
 // existed.
 export type Run = {
   turn: number;
-  fire?: Fire;
+  fire?: SavedFire;
   words: WordRun[];
   reviews?: { id: string; turn: number }[];
   cards?: { id: string; turn: number }[];
@@ -211,7 +211,10 @@ export function grade(
   const shown = w.shown + 1;
   const { sentenceId } = result;
   return replace(
-    STAGES[w.stage] === "flash" ? run : { ...run, fire: afterSentence(run.fire, result.outcome) },
+    // Only a fill-in is ever found wrong by the app.
+    STAGES[w.stage] === "flash"
+      ? run
+      : { ...run, fire: afterSentence(run.fire, result.outcome, STAGES[w.stage] === "fill") },
     {
       ...n,
       shown,

@@ -1,29 +1,35 @@
 // Top row of a lesson: exit, the part and how many words are through it, and a
 // bar for the whole lesson. Never names the words, since one of them is
-// usually the answer on screen.
+// usually the answer on screen. Stays at the top while a long exercise scrolls
+// down to its answer, or nobody would see what the answer does to the fire.
 
 import type { Place } from "../settings/places.ts";
 import { SettingsButton } from "../settings/SettingsButton.tsx";
 import { exercisesDone, partNumber, PARTS, progressOf, wordsThrough, type Run } from "./engine.ts";
-import { isBlazing, TOP_LEVEL, type Fire } from "./fire.ts";
-import { Flame } from "./Flame.tsx";
+import { fireOf, stageOf, type SavedFire } from "./fire.ts";
+import { FireBar } from "./flames/FireBar.tsx";
 
 export function LessonHeader({
+  lessonId,
   run,
-  fire = { level: 0, toward: 0 },
+  fire,
   place,
   onExit,
 }: {
+  lessonId: string;
   run: Run;
-  fire?: Fire; // live, even while the bar waits for Next
+  fire?: SavedFire; // live, even while the bar waits for Next
   place?: Place; // whose settings apply to what is on screen, if any
   onExit: () => void;
 }) {
-  const width = `${progressOf(run) * 100}%`;
+  const stage = stageOf(fireOf(fire).row);
   return (
-    <div className="mb-3 shrink-0">
-      {place && fire.level === TOP_LEVEL ? (
-        <div aria-hidden="true" className="lesson-glow pointer-events-none fixed inset-x-0 bottom-0 top-[var(--header-h)] z-30 mx-auto max-w-3xl" />
+    <div className="sticky top-[var(--header-h)] z-20 -mx-4 mb-0.5 shrink-0 bg-bg px-4 pb-2.5">
+      {stage >= 3 ? (
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none fixed inset-x-0 bottom-0 top-[var(--header-h)] z-30 mx-auto max-w-3xl border-2 ${stage === 4 ? "border-[var(--star-3)]" : "border-[var(--beam-3)]"}`}
+        />
       ) : null}
       <div className="flex items-center justify-between text-xs text-text-muted">
         <button
@@ -40,16 +46,8 @@ export function LessonHeader({
           {place ? <SettingsButton place={place} /> : null}
         </div>
       </div>
-      <div className="relative mt-[30px] h-1 w-full rounded-full bg-border">
-        {isBlazing(fire) ? (
-          <div aria-hidden="true" className="lesson-blaze pointer-events-none absolute -inset-y-1 left-0 rounded-full" style={{ width }} />
-        ) : null}
-        <div
-          className="relative h-full rounded-full bg-accent motion-safe:transition-[width] duration-200"
-          style={{ width }}
-        >
-          <Flame fire={fire} />
-        </div>
+      <div className="mt-[34px]">
+        <FireBar lessonId={lessonId} fire={fire} progress={progressOf(run)} />
       </div>
     </div>
   );

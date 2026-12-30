@@ -109,24 +109,46 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
     }
     if (await card.isVisible()) await rateCard(page, "Good");
     else if (await exercise.isVisible()) {
-      if (++sentences === 4) {
-        await expect(main.locator(".lesson-flame")).toHaveCount(0);
-        await expect(main.getByRole("img", { name: "Fire lights in 1" })).toBeVisible();
+      const streak = main.locator(".fire-count");
+      if ([5, 10, 15].includes(++sentences)) {
+        await expect(streak).toHaveCount(sentences === 5 ? 0 : 1);
         await answerSentence(page, { advance: false });
-        await expect(main.getByRole("img", { name: "Fire level 1 of 5" })).toBeVisible();
-        await page.getByRole("button", { name: "Next", exact: true }).click();
-      } else if (sentences === 15) {
-        await expect(main.locator(".lesson-blaze")).toHaveCount(0);
-        await answerSentence(page, { advance: false });
-        await expect(main.locator(".lesson-blaze")).toBeVisible();
-        await page.getByRole("button", { name: "Next", exact: true }).click();
+        // At once, and on screen however far down the answer is.
+        await expect(streak).toHaveText(`${sentences} in a row`);
+        await expect(streak).toHaveAttribute("data-stage", String(sentences / 5));
+        await expect(streak).toBeInViewport();
+        await expect.poll(async () => (await streak.boundingBox())!.y).toBeGreaterThan(60); // under the site's header
+        await next.click();
       } else await answerSentence(page);
     } else await onward.click();
   }
   await expect(done).toBeVisible();
   expect(checks).toBeGreaterThanOrEqual(5); // the tones of each word, or its readings
-  await expect(main.getByText("Finished with fire at level 5 of 5.")).toBeVisible();
+  await expect(main.getByText(`${sentences} sentences right in a row, your best so far.`)).toBeVisible();
+  await expect.poll(() => cloud.row("streak:lesson")?.correct_count).toBe(sentences);
   await expect.poll(() => cloud.find("lesson:")?.last_reviewed).toBeTruthy();
+});
+
+test("a wrong fill-in puts the fire out", async ({ cloud, phone }) => {
+  const ids = learnOrder(vocab).filter((v) => v.hsk_level > 2).slice(0, 5).map((v) => v.id);
+  const word = (id: string) => ({ id, stage: 1, credit: 0, recoverTo: 0, shown: 1, last: -1, misses: 0, lapsed: false, state: "active", used: [] });
+  const run = { turn: 5, fire: { row: 16, best: 16 }, words: ids.map(word), checks: [], reviews: [], cards: [] };
+  cloud.add(...learned([...hsk(1), ...hsk(2)]), {
+    id: `lesson:${ids}`, status: "new", due: "2026-12-20T10:00:00.000Z", updated_at: "2026-12-20T11:00:00.000Z",
+    data: JSON.stringify({ run, at: 1 }),
+  });
+  const page = await phone("/review/lessons");
+  await page.getByRole("button", { name: /^Continue part 1/ }).click();
+  const streak = page.locator(".fire-count");
+  await expect(streak).toHaveText("16 in a row");
+  const right = page.locator("main .animate-right");
+  const choices = page.locator("main .grid button");
+  await choices.first().waitFor();
+  // Choices until the blanks are full; some are wrong unless luck has it.
+  for (let i = (await choices.count()) - 1; i >= 0 && !(await page.getByRole("button", { name: "Next", exact: true }).isVisible()); i--)
+    await choices.nth(i).click();
+  if (await right.count()) await expect(streak).toHaveText("17 in a row");
+  else await expect(streak).toHaveCount(0);
 });
 
 const tile = (page: Page, title: string) => page.getByRole("button", { name: new RegExp(`^${title}`) });

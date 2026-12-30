@@ -376,12 +376,15 @@ don't use it.
   other words said the same after it is built into a sentence, and words close in
   meaning once it is finished. They only use words the learner knows or is
   learning (`routes/lessonCheck.ts`), and one that can't be filled is left out.
-  They take no turn and don't affect the word, the award or the flame. The
-  flame at the tip of the bar counts all graded sentences, including
-  mixed reviews and self-grades, and skips flashcards. It lights after 4 in a
-  row and grows with every right answer; 15 in a row without a miss make the
-  bar glow. All of it is saved in `run.fire` across parts and devices
-  (`fire.ts`). The sounds and panda have a separate streak that leaves out
+  They take no turn and don't affect the word, the award or the fire. The
+  fire counts graded sentences right in a row, mixed reviews included, and skips
+  flashcards (`fire.ts`): a flame from 5, a burning bar from 10, a beam from 15,
+  a golden one from 25. A wrong fill-in puts it out. "Close" and your own
+  "Missed" cost three, or it would pay to tap "Got it". It is saved in
+  `run.fire` across parts and devices, and the longest run ever in the row
+  `streak:lesson`. `flames/` draws it on a canvas: one animation that goes on
+  from exercise to exercise, calms down while you think, and only runs while
+  there is a fire. The sounds and panda have a separate streak that leaves out
   self-grades and resets when the lesson opens. A word that
   misses two sentences or is set aside is due tomorrow (`schedule.ts`). A missed
   sentence comes back once, then others are used. A missed translation takes

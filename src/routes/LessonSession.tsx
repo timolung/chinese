@@ -120,6 +120,7 @@ export function LessonSession() {
 
   const header = (place?: Place) => (
     <LessonHeader
+      lessonId={lessonId}
       run={run}
       fire={runs[lessonId].run.fire}
       place={place}
@@ -220,7 +221,7 @@ export function LessonSession() {
     if (item) {
       const done = (outcome?: Outcome) => {
         if (useLessonRuns.getState().runs[lessonId]?.run !== run) return;
-        save(lessonId, { run: addReview(run, item.wordId, outcome) });
+        save(lessonId, { run: addReview(run, item.wordId, outcome, item.type === "fill") });
       };
       return (
         <LessonSentenceStep
