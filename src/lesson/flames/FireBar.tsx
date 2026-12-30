@@ -46,8 +46,8 @@ export function FireBar({ lessonId, fire, progress }: { lessonId: string; fire?:
         <span
           ref={count}
           data-stage={stage}
-          // On the side where the flame isn't.
-          className={`fire-count pointer-events-none absolute text-lg font-bold leading-none tabular-nums ${TEXT[stage]} ${stage > 1 ? "bottom-[17px]" : "bottom-3"} ${share > 0.55 ? "left-0 origin-left" : "right-0 origin-right"}`}
+          // Always on the right: the tip of the flame may pass behind it.
+          className={`fire-count pointer-events-none absolute bottom-3.5 right-0 origin-right text-sm font-bold leading-none tabular-nums ${TEXT[stage]}`}
         >
           {row} in a row
         </span>
