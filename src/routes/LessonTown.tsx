@@ -17,6 +17,7 @@ import { Banner } from "../ui/Banner.tsx";
 import { BottomSheet } from "../ui/BottomSheet.tsx";
 import { LESSONS_PATH, moreFromLessonTown } from "../ui/lessonNavigation.ts";
 import { ConfirmReset } from "./ConfirmReset.tsx";
+import { JourneyEnd } from "./JourneyEnd.tsx";
 import { jumpPath, LessonDetails } from "./LessonDetails.tsx";
 import { lessonRoad, lessonsBefore, partsDone, roadLevels, skippedFrom } from "./lessonRoad.ts";
 import { LessonTownView } from "./LessonTownView.tsx";
@@ -37,11 +38,13 @@ export function LessonTown() {
   const [choosing, setChoosing] = useState(false);
   const [resetting, setResetting] = useState<string[]>();
 
-  const at = now < 0 ? road.length - 1 : now; // nothing left to do: the last one
+  const places = road.length + 1; // the end of the road is one too
+  const at = now < 0 ? road.length : now;
   const current = road[now];
-  const { box, bar, near, middle, away, past, show, follow } = useRoad(road.length, at, current ? partsDone(current) : 0);
+  const { box, bar, near, middle, away, past, show, follow } = useRoad(places, at, current ? partsDone(current) : 0);
+  const goToEnd = useCallback(() => show(places - 1), [show, places]);
   const run = current?.part ? runs[current.id].run : undefined;
-  const title = !current ? "Every word has been seen"
+  const title = !current ? "All lessons done"
     : !run ? "Start lesson"
     : atStory(run) ? "Read the story" : `Continue part ${current.part} of ${PARTS}`;
   const toCome = levels.filter((l) => l.left);
@@ -65,17 +68,22 @@ export function LessonTown() {
 
   return (
     <div className="mx-auto max-w-md">
-      <div ref={box} className="relative -mx-4 sm:mx-0" style={{ aspectRatio: `1 / ${road.length * TOWN_RATIO}` }}>
+      <div ref={box} className="relative -mx-4 sm:mx-0" style={{ aspectRatio: `1 / ${places * TOWN_RATIO}` }}>
         {road.slice(near[0], near[1]).map((l, i) => {
           const place = near[0] + i;
           return (
-            <div key={l.id} className="absolute inset-x-0" style={{ top: `${(place / road.length) * 100}%` }}>
+            <div key={l.id} className="absolute inset-x-0" style={{ top: `${(place / places) * 100}%` }}>
               <LessonTownView lesson={l} place={place} now={place === now} starts={starts.get(place)}
                 toCome={place === now + 1 ? "Next lesson" : "Jump here"} onTest={() => navigate(jumpPath(l.id))}
                 onOpen={() => setOpenId(l.id)} onNow={act} />
             </div>
           );
         })}
+        {near[1] === places ? (
+          <div className="absolute inset-x-0" style={{ top: `${(road.length / places) * 100}%` }}>
+            <JourneyEnd left={now < 0 ? 0 : road.filter((l) => l.part || !l.lesson).length} ready={!reloading} goThere={goToEnd} />
+          </div>
+        ) : null}
       </div>
       <div ref={bar} className="pb-thumb sticky bottom-0 z-10 -mx-4 border-t border-border bg-surface px-4 pt-3 sm:mx-0">
         {away ? (
