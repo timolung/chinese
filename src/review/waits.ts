@@ -1,8 +1,8 @@
-// The wait shown under each rating button: "3d", "2mo", "1.4y". Empty when
-// the rating leaves the schedule alone.
+// The wait shown under each rating button: "3d", "2mo", or "done" when the word
+// won't be asked again. Empty when the rating leaves the schedule alone.
 
 import type { ProgressRow } from "../data/types.ts";
-import { applyRating, type Rating } from "./sm2.ts";
+import { applyRating, isDone, type Rating } from "./sm2.ts";
 
 export type Waits = Record<Rating, string>;
 
@@ -20,7 +20,9 @@ export function waitsFor(
 ): Waits {
   const wait = (rating: Rating) => {
     const r = applied(rating);
-    return r ? formatDays(applyRating(prev, id, r).interval_days) : "";
+    if (!r) return "";
+    const next = applyRating(prev, id, r);
+    return isDone(next) ? "done" : formatDays(next.interval_days);
   };
   return { again: wait("again"), hard: wait("hard"), good: wait("good"), easy: wait("easy") };
 }

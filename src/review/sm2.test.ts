@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { normalizeProgressRow } from "../data/normalizeProgressRow.ts";
 import type { ProgressRow } from "../data/types.ts";
-import { applyRating, dueByTomorrow, markLearned, resetToNew, type Rating } from "./sm2.ts";
+import { applyRating, DONE_AFTER, dueByTomorrow, isDone, isDue, markLearned, resetToNew, type Rating } from "./sm2.ts";
 
 const row = normalizeProgressRow({
   id: "w",
@@ -109,6 +109,42 @@ describe("a right answer before the card is due", () => {
     expect(applyRating(waiting, "w", "again", plus(5, since))).toMatchObject({
       status: "learning", interval_days: 1, reps: 0,
     });
+  });
+});
+
+describe("a word known well", () => {
+  const long = new Date("2040-01-01T00:00:00Z");
+  const good = (n: number): Rating[] => Array(n).fill("good");
+  const done = onTime(good(6)).row;
+
+  it("is never due again after six Good in a row, each when it was due", () => {
+    expect(isDue(onTime(good(5)).row, long)).toBe(true);
+    expect(done).toMatchObject({ status: "learned", interval_days: 313 });
+    expect(isDue(done, long)).toBe(false);
+  });
+
+  it("takes two after being marked known, and a wait of exactly the limit isn't enough", () => {
+    let row = markLearned(null, "w", start);
+    row = applyRating(row, "w", "good", new Date(row.due));
+    expect(isDone(row)).toBe(false);
+    expect(isDone(applyRating(row, "w", "good", new Date(row.due)))).toBe(true);
+    expect(isDone({ ...done, interval_days: DONE_AFTER })).toBe(false);
+  });
+
+  it("isn't done by Hard, however often, or by answering again and again too early", () => {
+    let row = onTime(good(5)).row;
+    for (let i = 0; i < 9; i++) row = applyRating(row, "w", "hard", new Date(row.due));
+    expect(row.interval_days).toBe(DONE_AFTER);
+    row = onTime(good(4)).row;
+    for (let i = 0; i < 9; i++) row = applyRating(row, "w", "good", new Date(row.last_reviewed));
+    expect(row.interval_days).toBe(50);
+  });
+
+  it("comes back when it is missed, or goes badly in a lesson", () => {
+    const missed = applyRating(done, "w", "again", start);
+    expect(missed).toMatchObject({ status: "learning", interval_days: 1 });
+    expect(isDue(missed, long)).toBe(true);
+    for (const now of [start, long]) expect(isDue(dueByTomorrow(done, now), plus(2, now))).toBe(true);
   });
 });
 

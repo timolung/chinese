@@ -39,7 +39,7 @@ export function WordStats({ id }: { id: string }) {
           </div>
           <div className="flex justify-between text-text-dim">
             <span>{s.last ? `Last reviewed ${s.last}` : ""}</span>
-            <span>{s.next ? `Next ${s.next}` : ""}</span>
+            <span>{s.next}</span>
           </div>
         </>
       )}
