@@ -14,12 +14,13 @@ import { GameEnd } from "../games/GameEnd.tsx";
 import { LivesLeft } from "../games/LivesLeft.tsx";
 import { gameRecord, isNewHigh, levelOf, recordAnswer, recordSpeed } from "../games/scores.ts";
 import { speakAnswer, speakQuestion } from "../games/sound.tsx";
+import { inARow } from "../games/streak/inARow.ts";
 import { useGameFilter } from "../games/useGameFilter.ts";
 import { useGameMusic } from "../games/useGameMusic.ts";
 import { Clock } from "../lookalikes/Clock.tsx";
 import { QuestionCard } from "../lookalikes/QuestionCard.tsx";
 import { Recap } from "../lookalikes/Recap.tsx";
-import { answer, earnedSince, hasEnded, isOver, livesLeft, MISS_MS, msEarned, msLeft, msTaken, next, paceOf, prizeOf, prizeWon, rightCount, startRound, type Deck } from "../lookalikes/round.ts";
+import { answer, earnedSince, hasEnded, isOver, isRight, livesLeft, MISS_MS, msEarned, msLeft, msTaken, next, paceOf, prizeOf, prizeWon, rightCount, startRound, type Deck } from "../lookalikes/round.ts";
 import { useDeck } from "../lookalikes/useDeck.ts";
 import { BackLink } from "../ui/BackLink.tsx";
 
@@ -110,7 +111,7 @@ function Session({ deck }: { deck: Deck }) {
     <>
       {ending}
       {earnedLabel}
-      <div className="session-viewport pb-thumb space-y-3 overflow-y-auto pt-3 sm:space-y-5">
+      <div className="session-viewport streak-room pb-thumb space-y-3 overflow-y-auto pt-3 sm:space-y-5">
         <div className="flex items-center justify-between gap-3">
           <BackLink to="/review/games" label="Games" />
           <span className="text-sm tabular-nums text-text-muted">
@@ -131,6 +132,7 @@ function Session({ deck }: { deck: Deck }) {
           question={question}
           picked={picked}
           prize={last ? prizeWon(round) : prizeOf(round)}
+          row={inARow(round.answers.map(isRight))}
           meaning={deck.meaning}
           onPick={(choice, button) => {
             recordActivity("drill");

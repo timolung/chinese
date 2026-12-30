@@ -2,10 +2,10 @@
 // around it. It lives longer than the canvas: every exercise draws its own header,
 // and the fire goes on in the next one where it was.
 
-import { stageOf } from "../fire.ts";
+import { flamePath } from "../../fire/flame.ts";
+import { css, mixAll, readPalette, type Palette } from "../../fire/palette.ts";
+import { stageOf } from "../../fire/stages.ts";
 import { lessMotion } from "../../tap/lessMotion.ts";
-import { flamePath } from "./flame.ts";
-import { css, mixAll, readPalette, type Palette } from "./palette.ts";
 import { drawInside, WAVES } from "./shader.ts";
 
 export const ROOM = { side: 16, below: 18 }; // px

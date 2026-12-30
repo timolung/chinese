@@ -1,7 +1,9 @@
 // What is inside the bar: one color, fire that pushes from left to right, or a beam.
 // Drawn on one WebGL canvas that is shared and copied from.
 
-export type Rgb = [number, number, number];
+import type { Rgb } from "../../fire/palette.ts";
+import { makeProgram, type Program } from "../../fire/program.ts";
+
 export type Look = {
   time: number;
   filled: number; // px
@@ -45,43 +47,12 @@ void main(){
   gl_FragColor=vec4(col,1.)*inside;}`;
 
 const UNIFORMS = ["D", "T", "X", "H", "burning", "front", "beam", "flash", "base", "c"] as const;
-type Gl = {
-  gl: WebGLRenderingContext;
-  canvas: HTMLCanvasElement;
-  at: Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>;
-};
-let made: Gl | null | undefined;
-
-function make(): Gl | null {
-  const canvas = document.createElement("canvas");
-  const gl = canvas.getContext("webgl", { premultipliedAlpha: true, preserveDrawingBuffer: true });
-  if (!gl) return null;
-  const program = gl.createProgram();
-  for (const [type, source] of [
-    [gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}"],
-    [gl.FRAGMENT_SHADER, FRAGMENT],
-  ] as const) {
-    const shader = gl.createShader(type)!;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-  }
-  gl.bindAttribLocation(program, 0, "a");
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-  gl.useProgram(program);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0);
-  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const at = Object.fromEntries(UNIFORMS.map((u) => [u, gl.getUniformLocation(program, u)])) as Gl["at"];
-  return { gl, canvas, at };
-}
+let made: Program<(typeof UNIFORMS)[number]> | null | undefined;
 
 // False where there is no WebGL. (x, y) is the left end of the bar's bottom edge.
 export function drawInside(g: CanvasRenderingContext2D, x: number, y: number, dpr: number, look: Look): boolean {
   // An iPhone can take the context away while the app is in the background.
-  if (made === undefined || made?.gl.isContextLost()) made = make();
+  if (made === undefined || made?.gl.isContextLost()) made = makeProgram(FRAGMENT, UNIFORMS);
   if (!made) return false;
   const { gl, canvas, at } = made;
   const w = Math.ceil((look.filled + 2 * PAD) * dpr);

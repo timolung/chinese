@@ -5,6 +5,7 @@ import { useCharBreakdown } from "../breakdown-drilldown/useCharBreakdown.ts";
 import { shortMeaning } from "../games/meaning.ts";
 import type { Earned } from "../games/earned.ts";
 import { PrizeLabel, shineOf, Sparks } from "../games/Shine.tsx";
+import { Streak } from "../games/streak/Streak.tsx";
 import type { Deck, Question } from "./round.ts";
 
 const LONG = 16; // letters in a meaning; more would need three lines on a small phone
@@ -13,12 +14,14 @@ export function QuestionCard({
   question,
   picked,
   prize,
+  row,
   meaning,
   onPick,
 }: {
   question: Question;
   picked: string | null;
   prize: Earned | null; // for a right answer, or won by it
+  row: number; // right in a row
   meaning: Deck["meaning"]; // set when answering in English
   onPick: (choice: string, button: Element) => void;
 }) {
@@ -32,43 +35,47 @@ export function QuestionCard({
   const label = (c: string) => meaning?.(c, context(c))?.label ?? shortMeaning(word.english, word.simplified);
   return (
     <div className="space-y-5 [@media(max-height:640px)]:space-y-3">
-      <div
-        className={
-          "relative space-y-3 rounded-lg border bg-surface p-5 text-center [@media(max-height:640px)]:space-y-2 [@media(max-height:640px)]:p-3 " +
-          (picked === null
-            ? `border-border ${shineOf(prize)}`
-            : missed
-              ? "animate-wrong border-[var(--warn)]"
-              : `border-accent ${shineOf(prize, true)}`)
-        }
-      >
-        {!prize ? null : picked ? <Sparks /> : <PrizeLabel prize={prize} />}
-        <p className="zh text-5xl leading-none">
-          <span className={`mx-auto flex w-fit gap-1 ${metal}`}>
-            {[...word.simplified].map((c, i) =>
-              c !== answer ? (
-                <span key={i}>{c}</span>
-              ) : picked ? (
-                <span key={i} className={prize ? "" : "text-accent"}>{c}</span>
-              ) : (
-                <span
-                  key={i}
-                  role="img"
-                  aria-label="missing character"
-                  className="inline-block h-[1em] w-[1em] rounded-md border-2 border-dashed border-text-dim"
-                />
-              ),
-            )}
-          </span>
-        </p>
-        <p className="font-pinyin text-xl">{word.pinyin}</p>
-        {meaning ? (
-          <p className="h-5 truncate text-sm text-text-muted">
-            {picked ? shortMeaning(word.english, word.simplified) : null}
+      <div className="relative">
+        <div
+          className={
+            "relative space-y-3 rounded-lg border bg-surface p-5 text-center [@media(max-height:640px)]:space-y-2 [@media(max-height:640px)]:p-3 " +
+            (picked === null
+              ? `border-border ${shineOf(prize)}`
+              : missed
+                ? "animate-wrong border-[var(--warn)]"
+                : `border-accent ${shineOf(prize, true)}`)
+          }
+        >
+          {prize && picked ? <Sparks /> : null}
+          <p className="zh text-5xl leading-none">
+            <span className={`mx-auto flex w-fit gap-1 ${metal}`}>
+              {[...word.simplified].map((c, i) =>
+                c !== answer ? (
+                  <span key={i}>{c}</span>
+                ) : picked ? (
+                  <span key={i} className={prize ? "" : "text-accent"}>{c}</span>
+                ) : (
+                  <span
+                    key={i}
+                    role="img"
+                    aria-label="missing character"
+                    className="inline-block h-[1em] w-[1em] rounded-md border-2 border-dashed border-text-dim"
+                  />
+                ),
+              )}
+            </span>
           </p>
-        ) : (
-          <p className="text-sm">{word.english.slice(0, 3).join("; ")}</p>
-        )}
+          <p className="font-pinyin text-xl">{word.pinyin}</p>
+          {meaning ? (
+            <p className="h-5 truncate text-sm text-text-muted">
+              {picked ? shortMeaning(word.english, word.simplified) : null}
+            </p>
+          ) : (
+            <p className="text-sm">{word.english.slice(0, 3).join("; ")}</p>
+          )}
+        </div>
+        <Streak row={row} />
+        {prize && !picked ? <PrizeLabel prize={prize} /> : null}
       </div>
 
       <div

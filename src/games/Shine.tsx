@@ -1,7 +1,9 @@
 // A question worth more than a point: gold when it wins a life back, silver when
 // it wins time. A calm outline and a label while it is open, the full shine once
 // it is won. `shineOf` goes on the card, the class `metal` on the characters in
-// it. The label sits on the card's top edge, where no word reaches.
+// it. The label sits on the card's top edge, where no word reaches,
+// on the left: the right is for the streak (streak/), whose fire also takes the
+// outline; the label goes after it, on top.
 
 import type { Earned } from "./earned.ts";
 import { HEART } from "./LivesLeft.tsx";
@@ -37,7 +39,7 @@ export function Sparks() {
 export function PrizeLabel({ prize }: { prize: Earned }) {
   return (
     <p
-      className={`${metalOf(prize)} pointer-events-none absolute -top-[11px] right-4 flex h-[22px] items-center gap-1.5 rounded-full border border-current bg-surface px-2.5 text-xs font-semibold`}
+      className={`${metalOf(prize)} pointer-events-none absolute -top-[11px] left-4 flex h-[22px] items-center gap-1.5 rounded-full border border-current bg-surface px-2.5 text-xs font-semibold`}
     >
       {prize.life ? (
         <span className="flex items-center gap-0.5">
