@@ -163,8 +163,9 @@ function useRoad(count: number, now: number, done: number) {
       setMiddle(Math.max(0, Math.min(count - 1, Math.floor(((innerHeight / 2 - top) / height) * count))));
       const [from, to] = [Math.max(0, first - 2), Math.min(count, first + 5)];
       setNear((old) => (old[0] === from && old[1] === to ? old : [from, to]));
-      setAway(Math.abs(distance(now)) > (height / count) * 0.7);
-      setPast(top + ((now + 1) / count) * height <= (document.querySelector("header")?.offsetHeight ?? 0));
+      const below = top + ((now + 1) / count) * height <= (document.querySelector("header")?.offsetHeight ?? 0);
+      setPast(below);
+      setAway(below || distance(now) > (height / count) * 0.7);
     };
     look();
     window.addEventListener("scroll", look, { passive: true });
