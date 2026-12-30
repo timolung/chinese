@@ -1,7 +1,7 @@
 // One Select all round: tap every tile that fits, Check, see which did, Next.
 // Used by the game and by lessons, inside a .session-viewport that is a flex
-// column. Nothing moves when it is checked: each tile keeps a line free for what
-// it shows then, and what went wrong takes the place of the line under the title.
+// column. No tile changes size when it is checked: there is room for the line it
+// shows then, and what went wrong takes the place of the line under the title.
 
 import { useState } from "react";
 import { shortMeaning } from "../games/meaning.ts";
@@ -42,9 +42,12 @@ export function RoundView({
   const words = round.kind !== "reading";
   const uses = round.tiles.filter((t) => t.right && t.use);
 
+  const openWord = () => setPopup({ text: round.word.simplified, vocab_id: round.word.id });
+
   const tap = (tile: Tile) => {
     if (checked) {
       if (tile.id) setPopup({ text: tile.main, vocab_id: tile.id });
+      else openWord(); // a reading: the word it is of
       return;
     }
     const next = new Set(picked);
@@ -74,7 +77,11 @@ export function RoundView({
         )
       }
     >
-      <Prompt round={round} verdict={checked ? verdict(round, picked) : null} />
+      <Prompt
+        round={round}
+        verdict={checked ? verdict(round, picked) : null}
+        onOpen={checked ? openWord : undefined}
+      />
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         {round.tiles.map((tile) => {
           const on = picked.has(tile.main);
@@ -89,7 +96,7 @@ export function RoundView({
               className={`flex min-h-16 min-w-0 flex-col items-center justify-center rounded-md border px-2 py-1 transition-colors ${LOOK[look]}`}
             >
               <span className={words ? "zh text-2xl" : "font-pinyin text-xl"}>{tile.main}</span>
-              <span className="line-clamp-1 min-h-4 text-xs">{checked ? tile.sub : null}</span>
+              {checked && tile.sub ? <span className="line-clamp-1 text-xs">{tile.sub}</span> : null}
             </button>
           );
         })}
@@ -111,11 +118,24 @@ export function RoundView({
 function Prompt({
   round: { kind, target, word },
   verdict,
+  onOpen,
 }: {
   round: Round;
   verdict: string | null; // when something was missed or wrong
+  onOpen?: () => void; // the word's card, once checked: it has the answer
 }) {
-  const zh = <span className="zh whitespace-nowrap">{target}</span>;
+  // The padding makes it easier to tap without moving the line.
+  const zh = (
+    <button
+      type="button"
+      data-tap="tint"
+      disabled={!onOpen}
+      onClick={onOpen}
+      className="zh -mx-2 -my-1.5 whitespace-nowrap rounded-sm px-2 py-1.5"
+    >
+      {target}
+    </button>
+  );
   const gloss = shortMeaning(word.english, word.simplified);
   return (
     <div className="space-y-1">
