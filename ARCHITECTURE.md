@@ -405,7 +405,9 @@ don't use it.
   sentences. Redoing a lesson
   prefers sentences it hasn't had (`lessonItem.ts`). Sentences with a
   recording are favoured over ones the browser reads out
-  (`sentence-practice/preferRecorded.ts`). The closing story (`pickStory.ts`) has
+  (`sentence-practice/preferRecorded.ts`). For a word with several readings,
+  two sentences in three or more use the one on its card, and the others share the
+  rest by how common they are (`sentence-practice/readings.ts`). The closing story (`pickStory.ts`) has
   the most of the lesson's words among those at least 90% readable by
   `coverage`, so it can change as you learn more. With none that readable,
   the lesson finishes without one.
