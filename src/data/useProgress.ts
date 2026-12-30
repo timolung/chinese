@@ -88,6 +88,13 @@ function savePending() {
 
 const normalizeRow = normalizeProgressRow;
 
+// A sheet can't lose a row, so an erased one is overwritten with this. The app never shows it: here
+// it only waits to be sent, and is dropped when it is loaded. Fields left out would keep their old
+// value in the sheet, so all of them are blanked.
+const ERASED = "erased" as ProgressRow["status"];
+const BLANK = { data: "", story_seen_count: 0, story_last_seen: "", cards_done: 0, sentences_done: 0 };
+const isErased = (row: ProgressRow | undefined) => row?.status === ERASED;
+
 // Compare rows ignoring updated_at. Used to detect "round-tripped
 // without server-side timestamp" vs. "real divergence".
 function rowsEqualExceptTimestamp(a: ProgressRow, b: ProgressRow): boolean {
@@ -173,7 +180,8 @@ function redoOnNewerRows(
 ) {
   for (const [id, updates] of made) {
     if (unsent.has(id) || savedAt(server[id]) <= savedAt(before[id])) continue;
-    const redone = updates.reduce((row, update) => update(row), server[id]);
+    const from: ProgressRow | null = isErased(server[id]) ? null : server[id];
+    const redone = updates.reduce<ProgressRow | null>((row, update) => update(row), from)!;
     // A star is a choice, not a flip of whatever the sheet has.
     const starred = cache![id].starred;
     const chosen = starred !== (before[id]?.starred ?? false);
@@ -210,7 +218,7 @@ async function doReconcile(): Promise<void> {
   const serverNormalized: Record<string, ProgressRow> = {};
   for (const [id, row] of Object.entries(raw)) {
     const normalized = normalizeRow(row as Partial<ProgressRow>);
-    serverNormalized[id] = { ...normalized, id };
+    serverNormalized[id] = { ...normalized, id, ...(isErased(row) ? { status: ERASED } : {}) };
   }
   if (behind) redoOnNewerRows(behind, serverNormalized);
   behind = null;
@@ -243,6 +251,7 @@ async function doReconcile(): Promise<void> {
   // last: a row in both was changed again after it was sent.
   for (const [id, row] of inflightRows) next[id] = row;
   for (const [id, row] of pendingWrites) next[id] = row;
+  for (const id of allIds) if (isErased(next[id])) delete next[id];
   // Re-queue local-newer rows (minus anything already pending).
   for (const row of reRequeue) {
     if (!pendingWrites.has(row.id) && !inflightRows.has(row.id)) {
@@ -405,7 +414,9 @@ function initCache() {
   cache = loadLocal();
   pendingWrites = loadPending();
   // Pending writes override cache so UI shows latest intent on reload.
-  for (const [id, row] of pendingWrites) cache[id] = row;
+  for (const [id, row] of pendingWrites)
+    if (isErased(row)) delete cache[id];
+    else cache[id] = row;
   if (pendingWrites.size > 0) scheduleFlush();
 }
 
@@ -447,6 +458,9 @@ export function updateProgress(
   if (cache === null) initCache();
   const prev = cache![id] ?? null;
   const next = { ...update(prev), updated_at: new Date().toISOString() };
+  // It may be sent in place of what erases the old one.
+  if (isErased(pendingWrites.get(id)) || isErased(inflightRows.get(id)))
+    for (const [field, blank] of Object.entries(BLANK)) Object.assign(next, { [field]: next[field as keyof typeof BLANK] ?? blank });
   behind?.updates.set(id, [...(behind.updates.get(id) ?? []), update]);
   if (batching) {
     cache![id] = next;
@@ -483,6 +497,22 @@ export function batchProgress(run: () => void): void {
     commit();
   }
 }
+
+// Remove rows here, in the sheet, and on other devices once they load it.
+export function eraseProgress(ids: string[]): void {
+  if (cache === null) initCache();
+  cache = { ...cache };
+  const updated_at = new Date().toISOString();
+  for (const id of ids) {
+    delete cache[id];
+    behind?.updates.delete(id);
+    pendingWrites.set(id, { ...normalizeRow({ id }), ...BLANK, status: ERASED, updated_at });
+  }
+  commit();
+}
+
+// Why the last try to load or send failed, or null.
+export const syncError = (): Error | null => lastError;
 
 export function getProgress(id: string): ProgressRow | null {
   if (cache === null) initCache();

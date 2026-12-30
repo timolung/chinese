@@ -659,6 +659,10 @@ While the sheet is loading, saving waits for it, and changes made meanwhile
 are applied again on top of any newer row. If it can't be loaded, saving goes
 ahead. Otherwise the newest version of a row wins.
 
+"Reset progress" on the Profile page (`profile/startOver.ts`) loads the sheet, then overwrites every
+row but `profile:` ones with `status: "erased"` and blank fields, as a sheet can't lose a row. The app
+drops such rows when it loads them, so they are gone on every device.
+
 Key client-side pieces (in `src/data/`):
 
 - `auth.ts` — login state (`auth.v1`: profile, backend URL, password)

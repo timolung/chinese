@@ -199,3 +199,55 @@ describe("syncing progress", () => {
     expect(localStorage.getItem("progress_cache_v1")).toBeNull();
   });
 });
+
+describe("erasing progress", () => {
+  const word = (id: string, more: Partial<ProgressRow> = {}) =>
+    normalizeProgressRow({ id, status: "learned", updated_at: "2026-01-01T00:00:00.000Z", ...more });
+  const settle = () => vi.advanceTimersByTimeAsync(20_000);
+
+  it("is gone here, after a reload, and on a device that still had it", async () => {
+    sheet = { a: word("a"), "day:x": word("day:x", { cards_done: 5 }) };
+    const old = await boot();
+    void old.pullProgress();
+    await settle();
+    const phone = await import("./useProgress.ts"); // the same device
+    phone.eraseProgress(["a", "day:x"]);
+    expect(phone.getAllProgress()).toEqual({});
+    const reloaded = await boot(); // before anything was sent
+    expect(reloaded.getAllProgress()).toEqual({});
+    await settle();
+    void reloaded.pullProgress();
+    await settle();
+    expect(reloaded.getAllProgress()).toEqual({});
+    expect(sheet.a).toMatchObject({ status: "erased", data: "", cards_done: 0 });
+
+    localStorage.setItem("progress_cache_v1", JSON.stringify({ a: word("a") })); // another device, behind
+    const other = await boot();
+    void other.pullProgress();
+    await settle();
+    expect(other.getAllProgress()).toEqual({});
+  });
+
+  it("what is learned right after starts from nothing, and leaves no old field in the sheet", async () => {
+    sheet = { "day:x": word("day:x", { cards_done: 5, data: "{}" }) };
+    const app = await boot();
+    void app.pullProgress();
+    await settle();
+    app.eraseProgress(["day:x"]);
+    card(app);
+    expect(count(app)).toBe(1);
+    await settle();
+    expect(posts.at(-1)![0]).toMatchObject({ id: "day:x", cards_done: 1, data: "", story_seen_count: 0 });
+  });
+
+  it("a change made on a device that hasn't loaded the reset yet starts from nothing too", async () => {
+    sheet = { "day:x": { ...word("day:x"), status: "erased" as never, cards_done: 0, updated_at: "2026-02-01T00:00:00.000Z" } };
+    localStorage.setItem("progress_cache_v1", JSON.stringify({ "day:x": word("day:x", { cards_done: 5 }) }));
+    const app = await boot();
+    void app.pullProgress();
+    await vi.advanceTimersByTimeAsync(100);
+    card(app);
+    await settle();
+    expect(count(app)).toBe(1);
+  });
+});
