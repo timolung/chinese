@@ -2,10 +2,9 @@
 
 One-time setup. After this, writes from the site land in your sheet.
 
-Your progress is saved in your own sheet and on your devices. The app collects
-nothing unless you choose to join the leaderboard. That keeps your name, your
-totals and your backend's URL, only to run the leaderboard, where anyone can
-see your name and totals.
+Your progress stays in your own sheet and on your devices. Nothing is collected
+unless you join the leaderboard, which keeps your name, totals and profile link
+(the web app URL). Anyone can see the name and totals.
 
 ## 1. Create the spreadsheet
 
