@@ -7,12 +7,11 @@ export type Fire = { row: number; best: number }; // best: the longest in this l
 type OldFire = { level: number; toward: number }; // lessons begun before 2026-12-30
 export type SavedFire = Fire | OldFire;
 
-// A flame, a burning bar, a beam, a golden beam.
+// A flame, a burning bar, a beam, a white gold beam.
 const STAGES_AT = [5, 10, 15, 20];
 const CLOSE_COSTS = 5;
 
 export const stageOf = (row: number): number => STAGES_AT.filter((at) => row >= at).length;
-export const isNextStage = (row: number): boolean => row > STAGES_AT[0] && STAGES_AT.includes(row + 1);
 
 export function fireOf(saved: SavedFire | undefined): Fire {
   if (!saved) return { row: 0, best: 0 };

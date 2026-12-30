@@ -379,7 +379,7 @@ don't use it.
   They take no turn and don't affect the word, the award or the fire. The
   fire counts graded sentences right in a row, mixed reviews included, and skips
   flashcards (`fire.ts`): a flame from 5, a burning bar from 10, a beam from 15,
-  a golden one from 20. A miss puts it out, also your own "Missed"; "Close" costs
+  a white gold one from 20. A miss puts it out, also your own "Missed"; "Close" costs
   five. It is saved in
   `run.fire` across parts and devices, and the longest run ever in the row
   `streak:lesson`. `flames/` draws it on a canvas: one animation that goes on

@@ -47,7 +47,7 @@ describe.each(Object.entries(LOOKS))("%s", (look, vars) => {
         );
   });
   it("has a readable count of right answers in a row", () => {
-    for (const text of ["fire-text", "beam-text", "gold-text"]) check(text, ["bg"], 4.5);
+    for (const text of ["fire-text", "beam-text", "star-text"]) check(text, ["bg"], 4.5);
   });
   it("has visible stars, icons and bars", () => {
     check("mark", [...PAGES, "highlight-bg", "accent-bg"], 3);

@@ -8,7 +8,7 @@ import { FireAnimation, ROOM } from "./FireAnimation.ts";
 import { sendSpark } from "./sendSpark.ts";
 
 const animation = new FireAnimation();
-const TEXT = ["", "text-[var(--fire-text)]", "text-[var(--fire-text)]", "text-[var(--beam-text)]", "text-[var(--gold-text)]"];
+const TEXT = ["", "text-[var(--fire-text)]", "text-[var(--fire-text)]", "text-[var(--beam-text)]", "text-[var(--star-text)]"];
 
 export function FireBar({ lessonId, fire, progress }: { lessonId: string; fire?: SavedFire; progress: number }) {
   const canvas = useRef<HTMLCanvasElement>(null);

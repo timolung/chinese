@@ -1,18 +1,17 @@
 import { expect, it } from "vitest";
 import { grade, skipStage, skipTranslate, startRun, STAGES, type Run } from "./engine.ts";
-import { afterSentence, fireOf, isNextStage, stageOf, type Fire } from "./fire.ts";
+import { afterSentence, fireOf, stageOf, type Fire } from "./fire.ts";
 import { addCard, addReview } from "./mixedReview.ts";
 import { gradeOpening, openPart } from "./opening.ts";
 
 const all = () => true;
 
-it("has its stages at 5, 10, 15 and 20, and shows the next one just before, but never the first", () => {
+it("has its stages at 5, 10, 15 and 20", () => {
   let fire: Fire | undefined;
   for (let n = 1; n <= 30; n++) {
     fire = afterSentence(fire, "correct");
     expect(fire).toEqual({ row: n, best: n });
     expect(stageOf(n)).toBe([5, 10, 15, 20].filter((at) => n >= at).length);
-    expect(isNextStage(n)).toBe([9, 14, 19].includes(n));
   }
 });
 

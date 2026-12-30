@@ -2,11 +2,11 @@
 // around it. It lives longer than the canvas: every exercise draws its own header,
 // and the fire goes on in the next one where it was.
 
-import { isNextStage, stageOf } from "../fire.ts";
+import { stageOf } from "../fire.ts";
 import { lessMotion } from "../../tap/lessMotion.ts";
 import { flamePath } from "./flame.ts";
 import { css, mixAll, readPalette, type Palette } from "./palette.ts";
-import { drawInside } from "./shader.ts";
+import { drawInside, TONGUES } from "./shader.ts";
 
 export const ROOM = { side: 16, below: 18 }; // px
 
@@ -177,14 +177,6 @@ export class FireAnimation {
     this.bits = this.bits.filter((b) => b.age < b.life);
   }
 
-  // One answer from the next stage its colors flare up now and then.
-  private get nextShows(): number {
-    if (!isNextStage(this.row) || lessMotion()) return 0;
-    const t = this.clock;
-    const wave = Math.sin(t * 2.6) * (0.7 + 0.3 * Math.sin(t * 17) * Math.sin(t * 7.3));
-    return 0.75 * Math.max(0, wave - 0.35) / 0.65;
-  }
-
   private draw(): void {
     const { canvas, time: t, palette } = this;
     if (!canvas) return;
@@ -202,15 +194,11 @@ export class FireAnimation {
 
     const x = ROOM.side;
     const y = this.bottom;
-    const stage = stageOf(this.row);
-    const hint = this.nextShows;
-    const burning = stage === 1 ? Math.max(this.burning, hint) : this.burning;
-    const beam = stage === 2 ? Math.max(this.beam, hint) : this.beam;
-    const star = stage === 3 ? Math.max(this.star, hint) : this.star;
+    const { burning, beam, star } = this;
     const colors = mixAll(mixAll(palette.fire, palette.beam, beam), palette.star, star);
 
     // It leaps when a wave of fire or light reaches the end of the bar.
-    const wave = (((t * 0.8 - this.filled / 170) % 1) + 1) % 1;
+    const wave = (((t * TONGUES.speed - this.filled / TONGUES.apart) % 1) + 1) % 1;
     const light = (((t * 0.55 - this.filled / 190) % 1) + 1) % 1;
     const leap = burning * (1 - beam) * 0.22 * (1 - wave) ** 3 + beam * 0.16 * Math.exp(-(((light - 0.18) / 0.12) ** 2));
     const tall = this.flame * (1 + leap);
@@ -219,7 +207,7 @@ export class FireAnimation {
     const flame = tall > 3 ? flamePath("outer", ...foot, tall, t, wild) : null;
 
     if (this.beam > 0.02) this.outline(g, flame, colors);
-    const drawn = drawInside(g, x, y, dpr, { time: t % 600, filled: this.filled, height: this.height, burning, front: this.burning > hint ? this.front : this.filled * 0.35, beam, flash: this.flash * 0.85, sage: palette.sage, colors });
+    const drawn = drawInside(g, x, y, dpr, { time: t % 600, filled: this.filled, height: this.height, burning, front: this.front, beam, flash: this.flash * 0.85, sage: palette.sage, colors });
     if (!drawn) {
       g.fillStyle = css(burning > 0.5 ? colors[2] : palette.sage);
       g.beginPath();

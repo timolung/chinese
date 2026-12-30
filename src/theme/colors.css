@@ -9,7 +9,8 @@
      blue  --info       easy
      gold, silver       a question in a game that wins a life, or time, and the sign of a
                         perfect or great lesson in the town. Nowhere else
-     fire, beam, star   right answers in a row in a lesson, from 5, 15 and 20. Nowhere else
+     fire, beam, star   right answers in a row in a lesson, from 5, 15 and 20 (white gold).
+                        Nowhere else
 
    Text uses the colors above. --mark (clay) and --mark-sage are for what is large or a
    shape: stars, big numbers, icons, charts. In light those can be brighter than text. */
@@ -51,14 +52,15 @@
   --beam-4: #e6a6ff;
   --beam-5: #ffffff;
   --beam-6: #5f86ff;
-  --star-1: #7a4a00;
-  --star-2: #e39a10;
-  --star-3: #ffc93d;
-  --star-4: #ffeaa6;
+  --star-1: #b98a2c;
+  --star-2: #dcc07f;
+  --star-3: #f3e2b6;
+  --star-4: #fffaf0;
   --star-5: #ffffff;
-  --star-6: #ff9a5c;
+  --star-6: #ecdcb4;
   --fire-text: #ff9d4d;
   --beam-text: #cf93ff;
+  --star-text: #f6e7c1;
   --faded: 0.7; /* small text inside a colored tile or button */
 
   /* A stronger sage than the accent, which looks gray when see-through over a tile. */
@@ -113,6 +115,9 @@
   --silver-halo: #93a7bf;
   --fire-text: #a83a08;
   --beam-text: #7a1fd1;
+  --star-text: #7d6221;
+  --star-2: #d3b063;
+  --star-3: #e8d09a;
   --faded: 1;
 
   --tap-tint: rgb(39 118 47 / 0.32);
