@@ -77,8 +77,9 @@ for (const type of ["Fill-in", "Word order", "Translate"])
     await expect.poll(() => cloud.find("day:")?.sentences_done).toBe(3);
   });
 
-// A lesson's story to the end, with its questions if it has any.
-async function readStory(page: Page) {
+// A lesson's story to the end, with its questions if it has any. Returns how many it answered.
+async function readStory(page: Page): Promise<number> {
+  let answered = 0;
   const press = (name: string) => page.getByRole("button", { name, exact: true }).click();
   await press("Read story");
   await press("Done");
@@ -92,9 +93,11 @@ async function readStory(page: Page) {
       await expect(page.locator("main h1")).toHaveText(q);
       await press(choices[0][0]);
       await press("Next");
+      answered++;
     }
   }
   await finish.click();
+  return answered;
 }
 
 test("a lesson runs from the first card to the recap", async ({ cloud, phone }) => {
@@ -150,7 +153,7 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
     } else {
       const name = await onward.first().innerText();
       starts.push(name);
-      if (name === "Read story") await readStory(page);
+      if (name === "Read story") row += await readStory(page);
       else await onward.first().click();
     }
   }
