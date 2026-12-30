@@ -6,14 +6,25 @@ import { expect, learned, test, vocab } from "./phone.ts";
 import { PROFILES } from "../src/login/profiles.ts";
 
 test("a word tapped in a story opens its card, and can be starred", async ({ cloud, phone }) => {
-  const page = await phone("/stories/chengyugushi-hsk1-ch01");
+  const page = await phone();
+  let arrive = () => {};
+  const late = new Promise<void>((done) => (arrive = done));
+  await page.route(/story-chars/, async (route) => {
+    await late;
+    await route.fallback();
+  });
+  await page.goto("./#/stories/chengyugushi-hsk1-ch01");
+  const word = page.getByText("有", { exact: true }).first();
+  await word.waitFor();
+  await expect(page.getByText("loading dictionary")).toBeHidden({ timeout: 20_000 }); // 11 MB; it regroups the words
+  // How readable the story is comes in while the finger is down. That must not
+  // move the text, or the tap is lost.
+  await word.hover();
+  await page.mouse.down();
+  arrive();
+  await expect(page.getByText("% readable")).toBeVisible();
+  await page.mouse.up();
   const card = page.getByRole("dialog", { name: "Word definition" });
-  // Again if the first tap came while the story was still settling, but not
-  // once the card is open: it lies over the word.
-  await expect(async () => {
-    if (!(await card.isVisible())) await page.getByText("有", { exact: true }).first().click({ timeout: 1000 });
-    await expect(card).toBeVisible({ timeout: 1000 });
-  }).toPass();
   await expect(card.getByText("yǒu", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: /Star/ }).click();
   const { id } = vocab.find((v) => v.simplified === "有")!;
