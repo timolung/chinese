@@ -97,7 +97,7 @@ export async function record({ app, out, only }) {
           choices: [...document.querySelectorAll("main .grid button")].map((b) => b.textContent),
           score: Number(document.querySelector("main .tabular-nums")?.textContent.split("/")[0]),
           gold: !!document.querySelector("main .at-stake.gold"),
-          ms: document.querySelector("main .absolute.inset-x-0")?.getAnimations()[0]?.effect.getTiming().duration,
+          ms: Number(document.querySelector("main [data-fall]")?.dataset.fall),
         }));
       const pick = async (right, opts) => {
         const { word, choices, score, gold } = await look();

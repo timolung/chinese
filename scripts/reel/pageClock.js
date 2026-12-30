@@ -94,7 +94,8 @@
         if (next >= a.effect.getComputedTiming().endTime) a.finish();
         else a.currentTime = next;
       }
-      advance(ms);
+      // In steps, as the word in Timed takes a long frame for the app being asleep.
+      for (let left = ms; left > 0; left -= 50) advance(Math.min(50, left));
       await settle();
       // The ones that just began would run in real time until the next tick.
       for (const a of document.getAnimations()) {

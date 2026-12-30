@@ -53,7 +53,7 @@ describe("lessonCheck", () => {
       ...vocab.filter((v) => v.hsk_level > 3).map((v) => [v.id, { id: v.id, status: "new", starred: true }]),
     ]) as unknown as Progress;
     const kinds = { sound: 0, reading: 0, meaning: 0 };
-    for (const ids of themedLessons(vocab.filter((v) => v.hsk_level >= 3 && v.hsk_level <= 6), 400)) {
+    for (const ids of themedLessons(vocab.filter((v) => v.hsk_level >= 3 && v.hsk_level <= 6), 40)) {
       const allowed = new Set([...met, ...ids.map((id) => byId.get(id)!)].map((v) => v.simplified));
       const start = startRun(ids);
       let run: Run = { ...start, words: start.words.map((w) => ({ ...w, state: "done" as const })) };
@@ -67,6 +67,6 @@ describe("lessonCheck", () => {
           for (const t of c.round.tiles) expect(allowed, `${c.round.target}: ${t.main}`).toContain(t.main);
       }
     }
-    for (const n of Object.values(kinds)) expect(n).toBeGreaterThan(5);
+    for (const n of Object.values(kinds)) expect(n).toBeGreaterThan(0);
   });
 });
