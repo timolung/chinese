@@ -2,34 +2,43 @@
 // whole lesson counts as completed and gets an award.
 
 import type { Vocab } from "../data/types.ts";
-import { partNumber, wordsThrough, type Run } from "./engine.ts";
+import { wordsThrough, type Run } from "./engine.ts";
 import { resultsOf } from "./lessonResults.ts";
+import { REVIEW_PART } from "./parts.ts";
 import { WordResults } from "./WordResults.tsx";
+
+const NEXT: Record<number, string> = {
+  2: "Next, build sentences with them.",
+  3: "Next, translate sentences with them.",
+  4: "Next, a few cards of other words you know, then a quick game.",
+  5: "Next, read a story with them.",
+};
 
 export function PartDone({
   run,
+  next,
   vocabById,
   onStop,
   onNext,
 }: {
   run: Run;
+  next: number; // the part to start, from 1
   vocabById: Map<string, Vocab>;
   onStop: () => void;
   onNext: () => void;
 }) {
-  const next = partNumber(run);
   const behind = run.words.length - wordsThrough(run);
   return (
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
-          Part {next - 1} complete
+          Part {(run.part ?? 0) + 1} complete
         </h1>
         <p className="mt-2 text-sm text-text-muted">
-          Next, use the words in full sentences. They stick better if you come
-          back tomorrow, but you can also go on now.
-          {behind > 0
-            ? ` ${behind} ${behind === 1 ? "word needs" : "words need"} another go first.`
+          {NEXT[next]} The words stick better if you come back tomorrow, but you can
+          also go on now.
+          {behind > 0 && next <= REVIEW_PART
+            ? ` ${behind} ${behind === 1 ? "word needs" : "words need"} another go.`
             : ""}
         </p>
       </div>

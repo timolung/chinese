@@ -8,7 +8,7 @@
 // of them; otherwise most new words would never reach translate.
 
 import type { Vocab } from "../data/types.ts";
-import { nextWord, STAGES, type Run, type Stage, type WordRun } from "../lesson/engine.ts";
+import type { Run, Stage, WordRun } from "../lesson/engine.ts";
 import { makeItem, onlySentence, type BuildCtx } from "../sentence-practice/buildItems.ts";
 import type { ExerciseType, Item } from "../sentence-practice/types.ts";
 
@@ -77,12 +77,6 @@ export function stageItem(
 }
 
 // Alternates from one exercise to the next. Sentences seen before (three each,
-// if nothing is missed) shift it, so a redo asks the other way round. A missed
-// translation comes back the same way round: the other way, its answer was
-// just on screen.
-export function isChineseFirst(run: Run): boolean {
-  const w = nextWord(run);
-  const again = w?.retry && STAGES[w.stage] === "translate";
-  const turn = again ? w.last : run.turn;
-  return (turn + (run.words[0]?.seen?.length ?? 0)) % 2 === 0;
-}
+// if nothing is missed) shift it, so a redo asks the other way round.
+export const isChineseFirst = (run: Run): boolean =>
+  (run.turn + (run.words[0]?.seen?.length ?? 0)) % 2 === 0;

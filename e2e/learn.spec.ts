@@ -1,6 +1,7 @@
 import { answerRound, answerSentence, answerTones, rateCard } from "./answers.ts";
 import type { Page } from "@playwright/test";
 import type { Vocab } from "../src/data/types.ts";
+import { MAX_REVIEWS } from "../src/lesson/mixedReview.ts";
 import { themedLessons } from "../src/lesson/themes.ts";
 import { learnOrder } from "../src/review/queries.ts";
 import { expect, learned, test, vocab } from "./phone.ts";
@@ -82,14 +83,15 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
   const main = page.locator("main");
   const card = page.getByText("Tap the card to reveal.");
   const exercise = main.getByRole("heading", { name: /blank|in order|^Translate/ });
-  const onward = page.getByRole("button", { name: /^(Start part \d|Skip story|Finish lesson)$/ });
+  const onward = page.getByRole("button", { name: /^(Start part \d|Skip|Skip story|Finish lesson)$/ });
   const done = page.getByText(/^\d+ exercises\./); // the recap
   const tones = main.getByRole("heading", { name: /^Which tones?\?$/ });
   const round = main.getByRole("heading", { name: /^Tap every/ });
   const next = page.getByRole("button", { name: "Next", exact: true });
   let sentences = 0;
   let checks = 0;
-  for (let step = 0; step < 110; step++) {
+  const starts: string[] = [];
+  for (let step = 0; step < 130; step++) {
     await expect(card.or(exercise).or(tones).or(round).or(onward).or(done).first()).toBeVisible();
     if (await done.isVisible()) break;
     if (await tones.or(round).isVisible()) {
@@ -120,9 +122,13 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
         await expect.poll(async () => (await streak.boundingBox())!.y).toBeGreaterThan(60); // under the site's header
         await next.click();
       } else await answerSentence(page);
-    } else await onward.click();
+    } else {
+      starts.push(await onward.first().innerText());
+      await onward.first().click();
+    }
   }
   await expect(done).toBeVisible();
+  expect(starts.slice(0, 4)).toEqual(["Start part 2", "Start part 3", "Start part 4", "Skip"]); // the game
   expect(checks).toBeGreaterThanOrEqual(5); // the tones of each word, or its readings
   await expect(main.getByText(`${sentences} sentences right in a row, your best so far.`)).toBeVisible();
   await expect.poll(() => cloud.row("streak:lesson")?.correct_count).toBe(sentences);
@@ -149,6 +155,55 @@ test("a wrong fill-in puts the fire out", async ({ cloud, phone }) => {
     await choices.nth(i).click();
   if (await right.count()) await expect(streak).toHaveText("17 in a row");
   else await expect(streak).toHaveCount(0);
+});
+
+test("a close and a missed translation come back in the same part", async ({ cloud, phone }) => {
+  const [v, ...others] = learnOrder(vocab).filter((x) => x.hsk_level === 3).slice(0, 5);
+  const word = ({ id }: Vocab) => ({ id, stage: 4, credit: 0, shown: 3, last: -1, misses: 0, lapsed: false, state: "done", used: [] });
+  // As many sentences of other words as a lesson mixes in, so only its own come up.
+  const reviews = hsk(1).slice(0, MAX_REVIEWS).map(({ id }) => ({ id, turn: 14 }));
+  const run = { turn: 15, plan: 5, part: 2, words: [{ ...word(v), stage: 3, state: "active" }, ...others.map(word)], reviews, cards: [] };
+  cloud.add(...learned([...hsk(1), ...hsk(2)]), {
+    id: `lesson:${[v, ...others].map((x) => x.id)}`, status: "new", due: "2026-12-20T10:00:00.000Z", updated_at: "2026-12-20T11:00:00.000Z",
+    data: JSON.stringify({ run, at: 1 }),
+  });
+  const page = await phone("/review/lessons");
+  await page.getByRole("button", { name: /^Continue part 3/ }).click();
+  const title = page.locator("main h1");
+  const press = (name: string) => page.getByRole("button", { name, exact: true }).click();
+  const isAt = async (kind: RegExp) => {
+    await expect(title).toHaveText(kind);
+    await expect(page.getByText(/^Part 3 of 5/)).toBeVisible();
+  };
+  const grade = async (rating: string) => {
+    await isAt(/^Translate/);
+    await page.locator("main textarea").fill("不");
+    await press("Check");
+    await press(rating);
+  };
+  await grade("Close");
+  await isAt(/order/i);
+  await answerSentence(page);
+  await grade("Missed");
+  await isAt(/blank/i);
+  await answerSentence(page);
+  await isAt(/order/i);
+  await answerSentence(page);
+  await isAt(/^Translate/);
+  for (const next of ["Start part 4", "Skip", "Skip story"]) {
+    const button = page.getByRole("button", { name: next, exact: true });
+    const card = page.getByText("Tap the card to reveal.");
+    for (let i = 0; i < 16; i++) {
+      await expect(button.or(card).or(title.filter({ hasText: /blank|order|^Translate/i })).first()).toBeVisible();
+      if (await button.isVisible()) break;
+      if (await card.isVisible()) await rateCard(page, "Good");
+      else await answerSentence(page);
+    }
+    await button.click();
+  }
+  await expect(page.getByText(/^\d+ exercises\./)).toBeVisible();
+  const row = page.getByRole("listitem").filter({ hasText: v.simplified }).first();
+  await expect(row).toContainText("1 miss");
 });
 
 const tile = (page: Page, title: string) => page.getByRole("button", { name: new RegExp(`^${title}`) });

@@ -1,15 +1,16 @@
 // Lesson progression, as a pure reducer. Each word climbs flashcard →
 // fill-in → build the sentence → translate on its own: right answers move
-// it up, misses move it back a stage that then has to be re-earned. A missed
-// translation stays where it is and takes two right: that sentence, then
-// another. A word not known on its first flashcard gets a second fill-in.
+// it up, a wrong sentence moves it back two stages and a close one back one. A
+// word not known on its first flashcard gets a second fill-in.
 // Knows nothing about sentences; the caller says which stages a word has.
 //
 // The lesson is split into parts with a stop in between, so it can be spread
 // over days. The run is the whole lesson; a part is only how far along it is.
+// A finished part stays finished: a word put back is practised in this one.
 
 import type { Check } from "./checks.ts";
 import { afterSentence, type SavedFire } from "./fire.ts";
+import { REVIEW_PART, STORY_PART } from "./parts.ts";
 
 // translate goes either way: into Chinese or into English (stageItem in
 // lessonItem.ts).
@@ -23,11 +24,9 @@ export type WordRun = {
   id: string;
   stage: number; // index into STAGES
   credit: number; // toward the next stage: correct 2, partial 1
-  // Stage lost to a miss. Until the word is back there, each stage needs
-  // two correct answers. Past the last stage for a missed translation.
-  // 0 = nothing to re-earn.
-  recoverTo: number;
   shown: number; // exercises so far
+  tries?: number; // of those, in this part
+  stuck?: true; // used up all of a part's tries once
   last: number; // turn it was last shown on, -1 = never
   misses: number;
   // Of those, on translate. Missing on runs saved before these existed.
@@ -35,7 +34,7 @@ export type WordRun = {
   translateOff?: boolean; // translate skipped, missed or only close
   isNew?: boolean; // missed its first flashcard; until it leaves fill-in
   lapsed: boolean; // already sent back to flashcard review this run
-  state: "active" | "done" | "aside"; // aside: hit MAX_EXERCISES
+  state: "active" | "done" | "aside"; // aside: not finished when the parts with exercises were
   used: string[]; // sentence ids, oldest first
   // Sentences from earlier times through this lesson, oldest first.
   seen?: string[];
@@ -46,8 +45,7 @@ export type WordRun = {
 
 // reviews, cards: sentences and flashcards on other words mixed in
 // (mixedReview.ts). checks: tone, sound and meaning (checks.ts). They don't take
-// a turn. part: from 0, never the story. All missing on runs saved before they
-// existed.
+// a turn. part: from 0. All missing on runs saved before they existed.
 export type Run = {
   turn: number;
   fire?: SavedFire;
@@ -56,21 +54,26 @@ export type Run = {
   cards?: { id: string; turn: number }[];
   checks?: Check[]; // done
   part?: number;
+  plan?: number; // how many parts it was begun with; missing for three (parts.ts)
+  partFour?: PartFour;
   firstPass?: number; // first looks left, before the opening repeats
-  opening?: string[]; // remaining flashcards before sentences or the closing story
+  opening?: string[]; // remaining flashcards before sentences
 };
+
+export type PartFour = { left: string[]; done: number }; // its flashcards (partFour.ts)
 
 export type Available = (wordId: string, stage: Stage) => boolean;
 
-export const MAX_EXERCISES = 10; // per word, so a lesson always ends
+export const MAX_TRIES = 8; // per word in each part, so a lesson always ends
+const BACK = { miss: 2, partial: 1 }; // stages, for a sentence
 const SPACING = 2; // other exercises between two showings of a word
 
-// The stage words climb to in each part with exercises: past fill-in, then all
-// the way. The closing story is one more part.
-const PART_ENDS = [STAGES.indexOf("order"), STAGES.length];
-export const PARTS = PART_ENDS.length + 1;
+// The stage words climb to in each part with exercises. The other two have none.
+const PART_ENDS = [STAGES.indexOf("order"), STAGES.indexOf("translate"), STAGES.length];
+export const PARTS = STORY_PART + 1;
 
-const partEnd = (run: Run) => PART_ENDS[run.part ?? 0];
+const partOf = (run: Run) => run.part ?? 0;
+const partEnd = (run: Run) => PART_ENDS[partOf(run)] ?? 0;
 const CREDIT = { correct: 2, partial: 1, miss: 0 };
 
 const MAX_SEEN = 12; // per word, to keep the saved lesson small
@@ -90,12 +93,12 @@ export function seenIn(run: Run): Seen {
 export function startRun(wordIds: string[], seen: Seen = {}): Run {
   return {
     turn: 0,
+    plan: PARTS,
     checks: [],
     words: wordIds.map((id) => ({
       id,
       stage: 0,
       credit: 0,
-      recoverTo: 0,
       shown: 0,
       last: -1,
       misses: 0,
@@ -108,25 +111,26 @@ export function startRun(wordIds: string[], seen: Seen = {}): Run {
 }
 
 // The word to practise now; null when the part is over. Lowest stage first, so
-// words move up roughly together, skipping words shown too recently. A part
-// also ends when only such words are left: they catch up in the next one
-// rather than come up again and again.
+// words move up roughly together, skipping words shown too recently. A word
+// that has used up its tries rests until the next part.
 export function nextWord(run: Run): WordRun | null {
-  const active = run.words.filter((w) => w.state === "active");
-  const gap = Math.min(SPACING, active.length - 1);
-  const ready = active.filter(
-    (w) => w.stage < partEnd(run) && (w.last < 0 || w.last < run.turn - gap),
+  const left = run.words.filter(
+    (w) => w.state === "active" && w.stage < partEnd(run) && (w.tries ?? 0) < MAX_TRIES,
   );
+  const gap = Math.min(SPACING, left.length - 1);
+  const ready = left.filter((w) => w.last < 0 || w.last < run.turn - gap);
   if (ready.length === 0) return null;
   return ready.reduce((a, b) =>
     b.stage < a.stage || (b.stage === a.stage && b.last < a.last) ? b : a,
   );
 }
 
-// Every word finished or set aside: only the story is left.
-export function exercisesDone(run: Run): boolean {
-  return run.words.every((w) => w.state !== "active");
-}
+// Only the story is left.
+export const atStory = (run: Run): boolean => partOf(run) >= STORY_PART;
+
+// At the stop after a part with exercises.
+export const atStop = (run: Run): boolean =>
+  partOf(run) < REVIEW_PART && !run.opening?.length && !nextWord(run);
 
 // Words through the current part.
 export function wordsThrough(run: Run): number {
@@ -135,11 +139,20 @@ export function wordsThrough(run: Run): number {
 
 // The part to do now, from 1. At the stop between two parts, the next one.
 export function partNumber(run: Run): number {
-  return exercisesDone(run) ? PARTS : (run.part ?? 0) + (nextWord(run) ? 1 : 2);
+  return partOf(run) + (atStop(run) ? 2 : 1);
 }
 
 export function startNextPart(run: Run): Run {
-  return { ...run, part: (run.part ?? 0) + 1 };
+  const part = partOf(run) + 1;
+  return {
+    ...run,
+    part,
+    words: run.words.map((w) => ({
+      ...w,
+      tries: 0,
+      state: part >= REVIEW_PART && w.state === "active" ? "aside" : w.state,
+    })),
+  };
 }
 
 function stageAbove(w: WordRun, available: Available): number {
@@ -148,9 +161,11 @@ function stageAbove(w: WordRun, available: Available): number {
   return s;
 }
 
-function stageBelow(w: WordRun, available: Available): number {
-  let s = w.stage - 1;
-  while (s > 0 && !available(w.id, STAGES[s])) s--;
+function stageBelow(w: WordRun, steps: number, available: Available): number {
+  let s = w.stage;
+  for (let i = 0; i < steps; i++)
+    do s--;
+    while (s > 0 && !available(w.id, STAGES[s]));
   return Math.max(0, s); // every word has a flashcard
 }
 
@@ -161,7 +176,6 @@ function climb(w: WordRun, available: Available): WordRun {
     stage,
     credit: 0,
     isNew: w.isNew && w.stage === 0,
-    recoverTo: stage >= w.recoverTo ? 0 : w.recoverTo,
     state: stage >= STAGES.length ? "done" : w.state,
   };
 }
@@ -178,18 +192,18 @@ function applyOutcome(
     if (w.shown === 0) return { ...w, credit: 0, isNew: true };
     // The second fill-in is extra practice: try it again, don't start over.
     if (newFill && w.credit > 0) return { ...w, misses: w.misses + 1 };
-    const translating = STAGES[w.stage] === "translate";
     return {
       ...w,
-      stage: translating ? w.stage : stageBelow(w, available),
+      stage: stageBelow(w, BACK.miss, available),
       credit: 0,
-      recoverTo: translating ? STAGES.length : Math.max(w.recoverTo, w.stage, 1),
       misses: w.misses + 1,
       isNew: w.isNew && w.stage === 0,
     };
   }
+  if (outcome === "partial" && w.stage > 0)
+    return { ...w, stage: stageBelow(w, BACK.partial, available), credit: 0 };
   const credit = w.credit + CREDIT[outcome];
-  const need = w.stage < w.recoverTo || (newFill && another) ? 4 : 2;
+  const need = newFill && another ? 4 : 2;
   return credit >= need ? climb(w, available) : { ...w, credit };
 }
 
@@ -208,18 +222,20 @@ export function grade(
   if (!w) return run;
   const n = applyOutcome(w, result.outcome, available, !!result.another);
   const translateOff = STAGES[w.stage] === "translate" && result.outcome !== "correct";
-  const shown = w.shown + 1;
+  const tries = (w.tries ?? 0) + 1;
+  const stuck = n.state === "active" && n.stage < partEnd(run) && tries >= MAX_TRIES;
   const { sentenceId } = result;
   return replace(
     STAGES[w.stage] === "flash" ? run : { ...run, fire: afterSentence(run.fire, result.outcome) },
     {
       ...n,
-      shown,
+      shown: w.shown + 1,
+      tries,
+      ...(stuck ? { stuck } : {}),
       last: run.turn,
       lapsed: w.lapsed || !!result.lapsed,
       translateOff: w.translateOff || translateOff,
       translateMisses: (w.translateMisses ?? 0) + (translateOff ? n.misses - w.misses : 0),
-      state: n.state === "active" && shown >= MAX_EXERCISES ? "aside" : n.state,
       used: sentenceId
         ? [...w.used.filter((id) => id !== sentenceId), sentenceId]
         : w.used,
@@ -247,12 +263,24 @@ export function skipTranslate(run: Run): Run {
   return replace(run, { ...w, state: "done", translateOff: true }, run.turn);
 }
 
-// 0–1 for the progress bar. Goes down when a word drops back.
+// How far a word is through the current part, from 0 to 1. Its opening card is as
+// much as an exercise.
+function throughPart(run: Run, w: WordRun): number {
+  const from = PART_ENDS[partOf(run) - 1] ?? 0;
+  const done = w.state === "active" ? Math.max(0, w.stage - from) : partEnd(run) - from;
+  if (partOf(run) === 0) return Math.min(1, done / partEnd(run));
+  const card = run.opening?.includes(w.id) ? 0 : 1;
+  return (card + Math.min(done, partEnd(run) - from)) / (1 + partEnd(run) - from);
+}
+
+// 0–1 for the progress bar, a fifth for each part. Goes down when a word drops
+// back, but never into the part before.
 export function progressOf(run: Run): number {
-  const total = run.words.length * STAGES.length;
-  const done = run.words.reduce(
-    (n, w) => n + (w.state === "active" ? w.stage : STAGES.length),
-    0,
-  );
-  return total ? done / total : 1;
+  const { partFour } = run;
+  const through = partFour
+    ? partFour.done / (partFour.done + partFour.left.length + 1) // 1: the game
+    : partOf(run) < REVIEW_PART
+      ? run.words.reduce((n, w) => n + throughPart(run, w), 0) / (run.words.length || 1)
+      : 0;
+  return (Math.min(partOf(run), STORY_PART) + (atStory(run) ? 0 : through)) / PARTS;
 }

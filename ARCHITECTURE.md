@@ -357,12 +357,18 @@ don't use it.
   Practice modes leave the schedule alone, except on "Again" and for words
   never studied before (`practice.ts`).
 - **Lessons** (`lesson`): usually five words, each climbing flashcard → fill-in
-  → build the sentence → translate, in three parts: up to fill-in, the
-  rest, then a story. One row and one run hold the whole lesson, and only
+  → build the sentence → translate, in five parts (`parts.ts`): up to fill-in,
+  building, translating, a review with a game, then a story. One row and one run
+  hold the whole lesson, and only
   that counts as completed or gets an award; a part is just `run.part`, with
-  a stop after it (`PartDone.tsx`). Later parts open with a saved flashcard
-  check (`opening.ts`). Again and Hard add up to two or one repeat cards
-  respectively. Easy can advance a word to translation. Every other last step translates into
+  a stop after it (`PartDone.tsx`). A lesson begun when there were three parts
+  is moved over when read (`toFiveParts`). Parts 2 and 3 open with a flashcard of
+  each word (`opening.ts`); Again and Hard add up to two or one repeat cards
+  respectively. Part 4 (`partFour.ts`, `routes/LessonPartFour.tsx`) has up to ten
+  flashcards of other words learned or being learned, picked at random by need, then
+  a round of Timed (`timed/TimedRound.tsx`, shared with Games) up to half your best
+  score. The round can be skipped, and neither affects the award.
+  Every other last step translates into
   English instead of Chinese, and every other fill-in hides its English
   (`stageItem`). `engine.ts` is a pure reducer. An
   unfinished lesson is saved in its row's `data`, so another device can
@@ -375,7 +381,7 @@ don't use it.
   award. Between exercises come quick checks (`checks.ts`), once per word:
   its tones after the fill-in (every reading instead, if it has more than one),
   other words said the same after it is built into a sentence, and words close in
-  meaning once it is finished. They only use words the learner knows or is
+  meaning once it is finished: one kind in each of the first three parts. They only use words the learner knows or is
   learning (`routes/lessonCheck.ts`), and one that can't be filled is left out.
   They take no turn and don't affect the word, the award or the fire. The
   fire counts graded sentences right in a row, mixed reviews included, and skips
@@ -387,9 +393,11 @@ don't use it.
   from exercise to exercise, calms down while you think, and only runs while
   there is a fire. The sounds and panda have a separate streak that leaves out
   self-grades and resets when the lesson opens. A word that
-  misses two sentences or is set aside is due tomorrow (`schedule.ts`). A missed
-  sentence comes back once, then others are used. A missed translation takes
-  two right, that sentence and another, instead of going back a stage. A word
+  misses two sentences or runs out of tries is due tomorrow (`schedule.ts`). A wrong
+  sentence puts its word back two steps and a close one back one, inside the
+  current part, with one right answer needed at each on the way up. The missed
+  sentence comes back once, then others are used. After eight exercises in a part a
+  word rests until the next, and the recap says it needs more practice. A word
   rated Again on its first flashcard gets two fill-ins, if it has two
   sentences. Redoing a lesson
   prefers sentences it hasn't had (`lessonItem.ts`). Sentences with a
@@ -402,7 +410,8 @@ don't use it.
   preferring the first word's section and then its town theme. Untagged
   vocabulary follows frequency order. Saved lesson IDs follow their original
   word order. Towns group lessons by theme and put mixed lessons together.
-  The lesson to do now is drawn as a plan of its building, filled in part by part.
+  The lesson to do now is drawn as a plan of its building, filled in part by part,
+  and the sign of one under way shows which of the five parts it is in.
   Each town board opens its word list, with unfinished lessons first.
   "Lesson from a photo" reads simplified Chinese from the camera or photo
   library with a local OCR worker. Learners can edit or paste text and select

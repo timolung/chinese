@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { grade, nextWord, startNextPart } from "./engine.ts";
-import { openPart } from "./opening.ts";
+import { atStory, grade, nextWord, partNumber, startNextPart, startRun, type Run } from "./engine.ts";
+import { openNextPart } from "./opening.ts";
 
 const A = "lesson:a1,a2";
 const B = "lesson:b1,b2";
@@ -61,7 +61,7 @@ describe("lessons in progress", () => {
     app.s().open(A);
     while (nextWord(app.s().runs[A].run)) answer(app, A);
     const fire = { row: 12, best: 14 };
-    const part = openPart(startNextPart({ ...app.s().runs[A].run, fire }));
+    const part = openNextPart({ ...app.s().runs[A].run, fire });
     app.progress.updateProgress(A, (row) => ({
       ...row!,
       data: JSON.stringify({ run: part, at: 1 }),
@@ -118,9 +118,36 @@ describe("lessons in progress", () => {
     expect(completed()).toEqual([]);
     expect((await boot()).s().runs[A].run.part).toBe(1);
     play();
+    app.s().save(A, { run: startNextPart(app.s().runs[A].run) });
+    play();
     expect(completed()).toEqual([]); // the story is still to come
     finishLesson(A, app.s().runs[A].run);
     expect(completed()).toMatchObject([{ id: A, results: { award: "perfect" } }]);
+  });
+
+  it("begun when there were three parts go on from where they were", async () => {
+    const app = await boot();
+    const load = (old: Partial<Run>, stages: number[]) => {
+      const { plan: _, ...run } = startRun(["a1", "a2"]);
+      app.s().open(A);
+      const words = run.words.map((w, i) => ({ ...w, stage: stages[i], misses: 1, state: stages[i] > 3 ? "done" : "active" }));
+      app.progress.updateProgress(A, (row) => ({ ...row!, data: JSON.stringify({ run: { ...run, turn: 9, ...old, words }, at: 1 }) }));
+      return app.s().runs[A].run;
+    };
+    expect(partNumber(load({}, [0, 1]))).toBe(1);
+    expect(partNumber(load({}, [2, 2]))).toBe(2); // at the stop after it
+    expect(load({ part: 1, opening: ["a2"] }, [2, 3])).toMatchObject({ part: 1, opening: ["a2"] });
+    const translating = load({ part: 1 }, [3, 4]);
+    expect(translating).toMatchObject({ part: 2, turn: 9 });
+    expect(translating.words.map((w) => w.misses)).toEqual([1, 1]);
+    const waiting = load({ part: 1, opening: ["a1"] }, [4, 4]);
+    expect(atStory(waiting)).toBe(true);
+    expect(waiting.partFour).toBeUndefined();
+    // Saved with the next answer, and then left alone.
+    load({ part: 1 }, [3, 4]);
+    answer(app, A);
+    expect(app.progress.getProgress(A)!.data).toContain('"plan":5');
+    expect((await boot()).s().runs[A].run.part).toBe(2);
   });
 
   it("start over from the first flashcard", async () => {

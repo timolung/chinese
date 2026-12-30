@@ -1,5 +1,5 @@
-// Runs the current lesson: exercises in two parts, then its story, then the
-// recap.
+// Runs the current lesson: three parts of exercises, a review with a game, then
+// its story, then the recap.
 // Connects src/lesson (what comes next) to sentence practice (the
 // exercises). Each result is saved as soon as it is graded, so closing the
 // app never loses one; the graded exercise stays up until Next.
@@ -14,13 +14,12 @@ import {
 } from "../data/useProgress.ts";
 import { newStreak } from "../feedback/answerSound.ts";
 import {
-  exercisesDone,
+  atStory,
   grade,
   nextWord,
   skipStage,
   skipTranslate,
   STAGES,
-  startNextPart,
   type Available,
   type Outcome,
   type Run,
@@ -31,8 +30,9 @@ import { FlashStep } from "../lesson/FlashStep.tsx";
 import { LessonHeader } from "../lesson/LessonHeader.tsx";
 import { LessonRecap } from "../lesson/LessonRecap.tsx";
 import { addCard, addReview, cardDue, reviewDue } from "../lesson/mixedReview.ts";
-import { beforeStory, gradeOpening, openingWord, openPart } from "../lesson/opening.ts";
+import { gradeOpening, openingWord } from "../lesson/opening.ts";
 import { PartDone } from "../lesson/PartDone.tsx";
+import { toNextPart } from "../lesson/partFour.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
 import {
   applyExtraRating,
@@ -54,6 +54,7 @@ import { lessonCheck, type LessonCheck } from "./lessonCheck.ts";
 import { LessonCheckStep } from "./LessonCheckStep.tsx";
 import { hasOtherFill, isChineseFirst, stageItem } from "./lessonItem.ts";
 import { lessonCard, lessonReviewItem, lookalikeIn } from "./lessonReviewItem.ts";
+import { LessonPartFour } from "./LessonPartFour.tsx";
 import { LessonSentenceStep } from "./LessonSentenceStep.tsx";
 import { LessonStoryStep } from "./LessonStoryStep.tsx";
 
@@ -73,7 +74,7 @@ export function LessonSession() {
 
   const going = !finished && activeId ? runs[activeId]?.run : undefined;
   useLeaveGuard(
-    going && going.turn > 0 && (openingWord(going) || nextWord(going))
+    going && going.turn > 0 && (openingWord(going) || nextWord(going) || (going.partFour && !atStory(going)))
       ? "Your lesson is saved. You can carry on with it later from Lessons."
       : null,
   );
@@ -109,8 +110,8 @@ export function LessonSession() {
     const { sentenceId } = from;
     const another = !!word.isNew && !!sentenceId && hasOtherFill(ctx, word.id, sentenceId);
     const next = opening && from.rating
-      ? gradeOpening(run, from.rating, available)
-      : beforeStory(grade(run, { outcome, sentenceId, lapsed: write === "again", another }, available));
+      ? gradeOpening(run, from.rating)
+      : grade(run, { outcome, sentenceId, lapsed: write === "again", another }, available);
     save(lessonId, { run: next });
     const row = getProgress(id);
     if (row && next.words.some((w) => w.id === word.id && reviewTomorrow(w, outcome)))
@@ -152,11 +153,28 @@ export function LessonSession() {
       );
   }
 
-  if (!word && !exercisesDone(run)) {
-    const nextPart = () => save(lessonId, { run: openPart(startNextPart(run)) });
+  if (run.partFour && !atStory(run))
+    return (
+      <LessonPartFour
+        run={run}
+        vocab={ctx.vocab}
+        vocabById={ctx.vocabById}
+        header={header}
+        onCard={(next) => save(lessonId, { run: next })}
+        onDone={() => {
+          save(lessonId, { run: toNextPart(run, ctx.vocab, ctx.progress) });
+          void flushProgressNow();
+        }}
+      />
+    );
+
+  if (!word && !atStory(run)) {
+    const next = toNextPart(run, ctx.vocab, ctx.progress);
+    const nextPart = () => save(lessonId, { run: next });
     return (
       <PartDone
         run={run}
+        next={next.part! + 1}
         vocabById={ctx.vocabById}
         onNext={nextPart}
         onStop={() => {
@@ -275,11 +293,11 @@ export function LessonSession() {
       }}
       onNext={() => setAnswered(null)}
       onSkip={() => {
-        const next = beforeStory(skipTranslate(run));
+        const next = skipTranslate(run);
         save(lessonId, { run: next });
         if (!openingWord(next) && !nextWord(next)) void flushProgressNow();
       }}
-      onUnavailable={() => save(lessonId, { run: opening ? gradeOpening(run, null, available) : beforeStory(skipStage(run, available)) })}
+      onUnavailable={() => save(lessonId, { run: opening ? gradeOpening(run, null) : skipStage(run, available) })}
     />
   );
 }

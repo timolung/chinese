@@ -26,6 +26,7 @@ export type Game = {
   drop: Drop;
   answers: Answer[];
   startedAt: number;
+  goal?: number; // right answers to win; without one, every word
 };
 
 export const MIN_WORDS = 8;
@@ -105,11 +106,31 @@ export function startGame(
   };
 }
 
+// A round to a score, with some words among the first ten to fall. null: too few.
+export const SOON = 10;
+export function startRound(
+  soon: Vocab[],
+  others: Vocab[],
+  goal: number,
+  vocab: Vocab[],
+  progress: Progress,
+  answerIn: AnswerIn,
+  rng: Rng = Math.random,
+): Game | null {
+  const game = startGame([...soon, ...others], vocab, progress, answerIn, rng);
+  if (!game) return null;
+  const order = [game.drop.word, ...game.queue];
+  const rest = order.filter((w) => !soon.includes(w));
+  const ahead = Math.max(0, SOON - soon.length);
+  const [first, ...queue] = [...shuffle([...soon, ...rest.slice(0, ahead)], rng), ...rest.slice(ahead)];
+  return { ...game, queue, drop: makeDrop(first, game, rng), goal: Math.min(goal, order.length) };
+}
+
 export const isRight = (a: Answer) => a.picked === a.right;
 
 export const livesLeft = (game: Game) => tally(game.answers.map(isRight), { perLife: RIGHT_PER_LIFE }).lives;
 export const rightCount = (game: Game) => game.answers.filter(isRight).length;
-export const goalOf = (game: Game) => game.words.length;
+export const goalOf = (game: Game) => game.goal ?? game.words.length;
 export const hasWon = (game: Game) => rightCount(game) === goalOf(game);
 export const isOver = (game: Game) => livesLeft(game) === 0 || hasWon(game);
 

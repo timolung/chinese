@@ -20,6 +20,7 @@ it("known words come first, then finished lessons, the one begun, and a preview 
   expect(all.slice(0, 6).map((b) => b.state)).toEqual(["knew", "knew", "knew", "done", "going", "next"]);
   expect(all[2].words).toHaveLength(2);
   expect(all.slice(0, 6).map((b) => b.stage)).toEqual([4, 4, 4, 4, 1, 0]);
+  expect(all.slice(0, 6).map((b) => b.part)).toEqual([undefined, undefined, undefined, undefined, 1, undefined]);
   expect(all.slice(6).filter((b) => b.state === "todo")).toHaveLength(9);
 });
 

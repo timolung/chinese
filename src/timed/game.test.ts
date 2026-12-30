@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import vocabJson from "../../data/vocab.json";
 import type { Vocab } from "../data/types.ts";
-import { answer, earnedSince, fallMs, hasWon, isOver, livesLeft, meaningOf, nextDrop, paceOf, prizeOf, prizeWon, startGame, type Game, type Rng } from "./game.ts";
+import { answer, earnedSince, fallMs, hasWon, isOver, livesLeft, meaningOf, nextDrop, paceOf, prizeOf, prizeWon, SOON, startGame, startRound, type Game, type Rng } from "./game.ts";
 
 const vocab = vocabJson as Vocab[];
 const seeded = (seed: number): Rng => () => {
@@ -160,5 +160,39 @@ describe("a game", () => {
     game = answer(game, start.drop.choices.find((c) => c !== start.drop.right)!, 900);
     expect(livesLeft(game)).toBe(2);
     expect(livesLeft(answer(game, null, 8000))).toBe(1);
+  });
+});
+
+describe("a round with a score to reach", () => {
+  const mine = vocab.slice(0, 5);
+  const others = vocab.slice(5, 60);
+
+  it("has the given words among the first ten, in any order", () => {
+    const places = new Set<number>();
+    for (let seed = 1; seed <= 100; seed++) {
+      const game = startRound(mine, others, 12, vocab, {}, "english", seeded(seed * 7919))!;
+      const order = [game.drop.word, ...game.queue];
+      expect(new Set(order).size).toBe(60);
+      for (const w of mine) {
+        expect(order.indexOf(w)).toBeLessThan(SOON);
+        places.add(order.indexOf(w));
+      }
+    }
+    expect(places.size).toBe(SOON);
+  });
+
+  it("is won at the score, not at every word", () => {
+    let game = startRound(mine, others, 10, vocab, {}, "english", seeded(3))!;
+    for (let i = 1; i <= 10; i++) {
+      game = answer(game, game.drop.right, 500);
+      expect(hasWon(game)).toBe(i === 10);
+      if (i < 10) game = nextDrop(game, seeded(i));
+    }
+    expect(isOver(game)).toBe(true);
+  });
+
+  it("asks for no more than there are words, and needs enough of them", () => {
+    expect(startRound(mine, vocab.slice(5, 9), 10, vocab, {}, "english")!.goal).toBe(9);
+    expect(startRound(mine, vocab.slice(5, 7), 10, vocab, {}, "english")).toBeNull();
   });
 });
