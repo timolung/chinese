@@ -173,6 +173,15 @@ test("a close and a missed translation come back in the same part", async ({ clo
     data: JSON.stringify({ run, at: 1 }),
   });
   const page = await phone("/review/lessons");
+  // The glosses finish loading while the first letter is typed, which must not lose it.
+  await page.evaluate(() => {
+    const { fetch } = window;
+    const typed = new Promise((done) => window.addEventListener("input", done, { capture: true, once: true }));
+    window.fetch = (...args) =>
+      String(args[0]).includes("sentence-literal")
+        ? typed.then(() => ({ ok: true, json: async () => ({}) }) as Response)
+        : fetch(...args);
+  });
   await page.getByRole("button", { name: /^Continue part 3/ }).click();
   const title = page.locator("main h1");
   const press = (name: string) => page.getByRole("button", { name, exact: true }).click();
