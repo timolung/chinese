@@ -34,7 +34,6 @@ export function TimedGame() {
   const [game, setGame] = useState(() => startGame(words, vocab, progress, getAnswerIn("english")));
   const [before, setBefore] = useState(() => gameRecord(progress, "timed").score); // to beat
   const [index, setIndex] = useState(0); // which word is falling
-  const [paused, setPaused] = useState(false);
   const fall = useRef<FallHandle>(null);
   const { earnedLabel, showEarned } = useEarnedLabel();
 
@@ -56,14 +55,7 @@ export function TimedGame() {
     return () => clearTimeout(t);
   }, [last]);
 
-  // Leaving the app or tab pauses.
-  useEffect(() => {
-    const onHide = () => document.hidden && setPaused(true);
-    document.addEventListener("visibilitychange", onHide);
-    return () => document.removeEventListener("visibilitychange", onHide);
-  }, []);
-
-  useGameMusic(game !== null && !paused && !isOver(game), () => (game ? paceOf(index, goalOf(game)) : 0));
+  useGameMusic(game !== null && !isOver(game), () => (game ? paceOf(index, goalOf(game)) : 0));
 
   if (!game) return <Navigate to="/review/games" replace />;
   const ending = (
@@ -85,7 +77,6 @@ export function TimedGame() {
             setGame(startGame(words, vocab, progress, getAnswerIn("english")));
             setBefore(gameRecord(progress, "timed").score);
             setIndex(0);
-            setPaused(false);
             window.scrollTo(0, 0);
           }}
           onBack={() => navigate("/review/games")}
@@ -97,7 +88,7 @@ export function TimedGame() {
   const prize = last ? prizeWon(game) : prizeOf(game);
   const inEnglish = game.answerIn === "english";
   const settle = (picked: string | null, button?: Element) => {
-    if (last || paused) return;
+    if (last) return;
     recordActivity("drill");
     const answered = answer(game, picked, fall.current?.elapsed() ?? 0);
     const earned = earnedSince(game, answered);
@@ -142,23 +133,10 @@ export function TimedGame() {
               chinese={inEnglish}
               pinyin={word.pinyin}
               ms={fallMs(index, goalOf(game))}
-              paused={paused}
               shiny={prize !== null}
               result={last && (isRight(last) ? "right" : "wrong")}
               onLand={() => settle(null)}
             />
-            {paused ? (
-              <button
-                type="button"
-                onClick={() => {
-                  wakeAudio();
-                  setPaused(false);
-                }}
-                className="absolute inset-0 bg-bg/90 text-sm text-text"
-              >
-                Paused. Tap to continue
-              </button>
-            ) : null}
           </div>
           {prize && !last ? <PrizeLabel prize={prize} /> : null}
         </div>
@@ -168,7 +146,7 @@ export function TimedGame() {
             <button
               key={`${index}-${c}`}
               type="button"
-              disabled={last !== null || paused}
+              disabled={last !== null}
               onClick={(e) => settle(c, e.currentTarget)}
               className={
                 "flex h-16 touch-manipulation items-center justify-center rounded-lg border px-2 leading-tight " +

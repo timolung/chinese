@@ -1,10 +1,9 @@
-// The word on its way down. It moves a little on every frame drawn, and that is
-// also the clock: `elapsed` reads it. No browser animation, whose time runs on
-// while a phone has the app asleep, or which it may drop.
+// The word on its way down, and the clock: `elapsed` reads how far it is. There
+// is no pause, as that would be time to look the word up: leave the app and it
+// goes on by the time of day, landing once you are back. No browser animation,
+// which a phone may drop or restart while the app is asleep.
 
 import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
-
-const LONGEST_FRAME = 100; // ms; any longer and the app was asleep or stuck
 
 export type FallHandle = { elapsed: () => number };
 
@@ -13,7 +12,6 @@ export function FallingWord({
   chinese,
   pinyin,
   ms,
-  paused,
   result,
   shiny,
   onLand,
@@ -23,7 +21,6 @@ export function FallingWord({
   chinese: boolean; // or English
   pinyin: string; // shown once answered
   ms: number;
-  paused: boolean;
   result: "right" | "wrong" | null; // null = not answered yet
   shiny: boolean;
   onLand: () => void;
@@ -38,21 +35,18 @@ export function FallingWord({
 
   useImperativeHandle(ref, () => ({ elapsed: () => fallen.current }));
 
-  const still = paused || result !== null;
+  const answered = result !== null;
   useEffect(() => {
-    if (still) return;
-    let last = performance.now();
+    if (answered) return;
+    const start = Date.now();
     let frame = requestAnimationFrame(function step() {
-      const now = performance.now();
-      fallen.current = Math.min(ms, fallen.current + Math.min(LONGEST_FRAME, now - last));
-      last = now;
+      fallen.current = Math.min(ms, Math.max(fallen.current, Date.now() - start));
       track.current!.style.transform = `translateY(${(fallen.current / ms) * 100}%)`;
-      // If the game was just paused, it lands when it goes on.
       if (fallen.current === ms) land.current();
       else frame = requestAnimationFrame(step);
     });
     return () => cancelAnimationFrame(frame);
-  }, [ms, still]);
+  }, [ms, answered]);
 
   return (
     // As tall as the area minus the word, so 100% puts it on the floor.

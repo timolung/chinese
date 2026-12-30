@@ -436,8 +436,9 @@ don't use it.
   ones may be mixed in but not easier ones. The leaderboard's 6+ also takes in
   games with only HSK 7 words. (`game:lookalikes` holds
   old scores from rounds without a time limit; nothing reads it.)
-  In timed a word moves by frames drawn (`FallingWord.tsx`), not by a browser
-  animation, so leaving the app holds it where it is until "Tap to continue".
+  Timed has no pause, as that would be time to look a word up: leave the app and
+  the word falls on by the time of day (`FallingWord.tsx`). At most one word is
+  lost, as the next one waits until you are back.
   **Music** plays while a game runs: `useGameMusic(playing, pace)` is all a game
   needs, with `pace` from 0 (calm) to 1. In timed that is `paceOf`, which also
   sets how fast words fall; in look-alikes, how far the clock is down or how many

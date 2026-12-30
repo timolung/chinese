@@ -106,47 +106,44 @@ for (const { name, tile, row } of GAMES)
     await expect.poll(() => cloud.row(row)?.correct_count).toBe(2);
   });
 
-test("a word in Timed falls on from where it was after leaving the app", async ({ cloud, phone }) => {
-  test.setTimeout(60_000);
+test("leaving the app during Timed doesn't stop the word", async ({ cloud, phone }) => {
   cloud.add(...learned(vocab.slice(0, 300)));
   const page = await phone("/review/games");
   await page.getByRole("button", { name: /^Timed Pick/ }).click();
   const word = page.locator("main [data-fall]");
+  const choice = page.locator("main .grid button").first();
+  const lives = page.getByLabel(/ li(fe|ves) left/);
   const y = async () => (await word.boundingBox())!.y;
-  const again = page.getByText("Tap to continue");
-  const hide = () => {
-    Object.defineProperty(document, "hidden", { value: true, configurable: true });
-    document.dispatchEvent(new Event("visibilitychange"));
-  };
+  // Nothing runs while the phone has the app asleep.
+  const leave = (ms: number) =>
+    page.evaluate(async (ms) => {
+      const hidden = (value: boolean) => {
+        Object.defineProperty(document, "hidden", { value, configurable: true });
+        document.dispatchEvent(new Event("visibilitychange"));
+      };
+      hidden(true);
+      const end = performance.now() + ms;
+      while (performance.now() < end);
+      hidden(false);
+      for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+    }, ms);
   const top = await y();
-  await expect.poll(y).toBeGreaterThan(top + 20);
+  await expect.poll(y).toBeGreaterThan(top + 5);
 
-  // Asleep for longer than the whole fall, and told so only after waking up.
+  // Back before it lands: further down, and still open.
   const before = await y();
-  await page.evaluate(async () => {
-    const end = performance.now() + 9000;
-    while (performance.now() < end);
-    for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
-  });
-  await page.evaluate(hide);
-  await expect(again).toBeVisible();
-  const held = await y();
-  expect(held).toBeGreaterThanOrEqual(before);
-  expect(held).toBeLessThan(before + 80);
-  await page.waitForTimeout(500);
-  expect(await y()).toBe(held);
-  await again.click();
-  await expect.poll(y).toBeGreaterThan(held + 10);
-  expect(await y()).toBeLessThan(held + 100);
+  await leave(2000);
+  expect(await y()).toBeGreaterThan(before + 40);
+  await expect(choice).toBeEnabled();
+  await expect(lives).toHaveAccessibleName(/^3/);
 
-  // Left just before it lands: it still does, once back.
-  const bottom = await word.evaluate((el) => el.parentElement!.clientHeight - 80);
-  await expect.poll(y, { timeout: 15_000, intervals: [30] }).toBeGreaterThan(top + bottom * 0.95);
-  await page.evaluate(hide);
-  await again.click();
-  await expect(page.locator("main .grid button").first()).toBeDisabled(); // the answer is shown
-  await expect(page.locator("main .animate-wrong").first()).toBeVisible();
-  await expect(page.locator("main .grid button").first()).toBeEnabled({ timeout: 5000 }); // the next one
+  // Back much later: that word is lost, and only that one.
+  await leave(9000);
+  await expect(choice).toBeDisabled();
+  await expect(lives).toHaveAccessibleName(/^2/);
+  await expect(choice).toBeEnabled();
+  expect(await y()).toBeLessThan(top + 100);
+  await expect(lives).toHaveAccessibleName(/^2/);
 });
 
 test("select all ends after three misses and saves the high score", async ({ cloud, phone }) => {
