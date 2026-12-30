@@ -211,10 +211,7 @@ export function grade(
   const shown = w.shown + 1;
   const { sentenceId } = result;
   return replace(
-    // Only a fill-in is ever found wrong by the app.
-    STAGES[w.stage] === "flash"
-      ? run
-      : { ...run, fire: afterSentence(run.fire, result.outcome, STAGES[w.stage] === "fill") },
+    STAGES[w.stage] === "flash" ? run : { ...run, fire: afterSentence(run.fire, result.outcome) },
     {
       ...n,
       shown,

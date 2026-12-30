@@ -221,7 +221,7 @@ export function LessonSession() {
     if (item) {
       const done = (outcome?: Outcome) => {
         if (useLessonRuns.getState().runs[lessonId]?.run !== run) return;
-        save(lessonId, { run: addReview(run, item.wordId, outcome, item.type === "fill") });
+        save(lessonId, { run: addReview(run, item.wordId, outcome) });
       };
       return (
         <LessonSentenceStep

@@ -52,11 +52,10 @@ export function reviewDue(run: Run): boolean {
   );
 }
 
-// No outcome: skipped. judgedByApp: a fill-in, which can put the fire out.
-export function addReview(run: Run, wordId: string, outcome?: Outcome, judgedByApp = false): Run {
+export function addReview(run: Run, wordId: string, outcome?: Outcome): Run {
   return {
     ...run,
-    ...(outcome ? { fire: afterSentence(run.fire, outcome, judgedByApp) } : {}),
+    ...(outcome ? { fire: afterSentence(run.fire, outcome) } : {}),
     reviews: [...(run.reviews ?? []), { id: wordId, turn: run.turn }],
   };
 }
