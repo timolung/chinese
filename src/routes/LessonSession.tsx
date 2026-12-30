@@ -127,7 +127,7 @@ export function LessonSession() {
     <LessonHeader
       lessonId={lessonId}
       run={run}
-      fire={runs[lessonId].run.fire}
+      live={runs[lessonId].run}
       place={place}
       onExit={() => {
         stopSentence();

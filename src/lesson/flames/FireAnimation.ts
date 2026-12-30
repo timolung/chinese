@@ -57,7 +57,6 @@ export class FireAnimation {
   private isHole = false; // at the end of the bar, instead of the flame
   private turned = 9; // seconds since that changed
   private spin = 0; // that the light still has to go around the black hole
-  private reached = 0; // the stage it just got to, until the spark is there
   private pace = 1;
 
   attach(canvas: HTMLCanvasElement, lesson: string): void {
@@ -77,6 +76,7 @@ export class FireAnimation {
   // Returns whether it grew.
   set(row: number, share: number): boolean {
     const before = this.row;
+    if (this.isOut()) this.filled = this.width * this.share; // stood still, so a flame starts at the end of the bar
     if (row > before || share > this.share) this.spin += FULL;
     this.row = row;
     this.share = share;
@@ -88,15 +88,11 @@ export class FireAnimation {
     return before >= 0 && row > before && row >= 5;
   }
 
-  // The spark from the answer has arrived.
-  feed(): void {
-    this.gulp = 1;
-    this.turn();
+  // What flies over the whole screen when it gets to a new stage.
+  private burst(stage: number): void {
     if (!this.canvas) return;
     const { left, bottom } = this.canvas.getBoundingClientRect();
-    const along = this.width * this.share;
-    burst(this.reached, { x: left + ROOM.side + along, y: bottom - ROOM.below, along, free: 6 });
-    this.reached = 0;
+    burst(stage, { x: left + ROOM.side + this.filled, y: bottom - ROOM.below, along: this.filled, free: 6 });
   }
 
   private get beat() {
@@ -124,16 +120,16 @@ export class FireAnimation {
     const { row } = this;
     this.answeredAt = this.clock;
     const tip = ROOM.side + this.filled;
-    this.reached = 0;
     if (row > before && row >= 5) {
       this.gulp = 1;
+      this.turn();
       if (stageOf(row) > stageOf(before)) {
-        this.reached = stageOf(row);
         this.flash = 1;
         this.surge = 1;
         if (stageOf(before) < 2) this.front = this.filled;
-        // From the beam on nothing leaves the outline, but for the burst in feed().
+        // From the beam on nothing leaves the outline, but for the burst.
         if (stageOf(row) < 3) this.throwSparks(tip, this.middle - 6);
+        else this.burst(stageOf(row));
       }
     } else if (row < before && stageOf(before) > 0) this.smoke(row === 0, stageOf(before) > 1);
   }
@@ -195,7 +191,7 @@ export class FireAnimation {
     const toward = (now: number, to: number, speed: number) => now + (to - now) * (1 - Math.exp(-dt * speed));
     this.clock += dt;
     this.turned += dt;
-    if (this.clock - this.answeredAt > 0.6) this.turn(); // no spark came
+    if (this.clock - this.answeredAt > 0.6) this.turn(); // back to a flame, a little after a miss
     this.pace = toward(this.pace, this.clock - this.answeredAt < CALM_AFTER ? 1.15 : CALM, 2.2);
     this.time += dt * this.pace;
     this.filled = toward(this.filled, this.width * this.share, 7);

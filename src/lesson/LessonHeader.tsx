@@ -6,19 +6,18 @@
 import type { Place } from "../settings/places.ts";
 import { SettingsButton } from "../settings/SettingsButton.tsx";
 import { PARTS, progressOf, type Run } from "./engine.ts";
-import type { SavedFire } from "./fire.ts";
 import { FireBar } from "./flames/FireBar.tsx";
 
 export function LessonHeader({
   lessonId,
   run,
-  fire,
+  live,
   place,
   onExit,
 }: {
   lessonId: string;
   run: Run;
-  fire?: SavedFire; // live, even while the bar waits for Next
+  live: Run; // with the answer on screen, while the text above the bar waits for Next
   place?: Place; // whose settings apply to what is on screen, if any
   onExit: () => void;
 }) {
@@ -42,7 +41,7 @@ export function LessonHeader({
         </div>
       </div>
       <div className="mt-[27px]">
-        <FireBar lessonId={lessonId} fire={fire} progress={progressOf(run)} />
+        <FireBar lessonId={lessonId} fire={live.fire} progress={progressOf(live)} />
       </div>
     </div>
   );
