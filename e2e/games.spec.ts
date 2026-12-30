@@ -106,6 +106,30 @@ for (const { name, tile, row } of GAMES)
     await expect.poll(() => cloud.row(row)?.correct_count).toBe(2);
   });
 
+test("a paused word falls on from where it was", async ({ cloud, phone }) => {
+  cloud.add(...learned(vocab.slice(0, 300)));
+  const page = await phone("/review/games");
+  await page.getByRole("button", { name: /^Timed Pick/ }).click();
+  const word = page.locator("main .falling");
+  const y = async () => (await word.boundingBox())!.y;
+  const top = await y();
+  await expect.poll(y).toBeGreaterThan(top + 20);
+  await page.evaluate(() => {
+    Object.defineProperty(document, "hidden", { value: true, configurable: true });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await expect(page.getByText("Tap to continue")).toBeVisible();
+  const held = await y();
+  expect(held).toBeGreaterThan(top + 20);
+  // Held by its style, so nothing is lost if the phone drops animations.
+  expect(await word.evaluate((el) => el.getAnimations().length)).toBe(0);
+  await page.waitForTimeout(500);
+  expect(await y()).toBe(held);
+  await page.getByText("Tap to continue").click();
+  expect(await y()).toBeGreaterThanOrEqual(held);
+  await expect.poll(y).toBeGreaterThan(held + 10);
+});
+
 test("select all ends after three misses and saves the high score", async ({ cloud, phone }) => {
   cloud.add(...learned(vocab.slice(0, 300)), { id: "game:select-all", correct_count: 1, updated_at: "2026-01-01T00:00:00.000Z" });
   const page = await phone("/review/games");
