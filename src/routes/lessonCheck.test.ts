@@ -19,7 +19,7 @@ const find = (w: string) => vocab.find((v) => v.simplified === w)!;
 function at(word: string, stage: number, checks: Run["checks"] = []): Run {
   const run = startRun([find(word).id]);
   const state = stage === STAGES.length ? "done" : "active";
-  return { ...run, checks, words: run.words.map((w) => ({ ...w, stage, state })) };
+  return { ...run, part: Math.max(0, stage - 2), checks, words: run.words.map((w) => ({ ...w, stage, state })) };
 }
 const known = (...words: string[]): Progress =>
   Object.fromEntries(words.map((w) => [find(w).id, { id: find(w).id, status: "learning" }])) as unknown as Progress;
@@ -57,7 +57,8 @@ describe("lessonCheck", () => {
       const allowed = new Set([...met, ...ids.map((id) => byId.get(id)!)].map((v) => v.simplified));
       const start = startRun(ids);
       let run: Run = { ...start, words: start.words.map((w) => ({ ...w, state: "done" as const })) };
-      for (let c = check(run, progress); c; c = check(run, progress)) {
+      for (let part = 0; part < 3; part++)
+      for (let c = check((run = { ...run, part }), progress); c; c = check(run, progress)) {
         run = addCheck(run, c.check);
         expect(ids).toContain(c.check.id);
         if (!c.round) continue;

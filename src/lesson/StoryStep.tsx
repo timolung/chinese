@@ -4,7 +4,6 @@
 import { useEffect, useState } from "react";
 import storiesIndex from "../../data/stories.index.json";
 import type { Vocab } from "../data/types.ts";
-import { PARTS } from "./engine.ts";
 import {
   MIN_READABLE,
   partsIn,
@@ -96,10 +95,7 @@ export function StoryStep({
     return (
       <div className="space-y-5">
         <div>
-          <p className="text-sm font-medium uppercase tracking-wide text-text-dim">
-            Part {PARTS - 1} complete
-          </p>
-          <h1 className="mt-1 font-display text-3xl font-medium tracking-tight sm:text-4xl">
+          <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
             No stories ready to read yet
           </h1>
           <p className="mt-2 text-sm text-text-muted">
@@ -121,10 +117,7 @@ export function StoryStep({
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-sm font-medium uppercase tracking-wide text-text-dim">
-          Part {PARTS - 1} complete
-        </p>
-        <h1 className="mt-1 font-display text-3xl font-medium tracking-tight sm:text-4xl">
+        <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
           Last part: read a story
         </h1>
         <p className="mt-2 text-sm text-text-muted">

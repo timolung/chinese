@@ -1,6 +1,6 @@
 // After the game: what was missed and what was right, with the time each took.
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Average } from "../games/Average.tsx";
 import { NewHighScore } from "../games/NewHighScore.tsx";
 import { seconds, totalMs } from "../games/scores.ts";
@@ -16,12 +16,16 @@ export function Review({
   newHigh,
   onAgain,
   onBack,
+  title,
+  buttons,
 }: {
   answers: Answer[];
   won: boolean;
   newHigh: boolean;
   onAgain: () => void;
   onBack: () => void;
+  title?: string; // these two when it was part of something else, such as a lesson
+  buttons?: ReactNode;
 }) {
   const [popup, setPopup] = useState<WordPopupToken | null>(null);
   const right = answers.filter(isRight);
@@ -29,7 +33,7 @@ export function Review({
 
   const summary = (
     <>
-      {won && newHigh ? "You won: " : ""}
+      {won && newHigh && !title ? "You won: " : ""}
       {won ? `${right.length} words right, ${missed.length || "none"} missed, ` : ""}
       <Average ms={totalMs(answers)} right={right.length} />
     </>
@@ -78,7 +82,7 @@ export function Review({
         <div className="flex items-center justify-between gap-3">
           <div>
             <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
-              {won ? "You won" : `${right.length} ${right.length === 1 ? "word" : "words"} right`}
+              {title ?? (won ? "You won" : `${right.length} ${right.length === 1 ? "word" : "words"} right`)}
             </h1>
             {right.length > 0 ? <p className="mt-2 text-sm text-text-muted">{summary}</p> : null}
           </div>
@@ -88,12 +92,16 @@ export function Review({
       {list("Missed", missed)}
       {list("Right", right)}
       <BottomBar>
-        <button type="button" onClick={onBack} className={SECONDARY_BUTTON}>
-          Back
-        </button>
-        <button type="button" onClick={onAgain} className={PRIMARY_BUTTON}>
-          Again
-        </button>
+        {buttons ?? (
+          <>
+            <button type="button" onClick={onBack} className={SECONDARY_BUTTON}>
+              Back
+            </button>
+            <button type="button" onClick={onAgain} className={PRIMARY_BUTTON}>
+              Again
+            </button>
+          </>
+        )}
       </BottomBar>
       <WordPopupOverlay token={popup} onClose={() => setPopup(null)} />
     </div>

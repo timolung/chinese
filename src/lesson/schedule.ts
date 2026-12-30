@@ -54,9 +54,10 @@ export function applyExtraRating(
 const STRUGGLED = 2; // misses: one can be a slip, or down to another word
 
 // The word went badly enough to review tomorrow, however well its flashcard
-// went: set aside, or a miss that makes two. Translations don't count.
+// went: out of tries, or a miss that makes two. Translations don't count.
 export function reviewTomorrow(word: WordRun, outcome: Outcome): boolean {
   return (
+    word.stuck ||
     word.state === "aside" ||
     (outcome === "miss" && word.misses - (word.translateMisses ?? 0) >= STRUGGLED)
   );

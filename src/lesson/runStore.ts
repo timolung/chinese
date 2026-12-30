@@ -10,6 +10,7 @@ import type { ProgressRow } from "../data/types.ts";
 import { getAllProgress, getProgress, subscribeProgress } from "../data/useProgress.ts";
 import { seenIn, startRun, type Run, type Seen } from "./engine.ts";
 import { isMarked, LESSON_ID_PREFIX, wordIdsOf } from "./lessonRows.ts";
+import { toFiveParts } from "./parts.ts";
 
 export type SavedRun = {
   run: Run;
@@ -61,7 +62,7 @@ function parse(row: ProgressRow): SavedRun | null {
   const hit = parsed.get(row.id);
   if (hit?.data === data) return hit.saved;
   const v = readData<SavedRun>(row);
-  const saved = Array.isArray(v?.run?.words) ? v : null;
+  const saved = Array.isArray(v?.run?.words) ? { ...v, run: toFiveParts(v.run) } : null;
   parsed.set(row.id, { data, saved });
   return saved;
 }

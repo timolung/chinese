@@ -5,7 +5,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, useNavigationType, useParams } from "react-router-dom";
 import { useProgress } from "../data/useProgress.ts";
 import { useVocab, vocabById } from "../data/useVocab.ts";
-import { exercisesDone, partNumber, PARTS } from "../lesson/engine.ts";
+import { atStory, partNumber, PARTS } from "../lesson/engine.ts";
+import { PART_NAMES } from "../lesson/parts.ts";
 import { lessonIdFor } from "../lesson/lessonRows.ts";
 import { useLessons } from "../lesson/lessons.ts";
 import { inProgress, useLessonRuns } from "../lesson/runStore.ts";
@@ -20,7 +21,7 @@ import { TownWords } from "./TownWords.tsx";
 import { lessonTheme } from "../lesson/themes.ts";
 import { townLessons, townsOf, type TownLesson } from "./townLessons.ts";
 
-const HEAD = { knew: "Knew before", done: "", going: "In progress", next: "Next lesson", todo: "To come" };
+const HEAD = { knew: "Knew before", done: "", going: "", next: "Next lesson", todo: "To come" };
 const BOX = {
   knew: "border border-border bg-surface",
   done: "border border-border bg-surface",
@@ -40,14 +41,25 @@ function Sign({ b }: { b: TownLesson }) {
   return (
     <span className={`relative block min-h-16 rounded-md px-2.5 py-1.5 ${award ? `sign-metal ${award === "perfect" ? "gold" : "silver"}` : BOX[b.state]}`}>
       <span className={`block truncate text-xs ${now ? "font-semibold text-highlight" : "font-medium text-text-muted"}`}>
-        {b.lesson?.marked ? HEAD.knew : completed ? `${day(completed)}${award || !results ? "" : ` · ${missLabel(misses)}`}` : HEAD[b.state]}
+        {b.lesson?.marked ? HEAD.knew : completed ? `${day(completed)}${award || !results ? "" : ` · ${missLabel(misses)}`}` : b.part ? `Part ${b.part} of ${PARTS} · ${PART_NAMES[b.part - 1]}` : HEAD[b.state]}
       </span>
+      {b.part ? <PartSteps part={b.part} /> : null}
       <span className={`block truncate text-xs ${now ? "text-text" : "text-text-muted"}`}>{lessonTheme(b.words, vocabById()).label}</span>
       <span className={`zh flex max-h-[2.75em] flex-wrap gap-x-2 overflow-hidden text-[15px] leading-snug ${b.state === "todo" ? "" : now ? "font-medium text-text" : "text-text"}`}>
         {textOf(b.words.slice(0, 5)).map((w, i) => <span key={i}>{w}</span>)}
         {b.words.length > 5 && <span>+{b.words.length - 5}</span>}
       </span>
       {award ? <AwardPanda fire={award === "perfect"} className="absolute! -right-2 -top-5 w-10" /> : null}
+    </span>
+  );
+}
+
+function PartSteps({ part }: { part: number }) {
+  return (
+    <span className="my-1 flex gap-0.5">
+      {PART_NAMES.map((name, i) => (
+        <span key={name} className={`h-1 flex-1 rounded-full ${i + 1 < part ? "bg-accent" : i + 1 === part ? "bg-[var(--mark)]" : "bg-border"}`} />
+      ))}
     </span>
   );
 }
@@ -86,7 +98,7 @@ function Road({ towns, b }: { towns: ReturnType<typeof townsOf>; b?: TownLesson 
       words: lesson.words.length,
       lanterns: LANTERNS[lesson.lesson?.results?.award ?? "none"],
       sign: <Sign b={lesson} />,
-      label: `${kindAt(n * PER_TOWN + i).en}: ${textOf(lesson.words).join(" ")}`,
+      label: `${kindAt(n * PER_TOWN + i).en}: ${textOf(lesson.words).join(" ")}${lesson.part ? `, part ${lesson.part} of ${PARTS}` : ""}`,
     })),
   ), [towns, b]);
   const road = useRef<HTMLDivElement>(null);
@@ -130,7 +142,7 @@ function Road({ towns, b }: { towns: ReturnType<typeof townsOf>; b?: TownLesson 
   const ready = b?.state === "going" || b?.state === "next";
   const title = !ready ? "Every word has been seen"
     : !run ? "Start lesson"
-    : exercisesDone(run) && !run.opening?.length ? "Read the story" : `Continue part ${partNumber(run)} of ${PARTS}`;
+    : atStory(run) ? "Read the story" : `Continue part ${partNumber(run)} of ${PARTS}`;
   const act = () => {
     lastOpened = null; // back from a lesson: to where it goes on
     if (b?.state === "going") {

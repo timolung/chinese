@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { exercisesDone, grade, nextWord, startNextPart, startRun, type Outcome, type Run } from "./engine.ts";
+import { grade, nextWord, startNextPart, startRun, type Outcome, type Run } from "./engine.ts";
 import { resultsOf } from "./lessonResults.ts";
 import { addCard, addReview, cardDue, MAX_CARDS, MAX_REVIEWS, reviewDue } from "./mixedReview.ts";
 
 function play(run: Run, outcome: (turn: number) => Outcome, tag = "r"): { run: Run; log: string } {
   let log = "";
-  while (!exercisesDone(run)) {
+  while (nextWord(run) || (run.part ?? 0) < 2) {
     if (!nextWord(run)) run = startNextPart(run);
     const review = reviewDue(run);
     log += review ? "R" : "w";
@@ -53,7 +53,7 @@ describe("flashcards mixed into a lesson", () => {
   const log = (outcome: (turn: number) => Outcome) => {
     let run = startRun([..."abcde"]);
     let out = "";
-    while (!exercisesDone(run)) {
+    while (nextWord(run) || (run.part ?? 0) < 2) {
       const next = nextWord(run);
       if (!next) run = startNextPart(run);
       else if (cardDue(run)) (out += "X"), (run = addCard(run, `x${out.length}`));

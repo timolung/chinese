@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ProgressRow } from "../data/types.ts";
 import { applyRating, markLearned, type Rating } from "../review/sm2.ts";
-import { exercisesDone, grade, MAX_EXERCISES, nextWord, startNextPart, startRun, type Outcome, type Run } from "./engine.ts";
+import { grade, MAX_TRIES, nextWord, startNextPart, startRun, type Outcome, type Run } from "./engine.ts";
 import { applyExtraRating, extraRating, OUTCOME, reviewTomorrow, scheduleRating } from "./schedule.ts";
 
 const now = new Date("2026-12-23T12:00:00Z");
@@ -9,8 +9,9 @@ const lastWeek = new Date("2026-12-16T12:00:00Z");
 
 // Grade, going straight on when a part ends.
 function step(...args: Parameters<typeof grade>): Run {
-  const r = grade(...args);
-  return nextWord(r) || exercisesDone(r) ? r : startNextPart(r);
+  let r = grade(...args);
+  while (!nextWord(r) && (r.part ?? 0) < 3) r = startNextPart(r);
+  return r;
 }
 
 // Play a one-word run and return the word's final progress row.
@@ -108,14 +109,12 @@ describe("words to review tomorrow", () => {
     expect(brought([c, c, c, "miss", c, c, "miss"])).not.toContain(true);
   });
 
-  it("include any that are set aside", () => {
-    const partial = Array<Outcome>(MAX_EXERCISES).fill("partial");
+  it("include any that ran out of tries", () => {
+    // Right, then close, over and over: no miss, and it never gets through part 3.
     let run = startRun(["w"]);
-    for (const outcome of ["miss", ...partial] as Outcome[]) {
-      if (!nextWord(run)) break;
-      run = step(run, { outcome: run.turn % 3 === 1 ? "miss" : outcome }, () => true);
-    }
-    expect(run.words[0].state).toBe("aside");
+    for (let i = 0; i < 3 + MAX_TRIES; i++)
+      run = step(run, { outcome: i > 2 && i % 2 === 1 ? "partial" : "correct" }, () => true);
+    expect(run.words[0]).toMatchObject({ misses: 0, stuck: true });
     expect(reviewTomorrow(run.words[0], "partial")).toBe(true);
   });
 });

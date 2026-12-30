@@ -2,13 +2,13 @@
 // doesn't otherwise use, so it syncs without a new sheet column:
 //   review_count  → exercises done
 //   reps          → misses, one digit per word after a leading 1
-//   correct_count → set aside (1) or not (0), one digit per word, same way
+//   correct_count → needs more practice (1) or not (0), one digit per word, same way
 // e.g. five words missed 0, 2, 0, 1, 0 times → reps 102010. A word has at
 // most 10 exercises and its first can't count as a miss, so 9 is the most.
 // The award replaces correct_count's leading 1: 2 = great, 3 = perfect.
 
 import type { ProgressRow } from "../data/types.ts";
-import type { Run } from "./engine.ts";
+import type { Run, WordRun } from "./engine.ts";
 
 export type WordResult = { id: string; misses: number; aside: boolean };
 // perfect: everything right. great: everything right except translations
@@ -20,18 +20,21 @@ export type LessonResults = {
   award: Award | null;
 };
 
+const needsPractice = (w: WordRun) => !!w.stuck || w.state === "aside";
+
 function awardOf({ words }: Run): Award | null {
   if (words.some((w) => w.misses > (w.translateMisses ?? 0))) return null;
-  return words.some((w) => w.translateOff || w.state === "aside") ? "great" : "perfect";
+  return words.some((w) => w.translateOff || needsPractice(w)) ? "great" : "perfect";
 }
 
 export function resultsOf(run: Run): LessonResults {
   return {
-    exercises: run.turn + (run.reviews?.length ?? 0) + (run.cards?.length ?? 0),
+    exercises:
+      run.turn + (run.reviews?.length ?? 0) + (run.cards?.length ?? 0) + (run.partFour?.done ?? 0),
     words: run.words.map((w) => ({
       id: w.id,
       misses: w.misses,
-      aside: w.state === "aside",
+      aside: needsPractice(w),
     })),
     award: awardOf(run),
   };

@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { grade, skipStage, skipTranslate, startRun, STAGES, type Run } from "./engine.ts";
 import { afterSentence, fireOf, stageOf, type Fire } from "./fire.ts";
 import { addCard, addReview } from "./mixedReview.ts";
-import { gradeOpening, openPart } from "./opening.ts";
+import { gradeOpening, openNextPart } from "./opening.ts";
 
 const all = () => true;
 
@@ -32,7 +32,7 @@ it("goes on from a lesson saved with levels", () => {
 });
 
 it("counts every kind of sentence alike, in the lesson and mixed in", () => {
-  const run: Run = { ...startRun(["a"]), part: 1, fire: { row: 12, best: 12 } };
+  const run: Run = { ...startRun(["a"]), part: 2, fire: { row: 12, best: 12 } };
   const row = (r: Run) => fireOf(r.fire).row;
   const after = { miss: 0, partial: 7, correct: 13 };
   for (const outcome of ["miss", "partial", "correct"] as const) {
@@ -51,7 +51,7 @@ it("ignores every kind of card, skipped translations and unavailable items", () 
   expect(addCard(run, "b").fire).toEqual(fire);
   run.part = 1;
   run.words[0].stage = 3;
-  expect(gradeOpening(openPart(run), "again", all).fire).toEqual(fire);
+  expect(gradeOpening(openNextPart(run), "again").fire).toEqual(fire);
   expect(skipTranslate(run).fire).toEqual(fire);
   expect(skipStage(run, all).fire).toEqual(fire);
   expect(addReview(run, "b").fire).toEqual(fire);

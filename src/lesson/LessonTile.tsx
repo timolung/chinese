@@ -2,7 +2,7 @@
 
 import { useNavigate } from "react-router-dom";
 import { ModeCard } from "../review/ModeCard.tsx";
-import { exercisesDone, partNumber, PARTS } from "./engine.ts";
+import { atStory, partNumber, PARTS } from "./engine.ts";
 import { latestInProgress, useLessonRuns } from "./runStore.ts";
 import { LESSON_PATH, useNewLesson } from "./useNewLesson.ts";
 
@@ -18,7 +18,7 @@ export function LessonTile() {
       <ModeCard
         title="Continue lesson"
         hint={
-          exercisesDone(run) && !run.opening?.length
+          atStory(run)
             ? "Only the story left"
             : `Part ${partNumber(run)} of ${PARTS}`
         }

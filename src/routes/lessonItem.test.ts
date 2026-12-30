@@ -7,7 +7,7 @@ import type { BuildCtx } from "../sentence-practice/buildItems.ts";
 import { seeded } from "../sentence-practice/rng.ts";
 import type { Item } from "../sentence-practice/types.ts";
 import type { Sentence } from "../sentences/types.ts";
-import { grade, startRun, type Run } from "../lesson/engine.ts";
+import { grade, STAGES, startRun, type Run, type Stage } from "../lesson/engine.ts";
 import { hasOtherFill, isChineseFirst, lessonItem, stageItem } from "./lessonItem.ts";
 
 const read = (f: string) => JSON.parse(readFileSync(`data/${f}`, "utf8"));
@@ -118,24 +118,25 @@ describe("which way round an exercise goes", () => {
     expect(ask({ ...word, translateMisses: 0 }).type).toBe("translate");
   });
 
-  it("asks a missed translation again the same way, then another sentence", () => {
+  it("asks a missed sentence once more, as a fill-in, then climbs back on others", () => {
     const v = vocab.find((x) => (byWord.get(x.simplified) ?? []).length > 10)!;
-    for (const seen of [[], ["x"]]) {
-      let run: Run = { ...startRun([v.id], { [v.id]: seen }), part: 1 };
-      run = { ...run, words: [{ ...run.words[0], stage: 3, shown: 3 }] };
-      const ask = () => stageItem(ctx, run.words[0], "translate", isChineseFirst(run))!;
-      const answer = (outcome: "correct" | "miss", { sentenceId }: Item) => {
-        run = grade(run, { outcome, sentenceId }, () => true);
-      };
-      const missed = ask();
-      answer("miss", missed);
-      const again = ask();
-      expect(again).toMatchObject({ sentenceId: missed.sentenceId, type: missed.type });
-      answer("correct", again);
-      const other = ask();
-      expect(other.sentenceId).not.toBe(missed.sentenceId);
-      answer("correct", other);
-      expect(run.words[0].state).toBe("done");
-    }
+    let run: Run = { ...startRun([v.id]), part: 2 };
+    run = { ...run, words: [{ ...run.words[0], stage: 3, shown: 3 }] };
+    const ask = () => {
+      const [word] = run.words;
+      return stageItem(ctx, word, STAGES[word.stage] as Exclude<Stage, "flash">, isChineseFirst(run))!;
+    };
+    const answer = (outcome: "correct" | "miss") => {
+      const item = ask();
+      run = grade(run, { outcome, sentenceId: item.sentenceId }, () => true);
+      return item;
+    };
+    const missed = answer("miss");
+    expect(answer("correct")).toMatchObject({ sentenceId: missed.sentenceId, type: "fill" });
+    const built = answer("correct");
+    expect(built.type).toBe("order");
+    const last = answer("correct");
+    expect(new Set([missed, built, last].map((x) => x.sentenceId)).size).toBe(3);
+    expect(run.words[0].state).toBe("done");
   });
 });

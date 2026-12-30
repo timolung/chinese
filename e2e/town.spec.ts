@@ -45,7 +45,7 @@ test("the towns open at the next lesson, and lead to summaries and back", async 
   await page.getByText("Tap the card to reveal.").waitFor();
   await rateCard(page, "Good");
   await page.getByText(/Exit/).click();
-  await expect(page.getByText(/In progress/)).toBeInViewport();
+  await expect(page.getByText("Part 1 of 5 · Meet")).toBeInViewport();
 });
 
 test("a building of known words shows what they mean", async ({ cloud, phone }) => {
@@ -81,8 +81,8 @@ test("a lesson can be marked as complete, and a restart taken back", async ({ cl
   await page.getByRole("button", { name: "Redo lesson" }).click();
   await rateCard(page, "Good");
   await page.getByText(/Exit/).click();
-  await expect(page.getByText("In progress")).toBeVisible();
-  await page.getByText("In progress", { exact: true }).click();
+  await expect(page.getByText("Part 1 of 5 · Meet")).toBeVisible();
+  await page.getByText("Part 1 of 5 · Meet", { exact: true }).click();
   await page.getByRole("button", { name: "Undo restart" }).click();
   await expect(page.getByRole("button", { name: "Redo lesson" })).toBeVisible();
   await page.goBack();
