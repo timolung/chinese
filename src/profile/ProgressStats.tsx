@@ -112,6 +112,7 @@ export function ProgressStats({
       <div className="grid grid-cols-2 gap-2">
         <RecordTile label="Timed record" record={records.timed} />
         <RecordTile label="Look-alikes record" record={records.lookalikes} />
+        <RecordTile label="Select all record" record={records.selectAll} />
       </div>
     </div>
   );

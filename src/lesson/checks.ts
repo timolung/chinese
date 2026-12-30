@@ -1,0 +1,38 @@
+// Quick checks between a lesson's exercises, once per word each. They don't
+// take a turn or move the word, and a miss only shows the answer.
+//   tone     after its fill-in
+//   sound    after its sentence is built: other words said the same
+//   meaning  once it is finished: other words close to it
+// Which of them a word can have is up to the caller (lessonCheck.ts).
+
+import { STAGES, type Run, type WordRun } from "./engine.ts";
+
+export type CheckKind = "tone" | "sound" | "meaning";
+export type Check = { id: string; kind: CheckKind };
+
+const isPast = (w: WordRun, stage: (typeof STAGES)[number]) =>
+  w.state === "done" || (w.state === "active" && w.stage > STAGES.indexOf(stage));
+
+const READY: Record<CheckKind, (w: WordRun) => boolean> = {
+  tone: (w) => isPast(w, "fill"),
+  sound: (w) => isPast(w, "order"),
+  meaning: (w) => isPast(w, "translate"),
+};
+const KINDS: CheckKind[] = ["tone", "sound", "meaning"];
+
+// Those due now, the first to do first. None in a lesson begun before there were
+// checks, or it would start with one for every word.
+export function checksDue(run: Run): Check[] {
+  const { checks } = run;
+  if (!checks) return [];
+  return KINDS.flatMap((kind) =>
+    run.words
+      .filter((w) => READY[kind](w) && !checks.some((c) => c.id === w.id && c.kind === kind))
+      .map((w) => ({ id: w.id, kind })),
+  );
+}
+
+export const addCheck = (run: Run, check: Check): Run => ({
+  ...run,
+  checks: [...(run.checks ?? []), check],
+});

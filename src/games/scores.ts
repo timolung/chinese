@@ -9,9 +9,13 @@ import { readData } from "../data/rowData.ts";
 import type { Progress, ProgressRow, Vocab } from "../data/types.ts";
 import { getProgress, updateProgress, useProgress } from "../data/useProgress.ts";
 
-export type GameName = "timed" | "lookalikes";
+export type GameName = "timed" | "lookalikes" | "selectAll";
 // Look-alikes had no time limit at first; those scores don't compare.
-const ROWS: Record<GameName, string> = { timed: "game:timed", lookalikes: "game:lookalikes-1m" };
+const ROWS: Record<GameName, string> = {
+  timed: "game:timed",
+  lookalikes: "game:lookalikes-1m",
+  selectAll: "game:select-all",
+};
 export const recordRow = (game: GameName, level?: number | null) =>
   level ? `${ROWS[game]}:${level}` : ROWS[game];
 

@@ -5,6 +5,7 @@ import { GameSettings } from "../games/GameSettings.tsx";
 import { useGameFilter } from "../games/useGameFilter.ts";
 import { GamesLeaderboards } from "../leaderboard/GamesLeaderboards.tsx";
 import { LookalikeTile } from "../lookalikes/LookalikeTile.tsx";
+import { SelectAllTile } from "../select-all/SelectAllTile.tsx";
 import { TimedTile } from "../timed/TimedTile.tsx";
 
 export function Games() {
@@ -24,6 +25,7 @@ export function Games() {
       <section className="grid auto-rows-fr gap-3 sm:grid-cols-2">
         <TimedTile words={words} />
         <LookalikeTile words={words} />
+        <SelectAllTile words={words} />
       </section>
       <GamesLeaderboards />
     </div>

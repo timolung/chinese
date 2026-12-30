@@ -63,6 +63,7 @@ export function useProfileTotals() {
     const records = {
       timed: gameRecord(data, "timed"),
       lookalikes: gameRecord(data, "lookalikes"),
+      selectAll: gameRecord(data, "selectAll"),
     };
     return { totals, records, activity, stats };
   }, [data, activity, words, read, allLessons]);

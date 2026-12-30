@@ -25,6 +25,7 @@ import {
   type Outcome,
   type Run,
 } from "../lesson/engine.ts";
+import { addCheck } from "../lesson/checks.ts";
 import { finishLesson } from "../lesson/finishLesson.ts";
 import { FlashStep } from "../lesson/FlashStep.tsx";
 import { LessonHeader } from "../lesson/LessonHeader.tsx";
@@ -48,6 +49,9 @@ import type { Item } from "../sentence-practice/types.ts";
 import { LEAVE, useLeaveGuard } from "../ui/leaveGuard.ts";
 import { stopSentence } from "../sentences/playSentence.ts";
 import type { Place } from "../settings/places.ts";
+import { useRoundData } from "../select-all/useRoundData.ts";
+import { lessonCheck, type LessonCheck } from "./lessonCheck.ts";
+import { LessonCheckStep } from "./LessonCheckStep.tsx";
 import { hasOtherFill, isChineseFirst, stageItem } from "./lessonItem.ts";
 import { lessonCard, lessonReviewItem, lookalikeIn } from "./lessonReviewItem.ts";
 import { LessonSentenceStep } from "./LessonSentenceStep.tsx";
@@ -62,6 +66,8 @@ export function LessonSession() {
   // Picked once per turn, so a sync doesn't swap the exercise on screen.
   const picked = useRef<{ key: string; item: Item | null }>(null);
   const pickedCard = useRef<{ key: string; card: Vocab | null }>(null);
+  const roundData = useRoundData();
+  const pickedCheck = useRef<{ key: string; item: LessonCheck | null }>(null);
 
   useEffect(newStreak, [activeId]);
 
@@ -124,6 +130,26 @@ export function LessonSession() {
       }}
     />
   );
+
+  // Before the stop between two parts and before the story, too.
+  if (roundData) {
+    const key = `${lessonId}:${run.turn}:check${run.checks?.length}`;
+    if (pickedCheck.current?.key !== key)
+      pickedCheck.current = { key, item: lessonCheck(run, ctx.vocab, ctx.vocabById, ctx.progress, roundData) };
+    const { item } = pickedCheck.current;
+    if (item)
+      return (
+        <LessonCheckStep
+          key={key}
+          item={item}
+          header={header()}
+          onNext={() => {
+            if (useLessonRuns.getState().runs[lessonId]?.run === run)
+              save(lessonId, { run: addCheck(run, item.check) });
+          }}
+        />
+      );
+  }
 
   if (!word && !exercisesDone(run)) {
     const nextPart = () => save(lessonId, { run: openPart(startNextPart(run)) });

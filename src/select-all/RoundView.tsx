@@ -1,0 +1,142 @@
+// One Select all round: tap every tile that fits, Check, see which did, Next.
+// Used by the game and by lessons. Nothing moves when it is checked: each tile
+// keeps a line free for what it shows then.
+
+import { useState } from "react";
+import { shortMeaning } from "../games/meaning.ts";
+import { BottomBar, PRIMARY_BUTTON } from "../ui/BottomBar.tsx";
+import type { WordPopupToken } from "../word-card/WordPopup.tsx";
+import { WordPopupOverlay } from "../word-card/WordPopupOverlay.tsx";
+import { isRight, type Round, type Tile } from "./rounds.ts";
+
+type Look = "open" | "picked" | "right" | "missed" | "wrong" | "rest";
+const LOOK: Record<Look, string> = {
+  open: "border-border bg-surface text-text",
+  picked: "border-accent bg-accent-bg text-accent-fg",
+  right: "border-accent bg-accent-bg text-accent-fg",
+  missed: "border-dashed border-highlight bg-highlight-bg text-highlight",
+  wrong: "border-[var(--warn)] bg-surface text-[var(--warn)]",
+  rest: "border-border bg-surface text-text-dim",
+};
+
+function lookOf(tile: Tile, picked: boolean, checked: boolean): Look {
+  if (!checked) return picked ? "picked" : "open";
+  if (tile.right) return picked ? "right" : "missed";
+  return picked ? "wrong" : "rest";
+}
+
+export function RoundView({
+  round,
+  onCheck,
+  onNext,
+}: {
+  round: Round;
+  onCheck: (right: boolean) => void;
+  onNext: () => void;
+}) {
+  const [picked, setPicked] = useState<Set<string>>(new Set());
+  const [checked, setChecked] = useState(false);
+  const [popup, setPopup] = useState<WordPopupToken | null>(null);
+  const words = round.kind !== "reading";
+  const uses = round.tiles.filter((t) => t.right && t.use);
+
+  const tap = (tile: Tile) => {
+    if (checked) {
+      if (tile.id) setPopup({ text: tile.main, vocab_id: tile.id });
+      return;
+    }
+    const next = new Set(picked);
+    if (!next.delete(tile.main)) next.add(tile.main);
+    setPicked(next);
+  };
+
+  return (
+    <div className="space-y-5">
+      <Prompt round={round} />
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        {round.tiles.map((tile) => {
+          const on = picked.has(tile.main);
+          const look = lookOf(tile, on, checked);
+          return (
+            <button
+              key={tile.main}
+              type="button"
+              aria-pressed={on}
+              data-result={checked ? look : undefined}
+              onClick={() => tap(tile)}
+              className={`flex min-h-20 min-w-0 flex-col items-center justify-center rounded-md border px-2 py-2 transition-colors ${LOOK[look]}`}
+            >
+              <span className={words ? "zh text-2xl" : "font-display text-xl"}>{tile.main}</span>
+              <span className="line-clamp-1 min-h-4 text-xs">{checked ? tile.sub : null}</span>
+            </button>
+          );
+        })}
+      </div>
+      {checked ? (
+        <div role="status" className="space-y-2 text-sm text-text-muted">
+          <p>{verdict(round, picked)}</p>
+          {round.kind === "meaning" ? (
+            <ul className="space-y-1">
+              {[{ main: round.target, use: round.use }, ...uses].map((t) => (
+                <li key={t.main}>
+                  <span className="zh text-text">{t.main}</span> {t.use}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      ) : null}
+      <BottomBar>
+        {checked ? (
+          <button type="button" onClick={onNext} className={PRIMARY_BUTTON}>
+            Next
+          </button>
+        ) : (
+          <button
+            type="button"
+            disabled={picked.size === 0}
+            onClick={() => {
+              setChecked(true);
+              onCheck(isRight(round, picked));
+            }}
+            className={PRIMARY_BUTTON + " disabled:opacity-40"}
+          >
+            Check
+          </button>
+        )}
+      </BottomBar>
+      <WordPopupOverlay token={popup} onClose={() => setPopup(null)} />
+    </div>
+  );
+}
+
+function Prompt({ round: { kind, target, word } }: { round: Round }) {
+  const zh = <span className="zh">{target}</span>;
+  const gloss = shortMeaning(word.english, word.simplified);
+  return (
+    <div className="space-y-1">
+      <h1 className="font-display text-2xl font-medium leading-snug tracking-tight">
+        {kind === "sound" ? <>Tap every “{target}” word</> : null}
+        {kind === "reading" ? <>Tap every way to say {zh}</> : null}
+        {kind === "meaning" ? <>Tap every word close to {zh}</> : null}
+      </h1>
+      <p className="text-sm text-text-muted">
+        {kind === "sound" ? "Any tone." : null}
+        {kind === "reading" ? "It has more than one." : null}
+        {kind === "meaning" ? `${word.pinyin} · ${gloss}` : null}
+      </p>
+    </div>
+  );
+}
+
+function verdict(round: Round, picked: Set<string>): string {
+  const missed = round.tiles.filter((t) => t.right && !picked.has(t.main)).length;
+  const wrong = round.tiles.filter((t) => !t.right && picked.has(t.main)).length;
+  if (!missed && !wrong) return "All of them.";
+  return [
+    missed ? `You missed ${missed}, with the dashed line.` : "",
+    wrong ? `${wrong} ${wrong === 1 ? "doesn't" : "don't"} fit.` : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+}

@@ -8,6 +8,7 @@
 // The lesson is split into parts with a stop in between, so it can be spread
 // over days. The run is the whole lesson; a part is only how far along it is.
 
+import type { Check } from "./checks.ts";
 import { afterSentence, type Fire } from "./fire.ts";
 
 // translate goes either way: into Chinese or into English (stageItem in
@@ -44,14 +45,16 @@ export type WordRun = {
 };
 
 // reviews, cards: sentences and flashcards on other words mixed in
-// (mixedReview.ts). They don't take a turn. part: from 0, never the story. All
-// missing on runs saved before they existed.
+// (mixedReview.ts). checks: tone, sound and meaning (checks.ts). They don't take
+// a turn. part: from 0, never the story. All missing on runs saved before they
+// existed.
 export type Run = {
   turn: number;
   fire?: Fire;
   words: WordRun[];
   reviews?: { id: string; turn: number }[];
   cards?: { id: string; turn: number }[];
+  checks?: Check[]; // done
   part?: number;
   firstPass?: number; // first looks left, before the opening repeats
   opening?: string[]; // remaining flashcards before sentences or the closing story
@@ -87,6 +90,7 @@ export function seenIn(run: Run): Seen {
 export function startRun(wordIds: string[], seen: Seen = {}): Run {
   return {
     turn: 0,
+    checks: [],
     words: wordIds.map((id) => ({
       id,
       stage: 0,

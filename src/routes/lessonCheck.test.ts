@@ -1,0 +1,45 @@
+import { describe, expect, it } from "vitest";
+import rare from "../../data/rare-readings.json";
+import sets from "../../data/similar-words.json";
+import vocabJson from "../../data/vocab.json";
+import readings from "../../data/word-readings.json";
+import type { Progress, Vocab } from "../data/types.ts";
+import { STAGES, startRun, type Run } from "../lesson/engine.ts";
+import type { Data } from "../select-all/rounds.ts";
+import { lessonCheck } from "./lessonCheck.ts";
+
+const vocab = vocabJson as Vocab[];
+const byId = new Map(vocab.map((v) => [v.id, v]));
+const data = { readings, rare, sets } as unknown as Data;
+const find = (w: string) => vocab.find((v) => v.simplified === w)!;
+
+// A lesson on one word, now at this stage.
+function at(word: string, stage: number, checks: Run["checks"] = []): Run {
+  const run = startRun([find(word).id]);
+  const state = stage === STAGES.length ? "done" : "active";
+  return { ...run, checks, words: run.words.map((w) => ({ ...w, stage, state })) };
+}
+const known = (...words: string[]): Progress =>
+  Object.fromEntries(words.map((w) => [find(w).id, { id: find(w).id, status: "learning" }])) as unknown as Progress;
+const check = (run: Run, progress: Progress = {}) => lessonCheck(run, vocab, byId, progress, data);
+
+describe("lessonCheck", () => {
+  it("asks for the tone of each syllable after fill-in", () => {
+    expect(check(at("认识", 1))).toBeNull();
+    expect(check(at("认识", 2))).toMatchObject({ round: null, syllables: ["rèn", "shi"] });
+  });
+
+  it("asks for every reading instead when there are more", () => {
+    expect(check(at("还", 2))).toMatchObject({ check: { kind: "tone" }, round: { kind: "reading", target: "还" } });
+  });
+
+  it("asks for other words only when known ones fit", () => {
+    const tone = [{ id: find("是").id, kind: "tone" as const }];
+    expect(check(at("是", 3, tone))).toBeNull();
+    const progress = known("十", "书", "买", "吃");
+    const found = check(at("是", 3, tone), progress);
+    expect(found).toMatchObject({ check: { kind: "sound" }, round: { target: "shi" } });
+    const shown = found!.round!.tiles.map((t) => t.main);
+    for (const w of shown) expect(["是", "十", "书", "买", "吃"]).toContain(w);
+  });
+});
