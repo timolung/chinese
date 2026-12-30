@@ -35,7 +35,7 @@ export class StreakAnimation {
   private stage = 0; // stays for a moment after a miss, to fade
   private from = 0; // the stage that the race replaces
   private race = 1; // 0 to 1
-  private time = Math.random() * 50;
+  private time = 20;
   private clock = 0; // real seconds
   private answeredAt = -99;
   private bits: Bit[] = [];

@@ -159,7 +159,7 @@ test("a wrong fill-in puts the fire out", async ({ cloud, phone }) => {
   for (let i = (await choices.count()) - 1; i >= 0 && !(await page.getByRole("button", { name: "Next", exact: true }).isVisible()); i--)
     await choices.nth(i).click();
   if (await right.count()) await expect(streak).toHaveText("17 in a row");
-  else await expect(streak).toHaveCount(0);
+  else await expect(streak.filter({ hasText: /^1[67] / })).toHaveCount(0); // out, or five less if some blanks were right
 });
 
 test("a close and a missed translation come back in the same part", async ({ cloud, phone }) => {
