@@ -397,6 +397,7 @@ don't use it.
   preferring the first word's section and then its town theme. Untagged
   vocabulary follows frequency order. Saved lesson IDs follow their original
   word order. Towns group lessons by theme and put mixed lessons together.
+  The lesson to do now is drawn as a plan of its building, filled in part by part.
   Each town board opens its word list, with unfinished lessons first.
   "Lesson from a photo" reads simplified Chinese from the camera or photo
   library with a local OCR worker. Learners can edit or paste text and select

@@ -24,8 +24,8 @@ const HEAD = { knew: "Knew before", done: "", going: "In progress", next: "Next 
 const BOX = {
   knew: "border border-border bg-surface",
   done: "border border-border bg-surface",
-  going: "border-2 border-accent bg-accent-bg",
-  next: "border-2 border-accent bg-accent-bg",
+  going: "border-[2.5px] border-[var(--mark)] bg-surface shadow-lg",
+  next: "border-[2.5px] border-[var(--mark)] bg-surface shadow-lg",
   todo: "border border-dashed border-border-hover text-text-muted",
 };
 const LANTERNS = { none: 0, great: 1, perfect: 3 };
@@ -36,13 +36,14 @@ function Sign({ b }: { b: TownLesson }) {
   const { completed, results } = b.lesson ?? {};
   const award = results?.award;
   const misses = results?.words.reduce((n, w) => n + w.misses, 0) ?? 0;
+  const now = b.state === "going" || b.state === "next";
   return (
     <span className={`relative block min-h-16 rounded-md px-2.5 py-1.5 ${award ? `sign-metal ${award === "perfect" ? "gold" : "silver"}` : BOX[b.state]}`}>
-      <span className="block truncate text-xs font-medium text-text-muted">
+      <span className={`block truncate text-xs ${now ? "font-semibold text-highlight" : "font-medium text-text-muted"}`}>
         {b.lesson?.marked ? HEAD.knew : completed ? `${day(completed)}${award || !results ? "" : ` · ${missLabel(misses)}`}` : HEAD[b.state]}
       </span>
-      <span className="block truncate text-xs text-text-muted">{lessonTheme(b.words, vocabById()).label}</span>
-      <span className={`zh flex max-h-[2.75em] flex-wrap gap-x-2 overflow-hidden text-[15px] leading-snug ${b.state === "todo" ? "" : "text-text"}`}>
+      <span className={`block truncate text-xs ${now ? "text-text" : "text-text-muted"}`}>{lessonTheme(b.words, vocabById()).label}</span>
+      <span className={`zh flex max-h-[2.75em] flex-wrap gap-x-2 overflow-hidden text-[15px] leading-snug ${b.state === "todo" ? "" : now ? "font-medium text-text" : "text-text"}`}>
         {textOf(b.words.slice(0, 5)).map((w, i) => <span key={i}>{w}</span>)}
         {b.words.length > 5 && <span>+{b.words.length - 5}</span>}
       </span>
@@ -81,12 +82,13 @@ function Road({ towns, b }: { towns: ReturnType<typeof townsOf>; b?: TownLesson 
   const buildings = useMemo(() => towns.map(({ lessons }, n) =>
     lessons.map((lesson, i): Building => ({
       stage: lesson.stage,
+      now: lesson === b,
       words: lesson.words.length,
       lanterns: LANTERNS[lesson.lesson?.results?.award ?? "none"],
       sign: <Sign b={lesson} />,
       label: `${kindAt(n * PER_TOWN + i).en}: ${textOf(lesson.words).join(" ")}`,
     })),
-  ), [towns]);
+  ), [towns, b]);
   const road = useRef<HTMLDivElement>(null);
   const spot = useRef<HTMLDivElement>(null);
   const [away, setAway] = useState(false);

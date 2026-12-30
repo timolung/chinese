@@ -39,7 +39,13 @@ function lanterns(x: number, y: number, each: number): string {
   ).join("");
 }
 
-export type Building = { stage: number; words: number; sign: ReactNode; label: string; lanterns: number };
+// The lesson to do now is a plan in clay lines of what it will be, and what is up so far.
+const drawn = (kind: string, x: number, y: number, { now, stage }: Building) =>
+  now && stage < 3
+    ? `<g class="town-plan">${build(kind, x, y, 3)}</g>` + (stage ? build(kind, x, y, stage) : "")
+    : build(kind, x, y, stage);
+
+export type Building = { now: boolean; stage: number; words: number; sign: ReactNode; label: string; lanterns: number };
 
 export const Town = memo(function Town({ n, theme, buildings, onOpen, onBoard, marker, current }: {
   theme: string;
@@ -78,7 +84,7 @@ export const Town = memo(function Town({ n, theme, buildings, onOpen, onBoard, m
             <g dangerouslySetInnerHTML={{ __html: land }} />
             {buildings.map((b, i) => (
               <g key={i} onClick={() => onOpen(n * PER_TOWN + i)} className="cursor-pointer"
-                dangerouslySetInnerHTML={{ __html: build(kindAt(n * PER_TOWN + i).kind, spot(i).x, spot(i).y, b.stage) + (b.lanterns ? lanterns(spot(i).x, spot(i).y, b.lanterns) : "") }} />
+                dangerouslySetInnerHTML={{ __html: drawn(kindAt(n * PER_TOWN + i).kind, spot(i).x, spot(i).y, b) + (b.lanterns ? lanterns(spot(i).x, spot(i).y, b.lanterns) : "") }} />
             ))}
           </svg>
           <button type="button" onClick={onBoard} data-tap="drop"

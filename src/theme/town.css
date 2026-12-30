@@ -125,6 +125,19 @@
 .town:not([data-style="water"]) .town-gable {
   display: none;
 }
+/* The building to come, as a plan in clay lines, without its shadow and shading. */
+.town-plan * {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 1.1;
+}
+.town-plan text {
+  stroke-width: 0.3;
+}
+.town-plan [opacity],
+.town-plan [fill="var(--cast)"] {
+  display: none;
+}
 /* With .gold or .silver, which set the metal. */
 .sign-metal {
   border: 2.5px solid transparent;
