@@ -5,7 +5,6 @@
 // The filters are remembered on this device (storyFilters.ts).
 
 import { useMemo } from "react";
-import { Link } from "react-router-dom";
 import storiesIndex from "../../data/stories.index.json";
 import { groupByReadiness, STRETCH_PCT } from "../coverage/coverage.ts";
 import { ReadableChip } from "../coverage/ReadableChip.tsx";
@@ -102,7 +101,7 @@ export function Stories() {
   const loading = byReadiness && status === "loading";
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 pt-4">
       <div>
         <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
           Stories
@@ -228,12 +227,6 @@ export function Stories() {
           )}
         />
       )}
-
-      <div className="pt-4 text-xs text-text-dim">
-        <Link to="/review" className="underline transition-colors hover:text-accent">
-          ← Learn
-        </Link>
-      </div>
     </div>
   );
 }

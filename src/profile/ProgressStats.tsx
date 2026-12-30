@@ -97,7 +97,7 @@ export function ProgressStats({
         <Tile label="Longest streak" value={longest} icon={longest > 0 ? <StreakIcon days={longest} /> : null} to={LESSONS_PATH} />
       </div>
       <AwardTiles counts={totals}>
-        <Tile label="Lessons" value={totals.lessons} to={LESSONS_PATH} />
+        <Tile label="Lessons" value={totals.lessons} to={`${LESSONS_PATH}/more`} />
       </AwardTiles>
       <div className="grid grid-cols-3 gap-2">
         <Tile label="Learned" value={totals.learned} tone="learned" to="/words/learned?from=profile" />

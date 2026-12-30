@@ -133,7 +133,7 @@ export function Feed() {
     <>
       <div
         ref={containerRef}
-        className="-mx-4 -my-6 h-[calc(100dvh-var(--header-h))] snap-y snap-mandatory overflow-y-scroll"
+        className="-mx-4 -mb-6 h-[calc(100dvh-var(--header-h)-var(--media-tabs))] snap-y snap-mandatory overflow-y-scroll"
         style={{ scrollSnapType: "y mandatory" }}
       >
         {entries.map((entry, i) => (
@@ -149,7 +149,7 @@ export function Feed() {
         {/* End-of-feed sentinel: entering this snaps back to first */}
         <div
           data-feed-end
-          className="flex h-[calc(100dvh-var(--header-h))] snap-start items-center justify-center bg-bg text-sm text-text-dim"
+          className="flex h-[calc(100dvh-var(--header-h)-var(--media-tabs))] snap-start items-center justify-center bg-bg text-sm text-text-dim"
         >
           Back to the top…
         </div>
@@ -157,7 +157,7 @@ export function Feed() {
 
       {/* Persistent mute + speed (top-left so they don't cover the
           caption strip at the bottom of each feed item) */}
-      <div className="fixed left-4 top-16 z-30 flex items-center gap-2">
+      <div className="fixed left-4 top-[calc(var(--header-h)+var(--media-tabs)+0.25rem)] z-30 flex items-center gap-2">
         <SpeedButton />
         <button
           onClick={() => setMuted(!muted)}
@@ -169,7 +169,7 @@ export function Feed() {
       </div>
 
       {/* Position indicator (fixed top-right) */}
-      <div className="fixed right-4 top-16 z-30 rounded-full border border-border bg-surface/80 px-3 py-1 text-xs tabular-nums text-text-muted backdrop-blur">
+      <div className="fixed right-4 top-[calc(var(--header-h)+var(--media-tabs)+0.25rem)] z-30 rounded-full border border-border bg-surface/80 px-3 py-1 text-xs tabular-nums text-text-muted backdrop-blur">
         {activeIdx + 1} / {entries.length}
       </div>
 
@@ -177,7 +177,7 @@ export function Feed() {
       {showUnmutePrompt && (
         <button
           onClick={handleUnmute}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 text-text"
+          className="fixed inset-x-0 bottom-0 top-[calc(var(--header-h)+var(--media-tabs))] z-30 flex items-center justify-center bg-black/70 text-text"
         >
           <div className="flex flex-col items-center gap-2 rounded-lg border border-border bg-surface px-8 py-6 shadow-2xl">
             <div className="text-4xl">🔈</div>

@@ -39,8 +39,7 @@ export function LessonList() {
   if (lessons.length === 0)
     return (
       <p className="rounded-lg border border-border bg-surface p-5 text-sm text-text-muted">
-        No lessons yet. Learning 5 new words saves one here, or start a new
-        lesson above.
+        No lessons yet. Each one you start is saved here.
       </p>
     );
   return (

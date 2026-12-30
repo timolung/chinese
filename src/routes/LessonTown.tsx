@@ -11,11 +11,10 @@ import { useLessons } from "../lesson/lessons.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
 import { LESSON_PATH, useStartLesson } from "../lesson/useStartLesson.ts";
 import { TOP } from "../placement/levelTest.ts";
-import { DueFirst } from "../review/DueFirst.tsx";
+import { useDueCards } from "../review/useDueCards.ts";
 import { TOWN_RATIO } from "../town/Town.tsx";
-import { Banner } from "../ui/Banner.tsx";
 import { BottomSheet } from "../ui/BottomSheet.tsx";
-import { LESSONS_PATH, moreFromLessonTown } from "../ui/lessonNavigation.ts";
+import { LESSONS_PATH } from "../ui/lessonNavigation.ts";
 import { ConfirmReset } from "./ConfirmReset.tsx";
 import { JourneyEnd } from "./JourneyEnd.tsx";
 import { jumpPath, LessonDetails } from "./LessonDetails.tsx";
@@ -41,17 +40,17 @@ export function LessonTown() {
   const places = road.length + 1; // the end of the road is one too
   const at = now < 0 ? road.length : now;
   const current = road[now];
-  const { box, bar, near, middle, away, past, show, follow } = useRoad(places, at, current ? partsDone(current) : 0);
+  const { box, near, middle, away, past, show, follow } = useRoad(places, at, current ? partsDone(current) : 0);
   const goToEnd = useCallback(() => show(places - 1), [show, places]);
   const run = current?.part ? runs[current.id].run : undefined;
-  const title = !current ? "All lessons done"
-    : !run ? "Start lesson"
-    : atStory(run) ? "Read the story" : `Continue part ${current.part} of ${PARTS}`;
+  const name = !run ? "Start lesson"
+    : atStory(run) ? "Read the story" : `Continue part ${current!.part} of ${PARTS}`;
   const toCome = levels.filter((l) => l.left);
   const starts = new Map(toCome.slice(1).map((l) => [l.at, levelName(l.level)]));
   const seen = vocabById().get(road[middle]?.words[0])?.hsk_level;
   const isNew = useMemo(() => !Object.values(progress).some((r) => r.status !== "new"), [progress]);
   const up = past && seen ? toCome.find((l) => l.level > seen) : undefined;
+  const { due, review } = useDueCards(LESSONS_PATH);
   const reset = (ids: string[]) => {
     resetSkipped(ids);
     setAside();
@@ -66,6 +65,10 @@ export function LessonTown() {
     navigate(LESSON_PATH);
   };
 
+  const says = due ? <PandaSays first={`${due.toLocaleString()} ${due === 1 ? "flashcard" : "flashcards"}`} then="to review first" onClick={review} />
+    : isNew && !reloading ? <PandaSays first="Know some Chinese?" then="Test my level" onClick={() => navigate(jumpPath())} />
+    : undefined;
+
   return (
     <div className="mx-auto max-w-md">
       <div ref={box} className="relative -mx-4 sm:mx-0" style={{ aspectRatio: `1 / ${places * TOWN_RATIO}` }}>
@@ -75,7 +78,8 @@ export function LessonTown() {
             <div key={l.id} className="absolute inset-x-0" style={{ top: `${(place / places) * 100}%` }}>
               <LessonTownView lesson={l} place={place} now={place === now} starts={starts.get(place)}
                 toCome={place === now + 1 ? "Next lesson" : "Jump here"} onTest={() => navigate(jumpPath(l.id))}
-                onOpen={() => setOpenId(l.id)} onNow={act} />
+                onOpen={() => setOpenId(l.id)}
+                stop={place === now ? { label: run ? "Continue" : "Start", name, onStart: act, says } : undefined} />
             </div>
           );
         })}
@@ -85,9 +89,9 @@ export function LessonTown() {
           </div>
         ) : null}
       </div>
-      <div ref={bar} className="pb-thumb sticky bottom-0 z-10 -mx-4 border-t border-border bg-surface px-4 pt-3 sm:mx-0">
-        {away ? (
-          <div className="pointer-events-none absolute inset-x-4 -top-14 flex justify-between [&>button]:pointer-events-auto">
+      {away ? (
+        <div className="pb-thumb pointer-events-none fixed inset-x-0 bottom-0 z-10">
+          <div className="mx-auto flex max-w-md justify-between px-4 [&>button]:pointer-events-auto">
             {levels.length ? (
               <button type="button" onClick={() => setChoosing(true)} className={PILL}>
                 {seen ? levelName(seen) : "HSK levels"}
@@ -101,22 +105,8 @@ export function LessonTown() {
             ) : null}
             <button type="button" onClick={() => show(at)} className={PILL}>Now</button>
           </div>
-        ) : null}
-        <DueFirst home={LESSONS_PATH} />
-        {isNew && !reloading ? (
-          <Banner action="Test my level" onClick={() => navigate(jumpPath())}>Know some Chinese?</Banner>
-        ) : null}
-        <div className="flex gap-2">
-          <button type="button" onClick={act} disabled={!current} data-tap="drop"
-            className="min-h-12 min-w-0 flex-1 rounded-lg border border-accent-border bg-accent-bg px-4 py-2 text-left font-display text-lg font-medium text-accent-fg disabled:opacity-60">
-            {title}
-          </button>
-          <button type="button" onClick={() => navigate(`${LESSONS_PATH}/more`, { state: moreFromLessonTown })}
-            className="rounded-lg border border-border bg-surface px-4 text-sm text-text">
-            More
-          </button>
         </div>
-      </div>
+      ) : null}
       {choosing ? (
         <RoadLevels levels={levels} seen={seen ?? 0} onClose={() => setChoosing(false)}
           onGo={(place) => {
@@ -139,11 +129,21 @@ export function LessonTown() {
   );
 }
 
+// What the panda by the lesson to do now says, and where a tap on it leads.
+function PandaSays({ first, then, onClick }: { first: string; then: string; onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} data-tap="drop"
+      className="pointer-events-auto min-h-11 rounded-lg border border-highlight-border bg-surface px-3 py-1 text-left text-xs leading-snug whitespace-nowrap text-text shadow-md">
+      <span className="block font-semibold text-highlight">{first}</span>
+      {then} ›
+    </button>
+  );
+}
+
 // Which towns are near the screen, and the way to the one to do now. Every town has the same
 // height, so where one is follows from its number.
 function useRoad(count: number, now: number, done: number) {
   const box = useRef<HTMLDivElement>(null);
-  const bar = useRef<HTMLDivElement>(null);
   const touched = useRef(false);
   const [near, setNear] = useState<[number, number]>([0, 0]);
   const [middle, setMiddle] = useState(0); // the town in the middle of the screen
@@ -156,7 +156,7 @@ function useRoad(count: number, now: number, done: number) {
     const { top, height } = box.current!.getBoundingClientRect();
     const town = height / count;
     const header = document.querySelector("header")?.offsetHeight ?? 0;
-    const missing = town - (innerHeight - header - bar.current!.offsetHeight);
+    const missing = town - (innerHeight - header);
     // No room for all of it: its lower end, once the part to do is there.
     return top + place * town - header + (place === now && done > 2 ? Math.max(0, missing) : 0);
   }, [count, now, done]);
@@ -206,5 +206,5 @@ function useRoad(count: number, now: number, done: number) {
 
   // Go back to the one to do now when it changes.
   const follow = () => void (touched.current = false);
-  return { box, bar, near, middle, away, past, show, follow };
+  return { box, near, middle, away, past, show, follow };
 }

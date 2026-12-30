@@ -96,14 +96,16 @@ test("switching profile in the middle of a session mixes nothing up", async ({ c
 
   await page.getByText("Due today").click();
   await rateCard(page, "Good");
-  await page.getByRole("button", { name: "Switch profile" }).click();
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await page.getByRole("link", { name: "Profile", exact: true }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Leave" }).click();
+  await page.getByRole("button", { name: "Switch profile" }).click();
   await page.getByRole("button", { name: "Shay" }).click();
   await page.getByPlaceholder("Password").fill("test");
   await page.keyboard.press("Enter");
 
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(page.locator("header").getByRole("button", { name: "Switch profile" })).toHaveText("S");
+  await expect(page.locator("main")).toContainText("Shay");
   await expect.poll(() => sentToShay.filter((r) => r.action === "read").length).toBeGreaterThan(0);
   await page.waitForTimeout(2500); // longer than a save waits
   expect(words.map(({ id }) => cloud.row(id)!.review_count).sort()).toEqual([6, 7]);
