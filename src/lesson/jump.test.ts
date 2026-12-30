@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import type { Progress, ProgressRow, Vocab } from "../data/types.ts";
 import { applyRating, isDue, toggleStarred } from "../review/sm2.ts";
-import { jumpRows, resetRows, wasJumped } from "./jump.ts";
+import { jumpRows, resetRows, wasJumped, wasTouched } from "./jump.ts";
 import { lessonFromRow, lessonIdFor, newLessonRow } from "./lessonRows.ts";
 import { pathLessons } from "./nextFive.ts";
 
@@ -99,4 +99,12 @@ it("a lesson under way is done too, and its words come up again when that is put
   const back = save(after, resetRows(after, [id], NOW));
   expect(back[words[0]]).toMatchObject({ status: "learning", review_count: 1 });
   expect(isDue(back[words[0]], new Date(NOW))).toBe(true);
+});
+
+it("a lesson put back leaves the list of lessons, unless one of its words was met since", () => {
+  const after = jump();
+  const met = lessons[1].words[0];
+  const back = reset(save(after, [applyRating(after[met], met, "again", new Date(NOW))]), 0);
+  expect(lessons.slice(0, 2).map((l) => wasTouched(back, lessonFromRow(back[l.id])))).toEqual([false, true]);
+  expect(wasTouched(after, lessonFromRow(after[lessons[0].id]))).toBe(true);
 });

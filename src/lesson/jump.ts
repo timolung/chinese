@@ -8,7 +8,7 @@ import type { Progress, ProgressRow } from "../data/types.ts";
 import { batchProgress, getAllProgress, updateProgress } from "../data/useProgress.ts";
 import { createInitial, DONE_AFTER, GRAD_REPS, resetToNew } from "../review/sm2.ts";
 import { wordId } from "../data/useVocab.ts";
-import { completedRow, isMarked, newLessonRow, wordIdsOf } from "./lessonRows.ts";
+import { completedRow, isMarked, newLessonRow, wordIdsOf, type Lesson } from "./lessonRows.ts";
 
 const WAIT = DONE_AFTER + 1;
 const jumpOf = (row: ProgressRow | null | undefined) => readData<{ jump?: number }>(row)?.jump;
@@ -20,6 +20,10 @@ export function wasJumped(progress: Progress, id: string): boolean {
   if (!row?.last_reviewed || !isMarked(row)) return false;
   return jumpOf(row) !== undefined || wordsOf(id).some((w) => jumpOf(progress[w]) !== undefined);
 }
+
+// Finished, begun, or with a word met: not so for a skipped lesson that was put back.
+export const wasTouched = (progress: Progress, { id, completed, wordIds }: Lesson): boolean =>
+  !!completed || !!progress[id]?.data || wordIds.some((w) => (progress[wordId(w)]?.status ?? "new") !== "new");
 
 export function jumpedWord(prev: ProgressRow | null, id: string, jump: number): ProgressRow {
   return {
