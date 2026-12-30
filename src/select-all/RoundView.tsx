@@ -86,7 +86,7 @@ export function RoundView({
               aria-pressed={on}
               data-result={checked ? look : undefined}
               onClick={() => tap(tile)}
-              className={`flex min-h-18 min-w-0 flex-col items-center justify-center rounded-md border px-2 py-1.5 transition-colors ${LOOK[look]}`}
+              className={`flex min-h-16 min-w-0 flex-col items-center justify-center rounded-md border px-2 py-1 transition-colors ${LOOK[look]}`}
             >
               <span className={words ? "zh text-2xl" : "font-display text-xl"}>{tile.main}</span>
               <span className="line-clamp-1 min-h-4 text-xs">{checked ? tile.sub : null}</span>

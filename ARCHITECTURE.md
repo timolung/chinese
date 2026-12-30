@@ -101,7 +101,8 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/grammar-notes.json` | `import-grammar-notes.mjs` | 421 grammar points for HSK 3–9, each with a note and the ids of up to 40 sentences, 170 KB | grammar browser (lazy) |
 | `data/sentence-literal.json` | `build-sentence-literal.mjs` | `{ [sentenceId]: gloss per tok }`, 1.6 MB | sentence practice, lessons (lazy) |
 | `data/lookalikes.json` | `build-lookalikes.mjs` | groups of easily confused characters | look-alikes game, lessons |
-| `data/similar-words.json` | `import-similar-words.mjs` | 518 sets of easily mixed-up words, each word with when to use it and a real sentence, 380 KB | `src/similar-words` (lazy) |
+| `data/rare-readings.json` | `build-rare-readings.mjs` | `{ [word]: pinyin[] }`, real readings the app doesn't teach, so Select all never calls one wrong | `src/select-all` (lazy) |
+| `data/similar-words.json` | `import-similar-words.mjs` | 518 sets of easily mixed-up words, each word with when to use it and a real sentence, 380 KB | `src/similar-words`, `src/select-all` (lazy) |
 | `data/stories/*.json` | `import-stories.mjs` (HSK 4–5; it skips HSK 1–3 and 6, which were corrected by hand), `import-wikisource.mjs` (HSK 7+, Lu Xun); HSK 1–3, 6 and `source: "original"` ones are written by hand, so `import-stories.mjs --clean` loses them | ~1,100 story chapters | `StoryReader` |
 | `data/story-english/<id>.json` | `story-english.mjs` | `{ [paragraph]: English }`, for some stories so far; written with Claude | `src/story-english` (lazy) |
 | `data/stories.index.json` | `rebuild-stories-index.mjs` | index of all stories | story list, lessons |
@@ -311,7 +312,7 @@ work to a feature folder.
 | `/review`, `/review/session` | Words in Learn, flashcards | `review` |
 | `/review/lessons`, `…/town/:town`, `…/more`, `…/photo`, `…/session`, `…/summary/:lessonId` | lessons, town word lists and photo text | `town`, `lesson` |
 | `/review/sentences`, `…/session` | sentence practice | `sentence-practice` |
-| `/review/games`, `…/timed`, `…/lookalikes` | games | `games`, `timed`, `lookalikes` |
+| `/review/games`, `…/timed`, `…/lookalikes`, `…/select-all` | games | `games`, `timed`, `lookalikes`, `select-all` |
 | `/library`, `/library/grammar` | Dictionary, the last tab in Learn | `library`, `sentences` |
 | `/word/:id`, `/words/:bucket` | one word; a list of words | `word-card`, `similar-words`, `wordlist` |
 | `/stories`, `/stories/:id`, `…/summary` | stories | `stories`, `story-audio`, `story-english`, `coverage` |
@@ -370,7 +371,13 @@ don't use it.
   mixed in too (`mixedReview.ts`), by preference ones that look like a lesson
   word: flashcards, which count as a review only if due, and sentences, only
   as fill-ins in part 1, which never affect the schedule. Neither affects the
-  award. The flame at the tip of the bar counts all graded sentences, including
+  award. Between exercises come quick checks (`checks.ts`), once per word:
+  its tones after the fill-in (every reading instead, if it has more than one),
+  other words said the same after it is built into a sentence, and words close in
+  meaning once it is finished. They only use words the learner knows or is
+  learning (`routes/lessonCheck.ts`), and one that can't be filled is left out.
+  They take no turn and don't affect the word, the award or the flame. The
+  flame at the tip of the bar counts all graded sentences, including
   mixed reviews and self-grades, and skips flashcards. Its level and progress
   toward the next level are saved in `run.fire` across parts and devices
   (`fire.ts`). The sounds and panda have a separate streak that leaves out
@@ -400,12 +407,16 @@ don't use it.
   `useSpreadHints.ts` adds space only where hints would
   overlap.
 - **Games**: `games` holds what they share (word filter, answer
-  language, sound, short meanings, three lives). `timed` and `lookalikes`
-  are the games. They never change word progress. Answers in English are the
+  language, sound, short meanings, three lives). `timed`, `lookalikes`
+  and `select-all` are the games. They never change word progress. Answers in English are the
   first meaning in the dictionary, or a shorter one from `shortMeanings.ts`,
   used only here; a test fails when a word's answer is too long. Timed goes through every
   word chosen; look-alikes is how many you get before the time is up, with what
-  you mixed up compared at the end. Right answers earn more: in timed a life back
+  you mixed up compared at the end. Select all has no clock: tap every word that
+  sounds like "shi", every way to say 还, or every word close to 高兴, until the
+  lives are gone or nothing is left to ask. Its rounds (`select-all/rounds.ts`)
+  only use words in the pool, and never offer as wrong a word or reading that could
+  pass as right. It is not on the leaderboard. Right answers earn more: in timed a life back
   every 10, in look-alikes 5 seconds every 5 and a life back every 15. A second per
   right answer means only a perfect player that quick could go on forever; the
   numbers are at the top of `timed/game.ts` and `lookalikes/round.ts`. What was
@@ -420,7 +431,7 @@ don't use it.
   `scores.ts` keeps the most right in each
   (the faster one wins a tie), saved after every answer, and the
   lowest average time per right answer, saved when a game ends with at least
-  10 right. The rows are `game:timed` and `game:lookalikes-1m`, plus
+  10 right. The rows are `game:timed`, `game:lookalikes-1m` and `game:select-all`, plus
   `…:<level>` for the lowest HSK level among the words that came up, so harder
   ones may be mixed in but not easier ones. The leaderboard's 6+ also takes in
   games with only HSK 7 words. (`game:lookalikes` holds

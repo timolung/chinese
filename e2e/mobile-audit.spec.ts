@@ -10,7 +10,7 @@ for (const width of [320, 393]) {
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       const viewport = page.locator(".session-viewport");
       const html = page.locator("html");
-      for (const game of [/^Timed /, /^Look-alikes /]) {
+      for (const game of [/^Timed /, /^Look-alikes /, /^Select all /]) {
         await page.getByRole("button", { name: game }).click();
         await expect(viewport).toBeVisible();
         await expect(html).toHaveCSS("overflow-y", "hidden");
