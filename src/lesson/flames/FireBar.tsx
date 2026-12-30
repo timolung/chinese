@@ -32,7 +32,7 @@ export function FireBar({ lessonId, fire, progress }: { lessonId: string; fire?:
         className={`h-full rounded-full bg-accent duration-200 motion-safe:transition-[width] ${stage ? "invisible" : ""}`}
         style={{ width: `${progress * 100}%` }}
       />
-      <canvas ref={canvas} aria-hidden="true" className="pointer-events-none absolute -bottom-[26px] -left-4 h-[104px] w-[calc(100%+2rem)]" />
+      <canvas ref={canvas} aria-hidden="true" className="pointer-events-none absolute -bottom-[42px] -left-4 h-[120px] w-[calc(100%+2rem)]" />
       {stage ? (
         <span
           ref={count}
