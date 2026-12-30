@@ -43,3 +43,11 @@ test("your own profile gets a name at the first login, and a username only on jo
   expect(JSON.stringify(cloud.board.get("list").data)).not.toContain("Mei");
   await expect(main.getByRole("button", { name: "Change username" })).toBeVisible();
 });
+
+test("your own profile isn't asked for a name when its Sheet has a username", async ({ cloud, phone }) => {
+  cloud.add({ id: "profile:name", data: JSON.stringify({ name: "Panda fan" }), updated_at: "2026-01-01T00:00:00.000Z" });
+  const page = await phone("/profile", { "auth.v1": JSON.stringify({ profile: "custom", url, password: "test" }) });
+  await expect(page.locator("main").getByRole("button", { name: "Rename" })).toBeVisible();
+  await expect(page.locator("main").getByText("Panda fan").first()).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
