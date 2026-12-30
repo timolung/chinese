@@ -5,6 +5,7 @@
 // Never let it flash: a right answer is one soft swell, and the beat has its own
 // steady clock. Tied to the pace, which jumps with every answer, it was a strobe.
 
+import { burst } from "../../fire/burst.ts";
 import { flamePath } from "../../fire/flame.ts";
 import { css, readPalette, type Palette, type Rgb } from "../../fire/palette.ts";
 import { stageOf } from "../../fire/stages.ts";
@@ -121,6 +122,12 @@ export class StreakAnimation {
     if (this.card) this.bits.push(...sparksFrom(ROOM + this.size(this.card)[0] - NUMBER_AT, ROOM));
   }
 
+  private burst(): void {
+    if (!this.card || !this.number) return;
+    const { left, top, width, height } = this.number.getBoundingClientRect();
+    burst(this.stage, { x: left + width / 2, y: top + height / 2, along: this.size(this.card)[0] - NUMBER_AT - RADIUS, free: 20 });
+  }
+
   private bump(scale: number): void {
     this.number?.parentElement?.animate({ transform: [`scale(${scale})`, "scale(1)"] }, { duration: 320, easing: BOUNCE });
   }
@@ -157,6 +164,7 @@ export class StreakAnimation {
         this.from = 0;
         this.flash = 0.25;
         if (this.stage === 2) this.sparks();
+        else this.burst();
         this.bump(1.12);
       }
     }

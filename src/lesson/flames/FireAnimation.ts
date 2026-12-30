@@ -2,6 +2,7 @@
 // around it. It lives longer than the canvas: every exercise draws its own header,
 // and the fire goes on in the next one where it was.
 
+import { burst } from "../../fire/burst.ts";
 import { flamePath } from "../../fire/flame.ts";
 import { css, mixAll, readPalette, type Palette } from "../../fire/palette.ts";
 import { stageOf } from "../../fire/stages.ts";
@@ -48,6 +49,7 @@ export class FireAnimation {
   private flash = 0;
   private surge = 0; // of the outline
   private gulp = 0;
+  private reached = 0; // the stage it just got to, until the spark is there
   private pace = 1;
 
   attach(canvas: HTMLCanvasElement, lesson: string): void {
@@ -80,6 +82,11 @@ export class FireAnimation {
   // The spark from the answer has arrived.
   feed(): void {
     this.gulp = 1;
+    if (!this.canvas) return;
+    const { left, bottom } = this.canvas.getBoundingClientRect();
+    const along = this.width * this.share;
+    burst(this.reached, { x: left + ROOM.side + along, y: bottom - ROOM.below - 12, along, free: 6 });
+    this.reached = 0;
   }
 
   private get width() {
@@ -93,13 +100,15 @@ export class FireAnimation {
     const { row } = this;
     this.answeredAt = this.clock;
     const tip = ROOM.side + this.filled;
+    this.reached = 0;
     if (row > before && row >= 5) {
       this.gulp = 1;
       if (stageOf(row) > stageOf(before)) {
+        this.reached = stageOf(row);
         this.flash = 1;
         this.surge = 1;
         if (stageOf(before) < 2) this.front = this.filled;
-        // From the beam on nothing leaves the outline.
+        // From the beam on nothing leaves the outline, but for the burst in feed().
         if (stageOf(row) < 3) this.throwSparks(tip, this.bottom - 14);
       }
     } else if (row < before && stageOf(before) > 0) this.smoke(row === 0, stageOf(before) > 1);
