@@ -1,9 +1,11 @@
+import { readFileSync } from "node:fs";
 import { answerRound, answerSentence, answerTones, rateCard } from "./answers.ts";
 import type { Page } from "@playwright/test";
 import type { Vocab } from "../src/data/types.ts";
 import { MAX_REVIEWS } from "../src/lesson/mixedReview.ts";
 import { themedLessons } from "../src/lesson/themes.ts";
 import { learnOrder } from "../src/review/queries.ts";
+import type { Quiz } from "../src/story-quiz/quiz.ts";
 import { expect, learned, test, vocab } from "./phone.ts";
 
 const hsk = (level: number) => vocab.filter((v) => v.hsk_level === level);
@@ -204,6 +206,50 @@ test("a close and a missed translation come back in the same part", async ({ clo
   await expect(page.getByText(/^\d+ exercises\./)).toBeVisible();
   const row = page.getByRole("listitem").filter({ hasText: v.simplified }).first();
   await expect(row).toContainText("1 miss");
+});
+
+test("a lesson's story ends with questions, and a missed one comes again", async ({ cloud, phone }) => {
+  const five = learnOrder(vocab).filter((v) => v.hsk_level === 3).slice(0, 5).map((v) => v.id);
+  const word = (id: string) => ({ id, stage: 4, credit: 0, shown: 3, last: -1, misses: 0, lapsed: false, state: "done", used: [] });
+  const story = "laojie-hsk3-ch01";
+  const questions = JSON.parse(readFileSync(`data/story-quiz/${story}.json`, "utf8")) as Quiz;
+  cloud.add(...learned([...hsk(1), ...hsk(2)]), {
+    id: `lesson:${five}`, status: "new", due: "2026-12-20T10:00:00.000Z", updated_at: "2026-12-20T11:00:00.000Z",
+    data: JSON.stringify({ run: { turn: 15, plan: 5, part: 4, words: five.map(word) }, at: 1, storyId: story }),
+  });
+  const open = async () => {
+    const page = await phone("/review/lessons");
+    const press = (name: string | RegExp) => page.getByRole("button", { name, exact: typeof name === "string" }).click();
+    const answer = async (n: number, right: boolean) => {
+      const { q, choices } = questions[n];
+      await expect(page.locator("main h1")).toHaveText(q);
+      await press(choices[right ? 0 : 1][0]);
+      await expect(page.locator('[data-result="right"]')).toHaveText(choices[0][0]);
+      await press("Next");
+    };
+    await press(/^Read the story/);
+    await press("Read story");
+    return { page, press, answer };
+  };
+  const { press, answer } = await open();
+  await press("Done");
+  await press("Answer questions");
+  await answer(0, false);
+  await answer(1, true);
+  await expect.poll(() => String(cloud.find("lesson:")?.data)).toContain('"left":[2,0]');
+
+  // Another device goes on with the two that are left.
+  const other = await open();
+  await other.press("Answer questions");
+  await expect(other.page.getByText("2 left", { exact: true })).toBeVisible();
+  await other.answer(2, true);
+  await other.press("Show English");
+  await expect(other.page.getByText(questions[0].qEn)).toBeVisible();
+  await other.press(new RegExp(`^${questions[0].choices[0][0]}`));
+  await other.press("Next");
+  await expect(other.page.getByRole("heading", { name: "Story understood" })).toBeVisible();
+  await other.press("Finish lesson");
+  await expect(other.page.getByRole("heading", { name: "Perfect lesson" })).toBeVisible();
 });
 
 const tile = (page: Page, title: string) => page.getByRole("button", { name: new RegExp(`^${title}`) });

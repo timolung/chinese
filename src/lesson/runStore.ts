@@ -16,6 +16,7 @@ export type SavedRun = {
   run: Run;
   at: number; // ms, last touched
   storyId?: string; // set once the closing story has been opened
+  quiz?: { storyId: string; left: number[] }; // questions about it not answered right yet
   marked?: true; // it was marked as complete before (markComplete.ts)
 };
 
