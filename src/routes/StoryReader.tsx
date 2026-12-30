@@ -8,6 +8,7 @@
 // HSK word is added to vocab.json later, every existing story that
 // contains that word picks up the richer card automatically — no
 // need to re-run an import pipeline over every story file.
+import { StoryQuestionsLink } from "./StoryQuestionsLink.tsx";
 
 import { useCallback, useMemo, useState } from "react";
 import { Navigate, useNavigate, useParams, Link } from "react-router-dom";
@@ -264,6 +265,7 @@ export function StoryReader() {
           onMarkUnread={() => markUnread(id)}
         />
       ) : null}
+      {isRead ? <StoryQuestionsLink id={id} /> : null}
 
       {pressedToken ? (
         <WordPopup token={pressedToken} onClose={closePopup} />

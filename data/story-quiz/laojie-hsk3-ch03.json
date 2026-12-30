@@ -1,0 +1,5 @@
+[
+  {"q": "高爷爷第一次为什么去夜校？", "qEn": "Why did Grandpa Gao go to night school the first time?", "choices": [["听说老师很漂亮", "He heard the teacher was pretty"], ["想学写名字", "He wanted to learn to write his name"], ["爸爸让他去", "His father made him go"]], "para": 1},
+  {"q": "高爷爷为什么写错字？", "qEn": "Why did Grandpa Gao write characters wrong?", "choices": [["想让老师留下来教他", "He wanted the teacher to stay and teach him"], ["他眼睛不好，看不清楚", "His eyes are bad and he couldn't see well"], ["他觉得学习没用", "He thought studying was no use"]], "para": 9},
+  {"q": "奶奶什么时候知道他会写字？", "qEn": "When did Grandma know that he could write?", "choices": [["他第一天来的时候", "The first day he came"], ["他学了半年以后", "After he had studied for half a year"], ["她一直不知道", "She never knew"]], "para": 14}
+]

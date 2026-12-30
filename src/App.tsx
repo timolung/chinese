@@ -27,6 +27,7 @@ import { LessonStoryBar } from "./routes/LessonStoryBar.tsx";
 import { VideoPlayer } from "./routes/VideoPlayer.tsx";
 import { Feed } from "./routes/Feed.tsx";
 import { Stories } from "./routes/Stories.tsx";
+import { StoryQuestions } from "./routes/StoryQuestions.tsx";
 import { StoryReader } from "./routes/StoryReader.tsx";
 import { StorySummary } from "./routes/StorySummary.tsx";
 import { WordList } from "./routes/WordList.tsx";
@@ -99,6 +100,7 @@ const router = createHashRouter(
           <Route path="/stories" element={<Stories />} />
           <Route path="/stories/:id" element={<StoryReader />} />
           <Route path="/stories/:id/summary" element={<StorySummary />} />
+          <Route path="/stories/:id/questions" element={<StoryQuestions />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/leaderboard" element={<Leaderboard />} />
         </Route>

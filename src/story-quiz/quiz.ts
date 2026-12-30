@@ -1,0 +1,16 @@
+// Questions about a story: which are left, and in what order they come.
+
+export type Question = {
+  q: string;
+  qEn: string;
+  // Chinese and English of each. The first is right; they are shown shuffled.
+  choices: [string, string][];
+  para: number; // the paragraph with the answer, from 0
+};
+export type Quiz = Question[];
+
+export const allLeft = (quiz: Quiz): number[] => quiz.map((_, i) => i);
+
+// A wrong one goes behind the others and is asked again.
+export const afterAnswer = ([now, ...rest]: number[], right: boolean): number[] =>
+  right ? rest : [...rest, now];

@@ -1,0 +1,5 @@
+[
+  {"q": "医院的车为什么出不来？", "qEn": "Why can't the hospital's cars get out?", "choices": [["雪大，路上都是车", "There is heavy snow and the road is full of cars"], ["车都坏了", "The cars are all broken"], ["晚上医院里没有人", "There is nobody in the hospital at night"]], "para": 5},
+  {"q": "大海为什么相信这匹马？", "qEn": "Why does Dahai trust this horse?", "choices": [["它在雪里带他回过家", "It once took him home through the snow"], ["它是这个城里最快的马", "It is the fastest horse in this city"], ["它去过这家医院", "It has been to this hospital"]], "para": 10},
+  {"q": "第二天，又有了什么问题？", "qEn": "What new problem is there the next day?", "choices": [["马不想离开医院", "The horse doesn't want to leave the hospital"], ["高爷爷又病了", "Grandpa Gao is ill again"], ["孩子们都怕马", "The children are all afraid of the horse"]], "para": 18}
+]

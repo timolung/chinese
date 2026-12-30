@@ -1,0 +1,5 @@
+[
+  {"q": "白经理的公司想做什么？", "qEn": "What does Manager Bai's company want to do?", "choices": [["办一个大商场", "Open a big shopping centre"], ["开一家小茶店", "Open a small tea shop"], ["买老街的茶杯", "Buy Old Street's teacups"]], "para": 1},
+  {"q": "大家为什么选小雨做代表？", "qEn": "Why does everyone choose Xiaoyu to speak for them?", "choices": [["她会说，也不怕领导", "She speaks well and isn't afraid of bosses"], ["她和那位领导是朋友", "She is friends with the boss"], ["她最生气", "She is the angriest"]], "para": 12},
+  {"q": "领导为什么让白经理停下来？", "qEn": "Why does the boss tell Manager Bai to stop?", "choices": [["老街的老师帮助过他", "Old Street's teacher once helped him"], ["公司没有钱了", "The company has run out of money"], ["他觉得商场已经太多了", "He thinks there are too many shopping centres already"]], "para": 21}
+]

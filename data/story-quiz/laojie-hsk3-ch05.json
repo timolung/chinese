@@ -1,0 +1,5 @@
+[
+  {"q": "领导为什么想把树弄走？", "qEn": "Why does the official want to remove the tree?", "choices": [["她觉得树已经死了", "She thinks the tree is dead"], ["她想在那里开商场", "She wants to open a shopping centre there"], ["老人们不喜欢它", "The old people don't like it"]], "para": 4},
+  {"q": "大海的照片里有什么？", "qEn": "What is in Dahai's photo?", "choices": [["树上的一点儿绿色", "A bit of green on the tree"], ["树上的一个字", "A character on the tree"], ["一棵死了的树", "A dead tree"]], "para": 12},
+  {"q": "一个月以后，为什么没人来开会？", "qEn": "Why does nobody come to the meeting a month later?", "choices": [["大家都在树下喝茶", "They are all drinking tea under the tree"], ["大家都忘了开会的时间", "They all forgot when the meeting was"], ["大家都生气了", "They are all angry"]], "para": 16}
+]

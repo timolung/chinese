@@ -1,0 +1,5 @@
+[
+  {"q": "高爷爷为什么没去开飞机？", "qEn": "Why didn't Grandpa Gao become a pilot?", "choices": [["那时候不能自己选工作", "You couldn't choose your own job then"], ["他怕坐飞机", "He was afraid of planes"], ["他更喜欢做茶杯", "He liked making teacups better"]], "para": 9},
+  {"q": "高爷爷为什么想谢谢那个人？", "qEn": "Why does Grandpa Gao want to thank that person?", "choices": [["因为他认识了一位女老师", "Because he met a teacher there"], ["因为工作很容易", "Because the work was easy"], ["因为那里离他的家很近", "Because it was close to his home"]], "para": 11},
+  {"q": "在猫的公司里，高爷爷要做什么？", "qEn": "What will Grandpa Gao do in the cat company?", "choices": [["给猫倒牛奶", "Pour milk for the cats"], ["教猫爬树", "Teach the cats to climb trees"], ["给猫做鱼", "Cook fish for the cats"]], "para": 18}
+]

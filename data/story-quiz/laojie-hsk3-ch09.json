@@ -1,0 +1,5 @@
+[
+  {"q": "白经理开始时为什么不高兴？", "qEn": "Why is Manager Bai unhappy at first?", "choices": [["墙上不能放东西", "Nothing may be put on the wall"], ["他觉得照片不好看", "He thinks the photos don't look good"], ["外国人太多了", "There are too many foreigners"]], "para": 7},
+  {"q": "白经理为什么觉得规定可以改？", "qEn": "Why does Manager Bai think the rule can be changed?", "choices": [["他看见了自己的照片", "He saw a photo of himself"], ["他认识照相的人", "He knows the person who took them"], ["小雨很生气", "Xiaoyu is very angry"]], "para": 9},
+  {"q": "老人为什么不写名字？", "qEn": "Why doesn't the old man write his name?", "choices": [["他觉得自己不是画家", "He thinks he isn't an artist"], ["他怕白经理不高兴", "He is afraid Manager Bai will be unhappy"], ["他不会写字", "He can't write"]], "para": 16}
+]
