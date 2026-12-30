@@ -40,6 +40,7 @@ export class FireAnimation {
   private filled = 0;
   private height = HEIGHTS[0];
   private flame = 0;
+  private warm = 0; // the plain bar: sage, or the orange of the flame
   private burning = 0;
   private front = 0;
   private beam = 0;
@@ -109,6 +110,7 @@ export class FireAnimation {
     this.filled = this.width * this.share;
     this.height = HEIGHTS[stage];
     this.flame = flameHeight(this.row);
+    this.warm = stage >= 1 ? 1 : 0;
     this.burning = stage >= 2 ? 1 : 0;
     this.front = -20;
     this.beam = stage >= 3 ? 1 : 0;
@@ -161,6 +163,7 @@ export class FireAnimation {
     this.filled = toward(this.filled, this.width * this.share, 7);
     this.height = toward(this.height, HEIGHTS[stage], 8);
     this.flame = toward(this.flame, flameHeight(this.row) * (1 + this.gulp * (stage > 1 ? 0.18 : 0.35)), 9);
+    this.warm = toward(this.warm, stage >= 1 ? 1 : 0, 9);
     this.burning = toward(this.burning, stage >= 2 ? 1 : 0, stage >= 2 ? 14 : 4);
     this.beam = toward(this.beam, stage >= 3 ? 1 : 0, 4);
     this.star = toward(this.star, stage >= 4 ? 1 : 0, 3);
@@ -195,6 +198,7 @@ export class FireAnimation {
     const x = ROOM.side;
     const y = this.bottom;
     const { burning, beam, star } = this;
+    const base = mixAll([palette.sage], [palette.fire[2]], this.warm)[0];
     const colors = mixAll(mixAll(palette.fire, palette.beam, beam), palette.star, star);
 
     // It leaps when a wave of fire or light reaches the end of the bar.
@@ -207,9 +211,9 @@ export class FireAnimation {
     const flame = tall > 3 ? flamePath("outer", ...foot, tall, t, wild) : null;
 
     if (this.beam > 0.02) this.outline(g, flame, colors);
-    const drawn = drawInside(g, x, y, dpr, { time: t % 600, filled: this.filled, height: this.height, burning, front: this.front, beam, flash: this.flash * 0.85, sage: palette.sage, colors });
+    const drawn = drawInside(g, x, y, dpr, { time: t % 600, filled: this.filled, height: this.height, burning, front: this.front, beam, flash: this.flash * 0.85, base, colors });
     if (!drawn) {
-      g.fillStyle = css(burning > 0.5 ? colors[2] : palette.sage);
+      g.fillStyle = css(burning > 0.5 ? colors[2] : base);
       g.beginPath();
       g.roundRect(x, y - this.height, this.filled, this.height, this.height / 2);
       g.fill();

@@ -59,7 +59,7 @@ describe("lessonCheck", () => {
       let run: Run = { ...start, words: start.words.map((w) => ({ ...w, state: "done" as const })) };
       for (let part = 0; part < 3; part++)
       for (let c = check((run = { ...run, part }), progress); c; c = check(run, progress)) {
-        run = addCheck(run, c.check);
+        run = addCheck(run, c.check, true);
         expect(ids).toContain(c.check.id);
         if (!c.round) continue;
         kinds[c.round.kind]++;

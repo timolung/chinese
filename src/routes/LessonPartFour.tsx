@@ -9,6 +9,7 @@ import { wakeAudio } from "../feedback/audio.ts";
 import { getAnswerIn } from "../games/answerIn.tsx";
 import { gameRecord } from "../games/scores.ts";
 import type { Run } from "../lesson/engine.ts";
+import { afterQuestion } from "../lesson/fire.ts";
 import { FlashStep } from "../lesson/FlashStep.tsx";
 import { cardDone, otherWords, scoreToReach } from "../lesson/partFour.ts";
 import { applyExtraRating, extraRating, OUTCOME } from "../lesson/schedule.ts";
@@ -24,14 +25,14 @@ export function LessonPartFour({
   vocab,
   vocabById,
   header,
-  onCard,
+  onRun,
   onDone,
 }: {
   run: Run;
   vocab: Vocab[];
   vocabById: Map<string, Vocab>;
   header: (place?: Place) => ReactNode;
-  onCard: (next: Run) => void;
+  onRun: (next: Run) => void;
   onDone: () => void;
 }) {
   const { data: progress } = useProgress();
@@ -54,7 +55,7 @@ export function LessonPartFour({
           onRate={(rating) => {
             updateProgress(id, (prev) => applyExtraRating(prev, id, rating));
             recordActivity("card");
-            onCard(cardDone(run, id, OUTCOME[rating]));
+            onRun(cardDone(run, id, OUTCOME[rating]));
           }}
         />
       </div>
@@ -75,6 +76,8 @@ export function LessonPartFour({
         start={() => startRound(mine, others, goal, vocab, progress, getAnswerIn("english"))}
         leave={button("Skip", onDone, "min-h-11 rounded-sm px-2 text-text-muted hover:text-accent")}
         tooFew={null}
+        // A miss costs a life there, and not the fire too.
+        onRight={() => onRun({ ...run, fire: afterQuestion(run.fire, true) })}
         end={({ game, newHigh, again }) => (
           <Review
             answers={game.answers}

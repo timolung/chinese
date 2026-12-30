@@ -1,5 +1,5 @@
 // Quick checks between a lesson's exercises, once per word each. They don't
-// take a turn or move the word, and a miss only shows the answer. One in each of
+// take a turn or move the word; only the fire counts them. One in each of
 // the parts with exercises; a word that catches up in a later part goes without.
 //   tone     part 1, after its fill-in
 //   sound    part 2, after its sentence is built: other words said the same
@@ -7,6 +7,7 @@
 // Which of them a word can have is up to the caller (lessonCheck.ts).
 
 import { STAGES, type Run, type WordRun } from "./engine.ts";
+import { afterQuestion } from "./fire.ts";
 
 export type CheckKind = "tone" | "sound" | "meaning";
 export type Check = { id: string; kind: CheckKind };
@@ -33,7 +34,8 @@ export function checksDue(run: Run): Check[] {
     .map((w) => ({ id: w.id, kind }));
 }
 
-export const addCheck = (run: Run, check: Check): Run => ({
+export const addCheck = (run: Run, check: Check, right: boolean): Run => ({
   ...run,
+  fire: afterQuestion(run.fire, right),
   checks: [...(run.checks ?? []), check],
 });

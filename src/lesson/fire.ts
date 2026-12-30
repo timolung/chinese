@@ -1,5 +1,5 @@
-// The fire of a lesson: right answers in a row, sentences and flashcards, and what
-// a miss costs. How it looks is in flames/.
+// The fire of a lesson: right answers in a row, whatever was asked, and what a miss
+// costs. How it looks is in flames/.
 
 import type { Outcome } from "./engine.ts";
 
@@ -19,6 +19,10 @@ export function fireOf(saved: SavedFire | undefined): Fire {
   const row = (saved.level ? 2 + 3 * saved.level : 0) + (saved.toward || 0);
   return { row, best: row };
 }
+
+// A check or a question: right or not.
+export const afterQuestion = (saved: SavedFire | undefined, right: boolean): Fire =>
+  afterSentence(saved, right ? "correct" : "miss");
 
 export function afterSentence(saved: SavedFire | undefined, outcome: Outcome): Fire {
   const { row, best } = fireOf(saved);

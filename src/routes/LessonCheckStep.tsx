@@ -11,26 +11,29 @@ import type { LessonCheck } from "./lessonCheck.ts";
 export function LessonCheckStep({
   item,
   header,
+  onAnswer,
   onNext,
 }: {
   item: LessonCheck;
   header: ReactNode;
+  onAnswer: (right: boolean) => void;
   onNext: () => void;
 }) {
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-  const onAnswer = (right: boolean) => {
+  const answered = (right: boolean) => {
     recordActivity("drill");
     answerSound(right);
+    onAnswer(right);
   };
   return (
     <div className="session-viewport flex flex-col pt-3">
       {header}
       {item.round ? (
-        <RoundView round={item.round} onCheck={onAnswer} onNext={onNext} />
+        <RoundView round={item.round} onCheck={answered} onNext={onNext} />
       ) : (
-        <ToneCheck word={item.word} syllables={item.syllables} onAnswer={onAnswer} onNext={onNext} />
+        <ToneCheck word={item.word} syllables={item.syllables} onAnswer={answered} onNext={onNext} />
       )}
     </div>
   );

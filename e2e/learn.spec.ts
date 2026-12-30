@@ -108,6 +108,7 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
         }
       }
       else await answerRound(page);
+      if (++row >= 5) await expect(main.locator(".fire-count")).toHaveText(`${row} in a row`);
       await next.click();
       continue;
     }
@@ -239,6 +240,7 @@ test("a lesson's story ends with questions, and a missed one comes again", async
   await answer(0, false);
   await answer(1, true);
   await expect.poll(() => String(cloud.find("lesson:")?.data)).toContain('"left":[2,0]');
+  expect(String(cloud.find("lesson:")?.data)).toContain('"fire":{"row":1,"best":1}');
 
   // Another device goes on with the two that are left.
   const other = await open();

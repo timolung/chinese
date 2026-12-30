@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+import { addCheck } from "./checks.ts";
 import { grade, skipStage, skipTranslate, startRun, STAGES, type Run } from "./engine.ts";
 import { afterSentence, fireOf, stageOf, type Fire } from "./fire.ts";
 import { addCard, addReview } from "./mixedReview.ts";
@@ -69,4 +70,11 @@ it("is not put out by a new word's first card, skipped translations or unavailab
   expect(skipTranslate(last).fire).toEqual(fire);
   expect(skipStage(last, all).fire).toEqual(fire);
   expect(addReview(run, "b").fire).toEqual(fire);
+});
+
+it("counts the quick checks too", () => {
+  const run: Run = { ...startRun(["a"]), fire: { row: 12, best: 12 } };
+  const check = { id: "a", kind: "tone" as const };
+  expect(addCheck(run, check, true).fire).toEqual({ row: 13, best: 13 });
+  expect(addCheck(run, check, false).fire).toEqual({ row: 0, best: 12 });
 });

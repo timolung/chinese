@@ -13,7 +13,7 @@ describe("checksDue", () => {
       run = right(run);
       expect(checksDue(run)).toEqual([{ id: "a", kind }]);
       const { turn, words } = run;
-      run = addCheck(run, { id: "a", kind });
+      run = addCheck(run, { id: "a", kind }, true);
       expect(checksDue(run)).toEqual([]);
       expect(run).toMatchObject({ turn, words });
       run = startNextPart(run);
@@ -22,7 +22,7 @@ describe("checksDue", () => {
   });
 
   it("is not asked again when the word drops back", () => {
-    let run = startNextPart(addCheck(right(right(startRun(["a"]))), { id: "a", kind: "tone" }));
+    let run = startNextPart(addCheck(right(right(startRun(["a"]))), { id: "a", kind: "tone" }, true));
     run = grade(run, { outcome: "miss" }, all);
     for (let i = 0; i < 3; i++) {
       run = right(run);

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import { recordActivity } from "../data/activity.ts";
 import { answerSound, newStreak } from "../feedback/answerSound.ts";
+import { afterQuestion } from "../lesson/fire.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
 import { useLessonStory } from "../lesson/useLessonStory.ts";
 import { PandaCheer } from "../panda/PandaCheer.tsx";
@@ -70,6 +71,8 @@ function Questions({ story, quiz }: { story: Story; quiz: Quiz }) {
           recordActivity("drill");
           answerSound(right);
           if (!right) missed.current++;
+          if (lesson && lessonId)
+            save(lessonId, { run: { ...lesson.run, fire: afterQuestion(lesson.run.fire, right) } });
         }}
         onNext={(right) => {
           const next = afterAnswer(left, right);
