@@ -6,7 +6,7 @@ import { stageOf } from "../fire.ts";
 import { lessMotion } from "../../tap/lessMotion.ts";
 import { flamePath } from "./flame.ts";
 import { css, mixAll, readPalette, type Palette } from "./palette.ts";
-import { drawInside, TONGUES } from "./shader.ts";
+import { drawInside, WAVES } from "./shader.ts";
 
 export const ROOM = { side: 16, below: 18 }; // px
 
@@ -198,9 +198,9 @@ export class FireAnimation {
     const colors = mixAll(mixAll(palette.fire, palette.beam, beam), palette.star, star);
 
     // It leaps when a wave of fire or light reaches the end of the bar.
-    const wave = (((t * TONGUES.speed - this.filled / TONGUES.apart) % 1) + 1) % 1;
+    const wave = (((t * WAVES.speed - this.filled / WAVES.apart) % 1) + 1) % 1;
     const light = (((t * 0.55 - this.filled / 190) % 1) + 1) % 1;
-    const leap = burning * (1 - beam) * 0.22 * (1 - wave) ** 3 + beam * 0.16 * Math.exp(-(((light - 0.18) / 0.12) ** 2));
+    const leap = burning * (1 - beam) * 0.2 * Math.exp(-(((wave - 0.18) / 0.13) ** 2)) + beam * 0.16 * Math.exp(-(((light - 0.18) / 0.12) ** 2));
     const tall = this.flame * (1 + leap);
     const foot = [x + this.filled - 3, y + 3] as const;
     const wild = 0.45 + 0.5 * this.pace;
@@ -214,7 +214,7 @@ export class FireAnimation {
       g.roundRect(x, y - this.height, this.filled, this.height, this.height / 2);
       g.fill();
     }
-    if (beam > 0.05) this.sparkles(g, beam, star);
+    if (burning > 0.05) this.sparkles(g, burning, beam, star);
     if (flame) {
       const outer = g.createLinearGradient(0, foot[1], 0, foot[1] - tall);
       outer.addColorStop(0, css(colors[2]));
@@ -261,8 +261,8 @@ export class FireAnimation {
   }
 
   // Specks of light that drift along inside the bar.
-  private sparkles(g: CanvasRenderingContext2D, beam: number, star: number): void {
-    const count = Math.round((this.filled / 13) * (1 + star * 0.7));
+  private sparkles(g: CanvasRenderingContext2D, burning: number, beam: number, star: number): void {
+    const count = Math.round((this.filled / 13) * (0.5 + 0.5 * beam + star * 0.7));
     g.save();
     g.beginPath();
     g.roundRect(ROOM.side, this.bottom - this.height, this.filled, this.height, this.height / 2);
@@ -276,7 +276,7 @@ export class FireAnimation {
       const twinkle = 0.35 + 0.65 * Math.max(0, Math.sin(this.time * (2 + 2.5 * own) + i * 2.4)) ** 2;
       const size = 0.55 + 0.75 * ((i * 0.37) % 1);
       for (const [grow, alpha] of [[2.7, 0.2], [1, 0.95]]) {
-        g.fillStyle = css([1, 1, 1], alpha * twinkle * beam);
+        g.fillStyle = css([1, 1, 1], alpha * twinkle * burning);
         g.beginPath();
         g.arc(px, py, size * grow, 0, 7);
         g.fill();

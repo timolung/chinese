@@ -9,6 +9,8 @@ import { exercisesDone, partNumber, PARTS, progressOf, wordsThrough, type Run } 
 import { fireOf, stageOf, type SavedFire } from "./fire.ts";
 import { FireBar } from "./flames/FireBar.tsx";
 
+const EDGE = ["", "", "border-[var(--fire-3)]", "border-[var(--beam-3)]", "border-[var(--star-3)]"]; // by stage
+
 export function LessonHeader({
   lessonId,
   run,
@@ -25,10 +27,10 @@ export function LessonHeader({
   const stage = stageOf(fireOf(fire).row);
   return (
     <div className="sticky top-[var(--header-h)] z-20 -mx-4 mb-0.5 shrink-0 bg-bg px-4 pb-2.5">
-      {stage >= 3 ? (
+      {stage >= 2 ? (
         <div
           aria-hidden="true"
-          className={`pointer-events-none fixed inset-x-0 bottom-0 top-[var(--header-h)] z-30 mx-auto max-w-3xl border-2 ${stage === 4 ? "border-[var(--star-3)]" : "border-[var(--beam-3)]"}`}
+          className={`pointer-events-none fixed inset-x-0 bottom-0 top-[var(--header-h)] z-30 mx-auto max-w-3xl border-2 ${EDGE[stage]}`}
         />
       ) : null}
       <div className="flex items-center justify-between text-xs text-text-muted">

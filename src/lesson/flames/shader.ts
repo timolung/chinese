@@ -14,7 +14,7 @@ export type Look = {
   colors: Rgb[]; // six: edge to core, and one the beam shifts to
 };
 
-export const TONGUES = { apart: 84, speed: 0.75 }; // px, and how many a second
+export const WAVES = { apart: 130, speed: 0.75 }; // px, and how many a second
 export const PAD = 4; // px around the bar
 
 const FRAGMENT = `precision highp float;
@@ -22,22 +22,18 @@ uniform float D,T,X,H,burning,front,beam,flash;uniform vec3 sage,c[6];
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
-// A flame lying on its side, its tip to the right: 1 inside, fading out to its tail.
-float tongue(float x,float v,float id,float size,float middle){
-  float back=x*size,wide=.44*smoothstep(0.,.55,back)*(1.-.35*smoothstep(.55,1.,back));
-  float sway=.16*sin(back*7.+T*3.+id*2.4)*back;
-  return smoothstep(.1,-.1,abs(v-middle-sway)-wide)*smoothstep(1.,.35,back);}
 void main(){
   vec2 p=gl_FragCoord.xy/D-${PAD}.;float r=H*.5,v=p.y/H;
   float d=length(p-vec2(clamp(p.x,r,max(X-r,r)),r))-r,inside=smoothstep(.6,-.6,d);
   float lit=burning*smoothstep(front-9.,front+9.,p.x);
-  // Fire: as smooth as the beam, with a few tongues that push to the right.
-  float glow=.5+.5*sin(p.x*.03-T*2.4+v*1.1);
-  vec3 fire=mix(c[1],c[2],.15+.45*glow);
-  float at=T*${TONGUES.speed}-p.x/${TONGUES.apart.toFixed(1)},id=floor(at),x=fract(at);
-  float middle=.5+.2*(hash(vec2(id,1.))-.5);
-  fire=mix(fire,c[3],.9*tongue(x,v,id,1.05,middle));
-  fire=mix(fire,c[4],.85*tongue(x-.07,v,id,1.9,middle)*step(.07,x));
+  // Fire: like the beam, but its glow drifts in soft clouds and its light has a wavy edge.
+  float heat=.5+.5*sin(p.x*.026-T*2.1+v*1.3);
+  float cloud=noise(vec2(p.x*.042-T*2.2+.55*sin(v*3.+T*1.7),v*1.2+T*.6));
+  vec3 fire=mix(c[1],c[2],.2+.6*heat);
+  fire=mix(fire,c[3],.75*smoothstep(.25,.95,cloud));
+  float wavy=p.x+7.*sin(v*3.6+T*2.6)+10.*(cloud-.5);
+  float push=fract(T*${WAVES.speed}-wavy/${WAVES.apart.toFixed(1)});
+  fire=mix(fire,c[4],.7*exp(-pow((push-.18)/.11,2.))*exp(-pow((v-.5)/.45,2.)));
   // Beam: slow, smooth colors, with soft light running through.
   float a=.5+.5*sin(p.x*.021-T*1.5+v*.9),b=.5+.5*sin(p.x*.034-T*2.2-v*1.2+1.7);
   vec3 ray=mix(mix(c[5],c[1],a),c[2],b*.7);
