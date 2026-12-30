@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { normalizeProgressRow } from "../data/normalizeProgressRow.ts";
 import { buildQueue } from "./queries.ts";
-import { applyRating, markLearned } from "./sm2.ts";
+import { applyRating, isDone, markLearned } from "./sm2.ts";
 import { formatDays, waitsFor } from "./waits.ts";
 
 it("shows the wait each rating really gives", () => {
@@ -10,6 +10,12 @@ it("shows the wait each rating really gives", () => {
   for (const r of ["again", "hard", "good", "easy"] as const)
     expect(waits[r]).toBe(formatDays(applyRating(row, "w", r).interval_days));
   expect(waits.good).toBe("8d");
+});
+
+it("says done only under a rating that ends the reviews", () => {
+  const row = normalizeProgressRow({ id: "w", status: "learned", ease: 2.5, reps: 5, interval_days: 125, due: "2020-01-01T00:00:00Z" });
+  expect(waitsFor(row, "w", (r) => r)).toEqual({ again: "1d", hard: "5mo", good: "done", easy: "done" });
+  expect(isDone(applyRating(row, "w", "hard"))).toBe(false);
 });
 
 it("shows none for a rating that changes nothing", () => {

@@ -24,7 +24,12 @@ describe("wordStats", () => {
       NOW,
     )!;
     expect([s.right, s.wrong, s.pct, s.difficulty]).toEqual([9, 3, 75, "hard"]);
-    expect([s.next, s.last]).toEqual(["in 3d", "2d ago"]);
+    expect([s.next, s.last]).toEqual(["Next in 3d", "2d ago"]);
+  });
+
+  it("says Done for a word that won't come up again", () => {
+    const row = { review_count: 6, correct_count: 6, ease: 2.5, status: "learned", interval_days: 313, due: new Date(NOW).toISOString() };
+    expect(wordStats(row as ProgressRow, NOW)!.next).toBe("Done");
   });
 
   it("difficulty bands and relative days", () => {

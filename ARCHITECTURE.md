@@ -356,7 +356,10 @@ don't use it.
   moves the schedule. After an "Again", the rest of that session only
   counts reviews (`missedThisSession`), so the word stays due tomorrow.
   Practice modes leave the schedule alone, except on "Again" and for words
-  never studied before (`practice.ts`).
+  never studied before (`practice.ts`). A learned word whose wait has grown past
+  180 days is done (`isDone`): no longer due, but still learned, and still in games,
+  stories and lessons. That takes about six Good in a row, never a Hard. "Again", or
+  going badly in a lesson, brings it back.
 - **Lessons** (`lesson`): usually five words, each climbing flashcard → fill-in
   → build the sentence → translate, in five parts (`parts.ts`): up to fill-in,
   building, translating, a review with a game, then a story. One row and one run

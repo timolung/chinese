@@ -12,6 +12,9 @@
 //
 // A card is "learned" once it has reached GRAD_REPS Good or Easy reviews
 // without an "Again", which drops it back to "learning".
+//
+// A learned word whose wait has grown past DONE_AFTER is done: never due again,
+// until it is missed somewhere. Hard never gets it there.
 
 import type { ProgressRow, ReviewStatus } from "../data/types.ts";
 import { endOfLocalDay } from "./time.ts";
@@ -23,6 +26,7 @@ const EASE_MIN = 1.3;
 export const GRAD_REPS = 3; // reps to graduate from "learning" to "learned"
 const INITIAL_INTERVAL_FIRST_PASS = 1;
 const EASY_BONUS = 1.3;
+export const DONE_AFTER = 180; // days
 const DAY_MS = 86400000;
 
 export function createInitial(id: string): ProgressRow {
@@ -73,7 +77,9 @@ function daysEarly(row: ProgressRow, now: Date): number {
 // The wait each right answer gives a card that is due, or new.
 function nextIntervals(last: number, ease: number, easyEase: number) {
   const from = last || 1;
-  const hard = last ? Math.max(last + 1, Math.round(last * 1.2)) : INITIAL_INTERVAL_FIRST_PASS;
+  const hard = last
+    ? Math.min(DONE_AFTER, Math.max(last + 1, Math.round(last * 1.2)))
+    : INITIAL_INTERVAL_FIRST_PASS;
   const good = Math.max(hard + 1, Math.round(from * ease));
   const easy = Math.max(good + 1, Math.round(from * easyEase * EASY_BONUS));
   return { hard, good, easy };
@@ -127,13 +133,18 @@ export function applyRating(
   };
 }
 
+// Known well enough to stop asking (see above). Read off the wait, so nothing
+// is saved for it, and whatever shortens the wait brings the word back.
+export const isDone = (row: ProgressRow): boolean =>
+  row.status === "learned" && row.interval_days > DONE_AFTER;
+
 // A card is "due" when it's in the rotation (has a progress row), has
-// been reviewed at least once (status !== "new"), and its scheduled
+// been reviewed at least once (status !== "new"), isn't done, and its scheduled
 // time has passed. Never-reviewed or reset-to-new cards are unseen,
 // not due — they only enter the rotation after the first rating.
 export function isDue(row: ProgressRow | null, now: Date = new Date()): boolean {
   if (!row) return false;
-  if (row.status === "new") return false;
+  if (row.status === "new" || isDone(row)) return false;
   return new Date(row.due).getTime() <= now.getTime();
 }
 
@@ -146,10 +157,10 @@ export function isUnseen(row: ProgressRow | null | undefined): boolean {
 }
 
 // Bring the next review forward to tomorrow and grow the wait again from
-// there. Never puts it off; ease, status and counts stay.
+// there, also for a word that was done. Never puts it off; ease, status and counts stay.
 export function dueByTomorrow(prev: ProgressRow, now: Date = new Date()): ProgressRow {
   const tomorrow = nextDue(now.toISOString(), 1);
-  if (isUnseen(prev) || new Date(prev.due) <= new Date(tomorrow)) return prev;
+  if (isUnseen(prev) || (!isDone(prev) && new Date(prev.due) <= new Date(tomorrow))) return prev;
   return { ...prev, interval_days: 1, due: tomorrow };
 }
 
