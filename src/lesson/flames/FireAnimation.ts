@@ -16,6 +16,7 @@ type Bit = { kind: "spark" | "smoke"; x: number; y: number; vx: number; vy: numb
 
 const HEIGHTS = [4, 5, 14, 16, 16]; // of the bar, by stage
 const ROUND = 10 / 32; // of the flame's height: from its foot to the middle of its round part
+const FULL = 2 * Math.PI;
 const STAR = 17; // px, from its middle to a point
 const SHRINK = 0.13; // seconds that one draws together before the other springs out of it
 const CALM = 0.45; // how fast it moves while you think
@@ -55,6 +56,7 @@ export class FireAnimation {
   private gulp = 0;
   private isStar = false; // at the end of the bar, instead of the flame
   private turned = 9; // seconds since that changed
+  private spin = 0; // that the star still has to turn
   private reached = 0; // the stage it just got to, until the spark is there
   private pace = 1;
 
@@ -75,6 +77,7 @@ export class FireAnimation {
   // Returns whether it grew.
   set(row: number, share: number): boolean {
     const before = this.row;
+    if (share > this.share) this.spin = FULL; // with the bar
     this.row = row;
     this.share = share;
     if (before < 0 || lessMotion()) {
@@ -106,6 +109,7 @@ export class FireAnimation {
     if (this.isStar === (stageOf(this.row) === 4)) return;
     this.isStar = !this.isStar;
     this.turned = 0;
+    this.spin = FULL;
   }
 
   // Bar and flame are both centered on the thin line of the rest of the bar.
@@ -146,6 +150,7 @@ export class FireAnimation {
     this.star = stage >= 4 ? 1 : 0;
     this.flash = this.surge = this.gulp = 0;
     this.isStar = stage >= 4;
+    this.spin = 0;
     this.turned = 9;
   }
 
@@ -170,7 +175,7 @@ export class FireAnimation {
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - this.last) / 1000);
       // Half the frames will do while it is calm.
-      this.skipped = this.pace < 0.6 && !this.bits.length && !this.skipped;
+      this.skipped = this.pace < 0.6 && this.spin < 0.05 && !this.bits.length && !this.skipped;
       if (!this.skipped) {
         this.last = now;
         this.step(dt);
@@ -201,6 +206,7 @@ export class FireAnimation {
     this.beam = toward(this.beam, stage >= 3 ? 1 : 0, 4);
     this.star = toward(this.star, stage >= 4 ? 1 : 0, 3);
     this.gulp = toward(this.gulp, 0, 6);
+    this.spin = toward(this.spin, 0, 3);
     this.flash = toward(this.flash, 0, 5);
     this.surge = toward(this.surge, 0, 2.2);
     if (stage >= 2) this.front = Math.max(-20, this.front - dt * this.width * 1.1);
@@ -296,7 +302,7 @@ export class FireAnimation {
   private starNow(scale: number, colors: Rgb[]): Star {
     const r = STAR * scale * (1 + 0.16 * this.gulp) * Math.min(1, this.flame / 30);
     const light = document.documentElement.dataset.theme === "light";
-    return { x: ROOM.side + Math.max(6, this.filled - 3), y: this.middle, r: Math.max(0.1, r), time: this.time, beat: this.beat, gulp: this.gulp, tail: Math.min(120, this.filled + 14), colors, light };
+    return { x: ROOM.side + Math.max(6, this.filled - 3), y: this.middle, r: Math.max(0.1, r), time: this.time, beat: this.beat, spin: this.spin, gulp: this.gulp, tail: Math.min(120, this.filled + 14), colors, light };
   }
 
   // One line around the bar and what is at its end, that beats.

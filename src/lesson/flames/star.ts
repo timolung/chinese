@@ -8,6 +8,7 @@ export type Star = {
   r: number;
   time: number;
   beat: number; // 0 to 1
+  spin: number; // still to turn, forward
   gulp: number; // 0 to 1, right after an answer
   tail: number; // px it may be long
   colors: Rgb[];
@@ -29,7 +30,7 @@ function points(n: number, outer: number, inner: number, turn: number, x: number
   });
 }
 // It leans forward and rocks a little.
-const corners = ({ x, y, r, time }: Star) => points(5, r, r * 0.5, 0.3 + 0.1 * Math.sin(time * 2.1), x, y);
+const corners = ({ x, y, r, time, spin }: Star) => points(5, r, r * 0.5, 0.3 + 0.1 * Math.sin(time * 2.1) - spin, x, y);
 
 function outlined(all: Point[]): Path2D {
   const path = new Path2D();
@@ -50,27 +51,30 @@ function glow(g: G, x: number, y: number, r: number, color: Rgb, alpha: number):
   g.fill();
 }
 
-// Under the bar: its shine, and a ribbon of light from each point but the one ahead.
+// Under the bar: its shine, and the light that streams off it.
 export function drawTail(g: G, star: Star): void {
   const { x, y, r, time, beat, gulp, tail, colors, light } = star;
   glow(g, x, y, r * (1.9 + 0.2 * beat + 0.5 * gulp), light ? colors[1] : colors[0], light ? 0.75 : 0.8);
-  corners(star)
-    .filter(([px], i) => i % 2 === 0 && px < x + r * 0.6)
-    .forEach(([px, py], i) => {
-      const long = Math.min(tail + px - x, 84 + 40 * own(i + 3) + 6 * Math.sin(time * 3 + i));
-      const end: Point = [px - long, y + (py - y) * 0.62 + 2.5 * Math.sin(time * 2.6 + i * 2)];
-      const inward = Math.sign(y - py) || 1;
-      const ribbon = g.createLinearGradient(px, 0, end[0], 0);
-      ribbon.addColorStop(0, css(light ? colors[0] : colors[4], light ? 0.75 : 0.85));
-      ribbon.addColorStop(0.4, css(light ? colors[1] : colors[2], 0.5));
-      ribbon.addColorStop(1, css(colors[1], 0));
-      g.fillStyle = ribbon;
-      g.beginPath();
-      g.moveTo(px, py);
-      g.quadraticCurveTo(px - long * 0.4, py + (end[1] - py) * 0.25, ...end);
-      g.quadraticCurveTo(px - long * 0.4, py + inward * r * 0.42, px - r * 0.1, py + inward * r * 0.5);
-      g.fill();
-    });
+  // Thin streaks beside the bar, pointed at both ends.
+  for (let i = 0; i < 8; i++) {
+    const side = i % 2 ? 1 : -1;
+    const from = x - r * (0.15 + 0.75 * own(i + 7));
+    const long = Math.min(Math.max(4, tail - 10 - (x - from)), (52 + 58 * own(i + 3)) * (0.9 + 0.1 * Math.sin(time * 3 + i)));
+    const at = y + side * (r * (0.56 + 0.13 * (i >> 1)) + 0.8 * Math.sin(time * 2.6 + i * 2));
+    const end: Point = [from - long, at - side * r * 0.12];
+    const wide = 1 + 0.7 * own(i + 11);
+    const streak = g.createLinearGradient(from, 0, end[0], 0);
+    streak.addColorStop(0, css(light ? colors[0] : colors[4], 0));
+    streak.addColorStop(0.16, css(light ? colors[0] : colors[4], 0.9));
+    streak.addColorStop(0.5, css(light ? colors[0] : colors[2], 0.5));
+    streak.addColorStop(1, css(colors[1], 0));
+    g.fillStyle = streak;
+    g.beginPath();
+    g.moveTo(from, at);
+    g.quadraticCurveTo(from - long * 0.2, at - wide, ...end);
+    g.quadraticCurveTo(from - long * 0.2, at + wide, from, at);
+    g.fill();
+  }
 }
 
 export function drawStar(g: G, star: Star): void {
