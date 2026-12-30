@@ -1,0 +1,5 @@
+[
+  {"q": "月月为什么有三种工作？", "qEn": "Why does Yueyue have three jobs?", "choices": [["那里人太少", "There are too few people there"], ["她需要钱", "She needs money"], ["她不喜欢当老师", "She doesn't like being a teacher"]], "para": 2},
+  {"q": "大海为什么一定要唱歌？", "qEn": "Why does Dahai have to sing?", "choices": [["他是第一次来的客人", "He is a guest who came for the first time"], ["他是唱歌最好听的人", "He is the best singer"], ["那天是他的生日", "It is his birthday"]], "para": 8},
+  {"q": "老奶奶为什么哭了？", "qEn": "Why does the old woman cry?", "choices": [["那天真的是她的生日", "It really is her birthday"], ["她听不懂汉语", "She doesn't understand Chinese"], ["大海唱得太难听", "Dahai sings too badly"]], "para": 13}
+]

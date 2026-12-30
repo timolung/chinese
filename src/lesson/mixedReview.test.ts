@@ -56,7 +56,7 @@ describe("flashcards mixed into a lesson", () => {
     while (nextWord(run) || (run.part ?? 0) < 2) {
       const next = nextWord(run);
       if (!next) run = startNextPart(run);
-      else if (cardDue(run)) (out += "X"), (run = addCard(run, `x${out.length}`));
+      else if (cardDue(run)) (out += "X"), (run = addCard(run, `x${out.length}`, "correct"));
       else if (reviewDue(run)) (out += "R"), (run = addReview(run, `r${out.length}`));
       else (out += next.stage === 0 ? "c" : "w"), (run = grade(run, { outcome: outcome(run.turn) }, () => true));
     }

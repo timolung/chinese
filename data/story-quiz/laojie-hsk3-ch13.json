@@ -1,0 +1,5 @@
+[
+  {"q": "大海听了什么话不高兴？", "qEn": "What did Dahai hear that he didn't like?", "choices": [["他要听马的", "He has to listen to the horse"], ["他骑得太慢", "He rides too slowly"], ["老城没有人住", "Nobody lives in the old town"]], "para": 7},
+  {"q": "马为什么不往右走？", "qEn": "Why won't the horse go right?", "choices": [["右边没有路", "There is no road on the right"], ["它太累了", "It is too tired"], ["它怕雪", "It is afraid of snow"]], "para": 19},
+  {"q": "马为什么知道怎么回去？", "qEn": "How does the horse know the way back?", "choices": [["这条路它走了二十年", "It has walked this road for twenty years"], ["它看见了大家手里的灯", "It saw the lamps in people's hands"], ["月月在前面喊它", "Yueyue called it from the front"]], "para": 21}
+]

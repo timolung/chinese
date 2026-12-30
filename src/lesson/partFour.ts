@@ -5,7 +5,8 @@
 import type { Progress, Vocab } from "../data/types.ts";
 import { needWeight, weightedShuffle } from "../review/need.ts";
 import { isUnseen } from "../review/sm2.ts";
-import type { Run } from "./engine.ts";
+import type { Outcome, Run } from "./engine.ts";
+import { afterCard } from "./fire.ts";
 import { openNextPart } from "./opening.ts";
 import { REVIEW_PART } from "./parts.ts";
 
@@ -40,9 +41,13 @@ export function toNextPart(
   return left.length > 0 ? { ...next, partFour: { left, done: 0 } } : openNextPart(next);
 }
 
-export function cardDone(run: Run, card: string): Run {
+export function cardDone(run: Run, card: string, outcome: Outcome): Run {
   const { left, done } = run.partFour!;
-  return { ...run, partFour: { left: left.filter((id) => id !== card), done: done + 1 } };
+  return {
+    ...run,
+    fire: afterCard(run.fire, outcome),
+    partFour: { left: left.filter((id) => id !== card), done: done + 1 },
+  };
 }
 
 // Half your best, so it can be reached and grows with you.

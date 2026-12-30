@@ -1,0 +1,5 @@
+[
+  {"q": "飞飞觉得，这是一本什么书？", "qEn": "What kind of book does Feifei think it is?", "choices": [["一本没写完的书", "A book that isn't finished"], ["一本开玩笑的书", "A joke book"], ["一本很难的书", "A very difficult book"]], "para": 7},
+  {"q": "大家开始时为什么不写？", "qEn": "Why doesn't anyone write at first?", "choices": [["觉得自己没什么思想", "They think they have no thoughts worth writing"], ["怕自己的字写得不好看", "They are afraid their handwriting is ugly"], ["怕小雨不高兴", "They are afraid Xiaoyu will be unhappy"]], "para": 10},
+  {"q": "书可能是谁送的？", "qEn": "Who probably gave the books?", "choices": [["白经理", "Manager Bai"], ["高爷爷", "Grandpa Gao"], ["送牛奶的老人", "The old milkman"]], "para": 18}
+]

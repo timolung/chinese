@@ -49,7 +49,7 @@ describe("part 4", () => {
 
   it("goes card by card, then on to the story", () => {
     let next = toNextPart(run, vocab, progressOf(4));
-    for (let i = 0; i < 4; i++) next = cardDone(next, next.partFour!.left[0]);
+    for (let i = 0; i < 4; i++) next = cardDone(next, next.partFour!.left[0], "correct");
     expect(next.partFour).toEqual({ left: [], done: 4 });
     expect(atStory(toNextPart(next, vocab, progressOf(4)))).toBe(true);
   });

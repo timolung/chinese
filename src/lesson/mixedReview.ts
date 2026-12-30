@@ -6,7 +6,7 @@
 // misses.
 
 import { nextWord, STAGES, type Outcome, type Run } from "./engine.ts";
-import { afterSentence } from "./fire.ts";
+import { afterCard, afterSentence } from "./fire.ts";
 
 const CARD_GAP = 2;
 export const MAX_CARDS = 5;
@@ -23,8 +23,8 @@ export function cardDue(run: Run): boolean {
   );
 }
 
-export function addCard(run: Run, wordId: string): Run {
-  return { ...run, cards: [...(run.cards ?? []), { id: wordId, turn: run.turn }] };
+export function addCard(run: Run, wordId: string, outcome: Outcome): Run {
+  return { ...run, fire: afterCard(run.fire, outcome), cards: [...(run.cards ?? []), { id: wordId, turn: run.turn }] };
 }
 
 export const MAX_GAP = 3; // lesson exercises between two reviews: 1 to this

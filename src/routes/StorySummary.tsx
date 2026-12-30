@@ -28,6 +28,7 @@ import { KnownGrowthSparkline } from "../stories/KnownGrowthSparkline.tsx";
 import { LookedUpWords } from "../stories/LookedUpWords.tsx";
 import { byTaps } from "../stories/lookups.ts";
 import { readingId, readingOf } from "../stories/readingRow.ts";
+import { StoryQuestionsLink } from "./StoryQuestionsLink.tsx";
 import { SummaryWordList } from "../stories/SummaryWordList.tsx";
 
 export function StorySummary() {
@@ -155,6 +156,8 @@ export function StorySummary() {
           {!cedictReady ? " · loading dictionary…" : ""}
         </p>
       </header>
+
+      {part ? null : <StoryQuestionsLink id={story.id} />}
 
       <section className="space-y-3 rounded-lg border border-border bg-surface p-4">
         <h2 className="text-sm font-medium text-text-muted">

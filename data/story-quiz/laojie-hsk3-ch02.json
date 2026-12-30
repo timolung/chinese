@@ -1,0 +1,5 @@
+[
+  {"q": "写信的人觉得，什么要先发展？", "qEn": "What does the writer of the letter think has to develop first?", "choices": [["学校", "Schools"], ["经济", "The economy"], ["商场", "Shopping centres"]], "para": 4},
+  {"q": "他们为什么不知道第三个想法？", "qEn": "Why don't they know the third idea?", "choices": [["水把字弄坏了", "Water ruined the writing"], ["信少了一页", "A page of the letter is missing"], ["小雨不想读了", "Xiaoyu didn't want to read on"]], "para": 11},
+  {"q": "高爷爷为什么睡不着？", "qEn": "Why can't Grandpa Gao sleep?", "choices": [["奶奶没告诉过他这些事", "Grandma never told him about these things"], ["他晚上喝了太多的热茶", "He drank too much hot tea in the evening"], ["他不喜欢那封信", "He doesn't like the letter"]], "para": 17}
+]

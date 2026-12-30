@@ -27,11 +27,13 @@ export function TimedRound({
   leave,
   end,
   tooFew,
+  onRight,
 }: {
   start: () => Game | null; // null = too few words
   leave: ReactNode; // top left, while playing
   end: (ended: Ended) => ReactNode;
   tooFew: ReactNode;
+  onRight?: () => void; // after each right answer
 }) {
   const { data: progress } = useProgress();
   const [game, setGame] = useState(start);
@@ -97,6 +99,7 @@ export function TimedRound({
     speakAnswer(word.simplified, picked === right, false, isOver(answered), earned);
     if (earned && button) showEarned(earned, button);
     setGame(answered);
+    if (picked === right) onRight?.();
     const score = rightCount(answered);
     const asked = answered.answers.map((a) => a.word);
     const ms = totalMs(answered.answers);

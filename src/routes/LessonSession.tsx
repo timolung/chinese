@@ -145,10 +145,12 @@ export function LessonSession() {
           key={key}
           item={item}
           header={header()}
-          onNext={() => {
-            if (useLessonRuns.getState().runs[lessonId]?.run === run)
-              save(lessonId, { run: addCheck(run, item.check) });
+          onAnswer={(right) => {
+            if (useLessonRuns.getState().runs[lessonId]?.run !== run) return;
+            setAnswered(run);
+            save(lessonId, { run: addCheck(run, item.check, right) });
           }}
+          onNext={() => setAnswered(null)}
         />
       );
   }
@@ -160,7 +162,7 @@ export function LessonSession() {
         vocab={ctx.vocab}
         vocabById={ctx.vocabById}
         header={header}
-        onCard={(next) => save(lessonId, { run: next })}
+        onRun={(next) => save(lessonId, { run: next })}
         onDone={() => {
           save(lessonId, { run: toNextPart(run, ctx.vocab, ctx.progress) });
           void flushProgressNow();
@@ -223,7 +225,7 @@ export function LessonSession() {
               if (useLessonRuns.getState().runs[lessonId]?.run !== run) return;
               updateProgress(id, (prev) => applyExtraRating(prev, id, rating));
               recordActivity("card");
-              save(lessonId, { run: addCard(run, id) });
+              save(lessonId, { run: addCard(run, id, OUTCOME[rating]) });
             }}
           />
         </div>

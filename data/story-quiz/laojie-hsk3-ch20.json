@@ -1,0 +1,5 @@
+[
+  {"q": "第二天为什么来了五百个人？", "qEn": "Why do five hundred people come the next day?", "choices": [["他们想找金", "They want to find gold"], ["他们想看新门", "They want to see the new door"], ["他们想借书", "They want to borrow books"]], "para": 3},
+  {"q": "没有门，可是能进去的地方是什么？", "qEn": "What place has no door, but you can go in?", "choices": [["书", "A book"], ["大树", "A big tree"], ["茶店", "A tea shop"]], "para": 10},
+  {"q": "奶奶为什么说思想比金贵？", "qEn": "Why does Grandma say thoughts are worth more than gold?", "choices": [["给了别人，自己也不会少", "You can give them away and still have them"], ["金太多了，到处都能买到", "There is too much gold; you can buy it anywhere"], ["思想不用学习", "Thoughts don't need studying"]], "para": 13}
+]

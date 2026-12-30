@@ -9,7 +9,7 @@
 // A finished part stays finished: a word put back is practised in this one.
 
 import type { Check } from "./checks.ts";
-import { afterSentence, type SavedFire } from "./fire.ts";
+import { afterCard, afterSentence, type SavedFire } from "./fire.ts";
 import { REVIEW_PART, STORY_PART } from "./parts.ts";
 
 // translate goes either way: into Chinese or into English (stageItem in
@@ -226,7 +226,13 @@ export function grade(
   const stuck = n.state === "active" && n.stage < partEnd(run) && tries >= MAX_TRIES;
   const { sentenceId } = result;
   return replace(
-    STAGES[w.stage] === "flash" ? run : { ...run, fire: afterSentence(run.fire, result.outcome) },
+    {
+      ...run,
+      fire:
+        STAGES[w.stage] === "flash"
+          ? afterCard(run.fire, result.outcome, w.shown === 0)
+          : afterSentence(run.fire, result.outcome),
+    },
     {
       ...n,
       shown: w.shown + 1,

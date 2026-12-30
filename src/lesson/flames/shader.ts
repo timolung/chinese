@@ -1,4 +1,4 @@
-// What is inside the bar: sage, fire that pushes from left to right, or a beam.
+// What is inside the bar: one color, fire that pushes from left to right, or a beam.
 // Drawn on one WebGL canvas that is shared and copied from.
 
 export type Rgb = [number, number, number];
@@ -10,7 +10,7 @@ export type Look = {
   front: number; // px: the fire has reached back to here
   beam: number; // 0 to 1
   flash: number;
-  sage: Rgb;
+  base: Rgb; // before it burns
   colors: Rgb[]; // six: edge to core, and one the beam shifts to
 };
 
@@ -18,7 +18,7 @@ export const WAVES = { apart: 130, speed: 0.75 }; // px, and how many a second
 export const PAD = 4; // px around the bar
 
 const FRAGMENT = `precision highp float;
-uniform float D,T,X,H,burning,front,beam,flash;uniform vec3 sage,c[6];
+uniform float D,T,X,H,burning,front,beam,flash;uniform vec3 base,c[6];
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
@@ -40,11 +40,11 @@ void main(){
   float run=fract(T*.55-p.x/190.);
   ray=mix(ray,c[4],exp(-pow((run-.18)/.1,2.))*.62*exp(-pow((v-.5)/.42,2.)));
   ray=mix(ray,c[4],.16*smoothstep(.5,1.,v));
-  vec3 col=mix(mix(sage,fire,lit),ray,beam);
+  vec3 col=mix(mix(base,fire,lit),ray,beam);
   col=mix(col,c[4],clamp(flash,0.,1.)*max(lit,beam));
   gl_FragColor=vec4(col,1.)*inside;}`;
 
-const UNIFORMS = ["D", "T", "X", "H", "burning", "front", "beam", "flash", "sage", "c"] as const;
+const UNIFORMS = ["D", "T", "X", "H", "burning", "front", "beam", "flash", "base", "c"] as const;
 type Gl = {
   gl: WebGLRenderingContext;
   canvas: HTMLCanvasElement;
@@ -99,7 +99,7 @@ export function drawInside(g: CanvasRenderingContext2D, x: number, y: number, dp
   gl.uniform1f(at.front, look.front);
   gl.uniform1f(at.beam, look.beam);
   gl.uniform1f(at.flash, look.flash);
-  gl.uniform3fv(at.sage, look.sage);
+  gl.uniform3fv(at.base, look.base);
   gl.uniform3fv(at.c, look.colors.flat());
   gl.drawArrays(gl.TRIANGLES, 0, 3);
   g.drawImage(canvas, 0, canvas.height - h, w, h, x - PAD, y - h / dpr + PAD, w / dpr, h / dpr);

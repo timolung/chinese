@@ -107,6 +107,7 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/story-english/<id>.json` | `story-english.mjs` | `{ [paragraph]: English }`, for some stories so far; written with Claude | `src/story-english` (lazy) |
 | `data/stories.index.json` | `rebuild-stories-index.mjs` | index of all stories | story list, lessons |
 | `data/story-chars.json` | `rebuild-stories-index.mjs` | `{ [storyId]: "的12一5人" }` character counts, 1.2 MB | `src/coverage` "% readable" (lazy) |
+| `data/story-quiz/<id>.json` | written with Claude | three questions about a story with their English; the first choice is right | `src/story-quiz` (lazy) |
 | `data/story-words.json` | `rebuild-stories-index.mjs` | words in each story, 3.3 MB | picks a lesson's closing story |
 | `data/cedict.json` | `build-cedict.mjs` | 11 MB dictionary, **gitignored**, built per deploy | `StoryReader` word lookup |
 | `data/feed.json` | `refresh-feed.mjs` | ~50 recent videos (anything under 14 days old is kept past the cap) | `/reels` |
@@ -315,7 +316,7 @@ work to a feature folder.
 | `/review/games`, `…/timed`, `…/lookalikes`, `…/select-all` | games | `games`, `timed`, `lookalikes`, `select-all` |
 | `/library`, `/library/grammar` | Dictionary, the last tab in Learn | `library`, `sentences` |
 | `/word/:id`, `/words/:bucket` | one word; a list of words | `word-card`, `similar-words`, `wordlist` |
-| `/stories`, `/stories/:id`, `…/summary` | stories | `stories`, `story-audio`, `story-english`, `coverage` |
+| `/stories`, `/stories/:id`, `…/summary`, `…/questions` | stories | `stories`, `story-audio`, `story-english`, `story-quiz`, `coverage` |
 | `/reels`, `/video/:id` | Reels and individual video links | `feed`, `video` |
 | `/profile` | streak, charts, leaderboard name, log out | `profile`, `leaderboard`, `login` |
 | `/leaderboard` | how members compare | `leaderboard` |
@@ -383,9 +384,11 @@ don't use it.
   other words said the same after it is built into a sentence, and words close in
   meaning once it is finished: one kind in each of the first three parts. They only use words the learner knows or is
   learning (`routes/lessonCheck.ts`), and one that can't be filled is left out.
-  They take no turn and don't affect the word, the award or the fire. The
-  fire counts graded sentences right in a row, mixed reviews included, and skips
-  flashcards (`fire.ts`): a flame from 5, a burning bar from 10, a beam from 15,
+  They take no turn and don't affect the word or the award. The
+  fire counts right answers in a row, whatever was asked: sentences, flashcards, checks,
+  also of mixed-in words, the words of part 4's game and the questions about the story
+  (`fire.ts`). A miss in the game costs only a life. On a flashcard Good and Easy add one, Hard neither adds nor costs, and
+  Again puts it out, except at first sight of a new word. It is a flame on an orange bar from 5, a burning bar from 10, a beam from 15,
   a white gold one from 20. A miss puts it out, also your own "Missed"; "Close" costs
   five. It is saved in
   `run.fire` across parts and devices, and the longest run ever in the row
@@ -406,6 +409,9 @@ don't use it.
   the most of the lesson's words among those at least 90% readable by
   `coverage`, so it can change as you learn more. With none that readable,
   the lesson finishes without one.
+  A story with questions (`story-quiz`, so far 老街故事) asks them once it is read,
+  a missed one again after the others. The ones left are saved with the lesson.
+  They can be skipped, and redone from the story (`routes/StoryQuestions.tsx`).
   `nextFive.ts` picks the next unseen words within the current HSK level,
   preferring the first word's section and then its town theme. Untagged
   vocabulary follows frequency order. Saved lesson IDs follow their original

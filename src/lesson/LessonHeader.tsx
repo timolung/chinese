@@ -1,14 +1,13 @@
-// Top row of a lesson: exit, the part and how many words are through it, and a
-// bar for the whole lesson. Never names the words, since one of them is usually the
-// answer on screen. Stays at the top while a long exercise scrolls down to its
-// answer, or nobody would see what the answer does to the fire.
+// Top row of a lesson: exit, the part, and a bar for the whole lesson. Never
+// names the words, since one of them is usually the answer on screen. Stays at the
+// top while a long exercise scrolls down to its answer, or nobody would see what
+// the answer does to the fire.
 
 import type { Place } from "../settings/places.ts";
 import { SettingsButton } from "../settings/SettingsButton.tsx";
-import { PARTS, progressOf, wordsThrough, type Run } from "./engine.ts";
+import { PARTS, progressOf, type Run } from "./engine.ts";
 import { fireOf, stageOf, type SavedFire } from "./fire.ts";
 import { FireBar } from "./flames/FireBar.tsx";
-import { REVIEW_PART } from "./parts.ts";
 
 const EDGE = ["", "", "border-[var(--fire-3)]", "border-[var(--beam-3)]", "border-[var(--star-3)]"]; // by stage
 
@@ -46,7 +45,7 @@ export function LessonHeader({
         <div className="flex items-center gap-2">
           <span>
             Part {part + 1} of {PARTS}
-            {cards ? ` · ${cards} ${cards === 1 ? "card" : "cards"} left` : part >= REVIEW_PART ? "" : ` · ${wordsThrough(run)} of ${run.words.length} words done`}
+            {cards ? ` · ${cards} ${cards === 1 ? "card" : "cards"} left` : ""}
           </span>
           {place ? <SettingsButton place={place} /> : null}
         </div>

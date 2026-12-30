@@ -83,7 +83,8 @@ describe("lessons in progress", () => {
     const app = await boot();
     app.s().open(A);
     answer(app, A);
-    answer(app, A);
+    const { fire: _, ...old } = app.s().runs[A].run;
+    app.s().save(A, { run: old });
     const again = await boot();
     expect(again.s().runs[A].run.fire).toBeUndefined();
     answer(again, A);
