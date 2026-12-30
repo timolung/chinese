@@ -1,6 +1,6 @@
-// Your name on the leaderboard, in the "Logged in as" box on Profile. It is
+// Your username on the leaderboard, in the "Logged in as" box on Profile. It is
 // the one you log in with until you pick another. Someone without one (Custom
-// URL) joins with the leaderboard's password, then types a name.
+// URL) joins with the leaderboard's password, then picks a username.
 
 import { useState, type FormEvent, type KeyboardEvent } from "react";
 import { useSyncStatus } from "../data/useProgress.ts";
@@ -42,15 +42,17 @@ function explain(result: JoinResult | null): string | null {
 
 const BUTTON =
   "rounded-md border border-border px-4 py-2 text-sm text-text hover:border-accent-border hover:text-accent";
-const PUBLIC = <p className="text-xs text-text-muted">Anyone can see your name and totals.</p>;
+const PUBLIC = <p className="text-xs text-text-muted">Anyone can see your username and totals.</p>;
 
 export function Membership({
   stats,
   loginName,
+  suggested,
   isFixed,
 }: {
   stats: Stats;
   loginName: string; // "" = none
+  suggested: string; // to start from when joining without one
   isFixed: boolean; // can't take another name
 }) {
   const saved = useUsername();
@@ -61,7 +63,7 @@ export function Membership({
   const [typed, setTyped] = useState<string | null>(null); // null = not touched
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<JoinResult | null>(null);
-  const name = typed ?? saved?.name ?? loginName;
+  const name = typed ?? saved?.name ?? (loginName || suggested);
 
   const close = () => {
     setIsEditing(false);
@@ -98,7 +100,7 @@ export function Membership({
   const status = message ? (
     <p role="status" className="text-xs text-highlight">
       {message}
-      {takenName && isOpen ? " Please choose another name." : ""}
+      {takenName && isOpen ? " Please choose another username." : ""}
     </p>
   ) : null;
 
@@ -107,8 +109,8 @@ export function Membership({
       <form onSubmit={submit} className="space-y-2">
         {status}
         <input
-          aria-label="Your name on the leaderboard"
-          placeholder="Your name"
+          aria-label="Your username on the leaderboard"
+          placeholder="Username"
           value={name}
           onChange={(e) => setTyped(e.target.value)}
           onKeyDown={onKeyDown}
@@ -119,7 +121,7 @@ export function Membership({
         />
         <div className="flex items-baseline gap-3">
           <button type="submit" className={BUTTON}>
-            {saved ? "Save name" : "Join the leaderboard"}
+            {saved ? "Save username" : "Join the leaderboard"}
           </button>
           {isEditing && !isLost ? (
             <button type="button" onClick={close} className="text-xs text-text-muted underline hover:text-accent">
@@ -163,7 +165,7 @@ export function Membership({
             You're on the leaderboard as <span className="text-text">{saved.name}</span>.
           </p>
         ) : hasName && saved.was ? (
-          <p>Your name isn't changed to “{saved.name}” yet. The app will keep trying.</p>
+          <p>Your username isn't changed to “{saved.name}” yet. The app will keep trying.</p>
         ) : !message ? (
           <p>You aren't on the leaderboard yet. The app will keep trying.</p>
         ) : null}
@@ -174,7 +176,7 @@ export function Membership({
             onClick={() => setIsEditing(true)}
             className="underline hover:text-accent disabled:opacity-40"
           >
-            Change name
+            Change username
           </button>
         ) : null}
       </div>

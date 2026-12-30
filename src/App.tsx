@@ -34,6 +34,7 @@ import { Profile } from "./routes/Profile.tsx";
 import { ProfilePublisher } from "./routes/ProfilePublisher.tsx";
 import { Leaderboard } from "./routes/Leaderboard.tsx";
 import { LoginGate } from "./login/LoginGate.tsx";
+import { ProfileNameGate } from "./login/ProfileNameGate.tsx";
 import { SettingsModal } from "./settings/SettingsModal.tsx";
 import { StreakBanner } from "./profile/StreakBanner.tsx";
 import { SpeechToast } from "./speech/SpeechToast.tsx";
@@ -116,6 +117,7 @@ export function App() {
       <StreakBanner />
       <ProfilePublisher />
       <LoginGate />
+      <ProfileNameGate />
     </>
   );
 }
