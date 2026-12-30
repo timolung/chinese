@@ -3,8 +3,8 @@
 One-time setup. After this, writes from the site land in your sheet.
 
 Your progress stays in your own sheet and on your devices. Nothing is collected
-unless you join the leaderboard, which keeps your name, totals and profile link
-(the web app URL). Anyone can see the name and totals.
+unless you join the leaderboard, which keeps your username, totals and profile
+link (the web app URL). Anyone can see the username and totals.
 
 ## 1. Create the spreadsheet
 

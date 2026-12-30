@@ -22,7 +22,7 @@ export function OwnProfile() {
       </a>
       <p>
         Your progress stays in your own Sheet and on your devices. Nothing is collected unless
-        you join the leaderboard, which keeps your name, totals and profile link.
+        you join the leaderboard, which keeps your username, totals and profile link.
       </p>
     </section>
   );
