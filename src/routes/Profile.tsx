@@ -7,10 +7,8 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../data/auth.ts";
 import { leaveAccount } from "../login/leaveAccount.ts";
 import { LoginModal } from "../login/LoginModal.tsx";
-import { ProfileNameDialog } from "../login/ProfileNameDialog.tsx";
 import { loginName } from "../login/profiles.ts";
 import { useProfileLabel } from "../login/useProfileLabel.ts";
-import { useOwnProfileName } from "../data/ownProfileName.ts";
 import { useProgress } from "../data/useProgress.ts";
 import { presetReadStories } from "../stories/storyFilters.ts";
 import { Membership } from "../leaderboard/Membership.tsx";
@@ -26,9 +24,6 @@ const BUTTON =
 export function Profile() {
   const auth = useAuth();
   const label = useProfileLabel(auth);
-  const savedName = useOwnProfileName();
-  const ownName = auth?.profile === "custom" ? savedName : "";
-  const [renaming, setRenaming] = useState(false);
   const navigate = useNavigate();
   const { state } = useLocation();
   const switchOnArrival = state?.switchProfile === true;
@@ -63,15 +58,6 @@ export function Profile() {
           <p className="text-xs uppercase tracking-wide text-text-dim">Logged in as</p>
           <p className="font-display text-xl text-text">
             {label || "—"}
-            {ownName ? (
-              <button
-                type="button"
-                onClick={() => setRenaming(true)}
-                className="-my-2 ml-3 min-h-11 font-sans text-xs text-text-muted underline hover:text-accent"
-              >
-                Rename
-              </button>
-            ) : null}
           </p>
           {auth ? <BackendUrl url={auth.url} /> : null}
         </div>
@@ -80,7 +66,6 @@ export function Profile() {
             key={auth.url}
             stats={stats}
             loginName={loginName(auth.profile)}
-            suggested={ownName}
             isFixed={auth.profile === "demo"} // anyone can log in as that
           />
         ) : null}
@@ -101,7 +86,6 @@ export function Profile() {
             {busy ? "Syncing…" : "Log out"}
           </button>
         </div>
-        {renaming ? <ProfileNameDialog now={ownName} onClose={() => setRenaming(false)} /> : null}
         {switching ? <LoginModal previous={auth} onClose={stopSwitching} /> : null}
       </section>
 

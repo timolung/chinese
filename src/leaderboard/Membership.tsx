@@ -1,8 +1,9 @@
 // Your username on the leaderboard, in the "Logged in as" box on Profile. It is
 // the one you log in with until you pick another. Someone without one (Custom
-// URL) joins with the leaderboard's password, then picks a username.
+// URL) joins with the leaderboard's password, under the username they already have.
 
 import { useState, type FormEvent, type KeyboardEvent } from "react";
+import { useOwnUsername } from "../data/ownUsername.ts";
 import { useSyncStatus } from "../data/useProgress.ts";
 import type { RefusedCode } from "./api.ts";
 import { takeName, type JoinResult } from "./join.ts";
@@ -10,6 +11,7 @@ import { NAME_RULE } from "./name.ts";
 import { PasswordDialog } from "./PasswordDialog.tsx";
 import { useNotice } from "./publish.ts";
 import { useUsername, type Stats } from "./publicProfile.ts";
+import { UsernameDialog } from "./UsernameDialog.tsx";
 
 const REFUSED: Record<Exclude<RefusedCode, "name_taken">, string> = {
   full: "The leaderboard is full.",
@@ -47,12 +49,10 @@ const PUBLIC = <p className="text-xs text-text-muted">Anyone can see your userna
 export function Membership({
   stats,
   loginName,
-  suggested,
   isFixed,
 }: {
   stats: Stats;
   loginName: string; // "" = none
-  suggested: string; // to start from when joining without one
   isFixed: boolean; // can't take another name
 }) {
   const saved = useUsername();
@@ -63,15 +63,17 @@ export function Membership({
   const [typed, setTyped] = useState<string | null>(null); // null = not touched
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<JoinResult | null>(null);
-  const name = typed ?? saved?.name ?? (loginName || suggested);
+  const [isRenaming, setIsRenaming] = useState(false); // while not on the leaderboard
+  const own = useOwnUsername();
+  const name = typed ?? saved?.name ?? (loginName || own);
 
   const close = () => {
     setIsEditing(false);
     setTyped(null);
     setResult(null);
   };
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
+  const submit = async (e?: FormEvent) => {
+    e?.preventDefault();
     if (busy || !loaded) return;
     setBusy(true);
     setResult(null);
@@ -137,17 +139,30 @@ export function Membership({
     return (
       <div className="space-y-2">
         {status}
-        <button type="button" onClick={() => setIsAsking(true)} className={BUTTON}>
-          Join the leaderboard
-        </button>
+        <div className="flex flex-wrap items-center gap-x-3">
+          <button type="button" onClick={() => setIsAsking(true)} className={BUTTON}>
+            Join the leaderboard
+          </button>
+          {own && !saved && !loginName ? (
+            <button
+              type="button"
+              onClick={() => setIsRenaming(true)}
+              className="min-h-11 text-xs text-text-muted underline hover:text-accent"
+            >
+              Change username
+            </button>
+          ) : null}
+        </div>
         {PUBLIC}
+        {isRenaming ? <UsernameDialog now={own} onClose={() => setIsRenaming(false)} /> : null}
         {isAsking ? (
           <PasswordDialog
             onClose={() => setIsAsking(false)}
             onOk={() => {
               setIsAsking(false);
               setResult(null);
-              setIsEditing(true);
+              if (name) void submit();
+              else setIsEditing(true);
             }}
           />
         ) : null}

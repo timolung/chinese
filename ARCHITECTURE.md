@@ -665,10 +665,10 @@ Setup for new devices: `scripts/apps-script/SETUP.md`.
 
 A second sheet and script, shared by everyone
 (`scripts/leaderboard-script/Code.gs`, URL in `.env`). Everyone who logs in
-as Timo, Shay or Demo is on it; Custom URL users join on the Profile page with
-the leaderboard's password, then a username. That is not their profile's name,
-which they are asked for at their first login (`data/ownProfileName.ts`, row
-`profile:label`): only they see it.
+as Timo, Shay or Demo is on it. Timo and Shay can take another username there;
+Demo can't. Custom URL users have one name, a username, asked for at their first
+login (`data/ownUsername.ts`, row `profile:username`, which nobody else can read).
+They join under it on the Profile page, with the leaderboard's password.
 
 ```mermaid
 sequenceDiagram
