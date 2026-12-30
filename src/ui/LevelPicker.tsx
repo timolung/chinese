@@ -106,7 +106,7 @@ export function LevelPicker({
                 "flex-1 transition-colors duration-200 " +
                 (size === "sm" ? "py-1 text-[11px] " : "py-1.5 text-xs ") +
                 (i === 0 ? "rounded-l-sm " : i === LEVELS.length - 1 ? "rounded-r-sm " : "") +
-                (on ? "bg-surface-raised font-medium text-text" : "bg-surface text-text-muted")
+                (on ? "bg-accent-bg font-medium text-accent-fg" : "bg-surface text-text-muted")
               }
             >
               {n === 7 ? "7+" : n}
