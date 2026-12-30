@@ -14,10 +14,11 @@ export const ROOM = { side: 16, below: 44 }; // px, below: from the middle of th
 
 type Bit = { kind: "spark" | "smoke"; x: number; y: number; vx: number; vy: number; age: number; life: number; size: number; color: number };
 
-const HEIGHTS = [4, 5, 14, 16, 16]; // of the bar, by stage
+const HEIGHTS = [4, 4, 5, 5, 5]; // of the bar, by stage
 const ROUND = 10 / 32; // of the flame's height: from its foot to the middle of its round part
 const FULL = 2 * Math.PI;
-const HOLE = 17; // px, the radius of its ring of light
+const HOLE = 9; // px, the radius of its ring of light
+const LINE = 0.45; // how thick the outline and its glow are
 const SHRINK = 0.13; // seconds that one draws together before the other springs out of it
 const CALM = 0.45; // how fast it moves while you think
 const CALM_AFTER = 2; // seconds
@@ -26,7 +27,7 @@ const scatter = (i: number) => Math.abs(Math.sin(i * 127.1 + 3.7) * 43758.5) % 1
 
 const flameHeight = (row: number) => {
   const stage = stageOf(row);
-  return stage === 0 ? 0 : stage === 1 ? 27 + (row - 5) * 2.6 : stage === 2 ? 38 + (row - 10) * 0.5 : 41;
+  return stage === 0 ? 0 : stage === 1 ? 14.5 + (row - 5) * 1.4 : stage === 2 ? 20.5 + (row - 10) * 0.3 : 22;
 };
 
 export class FireAnimation {
@@ -291,7 +292,7 @@ export class FireAnimation {
 
   // It goes out with the fire.
   private holeNow(scale: number, colors: Rgb[]): Hole {
-    const r = HOLE * scale * (1 + 0.16 * this.gulp) * Math.min(1, this.flame / 30);
+    const r = HOLE * scale * (1 + 0.16 * this.gulp) * Math.min(1, this.flame / 16);
     const light = document.documentElement.dataset.theme === "light";
     return { x: ROOM.side + Math.max(6, this.filled - 3), y: this.middle, r: Math.max(0.1, r), time: this.time, beat: this.beat, spin: this.spin, gulp: this.gulp, tail: Math.min(120, this.filled + 14), colors, light };
   }
@@ -310,7 +311,7 @@ export class FireAnimation {
     g.lineJoin = "round";
     for (let i = 12; i > 0; i--) {
       g.strokeStyle = css(colors[1], this.beam * (0.028 + 0.06 * beat) * (1.5 - i / 12));
-      g.lineWidth = 4 + i * (0.9 + 0.9 * beat) * (1 + this.surge * 1.6);
+      g.lineWidth = LINE * (4 + i * (0.9 + 0.9 * beat) * (1 + this.surge * 1.6));
       g.stroke(around);
     }
     this.line(g, lined, colors);
@@ -319,7 +320,7 @@ export class FireAnimation {
   private line(g: CanvasRenderingContext2D, path: Path2D, colors: Palette["fire"]): void {
     g.lineJoin = "round";
     g.strokeStyle = css(mixAll([colors[2]], [colors[3]], this.beat)[0], Math.min(1, this.beam * 1.2));
-    g.lineWidth = 3.6 + 2.2 * this.beat;
+    g.lineWidth = LINE * (3.6 + 2.2 * this.beat);
     g.stroke(path);
   }
 

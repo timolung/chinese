@@ -24,7 +24,7 @@ export function LessonHeader({
   const part = run.part ?? 0;
   const cards = run.opening?.length || run.partFour?.left.length;
   return (
-    <div className="sticky top-[var(--header-h)] z-20 -mx-4 mb-0.5 shrink-0 bg-bg px-4 pb-[17px]">
+    <div className="sticky top-[var(--header-h)] z-20 -mx-4 mb-0.5 shrink-0 bg-bg px-4 pb-2.5">
       <div className="flex items-center justify-between text-xs text-text-muted">
         <button
           onClick={onExit}
@@ -40,7 +40,7 @@ export function LessonHeader({
           {place ? <SettingsButton place={place} /> : null}
         </div>
       </div>
-      <div className="mt-[27px]">
+      <div className="mt-4">
         <FireBar lessonId={lessonId} fire={live.fire} progress={progressOf(live)} />
       </div>
     </div>
