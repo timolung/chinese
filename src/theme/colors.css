@@ -62,6 +62,8 @@
   --fire-text: #ff9d4d;
   --beam-text: #cf93ff;
   --star-text: #f6e7c1;
+  --star-shine: #ffffff; /* a word in white gold: star-text between these two */
+  --star-shade: #dcc07f;
   /* On top of the fire, beam and star. */
   --on-fire: #2c0d00;
   --on-beam: #ffffff;
@@ -121,6 +123,8 @@
   --fire-text: #a83a08;
   --beam-text: #7a1fd1;
   --star-text: #7d6221;
+  --star-shine: #b98a2c;
+  --star-shade: #5f4a18;
   --star-2: #d3b063;
   --star-3: #e8d09a;
   --faded: 1;

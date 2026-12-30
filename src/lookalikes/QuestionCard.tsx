@@ -4,7 +4,7 @@
 import { useCharBreakdown } from "../breakdown-drilldown/useCharBreakdown.ts";
 import { shortMeaning } from "../games/meaning.ts";
 import type { Earned } from "../games/earned.ts";
-import { PrizeLabel, shineOf, Sparks } from "../games/Shine.tsx";
+import { PrizeLabel, shineOf, shineOfRight, Sparks } from "../games/Shine.tsx";
 import { Streak } from "../games/streak/Streak.tsx";
 import type { Deck, Question } from "./round.ts";
 
@@ -28,7 +28,7 @@ export function QuestionCard({
   const { word, answer, choices } = question;
   const { lookup } = useCharBreakdown();
   const missed = picked !== null && picked !== answer;
-  const metal = prize ? "metal" : "";
+  const shine = picked === null ? shineOf(prize) : missed ? "" : shineOfRight(prize, row);
   // The right character as this word reads it, the others on their own.
   const context = (c: string) => c === answer ? word.simplified : c;
   const about = (c: string) => lookup(c, context(c));
@@ -40,20 +40,20 @@ export function QuestionCard({
           className={
             "relative space-y-3 rounded-lg border bg-surface p-5 text-center [@media(max-height:640px)]:space-y-2 [@media(max-height:640px)]:p-3 " +
             (picked === null
-              ? `border-border ${shineOf(prize)}`
+              ? `border-border ${shine}`
               : missed
                 ? "animate-wrong border-[var(--warn)]"
-                : `border-accent ${shineOf(prize, true)}`)
+                : `border-accent ${shine}`)
           }
         >
           {prize && picked ? <Sparks /> : null}
           <p className="zh text-5xl leading-none">
-            <span className={`mx-auto flex w-fit gap-1 ${metal}`}>
+            <span className={`mx-auto flex w-fit gap-1 ${shine && "metal"}`}>
               {[...word.simplified].map((c, i) =>
                 c !== answer ? (
                   <span key={i}>{c}</span>
                 ) : picked ? (
-                  <span key={i} className={prize ? "" : "text-accent"}>{c}</span>
+                  <span key={i} className={shine ? "" : "text-accent"}>{c}</span>
                 ) : (
                   <span
                     key={i}

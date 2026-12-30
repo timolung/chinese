@@ -10,7 +10,7 @@ import { useEarnedLabel } from "../games/EarnedLabel.tsx";
 import { GameEnd } from "../games/GameEnd.tsx";
 import { LivesLeft } from "../games/LivesLeft.tsx";
 import { gameRecord, isNewHigh, levelOf, recordAnswer, recordSpeed, totalMs } from "../games/scores.ts";
-import { PrizeLabel, shineOf, Sparks } from "../games/Shine.tsx";
+import { PrizeLabel, shineOf, shineOfRight, Sparks } from "../games/Shine.tsx";
 import { speakAnswer } from "../games/sound.tsx";
 import { inARow } from "../games/streak/inARow.ts";
 import { Streak } from "../games/streak/Streak.tsx";
@@ -92,6 +92,8 @@ export function TimedRound({
 
   const { word, right, choices } = game.drop;
   const prize = last ? prizeWon(game) : prizeOf(game);
+  const row = inARow(game.answers.map(isRight));
+  const shine = last ? (isRight(last) ? shineOfRight(prize, row) : "") : shineOf(prize);
   const inEnglish = game.answerIn === "english";
   const settle = (picked: string | null, button?: Element) => {
     if (last) return;
@@ -126,9 +128,9 @@ export function TimedRound({
             className={
               "relative flex-1 overflow-hidden rounded-lg border bg-surface " +
               (!last
-                ? `border-border ${shineOf(prize)}`
+                ? `border-border ${shine}`
                 : isRight(last)
-                  ? `border-accent ${shineOf(prize, true)}`
+                  ? `border-accent ${shine}`
                   : "animate-wrong border-[var(--warn)]")
             }
           >
@@ -140,12 +142,12 @@ export function TimedRound({
               chinese={inEnglish}
               pinyin={word.pinyin}
               ms={fallMs(index, game.words.length)}
-              shiny={prize !== null}
+              shiny={shine !== ""}
               result={last && (isRight(last) ? "right" : "wrong")}
               onLand={() => settle(null)}
             />
           </div>
-          <Streak row={inARow(game.answers.map(isRight))} />
+          <Streak row={row} />
           {prize && !last ? <PrizeLabel prize={prize} /> : null}
         </div>
 

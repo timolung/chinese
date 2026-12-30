@@ -296,6 +296,31 @@ html:has(.session-viewport, .bottom-sheet[open], .login-dialog) body {
   --metal-halo: var(--silver-halo);
   color: var(--silver-text);
 }
+/* A right answer from 10 in a row on: the word burns like the outline. */
+.word-fire {
+  --metal-1: var(--fire-3);
+  --metal-2: var(--fire-2);
+  --metal-3: var(--fire-2);
+  --metal-4: var(--fire-3);
+  --metal-glint: var(--fire-4);
+  --metal-halo: var(--fire-3);
+}
+.word-beam {
+  --metal-1: var(--beam-3);
+  --metal-2: var(--beam-6);
+  --metal-3: var(--beam-3);
+  --metal-4: var(--beam-6);
+  --metal-glint: var(--beam-4);
+  --metal-halo: var(--beam-3);
+}
+.word-star {
+  --metal-1: var(--star-shine);
+  --metal-2: var(--star-text);
+  --metal-3: var(--star-shade);
+  --metal-4: var(--star-shine);
+  --metal-glint: var(--star-shine);
+  --metal-halo: var(--star-2);
+}
 .at-stake,
 .won {
   isolation: isolate;
