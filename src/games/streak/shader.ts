@@ -18,10 +18,11 @@ export type Line = {
   share: number; // of the way around that the race has come; 1: all
   old: Pick<Look, "colors" | "beam"> | null; // what it replaces
   flash: number;
+  tint: number; // of the card inside it, 0 to 1
 };
 
 const FRAGMENT = `precision highp float;
-uniform float D,T,R,W,beam,flash,share,fill,beat,halo,room,had,was,start;uniform vec2 B;uniform vec3 c[6],o[6];
+uniform float D,T,R,W,beam,flash,share,fill,beat,halo,room,had,was,start,tint;uniform vec2 B;uniform vec3 c[6],o[6];
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
@@ -38,7 +39,11 @@ float along(vec2 p,vec2 I){
 void main(){
   vec2 p=gl_FragCoord.xy/D-B-room,I=B-R,q=abs(p)-I;
   float d=length(max(q,0.))+min(max(q.x,q.y),0.)-R;
-  gl_FragColor=vec4(0.);
+  // The card inside the line, all at once: old color to new while the race is on.
+  float k=min(share,1.);
+  vec3 inner=mix(mix(o[2],o[1],was),mix(c[2],c[1],beam),k);
+  float t=tint*mix(had,1.,k)*(1.-smoothstep(-1.,0.,d));
+  gl_FragColor=vec4(inner*t,t);
   if(fill<.5&&d<-W-60.)return; // the middle of the card
   float whole=4.*(I.x+I.y)+6.2832*R;
   float s=fill>.5?p.x+B.x:mod(along(p,I)-(2.*I.x-start),whole);
@@ -77,9 +82,10 @@ void main(){
   float soft=1.-smoothstep(front-24.,front+16.,s);
   vec3 glow=mix(mix(o[1],c[1],soft),mix(o[2],c[2],soft),.5);
   glow=mix(glow,racing>.5?vec3(1.):col,racing>.5?.45*head:.35);
-  gl_FragColor=vec4(col*m+glow*g,min(1.,m+g));}`;
+  float a2=min(1.,m+g);
+  gl_FragColor=vec4(col*m+glow*g+gl_FragColor.rgb*(1.-a2),a2+t*(1.-a2));}`;
 
-const NUMBERS = ["D", "T", "R", "W", "beam", "flash", "share", "fill", "beat", "halo", "room", "had", "was", "start"] as const;
+const NUMBERS = ["D", "T", "R", "W", "beam", "flash", "share", "fill", "beat", "halo", "room", "had", "was", "start", "tint"] as const;
 const UNIFORMS = [...NUMBERS, "B", "c", "o"] as const;
 let made: Program<(typeof UNIFORMS)[number]> | null | undefined;
 
@@ -134,6 +140,7 @@ export function drawFire(g: CanvasRenderingContext2D, room: number, radius: numb
     had: line?.old ? 1 : 0,
     was: line?.old?.beam ?? 0,
     start: line?.start ?? 0,
+    tint: line?.tint ?? 0,
   };
   for (const name of NUMBERS) gl.uniform1f(at[name], values[name]);
   gl.uniform2f(at.B, clientWidth / 2 - room, clientHeight / 2 - room);

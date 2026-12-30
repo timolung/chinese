@@ -4,7 +4,7 @@
 import { useCharBreakdown } from "../breakdown-drilldown/useCharBreakdown.ts";
 import { shortMeaning } from "../games/meaning.ts";
 import type { Earned } from "../games/earned.ts";
-import { PrizeLabel, shineOf, shineOfRight, Sparks } from "../games/Shine.tsx";
+import { PrizeLabel, rightAnswer, shineOf, shineOfRight, Sparks } from "../games/Shine.tsx";
 import { Streak } from "../games/streak/Streak.tsx";
 import type { Deck, Question } from "./round.ts";
 
@@ -93,7 +93,7 @@ export function QuestionCard({
               (picked === null
                 ? "border-border bg-surface hover:border-accent-border hover:text-accent"
                 : c === answer
-                  ? `border-accent bg-accent-bg text-accent-fg ${missed ? "" : "animate-right"}`
+                  ? `${rightAnswer(row)} ${missed ? "" : "animate-right"}`
                   : c === picked
                     ? "animate-wrong border-[var(--warn)] bg-[var(--warn)]/15 text-[var(--warn)]"
                     : `border-border bg-surface ${missed ? "" : "opacity-40"}`)

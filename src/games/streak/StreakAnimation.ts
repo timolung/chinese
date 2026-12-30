@@ -189,6 +189,7 @@ export class StreakAnimation {
           share: race < 1 ? 0.02 + 0.98 * eased : 1,
           old: from ? { colors: this.colorsOf(from), beam: from > 2 ? 1 : 0 } : null,
           flash: this.flash,
+          tint: 0.04 + 0.12 * beat + 0.12 * swell, // faint: a word is read on it
         });
         g.globalAlpha = 1;
         const light = from === 2 ? eased : beam;

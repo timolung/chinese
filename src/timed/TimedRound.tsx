@@ -10,7 +10,7 @@ import { useEarnedLabel } from "../games/EarnedLabel.tsx";
 import { GameEnd } from "../games/GameEnd.tsx";
 import { LivesLeft } from "../games/LivesLeft.tsx";
 import { gameRecord, isNewHigh, levelOf, recordAnswer, recordSpeed, totalMs } from "../games/scores.ts";
-import { PrizeLabel, shineOf, shineOfRight, Sparks } from "../games/Shine.tsx";
+import { PrizeLabel, rightAnswer, shineOf, shineOfRight, Sparks } from "../games/Shine.tsx";
 import { speakAnswer } from "../games/sound.tsx";
 import { inARow } from "../games/streak/inARow.ts";
 import { Streak } from "../games/streak/Streak.tsx";
@@ -164,7 +164,7 @@ export function TimedRound({
                 (last === null
                   ? "border-border bg-surface active:border-accent-border"
                   : c === right
-                    ? `border-accent bg-accent-bg text-accent-fg ${c === last.picked ? "animate-right" : ""}`
+                    ? `${rightAnswer(row)} ${c === last.picked ? "animate-right" : ""}`
                     : c === last.picked
                       ? "animate-wrong border-[var(--warn)] bg-[var(--warn)]/15 text-[var(--warn)]"
                       : "border-border bg-surface opacity-40")
