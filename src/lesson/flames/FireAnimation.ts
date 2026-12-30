@@ -90,6 +90,9 @@ export class FireAnimation {
     this.reached = 0;
   }
 
+  private get beat() {
+    return lessMotion() ? 0.6 : 0.5 + 0.5 * Math.sin(this.clock * 4.4);
+  }
   private get width() {
     return (this.canvas?.clientWidth ?? 0) - 2 * ROOM.side;
   }
@@ -234,6 +237,7 @@ export class FireAnimation {
     }
     if (burning > 0.05) this.sparkles(g, burning, beam, star);
     if (flame) {
+      if (beam > 0.02) this.line(g, flame, colors); // again, as the bar covers its left side
       const outer = g.createLinearGradient(0, foot[1], 0, foot[1] - tall);
       outer.addColorStop(0, css(colors[2]));
       outer.addColorStop(0.45, css(colors[1]));
@@ -266,16 +270,21 @@ export class FireAnimation {
     const around = new Path2D();
     around.roundRect(ROOM.side, this.bottom - this.height, this.filled, this.height, this.height / 2);
     if (flame) around.addPath(flame);
-    const beat = lessMotion() ? 0.6 : 0.5 + 0.5 * Math.sin(this.clock * 4.4);
+    const { beat } = this;
     g.lineJoin = "round";
     for (let i = 12; i > 0; i--) {
       g.strokeStyle = css(colors[1], this.beam * (0.028 + 0.06 * beat) * (1.5 - i / 12));
       g.lineWidth = 4 + i * (0.9 + 0.9 * beat) * (1 + this.surge * 1.6);
       g.stroke(around);
     }
-    g.strokeStyle = css(mixAll([colors[2]], [colors[3]], beat)[0], Math.min(1, this.beam * 1.2));
-    g.lineWidth = 3.6 + 2.2 * beat;
-    g.stroke(around);
+    this.line(g, around, colors);
+  }
+
+  private line(g: CanvasRenderingContext2D, path: Path2D, colors: Palette["fire"]): void {
+    g.lineJoin = "round";
+    g.strokeStyle = css(mixAll([colors[2]], [colors[3]], this.beat)[0], Math.min(1, this.beam * 1.2));
+    g.lineWidth = 3.6 + 2.2 * this.beat;
+    g.stroke(path);
   }
 
   // Specks of light that drift along inside the bar.
