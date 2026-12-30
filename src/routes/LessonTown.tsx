@@ -4,23 +4,25 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useProgress } from "../data/useProgress.ts";
-import { useVocab } from "../data/useVocab.ts";
+import { useVocab, vocabById } from "../data/useVocab.ts";
 import { atStory, PARTS } from "../lesson/engine.ts";
 import { useLessons } from "../lesson/lessons.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
 import { LESSON_PATH, useStartLesson } from "../lesson/useStartLesson.ts";
+import { TOP } from "../placement/levelTest.ts";
 import { DueFirst } from "../review/DueFirst.tsx";
 import { TOWN_RATIO } from "../town/Town.tsx";
+import { Banner } from "../ui/Banner.tsx";
 import { BottomSheet } from "../ui/BottomSheet.tsx";
 import { LESSONS_PATH, moreFromLessonTown } from "../ui/lessonNavigation.ts";
-import { LessonDetails } from "./LessonDetails.tsx";
-import { lessonRoad, partsDone } from "./lessonRoad.ts";
+import { jumpPath, LessonDetails } from "./LessonDetails.tsx";
+import { lessonRoad, lessonsBefore, partsDone } from "./lessonRoad.ts";
 import { LessonTownView } from "./LessonTownView.tsx";
 
 export function LessonTown() {
   const navigate = useNavigate();
   const vocab = useVocab();
-  const { data: progress } = useProgress();
+  const { data: progress, reloading } = useProgress();
   const lessons = useLessons();
   const { runs, open } = useLessonRuns();
   const start = useStartLesson();
@@ -34,6 +36,9 @@ export function LessonTown() {
   const title = !current ? "Every word has been seen"
     : !run ? "Start lesson"
     : atStory(run) ? "Read the story" : `Continue part ${current.part} of ${PARTS}`;
+  // Above the lowest level there is nothing left to skip to.
+  const canSkip = !!current && road.at(-1)!.words.some((id) => vocabById().get(id)!.hsk_level < TOP);
+  const isNew = useMemo(() => !Object.values(progress).some((r) => r.status !== "new"), [progress]);
   const act = () => {
     if (!current) return;
     if (!run) return start(current.words);
@@ -48,11 +53,20 @@ export function LessonTown() {
           const place = near[0] + i;
           return (
             <div key={l.id} className="absolute inset-x-0" style={{ top: `${(place / road.length) * 100}%` }}>
-              <LessonTownView lesson={l} place={place} now={place === now} onOpen={() => setOpenId(l.id)} onNow={act} />
+              <LessonTownView lesson={l} place={place} now={place === now} next={place === now + 1} onOpen={() => setOpenId(l.id)} onNow={act} />
             </div>
           );
         })}
       </div>
+      {canSkip ? (
+        <div className="space-y-3 px-4 py-8 text-center">
+          <p className="text-sm text-text-muted">Know all of these already?</p>
+          <button type="button" onClick={() => navigate(jumpPath())} data-tap="drop"
+            className="min-h-11 rounded-lg border border-border bg-surface px-5 text-sm text-text">
+            Test my level
+          </button>
+        </div>
+      ) : null}
       <div ref={bar} className="pb-thumb sticky bottom-0 z-10 -mx-4 border-t border-border bg-surface px-4 pt-3 sm:mx-0">
         {away ? (
           <button type="button" onClick={() => show("smooth")}
@@ -61,6 +75,9 @@ export function LessonTown() {
           </button>
         ) : null}
         <DueFirst home={LESSONS_PATH} />
+        {isNew && !reloading ? (
+          <Banner action="Test my level" onClick={() => navigate(jumpPath())}>Know some Chinese?</Banner>
+        ) : null}
         <div className="flex gap-2">
           <button type="button" onClick={act} disabled={!current} data-tap="drop"
             className="min-h-12 min-w-0 flex-1 rounded-lg border border-accent-border bg-accent-bg px-4 py-2 text-left font-display text-lg font-medium text-accent-fg disabled:opacity-60">
@@ -74,7 +91,8 @@ export function LessonTown() {
       </div>
       {openId ? (
         <BottomSheet label="Lesson" onClose={() => setOpenId(null)}>
-          <LessonDetails id={openId} title="font-display text-2xl font-medium" />
+          <LessonDetails id={openId} title="font-display text-2xl font-medium"
+            before={lessonsBefore(road, openId, vocabById()).length} />
         </BottomSheet>
       ) : null}
     </div>

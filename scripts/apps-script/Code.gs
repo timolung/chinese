@@ -26,7 +26,7 @@ const SHEET_PROGRESS = "progress";
 
 const PROP_PASSWORD_HASH = "WRITE_PWD_HASH";
 // Bump when the protocol changes; GET ?action=version shows what's live.
-const VERSION = "public-profile-5";
+const VERSION = "longer-sheet-6";
 
 function doGet(e) {
   const action = (e && e.parameter && e.parameter.action) || "";
@@ -203,6 +203,9 @@ function upsertRows_(name, rows) {
     }
   }
   if (appends.length > 0) {
+    // A new sheet has 1,000 rows. In case Google doesn't add more by itself.
+    const missing = sheet.getLastRow() + appends.length - sheet.getMaxRows();
+    if (missing > 0) sheet.insertRowsAfter(sheet.getMaxRows(), missing);
     sheet
       .getRange(sheet.getLastRow() + 1, 1, appends.length, headers.length)
       .setValues(appends);

@@ -7,6 +7,7 @@ import { useProgress } from "../data/useProgress.ts";
 import { vocabById } from "../data/useVocab.ts";
 import { AwardBadge } from "./AwardBadge.tsx";
 import { partNumber, PARTS } from "./engine.ts";
+import { wasJumped } from "./jump.ts";
 import type { Lesson } from "./lessonRows.ts";
 import { LessonWordPopup } from "./LessonWordPopup.tsx";
 import { useLessons } from "./lessons.ts";
@@ -31,7 +32,8 @@ function day(iso: string): string {
 }
 
 export function LessonList() {
-  const lessons = useLessons();
+  const { data } = useProgress();
+  const lessons = useLessons().filter((l) => !wasJumped(data[l.id])); // could be hundreds
   const [openWord, setOpenWord] = useState<Vocab>();
   if (lessons.length === 0)
     return (

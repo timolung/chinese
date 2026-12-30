@@ -93,12 +93,18 @@ describe("yourWords", () => {
   });
 });
 
-it("prefers the anchor's section, then related sections within its level", () => {
+it("fills up the last lesson of a level with words of the next, whatever their topics", () => {
+  const word = (id: string, hsk_level: number, section?: string) => ({ id, simplified: id, hsk_level, section }) as Vocab;
+  const words = [word("a1", 1, "food"), ...["b1", "b2", "b3", "b4", "b5"].map((id) => word(id, 2, "travel"))];
+  expect(pathLessons(words, {}, none, 1)).toEqual([["a1", "b1", "b2", "b3", "b4"]]);
+});
+
+it("prefers the anchor's section, then related sections, then the rest of its level, then the next", () => {
   const tagged = ["clothing", "family", "home", "clothing", "clothing", "clothing", "clothing", "clothing"]
     .map((section, i) => ({ ...word(String(i), 1, i), section }));
   tagged.push({ ...word("higher", 2, 0), section: "clothing" });
   expect(pathLessons(tagged, {}, none, 3)).toEqual([
-    ["0", "3", "4", "5", "6"], ["1", "2", "7"], ["higher"],
+    ["0", "3", "4", "5", "6"], ["1", "2", "7", "higher"],
   ]);
   expect(pathLessons(tagged, {}, new Set(["3", "4"]), 1)[0]).toEqual(["0", "5", "6", "7", "2"]);
 });
