@@ -77,6 +77,29 @@ for (const type of ["Fill-in", "Word order", "Translate"])
     await expect.poll(() => cloud.find("day:")?.sentences_done).toBe(3);
   });
 
+// A lesson's story to the end, with its questions if it has any. Returns how many it answered.
+async function readStory(page: Page): Promise<number> {
+  let answered = 0;
+  const press = (name: string) => page.getByRole("button", { name, exact: true }).click();
+  await press("Read story");
+  await press("Done");
+  const finish = page.getByRole("button", { name: "Finish lesson" });
+  const questions = page.getByRole("button", { name: "Answer questions" });
+  await expect(finish.or(questions)).toBeVisible();
+  if (await questions.isVisible()) {
+    const id = /stories\/([^/]+)/.exec(page.url())![1];
+    await questions.click();
+    for (const { q, choices } of JSON.parse(readFileSync(`data/story-quiz/${id}.json`, "utf8")) as Quiz) {
+      await expect(page.locator("main h1")).toHaveText(q);
+      await press(choices[0][0]);
+      await press("Next");
+      answered++;
+    }
+  }
+  await finish.click();
+  return answered;
+}
+
 test("a lesson runs from the first card to the recap", async ({ cloud, phone }) => {
   test.setTimeout(120_000);
   cloud.add(...learned([...hsk(1), ...hsk(2)]));
@@ -85,7 +108,7 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
   const main = page.locator("main");
   const card = page.getByText("Tap the card to reveal.");
   const exercise = main.getByRole("heading", { name: /blank|in order|^Translate/ });
-  const onward = page.getByRole("button", { name: /^(Start part \d|Skip|Skip story|Finish lesson)$/ });
+  const onward = page.getByRole("button", { name: /^(Start part \d|Skip|Read story|Finish lesson)$/ });
   const done = page.getByText(/^\d+ exercises\./); // the recap
   const tones = main.getByRole("heading", { name: /^Which tones?\?$/ });
   const round = main.getByRole("heading", { name: /^Tap every/ });
@@ -128,8 +151,10 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
         await next.click();
       } else await answerSentence(page);
     } else {
-      starts.push(await onward.first().innerText());
-      await onward.first().click();
+      const name = await onward.first().innerText();
+      starts.push(name);
+      if (name === "Read story") row += await readStory(page);
+      else await onward.first().click();
     }
   }
   await expect(done).toBeVisible();
@@ -204,7 +229,7 @@ test("a close and a missed translation come back in the same part", async ({ clo
   await isAt(/order/i);
   await answerSentence(page);
   await isAt(/^Translate/);
-  for (const next of ["Start part 4", "Skip", "Skip story"]) {
+  for (const next of ["Start part 4", "Skip", "Read story"]) {
     const button = page.getByRole("button", { name: next, exact: true });
     const card = page.getByText("Tap the card to reveal.");
     for (let i = 0; i < 16; i++) {
@@ -213,7 +238,8 @@ test("a close and a missed translation come back in the same part", async ({ clo
       if (await card.isVisible()) await rateCard(page, "Good");
       else await answerSentence(page);
     }
-    await button.click();
+    if (next === "Read story") await readStory(page);
+    else await button.click();
   }
   await expect(page.getByText(/^\d+ exercises\./)).toBeVisible();
   const row = page.getByRole("listitem").filter({ hasText: v.simplified }).first();

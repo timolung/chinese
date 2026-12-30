@@ -8,6 +8,7 @@ import { WordsPreview } from "../lesson/WordsPreview.tsx";
 import { ModeCard } from "../review/ModeCard.tsx";
 import { BackLink } from "../ui/BackLink.tsx";
 import { LESSONS_PATH } from "../ui/lessonNavigation.ts";
+import { jumpPath } from "./LessonDetails.tsx";
 
 export function Lessons() {
   const navigate = useNavigate();
@@ -49,6 +50,12 @@ export function Lessons() {
           hint="Take or choose a photo and pick your words"
           disabled={false}
           onClick={() => navigate("/review/lessons/photo")}
+        />
+        <ModeCard
+          title="Test my level"
+          hint="About 2 minutes, then jump to your HSK level"
+          disabled={false}
+          onClick={() => navigate(jumpPath())}
         />
         <ModeCard
           title={

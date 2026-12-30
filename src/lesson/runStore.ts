@@ -17,6 +17,7 @@ export type SavedRun = {
   at: number; // ms, last touched
   storyId?: string; // set once the closing story has been opened
   quiz?: { storyId: string; left: number[] }; // questions about it not answered right yet
+  aside?: true; // under way when the learner went elsewhere on the road: waits to be opened
   marked?: true; // it was marked as complete before (markComplete.ts)
 };
 
@@ -29,6 +30,8 @@ type State = {
   // Make a lesson the current one, picking up its run if it has one.
   open: (lessonId: string) => void;
   restart: (lessonId: string) => void;
+  // The ones under way keep their place, but are no longer the one to do now.
+  setAside: () => void;
   save: (lessonId: string, patch: Partial<Omit<SavedRun, "at">>) => void;
   finish: (lessonId: string) => void;
   // Take back a restart: a finished lesson still has its last results.
@@ -94,12 +97,18 @@ export const useLessonRuns = create<State>((set, get) => {
     runs: load(),
     finished: null,
     open(id) {
-      if (!get().runs[id]) writeData(id, fresh(id));
+      const { aside, ...run } = get().runs[id] ?? fresh(id);
+      if (aside || !get().runs[id]) writeData(id, { ...run, at: Date.now() });
       set({ ...setActive(id), finished: null });
     },
     restart(id) {
       writeData(id, fresh(id));
       set({ ...setActive(id), finished: null });
+    },
+    setAside() {
+      const { runs } = get();
+      for (const id of Object.keys(runs))
+        if (inProgress(runs, id) && !runs[id].aside) writeData(id, { ...runs[id], aside: true });
     },
     save(id, patch) {
       const prev = get().runs[id];
@@ -161,6 +170,6 @@ export function inProgress(runs: Record<string, SavedRun>, id: string): boolean 
 
 // The lesson "Continue lesson" resumes: the last one touched.
 export function latestInProgress(runs: Record<string, SavedRun>): string | null {
-  const ids = Object.keys(runs).filter((id) => inProgress(runs, id));
+  const ids = Object.keys(runs).filter((id) => inProgress(runs, id) && !runs[id].aside);
   return ids.sort((a, b) => runs[b].at - runs[a].at)[0] ?? null;
 }

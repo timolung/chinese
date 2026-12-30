@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import type { Progress, ProgressRow, Vocab } from "../data/types.ts";
 import { applyRating, isDue, toggleStarred } from "../review/sm2.ts";
-import { jumpRows, undoRows, wasJumped } from "./jump.ts";
+import { jumpRows, resetRows, wasJumped, wasTouched } from "./jump.ts";
 import { lessonFromRow, lessonIdFor, newLessonRow } from "./lessonRows.ts";
 import { pathLessons } from "./nextFive.ts";
 
@@ -17,7 +17,7 @@ it("the lessons before are done and their words learned, and the path goes on af
   const after = jump();
   for (const l of lessons.slice(0, 2)) {
     expect(lessonFromRow(after[l.id])).toMatchObject({ completed: new Date(NOW).toISOString(), marked: true, results: null });
-    expect(wasJumped(after[l.id])).toBe(true);
+    expect(wasJumped(after, l.id)).toBe(true);
     for (const w of l.words) expect(after[w].status).toBe("learned");
   }
   expect(Date.parse(after[lessons[0].id].due)).toBeLessThan(Date.parse(after[lessons[1].id].due));
@@ -48,28 +48,46 @@ it("leaves learned words and stars alone", () => {
   expect(after[starred]).toMatchObject({ starred: true, status: "learned" });
 });
 
-it("can be taken back, without what was done since", () => {
-  const [again, untouched] = lessons[0].words;
+const reset = (progress: Progress, from: number, to = 2) =>
+  save(progress, resetRows(progress, lessons.slice(from, to).map((l) => l.id), NOW + 5000));
+
+it("skipped lessons can be put back, without what was done since", () => {
+  const [again, good, untouched] = lessons[0].words;
   let after = jump();
-  after = save(after, [applyRating(after[again], again, "again", new Date(NOW))]);
-  const back = save(after, undoRows(after, lessons[1].id));
+  after = save(after, [applyRating(after[again], again, "again", new Date(NOW)), applyRating(after[good], good, "good", new Date(NOW))]);
+  const back = reset(after, 0);
   expect(back[untouched].status).toBe("new");
   expect(back[again].status).toBe("learning");
+  expect(back[good].status).toBe("learned");
   expect(lessonFromRow(back[lessons[0].id])).toMatchObject({ completed: null, marked: false });
-  expect(Object.values(back).some((row) => wasJumped(row))).toBe(false);
-  // The word that was missed isn't new any more, so only the others make up the next lessons.
-  expect(pathLessons(vocab, back, new Set(), 9).flat()).toHaveLength(19);
+  expect(lessons.some((l) => wasJumped(back, l.id))).toBe(false);
+  // The two answered since aren't new any more, so the others make up the next lessons.
+  expect(pathLessons(vocab, back, new Set(), 9).flat()).toHaveLength(18);
 });
 
-it("a jump only takes back itself, not an earlier one", () => {
-  const first = jump({}, 1);
-  const both = save(first, jumpRows(first, lessons.slice(1, 3), new Set(), NOW + 1000));
-  const back = save(both, undoRows(both, lessons[2].id));
-  expect(wasJumped(back[lessons[0].id])).toBe(true);
-  expect(lessonFromRow(back[lessons[1].id]).completed).toBe(null);
+it("puts back only the lessons from there on, and the path goes on with the same one", () => {
+  const back = reset(jump({}, 3), 1, 3);
+  expect(wasJumped(back, lessons[0].id)).toBe(true);
+  for (const w of lessons[0].words) expect(back[w].status).toBe("learned");
+  expect(pathLessons(vocab, back, new Set(), 3)).toEqual(lessons.slice(1, 4).map((l) => l.words));
 });
 
-it("a lesson under way is done too, and its words come up again when that is taken back", () => {
+it("a lesson put back can be jumped over again", () => {
+  const again = jump(reset(jump(), 0));
+  for (const l of lessons.slice(0, 2)) expect(wasJumped(again, l.id)).toBe(true);
+  expect(pathLessons(vocab, again, new Set(), 1)[0]).toEqual(lessons[2].words);
+});
+
+it("a skipped lesson that was only opened still counts as skipped, one that was done doesn't", () => {
+  const [{ id }] = lessons;
+  const after = jump();
+  const opened = save(after, [{ ...after[id], data: '{"run":{"words":[],"turn":0},"at":1,"marked":true}' }]);
+  expect(wasJumped(opened, id)).toBe(true);
+  expect(wasJumped(save(after, [{ ...after[id], data: '{"seen":{}}' }]), id)).toBe(false);
+  expect(reset(opened, 0)[id]).toMatchObject({ last_reviewed: "", data: "" });
+});
+
+it("a lesson under way is done too, and its words come up again when that is put back", () => {
   const [{ id, words }] = lessons;
   const before = save({}, [
     { ...newLessonRow(id, new Date(NOW - 5000)), data: '{"run":{"words":[],"turn":3},"at":1}' },
@@ -78,7 +96,15 @@ it("a lesson under way is done too, and its words come up again when that is tak
   const after = jump(before);
   expect(after[id]).toMatchObject({ due: before[id].due, last_reviewed: new Date(NOW).toISOString() });
   expect(after[words[0]].status).toBe("learned");
-  const back = save(after, undoRows(after, id, new Date(NOW)));
+  const back = save(after, resetRows(after, [id], NOW));
   expect(back[words[0]]).toMatchObject({ status: "learning", review_count: 1 });
   expect(isDue(back[words[0]], new Date(NOW))).toBe(true);
+});
+
+it("a lesson put back leaves the list of lessons, unless one of its words was met since", () => {
+  const after = jump();
+  const met = lessons[1].words[0];
+  const back = reset(save(after, [applyRating(after[met], met, "again", new Date(NOW))]), 0);
+  expect(lessons.slice(0, 2).map((l) => wasTouched(back, lessonFromRow(back[l.id])))).toEqual([false, true]);
+  expect(wasTouched(after, lessonFromRow(after[lessons[0].id]))).toBe(true);
 });

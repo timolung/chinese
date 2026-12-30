@@ -418,7 +418,7 @@ don't use it.
   the lesson finishes without one.
   A story with questions (`story-quiz`, so far 老街故事) asks them once it is read,
   a missed one again after the others. The ones left are saved with the lesson.
-  They can be skipped, and redone from the story (`routes/StoryQuestions.tsx`).
+  Neither the story nor its questions can be skipped, and the questions can be redone from the story (`routes/StoryQuestions.tsx`).
   `nextFive.ts` picks the next unseen words within the current HSK level,
   preferring the first word's section and then its wider theme; the last lesson of a
   level goes on into the next. Untagged
@@ -435,10 +435,13 @@ don't use it.
   "Lesson from a photo" reads simplified Chinese from the camera or photo
   library with a local OCR worker. Learners can edit or paste text and select
   1–14 words. Only the selected vocabulary IDs are saved.
-- **Jumping ahead** (`routes/JumpTest.tsx`): the road shows ten lessons to come. Tapping one offers to do just that lesson, or to
+- **Jumping ahead** (`routes/JumpTest.tsx`): the road shows every lesson to come, and its
+  HSK button goes to any level (`routes/RoadLevels.tsx`). Tapping a lesson to come offers to do just that lesson, or to
   jump there by a test on the words before it (`placement/jumpTest.ts`). "Test my level" finds an HSK level instead
   (`placement/levelTest.ts`). A jump (`lesson/jump.ts`) marks the lessons before as complete and their words as learned, with
-  a wait that never comes due. Each row carries the time of the jump in `data`, so it can be taken back.
+  a wait that never comes due. Each row carries the time of the jump in `data`, so skipped lessons are known: "Reset progress to here"
+  on one puts it and the skipped ones after it back, and leaves what was really done. A lesson under way is then set aside until it is opened again. "Jump to HSK n" shows once the lesson to do now
+  is scrolled out of sight and goes to where that level starts, which has a button for the test.
 - **Sentence practice** (`sentence-practice`): fill-in, word order,
   translate. A miss brings the sentence back at the end, then a different
   one. Words that need it most come up more (`review/need.ts`).

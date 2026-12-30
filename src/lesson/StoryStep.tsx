@@ -28,13 +28,13 @@ export function StoryStep({
   readability,
   openedId,
   onRead,
-  onSkip,
+  onNone,
 }: {
   words: Vocab[];
   readability: Readability;
   openedId?: string; // opened from here before: offered again if readable
   onRead: (storyId: string) => void;
-  onSkip: () => void; // finish the lesson without it
+  onNone: () => void; // none is readable: finish the lesson without one
 }) {
   const [storyWords, setStoryWords] = useState<StoryWords | null>(null);
   // undefined: not looked yet. null: no story is readable enough.
@@ -62,21 +62,11 @@ export function StoryStep({
     setPick(pickStory(words, opened.length > 0 ? opened : pool, storyWords));
   }, [pick, storyWords, status, pctOf, openedId, words]);
 
-  const skip = (
-    <button
-      onClick={onSkip}
-      className="flex-1 rounded-md border border-border bg-surface px-4 py-3 text-sm font-medium text-text transition-colors hover:border-accent-border hover:text-accent"
-    >
-      Skip story
-    </button>
-  );
-
   if (failed || status === "failed")
     return (
       <div className="space-y-3 text-sm text-text-muted">
-        <p>Couldn't load the story.</p>
+        <p>Couldn't load the story. Your lesson is saved, so you can also come back later.</p>
         <div className="flex gap-2">
-          {skip}
           <button
             onClick={() => {
               if (failed) setAttempt((n) => n + 1);
@@ -104,7 +94,7 @@ export function StoryStep({
           </p>
         </div>
         <button
-          onClick={onSkip}
+          onClick={onNone}
           className="w-full rounded-md border border-accent-border bg-accent-bg px-4 py-3 text-sm font-medium text-accent-fg"
         >
           Finish lesson
@@ -156,7 +146,6 @@ export function StoryStep({
         ) : null}
       </div>
       <div className="flex gap-2">
-        {skip}
         <button
           onClick={() => onRead(story.id)}
           className="flex-1 rounded-md border border-accent-border bg-accent-bg px-4 py-3 text-sm font-medium text-accent-fg"
