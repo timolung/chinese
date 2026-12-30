@@ -56,7 +56,7 @@ export function LessonDetails({ id, title, before = 0 }: {
           <button type="button" onClick={go(restart)} className={SIDE}>Start over</button>
         ) : null}
         {jumped && !begun ? (
-          <button type="button" onClick={() => undoJump(id)} className={SIDE}>Take back the jump</button>
+          <button type="button" onClick={() => undoJump(id)} className={SIDE}>Undo the jump</button>
         ) : before ? null : <LessonUndo id={id} completed={completed} className={SIDE} />}
       </div>
     </>
@@ -78,7 +78,7 @@ export function LessonDetails({ id, title, before = 0 }: {
         {completed && !results ? (
           <p className="mt-1 text-sm text-text-muted">
             {jumped
-              ? "You jumped over this lesson. Its words count as learned."
+              ? "You jumped over this lesson, so its words count as learned. Undoing the jump puts back every lesson you skipped with it."
               : marked
               ? "Marked as complete. Its words count as known."
               : "This lesson was finished before misses were saved, so this shows each word's flashcard record instead. Redo it to get counts for the lesson."}

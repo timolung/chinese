@@ -30,17 +30,30 @@ export function begunLessons(lessons: Lesson[], runs: Runs): RoadLesson[] {
     }));
 }
 
-export const TO_COME = 10; // gray towns after the one to do now
-
-// With the lessons to come: the one to do now, if none is under way, and the ones after it.
+// With every lesson to come: the one to do now, if none is under way, and the ones after it.
 // now: where that one is, or -1 when nothing is left to do.
 export function lessonRoad(vocab: Vocab[], progress: Progress, lessons: Lesson[], runs: Runs) {
   const begun = begunLessons(lessons, runs);
   const going = begun.findIndex((l) => l.id === latestInProgress(runs));
   const busy = new Set(begun.filter((l) => l.part).flatMap((l) => wordIdsOf(l.id)).map(wordId));
-  const next = pathLessons(vocab, progress, busy, TO_COME + (going < 0 ? 1 : 0)).map((words) => ({ id: lessonIdFor(words), words }));
+  const next = pathLessons(vocab, progress, busy, Infinity).map((words) => ({ id: lessonIdFor(words), words }));
   const road: RoadLesson[] = [...begun, ...next];
   return { road, now: going >= 0 ? going : next.length ? begun.length : -1 };
+}
+
+export type RoadLevel = { level: number; at: number; left: number };
+
+// The levels with lessons to come: where on the road each begins, and how many it has left.
+export function roadLevels(road: RoadLesson[], byId: Map<string, Vocab>): RoadLevel[] {
+  const levels = new Map<number, RoadLevel>();
+  road.forEach((l, at) => {
+    if (l.part || l.lesson) return;
+    const level = byId.get(l.words[0])!.hsk_level; // lessons go by their first word
+    const found = levels.get(level);
+    if (found) found.left++;
+    else levels.set(level, { level, at, left: 1 });
+  });
+  return [...levels.values()];
 }
 
 const hardest = (words: string[], levels: Map<string, Vocab>) =>

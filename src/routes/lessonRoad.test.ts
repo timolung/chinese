@@ -5,7 +5,7 @@ import { completedRow, lessonFromRow, lessonIdFor, newLessonRow } from "../lesso
 import { toFiveParts } from "../lesson/parts.ts";
 import { learnOrder } from "../review/queries.ts";
 import { applyRating } from "../review/sm2.ts";
-import { lessonRoad as fullRoad, lessonsBefore, lessonsBelow, partsDone, TO_COME } from "./lessonRoad.ts";
+import { lessonRoad as fullRoad, lessonsBefore, lessonsBelow, partsDone, roadLevels } from "./lessonRoad.ts";
 
 const vocab = Array.from({ length: 40 }, (_, i) => ({ id: `w${i}`, simplified: `字${i}`, hsk_level: 1, english: ["x"], pinyin: "zì" }) as unknown as Vocab);
 const ids = learnOrder(vocab).map((v) => v.id);
@@ -76,9 +76,12 @@ const underWay = (words: string[]) => {
   return [[lessonFromRow(row)], { [row.id]: { run: { ...startRun(words), turn: 3 }, at: 1 } }] as const;
 };
 
-it("shows ten lessons after the one to do now", () => {
-  expect(fullRoad(levels, {}, [], {}).road).toHaveLength(1 + TO_COME);
-  expect(fullRoad(levels, {}, ...underWay(["v0", "v1", "v2", "v3", "v4"])).road).toHaveLength(1 + TO_COME);
+it("shows every lesson to come, level by level", () => {
+  const { road } = fullRoad(levels, {}, [], {});
+  expect(road.flatMap((l) => l.words).sort()).toEqual(levels.map((v) => v.id).sort());
+  expect(roadLevels(road, byId)).toEqual([1, 2, 3, 4].map((level, i) => ({ level, at: i * 5, left: 5 })));
+  const begun = fullRoad(levels, {}, ...underWay(["v0", "v1", "v2", "v3", "v4"])).road;
+  expect(roadLevels(begun, byId)[0]).toEqual({ level: 1, at: 1, left: 4 });
 });
 
 it("a jump passes over the lessons to come before it", () => {

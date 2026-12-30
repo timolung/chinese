@@ -16,11 +16,11 @@ import { begunLessons, partsDone, type RoadLesson } from "./lessonRoad.ts";
 const LANTERNS = { great: 1, perfect: 3 };
 const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 
-export function LessonTownView({ lesson: l, place, now = false, next = false, isNew = false, board = true, onOpen, onNow }: {
+export function LessonTownView({ lesson: l, place, now = false, toCome = "", isNew = false, board = true, onOpen, onNow }: {
   lesson: RoadLesson;
   place: number; // on the road, from 0
   now?: boolean; // the one to do now
-  next?: boolean; // the first one after that
+  toCome?: string; // on the board of one to come
   isNew?: boolean; // its last building has just gone up
   board?: boolean;
   onOpen?: () => void; // its words
@@ -36,7 +36,7 @@ export function LessonTownView({ lesson: l, place, now = false, next = false, is
       onBuilding={onOpen && ((i) => (now && i === up && onNow ? onNow() : onOpen()))}>
       {board ? (
         <Board lesson={l} onOpen={onOpen} award={award}
-          status={now || l.part ? `Part ${up + 1} of ${PARTS}` : l.lesson ? `Done · ${day(l.lesson.completed!)}` : next ? "Next lesson" : "Jump here"}
+          status={now || l.part ? `Part ${up + 1} of ${PARTS}` : l.lesson ? `Done · ${day(l.lesson.completed!)}` : toCome}
           look={award ? `sign-metal ${award === "perfect" ? "gold" : "silver"}`
             : now ? "border-[2.5px] border-[var(--mark)] bg-surface"
             : later ? "border border-dashed border-border-hover bg-surface" : "border border-accent-border bg-surface"}
