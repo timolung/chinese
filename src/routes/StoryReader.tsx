@@ -12,6 +12,7 @@ import { StoryQuestionsLink } from "./StoryQuestionsLink.tsx";
 
 import { useCallback, useMemo, useState } from "react";
 import { Navigate, useNavigate, useParams, Link } from "react-router-dom";
+import { useEnrichment } from "../data/useEnrichment.ts";
 import { useProgress } from "../data/useProgress.ts";
 import { useVocab } from "../data/useVocab.ts";
 import type { CaptionToken } from "../video/types.ts";
@@ -57,6 +58,7 @@ export function StoryReader() {
   const { scoreOf } = useStoryCoverage();
   const { ready: cedictReady, lookup: cedictLookup } = useCedict();
   const { story, status } = useStory(id);
+  useEnrichment(); // loads it now: a word card that gets it later grows, and its buttons move
   const [pressedToken, setPressedToken] = useState<CaptionToken | null>(null);
   const english = useStoryEnglish(id);
   const [inEnglish, setInEnglish] = useState<string | null>(null); // paragraph

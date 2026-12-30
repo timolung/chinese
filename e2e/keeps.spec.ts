@@ -13,10 +13,12 @@ test("a word tapped in a story opens its card, and can be starred", async ({ clo
     await late;
     await route.fallback();
   });
+  const breakdowns = page.waitForResponse(/assets\/enrichment/);
   await page.goto("./#/stories/chengyugushi-hsk1-ch01");
   const word = page.getByText("有", { exact: true }).first();
   await word.waitFor();
   await expect(page.getByText("loading dictionary")).toBeHidden({ timeout: 20_000 }); // 11 MB; it regroups the words
+  await (await breakdowns).finished(); // before the first tap, or the card grows and Star moves
   // How readable the story is comes in while the finger is down. That must not
   // move the text, or the tap is lost.
   await word.hover();
