@@ -2,17 +2,19 @@
 // around it. It lives longer than the canvas: every exercise draws its own header,
 // and the fire goes on in the next one where it was.
 
+import { burst } from "../../fire/burst.ts";
 import { flamePath } from "../../fire/flame.ts";
 import { css, mixAll, readPalette, type Palette } from "../../fire/palette.ts";
 import { stageOf } from "../../fire/stages.ts";
 import { lessMotion } from "../../tap/lessMotion.ts";
 import { drawInside, WAVES } from "./shader.ts";
 
-export const ROOM = { side: 16, below: 18 }; // px
+export const ROOM = { side: 16, below: 28 }; // px, below: from the middle of the bar
 
 type Bit = { kind: "spark" | "smoke"; x: number; y: number; vx: number; vy: number; age: number; life: number; size: number; color: number };
 
 const HEIGHTS = [4, 5, 14, 16, 16]; // of the bar, by stage
+const ROUND = 10 / 32; // of the flame's height: from its foot to the middle of its round part
 const CALM = 0.45; // how fast it moves while you think
 const CALM_AFTER = 2; // seconds
 
@@ -48,6 +50,7 @@ export class FireAnimation {
   private flash = 0;
   private surge = 0; // of the outline
   private gulp = 0;
+  private reached = 0; // the stage it just got to, until the spark is there
   private pace = 1;
 
   attach(canvas: HTMLCanvasElement, lesson: string): void {
@@ -80,27 +83,41 @@ export class FireAnimation {
   // The spark from the answer has arrived.
   feed(): void {
     this.gulp = 1;
+    if (!this.canvas) return;
+    const { left, bottom } = this.canvas.getBoundingClientRect();
+    const along = this.width * this.share;
+    burst(this.reached, { x: left + ROOM.side + along, y: bottom - ROOM.below, along, free: 6 });
+    this.reached = 0;
   }
 
+  private get beat() {
+    return lessMotion() ? 0.6 : 0.5 + 0.5 * Math.sin(this.clock * 4.4);
+  }
   private get width() {
     return (this.canvas?.clientWidth ?? 0) - 2 * ROOM.side;
   }
-  private get bottom() {
+  // Bar and flame are both centered on the thin line of the rest of the bar.
+  private get middle() {
     return (this.canvas?.clientHeight ?? 0) - ROOM.below;
+  }
+  private get bottom() {
+    return this.middle + this.height / 2;
   }
 
   private react(before: number): void {
     const { row } = this;
     this.answeredAt = this.clock;
     const tip = ROOM.side + this.filled;
+    this.reached = 0;
     if (row > before && row >= 5) {
       this.gulp = 1;
       if (stageOf(row) > stageOf(before)) {
+        this.reached = stageOf(row);
         this.flash = 1;
         this.surge = 1;
         if (stageOf(before) < 2) this.front = this.filled;
-        // From the beam on nothing leaves the outline.
-        if (stageOf(row) < 3) this.throwSparks(tip, this.bottom - 14);
+        // From the beam on nothing leaves the outline, but for the burst in feed().
+        if (stageOf(row) < 3) this.throwSparks(tip, this.middle - 6);
       }
     } else if (row < before && stageOf(before) > 0) this.smoke(row === 0, stageOf(before) > 1);
   }
@@ -129,7 +146,7 @@ export class FireAnimation {
   // Out: from all that burned. Else a little, off the top of the flame.
   private smoke(out: boolean, wholeBar: boolean): void {
     for (let i = 0; i < (out ? 34 : 6); i++)
-      this.bits.push({ kind: "smoke", x: ROOM.side + (out && wholeBar ? Math.random() * this.filled : this.filled + (Math.random() - 0.5) * 12), y: this.bottom - (out ? 6 : this.flame * 0.85), vx: (Math.random() - 0.5) * 16, vy: -18 - Math.random() * 34, age: 0, life: 0.9 + Math.random() * 0.9, size: 4 + Math.random() * 7, color: 0 });
+      this.bits.push({ kind: "smoke", x: ROOM.side + (out && wholeBar ? Math.random() * this.filled : this.filled + (Math.random() - 0.5) * 12), y: this.middle - (out ? 0 : this.flame * 0.55), vx: (Math.random() - 0.5) * 16, vy: -18 - Math.random() * 34, age: 0, life: 0.9 + Math.random() * 0.9, size: 4 + Math.random() * 7, color: 0 });
   }
 
   private start(): void {
@@ -206,7 +223,7 @@ export class FireAnimation {
     const light = (((t * 0.55 - this.filled / 190) % 1) + 1) % 1;
     const leap = burning * (1 - beam) * 0.2 * Math.exp(-(((wave - 0.18) / 0.13) ** 2)) + beam * 0.16 * Math.exp(-(((light - 0.18) / 0.12) ** 2));
     const tall = this.flame * (1 + leap);
-    const foot = [x + this.filled - 3, y + 3] as const;
+    const foot = [x + this.filled - 3, this.middle + this.flame * ROUND] as const;
     const wild = 0.45 + 0.5 * this.pace;
     const flame = tall > 3 ? flamePath("outer", ...foot, tall, t, wild) : null;
 
@@ -220,6 +237,7 @@ export class FireAnimation {
     }
     if (burning > 0.05) this.sparkles(g, burning, beam, star);
     if (flame) {
+      if (beam > 0.02) this.line(g, flame, colors); // again, as the bar covers its left side
       const outer = g.createLinearGradient(0, foot[1], 0, foot[1] - tall);
       outer.addColorStop(0, css(colors[2]));
       outer.addColorStop(0.45, css(colors[1]));
@@ -252,16 +270,21 @@ export class FireAnimation {
     const around = new Path2D();
     around.roundRect(ROOM.side, this.bottom - this.height, this.filled, this.height, this.height / 2);
     if (flame) around.addPath(flame);
-    const beat = lessMotion() ? 0.6 : 0.5 + 0.5 * Math.sin(this.clock * 4.4);
+    const { beat } = this;
     g.lineJoin = "round";
     for (let i = 12; i > 0; i--) {
       g.strokeStyle = css(colors[1], this.beam * (0.028 + 0.06 * beat) * (1.5 - i / 12));
       g.lineWidth = 4 + i * (0.9 + 0.9 * beat) * (1 + this.surge * 1.6);
       g.stroke(around);
     }
-    g.strokeStyle = css(mixAll([colors[2]], [colors[3]], beat)[0], Math.min(1, this.beam * 1.2));
-    g.lineWidth = 3.6 + 2.2 * beat;
-    g.stroke(around);
+    this.line(g, around, colors);
+  }
+
+  private line(g: CanvasRenderingContext2D, path: Path2D, colors: Palette["fire"]): void {
+    g.lineJoin = "round";
+    g.strokeStyle = css(mixAll([colors[2]], [colors[3]], this.beat)[0], Math.min(1, this.beam * 1.2));
+    g.lineWidth = 3.6 + 2.2 * this.beat;
+    g.stroke(path);
   }
 
   // Specks of light that drift along inside the bar.
