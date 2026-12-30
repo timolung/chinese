@@ -7,8 +7,8 @@ import { flamePath } from "../../fire/flame.ts";
 import { css, mixAll, readPalette, type Palette, type Rgb } from "../../fire/palette.ts";
 import { stageOf } from "../../fire/stages.ts";
 import { lessMotion } from "../../tap/lessMotion.ts";
+import { drawHole, drawShine, type Hole } from "./blackHole.ts";
 import { drawInside, WAVES } from "./shader.ts";
-import { drawStar, drawTail, starPath, type Star } from "./star.ts";
 
 export const ROOM = { side: 16, below: 44 }; // px, below: from the middle of the bar
 
@@ -17,7 +17,7 @@ type Bit = { kind: "spark" | "smoke"; x: number; y: number; vx: number; vy: numb
 const HEIGHTS = [4, 5, 14, 16, 16]; // of the bar, by stage
 const ROUND = 10 / 32; // of the flame's height: from its foot to the middle of its round part
 const FULL = 2 * Math.PI;
-const STAR = 17; // px, from its middle to a point
+const HOLE = 17; // px, the radius of its ring of light
 const SHRINK = 0.13; // seconds that one draws together before the other springs out of it
 const CALM = 0.45; // how fast it moves while you think
 const CALM_AFTER = 2; // seconds
@@ -54,9 +54,9 @@ export class FireAnimation {
   private flash = 0;
   private surge = 0; // of the outline
   private gulp = 0;
-  private isStar = false; // at the end of the bar, instead of the flame
+  private isHole = false; // at the end of the bar, instead of the flame
   private turned = 9; // seconds since that changed
-  private spin = 0; // that the star still has to turn
+  private spin = 0; // that the light still has to go around the black hole
   private reached = 0; // the stage it just got to, until the spark is there
   private pace = 1;
 
@@ -77,7 +77,7 @@ export class FireAnimation {
   // Returns whether it grew.
   set(row: number, share: number): boolean {
     const before = this.row;
-    if (share > this.share) this.spin = FULL; // with the bar
+    if (row > before || share > this.share) this.spin += FULL;
     this.row = row;
     this.share = share;
     if (before < 0 || lessMotion()) {
@@ -106,10 +106,10 @@ export class FireAnimation {
     return (this.canvas?.clientWidth ?? 0) - 2 * ROOM.side;
   }
   private turn(): void {
-    if (this.isStar === (stageOf(this.row) === 4)) return;
-    this.isStar = !this.isStar;
+    if (this.isHole === (stageOf(this.row) === 4)) return;
+    this.isHole = !this.isHole;
     this.turned = 0;
-    this.spin = FULL;
+    this.spin += FULL;
   }
 
   // Bar and flame are both centered on the thin line of the rest of the bar.
@@ -149,7 +149,7 @@ export class FireAnimation {
     this.beam = stage >= 3 ? 1 : 0;
     this.star = stage >= 4 ? 1 : 0;
     this.flash = this.surge = this.gulp = 0;
-    this.isStar = stage >= 4;
+    this.isHole = stage >= 4;
     this.spin = 0;
     this.turned = 9;
   }
@@ -206,7 +206,7 @@ export class FireAnimation {
     this.beam = toward(this.beam, stage >= 3 ? 1 : 0, 4);
     this.star = toward(this.star, stage >= 4 ? 1 : 0, 3);
     this.gulp = toward(this.gulp, 0, 6);
-    this.spin = toward(this.spin, 0, 3);
+    this.spin = toward(this.spin, 0, 2.2);
     this.flash = toward(this.flash, 0, 5);
     this.surge = toward(this.surge, 0, 2.2);
     if (stage >= 2) this.front = Math.max(-20, this.front - dt * this.width * 1.1);
@@ -247,16 +247,14 @@ export class FireAnimation {
     const leaving = this.turned < SHRINK;
     const k = Math.min(1, (this.turned - SHRINK) / 0.5) - 1;
     const scale = leaving ? 1 - 0.75 * (this.turned / SHRINK) ** 2 : 1 + 2.9 * k ** 3 + 1.9 * k ** 2; // springs a little too far
-    const star = this.isStar !== leaving ? this.starNow(scale, colors) : null;
-    const tall = star ? 0 : this.flame * (1 + leap) * scale;
+    const hole = this.isHole !== leaving ? this.holeNow(scale, colors) : null;
+    const tall = hole ? 0 : this.flame * (1 + leap) * scale;
     const foot = [x + this.filled - 3, this.middle + this.flame * scale * ROUND] as const;
     const wild = 0.45 + 0.5 * this.pace;
     const flame = tall > 3 ? flamePath("outer", ...foot, tall, t, wild) : null;
 
-    const end = star ? starPath(star) : flame;
-
-    if (star) drawTail(g, star);
-    if (this.beam > 0.02) this.outline(g, end, colors);
+    if (hole) drawShine(g, hole);
+    if (this.beam > 0.02) this.outline(g, flame, hole, colors);
     const drawn = drawInside(g, x, y, dpr, { time: t % 600, filled: this.filled, height: this.height, burning, front: this.front, beam, flash: this.flash * 0.85, base, colors });
     if (!drawn) {
       g.fillStyle = css(burning > 0.5 ? colors[2] : base);
@@ -265,10 +263,7 @@ export class FireAnimation {
       g.fill();
     }
     if (burning > 0.05) this.sparkles(g, burning, beam, this.star);
-    if (star && end) {
-      this.line(g, end, colors);
-      drawStar(g, star);
-    }
+    if (hole) drawHole(g, hole);
     if (flame) {
       if (beam > 0.02) this.line(g, flame, colors); // again, as the bar covers its left side
       const outer = g.createLinearGradient(0, foot[1], 0, foot[1] - tall);
@@ -299,17 +294,22 @@ export class FireAnimation {
   }
 
   // It goes out with the fire.
-  private starNow(scale: number, colors: Rgb[]): Star {
-    const r = STAR * scale * (1 + 0.16 * this.gulp) * Math.min(1, this.flame / 30);
+  private holeNow(scale: number, colors: Rgb[]): Hole {
+    const r = HOLE * scale * (1 + 0.16 * this.gulp) * Math.min(1, this.flame / 30);
     const light = document.documentElement.dataset.theme === "light";
     return { x: ROOM.side + Math.max(6, this.filled - 3), y: this.middle, r: Math.max(0.1, r), time: this.time, beat: this.beat, spin: this.spin, gulp: this.gulp, tail: Math.min(120, this.filled + 14), colors, light };
   }
 
-  // One line around the bar and what is at its end, that beats.
-  private outline(g: CanvasRenderingContext2D, end: Path2D | null, colors: Palette["fire"]): void {
-    const around = new Path2D();
-    around.roundRect(ROOM.side, this.bottom - this.height, this.filled, this.height, this.height / 2);
-    if (end) around.addPath(end);
+  // One line around the bar and its flame, that beats. The black hole only has the glow.
+  private outline(g: CanvasRenderingContext2D, flame: Path2D | null, hole: Hole | null, colors: Palette["fire"]): void {
+    const lined = new Path2D();
+    lined.roundRect(ROOM.side, this.bottom - this.height, this.filled, this.height, this.height / 2);
+    if (flame) lined.addPath(flame);
+    const around = new Path2D(lined);
+    if (hole) {
+      around.moveTo(hole.x + hole.r * 0.8, hole.y);
+      around.arc(hole.x, hole.y, hole.r * 0.8, 0, FULL);
+    }
     const { beat } = this;
     g.lineJoin = "round";
     for (let i = 12; i > 0; i--) {
@@ -317,7 +317,7 @@ export class FireAnimation {
       g.lineWidth = 4 + i * (0.9 + 0.9 * beat) * (1 + this.surge * 1.6);
       g.stroke(around);
     }
-    this.line(g, around, colors);
+    this.line(g, lined, colors);
   }
 
   private line(g: CanvasRenderingContext2D, path: Path2D, colors: Palette["fire"]): void {
