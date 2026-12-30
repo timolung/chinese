@@ -1,6 +1,5 @@
 // Profile: who this browser is logged in as (log out / switch),
-// progress history (streaks, totals, charts), backend setup notes,
-// sentence/audio attribution (CC-BY-SA requires it).
+// progress history (streaks, totals, charts), sentence/audio attribution (CC-BY-SA requires it).
 
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -16,9 +15,6 @@ import { ProgressStats } from "../profile/ProgressStats.tsx";
 import { ActivityChart } from "../profile/ActivityChart.tsx";
 import { BackendUrl } from "../profile/BackendUrl.tsx";
 import { useProfileTotals } from "./useProfileTotals.ts";
-
-const BACKEND_TEMPLATE_URL =
-  "https://docs.google.com/spreadsheets/d/16nwWRbFlkDiuLfUH8KJnMlvUxc9TZi3HDdZGjOw-3fk/edit?usp=sharing";
 
 const BUTTON =
   "min-h-11 rounded-md border border-border px-4 py-2 text-sm text-text hover:border-accent-border hover:text-accent disabled:opacity-40";
@@ -106,33 +102,6 @@ export function Profile() {
       <section className="space-y-3 rounded-lg border border-border bg-surface p-4">
         <h2 className="text-sm font-medium text-text-muted">Growth over time</h2>
         <KnownGrowthSparkline progress={progress} />
-      </section>
-
-
-      <section className="space-y-2 rounded-lg border border-border bg-surface p-4">
-        <h2 className="text-sm font-medium text-text">Set up your own backend</h2>
-        <p className="text-xs text-text-muted">
-          Copy the template Sheet, deploy it as a Web App from the Apps Script
-          editor (Extensions → Apps Script → Deploy → New deployment →
-          Execute as "Me", access "Anyone"), set the{" "}
-          <code className="rounded-sm bg-surface-raised px-1 py-0.5 text-[11px] text-text">
-            WRITE_PWD_HASH
-          </code>{" "}
-          script property, then switch profile to{" "}
-          <em>Custom URL</em> using the
-          <code className="mx-1 rounded-sm bg-surface-raised px-1 py-0.5 text-[11px] text-text">
-            /exec
-          </code>
-          URL.
-        </p>
-        <a
-          href={BACKEND_TEMPLATE_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-block text-xs text-accent underline"
-        >
-          Open template Sheet →
-        </a>
       </section>
 
       <p className="text-xs text-text-dim">

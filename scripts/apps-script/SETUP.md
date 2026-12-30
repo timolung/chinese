@@ -2,9 +2,14 @@
 
 One-time setup. After this, writes from the site land in your sheet.
 
+Your progress is saved in your own sheet and on your devices. The app collects
+nothing unless you choose to join the leaderboard. That keeps your name, your
+totals and your backend's URL, only to run the leaderboard, where anyone can
+see your name and totals.
+
 ## 1. Create the spreadsheet
 
-1. Go to [Google Sheets Backend Template]([https://sheets.new](https://docs.google.com/spreadsheets/d/16nwWRbFlkDiuLfUH8KJnMlvUxc9TZi3HDdZGjOw-3fk/edit?usp=sharing)) and duplicate to your own Google Drive.
+1. Go to [Google Sheets Backend Template](https://docs.google.com/spreadsheets/d/16nwWRbFlkDiuLfUH8KJnMlvUxc9TZi3HDdZGjOw-3fk/edit?usp=sharing) and duplicate to your own Google Drive.
 
 ## 2. Ensure headers match the following
 

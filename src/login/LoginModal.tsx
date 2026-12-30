@@ -12,6 +12,7 @@ import { dropLeaveGuard } from "../ui/leaveGuard.ts";
 import { leaveAccount } from "./leaveAccount.ts";
 import { PROFILES, profileLabel } from "./profiles.ts";
 import { EyeIcon } from "./EyeIcon.tsx";
+import { OwnBackend } from "./OwnBackend.tsx";
 
 function isValidUrl(input: string): boolean {
   try {
@@ -237,6 +238,8 @@ export function LoginModal({ previous, onClose }: Props) {
                 : "Log in"}
           </button>
         </div>
+
+        {profile === "custom" ? <OwnBackend /> : null}
       </form>
     </div>,
     document.body,
