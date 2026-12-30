@@ -5,7 +5,8 @@
      sage  --accent     right, learned, the main action, where you are
      clay  --highlight  still to learn, the lesson to do now in the town, starred, almost
                         right, not saved yet, and what you earned (streak, high score,
-                        lives). Never a main button, link or tab
+                        lives). Never a main button, link or tab, but for the start of the
+                        lesson to do now in the town (--stop)
      rose  --warn       wrong or failed
      blue  --info       easy
      gold, silver       a question in a game that wins a life, or time, and the sign of a
@@ -22,6 +23,10 @@
   --highlight-border: #63422b;
   --mark: var(--highlight);
   --mark-soft: #eec4a9;
+  --stop: #b05a20; /* in both looks, with white text on it */
+  --on-stop: #ffffff;
+  --now: #4b674a; /* the way back to that lesson, also in both looks */
+  --on-now: #ffffff;
   --mark-sage: var(--accent);
   --accent-soft: var(--sage-200);
   /* From the top of a character to its foot, the glint that passes over it,

@@ -10,8 +10,8 @@ const [word] = vocab;
 const PAGES: [path: string, shows: string][] = [
   ["/review", "Due today"],
   ["/review/sentences", "Sentence practice"],
-  ["/review/lessons", "Start lesson"],
-  ["/review/lessons/more", "New lesson"],
+  ["/review/lessons", "Part 1 of 5"],
+  ["/review/lessons/more", "Past lessons"],
   ["/review/games", "Look-alikes"],
   ["/library", `${vocab.length.toLocaleString("en")} shown`],
   ["/library/grammar", "Pick a pattern"],
@@ -45,38 +45,26 @@ test("the bare app URL opens Lessons at Now", async ({ phone }) => {
   await expect(page.getByText("Part 1 of 5")).toBeInViewport();
 });
 
-for (const desktop of [false, true])
-  test(`Lessons link and dropdown in the ${desktop ? "desktop" : "mobile"} header`, async ({ phone }) => {
-    const page = await phone("/review");
-    if (desktop) await page.setViewportSize({ width: 900, height: 800 });
-    const header = page.locator("header");
-    const lessons = header.getByRole("link", { name: "Lessons", exact: true });
-    const submenu = header.getByRole("button", { name: "Open Lessons submenu" });
-    if (!desktop) await header.getByRole("button", { name: "Open menu" }).click();
-    await lessons.click();
-    await expect(page).toHaveURL(/#\/review\/lessons$/);
-    if (!desktop) await header.getByRole("button", { name: "Open menu" }).click();
-    await submenu.click();
-    await expect(header.getByRole("menuitem")).toHaveText(["Words", "Sentences", "Dictionary"]);
-    await header.getByRole("menuitem", { name: "Words" }).click();
-    await expect(page).toHaveURL(/#\/review$/);
-    await expect(page.getByText("Back to Lessons")).toHaveCount(0);
-  });
+test("the menu opens every page", async ({ phone }) => {
+  const page = await phone("");
+  const menu = page.getByRole("navigation", { name: "Menu" });
+  for (const [name, path] of [["Flashcards", "/review"], ["Sentences", "/review/sentences"], ["Dictionary", "/library"], ["Games", "/review/games"],
+    ["Stories", "/stories"], ["Reels", "/reels"], ["Profile", "/profile"], ["Home", "/review/lessons"]]) {
+    await page.getByRole("button", { name: "Open menu" }).click();
+    await menu.getByRole("link", { name, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`#${path}$`));
+    await expect(menu).toHaveCount(0);
+  }
+});
 
-test("More lessons returns to the town from a direct link or Words", async ({ phone }) => {
-  const page = await phone("/review/lessons/more");
+test("Stories and Reels are tabs of each other", async ({ phone }) => {
+  const page = await phone("/stories");
   const main = page.locator("main");
-  const back = main.getByRole("link", { name: "Back to Lessons" });
-  await expect(main.getByRole("link", { name: "Lessons", exact: true })).toHaveAttribute("aria-current", "page");
-  await back.click();
-  await expect(page).toHaveURL(/#\/review\/lessons$/);
-  await main.getByRole("link", { name: "Words", exact: true }).click();
-  await expect(page).toHaveURL(/#\/review$/);
-  await expect(main.getByText("Back to Lessons")).toHaveCount(0);
-  await main.getByRole("link", { name: "More lessons", exact: true }).click();
-  await expect(page).toHaveURL(/#\/review\/lessons\/more$/);
-  await back.click();
-  await expect(page).toHaveURL(/#\/review\/lessons$/);
+  await main.getByRole("link", { name: "Reels", exact: true }).click();
+  await expect(page).toHaveURL(/#\/reels$/);
+  await expect(page.getByText(reel.title_zh, { exact: true })).toBeInViewport();
+  await main.getByRole("link", { name: "Stories", exact: true }).click();
+  await expect(page).toHaveURL(/#\/stories$/);
 });
 
 test("logs in, and says so when the password is wrong", async ({ phone, cloud }) => {
@@ -112,18 +100,16 @@ test("Reels keeps the video feed and redirects its old links", async ({ phone })
   }
 });
 
-test("the avatar opens the switcher on Profile and the streak tiles open Lessons", async ({ phone }) => {
-  const page = await phone("/library");
-  const header = page.locator("header");
+test("Profile switches accounts and its streak tiles open Lessons", async ({ phone }) => {
+  const page = await phone("/profile");
   const main = page.locator("main");
   const popup = page.getByRole("dialog", { name: "Switch profile" });
-  await header.getByRole("button", { name: "Switch profile" }).click();
-  await expect(page).toHaveURL(/#\/profile$/);
+  await main.getByRole("button", { name: "Switch profile" }).click();
   await expect(popup.getByRole("button", { name: "Continue as Demo" })).toBeVisible();
   await expect(popup.getByRole("button", { name: "Go to profile" })).toHaveCount(0);
   await popup.getByRole("button", { name: "Close profile popup" }).click();
   await expect(popup).toHaveCount(0);
-  await header.getByRole("button", { name: "Switch profile" }).click();
+  await main.getByRole("button", { name: "Switch profile" }).click();
   await popup.getByRole("button", { name: "Shay" }).click();
   await expect(popup.getByPlaceholder("Password")).toBeVisible();
   await popup.getByRole("button", { name: "Demo", exact: true }).click();

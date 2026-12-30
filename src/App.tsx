@@ -42,6 +42,7 @@ import { StreakBanner } from "./profile/StreakBanner.tsx";
 import { SpeechToast } from "./speech/SpeechToast.tsx";
 import { LeaveDialog } from "./ui/LeaveDialog.tsx";
 import { LearnLayout } from "./ui/LearnLayout.tsx";
+import { MediaLayout } from "./ui/MediaLayout.tsx";
 import { ScrollToTop } from "./ui/ScrollToTop.tsx";
 import { LESSONS_PATH } from "./ui/lessonNavigation.ts";
 import { PageFade } from "./tap/PageFade.tsx";
@@ -71,13 +72,17 @@ const router = createHashRouter(
         <Route element={<LearnLayout />}>
           <Route path="/review" element={<Review />} />
           <Route path="/review/sentences" element={<SentencePractice />} />
-          <Route path="/review/lessons" element={<LessonTown />} />
-          <Route path="/review/lessons/more" element={<Lessons />} />
-          <Route path="/review/games" element={<Games />} />
           <Route path="/library" element={<Library />} />
           <Route path="/library/grammar" element={<GrammarLibrary />} />
         </Route>
+        <Route element={<MediaLayout />}>
+          <Route path="/stories" element={<Stories />} />
+          <Route path="/reels" element={<Feed />} />
+        </Route>
         <Route element={<PageFade />}>
+          <Route path="/review/lessons" element={<LessonTown />} />
+          <Route path="/review/lessons/more" element={<Lessons />} />
+          <Route path="/review/games" element={<Games />} />
           <Route path="/review/session" element={<ReviewSession />} />
           <Route
             path="/review/sentences/session"
@@ -98,8 +103,6 @@ const router = createHashRouter(
           <Route path="/video" element={<Navigate to="/reels" replace />} />
           <Route path="/video/:id" element={<VideoPlayer />} />
           <Route path="/feed" element={<Navigate to="/reels" replace />} />
-          <Route path="/reels" element={<Feed />} />
-          <Route path="/stories" element={<Stories />} />
           <Route path="/stories/:id" element={<StoryReader />} />
           <Route path="/stories/:id/summary" element={<StorySummary />} />
           <Route path="/stories/:id/questions" element={<StoryQuestions />} />

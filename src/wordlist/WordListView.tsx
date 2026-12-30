@@ -53,7 +53,7 @@ export function WordListView({ bucket, items, progress }: Props) {
     <div className="mx-auto max-w-3xl space-y-4 px-4 py-6">
       <header className="flex items-baseline justify-between gap-3">
         <Link to={from ? "/profile" : "/review"} className="text-sm text-text-muted">
-          ← {from ? "Profile" : "Learn"}
+          ← {from ? "Profile" : "Flashcards"}
         </Link>
         <span className="text-xs text-text-dim tabular-nums">
           {items.length.toLocaleString()} total

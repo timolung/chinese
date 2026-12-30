@@ -8,6 +8,7 @@ import { Peek, Swimmer } from "./HiddenPandas.tsx";
 import { A, build, L, widthOf } from "./kit.ts";
 import { land } from "./land.ts";
 import { alongRoad, HEIGHT, LAYOUTS, WIDTH } from "./layouts.ts";
+import { Disc, pandaAt, sideFor, Speech, StartButton, type Stop } from "./NowStop.tsx";
 import type { Look } from "./route.ts";
 
 export const TOWN_RATIO = HEIGHT / WIDTH;
@@ -44,7 +45,7 @@ const bunting = [0, HALF].map((from) =>
   }).join(""),
 ).join("");
 
-export function Town({ look, signs, up, now = false, later = false, isNew = false, lanternsEach = 0, onBuilding, children }: {
+export function Town({ look, signs, up, now = false, later = false, isNew = false, lanternsEach = 0, onBuilding, stop, children }: {
   look: Look;
   signs: string[];
   up: number; // how many buildings stand
@@ -53,12 +54,14 @@ export function Town({ look, signs, up, now = false, later = false, isNew = fals
   isNew?: boolean; // the last one has just gone up
   lanternsEach?: number; // on each side of a building
   onBuilding?: (i: number) => void;
+  stop?: Stop; // makes the part to do now a button that stands out
   children?: ReactNode; // the board
 }) {
   const { kind, layout, flip, buildings, peek } = look;
   const finished = up === buildings.length;
   const ground = useMemo(() => land(kind, layout, flip), [kind, layout, flip]);
   const spots = LAYOUTS[layout].buildings.map(([x, y]) => ({ x: flip ? WIDTH - x : x, y }));
+  const side = now && !finished ? sideFor(spots[up].x, roadSide(look, up), !!stop?.says) : 1; // of the panda
   const top = children ? 0 : NO_BOARD;
   const at = (x: number, y: number) => ({ left: `${(x / WIDTH) * 100}%`, top: `${((y - top) / (HEIGHT - top)) * 100}%` });
   return (
@@ -81,6 +84,7 @@ export function Town({ look, signs, up, now = false, later = false, isNew = fals
           return (
             <g key={i} onClick={onBuilding && (() => onBuilding(i))} className={onBuilding && "cursor-pointer"}>
               {i === peek && i < up ? <Peek building={building} x={x} y={y} /> : null}
+              {plan && stop ? <Disc building={building} x={x} y={y} /> : null}
               <g className={plan ? "town-plan" : isNew && i === up - 1 ? "town-up" : undefined}
                 style={{ transformOrigin: `${x}px ${y}px` }}
                 dangerouslySetInnerHTML={{
@@ -96,6 +100,12 @@ export function Town({ look, signs, up, now = false, later = false, isNew = fals
       {signs.map((name, i) => {
         const { x, y } = spots[i];
         const plan = now && i === up;
+        if (plan && stop)
+          return (
+            <span key={name} style={at(x, y + 7)} className="absolute z-1 -translate-x-1/2">
+              <StartButton {...stop} />
+            </span>
+          );
         return (
           <span key={name} style={at(x, y + 7)}
             className={`pointer-events-none absolute -translate-x-1/2 rounded-md bg-surface px-2 text-xs leading-5 ${
@@ -115,9 +125,10 @@ export function Town({ look, signs, up, now = false, later = false, isNew = fals
         </span>
       )) : null}
       {now && up < buildings.length ? (
-        <span className="pointer-events-none absolute w-[10.5%] -translate-x-1/2 -translate-y-full"
-          style={at(spots[up].x + 66 * roadSide(look, up), spots[up].y + 6)}>
+        <span className="pointer-events-none absolute z-1 w-[10.5%] -translate-x-1/2 -translate-y-full"
+          style={at(spots[up].x + (stop ? pandaAt(buildings[up]) : 66) * side, spots[up].y + 6)}>
           <Panda pose={isNew ? MOVES.yes(200) : MOVES.rest()} />
+          {stop?.says ? <Speech side={side}>{stop.says}</Speech> : null}
         </span>
       ) : null}
     </section>

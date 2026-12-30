@@ -103,8 +103,8 @@ async function readStory(page: Page): Promise<number> {
 test("a lesson runs from the first card to the recap", async ({ cloud, phone }) => {
   test.setTimeout(120_000);
   cloud.add(...learned([...hsk(1), ...hsk(2)]));
-  const page = await phone("/review/lessons/more");
-  await page.getByText("New lesson").first().click();
+  const page = await phone("/review/lessons");
+  await page.getByRole("button", { name: "Start lesson" }).click();
   const main = page.locator("main");
   const card = page.getByText("Tap the card to reveal.");
   const exercise = main.getByRole("heading", { name: /blank|in order|^Translate/ });
@@ -298,20 +298,20 @@ const path = themedLessons(learnOrder(vocab).filter((v) => v.hsk_level > 1), 2).
 
 test("a lesson left early keeps its words out of the next one", async ({ cloud, phone }) => {
   cloud.add(...learned(hsk(1)));
-  const page = await phone("/review/lessons/more");
-  await tile(page, "New lesson").click();
+  const page = await phone("/review/lessons");
+  await page.getByRole("button", { name: "Start lesson" }).click();
   await rateCard(page, "Good");
   await rateCard(page, "Again");
   await expect(page.getByText("Tap the card to reveal.")).toBeVisible();
-  await page.goto("./#/review/lessons/more");
-  await expect(tile(page, "New lesson")).toContainText(simplified(path.slice(5, 10)));
+  await page.goto("./#/review/lessons");
+  await expect(page.getByRole("button", { name: /Next lesson/ })).toContainText(simplified(path.slice(5, 10)));
   await page.goto("./#/review");
   await page.getByText("Learn 5 new").click();
   await expect.poll(() => cloud.row(`lesson:${path.slice(5, 10).map((v) => v.id)}`)?.id).toBeTruthy();
 });
 
 test("photo words are chosen once and saved in text order", async ({ cloud, phone }) => {
-  const page = await phone("/review/lessons/more");
+  const page = await phone("/review");
   await expect(tile(page, "Your words")).toHaveCount(0);
   await tile(page, "Lesson from a photo").click();
   await page.getByPlaceholder("Paste Chinese text").fill("衣服，苹果，衣服");
@@ -325,7 +325,7 @@ test("photo words are chosen once and saved in text order", async ({ cloud, phon
 });
 
 test("camera and library photos supply editable lesson words", async ({ cloud, phone }) => {
-  const page = await phone("/review/lessons/more");
+  const page = await phone("/review");
   let ocrRequests = 0;
   page.on("request", (request) => {
     if (new URL(request.url()).pathname.startsWith("/chinese/ocr/")) ocrRequests++;

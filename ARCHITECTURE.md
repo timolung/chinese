@@ -323,8 +323,11 @@ work to a feature folder.
 
 "Dictionary" is still called library in the code and URLs. "Not in HSK" shows the
 other 110,000 or so words of CC-CEDICT instead; they have no progress and no page.
-Lessons opens the road of towns, one per lesson, at the lesson to do now. Its menu links to Words, Sentences and
-Dictionary. More on the road opens More lessons and keeps the town in history.
+Lessons opens the road of towns, one per lesson, at the lesson to do now. That lesson is itself the
+button that starts it (`town/NowStop.tsx`), and the panda beside it says when flashcards are due.
+The menu (`ui/MainMenu.tsx`) shows every page at once, in the groups of `ui/pages.ts`: Home, Review (Flashcards, Sentences,
+Dictionary), Games, Media (Stories, Reels), Profile. Review and Media have their pages as tabs too. Past lessons
+(`/review/lessons/more`) opens from Profile, a lesson from a photo or with known words from Flashcards.
 The old `/feed` and Saved gallery URLs redirect to `/reels`.
 
 ```mermaid
@@ -435,8 +438,7 @@ don't use it.
   "Lesson from a photo" reads simplified Chinese from the camera or photo
   library with a local OCR worker. Learners can edit or paste text and select
   1–14 words. Only the selected vocabulary IDs are saved.
-- **Jumping ahead** (`routes/JumpTest.tsx`): the road shows every lesson to come, and its
-  HSK button goes to any level (`routes/RoadLevels.tsx`). Tapping a lesson to come offers to do just that lesson, or to
+- **Jumping ahead** (`routes/JumpTest.tsx`): the road shows every lesson to come. Tapping a lesson to come offers to do just that lesson, or to
   jump there by a test on the words before it (`placement/jumpTest.ts`). "Test my level" finds an HSK level instead
   (`placement/levelTest.ts`). A jump (`lesson/jump.ts`) marks the lessons before as complete and their words as learned, with
   a wait that never comes due. Each row carries the time of the jump in `data`, so skipped lessons are known: "Reset progress to here"
@@ -560,8 +562,8 @@ don't use it.
   | `pick` | tabs, switches in Settings | a tick, for a switch up when it turns on and down when off (from `aria-checked`) |
 
   Keep it that way: the more often something is tapped, the less it should do.
-  The Learn pages share a frame (`ui/LearnLayout.tsx`) that holds their tabs, so
-  the highlight can slide. Other pages fade in (`PageFade.tsx`, opacity only, as a
+  The Review pages share a frame (`ui/LearnLayout.tsx`) that holds their tabs, and Stories
+  and Reels another (`ui/MediaLayout.tsx`), so the highlight can slide. Other pages fade in (`PageFade.tsx`, opacity only, as a
   transform would move the bars fixed to the bottom). Popups get `.dim` and
   `.rise` (`index.css`) and close at once. `Rings.tsx` is for rare moments: a new
   high score, a perfect or great lesson. With Reduce Motion on, only colors, fades
@@ -684,8 +686,8 @@ Key client-side pieces (in `src/data/`):
 
 Profile (`src/profile/` + `routes/Profile.tsx`): streak and total
 tiles, Perfect and Great lesson counts, game records, 30-day activity chart, the stories growth chart, a once-a-day
-`StreakBanner` (mounted in `App.tsx`), and the header `ProfileAvatar`,
-which opens the login popup. The page itself is in the menu.
+`StreakBanner` (mounted in `App.tsx`), and Switch profile,
+which opens the login popup. The page is in the menu.
 Tapping or dragging across either chart picks a day and shows its
 amounts: `src/ui/DayChart.tsx`, which the story summary's growth chart
 uses too.

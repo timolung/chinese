@@ -10,13 +10,14 @@ import { useLessonRuns } from "../lesson/runStore.ts";
 import { lessonTheme } from "../lesson/themes.ts";
 import { AwardPanda } from "../panda/AwardPanda.tsx";
 import { lookOf } from "../town/route.ts";
+import type { Stop } from "../town/NowStop.tsx";
 import { Town } from "../town/Town.tsx";
 import { begunLessons, partsDone, type RoadLesson } from "./lessonRoad.ts";
 
 const LANTERNS = { great: 1, perfect: 3 };
 const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 
-export function LessonTownView({ lesson: l, place, now = false, toCome = "", starts, isNew = false, board = true, onOpen, onNow, onTest }: {
+export function LessonTownView({ lesson: l, place, now = false, toCome = "", starts, isNew = false, board = true, onOpen, stop, onTest }: {
   lesson: RoadLesson;
   place: number; // on the road, from 0
   now?: boolean; // the one to do now
@@ -25,7 +26,7 @@ export function LessonTownView({ lesson: l, place, now = false, toCome = "", sta
   isNew?: boolean; // its last building has just gone up
   board?: boolean;
   onOpen?: () => void; // its words
-  onNow?: () => void; // its next part
+  stop?: Omit<Stop, "hint">; // starts its next part
   onTest?: () => void; // the test to jump to that level
 }) {
   const look = useMemo(() => lookOf(l.id, place), [l.id, place]);
@@ -35,7 +36,8 @@ export function LessonTownView({ lesson: l, place, now = false, toCome = "", sta
   const award = l.part ? null : l.lesson?.results?.award;
   return (
     <Town look={look} signs={PART_NAMES} up={up} now={now} later={later} isNew={isNew} lanternsEach={award ? LANTERNS[award] : 0}
-      onBuilding={onOpen && ((i) => (now && i === up && onNow ? onNow() : onOpen()))}>
+      onBuilding={onOpen && ((i) => (now && i === up && stop ? stop.onStart() : onOpen()))}
+      stop={stop && up < PARTS ? { ...stop, hint: `${PART_NAMES[up]}, ${up + 1} of ${PARTS}` } : undefined}>
       {board ? (
         <Board lesson={l} onOpen={onOpen} award={award}
           status={now || l.part ? `Part ${up + 1} of ${PARTS}` : l.lesson ? `Done · ${day(l.lesson.completed!)}` : starts ? `${starts} starts here` : toCome}

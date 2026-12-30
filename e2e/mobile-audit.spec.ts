@@ -56,7 +56,7 @@ for (const width of [320, 393]) {
       await expect(page.getByRole("button", { name: /^Again/ })).toBeInViewport({ ratio: 0.95 });
       await checkWidth();
       await page.goto("./#/profile");
-      await page.locator("header").getByRole("button", { name: "Switch profile" }).click();
+      await page.locator("main").getByRole("button", { name: "Switch profile" }).click();
       const profile = page.getByRole("dialog", { name: "Switch profile" });
       await expect(profile.getByRole("button", { name: "Go to profile" })).toHaveCount(0);
       await profile.getByRole("button", { name: "Close profile popup" }).click();
@@ -64,26 +64,12 @@ for (const width of [320, 393]) {
       await checkWidth();
 
       await page.goto("./#/review/lessons");
-      await expect(page.getByRole("button", { name: "More", exact: true })).toBeVisible();
+      await expect(page.getByRole("button", { name: "Start lesson" })).toBeInViewport({ ratio: 0.95 });
       await checkWidth();
-      const words = page.getByRole("link", { name: "Words", exact: true });
-      await words.click();
-      await expect(page).toHaveURL(/#\/review$/);
-      await expect(words).toHaveAttribute("aria-current", "page");
-      await expect.poll(async () => {
-        const highlight = await words.locator("..").locator(":scope > span[aria-hidden] > span").boundingBox();
-        const tab = await words.boundingBox();
-        return (highlight?.width ?? 0) - (tab?.width ?? 0);
-      }).toBeGreaterThanOrEqual(10);
+      await page.getByRole("button", { name: "Open menu" }).click();
+      await expect(page.getByRole("navigation", { name: "Menu" }).getByRole("button", { name: "Settings" })).toBeInViewport({ ratio: 0.95 });
       await checkWidth();
-      await page.goBack();
-      await expect(page).toHaveURL(/#\/review\/lessons$/);
-      await page.getByRole("button", { name: "More", exact: true }).click();
-      await expect(page).toHaveURL(/#\/review\/lessons\/more$/);
-      await page.getByRole("button", { name: "Back to Lessons" }).click();
-      await expect(page).toHaveURL(/#\/review\/lessons$/);
-      await page.goForward();
-      await expect(page).toHaveURL(/#\/review\/lessons\/more$/);
+      await page.goto("./#/review");
       await page.getByRole("button", { name: /photo/i }).click();
       const camera = (await page.getByRole("button", { name: "Take photo" }).boundingBox())!;
       const library = (await page.getByRole("button", { name: "Choose photo" }).boundingBox())!;

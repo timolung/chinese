@@ -2,7 +2,7 @@
 // Sections show per-section counts and sort by actionable first (unseen+due).
 
 import { useMemo } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useVocab } from "../data/useVocab.ts";
 import { useProgress } from "../data/useProgress.ts";
 import {
@@ -22,10 +22,9 @@ import { SessionSizePicker } from "../review/SessionSizePicker.tsx";
 import sectionsJson from "../../data/sections.json";
 import { ModeCard } from "../review/ModeCard.tsx";
 import { createLesson } from "../lesson/lessons.ts";
-import { LessonTile } from "../lesson/LessonTile.tsx";
+import { OtherLessons } from "./OtherLessons.tsx";
 import { useNextFive } from "../lesson/useNextFive.ts";
 import { NEW_BATCH } from "../review/sizeSetting.ts";
-import { LESSONS_PATH } from "../ui/lessonNavigation.ts";
 
 type SectionsDoc = { sections: string[] };
 
@@ -142,17 +141,9 @@ export function Review() {
   return (
     <div className="space-y-6">
       <div>
-        <div className="flex flex-wrap items-center justify-between gap-x-2">
-          <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
-            Learn
-          </h1>
-          <Link
-            to={`${LESSONS_PATH}/more`}
-            className="inline-flex min-h-11 items-center rounded-sm px-2 text-sm text-text-muted transition-colors hover:text-accent"
-          >
-            More lessons
-          </Link>
-        </div>
+        <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
+          Flashcards
+        </h1>
         <p className="mt-2 text-sm text-text-muted">
           Pick a queue. Scheduling is SM-2.
         </p>
@@ -180,9 +171,7 @@ export function Review() {
           disabled={nextFive.length === 0}
           onClick={() => go({ kind: "new", limit: NEW_BATCH })}
         />
-        <div className="grid sm:col-start-2">
-          <LessonTile />
-        </div>
+        <OtherLessons />
       </section>
 
       <section className="space-y-3">

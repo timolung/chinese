@@ -20,7 +20,7 @@ export function PhotoLesson() {
   const full = chosen.length === PHOTO_LIMIT;
   return (
     <div className="mx-auto max-w-md space-y-4">
-      <BackLink to="/review/lessons/more" label="More lessons" />
+      <BackLink to="/review" label="Flashcards" />
       <h1 className="font-display text-3xl font-medium">Lesson from a photo</h1>
       <PhotoEditor text={text} onChange={(value) => {
         setText(value);
