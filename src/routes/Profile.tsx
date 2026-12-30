@@ -1,5 +1,6 @@
 // Profile: who this browser is logged in as (log out / switch),
-// progress history (streaks, totals, charts), sentence/audio attribution (CC-BY-SA requires it).
+// progress history (streaks, totals, charts), sentence/audio attribution
+// (CC-BY-SA requires it).
 
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
