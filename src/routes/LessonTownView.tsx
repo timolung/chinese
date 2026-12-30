@@ -1,0 +1,86 @@
+// A lesson as its town, wherever one is shown. Connects src/lesson to src/town.
+
+import { useMemo } from "react";
+import { vocabById } from "../data/useVocab.ts";
+import { PARTS } from "../lesson/engine.ts";
+import { wordIdsOf } from "../lesson/lessonRows.ts";
+import { useLessons } from "../lesson/lessons.ts";
+import { PART_NAMES } from "../lesson/parts.ts";
+import { useLessonRuns } from "../lesson/runStore.ts";
+import { lessonTheme } from "../lesson/themes.ts";
+import { AwardPanda } from "../panda/AwardPanda.tsx";
+import { lookOf } from "../town/route.ts";
+import { Town } from "../town/Town.tsx";
+import { begunLessons, partsDone, type RoadLesson } from "./lessonRoad.ts";
+
+const LANTERNS = { great: 1, perfect: 3 };
+const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+
+export function LessonTownView({ lesson: l, place, now = false, isNew = false, board = true, onOpen, onNow }: {
+  lesson: RoadLesson;
+  place: number; // on the road, from 0
+  now?: boolean; // the one to do now
+  isNew?: boolean; // its last building has just gone up
+  board?: boolean;
+  onOpen?: () => void; // its words
+  onNow?: () => void; // its next part
+}) {
+  const look = useMemo(() => lookOf(l.id, place), [l.id, place]);
+  const up = partsDone(l);
+  const award = l.part ? null : l.lesson?.results?.award;
+  return (
+    <Town look={look} signs={PART_NAMES} up={up} now={now} isNew={isNew} lanternsEach={award ? LANTERNS[award] : 0}
+      onBuilding={onOpen && ((i) => (now && i === up && onNow ? onNow() : onOpen()))}>
+      {board ? (
+        <Board lesson={l} onOpen={onOpen} award={award}
+          status={now || l.part ? `Part ${up + 1} of ${PARTS}` : l.lesson ? day(l.lesson.completed!) : "Next lesson"}
+          look={award ? `sign-metal ${award === "perfect" ? "gold" : "silver"}`
+            : now ? "border-[2.5px] border-[var(--mark)] bg-surface" : "border border-border bg-surface"}
+          accent={now} />
+      ) : null}
+    </Town>
+  );
+}
+
+function Board({ lesson: { words }, status, award, look, accent, onOpen }: {
+  lesson: RoadLesson;
+  status: string;
+  award?: "great" | "perfect" | null;
+  look: string;
+  accent: boolean;
+  onOpen?: () => void;
+}) {
+  const more = words.length - 5;
+  const content = (
+    <>
+      <span className={`flex justify-between gap-2 text-xs ${accent ? "font-semibold text-highlight" : "text-text-muted"}`}>
+        <span className="truncate">{lessonTheme(words, vocabById())}</span>
+        <span className={`shrink-0 ${award ? "mr-7" : ""}`}>{status}{onOpen ? " ›" : ""}</span>
+      </span>
+      <span className="flex gap-2">
+        <span className="zh truncate text-lg leading-snug text-text [word-spacing:0.35rem]">
+          {words.slice(0, 5).map((id) => vocabById().get(id)?.simplified ?? "?").join(" ")}
+        </span>
+        {more > 0 ? <span className="self-center text-xs text-text-muted">+{more}</span> : null}
+      </span>
+      {award ? <AwardPanda fire={award === "perfect"} className="absolute! -right-2 -top-6 w-11" /> : null}
+    </>
+  );
+  const box = `absolute! inset-x-[4%] top-[5%] block rounded-lg px-3 py-1 text-left ${look}`;
+  return onOpen ? (
+    <button type="button" onClick={onOpen} className={box}>{content}</button>
+  ) : (
+    <div className={box}>{content}</div>
+  );
+}
+
+// The town of a saved lesson, away from the road.
+export function OneLessonTown({ id, ...view }: { id: string; now?: boolean; isNew?: boolean; board?: boolean }) {
+  const lessons = useLessons();
+  const { runs } = useLessonRuns();
+  const begun = useMemo(() => begunLessons(lessons, runs), [lessons, runs]);
+  const place = begun.findIndex((l) => l.id === id);
+  return (
+    <LessonTownView lesson={begun[place] ?? { id, words: wordIdsOf(id) }} place={place < 0 ? begun.length : place} {...view} />
+  );
+}

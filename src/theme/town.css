@@ -114,6 +114,104 @@
   --ridge: #3b2f2b;
   --trim: #6b3f24;
 }
+/* Snow town, desert oasis, fishing harbor. */
+.town[data-style="snow"] {
+  --ground: #26303c;
+  --field: #303c4a;
+  --road-c: #4a5563;
+  --water: #3a4c60;
+  --ripple: #5d738a;
+  --tree: #24443f;
+  --tree2: #c9d8e2;
+  --wall: #6d4a3a;
+  --roof: #aebccb;
+  --tile: #8b9bad;
+  --ridge: #dfe8f0;
+  --trim: #3a231c;
+  --h1: #3a4858;
+  --h2: #55667a;
+}
+:root[data-theme="light"] .town[data-style="snow"] {
+  --ground: #eef3f6;
+  --field: #dde7ee;
+  --road-c: #cdd8e0;
+  --water: #b9d5e4;
+  --ripple: #f4fafd;
+  --tree: #4d7d72;
+  --tree2: #fbfdff;
+  --wall: #b5714f;
+  --roof: #f7fafc;
+  --tile: #c9d6e0;
+  --ridge: #dbe5ec;
+  --trim: #6b3a28;
+  --stone: #a9b4bc;
+  --h1: #d3e0e8;
+  --h2: #b8cbd8;
+}
+.town[data-style="desert"] {
+  --ground: #2b2219;
+  --field: #36291c;
+  --road-c: #50402e;
+  --water: #1f5a5c;
+  --ripple: #3c8382;
+  --tree: #33502f;
+  --tree2: #4b6c3d;
+  --wall: #7d6040;
+  --roof: #255a5e;
+  --tile: #357478;
+  --ridge: #173c40;
+  --trim: #4a2f1c;
+  --h1: #3b2c1c;
+  --h2: #4a3722;
+}
+:root[data-theme="light"] .town[data-style="desert"] {
+  --ground: #f3dfb0;
+  --field: #ebcd8d;
+  --road-c: #fbf0d4;
+  --water: #5fc0bd;
+  --ripple: #d3f2ee;
+  --tree: #5e8a4a;
+  --tree2: #83a95d;
+  --wall: #e8c690;
+  --roof: #2f8488;
+  --tile: #58a5a6;
+  --ridge: #1f6165;
+  --trim: #8a5228;
+  --h1: #e9c67e;
+  --h2: #dcb163;
+}
+.town[data-style="coast"] {
+  --ground: #262a24;
+  --field: #30352b;
+  --road-c: #4b4a40;
+  --water: #123f5e;
+  --ripple: #2f6e92;
+  --tree: #23503c;
+  --tree2: #357052;
+  --wall: #6a727a;
+  --roof: #2c4a6e;
+  --tile: #41638a;
+  --ridge: #1b304a;
+  --trim: #3b2c22;
+  --h1: #1d3a4a;
+  --h2: #28505f;
+}
+:root[data-theme="light"] .town[data-style="coast"] {
+  --ground: #f1e8cf;
+  --field: #e3d9b4;
+  --road-c: #fbf6e6;
+  --water: #4fa6d3;
+  --ripple: #d8f0fa;
+  --tree: #3f8f66;
+  --tree2: #69b184;
+  --wall: #fdfdfb;
+  --roof: #3f74a8;
+  --tile: #6b9ac6;
+  --ridge: #2a5482;
+  --trim: #7a5a42;
+  --h1: #9cc7d8;
+  --h2: #77adc4;
+}
 .town {
   --lantern: #d8402f;
   --lantern-trim: #e8b54a;
@@ -145,4 +243,13 @@
     linear-gradient(var(--surface), var(--surface)) padding-box,
     linear-gradient(115deg, var(--metal-1), var(--metal-2) 30%, var(--metal-glint) 46%, var(--metal-3) 60%, var(--metal-4)) border-box;
   box-shadow: 0 0 16px -4px var(--metal-halo);
+}
+/* A finished part puts its building up. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes town-up {
+    from { transform: scaleY(0.15); opacity: 0.2; }
+  }
+  .town-up {
+    animation: town-up 0.5s cubic-bezier(0.2, 1.3, 0.5, 1) 0.15s backwards;
+  }
 }

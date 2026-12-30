@@ -5,7 +5,7 @@ import { HeaderPanda } from "../panda/HeaderPanda.tsx";
 import { SyncButton } from "./SyncButton.tsx";
 import { openSettings } from "../settings/settingsOpen.ts";
 import { ProfileAvatar } from "../profile/ProfileAvatar.tsx";
-import { LESSONS_PATH, lessonsNow } from "./lessonNavigation.ts";
+import { LESSONS_PATH } from "./lessonNavigation.ts";
 
 type NavItem = {
   to: string;
@@ -111,7 +111,6 @@ export function Layout() {
         <div className="flex items-center gap-2 font-display text-lg font-medium tracking-tight">
           <Link
             to={LESSONS_PATH}
-            state={lessonsNow}
             onClick={pokePanda}
             data-sound="open"
             aria-label="Home"
@@ -131,7 +130,6 @@ export function Layout() {
           </Link>
           <Link
             to={LESSONS_PATH}
-            state={lessonsNow}
             onClick={pokePanda}
             data-sound="open"
             className="text-text transition-colors duration-200 hover:text-accent"
@@ -292,7 +290,6 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const current = isCurrent(item.to, location.pathname);
-  const linkState = item.to === LESSONS_PATH ? lessonsNow : undefined;
   const timerRef = useRef<number | null>(null);
   const heldRef = useRef(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -378,7 +375,6 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
       >
         <Link
           to={item.to}
-          state={linkState}
           onClick={onLabelClick}
           data-sound="open"
           aria-current={current ? "page" : undefined}
@@ -441,7 +437,6 @@ function HoldMenuItem({ item, variant, onNavigate }: HoldMenuItemProps) {
     >
       <Link
         to={item.to}
-        state={linkState}
         onClick={onLabelClick}
         data-tap="tint"
         data-sound="open"

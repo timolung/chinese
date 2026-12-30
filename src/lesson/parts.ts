@@ -2,7 +2,7 @@
 
 import type { Run } from "./engine.ts";
 
-export const PART_NAMES = ["Meet", "Build", "Use", "Play", "Story"];
+export const PART_NAMES = ["Learn", "Build", "Use", "Play", "Story"];
 
 // Indexes into them: the first three are exercises on the lesson's words.
 export const REVIEW_PART = 3;

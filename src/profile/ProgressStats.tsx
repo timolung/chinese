@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { seconds, type GameName, type GameRecord } from "../games/scores.ts";
-import { LESSONS_PATH, lessonsNow } from "../ui/lessonNavigation.ts";
+import { LESSONS_PATH } from "../ui/lessonNavigation.ts";
 import { AwardTiles } from "./AwardTiles.tsx";
 import { StreakIcon } from "./icons.tsx";
 
@@ -54,7 +54,6 @@ function Tile({
   return (
     <Link
       to={to}
-      state={to === LESSONS_PATH ? lessonsNow : undefined}
       onClick={onClick}
       data-tap="drop"
       data-sound="open"

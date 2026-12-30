@@ -1,7 +1,9 @@
 // The stop between two parts of a lesson: leave it for later or go on. Only the
 // whole lesson counts as completed and gets an award.
 
+import type { ReactNode } from "react";
 import type { Vocab } from "../data/types.ts";
+import { BottomBar, PRIMARY_BUTTON, SECONDARY_BUTTON } from "../ui/BottomBar.tsx";
 import { wordsThrough, type Run } from "./engine.ts";
 import { resultsOf } from "./lessonResults.ts";
 import { REVIEW_PART } from "./parts.ts";
@@ -17,12 +19,14 @@ const NEXT: Record<number, string> = {
 export function PartDone({
   run,
   next,
+  town,
   vocabById,
   onStop,
   onNext,
 }: {
   run: Run;
   next: number; // the part to start, from 1
+  town: ReactNode; // with the building of this part
   vocabById: Map<string, Vocab>;
   onStop: () => void;
   onNext: () => void;
@@ -42,21 +46,16 @@ export function PartDone({
             : ""}
         </p>
       </div>
-      <div className="flex gap-2">
-        <button
-          onClick={onStop}
-          className="min-h-11 rounded-md border border-border bg-surface px-4 py-2 text-sm text-text transition-colors duration-200 hover:border-accent-border hover:text-accent"
-        >
+      {town}
+      <WordResults words={resultsOf(run).words} vocabById={vocabById} />
+      <BottomBar>
+        <button type="button" onClick={onStop} className={SECONDARY_BUTTON}>
           Back to lessons
         </button>
-        <button
-          onClick={onNext}
-          className="min-h-11 rounded-md border border-accent-border bg-accent-bg px-4 py-2 text-sm font-medium text-accent-fg transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent hover:shadow-md active:translate-y-0"
-        >
+        <button type="button" onClick={onNext} className={PRIMARY_BUTTON}>
           Start part {next}
         </button>
-      </div>
-      <WordResults words={resultsOf(run).words} vocabById={vocabById} />
+      </BottomBar>
     </div>
   );
 }

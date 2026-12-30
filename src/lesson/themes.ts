@@ -18,13 +18,13 @@ const themes = new Map(Object.entries(groups).flatMap(([name, tags]) =>
 ));
 const theme = (section?: string) => themes.get(section ?? "") ?? "General vocabulary";
 
-export function lessonTheme(ids: string[], byId: Map<string, Vocab>) {
+// What a lesson is about, by the topics of its words.
+export function lessonTheme(ids: string[], byId: Map<string, Vocab>): string {
   const sections = new Set(ids.map((id) => byId.get(id)?.section));
   const names = new Set([...sections].map(theme));
-  const town = names.size === 1 ? [...names][0] : "Mixed topics";
   const section = sections.size === 1 ? [...sections][0] : undefined;
-  const label = section ? section[0].toUpperCase() + section.slice(1).replaceAll("-", " ") : town;
-  return { town, label };
+  if (section) return section[0].toUpperCase() + section.slice(1).replaceAll("-", " ");
+  return names.size === 1 ? [...names][0] : "Mixed topics";
 }
 
 // Keep the first unseen word as the anchor. Prefer its section, then its wider

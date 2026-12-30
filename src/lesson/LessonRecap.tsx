@@ -1,8 +1,10 @@
 // End of a lesson: how each word went, most missed first.
 
+import type { ReactNode } from "react";
 import type { Vocab } from "../data/types.ts";
 import { PandaCheer } from "../panda/PandaCheer.tsx";
 import { Rings } from "../tap/Rings.tsx";
+import { BottomBar, PRIMARY_BUTTON, SECONDARY_BUTTON } from "../ui/BottomBar.tsx";
 import { AwardBadge } from "./AwardBadge.tsx";
 import type { Run } from "./engine.ts";
 import { fireOf, stageOf } from "./fire.ts";
@@ -13,10 +15,12 @@ import { WordResults } from "./WordResults.tsx";
 
 export function LessonRecap({
   run,
+  town,
   vocabById,
   onLessons,
 }: {
   run: Run;
+  town: ReactNode;
   vocabById: Map<string, Vocab>;
   onLessons: () => void;
 }) {
@@ -48,22 +52,16 @@ export function LessonRecap({
           </p>
         ) : null}
       </div>
-      <div className="flex gap-2">
-        <button
-          onClick={onLessons}
-          className="rounded-md border border-border bg-surface px-4 py-2 text-sm text-text transition-colors duration-200 hover:border-accent-border hover:text-accent"
-        >
+      {town}
+      <WordResults words={results.words} vocabById={vocabById} />
+      <BottomBar>
+        <button type="button" onClick={onLessons} className={SECONDARY_BUTTON}>
           Back to lessons
         </button>
-        <button
-          onClick={start}
-          disabled={!available}
-          className="rounded-md border border-accent-border bg-accent-bg px-4 py-2 text-sm font-medium text-accent-fg transition duration-200 ease-out hover:-translate-y-0.5 hover:border-accent hover:shadow-md active:translate-y-0 disabled:opacity-40"
-        >
+        <button type="button" onClick={start} disabled={!available} className={`${PRIMARY_BUTTON} disabled:opacity-40`}>
           New lesson
         </button>
-      </div>
-      <WordResults words={results.words} vocabById={vocabById} />
+      </BottomBar>
     </div>
   );
 }

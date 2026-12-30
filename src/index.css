@@ -99,10 +99,11 @@ select.text-accent-fg {
 }
 
 html:has(.session-viewport, .bottom-sheet[open], .login-dialog),
-html:has(.session-viewport, .bottom-sheet[open], .login-dialog) body {
+html:has(.session-viewport, .login-dialog) body {
   overflow: hidden;
   overscroll-behavior: none;
 }
+/* Not body under a sheet: that would send a long page back to its top. */
 
 /* Session content stays between the site header and the phone's bottom edge.
    Only the content panel can scroll if the display runs out of room. */

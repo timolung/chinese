@@ -25,8 +25,6 @@ hut:{t:[[56,23,25]],c:['thatch','thatch2'],o:{door:1,win:[.31]},x:(x,b)=>L(`M${x
 mansion:{t:[[84,29,14],[62,21,20]],o:{door:1,win:[-.33,.33],posts:4},x:(x,b)=>[-1,1].map(z=>R(x+z*46-16,b-15,32,15,'wall')+R(x+z*46-18,b-18,36,4,'ridge')+C(x+z*46,b-7,4,'win')).join('')},
 palace:{t:[[108,29,14],[80,15,25]],c:['gilt','gilt2'],o:{door:1,win:[-.38,-.2,.2,.38],posts:8},x:(x,b)=>R(x-62,b-3,124,5,'stone')+R(x-68,b+2,136,5,'stone')+R(x-14,b-3,28,10,'wall')}};
 export const widthOf=k=>K[k].t?K[k].t[0][0]:86;
-export const KIND={hut:['小屋','Hut'],house:['房子','House'],workshop:['磨坊','Mill'],market:['市场','Market'],shop:['商店','Shop'],tea:['茶馆','Tea house'],school:['学校','School'],stage:['戏台','Opera stage'],gate:['牌坊','Gate'],temple:['寺庙','Temple'],tower:['塔','Pagoda'],mansion:['大宅','Mansion'],palace:['宫殿','Palace']};
-export const ROW={west:['gate','hut','house','workshop','hut','market','shop','hut','house','temple'],water:['gate','house','tea','shop','school','market','stage','workshop','tea','tower'],north:['gate','mansion','shop','tea','tower','school','mansion','stage','temple','palace']};
 const lamp=(x,y)=>L(`M${x} ${y-8}v4`,'trim',1)+C(x,y,11,'glow')+`<ellipse cx="${x}" cy="${y}" rx="5" ry="5.6" fill="var(--lan)"/>`+R(x-2.5,y-6.6,5,1.8,'lit')+R(x-2.5,y+4.8,5,1.8,'lit')+L(`M${x} ${y+7}v4`,'lan',1);
 export function build(k,x,b,s,lan=false){const d=K[k],w=d.t?d.t[0][0]:86;
 if(!s)return `<rect x="${x-w/2}" y="${b-22}" width="${w}" height="26" rx="9" fill="var(--field)" stroke="var(--stone)" stroke-width="1.6" stroke-dasharray="5 5"/>`;

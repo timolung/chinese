@@ -42,7 +42,7 @@ import { SpeechToast } from "./speech/SpeechToast.tsx";
 import { LeaveDialog } from "./ui/LeaveDialog.tsx";
 import { LearnLayout } from "./ui/LearnLayout.tsx";
 import { ScrollToTop } from "./ui/ScrollToTop.tsx";
-import { LESSONS_PATH, lessonsNow } from "./ui/lessonNavigation.ts";
+import { LESSONS_PATH } from "./ui/lessonNavigation.ts";
 import { PageFade } from "./tap/PageFade.tsx";
 
 // Around every page.
@@ -66,7 +66,7 @@ const router = createHashRouter(
         <Route path="/words/:bucket" element={<WordList />} />
       </Route>
       <Route element={<Layout />}>
-        <Route path="/" element={<Navigate to={LESSONS_PATH} state={lessonsNow} replace />} />
+        <Route path="/" element={<Navigate to={LESSONS_PATH} replace />} />
         <Route element={<LearnLayout />}>
           <Route path="/review" element={<Review />} />
           <Route path="/review/sentences" element={<SentencePractice />} />
@@ -82,7 +82,7 @@ const router = createHashRouter(
             path="/review/sentences/session"
             element={<SentencePracticeSession />}
           />
-          <Route path="/review/lessons/town/:town" element={<LessonTown />} />
+          <Route path="/review/lessons/town/:town" element={<Navigate to={LESSONS_PATH} replace />} />
           <Route path="/review/lessons/photo" element={<PhotoLesson />} />
           <Route path="/review/lessons/session" element={<LessonSession />} />
           <Route
