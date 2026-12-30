@@ -12,6 +12,7 @@ import { StoryQuestionsLink } from "./StoryQuestionsLink.tsx";
 
 import { useCallback, useMemo, useState } from "react";
 import { Navigate, useNavigate, useParams, Link } from "react-router-dom";
+import { useEnrichment } from "../data/useEnrichment.ts";
 import { useProgress } from "../data/useProgress.ts";
 import { useVocab } from "../data/useVocab.ts";
 import type { CaptionToken } from "../video/types.ts";
@@ -57,6 +58,7 @@ export function StoryReader() {
   const { scoreOf } = useStoryCoverage();
   const { ready: cedictReady, lookup: cedictLookup } = useCedict();
   const { story, status } = useStory(id);
+  useEnrichment(); // loads it now: a word card that gets it later grows, and its buttons move
   const [pressedToken, setPressedToken] = useState<CaptionToken | null>(null);
   const english = useStoryEnglish(id);
   const [inEnglish, setInEnglish] = useState<string | null>(null); // paragraph
@@ -189,8 +191,8 @@ export function StoryReader() {
         </Link>
         <div className="flex items-center gap-2 text-xs text-text-dim">
           <span>
-            HSK {story.hsk_level === 7 ? "7+" : story.hsk_level} · {story.word_count} words
-            {!cedictReady ? " · loading dictionary…" : ""}
+            HSK {story.hsk_level === 7 ? "7+" : story.hsk_level} ·{" "}
+            {cedictReady ? `${story.word_count} words` : "loading dictionary…"}
           </span>
           <SettingsButton place="story" />
         </div>
@@ -214,14 +216,13 @@ export function StoryReader() {
           From {story.book_title_zh}
           {story.book_title_en ? ` · ${story.book_title_en}` : ""}
         </p>
-        {score ? (
-          <p className="text-xs text-text-dim">
-            {score.pct}% readable
-            {score.unknown > 0
-              ? ` · ${score.unknown} new character${score.unknown === 1 ? "" : "s"}`
-              : ""}
-          </p>
-        ) : null}
+        {/* Its line is there before it is: text that moves makes a tap miss. */}
+        <p className="min-h-4 text-xs text-text-dim">
+          {score ? `${score.pct}% readable` : null}
+          {score && score.unknown > 0
+            ? ` · ${score.unknown} new character${score.unknown === 1 ? "" : "s"}`
+            : null}
+        </p>
         {player.available && !player.state.open ? (
           <button
             type="button"
