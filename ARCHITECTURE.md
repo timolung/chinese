@@ -447,7 +447,13 @@ don't use it.
   the right one: for time, for a life, or for both at once (`earned.ts`). A question
   that would earn something has a gold outline for a life, silver for time only
   (`Shine.tsx`). Right, it lights up; any other right answer gives the card a plain
-  sage outline, and every wrong one a rose one. It is the one chance: missed, the next
+  sage outline, and every wrong one a rose one.
+  From 5 right in a row the number is on the card's corner (`games/streak/`), and at 10
+  fire runs around the card, at 15 a beam, at 20 white gold: the stages and colors
+  of a lesson's fire (`src/fire/` has what the two share). It takes the outline from a
+  prize, starts at 0 in every game, and is only for show: no points, and prizes still
+  come from right answers overall. Select all has no card, so it only shows the number.
+  A right answer is one soft swell; keep it well under three flashes a second. It is the one chance: missed, the next
   comes as many right answers further (`tally` in `lives.ts`). In each game
   `prizeOf` says what the question would bring, by trying a right answer, and
   `prizeWon` what it did.

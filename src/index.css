@@ -112,6 +112,13 @@ html:has(.session-viewport, .bottom-sheet[open], .login-dialog) body {
   overscroll-behavior: contain;
 }
 
+/* Out to the edges of the screen, or what glows around a card is cut off at its side. */
+.streak-room {
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  overflow-x: hidden;
+}
+
 .zh {
   font-family: var(--font-zh);
   font-feature-settings: "ss01" on;
@@ -229,6 +236,17 @@ html:has(.session-viewport, .bottom-sheet[open], .login-dialog) body {
   animation: streak-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Streak.tsx: the number falls off after a miss. */
+@keyframes streak-out {
+  to { opacity: 0; transform: translateY(46px) rotate(-14deg) scale(0.8); }
+}
+.streak-out {
+  animation: streak-out 0.42s ease-in forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .streak-out { display: none; }
+}
+
 /* EarnedLabel.tsx: comes up out of the answer, holds, fades as it goes on
    rising. `translate` puts its middle at the top edge of the answer. */
 @keyframes earned {
@@ -289,6 +307,12 @@ html:has(.session-viewport, .bottom-sheet[open], .login-dialog) body {
 }
 .won {
   box-shadow: 0 0 24px -4px var(--metal-halo), inset 0 0 30px -14px var(--metal-halo);
+}
+/* Streak.tsx: from 10 in a row the outline is on fire, whatever the question wins. */
+:has(> .streak-around) > :is(.at-stake, .won) {
+  border-color: var(--border);
+  box-shadow: none;
+  animation: none;
 }
 .metal {
   /* Room for strokes that reach past the line, as only what is inside gets filled. */

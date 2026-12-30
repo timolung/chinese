@@ -62,6 +62,10 @@
   --fire-text: #ff9d4d;
   --beam-text: #cf93ff;
   --star-text: #f6e7c1;
+  /* On top of the fire, beam and star. */
+  --on-fire: #2c0d00;
+  --on-beam: #ffffff;
+  --on-star: #4a3508;
   --faded: 0.7; /* small text inside a colored tile or button */
 
   /* A stronger sage than the accent, which looks gray when see-through over a tile. */

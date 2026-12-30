@@ -12,6 +12,8 @@ import { LivesLeft } from "../games/LivesLeft.tsx";
 import { gameRecord, isNewHigh, levelOf, recordAnswer, recordSpeed, totalMs } from "../games/scores.ts";
 import { PrizeLabel, shineOf, Sparks } from "../games/Shine.tsx";
 import { speakAnswer } from "../games/sound.tsx";
+import { inARow } from "../games/streak/inARow.ts";
+import { Streak } from "../games/streak/Streak.tsx";
 import { useGameMusic } from "../games/useGameMusic.ts";
 import { FallingWord, type FallHandle } from "./FallingWord.tsx";
 import { answer, earnedSince, fallMs, goalOf, hasWon, isOver, isRight, livesLeft, meaningOf, nextDrop, paceOf, prizeOf, prizeWon, rightCount, type Game } from "./game.ts";
@@ -110,7 +112,7 @@ export function TimedRound({
   return (
     <>
       {ending}
-      <div className="session-viewport pb-thumb flex flex-col gap-3 overflow-y-auto pt-3">
+      <div className="session-viewport streak-room pb-thumb flex flex-col gap-3 overflow-y-auto pt-3">
         <div className="flex items-center justify-between gap-3 text-sm">
           {leave}
           <span className="tabular-nums text-text-muted">
@@ -143,6 +145,7 @@ export function TimedRound({
               onLand={() => settle(null)}
             />
           </div>
+          <Streak row={inARow(game.answers.map(isRight))} />
           {prize && !last ? <PrizeLabel prize={prize} /> : null}
         </div>
 

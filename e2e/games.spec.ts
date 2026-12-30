@@ -57,7 +57,7 @@ test("a question that wins time is silver, shines once it is right, and nothing 
   const page = await phone("/review/games");
   await page.locator("main button").filter({ hasText: /^Look-alikes/ }).filter({ hasText: "High score" }).click();
   const choices = page.locator("main .grid button");
-  const atStake = page.locator("main .at-stake.silver").getByText("+5 sec");
+  const atStake = page.locator("main :has(> .at-stake.silver)").getByText("+5 sec");
   for (let right = 0; right < 5; right++) {
     // Exactly, or it is also in "every 10 right" on the Games page.
     await expect(page.getByText(`${right} right`, { exact: true })).toBeVisible();

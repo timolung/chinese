@@ -1,7 +1,6 @@
 // The colors of the fire, from theme/colors.css.
 
-import type { Rgb } from "./shader.ts";
-
+export type Rgb = [number, number, number];
 export type Palette = { sage: Rgb; fire: Rgb[]; beam: Rgb[]; star: Rgb[] };
 
 // The build shortens #ffffff to #fff.

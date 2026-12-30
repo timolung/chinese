@@ -12,6 +12,8 @@ import { GameEnd } from "../games/GameEnd.tsx";
 import { LivesLeft } from "../games/LivesLeft.tsx";
 import { gameRecord, isNewHigh, recordAnswer, totalMs } from "../games/scores.ts";
 import { speakAnswer } from "../games/sound.tsx";
+import { inARow } from "../games/streak/inARow.ts";
+import { Streak } from "../games/streak/Streak.tsx";
 import { useGameFilter } from "../games/useGameFilter.ts";
 import { useGameMusic } from "../games/useGameMusic.ts";
 import { livesLeft, rightCount, type Answer } from "../select-all/game.ts";
@@ -79,7 +81,10 @@ function Game({ pool, data, onAgain }: { pool: Vocab[]; data: Data; onAgain: () 
       <div className="session-viewport flex flex-col gap-3 pt-3">
         <div className="flex shrink-0 items-center justify-between gap-3">
           <BackLink to="/review/games" label="Games" />
-          <span className="text-sm tabular-nums text-text-muted">{rightCount(answers)} right</span>
+          <span className="relative text-sm tabular-nums text-text-muted">
+            <span>{rightCount(answers)} right</span>
+            <Streak row={inARow(answers.map((a) => a.right))} beside />
+          </span>
           <LivesLeft left={lives} />
         </div>
         <RoundView
