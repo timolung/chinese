@@ -7,11 +7,14 @@ import { PROFILES } from "../src/login/profiles.ts";
 
 test("a word tapped in a story opens its card, and can be starred", async ({ cloud, phone }) => {
   const page = await phone("/stories/chengyugushi-hsk1-ch01");
-  // Again if the first tap came while the story was still settling.
+  const card = page.getByRole("dialog", { name: "Word definition" });
+  // Again if the first tap came while the story was still settling, but not
+  // once the card is open: it lies over the word.
   await expect(async () => {
-    await page.getByText("有", { exact: true }).first().click({ timeout: 1000 });
-    await expect(page.getByText("yǒu", { exact: true })).toBeVisible({ timeout: 1000 });
+    if (!(await card.isVisible())) await page.getByText("有", { exact: true }).first().click({ timeout: 1000 });
+    await expect(card).toBeVisible({ timeout: 1000 });
   }).toPass();
+  await expect(card.getByText("yǒu", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: /Star/ }).click();
   const { id } = vocab.find((v) => v.simplified === "有")!;
   await expect.poll(() => cloud.row(id)?.starred).toBe(true);

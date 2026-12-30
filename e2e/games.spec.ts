@@ -42,7 +42,7 @@ for (const language of ["english", "chinese"])
       const right = main.getByRole("button", { name: language === "english" ? meaning : answer, exact: true });
       const revealed = await right.evaluate(async (b: HTMLButtonElement) => {
         b.click();
-        await new Promise(requestAnimationFrame);
+        await new Promise((shown) => setTimeout(shown)); // not a frame: a slow one comes after the next question
         const word = document.querySelector("main p.zh");
         return { word: word?.textContent, card: word?.parentElement?.textContent };
       });
@@ -70,7 +70,7 @@ test("a question that wins time is silver, shines once it is right, and nothing 
       const y = () => b.parentElement!.getBoundingClientRect().y;
       const before = y();
       b.click();
-      await new Promise(requestAnimationFrame);
+      await new Promise((shown) => setTimeout(shown)); // not a frame: a slow one comes after the next question
       return {
         atStake: document.querySelector(".at-stake") !== null,
         won: document.querySelector(".won.silver") !== null,
@@ -97,7 +97,7 @@ for (const { name, tile, row } of GAMES)
       // In one go too: a busy computer looks too late to see it taken.
       const taken = await choice.evaluate(async (b: HTMLButtonElement) => {
         b.click();
-        await new Promise(requestAnimationFrame);
+        await new Promise((shown) => setTimeout(shown)); // not a frame: a slow one comes after the next question
         return b.disabled;
       });
       expect(taken).toBe(true);
