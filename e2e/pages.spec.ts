@@ -45,17 +45,20 @@ test("the bare app URL opens Lessons at Now", async ({ phone }) => {
   await expect(page.getByText("Part 1 of 5")).toBeInViewport();
 });
 
-test("the menu opens every page", async ({ phone }) => {
-  const page = await phone("");
-  const menu = page.getByRole("navigation", { name: "Menu" });
-  for (const [name, path] of [["Flashcards", "/review"], ["Sentences", "/review/sentences"], ["Dictionary", "/library"], ["Games", "/review/games"],
-    ["Stories", "/stories"], ["Reels", "/reels"], ["Profile", "/profile"], ["Home", "/review/lessons"]]) {
-    await page.getByRole("button", { name: "Open menu" }).click();
-    await menu.getByRole("link", { name, exact: true }).click();
-    await expect(page).toHaveURL(new RegExp(`#${path}$`));
-    await expect(menu).toHaveCount(0);
-  }
-});
+for (const desktop of [false, true])
+  test(`the menu and its dropdowns open every page, on a ${desktop ? "desktop" : "phone"}`, async ({ phone }) => {
+    const page = await phone("");
+    if (desktop) await page.setViewportSize({ width: 900, height: 800 });
+    const header = page.locator("header");
+    for (const [name, path, under] of [["Review", "/review"], ["Sentences", "/review/sentences", "Review"], ["Dictionary", "/library", "Review"],
+      ["Games", "/review/games"], ["Leaderboard", "/leaderboard", "Games"], ["Media", "/stories"], ["Reels", "/reels", "Media"],
+      ["Profile", "/profile"], ["Home", "/review/lessons"]]) {
+      if (!desktop) await header.getByRole("button", { name: "Open menu" }).click();
+      if (under) await header.getByRole("button", { name: `Open ${under} submenu` }).click();
+      await header.getByRole(under ? "menuitem" : "link", { name, exact: true }).last().click(); // the panda is Home too
+      await expect(page).toHaveURL(new RegExp(`#${path}$`));
+    }
+  });
 
 test("Stories and Reels are tabs of each other", async ({ phone }) => {
   const page = await phone("/stories");
@@ -88,7 +91,8 @@ test("logs in, and says so when the password is wrong", async ({ phone, cloud })
 test("Reels keeps the video feed and redirects its old links", async ({ phone }) => {
   const page = await phone("/review");
   await page.getByLabel("Open menu").click();
-  await page.getByRole("link", { name: "Reels", exact: true }).filter({ visible: true }).click();
+  await page.getByRole("button", { name: "Open Media submenu" }).filter({ visible: true }).click();
+  await page.getByRole("menuitem", { name: "Reels" }).click();
   await expect(page).toHaveURL(/#\/reels$/);
   await expect(page.getByText(reel.title_zh, { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: /^(Unstar|Star)$/ })).toHaveCount(0);

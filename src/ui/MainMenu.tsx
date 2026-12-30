@@ -1,43 +1,36 @@
-// The menu on a phone: every page at once, so that each is one tap from here.
+// The menu on a phone. A group opens its first page, and its arrow (or a hold) the others.
 
 import { Link, useLocation } from "react-router-dom";
 import { openSettings } from "../settings/settingsOpen.ts";
-import { GROUPS, pageOf } from "./pages.ts";
+import { HoldMenuItem } from "./HoldMenuItem.tsx";
+import { GROUPS, isIn, pageOf } from "./pages.ts";
 import { SyncButton } from "./SyncButton.tsx";
 
-const ROW = "flex min-h-11 items-center px-4 text-left text-sm transition-colors ";
-const TILE = "flex min-h-11 flex-1 items-center justify-center rounded-md border px-1 text-sm transition-colors ";
+const ROW = "flex min-h-11 items-center border-t border-border px-4 text-left text-sm transition-colors hover:bg-surface-raised hover:text-accent ";
 
 export function MainMenu({ onClose }: { onClose: () => void }) {
   const here = pageOf(useLocation().pathname);
-  const link = (to: string, label: string, look: string, current: string, other: string) => (
-    <Link key={to} to={to} onClick={onClose} data-tap="tint" data-sound="open"
-      aria-current={to === here ? "page" : undefined} className={look + (to === here ? current : other)}>
-      {label}
-    </Link>
-  );
   return (
-    <nav aria-label="Menu" className="dim absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-h))] divide-y divide-border overflow-y-auto border-b border-border bg-surface shadow-md md:hidden">
-      {GROUPS.map(({ to, label, pages }) =>
-        pages ? (
-          <div key={label} role="group" aria-label={label} className="px-4 pb-3 pt-2">
-            <p className="mb-1.5 text-xs text-text-muted">{label}</p>
-            <div className="flex gap-2">
-              {pages.map((p) => link(p.to, p.label, TILE, "border-accent-border bg-accent-bg text-accent-fg", "border-border bg-bg text-text"))}
-            </div>
-          </div>
+    <nav aria-label="Menu" className="dim absolute inset-x-0 top-full flex flex-col border-b border-border bg-surface shadow-md md:hidden">
+      {GROUPS.map((group) =>
+        group.pages ? (
+          <HoldMenuItem key={group.label} item={group} pages={group.pages.slice(1)} current={isIn(group, here)} variant="mobile" onNavigate={onClose} />
         ) : (
-          link(to, label, ROW, "text-accent", "text-text")
+          <Link key={group.label} to={group.to} onClick={onClose} data-tap="tint" data-sound="open"
+            aria-current={isIn(group, here) ? "page" : undefined}
+            className={ROW + (isIn(group, here) ? "bg-surface-raised text-accent" : "text-text")}>
+            {group.label}
+          </Link>
         ),
       )}
-      <div className="flex items-center justify-between pr-4">
-        <button type="button" data-tap="tint" data-sound="open" className={ROW + "flex-1 text-text"}
-          onClick={() => {
-            onClose();
-            openSettings();
-          }}>
-          Settings
-        </button>
+      <button type="button" data-tap="tint" data-sound="open" className={ROW + "text-text"}
+        onClick={() => {
+          onClose();
+          openSettings();
+        }}>
+        Settings
+      </button>
+      <div className="border-t border-border px-4 py-3">
         <SyncButton />
       </div>
     </nav>

@@ -325,8 +325,8 @@ work to a feature folder.
 other 110,000 or so words of CC-CEDICT instead; they have no progress and no page.
 Lessons opens the road of towns, one per lesson, at the lesson to do now. That lesson is itself the
 button that starts it (`town/NowStop.tsx`), and the panda beside it says when flashcards are due.
-The menu (`ui/MainMenu.tsx`) shows every page at once, in the groups of `ui/pages.ts`: Home, Review (Flashcards, Sentences,
-Dictionary), Games, Media (Stories, Reels), Profile. Review and Media have their pages as tabs too. Past lessons
+The menu (`ui/MainMenu.tsx`) has the groups of `ui/pages.ts`: Home, Review (opens Flashcards; Sentences and Dictionary in
+its dropdown), Games (Leaderboard), Media (opens Stories; Reels), Profile, then Settings. Review and Media have their pages as tabs too. Past lessons
 (`/review/lessons/more`) opens from Profile, a lesson from a photo or with known words from Flashcards.
 The old `/feed` and Saved gallery URLs redirect to `/reels`.
 

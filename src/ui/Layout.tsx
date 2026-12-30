@@ -5,6 +5,7 @@ import { HeaderPanda } from "../panda/HeaderPanda.tsx";
 import { SyncButton } from "./SyncButton.tsx";
 import { openSettings } from "../settings/settingsOpen.ts";
 import { LESSONS_PATH } from "./lessonNavigation.ts";
+import { HoldMenuItem } from "./HoldMenuItem.tsx";
 import { MainMenu } from "./MainMenu.tsx";
 import { GROUPS, isIn, pageOf } from "./pages.ts";
 
@@ -28,9 +29,7 @@ export function Layout() {
     const onDown = (e: PointerEvent) => {
       if (!headerRef.current?.contains(e.target as Node)) setMenuOpen(false);
     };
-    const onScroll = (e: Event) => {
-      if (!headerRef.current?.contains(e.target as Node)) setMenuOpen(false);
-    };
+    const onScroll = () => setMenuOpen(false);
     const onTouchMove = (e: TouchEvent) => {
       if (!headerRef.current?.contains(e.target as Node)) setMenuOpen(false);
     };
@@ -108,17 +107,21 @@ export function Layout() {
         {/* Desktop nav */}
         <div className="hidden items-center gap-3 md:flex">
           <nav className="flex gap-4 text-sm text-text-muted">
-            {GROUPS.map((group) => (
-              <Link
-                key={group.label}
-                to={group.to}
-                data-sound="open"
-                aria-current={isIn(group, here) ? "page" : undefined}
-                className={"transition-colors duration-200 " + (isIn(group, here) ? "text-accent" : "hover:text-accent")}
-              >
-                {group.label}
-              </Link>
-            ))}
+            {GROUPS.map((group) =>
+              group.pages ? (
+                <HoldMenuItem key={group.label} item={group} pages={group.pages.slice(1)} current={isIn(group, here)} variant="desktop" />
+              ) : (
+                <Link
+                  key={group.label}
+                  to={group.to}
+                  data-sound="open"
+                  aria-current={isIn(group, here) ? "page" : undefined}
+                  className={"transition-colors duration-200 " + (isIn(group, here) ? "text-accent" : "hover:text-accent")}
+                >
+                  {group.label}
+                </Link>
+              ),
+            )}
             <button
               type="button"
               onClick={openSettings}

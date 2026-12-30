@@ -12,7 +12,7 @@ it("knows which part of the menu every page is in", () => {
   expect(groupOf("/library/grammar")).toBe("Review");
   expect(groupOf("/stories/some-story")).toBe("Media");
   expect(groupOf("/reels")).toBe("Media");
-  expect(groupOf("/leaderboard")).toBeUndefined();
+  expect(groupOf("/leaderboard")).toBe("Games");
 });
 
 it("tells the pages of a group apart", () => {
