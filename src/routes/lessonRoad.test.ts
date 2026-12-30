@@ -5,7 +5,7 @@ import { completedRow, lessonFromRow, lessonIdFor, newLessonRow } from "../lesso
 import { toFiveParts } from "../lesson/parts.ts";
 import { learnOrder } from "../review/queries.ts";
 import { applyRating } from "../review/sm2.ts";
-import { lessonRoad, partsDone } from "./lessonRoad.ts";
+import { lessonRoad as fullRoad, lessonsBefore, lessonsBelow, partsDone, TO_COME } from "./lessonRoad.ts";
 
 const vocab = Array.from({ length: 40 }, (_, i) => ({ id: `w${i}`, simplified: `字${i}`, hsk_level: 1, english: ["x"], pinyin: "zì" }) as unknown as Vocab);
 const ids = learnOrder(vocab).map((v) => v.id);
@@ -18,6 +18,13 @@ const saved = (n: number, done: boolean, day = n + 1) => {
 };
 const at = (n: number, change: Partial<Run>, touched = 1) =>
   ({ [lessonIdFor(words(n))]: { run: { ...startRun(words(n)), turn: 3, ...change }, at: touched } });
+
+// Up to the first lesson after the one to do now.
+const lessonRoad = (...args: Parameters<typeof fullRoad>) => {
+  const { road, now } = fullRoad(...args);
+  const end = Math.max(now, road.findLastIndex((l) => l.part || l.lesson)) + 2;
+  return { road: road.slice(0, end), now };
+};
 
 it("someone new sees the lesson to do now and one to come, and no town for words known before", () => {
   const { road, now } = lessonRoad(vocab, learned(10), [], {});
@@ -60,4 +67,39 @@ it("with every word seen, nothing is left to do", () => {
   const { road, now } = lessonRoad(vocab, learned(40), [saved(0, true)], {});
   expect(road).toHaveLength(1);
   expect(now).toBe(-1);
+});
+
+const levels = Array.from({ length: 100 }, (_, i) => ({ ...vocab[0], id: `v${i}`, simplified: `词${i}`, hsk_level: 1 + Math.floor(i / 25) }) as Vocab);
+const byId = new Map(levels.map((v) => [v.id, v]));
+const underWay = (words: string[]) => {
+  const row = newLessonRow(lessonIdFor(words), new Date(2026, 0, 1));
+  return [[lessonFromRow(row)], { [row.id]: { run: { ...startRun(words), turn: 3 }, at: 1 } }] as const;
+};
+
+it("shows ten lessons after the one to do now", () => {
+  expect(fullRoad(levels, {}, [], {}).road).toHaveLength(1 + TO_COME);
+  expect(fullRoad(levels, {}, ...underWay(["v0", "v1", "v2", "v3", "v4"])).road).toHaveLength(1 + TO_COME);
+});
+
+it("a jump passes over the lessons to come before it", () => {
+  const { road } = fullRoad(levels, {}, [], {});
+  expect(lessonsBefore(road, road[3].id, byId)).toEqual(road.slice(0, 3));
+  expect(lessonsBefore(road, road[0].id, byId)).toEqual([]);
+  expect(lessonsBefore(road, "lesson:gone", byId)).toEqual([]);
+});
+
+it("a jump also passes over a lesson under way, unless its words are harder", () => {
+  const easy = fullRoad(levels, {}, ...underWay(["v0", "v1", "v2", "v3", "v4"])).road;
+  expect(lessonsBefore(easy, easy[2].id, byId).map((l) => l.id)).toEqual([easy[0].id, easy[1].id]);
+  expect(lessonsBefore(easy, easy[0].id, byId)).toEqual([]); // it is the one to do
+  const photo = fullRoad(levels, {}, ...underWay(["v80", "v81"])).road;
+  expect(lessonsBefore(photo, photo[2].id, byId).map((l) => l.id)).toEqual([photo[1].id]);
+});
+
+it("starting at a level passes over every word of the levels below, and none of its own", () => {
+  const [lessons, runs] = underWay(["v0", "v1", "v2", "v3", "v4"]);
+  const { road } = fullRoad(levels, {}, lessons, runs);
+  const skipped = lessonsBelow(3, levels, {}, road, byId);
+  expect(skipped.flatMap((l) => l.words).sort()).toEqual(levels.slice(0, 50).map((v) => v.id).sort());
+  expect(new Set(skipped.map((l) => l.id)).size).toBe(10);
 });

@@ -311,7 +311,7 @@ work to a feature folder.
 |---|---|---|
 | `/` | redirects to `/review` | |
 | `/review`, `/review/session` | Words in Learn, flashcards | `review` |
-| `/review/lessons`, `…/more`, `…/photo`, `…/session`, `…/summary/:lessonId` | lessons as towns, and photo text | `town`, `lesson` |
+| `/review/lessons`, `…/more`, `…/photo`, `…/session`, `…/jump/:lessonId?`, `…/summary/:lessonId` | lessons as towns, and photo text | `town`, `lesson` |
 | `/review/sentences`, `…/session` | sentence practice | `sentence-practice` |
 | `/review/games`, `…/timed`, `…/lookalikes`, `…/select-all` | games | `games`, `timed`, `lookalikes`, `select-all` |
 | `/library`, `/library/grammar` | Dictionary, the last tab in Learn | `library`, `sentences` |
@@ -419,7 +419,8 @@ don't use it.
   a missed one again after the others. The ones left are saved with the lesson.
   They can be skipped, and redone from the story (`routes/StoryQuestions.tsx`).
   `nextFive.ts` picks the next unseen words within the current HSK level,
-  preferring the first word's section and then its wider theme. Untagged
+  preferring the first word's section and then its wider theme; the last lesson of a
+  level goes on into the next. Untagged
   vocabulary follows frequency order. Saved lesson IDs follow their original
   word order. Each lesson is a town (`src/town/`) with a building for each of its
   five parts: up once the part is done, a plan in clay lines for the one to do
@@ -433,6 +434,10 @@ don't use it.
   "Lesson from a photo" reads simplified Chinese from the camera or photo
   library with a local OCR worker. Learners can edit or paste text and select
   1–14 words. Only the selected vocabulary IDs are saved.
+- **Jumping ahead** (`routes/JumpTest.tsx`): the road shows ten lessons to come. Tapping one offers to do just that lesson, or to
+  jump there by a test on the words before it (`placement/jumpTest.ts`). "Test my level" finds an HSK level instead
+  (`placement/levelTest.ts`). A jump (`lesson/jump.ts`) marks the lessons before as complete and their words as learned, with
+  a wait that never comes due. Each row carries the time of the jump in `data`, so it can be taken back.
 - **Sentence practice** (`sentence-practice`): fill-in, word order,
   translate. A miss brings the sentence back at the end, then a different
   one. Words that need it most come up more (`review/need.ts`).

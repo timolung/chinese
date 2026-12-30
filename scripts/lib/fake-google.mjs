@@ -13,6 +13,7 @@ export function fakeSheet(grid) {
     getLastRow: () => grid.length,
     getMaxRows: () => maxRows,
     insertRowAfter: () => void maxRows++,
+    insertRowsAfter: (_row, count) => void (maxRows += count),
     deleteRow: (row) => void grid.splice(row - 1, 1),
     getRange(row, col, rows, cols) {
       if (row + rows - 1 > maxRows) throw new Error("outside the sheet");
