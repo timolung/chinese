@@ -1,12 +1,16 @@
 // "Which tone?" One row per syllable, each tone written on the syllable itself.
-// The last row picked shows the answer; until then a pick can be changed.
+// The last row picked shows the answer; until then a pick can be changed. Then
+// the word opens its card.
 
 import { useState } from "react";
 import { shortMeaning } from "../games/meaning.ts";
 import type { Vocab } from "../data/types.ts";
 import { SpeakButton } from "../speech/SpeakButton.tsx";
 import { PRIMARY_BUTTON } from "../ui/BottomBar.tsx";
+import type { WordPopupToken } from "../word-card/WordPopup.tsx";
+import { WordPopupOverlay } from "../word-card/WordPopupOverlay.tsx";
 import { ActionBelow } from "./ActionBelow.tsx";
+import { QuestionWord } from "./QuestionWord.tsx";
 import { toneOf, withTone } from "./pinyin.ts";
 
 const TONES = [1, 2, 3, 4, 5];
@@ -27,6 +31,7 @@ export function ToneCheck({
   // The r of 一点儿 has no tone of its own.
   const asked = syllables.flatMap((s, i) => (s === "r" ? [] : [i]));
   const [picks, setPicks] = useState<Record<number, number>>({});
+  const [popup, setPopup] = useState<WordPopupToken | null>(null);
   const checked = asked.every((i) => picks[i]);
 
   const pick = (i: number, tone: number) => {
@@ -51,7 +56,13 @@ export function ToneCheck({
       }
     >
       <div className="flex items-center gap-3">
-        <p className="zh text-5xl text-text">{word.simplified}</p>
+        <p className="zh text-5xl text-text">
+          <QuestionWord
+            onOpen={checked ? () => setPopup({ text: word.simplified, vocab_id: word.id }) : undefined}
+          >
+            {word.simplified}
+          </QuestionWord>
+        </p>
         <SpeakButton text={word.simplified} size="lg" />
       </div>
       <div className="space-y-1">
@@ -96,6 +107,7 @@ export function ToneCheck({
           </div>
         );
       })}
+      <WordPopupOverlay token={popup} onClose={() => setPopup(null)} />
     </ActionBelow>
   );
 }

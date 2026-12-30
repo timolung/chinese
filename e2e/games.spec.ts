@@ -122,13 +122,14 @@ test("select all ends after three misses and saves the high score", async ({ clo
   await expect.poll(() => cloud.row("game:select-all")?.correct_count).toBe(2);
 });
 
-test("a reading or its word opens the word card once checked", async ({ cloud, phone }) => {
+test("a right reading or its word opens the word card once checked", async ({ cloud, phone }) => {
   cloud.add(...learned(vocab.filter((v) => ["行", "还", "长"].includes(v.simplified))));
   const page = await phone("/review/games");
   await page.getByRole("button", { name: /^Select all/ }).click();
   const main = page.locator("main");
   const word = main.locator("h1").getByRole("button");
   const tile = main.locator("button[aria-pressed]").first();
+  const right = main.locator('[data-result="right"]').first();
   const card = page.getByRole("dialog", { name: "Word definition", exact: true });
   await expect(word).toBeDisabled();
   const title = await main.locator("h1").boundingBox();
@@ -139,7 +140,8 @@ test("a reading or its word opens the word card once checked", async ({ cloud, p
   expect(await main.locator("h1").boundingBox()).toEqual(title);
   expect((await tile.boundingBox())!.height).toBe(height);
   const text = await word.innerText();
-  for (const from of [word, tile]) {
+  await expect(main.locator('[data-result="rest"]').first()).toBeDisabled();
+  for (const from of [word, right]) {
     await from.click();
     await expect(card.getByText(text, { exact: true }).first()).toBeVisible();
     await card.getByRole("button", { name: "Close word definition" }).click();

@@ -9,6 +9,7 @@ import { PRIMARY_BUTTON } from "../ui/BottomBar.tsx";
 import type { WordPopupToken } from "../word-card/WordPopup.tsx";
 import { WordPopupOverlay } from "../word-card/WordPopupOverlay.tsx";
 import { ActionBelow } from "./ActionBelow.tsx";
+import { QuestionWord } from "./QuestionWord.tsx";
 import { isRight, type Round, type Tile } from "./rounds.ts";
 
 type Look = "open" | "picked" | "right" | "missed" | "wrong" | "rest";
@@ -47,7 +48,7 @@ export function RoundView({
   const tap = (tile: Tile) => {
     if (checked) {
       if (tile.id) setPopup({ text: tile.main, vocab_id: tile.id });
-      else openWord(); // a reading: the word it is of
+      else openWord(); // a right reading: the word it is of
       return;
     }
     const next = new Set(picked);
@@ -91,6 +92,8 @@ export function RoundView({
               key={tile.main}
               type="button"
               aria-pressed={on}
+              // A wrong reading is of no word, so it has no card.
+              disabled={checked && !tile.id && !tile.right}
               data-result={checked ? look : undefined}
               onClick={() => tap(tile)}
               className={`flex min-h-16 min-w-0 flex-col items-center justify-center rounded-md border px-2 py-1 transition-colors ${LOOK[look]}`}
@@ -124,18 +127,7 @@ function Prompt({
   verdict: string | null; // when something was missed or wrong
   onOpen?: () => void; // the word's card, once checked: it has the answer
 }) {
-  // The padding makes it easier to tap without moving the line.
-  const zh = (
-    <button
-      type="button"
-      data-tap="tint"
-      disabled={!onOpen}
-      onClick={onOpen}
-      className="zh -mx-2 -my-1.5 whitespace-nowrap rounded-sm px-2 py-1.5"
-    >
-      {target}
-    </button>
-  );
+  const zh = <QuestionWord onOpen={onOpen}>{target}</QuestionWord>;
   const gloss = shortMeaning(word.english, word.simplified);
   return (
     <div className="space-y-1">

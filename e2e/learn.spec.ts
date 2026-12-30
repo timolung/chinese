@@ -94,7 +94,15 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
     if (await done.isVisible()) break;
     if (await tones.or(round).isVisible()) {
       checks++;
-      if (await tones.isVisible()) await answerTones(page);
+      if (await tones.isVisible()) {
+        const word = main.locator("p.zh").first().getByRole("button");
+        await expect(word).toBeDisabled();
+        await answerTones(page);
+        if (checks === 1) {
+          await word.click();
+          await page.getByRole("button", { name: "Close word definition" }).click();
+        }
+      }
       else await answerRound(page);
       await next.click();
       continue;
