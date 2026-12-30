@@ -279,6 +279,7 @@ html:has(.session-viewport, .bottom-sheet[open], .login-dialog) body {
 /* Shine.tsx: a question that wins a life or time. The characters are filled with the
    metal, and a glint passes over them once. Calm while it is open; won, it lights up. */
 .gold {
+  --metal-text: var(--gold-text);
   --metal-1: var(--gold-1);
   --metal-2: var(--gold-2);
   --metal-3: var(--gold-3);
@@ -288,6 +289,7 @@ html:has(.session-viewport, .bottom-sheet[open], .login-dialog) body {
   color: var(--gold-text);
 }
 .silver {
+  --metal-text: var(--silver-text);
   --metal-1: var(--silver-1);
   --metal-2: var(--silver-2);
   --metal-3: var(--silver-3);
@@ -298,6 +300,7 @@ html:has(.session-viewport, .bottom-sheet[open], .login-dialog) body {
 }
 /* A right answer from 10 in a row on: the word burns like the outline. */
 .word-fire {
+  --metal-text: var(--fire-text);
   --metal-1: var(--fire-3);
   --metal-2: var(--fire-2);
   --metal-3: var(--fire-2);
@@ -306,6 +309,7 @@ html:has(.session-viewport, .bottom-sheet[open], .login-dialog) body {
   --metal-halo: var(--fire-3);
 }
 .word-beam {
+  --metal-text: var(--beam-text);
   --metal-1: var(--beam-3);
   --metal-2: var(--beam-6);
   --metal-3: var(--beam-3);
@@ -314,6 +318,7 @@ html:has(.session-viewport, .bottom-sheet[open], .login-dialog) body {
   --metal-halo: var(--beam-3);
 }
 .word-star {
+  --metal-text: var(--star-text);
   --metal-1: var(--star-shine);
   --metal-2: var(--star-text);
   --metal-3: var(--star-shade);
@@ -357,6 +362,10 @@ html:has(.session-viewport, .bottom-sheet[open], .login-dialog) body {
     linear-gradient(var(--metal-1) 12%, var(--metal-2) 46%, var(--metal-3) 54%, var(--metal-4) 88%);
   -webkit-background-clip: text;
   background-clip: text;
+}
+/* Small text by the word, in one color to stay readable. */
+.won .by-metal {
+  color: var(--metal-text);
 }
 .won .metal {
   filter: drop-shadow(0 0 9px var(--metal-halo));

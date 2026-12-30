@@ -67,7 +67,7 @@ export function FallingWord({
         >
           {text}
         </span>
-        <span className={`text-sm ${result ? "" : "invisible"}`}>{pinyin}</span>
+        <span className={`by-metal text-sm ${result ? "" : "invisible"}`}>{pinyin}</span>
       </div>
     </div>
   );
