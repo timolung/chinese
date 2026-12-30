@@ -396,8 +396,9 @@ don't use it.
   five. It is saved in
   `run.fire` across parts and devices, and the longest run ever in the row
   `streak:lesson`. `flames/` draws it on a canvas: one animation that goes on
-  from exercise to exercise, calms down while you think, and only runs while
-  there is a fire. The sounds and panda have a separate streak that leaves out
+  from exercise to exercise, calms down while you think, and only runs while there
+  is a fire. Getting to 10 throws sparks, 15 streaks of light and 20 stardust
+  (`src/fire/burst.ts`, once, over the whole screen; games too). The sounds and panda have a separate streak that leaves out
   self-grades and resets when the lesson opens. A word that
   misses two sentences or runs out of tries is due tomorrow (`schedule.ts`). A wrong
   sentence puts its word back two steps and a close one back one, inside the

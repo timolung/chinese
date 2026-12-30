@@ -9,7 +9,7 @@ if (typeof window !== "undefined")
   window.addEventListener("pointerup", (e) => (tap = { x: e.clientX, y: e.clientY, at: performance.now() }), true);
 
 export function sendSpark(x: number, y: number, stage: number, onArrive: () => void): void {
-  if (performance.now() - tap.at > 1000) return; // answered with the keyboard
+  if (performance.now() - tap.at > 1000) return onArrive(); // answered with the keyboard
   const from = tap;
   // Up in a curve, faster and faster.
   const path = Array.from({ length: 13 }, (_, i) => {
