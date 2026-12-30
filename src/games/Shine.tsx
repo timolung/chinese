@@ -5,6 +5,7 @@
 // on the left: the right is for the streak (streak/), whose fire also takes the
 // outline; the label goes after it, on top.
 
+import { stageOf } from "../fire/stages.ts";
 import type { Earned } from "./earned.ts";
 import { HEART } from "./LivesLeft.tsx";
 
@@ -12,6 +13,10 @@ const metalOf = (prize: Earned) => (prize.life ? "gold" : "silver");
 
 export const shineOf = (prize: Earned | null, won = false): string =>
   prize ? `${won ? "won" : "at-stake"} ${metalOf(prize)}` : "";
+
+// For a right answer: the prize it won, or else the fire of the streak from 10 on.
+export const shineOfRight = (prize: Earned | null, row: number): string =>
+  shineOf(prize, true) || ["", "", "won word-fire", "won word-beam", "won word-star"][stageOf(row)];
 
 const SPARKS = [
   { left: "14%", top: "26%" },
