@@ -60,6 +60,23 @@ component that can bridge instead.
 - Another session may share this checkout. Check `git status` before
   switching branches; use a `git worktree` if there is work in progress.
 
+## Tests
+
+- **Unit tests are the default.** Put rules, scoring, picking and data
+  checks there, next to the code. A bug fix gets one that fails without
+  the fix.
+- **Feature tests (`e2e/`) are only for core flows:** log in, review,
+  finish a lesson, practice, play a game, read a story, and never lose
+  progress. A new feature doesn't get one by default. Extend an existing
+  flow, or ask first.
+- **Check the outcome, not the details:** progress was saved, the lesson
+  finished. Don't check wording, colors, counts, layout or animation.
+  Find things by button name or role.
+- **If a design change breaks a feature test but the flow still works,
+  the test was too detailed.** Loosen it or move the check to a unit
+  test. Never loosen one to hide a real failure.
+- **Check looks with temporary screenshots**, and don't commit them.
+
 ## Costs
 
 - **Do not spend LLM API credits** (Claude, OpenAI or any other)
