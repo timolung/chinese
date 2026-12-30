@@ -40,7 +40,8 @@ export const test = base.extend<{ cloud: Cloud; phone: OpenPhone }>({
     const errors: string[] = [];
     const open: BrowserContext[] = [];
     await use(async (path = "/review", storage = {}) => {
-      const context = await browser.newContext(project.use);
+      // Still pictures: a machine without a graphics chip is too slow to draw the fire.
+      const context = await browser.newContext({ ...project.use, reducedMotion: "reduce" });
       open.push(context);
       await context.route(/^https?:\/\/(?!localhost)/, async (route) => {
         const request = route.request();

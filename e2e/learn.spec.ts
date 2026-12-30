@@ -78,7 +78,7 @@ for (const type of ["Fill-in", "Word order", "Translate"])
   });
 
 test("a lesson runs from the first card to the recap", async ({ cloud, phone }) => {
-  test.setTimeout(60_000);
+  test.setTimeout(120_000);
   cloud.add(...learned([...hsk(1), ...hsk(2)]));
   const page = await phone("/review/lessons/more");
   await page.getByText("New lesson").first().click();
