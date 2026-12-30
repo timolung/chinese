@@ -1,55 +1,51 @@
 import { expect, it } from "vitest";
-import { grade, skipStage, skipTranslate, startRun, type Run } from "./engine.ts";
-import { afterSentence, type Fire } from "./fire.ts";
+import { grade, skipStage, skipTranslate, startRun, STAGES, type Run } from "./engine.ts";
+import { afterSentence, fireOf, stageOf, type Fire } from "./fire.ts";
 import { addCard, addReview } from "./mixedReview.ts";
 import { gradeOpening, openPart } from "./opening.ts";
 
 const all = () => true;
 
-it("lights on the fifth, grows every three and stops at five", () => {
+it("has its stages at 5, 10, 15 and 20", () => {
   let fire: Fire | undefined;
-  for (let n = 1; n <= 24; n++) {
+  for (let n = 1; n <= 30; n++) {
     fire = afterSentence(fire, "correct");
-    const milestones = [5, 8, 11, 14, 17];
-    const level = milestones.filter((at) => n >= at).length;
-    expect(fire).toEqual({ level, toward: level === 5 ? 0 : n - (milestones[level - 1] ?? 0) });
+    expect(fire).toEqual({ row: n, best: n });
+    expect(stageOf(n)).toBe([5, 10, 15, 20].filter((at) => n >= at).length);
   }
 });
 
-it("loses one for Close, two for a miss, and starts the next three from scratch", () => {
-  const fire = { level: 4, toward: 2 };
-  expect(afterSentence(fire, "partial")).toEqual({ level: 3, toward: 0 });
-  let smaller = afterSentence(fire, "miss");
-  expect(smaller).toEqual({ level: 2, toward: 0 });
-  for (let i = 0; i < 3; i++) smaller = afterSentence(smaller, "correct");
-  expect(smaller).toEqual({ level: 3, toward: 0 });
+it("goes out with a miss", () => {
+  expect(afterSentence({ row: 17, best: 17 }, "miss")).toEqual({ row: 0, best: 17 });
 });
 
-it("takes five to relight, even after a miss while out", () => {
-  let fire = afterSentence({ level: 1, toward: 2 }, "miss");
-  expect(fire).toEqual({ level: 0, toward: 0 });
-  fire = afterSentence(afterSentence(fire, "correct"), "partial");
-  for (let i = 0; i < 4; i++) fire = afterSentence(fire, "correct");
-  expect(fire).toEqual({ level: 0, toward: 4 });
-  expect(afterSentence(fire, "correct")).toEqual({ level: 1, toward: 0 });
+it("loses five for Close, never below none", () => {
+  expect(afterSentence({ row: 16, best: 20 }, "partial")).toEqual({ row: 11, best: 20 });
+  expect(afterSentence({ row: 4, best: 4 }, "partial")).toEqual({ row: 0, best: 4 });
 });
 
-it("counts mixed sentences and self-graded translations", () => {
-  const run = startRun(["a"]);
-  run.part = 1;
-  run.words[0].stage = 3;
-  run.fire = { level: 0, toward: 3 };
-  const review = addReview(run, "b", "correct");
-  const gotIt = grade(review, { outcome: "correct", sentenceId: "s" }, all);
-  expect(gotIt.fire).toEqual({ level: 1, toward: 0 });
-  expect(addReview(gotIt, "c", "miss").fire?.level).toBe(0);
-  const lit = { ...run, fire: { level: 4, toward: 1 } };
-  expect(grade(lit, { outcome: "partial" }, all).fire?.level).toBe(3);
-  expect(grade(lit, { outcome: "miss" }, all).fire?.level).toBe(2);
+it("goes on from a lesson saved with levels", () => {
+  expect(fireOf({ level: 0, toward: 3 })).toEqual({ row: 3, best: 3 });
+  expect(fireOf({ level: 1, toward: 0 }).row).toBe(5);
+  expect(fireOf({ level: 5, toward: 0 }).row).toBe(17);
+  expect(afterSentence({ level: 2, toward: 1 }, "correct")).toEqual({ row: 10, best: 10 });
+});
+
+it("counts every kind of sentence alike, in the lesson and mixed in", () => {
+  const run: Run = { ...startRun(["a"]), part: 1, fire: { row: 12, best: 12 } };
+  const row = (r: Run) => fireOf(r.fire).row;
+  const after = { miss: 0, partial: 7, correct: 13 };
+  for (const outcome of ["miss", "partial", "correct"] as const) {
+    for (const stage of ["fill", "order", "translate"] as const) {
+      const at = { ...run, words: [{ ...run.words[0], stage: STAGES.indexOf(stage) }] };
+      expect(row(grade(at, { outcome, sentenceId: "s" }, all))).toBe(after[outcome]);
+    }
+    expect(row(addReview(run, "b", outcome))).toBe(after[outcome]);
+  }
 });
 
 it("ignores every kind of card, skipped translations and unavailable items", () => {
-  const fire = { level: 2, toward: 1 };
+  const fire = { row: 8, best: 8 };
   const run: Run = { ...startRun(["a"]), fire };
   expect(grade(run, { outcome: "miss" }, all).fire).toEqual(fire);
   expect(addCard(run, "b").fire).toEqual(fire);

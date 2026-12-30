@@ -1,13 +1,27 @@
+// The fire of a lesson: right sentences in a row, and what a miss costs. How it
+// looks is in flames/.
+
 import type { Outcome } from "./engine.ts";
 
-export type Fire = { level: number; toward: number };
+export type Fire = { row: number; best: number }; // best: the longest in this lesson
+type OldFire = { level: number; toward: number }; // lessons begun before 2026-12-30
+export type SavedFire = Fire | OldFire;
 
-export function afterSentence(fire: Fire | undefined, outcome: Outcome): Fire {
-  const { level, toward } = fire ?? { level: 0, toward: 0 };
-  if (outcome !== "correct")
-    return { level: Math.max(0, level - (outcome === "partial" ? 1 : 2)), toward: 0 };
-  if (level === 5) return { level, toward: 0 };
-  return toward + 1 >= (level ? 3 : 5)
-    ? { level: level + 1, toward: 0 }
-    : { level, toward: toward + 1 };
+// A flame, a burning bar, a beam, a white gold beam.
+const STAGES_AT = [5, 10, 15, 20];
+const CLOSE_COSTS = 5;
+
+export const stageOf = (row: number): number => STAGES_AT.filter((at) => row >= at).length;
+
+export function fireOf(saved: SavedFire | undefined): Fire {
+  if (!saved) return { row: 0, best: 0 };
+  if ("row" in saved) return { row: saved.row, best: saved.best ?? saved.row };
+  const row = (saved.level ? 2 + 3 * saved.level : 0) + (saved.toward || 0);
+  return { row, best: row };
+}
+
+export function afterSentence(saved: SavedFire | undefined, outcome: Outcome): Fire {
+  const { row, best } = fireOf(saved);
+  if (outcome === "correct") return { row: row + 1, best: Math.max(best, row + 1) };
+  return { row: outcome === "miss" ? 0 : Math.max(0, row - CLOSE_COSTS), best };
 }

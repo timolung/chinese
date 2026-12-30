@@ -120,8 +120,9 @@ export function LessonSession() {
 
   const header = (place?: Place) => (
     <LessonHeader
+      lessonId={lessonId}
       run={run}
-      fireLevel={runs[lessonId].run.fire?.level ?? 0}
+      fire={runs[lessonId].run.fire}
       place={place}
       onExit={() => {
         stopSentence();

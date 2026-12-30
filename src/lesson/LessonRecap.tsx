@@ -5,7 +5,9 @@ import { PandaCheer } from "../panda/PandaCheer.tsx";
 import { Rings } from "../tap/Rings.tsx";
 import { AwardBadge } from "./AwardBadge.tsx";
 import type { Run } from "./engine.ts";
+import { fireOf, stageOf } from "./fire.ts";
 import { resultsOf } from "./lessonResults.ts";
+import { useBestStreak } from "./streakRecord.ts";
 import { useNewLesson } from "./useNewLesson.ts";
 import { WordResults } from "./WordResults.tsx";
 
@@ -20,6 +22,8 @@ export function LessonRecap({
 }) {
   const { available, start } = useNewLesson();
   const results = resultsOf(run);
+  const longest = fireOf(run.fire).best;
+  const best = useBestStreak();
   return (
     // Clipped at the edge of the screen, so the rings never widen the page.
     <div className="-mx-4 space-y-6 overflow-x-clip px-4">
@@ -37,8 +41,11 @@ export function LessonRecap({
         <p className="mt-2 text-sm text-text-muted">
           {results.exercises} exercises. Redo it or see this summary again in Lessons.
         </p>
-        {run.fire?.level ? (
-          <p className="mt-2 text-sm text-highlight">Finished with fire at level {run.fire.level} of 5.</p>
+        {stageOf(longest) ? (
+          <p className="mt-2 text-sm text-highlight">
+            {longest} sentences right in a row
+            {best > longest ? `. Your best is ${best}.` : ", your best so far."}
+          </p>
         ) : null}
       </div>
       <div className="flex gap-2">

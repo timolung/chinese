@@ -60,7 +60,7 @@ describe("lessons in progress", () => {
     const app = await boot();
     app.s().open(A);
     while (nextWord(app.s().runs[A].run)) answer(app, A);
-    const fire = { level: 3, toward: 2 };
+    const fire = { row: 12, best: 14 };
     const part = openPart(startNextPart({ ...app.s().runs[A].run, fire }));
     app.progress.updateProgress(A, (row) => ({
       ...row!,
@@ -87,7 +87,7 @@ describe("lessons in progress", () => {
     const again = await boot();
     expect(again.s().runs[A].run.fire).toBeUndefined();
     answer(again, A);
-    expect(again.s().runs[A].run.fire).toEqual({ level: 0, toward: 1 });
+    expect(again.s().runs[A].run.fire).toEqual({ row: 1, best: 1 });
   });
 
   it("can be several at once; the last touched is resumed", async () => {
