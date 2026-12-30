@@ -298,3 +298,19 @@ describe("leaving a lesson for good", () => {
     expect(lesson().marked).toBe(false); // done for real
   });
 });
+
+it("a lesson set aside waits, with its parts, until it is opened again", async () => {
+  const app = await boot();
+  app.s().open(A);
+  app.s().save(A, { run: { ...app.s().runs[A].run, turn: 3 } });
+  app.s().setAside();
+  expect(app.latestInProgress(app.s().runs)).toBeNull();
+  app.s().open(B);
+  app.s().save(B, { run: { ...app.s().runs[B].run, turn: 1 } });
+  app.s().finish(B);
+  expect(app.latestInProgress(app.s().runs)).toBeNull();
+  expect(app.inProgress(app.s().runs, A)).toBe(true);
+  app.s().open(A);
+  expect(app.latestInProgress(app.s().runs)).toBe(A);
+  expect(app.s().runs[A].run.turn).toBe(3);
+});

@@ -127,7 +127,7 @@ export function LessonSession() {
     <LessonHeader
       lessonId={lessonId}
       run={run}
-      fire={runs[lessonId].run.fire}
+      live={runs[lessonId].run}
       place={place}
       onExit={() => {
         stopSentence();
@@ -204,7 +204,7 @@ export function LessonSession() {
             save(lessonId, { storyId });
             navigate(`/stories/${storyId}`);
           }}
-          onSkip={() => finishLesson(lessonId, run)}
+          onNone={() => finishLesson(lessonId, run)}
         />
         <div className={`mt-6 ${TOWN}`}><OneLessonTown id={lessonId} now isNew board={false} /></div>
       </>
