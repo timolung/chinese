@@ -2,7 +2,7 @@
 // take a turn or move the word, and a miss only shows the answer.
 //   tone     after its fill-in
 //   sound    after its sentence is built: other words said the same
-//   meaning  once it is finished: other words close to it
+//   meaning  once it is finished: other words similar in meaning
 // Which of them a word can have is up to the caller (lessonCheck.ts).
 
 import { STAGES, type Run, type WordRun } from "./engine.ts";

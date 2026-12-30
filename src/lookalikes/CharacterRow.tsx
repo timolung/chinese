@@ -43,7 +43,7 @@ export function CharacterRow({
       >
         <span className={`zh text-4xl leading-none ${color}`}>{char}</span>
         <span className="min-w-0 flex-1 text-sm">
-          <span className="font-display text-base">{info?.pinyin}</span>{" "}
+          <span className="font-pinyin text-base">{info?.pinyin}</span>{" "}
           <span className="text-text-muted">{deck.meaning?.(char, context)?.label ?? info?.gloss}</span>
         </span>
         {note}

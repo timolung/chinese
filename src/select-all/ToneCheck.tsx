@@ -85,7 +85,7 @@ export function ToneCheck({
                     onClick={() => pick(i, tone)}
                     className={`flex min-h-14 min-w-0 flex-col items-center justify-center rounded-md border transition-colors ${look}`}
                   >
-                    <span className={"font-display " + (syllables[i].length > 4 ? "text-sm" : "text-lg")}>
+                    <span className={"font-pinyin " + (syllables[i].length > 4 ? "text-sm" : "text-lg")}>
                       {withTone(syllables[i], tone)}
                     </span>
                     <span className="text-[11px] opacity-(--faded)">{NAMES[tone]}</span>

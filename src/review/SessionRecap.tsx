@@ -127,7 +127,7 @@ function RecapRow({ row, onTap }: { row: Row; onTap: (r: Row) => void }) {
         <div className="min-w-0">
           <div className="flex items-baseline gap-2">
             <span className="zh text-xl font-medium">{vocab.simplified}</span>
-            <span className="font-display text-xs text-text-dim">
+            <span className="font-pinyin text-xs text-text-dim">
               {vocab.pinyin}
             </span>
           </div>

@@ -138,7 +138,7 @@ export async function record({ app, out, only }) {
           const gap = document.querySelector('[aria-label="missing character"]');
           return {
             chars: [...gap.parentElement.children].map((c) => (c === gap ? null : c.textContent)),
-            pinyin: document.querySelector("main p.font-display").textContent,
+            pinyin: document.querySelector("main p.font-pinyin").textContent,
             choices: [...document.querySelectorAll("main .grid button")].map((b) => b.querySelector(".zh").textContent),
           };
         });

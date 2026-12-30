@@ -43,6 +43,9 @@
 
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
+  /* For pinyin. The display font has no ǎ, ǐ, ǒ, ǔ or ǖ–ǜ, and the marks of the
+     letters borrowed from another font don't line up with its own. */
+  --font-pinyin: var(--font-sans);
   --font-zh:
     "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
     sans-serif;

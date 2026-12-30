@@ -18,7 +18,7 @@ export function OtherReadings({
       {readings.map((r) => (
         <li key={r.pinyin}>
           also{" "}
-          <span className="font-display font-medium text-text">{r.pinyin}</span>:{" "}
+          <span className="font-pinyin font-medium text-text">{r.pinyin}</span>:{" "}
           {r.english.join("; ")}
         </li>
       ))}

@@ -1,7 +1,7 @@
 // One Select all round: tap every tile that fits, Check, see which did, Next.
 // Used by the game and by lessons, inside a .session-viewport that is a flex
 // column. Nothing moves when it is checked: each tile keeps a line free for what
-// it shows then, and the verdict takes the place of the line under the title.
+// it shows then, and what went wrong takes the place of the line under the title.
 
 import { useState } from "react";
 import { shortMeaning } from "../games/meaning.ts";
@@ -88,7 +88,7 @@ export function RoundView({
               onClick={() => tap(tile)}
               className={`flex min-h-16 min-w-0 flex-col items-center justify-center rounded-md border px-2 py-1 transition-colors ${LOOK[look]}`}
             >
-              <span className={words ? "zh text-2xl" : "font-display text-xl"}>{tile.main}</span>
+              <span className={words ? "zh text-2xl" : "font-pinyin text-xl"}>{tile.main}</span>
               <span className="line-clamp-1 min-h-4 text-xs">{checked ? tile.sub : null}</span>
             </button>
           );
@@ -113,7 +113,7 @@ function Prompt({
   verdict,
 }: {
   round: Round;
-  verdict: string | null;
+  verdict: string | null; // when something was missed or wrong
 }) {
   const zh = <span className="zh whitespace-nowrap">{target}</span>;
   const gloss = shortMeaning(word.english, word.simplified);
@@ -122,7 +122,7 @@ function Prompt({
       <h1 className="font-display text-2xl font-medium leading-snug tracking-tight">
         {kind === "sound" ? <>Tap every “{target}” word</> : null}
         {kind === "reading" ? <>Tap every way to say {zh}</> : null}
-        {kind === "meaning" ? <>Tap every word close to {zh}</> : null}
+        {kind === "meaning" ? <>Tap every word similar in meaning to {zh}</> : null}
       </h1>
       <p role="status" className="text-sm text-text-muted">
         {verdict ??
@@ -132,10 +132,10 @@ function Prompt({
   );
 }
 
-function verdict(round: Round, picked: Set<string>): string {
+function verdict(round: Round, picked: Set<string>): string | null {
   const missed = round.tiles.filter((t) => t.right && !picked.has(t.main)).length;
   const wrong = round.tiles.filter((t) => !t.right && picked.has(t.main)).length;
-  if (!missed && !wrong) return "All of them.";
+  if (!missed && !wrong) return null; // the tiles say it
   return [
     missed ? `You missed ${missed}, with the dashed line.` : "",
     wrong ? `${wrong} ${wrong === 1 ? "doesn't" : "don't"} fit.` : "",

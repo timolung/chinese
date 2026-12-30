@@ -35,7 +35,7 @@ export function ReviewCard({ card, flipped, onFlip }: Props) {
         {!flipped && showFrontHints ? (
           <div
             className={
-              "font-display text-xl transition-opacity duration-200 " +
+              "font-pinyin text-xl transition-opacity duration-200 " +
               (peek ? "text-text-muted opacity-100" : "select-none opacity-0")
             }
             aria-hidden={!peek}

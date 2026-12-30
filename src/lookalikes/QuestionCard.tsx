@@ -61,7 +61,7 @@ export function QuestionCard({
             )}
           </span>
         </p>
-        <p className="font-display text-xl">{word.pinyin}</p>
+        <p className="font-pinyin text-xl">{word.pinyin}</p>
         {meaning ? (
           <p className="h-5 truncate text-sm text-text-muted">
             {picked ? shortMeaning(word.english, word.simplified) : null}
@@ -93,7 +93,7 @@ export function QuestionCard({
             }
           >
             <span
-              className={`block h-6 truncate font-display text-base ${meaning ? "absolute inset-x-2 top-1.5" : ""}`}
+              className={`block h-6 truncate font-pinyin text-base ${meaning ? "absolute inset-x-2 top-1.5" : ""}`}
             >
               {missed ? (
                 <>

@@ -32,7 +32,7 @@ for (const language of ["english", "chinese"])
         return copy.textContent;
       });
       const card = main.locator("p.zh").first().locator("..");
-      const pinyin = await card.locator("p.font-display").innerText();
+      const pinyin = await card.locator("p.font-pinyin").innerText();
       const entry = words.find((w) => w.pinyin === pinyin)!;
       const [word, answer, meaning] = examples.find(([w]) => w === entry.simplified)!;
       expect(remaining.delete(word)).toBe(true);
@@ -114,7 +114,7 @@ test("select all ends after three misses and saves the high score", async ({ clo
   for (let turn = 0; turn < 5; turn++) {
     await expect(page.getByText(`${Math.min(turn, 2)} right`, { exact: true })).toBeVisible();
     await answerRound(page, turn < 2);
-    await expect(page.getByText("All of them.")).toHaveCount(turn < 2 ? 1 : 0);
+    await expect(page.getByText(/ fit\.$/)).toHaveCount(turn < 2 ? 0 : 1);
     await next.click();
   }
   await expect(page.getByRole("heading", { name: "New high score" })).toBeVisible();

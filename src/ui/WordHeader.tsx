@@ -64,7 +64,7 @@ export function WordHeader({
           {pinyin ? (
             <span
               className={
-                "font-display font-medium text-text " + pinyinClass[size]
+                "font-pinyin font-medium text-text " + pinyinClass[size]
               }
             >
               {pinyin}

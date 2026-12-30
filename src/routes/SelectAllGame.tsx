@@ -16,7 +16,7 @@ import { useGameFilter } from "../games/useGameFilter.ts";
 import { useGameMusic } from "../games/useGameMusic.ts";
 import { livesLeft, rightCount, type Answer } from "../select-all/game.ts";
 import { Results } from "../select-all/Results.tsx";
-import { nextRound, type Data } from "../select-all/rounds.ts";
+import { nextRound, studied, type Data } from "../select-all/rounds.ts";
 import { RoundView } from "../select-all/RoundView.tsx";
 import { useRoundData } from "../select-all/useRoundData.ts";
 import { BackLink } from "../ui/BackLink.tsx";
@@ -24,9 +24,10 @@ import { BackLink } from "../ui/BackLink.tsx";
 export function SelectAllGame() {
   const { words } = useGameFilter();
   const data = useRoundData();
+  const { data: progress } = useProgress();
   const [game, setGame] = useState(0);
   // The words as they were when the page opened: a sync doesn't change them.
-  const [pool] = useState(words);
+  const [pool] = useState(() => studied(words, progress));
   if (!data) return <p className="text-sm text-text-dim">Loading…</p>;
   return <Game key={game} pool={pool} data={data} onAgain={() => setGame(game + 1)} />;
 }

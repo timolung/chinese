@@ -413,7 +413,7 @@ don't use it.
   used only here; a test fails when a word's answer is too long. Timed goes through every
   word chosen; look-alikes is how many you get before the time is up, with what
   you mixed up compared at the end. Select all has no clock: tap every word that
-  sounds like "shi", every way to say 还, or every word close to 高兴, until the
+  sounds like "shi", every way to say 还, or every word similar in meaning to 高兴, until the
   lives are gone or nothing is left to ask. Its rounds (`select-all/rounds.ts`)
   only use words in the pool, and never offer as wrong a word or reading that could
   pass as right. It is not on the leaderboard. Right answers earn more: in timed a life back

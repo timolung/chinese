@@ -4,7 +4,9 @@ import sets from "../../data/similar-words.json";
 import vocabJson from "../../data/vocab.json";
 import readings from "../../data/word-readings.json";
 import type { Progress, Vocab } from "../data/types.ts";
+import { addCheck } from "../lesson/checks.ts";
 import { STAGES, startRun, type Run } from "../lesson/engine.ts";
+import { themedLessons } from "../lesson/themes.ts";
 import type { Data } from "../select-all/rounds.ts";
 import { lessonCheck } from "./lessonCheck.ts";
 
@@ -41,5 +43,30 @@ describe("lessonCheck", () => {
     expect(found).toMatchObject({ check: { kind: "sound" }, round: { target: "shi" } });
     const shown = found!.round!.tiles.map((t) => t.main);
     for (const w of shown) expect(["是", "十", "书", "买", "吃"]).toContain(w);
+  });
+
+  it("only ever shows words that are known, being learned or in the lesson", () => {
+    const met = vocab.filter((v) => v.hsk_level <= 2);
+    const progress = Object.fromEntries([
+      ...met.map((v, i) => [v.id, { id: v.id, status: i % 2 ? "learned" : "learning" }]),
+      // Starred or opened, but not studied: must not turn up.
+      ...vocab.filter((v) => v.hsk_level > 3).map((v) => [v.id, { id: v.id, status: "new", starred: true }]),
+    ]) as unknown as Progress;
+    const kinds = { sound: 0, reading: 0, meaning: 0 };
+    for (const ids of themedLessons(vocab.filter((v) => v.hsk_level >= 3 && v.hsk_level <= 6), 400)) {
+      const allowed = new Set([...met, ...ids.map((id) => byId.get(id)!)].map((v) => v.simplified));
+      const start = startRun(ids);
+      let run: Run = { ...start, words: start.words.map((w) => ({ ...w, state: "done" as const })) };
+      for (let c = check(run, progress); c; c = check(run, progress)) {
+        run = addCheck(run, c.check);
+        expect(ids).toContain(c.check.id);
+        if (!c.round) continue;
+        kinds[c.round.kind]++;
+        expect(ids).toContain(c.round.word.id);
+        if (c.round.kind !== "reading")
+          for (const t of c.round.tiles) expect(allowed, `${c.round.target}: ${t.main}`).toContain(t.main);
+      }
+    }
+    for (const n of Object.values(kinds)) expect(n).toBeGreaterThan(5);
   });
 });

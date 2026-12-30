@@ -1,11 +1,11 @@
 // The three kinds of Select all round: tap every tile that fits.
 //   sound    every "shi" word, any tone
 //   reading  every way to say 还
-//   meaning  every word close to 高兴
+//   meaning  every word similar in meaning to 高兴
 // Every word on a tile comes from `pool`: words the learner knows or is
 // learning. A round the pool can't fill is null. Pure.
 
-import type { Vocab } from "../data/types.ts";
+import type { Progress, Vocab } from "../data/types.ts";
 import { overlaps, toMeaning } from "../games/meaning.ts";
 import { bare, splitSyllables, toneOf, withTone } from "./pinyin.ts";
 
@@ -32,6 +32,10 @@ export type Data = {
 };
 
 export type Rand = () => number;
+
+// Known or learning. The Games filter can also let in starred words not studied yet.
+export const studied = (words: Vocab[], progress: Progress): Vocab[] =>
+  words.filter((v) => (progress[v.id]?.status ?? "new") !== "new");
 
 const TILES = 6;
 const MAX_RIGHT = 4; // so at least two are wrong

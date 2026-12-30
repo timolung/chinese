@@ -11,7 +11,7 @@ import type { Round } from "./rounds.ts";
 const TITLE: Record<Round["kind"], (target: string) => string> = {
   sound: (t) => `“${t}” words`,
   reading: (t) => `Ways to say ${t}`,
-  meaning: (t) => `Close to ${t}`,
+  meaning: (t) => `Similar in meaning to ${t}`,
 };
 
 export function Results({
@@ -63,7 +63,7 @@ export function Results({
                         }
                         className="min-h-11 text-left"
                       >
-                        <span className={round.kind === "reading" ? "font-display text-lg" : "zh text-xl"}>{t.main}</span>{" "}
+                        <span className={round.kind === "reading" ? "font-pinyin text-lg" : "zh text-xl"}>{t.main}</span>{" "}
                         <span className="text-xs text-text-muted">{t.sub}</span>
                       </button>
                     ))}

@@ -7,7 +7,7 @@
 
 import type { ReactNode } from "react";
 
-const PINYIN = "whitespace-nowrap font-display text-[0.45em] leading-none";
+const PINYIN = "whitespace-nowrap font-pinyin text-[0.45em] leading-none";
 const GLOSS = "w-max max-w-[8em] text-center font-sans text-[0.4em] leading-tight";
 
 export function Annotated({
