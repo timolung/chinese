@@ -16,6 +16,7 @@ import { Membership } from "../leaderboard/Membership.tsx";
 import { KnownGrowthSparkline } from "../stories/KnownGrowthSparkline.tsx";
 import { ProgressStats } from "../profile/ProgressStats.tsx";
 import { ActivityChart } from "../profile/ActivityChart.tsx";
+import { ResetProgress } from "../profile/ResetProgress.tsx";
 import { BackendUrl } from "../profile/BackendUrl.tsx";
 import { useProfileTotals } from "./useProfileTotals.ts";
 
@@ -137,6 +138,8 @@ export function Profile() {
         </a>{" "}
         (CC-BY-SA 4.0).
       </p>
+
+      {auth && auth.profile !== "demo" ? <ResetProgress /> : null /* anyone can log in as demo */}
     </div>
   );
 }
