@@ -109,10 +109,16 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
     }
     if (await card.isVisible()) await rateCard(page, "Good");
     else if (await exercise.isVisible()) {
-      if (++sentences === 5) {
+      if (++sentences === 4) {
         await expect(main.locator(".lesson-flame")).toHaveCount(0);
+        await expect(main.getByRole("img", { name: "Fire lights in 1" })).toBeVisible();
         await answerSentence(page, { advance: false });
         await expect(main.getByRole("img", { name: "Fire level 1 of 5" })).toBeVisible();
+        await page.getByRole("button", { name: "Next", exact: true }).click();
+      } else if (sentences === 15) {
+        await expect(main.locator(".lesson-blaze")).toHaveCount(0);
+        await answerSentence(page, { advance: false });
+        await expect(main.locator(".lesson-blaze")).toBeVisible();
         await page.getByRole("button", { name: "Next", exact: true }).click();
       } else await answerSentence(page);
     } else await onward.click();
