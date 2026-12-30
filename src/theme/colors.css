@@ -73,6 +73,9 @@
   /* A stronger sage than the accent, which looks gray when see-through over a tile. */
   --tap-tint: rgb(144 209 146 / 0.32);
   --drop: #90d192;
+  /* The same on a clay tile (index.css). */
+  --tap-tint-clay: rgb(245 154 88 / 0.32);
+  --drop-clay: #f59a58;
   /* The arrow of a <select>, in the colors of its label. */
   --chevron: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b5ac9e' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
   --chevron-on: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eff4ee' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
@@ -131,6 +134,8 @@
 
   --tap-tint: rgb(39 118 47 / 0.32);
   --drop: #27762f;
+  --tap-tint-clay: rgb(196 92 16 / 0.32);
+  --drop-clay: #c45c10;
   --chevron: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a4f42' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
   --chevron-on: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a3a2d' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
 

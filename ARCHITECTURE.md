@@ -397,7 +397,8 @@ don't use it.
   `run.fire` across parts and devices, and the longest run ever in the row
   `streak:lesson`. `flames/` draws it on a canvas: one animation that goes on
   from exercise to exercise, calms down while you think, and only runs while there
-  is a fire. Getting to 10 throws sparks, 15 streaks of light and 20 stardust
+  is a fire. The count, the bar and the fire move when the spark from your finger lands
+  (`landing.ts`). Getting to 10 throws sparks, 15 streaks of light and 20 stardust
   (`src/fire/burst.ts`, once, over the whole screen; games too). The sounds and panda have a separate streak that leaves out
   self-grades and resets when the lesson opens. A word that
   misses two sentences or runs out of tries is due tomorrow (`schedule.ts`). A wrong
@@ -544,6 +545,8 @@ don't use it.
   | `tint` | words in a text, rows in a list | a tint, nothing moves |
   | `card` | a link stretched over its card with `::after` | a tint on the card |
   | `none` | what is dragged | nothing |
+
+  The drop and the tint are sage, and clay on a clay background (`index.css`).
 
   | `data-sound` | For | Sound |
   |---|---|---|
