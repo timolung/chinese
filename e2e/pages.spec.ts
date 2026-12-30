@@ -83,7 +83,12 @@ test("More lessons returns to the town from a direct link or Words", async ({ ph
 test("logs in, and says so when the password is wrong", async ({ phone, cloud }) => {
   cloud.add(...learned(vocab.slice(0, 41)));
   const page = await phone("/profile", { "auth.v1": "" });
+  const setup = page.getByRole("heading", { name: "Set up your own profile" });
+  await page.getByRole("button", { name: "Custom URL" }).click();
+  await setup.scrollIntoViewIfNeeded();
+  await expect(setup).toBeInViewport();
   await page.getByRole("button", { name: "Demo" }).click();
+  await expect(setup).toHaveCount(0);
   await page.getByPlaceholder("Password").fill("wrong");
   await page.keyboard.press("Enter");
   await expect(page.getByText("Password incorrect")).toBeVisible();

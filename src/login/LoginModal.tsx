@@ -10,8 +10,10 @@ import { checkAuth } from "../data/sync.ts";
 import { resetProgressCache } from "../data/useProgress.ts";
 import { dropLeaveGuard } from "../ui/leaveGuard.ts";
 import { leaveAccount } from "./leaveAccount.ts";
-import { PROFILES, profileLabel } from "./profiles.ts";
+import { PROFILES } from "./profiles.ts";
+import { useProfileLabel } from "./useProfileLabel.ts";
 import { EyeIcon } from "./EyeIcon.tsx";
+import { OwnProfile } from "./OwnProfile.tsx";
 
 function isValidUrl(input: string): boolean {
   try {
@@ -39,6 +41,7 @@ export function LoginModal({ previous, onClose }: Props) {
     previous?.profile === "custom" ? previous.url : "",
   );
   const [password, setPassword] = useState("");
+  const label = useProfileLabel(previous);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(
     previous && !isLoggedIn(previous)
@@ -138,7 +141,7 @@ export function LoginModal({ previous, onClose }: Props) {
           </h2>
           <p className="mt-1 text-sm text-text-muted">
             {onClose && previous
-              ? `${profileLabel(previous.profile)} stays logged in until someone else logs in.`
+              ? `${label} stays logged in until someone else logs in.`
               : "Choose whose progress to sync with."}
           </p>
         </div>
@@ -231,12 +234,14 @@ export function LoginModal({ previous, onClose }: Props) {
             className="min-h-11 flex-1 rounded-md border border-accent-border bg-accent-bg py-2.5 text-sm font-medium text-accent-fg disabled:opacity-40"
           >
             {isCurrent && previous
-              ? `Continue as ${profileLabel(previous.profile)}`
+              ? `Continue as ${label}`
               : busy
                 ? "Checking…"
                 : "Log in"}
           </button>
         </div>
+
+        {profile === "custom" ? <OwnProfile /> : null}
       </form>
     </div>,
     document.body,

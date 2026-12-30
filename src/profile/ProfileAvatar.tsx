@@ -2,13 +2,13 @@
 
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../data/auth.ts";
-import { profileLabel } from "../login/profiles.ts";
+import { useProfileLabel } from "../login/useProfileLabel.ts";
 
 export function ProfileAvatar({ onClick }: { onClick?: () => void }) {
   const auth = useAuth();
   const navigate = useNavigate();
   const onProfile = useLocation().pathname.replace(/\/$/, "") === "/profile";
-  const initial = auth ? profileLabel(auth.profile).charAt(0).toUpperCase() : "?";
+  const initial = useProfileLabel(auth).charAt(0).toUpperCase() || "?";
   return (
     <button
       type="button"

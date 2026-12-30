@@ -32,6 +32,7 @@ import { StorySummary } from "./routes/StorySummary.tsx";
 import { WordList } from "./routes/WordList.tsx";
 import { Profile } from "./routes/Profile.tsx";
 import { ProfilePublisher } from "./routes/ProfilePublisher.tsx";
+import { UsernameGate } from "./routes/UsernameGate.tsx";
 import { Leaderboard } from "./routes/Leaderboard.tsx";
 import { LoginGate } from "./login/LoginGate.tsx";
 import { SettingsModal } from "./settings/SettingsModal.tsx";
@@ -116,6 +117,7 @@ export function App() {
       <StreakBanner />
       <ProfilePublisher />
       <LoginGate />
+      <UsernameGate />
     </>
   );
 }
