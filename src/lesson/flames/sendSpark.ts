@@ -1,4 +1,5 @@
-// A spark that flies from where the finger was to the flame.
+// A spark that flies from where the finger was to the flame. Returns whether it does:
+// not after an answer with the keyboard.
 
 const DOTS = 7;
 const FLIGHT_MS = 380;
@@ -8,8 +9,8 @@ let tap = { x: 0, y: 0, at: -Infinity };
 if (typeof window !== "undefined")
   window.addEventListener("pointerup", (e) => (tap = { x: e.clientX, y: e.clientY, at: performance.now() }), true);
 
-export function sendSpark(x: number, y: number, stage: number, onArrive: () => void): void {
-  if (performance.now() - tap.at > 1000) return onArrive(); // answered with the keyboard
+export function sendSpark(x: number, y: number, stage: number, onArrive: () => void): boolean {
+  if (performance.now() - tap.at > 1000) return false;
   const from = tap;
   // Up in a curve, faster and faster.
   const path = Array.from({ length: 13 }, (_, i) => {
@@ -30,4 +31,5 @@ export function sendSpark(x: number, y: number, stage: number, onArrive: () => v
     };
     flight.oncancel = () => dot.remove();
   }
+  return true;
 }
