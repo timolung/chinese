@@ -1,9 +1,10 @@
 // One town: a river, its name board and up to ten buildings with signs along a street. Has the
 // height of its last plot, and is only drawn near the screen.
 
-import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { MOVES } from "../panda/moves.ts";
 import { Panda } from "../panda/Panda.tsx";
+import { hasPeek, hasSwimmer, Peek, Swimmer } from "./HiddenPandas.tsx";
 import { A, build, L, tree } from "./kit.ts";
 import { kindAt, PER_TOWN, townAt, type Style } from "./route.ts";
 
@@ -82,9 +83,15 @@ export const Town = memo(function Town({ n, theme, buildings, onOpen, onBoard, m
               </radialGradient>
             </defs>
             <g dangerouslySetInnerHTML={{ __html: land }} />
+            {hasSwimmer(n) ? <Swimmer town={n} /> : null}
             {buildings.map((b, i) => (
-              <g key={i} onClick={() => onOpen(n * PER_TOWN + i)} className="cursor-pointer"
-                dangerouslySetInnerHTML={{ __html: drawn(kindAt(n * PER_TOWN + i).kind, spot(i).x, spot(i).y, b) + (b.lanterns ? lanterns(spot(i).x, spot(i).y, b.lanterns) : "") }} />
+              <Fragment key={i}>
+                {hasPeek(n * PER_TOWN + i, b.stage) ? (
+                  <Peek place={n * PER_TOWN + i} kind={kindAt(n * PER_TOWN + i).kind} {...spot(i)} />
+                ) : null}
+                <g onClick={() => onOpen(n * PER_TOWN + i)} className="cursor-pointer"
+                  dangerouslySetInnerHTML={{ __html: drawn(kindAt(n * PER_TOWN + i).kind, spot(i).x, spot(i).y, b) + (b.lanterns ? lanterns(spot(i).x, spot(i).y, b.lanterns) : "") }} />
+              </Fragment>
             ))}
           </svg>
           <button type="button" onClick={onBoard} data-tap="drop"
