@@ -3,6 +3,7 @@
 import type { Progress, Vocab } from "../data/types.ts";
 import { wordId } from "../data/useVocab.ts";
 import { partNumber } from "../lesson/engine.ts";
+import { wasJumped } from "../lesson/jump.ts";
 import { lessonIdFor, wordIdsOf, type Lesson } from "../lesson/lessonRows.ts";
 import { pathLessons } from "../lesson/nextFive.ts";
 import { PART_NAMES } from "../lesson/parts.ts";
@@ -15,6 +16,7 @@ export type RoadLesson = {
   words: string[];
   part?: number; // the one to do, from 1, of a lesson under way
   lesson?: Lesson; // once finished, also while it is being redone
+  skipped?: true; // finished only by a jump
 };
 
 // Begun or finished, in the order they were created, so a lesson keeps its place when it is redone.
@@ -37,23 +39,28 @@ export function lessonRoad(vocab: Vocab[], progress: Progress, lessons: Lesson[]
   const going = begun.findIndex((l) => l.id === latestInProgress(runs));
   const busy = new Set(begun.filter((l) => l.part).flatMap((l) => wordIdsOf(l.id)).map(wordId));
   const next = pathLessons(vocab, progress, busy, Infinity).map((words) => ({ id: lessonIdFor(words), words }));
-  const road: RoadLesson[] = [...begun, ...next];
-  return { road, now: going >= 0 ? going : next.length ? begun.length : -1 };
+  const road: RoadLesson[] = [
+    ...begun.map((l) => (!l.part && wasJumped(progress, l.id) ? { ...l, skipped: true as const } : l)),
+    ...next,
+  ];
+  return { road, now: going >= 0 ? going : next.length ? begun.length : begun.findIndex((l) => l.part) };
 }
 
-export type RoadLevel = { level: number; at: number; left: number };
+export type RoadLevel = { level: number; at: number; left: number; skipped: number };
 
-// The levels with lessons to come: where on the road each begins, and how many it has left.
+// The levels with lessons to come or skipped ones: how many of each, and where on the road the
+// first one is, to come if there are any.
 export function roadLevels(road: RoadLesson[], byId: Map<string, Vocab>): RoadLevel[] {
   const levels = new Map<number, RoadLevel>();
   road.forEach((l, at) => {
-    if (l.part || l.lesson) return;
+    if (l.part || (l.lesson && !l.skipped)) return;
     const level = byId.get(l.words[0])!.hsk_level; // lessons go by their first word
-    const found = levels.get(level);
-    if (found) found.left++;
-    else levels.set(level, { level, at, left: 1 });
+    const found = levels.get(level) ?? { level, at, left: 0, skipped: 0 };
+    levels.set(level, found);
+    if (l.skipped) found.skipped++;
+    else if (found.left++ === 0) found.at = at;
   });
-  return [...levels.values()];
+  return [...levels.values()].sort((a, b) => a.level - b.level);
 }
 
 const hardest = (words: string[], levels: Map<string, Vocab>) =>
@@ -70,7 +77,13 @@ export function lessonsBefore(road: RoadLesson[], id: string, byId: Map<string, 
   return road.slice(0, to).filter((l) => open(l) && (!l.part || hardest(l.words, byId) <= level));
 }
 
-// The same for starting at a level: every lesson of the levels below.
+// What "Reset progress to here" puts back: a skipped lesson and the skipped ones after it.
+export function skippedFrom(road: RoadLesson[], id: string): string[] {
+  const from = road.findIndex((l) => l.id === id);
+  return road[from]?.skipped ? road.slice(from).filter((l) => l.skipped).map((l) => l.id) : [];
+}
+
+// What starting at a level passes over: every lesson of the levels below.
 export function lessonsBelow(level: number, vocab: Vocab[], progress: Progress, road: RoadLesson[], byId: Map<string, Vocab>): RoadLesson[] {
   const going = road.filter((l) => open(l) && l.part && hardest(l.words, byId) < level);
   const busy = new Set(road.filter((l) => l.part).flatMap((l) => l.words).map(wordId));

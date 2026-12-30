@@ -1,20 +1,25 @@
 // Jump ahead on the road after passing a test: the lessons before count as done, like ones marked
 // as complete, and their words as learned. Those words are never due by themselves, or thousands
-// would come up a month later; a miss brings one back. All of it can be taken back.
+// would come up a month later; a miss brings one back. Skipped lessons can be put back.
 // Saved words and lessons carry the time of the jump in their `data`.
 
 import { readData } from "../data/rowData.ts";
 import type { Progress, ProgressRow } from "../data/types.ts";
 import { batchProgress, getAllProgress, updateProgress } from "../data/useProgress.ts";
-import { createInitial, DONE_AFTER, GRAD_REPS, isDone, resetToNew } from "../review/sm2.ts";
-import { completedRow, isMarked, LESSON_ID_PREFIX, newLessonRow } from "./lessonRows.ts";
+import { createInitial, DONE_AFTER, GRAD_REPS, resetToNew } from "../review/sm2.ts";
+import { wordId } from "../data/useVocab.ts";
+import { completedRow, isMarked, newLessonRow, wordIdsOf } from "./lessonRows.ts";
 
 const WAIT = DONE_AFTER + 1;
 const jumpOf = (row: ProgressRow | null | undefined) => readData<{ jump?: number }>(row)?.jump;
-const isLesson = (id: string) => id.startsWith(LESSON_ID_PREFIX);
+const wordsOf = (lessonId: string) => wordIdsOf(lessonId).map(wordId);
 
-export const wasJumped = (row: ProgressRow | null | undefined): boolean =>
-  !!row && isMarked(row) && jumpOf(row) !== undefined;
+// Also by its words: opening a skipped lesson replaces its own `data`.
+export function wasJumped(progress: Progress, id: string): boolean {
+  const row = progress[id];
+  if (!row?.last_reviewed || !isMarked(row)) return false;
+  return jumpOf(row) !== undefined || wordsOf(id).some((w) => jumpOf(progress[w]) !== undefined);
+}
 
 export function jumpedWord(prev: ProgressRow | null, id: string, jump: number): ProgressRow {
   return {
@@ -43,19 +48,24 @@ export function jumpRows(progress: Progress, lessons: Skipped[], missed: Set<str
   });
 }
 
-// The rows that take back the jump a lesson was part of. Words answered since stay, and so do
-// lessons done since. Words that were being learned come up again now.
-export function undoRows(progress: Progress, lessonId: string, now = new Date()): ProgressRow[] {
-  const jump = jumpOf(progress[lessonId]);
-  if (jump === undefined) return [];
-  const due = jumpedWord(null, "", jump).due;
-  return Object.values(progress)
-    .filter((row) => jumpOf(row) === jump && (isLesson(row.id) ? isMarked(row) : isDone(row) && row.due === due))
-    .map((row) =>
-      isLesson(row.id) ? { ...row, last_reviewed: "", data: "" }
-      : row.review_count === 0 ? { ...resetToNew(row, row.id), data: "" }
-      : { ...row, status: "learning", interval_days: 1, reps: 1, due: now.toISOString(), data: "" },
-    );
+// The rows that put skipped lessons back to be done, in this order after everything done so far.
+// Their words are new again, or due now if they were being learned before the jump. Words answered
+// since keep their record.
+export function resetRows(progress: Progress, lessonIds: string[], now: number): ProgressRow[] {
+  return lessonIds.flatMap((id, i) => [
+    ...wordsOf(id).flatMap((w): ProgressRow[] => {
+      const row = progress[w];
+      const jump = jumpOf(row);
+      if (jump === undefined) return [];
+      const untouched = row.status === "learned" && (Date.parse(row.last_reviewed) || 0) < jump;
+      return [
+        !untouched ? { ...row, data: "" }
+        : row.review_count === 0 ? { ...resetToNew(row, w), data: "" }
+        : { ...row, status: "learning", interval_days: 1, reps: 1, due: new Date(now).toISOString(), data: "" },
+      ];
+    }),
+    { ...progress[id], due: new Date(now + i).toISOString(), last_reviewed: "", data: "" },
+  ]);
 }
 
 const save = (rows: ProgressRow[]) =>
@@ -64,4 +74,5 @@ const save = (rows: ProgressRow[]) =>
 export const jumpOver = (lessons: Skipped[], missed: string[]): void =>
   save(jumpRows(getAllProgress(), lessons, new Set(missed), Date.now()));
 
-export const undoJump = (lessonId: string): void => save(undoRows(getAllProgress(), lessonId));
+export const resetSkipped = (lessonIds: string[]): void =>
+  save(resetRows(getAllProgress(), lessonIds, Date.now()));

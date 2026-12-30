@@ -2,10 +2,10 @@
 // finished one, or just its words. Works for a lesson not saved yet too, by the id it would have.
 
 import { useNavigate } from "react-router-dom";
-import { getProgress } from "../data/useProgress.ts";
+import { useProgress } from "../data/useProgress.ts";
 import { vocabById } from "../data/useVocab.ts";
 import { AwardBadge } from "../lesson/AwardBadge.tsx";
-import { undoJump, wasJumped } from "../lesson/jump.ts";
+import { wasJumped } from "../lesson/jump.ts";
 import { wordIdsOf } from "../lesson/lessonRows.ts";
 import { useLessons } from "../lesson/lessons.ts";
 import { LessonUndo } from "../lesson/LessonUndo.tsx";
@@ -19,17 +19,18 @@ export const jumpPath = (id = "") => `/review/lessons/jump/${encodeURIComponent(
 const MAIN = "min-h-11 rounded-md border border-accent-border bg-accent-bg px-4 py-2 text-sm font-medium text-accent-fg";
 const SIDE = "min-h-11 rounded-md border border-border bg-surface px-4 py-2 text-sm text-text";
 
-export function LessonDetails({ id, title, before = 0 }: {
+export function LessonDetails({ id, title, before = 0, onReset }: {
   id: string;
   title: string;
   before?: number; // lessons that a jump to this one would pass over
+  onReset?: () => void; // for a skipped one
 }) {
   const navigate = useNavigate();
   const { runs, open, restart } = useLessonRuns();
   const start = useStartLesson();
   const lesson = useLessons().find((l) => l.id === id);
   const begun = inProgress(runs, id);
-  const jumped = wasJumped(getProgress(id));
+  const jumped = wasJumped(useProgress().data, id);
   const { completed = null, results, marked } = lesson ?? {};
   const words = wordIdsOf(id).filter((w) => vocabById().has(w));
   const total = results?.words.reduce((n, w) => n + w.misses, 0) ?? 0;
@@ -56,12 +57,12 @@ export function LessonDetails({ id, title, before = 0 }: {
           <button type="button" onClick={go(restart)} className={SIDE}>Start over</button>
         ) : null}
         {jumped && !begun ? (
-          <button type="button" onClick={() => undoJump(id)} className={SIDE}>Undo the jump</button>
+          onReset ? <button type="button" onClick={onReset} className={SIDE}>Reset progress to here</button> : null
         ) : before ? null : <LessonUndo id={id} completed={completed} className={SIDE} />}
       </div>
     </>
   );
-  // A lesson to come is opened to jump there, others to see their words.
+  const first = before > 0 || (jumped && !!onReset); // opened to go there, others to see the words
   return (
     <div className="space-y-5">
       <div>
@@ -78,19 +79,19 @@ export function LessonDetails({ id, title, before = 0 }: {
         {completed && !results ? (
           <p className="mt-1 text-sm text-text-muted">
             {jumped
-              ? "You jumped over this lesson, so its words count as learned. Undoing the jump puts back every lesson you skipped with it."
+              ? "You skipped this lesson, so its words count as learned."
               : marked
               ? "Marked as complete. Its words count as known."
               : "This lesson was finished before misses were saved, so this shows each word's flashcard record instead. Redo it to get counts for the lesson."}
           </p>
         ) : null}
       </div>
-      {before ? actions : null}
+      {first ? actions : null}
       <WordResults
         words={results?.words ?? words.map((w) => ({ id: w, misses: null, aside: false }))}
         vocabById={vocabById()}
       />
-      {before ? null : actions}
+      {first ? null : actions}
     </div>
   );
 }

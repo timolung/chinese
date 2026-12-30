@@ -33,7 +33,7 @@ function day(iso: string): string {
 
 export function LessonList() {
   const { data } = useProgress();
-  const lessons = useLessons().filter((l) => !wasJumped(data[l.id])); // could be hundreds
+  const lessons = useLessons().filter((l) => !wasJumped(data, l.id)); // could be hundreds
   const [openWord, setOpenWord] = useState<Vocab>();
   if (lessons.length === 0)
     return (

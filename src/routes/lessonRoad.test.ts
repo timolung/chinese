@@ -1,11 +1,12 @@
 import { expect, it } from "vitest";
 import type { Progress, Vocab } from "../data/types.ts";
 import { startRun, type Run } from "../lesson/engine.ts";
-import { completedRow, lessonFromRow, lessonIdFor, newLessonRow } from "../lesson/lessonRows.ts";
+import { jumpRows, resetRows } from "../lesson/jump.ts";
+import { completedRow, lessonFromRow, lessonIdFor, listLessons, newLessonRow } from "../lesson/lessonRows.ts";
 import { toFiveParts } from "../lesson/parts.ts";
 import { learnOrder } from "../review/queries.ts";
 import { applyRating } from "../review/sm2.ts";
-import { lessonRoad as fullRoad, lessonsBefore, lessonsBelow, partsDone, roadLevels } from "./lessonRoad.ts";
+import { lessonRoad as fullRoad, lessonsBefore, lessonsBelow, partsDone, roadLevels, skippedFrom, type RoadLesson } from "./lessonRoad.ts";
 
 const vocab = Array.from({ length: 40 }, (_, i) => ({ id: `w${i}`, simplified: `字${i}`, hsk_level: 1, english: ["x"], pinyin: "zì" }) as unknown as Vocab);
 const ids = learnOrder(vocab).map((v) => v.id);
@@ -79,9 +80,9 @@ const underWay = (words: string[]) => {
 it("shows every lesson to come, level by level", () => {
   const { road } = fullRoad(levels, {}, [], {});
   expect(road.flatMap((l) => l.words).sort()).toEqual(levels.map((v) => v.id).sort());
-  expect(roadLevels(road, byId)).toEqual([1, 2, 3, 4].map((level, i) => ({ level, at: i * 5, left: 5 })));
+  expect(roadLevels(road, byId)).toEqual([1, 2, 3, 4].map((level, i) => ({ level, at: i * 5, left: 5, skipped: 0 })));
   const begun = fullRoad(levels, {}, ...underWay(["v0", "v1", "v2", "v3", "v4"])).road;
-  expect(roadLevels(begun, byId)[0]).toEqual({ level: 1, at: 1, left: 4 });
+  expect(roadLevels(begun, byId)[0]).toEqual({ level: 1, at: 1, left: 4, skipped: 0 });
 });
 
 it("a jump passes over the lessons to come before it", () => {
@@ -105,4 +106,78 @@ it("starting at a level passes over every word of the levels below, and none of 
   const skipped = lessonsBelow(3, levels, {}, road, byId);
   expect(skipped.flatMap((l) => l.words).sort()).toEqual(levels.slice(0, 50).map((v) => v.id).sort());
   expect(new Set(skipped.map((l) => l.id)).size).toBe(10);
+});
+
+// A learner who jumps, does lessons and goes back, on 5 lessons a level.
+function learner() {
+  let progress: Progress = {};
+  let now = Date.UTC(2026, 11, 30);
+  const save = (rows: Progress[string][]) => {
+    now += 60_000;
+    progress = { ...progress, ...Object.fromEntries(rows.map((r) => [r.id, r])) };
+  };
+  const road = () => fullRoad(levels, progress, listLessons(progress), {});
+  const firstOf = (level: number) => road().road[roadLevels(road().road, byId).find((l) => l.level === level)!.at];
+  return {
+    road,
+    firstOf,
+    jumpTo: (level: number) => save(jumpRows(progress, lessonsBelow(level, levels, progress, road().road, byId), new Set(), now)),
+    resetTo: (level: number) => save(resetRows(progress, skippedFrom(road().road, firstOf(level).id), now)),
+    doNext: () => {
+      const { road: all, now: at } = road();
+      const row = newLessonRow(all[at].id, new Date(now));
+      save([
+        ...all[at].words.map((id) => applyRating(progress[id] ?? null, id, "easy", new Date(now))),
+        { ...completedRow(row, row.id, new Date(now)), data: '{"seen":{}}' },
+      ]);
+      return all[at].id;
+    },
+    // How the road looks: d done, s skipped, and the level of each lesson to come.
+    look: () => road().road.map((l) => (l.skipped ? "s" : l.lesson ? "d" : byId.get(l.words[0])!.hsk_level)).join(""),
+    next: () => byId.get(road().road[road().now].words[0])!.hsk_level,
+  };
+}
+
+it("jumped to 2, then to 4: going back to 2 keeps the first jump", () => {
+  const me = learner();
+  me.jumpTo(2);
+  me.jumpTo(4);
+  expect(me.look()).toBe("sssss" + "sssss" + "sssss" + "44444");
+  me.resetTo(2);
+  expect(me.look()).toBe("sssss" + "22222" + "33333" + "44444");
+  expect(me.next()).toBe(2);
+});
+
+it("jumped to 4 and did two lessons: going back to 1 or 3 keeps those two done", () => {
+  for (const level of [1, 3]) {
+    const me = learner();
+    me.jumpTo(4);
+    const mine = [me.doNext(), me.doNext()];
+    me.resetTo(level);
+    expect(me.look()).toBe(level === 1 ? "dd" + "11111" + "22222" + "33333" + "444" : "ssssssssss" + "dd" + "33333" + "444");
+    expect(me.next()).toBe(level);
+    expect(me.road().road.filter((l) => l.lesson && !l.skipped).map((l) => l.id)).toEqual(mine);
+  }
+});
+
+it("lessons done between two jumps stay done, and one can jump again after going back", () => {
+  const me = learner();
+  me.jumpTo(2);
+  me.doNext();
+  me.jumpTo(4);
+  expect(me.look()).toBe("sssss" + "d" + "ssss" + "sssss" + "44444");
+  me.resetTo(1);
+  expect(me.look()).toBe("d" + "11111" + "2222" + "33333" + "44444");
+  me.jumpTo(4);
+  expect(me.look()).toBe("d" + "sssssssssssssss".slice(1) + "44444");
+});
+
+it("only a skipped lesson can be gone back to", () => {
+  const me = learner();
+  me.jumpTo(2);
+  const mine = me.doNext();
+  const { road, now } = me.road();
+  expect(skippedFrom(road, mine)).toEqual([]);
+  expect(skippedFrom(road, road[now].id)).toEqual([]);
+  expect(skippedFrom(road, road[3].id)).toEqual(road.slice(3, 5).map((l: RoadLesson) => l.id));
 });

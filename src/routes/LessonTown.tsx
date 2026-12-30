@@ -6,6 +6,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useProgress } from "../data/useProgress.ts";
 import { useVocab, vocabById } from "../data/useVocab.ts";
 import { atStory, PARTS } from "../lesson/engine.ts";
+import { resetSkipped } from "../lesson/jump.ts";
 import { useLessons } from "../lesson/lessons.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
 import { LESSON_PATH, useStartLesson } from "../lesson/useStartLesson.ts";
@@ -15,8 +16,9 @@ import { TOWN_RATIO } from "../town/Town.tsx";
 import { Banner } from "../ui/Banner.tsx";
 import { BottomSheet } from "../ui/BottomSheet.tsx";
 import { LESSONS_PATH, moreFromLessonTown } from "../ui/lessonNavigation.ts";
+import { ConfirmReset } from "./ConfirmReset.tsx";
 import { jumpPath, LessonDetails } from "./LessonDetails.tsx";
-import { lessonRoad, lessonsBefore, partsDone, roadLevels } from "./lessonRoad.ts";
+import { lessonRoad, lessonsBefore, partsDone, roadLevels, skippedFrom } from "./lessonRoad.ts";
 import { LessonTownView } from "./LessonTownView.tsx";
 import { levelName, RoadLevels } from "./RoadLevels.tsx";
 
@@ -27,23 +29,33 @@ export function LessonTown() {
   const vocab = useVocab();
   const { data: progress, reloading } = useProgress();
   const lessons = useLessons();
-  const { runs, open } = useLessonRuns();
+  const { runs, open, setAside } = useLessonRuns();
   const start = useStartLesson();
   const { road, now } = useMemo(() => lessonRoad(vocab, progress, lessons, runs), [vocab, progress, lessons, runs]);
   const levels = useMemo(() => roadLevels(road, vocabById()), [road]);
   const [openId, setOpenId] = useState<string | null>(null);
   const [choosing, setChoosing] = useState(false);
+  const [resetting, setResetting] = useState<string[]>();
 
   const at = now < 0 ? road.length - 1 : now; // nothing left to do: the last one
   const current = road[now];
-  const { box, bar, near, middle, away, show } = useRoad(road.length, at, current ? partsDone(current) : 0);
+  const { box, bar, near, middle, away, past, show, follow } = useRoad(road.length, at, current ? partsDone(current) : 0);
   const run = current?.part ? runs[current.id].run : undefined;
   const title = !current ? "Every word has been seen"
     : !run ? "Start lesson"
     : atStory(run) ? "Read the story" : `Continue part ${current.part} of ${PARTS}`;
-  const starts = new Map(levels.slice(1).map((l) => [l.at, `${levelName(l.level)} starts here`]));
+  const toCome = levels.filter((l) => l.left);
+  const starts = new Map(toCome.slice(1).map((l) => [l.at, levelName(l.level)]));
   const seen = vocabById().get(road[middle]?.words[0])?.hsk_level;
   const isNew = useMemo(() => !Object.values(progress).some((r) => r.status !== "new"), [progress]);
+  const up = past && seen ? toCome.find((l) => l.level > seen) : undefined;
+  const reset = (ids: string[]) => {
+    resetSkipped(ids);
+    setAside();
+    setResetting(undefined);
+    setOpenId(null);
+    follow();
+  };
   const act = () => {
     if (!current) return;
     if (!run) return start(current.words);
@@ -58,8 +70,8 @@ export function LessonTown() {
           const place = near[0] + i;
           return (
             <div key={l.id} className="absolute inset-x-0" style={{ top: `${(place / road.length) * 100}%` }}>
-              <LessonTownView lesson={l} place={place} now={place === now} 
-                toCome={starts.get(place) ?? (place === now + 1 ? "Next lesson" : "Jump here")}
+              <LessonTownView lesson={l} place={place} now={place === now} starts={starts.get(place)}
+                toCome={place === now + 1 ? "Next lesson" : "Jump here"} onTest={() => navigate(jumpPath(l.id))}
                 onOpen={() => setOpenId(l.id)} onNow={act} />
             </div>
           );
@@ -73,6 +85,12 @@ export function LessonTown() {
                 {seen ? levelName(seen) : "HSK levels"}
               </button>
             ) : <span />}
+            {up ? (
+              <button type="button" className={`${PILL} border-accent-border! bg-accent-bg! font-medium text-accent-fg!`}
+                onClick={() => show(up.at)}>
+                Jump to {levelName(up.level)}
+              </button>
+            ) : null}
             <button type="button" onClick={() => show(at)} className={PILL}>Now</button>
           </div>
         ) : null}
@@ -97,13 +115,17 @@ export function LessonTown() {
             setChoosing(false);
             show(place);
           }}
-          onTest={levels[0].level < TOP ? () => navigate(jumpPath()) : undefined} />
+          onTest={(toCome[0]?.level ?? TOP) < TOP ? () => navigate(jumpPath()) : undefined} />
       ) : null}
       {openId ? (
         <BottomSheet label="Lesson" onClose={() => setOpenId(null)}>
           <LessonDetails id={openId} title="font-display text-2xl font-medium"
-            before={lessonsBefore(road, openId, vocabById()).length} />
+            before={lessonsBefore(road, openId, vocabById()).length}
+            onReset={() => setResetting(skippedFrom(road, openId))} />
         </BottomSheet>
+      ) : null}
+      {resetting ? (
+        <ConfirmReset count={resetting.length} onNo={() => setResetting(undefined)} onYes={() => reset(resetting)} />
       ) : null}
     </div>
   );
@@ -118,6 +140,7 @@ function useRoad(count: number, now: number, done: number) {
   const [near, setNear] = useState<[number, number]>([0, 0]);
   const [middle, setMiddle] = useState(0); // the town in the middle of the screen
   const [away, setAway] = useState(false);
+  const [past, setPast] = useState(false); // scrolled down until the one to do now is out of sight
   const { key } = useLocation();
 
   // How far the page is from showing a town.
@@ -146,6 +169,7 @@ function useRoad(count: number, now: number, done: number) {
       const [from, to] = [Math.max(0, first - 2), Math.min(count, first + 5)];
       setNear((old) => (old[0] === from && old[1] === to ? old : [from, to]));
       setAway(Math.abs(distance(now)) > (height / count) * 0.7);
+      setPast(top + ((now + 1) / count) * height <= (document.querySelector("header")?.offsetHeight ?? 0));
     };
     look();
     window.addEventListener("scroll", look, { passive: true });
@@ -172,5 +196,7 @@ function useRoad(count: number, now: number, done: number) {
     return () => cancelAnimationFrame(frame);
   }, [key, show, now]);
 
-  return { box, bar, near, middle, away, show };
+  // Go back to the one to do now when it changes.
+  const follow = () => void (touched.current = false);
+  return { box, bar, near, middle, away, past, show, follow };
 }

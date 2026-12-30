@@ -52,6 +52,7 @@ const missedIn = (answers: Answer[]) => answers.filter((a) => !a.right).map((a) 
 function jump(lessons: RoadLesson[], answers: Answer[]) {
   const words = (l: RoadLesson) => l.words.map(wordId);
   jumpOver(lessons.map((l) => ({ id: l.id, words: words(l) })), missedIn(answers).map((v) => v.id));
+  useLessonRuns.getState().setAside();
   void flushProgressNow();
 }
 
