@@ -6,7 +6,7 @@ import { vocabById } from "../data/useVocab.ts";
 export function WordsPreview({ ids }: { ids: string[] }) {
   return (
     <span className="zh flex flex-wrap gap-x-3 text-base">
-      <span className="w-full text-sm">{lessonTheme(ids, vocabById()).label}</span>
+      <span className="w-full text-sm">{lessonTheme(ids, vocabById())}</span>
       {ids.map((id) => (
         <span key={id}>{vocabById().get(id)?.simplified}</span>
       ))}

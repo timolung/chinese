@@ -311,7 +311,7 @@ work to a feature folder.
 |---|---|---|
 | `/` | redirects to `/review` | |
 | `/review`, `/review/session` | Words in Learn, flashcards | `review` |
-| `/review/lessons`, `…/town/:town`, `…/more`, `…/photo`, `…/session`, `…/summary/:lessonId` | lessons, town word lists and photo text | `town`, `lesson` |
+| `/review/lessons`, `…/more`, `…/photo`, `…/session`, `…/summary/:lessonId` | lessons as towns, and photo text | `town`, `lesson` |
 | `/review/sentences`, `…/session` | sentence practice | `sentence-practice` |
 | `/review/games`, `…/timed`, `…/lookalikes`, `…/select-all` | games | `games`, `timed`, `lookalikes`, `select-all` |
 | `/library`, `/library/grammar` | Dictionary, the last tab in Learn | `library`, `sentences` |
@@ -323,7 +323,7 @@ work to a feature folder.
 
 "Dictionary" is still called library in the code and URLs. "Not in HSK" shows the
 other 110,000 or so words of CC-CEDICT instead; they have no progress and no page.
-Lessons opens the town road. Its menu links to Words, Sentences and
+Lessons opens the road of towns, one per lesson, at the lesson to do now. Its menu links to Words, Sentences and
 Dictionary. More on the road opens More lessons and keeps the town in history.
 The old `/feed` and Saved gallery URLs redirect to `/reels`.
 
@@ -419,12 +419,16 @@ don't use it.
   a missed one again after the others. The ones left are saved with the lesson.
   They can be skipped, and redone from the story (`routes/StoryQuestions.tsx`).
   `nextFive.ts` picks the next unseen words within the current HSK level,
-  preferring the first word's section and then its town theme. Untagged
+  preferring the first word's section and then its wider theme. Untagged
   vocabulary follows frequency order. Saved lesson IDs follow their original
-  word order. Towns group lessons by theme and put mixed lessons together.
-  The lesson to do now is drawn as a plan of its building, filled in part by part,
-  and the sign of one under way shows which of the five parts it is in.
-  Each town board opens its word list, with unfinished lessons first.
+  word order. Each lesson is a town (`src/town/`) with a building for each of its
+  five parts: up once the part is done, a plan in clay lines for the one to do
+  now, and a plot before that. The building of a part goes up at the stop after
+  it, and the recap shows the whole town. The kind of town changes with every ten
+  lessons (`route.ts`); its buildings follow from the lesson's id and its road
+  from its place (`layouts.ts`, with a test that nothing overlaps), so nothing is
+  saved. `routes/lessonRoad.ts` puts the towns in order, and a town's board opens
+  the lesson's words.
   "Lesson from a photo" reads simplified Chinese from the camera or photo
   library with a local OCR worker. Learners can edit or paste text and select
   1–14 words. Only the selected vocabulary IDs are saved.

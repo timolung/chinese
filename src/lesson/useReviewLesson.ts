@@ -40,7 +40,7 @@ export function useReviewLesson(): {
 
   return {
     available: wordIds.length > 0,
-    section: wordIds.length ? lessonTheme(wordIds, vocabById()).label : undefined,
+    section: wordIds.length ? lessonTheme(wordIds, vocabById()) : undefined,
     start() {
       if (wordIds.length === 0) return;
       open(createLesson(wordIds));

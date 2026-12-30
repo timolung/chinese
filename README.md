@@ -13,7 +13,7 @@ https://github.com/user-attachments/assets/f06eac07-cb48-4342-a232-791e22647876
 Personal Chinese learning site, built around the HSK 3.0 word list
 (levels 1 to 9, about 11,000 words).
 
-- **Learn**: SM-2 flashcards, themed lesson towns, lessons from photo text,
+- **Learn**: SM-2 flashcards, lessons as small towns, lessons from photo text,
   sentence practice, and games.
 - **Dictionary**: every word with its breakdown, example sentences and
   audio, plus a grammar browser for every level.

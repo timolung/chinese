@@ -10,7 +10,7 @@ const [word] = vocab;
 const PAGES: [path: string, shows: string][] = [
   ["/review", "Due today"],
   ["/review/sentences", "Sentence practice"],
-  ["/review/lessons", "Next lesson"],
+  ["/review/lessons", "Start lesson"],
   ["/review/lessons/more", "New lesson"],
   ["/review/games", "Look-alikes"],
   ["/library", `${vocab.length.toLocaleString("en")} shown`],
@@ -42,8 +42,7 @@ for (const look of ["dark", "light"])
 test("the bare app URL opens Lessons at Now", async ({ phone }) => {
   const page = await phone("");
   await expect(page).toHaveURL(/\/chinese\/#\/review\/lessons$/);
-  expect(await page.evaluate(() => history.state.usr)).toEqual({ lessonsNow: true });
-  await expect(page.getByText("Next lesson", { exact: true })).toBeInViewport();
+  await expect(page.getByText("Part 1 of 5")).toBeInViewport();
 });
 
 for (const desktop of [false, true])
