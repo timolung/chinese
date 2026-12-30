@@ -1,4 +1,4 @@
-// The longest run of right sentences in any lesson, in one synced row.
+// The longest run of right answers in any lesson, in one synced row.
 
 import { normalizeProgressRow } from "../data/normalizeProgressRow.ts";
 import { getProgress, updateProgress, useProgress } from "../data/useProgress.ts";

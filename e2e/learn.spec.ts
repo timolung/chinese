@@ -88,7 +88,7 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
   const tones = main.getByRole("heading", { name: /^Which tones?\?$/ });
   const round = main.getByRole("heading", { name: /^Tap every/ });
   const next = page.getByRole("button", { name: "Next", exact: true });
-  let sentences = 0;
+  let row = 0; // right in a row, cards and sentences
   let checks = 0;
   const starts: string[] = [];
   for (let step = 0; step < 130; step++) {
@@ -109,15 +109,17 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
       await next.click();
       continue;
     }
-    if (await card.isVisible()) await rateCard(page, "Good");
-    else if (await exercise.isVisible()) {
-      const streak = main.locator(".fire-count");
-      if ([5, 10, 15, 20].includes(++sentences)) {
-        await expect(streak).toHaveCount(sentences === 5 ? 0 : 1);
+    const streak = main.locator(".fire-count");
+    if (await card.isVisible()) {
+      await rateCard(page, "Good");
+      if (++row === 5) await expect(streak).toHaveText("5 in a row");
+    } else if (await exercise.isVisible()) {
+      if (++row % 5 === 0) {
+        await expect(streak).toHaveCount(row === 5 ? 0 : 1);
         await answerSentence(page, { advance: false });
         // At once, and on screen however far down the answer is.
-        await expect(streak).toHaveText(`${sentences} in a row`);
-        await expect(streak).toHaveAttribute("data-stage", String(sentences / 5));
+        await expect(streak).toHaveText(`${row} in a row`);
+        await expect(streak).toHaveAttribute("data-stage", String(Math.min(4, row / 5)));
         await expect(streak).toBeInViewport();
         await expect.poll(async () => (await streak.boundingBox())!.y).toBeGreaterThan(60); // under the site's header
         await next.click();
@@ -130,8 +132,8 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
   await expect(done).toBeVisible();
   expect(starts.slice(0, 4)).toEqual(["Start part 2", "Start part 3", "Start part 4", "Skip"]); // the game
   expect(checks).toBeGreaterThanOrEqual(5); // the tones of each word, or its readings
-  await expect(main.getByText(`${sentences} sentences right in a row, your best so far.`)).toBeVisible();
-  await expect.poll(() => cloud.row("streak:lesson")?.correct_count).toBe(sentences);
+  await expect(main.getByText(`${row} right in a row, your best so far.`)).toBeVisible();
+  await expect.poll(() => cloud.row("streak:lesson")?.correct_count).toBe(row);
   await expect.poll(() => cloud.find("lesson:")?.last_reviewed).toBeTruthy();
 });
 

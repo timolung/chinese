@@ -223,7 +223,7 @@ export function LessonSession() {
               if (useLessonRuns.getState().runs[lessonId]?.run !== run) return;
               updateProgress(id, (prev) => applyExtraRating(prev, id, rating));
               recordActivity("card");
-              save(lessonId, { run: addCard(run, id) });
+              save(lessonId, { run: addCard(run, id, OUTCOME[rating]) });
             }}
           />
         </div>

@@ -1,5 +1,5 @@
-// The fire of a lesson: right sentences in a row, and what a miss costs. How it
-// looks is in flames/.
+// The fire of a lesson: right answers in a row, sentences and flashcards, and what
+// a miss costs. How it looks is in flames/.
 
 import type { Outcome } from "./engine.ts";
 
@@ -24,4 +24,10 @@ export function afterSentence(saved: SavedFire | undefined, outcome: Outcome): F
   const { row, best } = fireOf(saved);
   if (outcome === "correct") return { row: row + 1, best: Math.max(best, row + 1) };
   return { row: outcome === "miss" ? 0 : Math.max(0, row - CLOSE_COSTS), best };
+}
+
+// Again, Hard, then Good and Easy. Hard was remembered, but not well: it neither
+// adds nor costs. Not knowing a new word at first sight is no miss.
+export function afterCard(saved: SavedFire | undefined, outcome: Outcome, firstLook = false): SavedFire | undefined {
+  return outcome === "partial" || (outcome === "miss" && firstLook) ? saved : afterSentence(saved, outcome);
 }

@@ -3,6 +3,8 @@ import { grade, skipStage, skipTranslate, startRun, STAGES, type Run } from "./e
 import { afterSentence, fireOf, stageOf, type Fire } from "./fire.ts";
 import { addCard, addReview } from "./mixedReview.ts";
 import { gradeOpening, openNextPart } from "./opening.ts";
+import { cardDone } from "./partFour.ts";
+import { OUTCOME } from "./schedule.ts";
 
 const all = () => true;
 
@@ -44,15 +46,27 @@ it("counts every kind of sentence alike, in the lesson and mixed in", () => {
   }
 });
 
-it("ignores every kind of card, skipped translations and unavailable items", () => {
+it("counts every kind of card: Good and Easy add one, Hard holds, Again puts it out", () => {
+  const word = { ...startRun(["a"]).words[0], shown: 1 };
+  const run: Run = { ...startRun(["a"]), words: [word], fire: { row: 12, best: 12 }, partFour: { left: ["b"], done: 0 } };
+  const opened = { ...openNextPart(run), fire: run.fire };
+  const row = (r: Run) => fireOf(r.fire).row;
+  for (const [rating, after] of [["again", 0], ["hard", 12], ["good", 13], ["easy", 13]] as const) {
+    const outcome = OUTCOME[rating];
+    expect(row(grade(run, { outcome }, all))).toBe(after);
+    expect(row(gradeOpening(opened, rating))).toBe(after);
+    expect(row(addCard(run, "b", outcome))).toBe(after);
+    expect(row(cardDone(run, "b", outcome))).toBe(after);
+  }
+});
+
+it("is not put out by a new word's first card, skipped translations or unavailable items", () => {
   const fire = { row: 8, best: 8 };
   const run: Run = { ...startRun(["a"]), fire };
   expect(grade(run, { outcome: "miss" }, all).fire).toEqual(fire);
-  expect(addCard(run, "b").fire).toEqual(fire);
-  run.part = 1;
-  run.words[0].stage = 3;
-  expect(gradeOpening(openNextPart(run), "again").fire).toEqual(fire);
-  expect(skipTranslate(run).fire).toEqual(fire);
-  expect(skipStage(run, all).fire).toEqual(fire);
+  expect(fireOf(grade(run, { outcome: "correct" }, all).fire).row).toBe(9);
+  const last = { ...run, part: 2, words: [{ ...run.words[0], stage: 3 }] };
+  expect(skipTranslate(last).fire).toEqual(fire);
+  expect(skipStage(last, all).fire).toEqual(fire);
   expect(addReview(run, "b").fire).toEqual(fire);
 });

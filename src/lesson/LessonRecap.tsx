@@ -43,7 +43,7 @@ export function LessonRecap({
         </p>
         {stageOf(longest) ? (
           <p className="mt-2 text-sm text-highlight">
-            {longest} sentences right in a row
+            {longest} right in a row
             {best > longest ? `. Your best is ${best}.` : ", your best so far."}
           </p>
         ) : null}

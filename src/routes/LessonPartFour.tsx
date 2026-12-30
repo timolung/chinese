@@ -11,7 +11,7 @@ import { gameRecord } from "../games/scores.ts";
 import type { Run } from "../lesson/engine.ts";
 import { FlashStep } from "../lesson/FlashStep.tsx";
 import { cardDone, otherWords, scoreToReach } from "../lesson/partFour.ts";
-import { applyExtraRating, extraRating } from "../lesson/schedule.ts";
+import { applyExtraRating, extraRating, OUTCOME } from "../lesson/schedule.ts";
 import { waitsFor } from "../review/waits.ts";
 import type { Place } from "../settings/places.ts";
 import { hasWon, MIN_WORDS, startRound } from "../timed/game.ts";
@@ -54,7 +54,7 @@ export function LessonPartFour({
           onRate={(rating) => {
             updateProgress(id, (prev) => applyExtraRating(prev, id, rating));
             recordActivity("card");
-            onCard(cardDone(run, id));
+            onCard(cardDone(run, id, OUTCOME[rating]));
           }}
         />
       </div>
