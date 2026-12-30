@@ -24,7 +24,7 @@ export function FireBar({ lessonId, fire, progress }: { lessonId: string; fire?:
     if (!animation.set(row, progress) || lessMotion()) return;
     count.current?.animate({ transform: ["scale(1.4)", "scale(1)"] }, { duration: 300, easing: "ease-out" });
     const { left, width, bottom } = canvas.current!.getBoundingClientRect();
-    sendSpark(left + ROOM.side + (width - 2 * ROOM.side) * progress, bottom - ROOM.below - 12, stage, () => animation.feed());
+    sendSpark(left + ROOM.side + (width - 2 * ROOM.side) * progress, bottom - ROOM.below, stage, () => animation.feed());
   }, [row, progress, stage]);
   return (
     <div className="relative h-1 rounded-full bg-border">
@@ -32,13 +32,13 @@ export function FireBar({ lessonId, fire, progress }: { lessonId: string; fire?:
         className={`h-full rounded-full bg-accent duration-200 motion-safe:transition-[width] ${stage ? "invisible" : ""}`}
         style={{ width: `${progress * 100}%` }}
       />
-      <canvas ref={canvas} aria-hidden="true" className="pointer-events-none absolute -bottom-[18px] -left-4 h-24 w-[calc(100%+2rem)]" />
+      <canvas ref={canvas} aria-hidden="true" className="pointer-events-none absolute -bottom-[26px] -left-4 h-[104px] w-[calc(100%+2rem)]" />
       {stage ? (
         <span
           ref={count}
           data-stage={stage}
           // On the side where the flame isn't.
-          className={`fire-count pointer-events-none absolute text-lg font-bold leading-none tabular-nums ${TEXT[stage]} ${stage > 1 ? "bottom-[23px]" : "bottom-3.5"} ${progress > 0.55 ? "left-0 origin-left" : "right-0 origin-right"}`}
+          className={`fire-count pointer-events-none absolute text-lg font-bold leading-none tabular-nums ${TEXT[stage]} ${stage > 1 ? "bottom-[17px]" : "bottom-3"} ${progress > 0.55 ? "left-0 origin-left" : "right-0 origin-right"}`}
         >
           {row} in a row
         </span>

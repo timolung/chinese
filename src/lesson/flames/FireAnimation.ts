@@ -9,11 +9,12 @@ import { stageOf } from "../../fire/stages.ts";
 import { lessMotion } from "../../tap/lessMotion.ts";
 import { drawInside, WAVES } from "./shader.ts";
 
-export const ROOM = { side: 16, below: 18 }; // px
+export const ROOM = { side: 16, below: 28 }; // px, below: from the middle of the bar
 
 type Bit = { kind: "spark" | "smoke"; x: number; y: number; vx: number; vy: number; age: number; life: number; size: number; color: number };
 
 const HEIGHTS = [4, 5, 14, 16, 16]; // of the bar, by stage
+const ROUND = 10 / 32; // of the flame's height: from its foot to the middle of its round part
 const CALM = 0.45; // how fast it moves while you think
 const CALM_AFTER = 2; // seconds
 
@@ -85,15 +86,19 @@ export class FireAnimation {
     if (!this.canvas) return;
     const { left, bottom } = this.canvas.getBoundingClientRect();
     const along = this.width * this.share;
-    burst(this.reached, { x: left + ROOM.side + along, y: bottom - ROOM.below - 12, along, free: 6 });
+    burst(this.reached, { x: left + ROOM.side + along, y: bottom - ROOM.below, along, free: 6 });
     this.reached = 0;
   }
 
   private get width() {
     return (this.canvas?.clientWidth ?? 0) - 2 * ROOM.side;
   }
-  private get bottom() {
+  // Bar and flame are both centered on the thin line of the rest of the bar.
+  private get middle() {
     return (this.canvas?.clientHeight ?? 0) - ROOM.below;
+  }
+  private get bottom() {
+    return this.middle + this.height / 2;
   }
 
   private react(before: number): void {
@@ -109,7 +114,7 @@ export class FireAnimation {
         this.surge = 1;
         if (stageOf(before) < 2) this.front = this.filled;
         // From the beam on nothing leaves the outline, but for the burst in feed().
-        if (stageOf(row) < 3) this.throwSparks(tip, this.bottom - 14);
+        if (stageOf(row) < 3) this.throwSparks(tip, this.middle - 6);
       }
     } else if (row < before && stageOf(before) > 0) this.smoke(row === 0, stageOf(before) > 1);
   }
@@ -138,7 +143,7 @@ export class FireAnimation {
   // Out: from all that burned. Else a little, off the top of the flame.
   private smoke(out: boolean, wholeBar: boolean): void {
     for (let i = 0; i < (out ? 34 : 6); i++)
-      this.bits.push({ kind: "smoke", x: ROOM.side + (out && wholeBar ? Math.random() * this.filled : this.filled + (Math.random() - 0.5) * 12), y: this.bottom - (out ? 6 : this.flame * 0.85), vx: (Math.random() - 0.5) * 16, vy: -18 - Math.random() * 34, age: 0, life: 0.9 + Math.random() * 0.9, size: 4 + Math.random() * 7, color: 0 });
+      this.bits.push({ kind: "smoke", x: ROOM.side + (out && wholeBar ? Math.random() * this.filled : this.filled + (Math.random() - 0.5) * 12), y: this.middle - (out ? 0 : this.flame * 0.55), vx: (Math.random() - 0.5) * 16, vy: -18 - Math.random() * 34, age: 0, life: 0.9 + Math.random() * 0.9, size: 4 + Math.random() * 7, color: 0 });
   }
 
   private start(): void {
@@ -215,7 +220,7 @@ export class FireAnimation {
     const light = (((t * 0.55 - this.filled / 190) % 1) + 1) % 1;
     const leap = burning * (1 - beam) * 0.2 * Math.exp(-(((wave - 0.18) / 0.13) ** 2)) + beam * 0.16 * Math.exp(-(((light - 0.18) / 0.12) ** 2));
     const tall = this.flame * (1 + leap);
-    const foot = [x + this.filled - 3, y + 3] as const;
+    const foot = [x + this.filled - 3, this.middle + this.flame * ROUND] as const;
     const wild = 0.45 + 0.5 * this.pace;
     const flame = tall > 3 ? flamePath("outer", ...foot, tall, t, wild) : null;
 
