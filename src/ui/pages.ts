@@ -1,9 +1,9 @@
-// The pages of the app in their groups, for the menu and the tabs at the top of a group.
+// The pages of the app in their groups, for the menu and the tabs at the top of Review and Media.
 
 import { LESSONS_PATH } from "./lessonNavigation.ts";
 
 export type Page = { to: string; label: string; end?: boolean };
-export type Group = Page & { pages?: Page[] }; // a group opens its first page
+export type Group = Page & { pages?: Page[] }; // a group opens its first page; the others are in its dropdown
 
 export const REVIEW_PAGES: Page[] = [
   { to: "/review", label: "Flashcards", end: true },
@@ -17,7 +17,7 @@ export const MEDIA_PAGES: Page[] = [
 export const GROUPS: Group[] = [
   { to: LESSONS_PATH, label: "Home" },
   { to: "/review", label: "Review", pages: REVIEW_PAGES },
-  { to: "/review/games", label: "Games" },
+  { to: "/review/games", label: "Games", pages: [{ to: "/review/games", label: "Games" }, { to: "/leaderboard", label: "Leaderboard" }] },
   { to: "/stories", label: "Media", pages: MEDIA_PAGES },
   { to: "/profile", label: "Profile" },
 ];
