@@ -1,8 +1,11 @@
 // Where a translation is typed, with Check and, where offered, Skip.
+//
+// The browser owns the text: no `value` here. With one, a redraw while a letter
+// is being typed (the glosses finish loading) put the old text back and lost it.
 
 type Props = {
   lang: "zh-CN" | "en";
-  text: string;
+  text: string; // what onChange last gave; starts empty
   onChange: (text: string) => void;
   checked: boolean; // locks the answer
   onCheck: () => void;
@@ -15,7 +18,6 @@ export function AnswerBox({ lang, text, onChange, checked, onCheck, onSkip }: Pr
     <>
       <textarea
         lang={lang}
-        value={text}
         onChange={(e) => onChange(e.target.value)}
         disabled={checked}
         rows={2}
