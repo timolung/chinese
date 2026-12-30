@@ -1,7 +1,7 @@
 // Are you sure? Before skipped lessons are put back.
 
 import { ConfirmSheet } from "../ui/ConfirmSheet.tsx";
-import { lessons } from "./RoadLevels.tsx";
+import { lessons } from "./roadNames.ts";
 
 export function ConfirmReset({ count, onYes, onNo }: { count: number; onYes: () => void; onNo: () => void }) {
   return (

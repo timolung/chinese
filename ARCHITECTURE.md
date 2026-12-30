@@ -438,8 +438,7 @@ don't use it.
   "Lesson from a photo" reads simplified Chinese from the camera or photo
   library with a local OCR worker. Learners can edit or paste text and select
   1–14 words. Only the selected vocabulary IDs are saved.
-- **Jumping ahead** (`routes/JumpTest.tsx`): the road shows every lesson to come, and its
-  HSK button goes to any level (`routes/RoadLevels.tsx`). Tapping a lesson to come offers to do just that lesson, or to
+- **Jumping ahead** (`routes/JumpTest.tsx`): the road shows every lesson to come. Tapping a lesson to come offers to do just that lesson, or to
   jump there by a test on the words before it (`placement/jumpTest.ts`). "Test my level" finds an HSK level instead
   (`placement/levelTest.ts`). A jump (`lesson/jump.ts`) marks the lessons before as complete and their words as learned, with
   a wait that never comes due. Each row carries the time of the jump in `data`, so skipped lessons are known: "Reset progress to here"

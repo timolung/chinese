@@ -25,6 +25,8 @@
   --mark-soft: #eec4a9;
   --stop: #b05a20; /* in both looks, with white text on it */
   --on-stop: #ffffff;
+  --now: #4b674a; /* the way back to that lesson, also in both looks */
+  --on-now: #ffffff;
   --mark-sage: var(--accent);
   --accent-soft: var(--sage-200);
   /* From the top of a character to its foot, the glint that passes over it,

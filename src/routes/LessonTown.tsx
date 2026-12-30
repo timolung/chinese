@@ -10,7 +10,6 @@ import { resetSkipped } from "../lesson/jump.ts";
 import { useLessons } from "../lesson/lessons.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
 import { LESSON_PATH, useStartLesson } from "../lesson/useStartLesson.ts";
-import { TOP } from "../placement/levelTest.ts";
 import { useDueCards } from "../review/useDueCards.ts";
 import { TOWN_RATIO } from "../town/Town.tsx";
 import { BottomSheet } from "../ui/BottomSheet.tsx";
@@ -20,9 +19,9 @@ import { JourneyEnd } from "./JourneyEnd.tsx";
 import { jumpPath, LessonDetails } from "./LessonDetails.tsx";
 import { lessonRoad, lessonsBefore, partsDone, roadLevels, skippedFrom } from "./lessonRoad.ts";
 import { LessonTownView } from "./LessonTownView.tsx";
-import { levelName, RoadLevels } from "./RoadLevels.tsx";
+import { levelName } from "./roadNames.ts";
 
-const PILL = "min-h-11 rounded-full border border-border bg-surface px-4 text-sm text-text shadow-md";
+const PILL = "min-h-11 rounded-full border px-4 text-sm shadow-md";
 
 export function LessonTown() {
   const navigate = useNavigate();
@@ -34,7 +33,6 @@ export function LessonTown() {
   const { road, now } = useMemo(() => lessonRoad(vocab, progress, lessons, runs), [vocab, progress, lessons, runs]);
   const levels = useMemo(() => roadLevels(road, vocabById()), [road]);
   const [openId, setOpenId] = useState<string | null>(null);
-  const [choosing, setChoosing] = useState(false);
   const [resetting, setResetting] = useState<string[]>();
 
   const places = road.length + 1; // the end of the road is one too
@@ -91,29 +89,18 @@ export function LessonTown() {
       </div>
       {away ? (
         <div className="pb-thumb pointer-events-none fixed inset-x-0 bottom-0 z-10">
-          <div className="mx-auto flex max-w-md justify-between px-4 [&>button]:pointer-events-auto">
-            {levels.length ? (
-              <button type="button" onClick={() => setChoosing(true)} className={PILL}>
-                {seen ? levelName(seen) : "HSK levels"}
-              </button>
-            ) : <span />}
+          <div className="mx-auto flex max-w-md px-4 [&>button]:pointer-events-auto">
             {up ? (
-              <button type="button" className={`${PILL} border-accent-border! bg-accent-bg! font-medium text-accent-fg!`}
-                onClick={() => show(up.at)}>
+              <button type="button" onClick={() => show(up.at)} className={`${PILL} border-border bg-surface text-text`}>
                 Jump to {levelName(up.level)}
               </button>
             ) : null}
-            <button type="button" onClick={() => show(at)} className={PILL}>Now</button>
+            <button type="button" onClick={() => show(at)}
+              className={`${PILL} ml-auto border-transparent bg-[var(--now)] font-medium text-[var(--on-now)]`}>
+              Now
+            </button>
           </div>
         </div>
-      ) : null}
-      {choosing ? (
-        <RoadLevels levels={levels} seen={seen ?? 0} onClose={() => setChoosing(false)}
-          onGo={(place) => {
-            setChoosing(false);
-            show(place);
-          }}
-          onTest={(toCome[0]?.level ?? TOP) < TOP ? () => navigate(jumpPath()) : undefined} />
       ) : null}
       {openId ? (
         <BottomSheet label="Lesson" onClose={() => setOpenId(null)}>

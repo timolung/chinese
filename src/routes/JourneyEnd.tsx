@@ -9,7 +9,7 @@ import { PandaCheer } from "../panda/PandaCheer.tsx";
 import { RoadEnd } from "../town/RoadEnd.tsx";
 import { PRIMARY_BUTTON } from "../ui/BottomBar.tsx";
 import { BottomSheet } from "../ui/BottomSheet.tsx";
-import { lessons } from "./RoadLevels.tsx";
+import { lessons } from "./roadNames.ts";
 
 const SEEN = "road:end"; // a progress row, so that it shows once on all devices
 
