@@ -24,10 +24,10 @@ export function ResetProgress() {
         <ConfirmSheet label="Reset progress" yes={busy ? "Resetting…" : "Reset everything"} no="Keep my progress" busy={busy}
           onYes={() => void reset()} onNo={() => setState("")}>
           <p>
-            This will reset all your progress: learned words, lessons, stories, streaks and game records. You can't undo
-            it here.
+            This will reset all your progress: learned and starred words, lessons, stories, streaks and game records.
+            You can't undo it here.
           </p>
-          <p>Starred words and your settings stay.</p>
+          <p>Your username and settings stay.</p>
           {state === "failed" ? (
             <p role="alert" className="text-highlight">Couldn't reach your sheet, so nothing was reset. Try again when you're online.</p>
           ) : null}

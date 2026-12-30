@@ -40,17 +40,16 @@ async function boot() {
   return { ...(await import("../data/useProgress.ts")), ...(await import("./startOver.ts")) };
 }
 
-it("only stars on words and the name are left, here and in the sheet", async () => {
+it("only the name is left, here and in the sheet", async () => {
   const app = await boot(); // a device that has loaded nothing yet
   expect(await app.resetProgress()).toBe(true);
   await app.flushProgressNow();
   const again = await boot();
   await again.pullProgress();
   for (const { getAllProgress } of [app, again]) {
-    expect(Object.keys(getAllProgress()).sort()).toEqual([starred, "profile:name"].sort());
-    expect(getAllProgress()[starred]).toMatchObject({ starred: true, status: "new", review_count: 0 });
+    expect(Object.keys(getAllProgress())).toEqual(["profile:name"]);
   }
-  expect(sheet[starred].data).toBe("");
+  expect(sheet[starred]).toMatchObject({ starred: false, review_count: 0, data: "" });
 });
 
 it("changes nothing when the sheet can't be reached", async () => {

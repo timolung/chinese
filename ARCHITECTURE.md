@@ -661,7 +661,7 @@ ahead. Otherwise the newest version of a row wins.
 
 "Reset progress" on the Profile page (`profile/startOver.ts`) loads the sheet, then overwrites every
 row but `profile:` ones with `status: "erased"` and blank fields, as a sheet can't lose a row. The app
-drops such rows when it loads them, so they are gone on every device. Stars on words are put back.
+drops such rows when it loads them, so they are gone on every device.
 
 Key client-side pieces (in `src/data/`):
 
