@@ -177,6 +177,7 @@ test("a right reading or its word opens the word card once checked", async ({ cl
   expect((await word.boundingBox())!.height).toBeGreaterThanOrEqual(44);
 
   await answerRound(page);
+  await expect.poll(() => tile.evaluate((el) => el.getAnimations().length)).toBe(0); // or it is still pressed in
   expect(await main.locator("h1").boundingBox()).toEqual(title);
   expect((await tile.boundingBox())!.height).toBe(height);
   const text = await word.innerText();
