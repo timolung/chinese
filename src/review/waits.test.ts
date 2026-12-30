@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { normalizeProgressRow } from "../data/normalizeProgressRow.ts";
-import { buildQueue } from "./queries.ts";
+import { buildQueue, countDue, countSection } from "./queries.ts";
 import { applyRating, isDone, markLearned } from "./sm2.ts";
 import { formatDays, waitsFor } from "./waits.ts";
 
@@ -48,6 +48,15 @@ it("shuffles due cards without losing any", () => {
   const queue = buildQueue(vocab, progress, { kind: "due" });
   expect(queue).not.toEqual(ids);
   expect([...queue].sort()).toEqual(ids);
+});
+
+it("still counts a word that is done as learned, and offers it in practice", () => {
+  const vocab = [{ id: "w", simplified: "w", pinyin: "", english: [], hsk_level: 1 as const, section: "time" }];
+  const progress = { w: normalizeProgressRow({ id: "w", status: "learned", interval_days: 313, due: "2020-01-01T00:00:00Z" }) };
+  expect(countDue(vocab, progress).total).toBe(0);
+  expect(buildQueue(vocab, progress, { kind: "due" })).toEqual([]);
+  expect(countSection(vocab, progress, "time")).toMatchObject({ due: 0, learned: 1 });
+  expect(buildQueue(vocab, progress, { kind: "learned" })).toEqual(["w"]);
 });
 
 it("offers new words most common first, whatever their section", () => {
