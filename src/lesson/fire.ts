@@ -8,8 +8,9 @@ type OldFire = { level: number; toward: number }; // lessons begun before 2026-1
 export type SavedFire = Fire | OldFire;
 
 // A flame, a burning bar, a beam, a golden beam.
-const STAGES_AT = [5, 10, 15, 25];
+const STAGES_AT = [5, 10, 15, 20];
 const CLOSE_COSTS = 3;
+const MISSED_COSTS = 5; // by your own judgment
 
 export const stageOf = (row: number): number => STAGES_AT.filter((at) => row >= at).length;
 export const isNextStage = (row: number): boolean => row > STAGES_AT[0] && STAGES_AT.includes(row + 1);
@@ -26,5 +27,6 @@ export function fireOf(saved: SavedFire | undefined): Fire {
 export function afterSentence(saved: SavedFire | undefined, outcome: Outcome, judgedByApp: boolean): Fire {
   const { row, best } = fireOf(saved);
   if (outcome === "correct") return { row: row + 1, best: Math.max(best, row + 1) };
-  return { row: outcome === "miss" && judgedByApp ? 0 : Math.max(0, row - CLOSE_COSTS), best };
+  if (outcome === "miss" && judgedByApp) return { row: 0, best };
+  return { row: Math.max(0, row - (outcome === "miss" ? MISSED_COSTS : CLOSE_COSTS)), best };
 }

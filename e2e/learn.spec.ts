@@ -110,7 +110,7 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
     if (await card.isVisible()) await rateCard(page, "Good");
     else if (await exercise.isVisible()) {
       const streak = main.locator(".fire-count");
-      if ([5, 10, 15].includes(++sentences)) {
+      if ([5, 10, 15, 20].includes(++sentences)) {
         await expect(streak).toHaveCount(sentences === 5 ? 0 : 1);
         await answerSentence(page, { advance: false });
         // At once, and on screen however far down the answer is.

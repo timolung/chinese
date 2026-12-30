@@ -6,13 +6,13 @@ import { gradeOpening, openPart } from "./opening.ts";
 
 const all = () => true;
 
-it("has its stages at 5, 10, 15 and 25, and shows the next one just before, but never the first", () => {
+it("has its stages at 5, 10, 15 and 20, and shows the next one just before, but never the first", () => {
   let fire: Fire | undefined;
   for (let n = 1; n <= 30; n++) {
     fire = afterSentence(fire, "correct", true);
     expect(fire).toEqual({ row: n, best: n });
-    expect(stageOf(n)).toBe([5, 10, 15, 25].filter((at) => n >= at).length);
-    expect(isNextStage(n)).toBe([9, 14, 24].includes(n));
+    expect(stageOf(n)).toBe([5, 10, 15, 20].filter((at) => n >= at).length);
+    expect(isNextStage(n)).toBe([9, 14, 19].includes(n));
   }
 });
 
@@ -20,11 +20,12 @@ it("goes out when the app finds an answer wrong", () => {
   expect(afterSentence({ row: 17, best: 17 }, "miss", true)).toEqual({ row: 0, best: 17 });
 });
 
-it("loses three for Close and for your own Missed, never below none", () => {
+it("loses three for Close and five for your own Missed, never below none", () => {
   const fire = { row: 16, best: 20 };
   expect(afterSentence(fire, "partial", true)).toEqual({ row: 13, best: 20 });
-  expect(afterSentence(fire, "miss", false)).toEqual({ row: 13, best: 20 });
+  expect(afterSentence(fire, "miss", false)).toEqual({ row: 11, best: 20 });
   expect(afterSentence({ row: 2, best: 2 }, "partial", false)).toEqual({ row: 0, best: 2 });
+  expect(afterSentence({ row: 4, best: 4 }, "miss", false)).toEqual({ row: 0, best: 4 });
 });
 
 it("goes on from a lesson saved with levels", () => {
@@ -39,11 +40,11 @@ it("only goes out for a fill-in, in the lesson and mixed in", () => {
   const at = (stage: (typeof STAGES)[number]): Run => ({ ...run, words: [{ ...run.words[0], stage: STAGES.indexOf(stage) }] });
   const row = (r: Run) => fireOf(r.fire).row;
   expect(row(grade(at("fill"), { outcome: "miss" }, all))).toBe(0);
-  expect(row(grade(at("order"), { outcome: "miss" }, all))).toBe(9);
-  expect(row(grade(at("translate"), { outcome: "miss" }, all))).toBe(9);
+  expect(row(grade(at("order"), { outcome: "miss" }, all))).toBe(7);
+  expect(row(grade(at("translate"), { outcome: "miss" }, all))).toBe(7);
   expect(row(grade(at("translate"), { outcome: "correct", sentenceId: "s" }, all))).toBe(13);
   expect(row(addReview(run, "b", "miss", true))).toBe(0);
-  expect(row(addReview(run, "b", "miss"))).toBe(9);
+  expect(row(addReview(run, "b", "miss"))).toBe(7);
 });
 
 it("ignores every kind of card, skipped translations and unavailable items", () => {
