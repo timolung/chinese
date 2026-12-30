@@ -5,7 +5,7 @@ import { useLayoutEffect, useRef } from "react";
 import type { SetURLSearchParams } from "react-router-dom";
 
 const KEY = "library.filters.v1";
-const SAVED = ["hsk", "status", "starred", "section"];
+const SAVED = ["hsk", "status", "starred", "section", "other"];
 
 export function useSavedFilters(sp: URLSearchParams, setSp: SetURLSearchParams): void {
   const opened = useRef(false);

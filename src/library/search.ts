@@ -1,6 +1,6 @@
 import type { Vocab } from "../data/types";
 
-function normalize(s: string): string {
+export function normalize(s: string): string {
   return s
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
@@ -9,7 +9,7 @@ function normalize(s: string): string {
     .toLowerCase();
 }
 
-function stripSpaces(s: string): string {
+export function stripSpaces(s: string): string {
   return s.replace(/\s+/g, "");
 }
 
@@ -31,23 +31,39 @@ function tokenScore(tok: string, needle: string): number {
   return 0;
 }
 
-export function scoreQuery(v: Vocab, q: string): number {
-  const compactNeedle = stripSpaces(normalize(q));
-  if (!compactNeedle) return 1;
-  const englishNeedle = normalize(q).trim();
-  let best = 0;
-  best = Math.max(best, fullFieldScore(normalize(v.simplified), compactNeedle));
-  best = Math.max(
-    best,
-    fullFieldScore(stripSpaces(normalize(v.pinyin)), compactNeedle),
+type Needle = { compact: string; english: string };
+export const needleOf = (q: string): Needle => ({
+  compact: stripSpaces(normalize(q)),
+  english: normalize(q).trim(),
+});
+
+export const scoreQuery = (v: Vocab, q: string): number =>
+  scoreFields(
+    {
+      simplified: normalize(v.simplified),
+      pinyin: stripSpaces(normalize(v.pinyin)),
+      english: v.english.map(normalize),
+    },
+    needleOf(q),
   );
-  const singleWord = !/\s/.test(englishNeedle);
-  for (const e of v.english) {
-    const field = normalize(e);
-    best = Math.max(best, fullFieldScore(field, englishNeedle));
+
+// `fields`: normalized, and the pinyin without spaces.
+export function scoreFields(
+  fields: { simplified: string; pinyin: string; english: string[] },
+  needle: Needle,
+): number {
+  if (!needle.compact) return 1;
+  let best = Math.max(
+    fullFieldScore(fields.simplified, needle.compact),
+    fullFieldScore(fields.pinyin, needle.compact),
+  );
+  const singleWord = !/\s/.test(needle.english);
+  for (const field of fields.english) {
+    if (!field.includes(needle.english)) continue;
+    best = Math.max(best, fullFieldScore(field, needle.english));
     if (singleWord) {
       for (const tok of field.split(WORD_SEP)) {
-        best = Math.max(best, tokenScore(tok, englishNeedle));
+        best = Math.max(best, tokenScore(tok, needle.english));
       }
     }
   }

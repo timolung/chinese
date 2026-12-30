@@ -320,7 +320,8 @@ work to a feature folder.
 | `/profile` | streak, charts, leaderboard name, log out | `profile`, `leaderboard`, `login` |
 | `/leaderboard` | how members compare | `leaderboard` |
 
-"Dictionary" is still called library in the code and URLs.
+"Dictionary" is still called library in the code and URLs. "Not in HSK" shows the
+other 110,000 or so words of CC-CEDICT instead; they have no progress and no page.
 Lessons opens the town road. Its menu links to Words, Sentences and
 Dictionary. More on the road opens More lessons and keeps the town in history.
 The old `/feed` and Saved gallery URLs redirect to `/reels`.

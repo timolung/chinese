@@ -3,20 +3,20 @@
 // is mirrored to the URL search params so filter combos are linkable.
 
 import { useMemo } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { useVocab } from "../data/useVocab.ts";
-import { updateProgress, useProgress } from "../data/useProgress.ts";
+import { useProgress } from "../data/useProgress.ts";
+import { OtherWordRows } from "../library/OtherWordRows.tsx";
+import { otherWords, searchOther } from "../library/otherWords.ts";
 import { SearchInput } from "../library/SearchInput.tsx";
 import { useSavedFilters } from "../library/useSavedFilters.ts";
 import { useWordSearch } from "../library/useWordSearch.ts";
+import { WordRow } from "../library/WordRow.tsx";
+import { useCedictMap } from "../stories/useCedictMap.ts";
 import { Pager } from "../ui/Pager.tsx";
-import { autoSpeak } from "../speech/autoSpeak.ts";
-import { toggleStarred } from "../review/sm2.ts";
-import { toggleKnown } from "../review/toggleKnown.ts";
 import { LevelPicker } from "../ui/LevelPicker.tsx";
 import { Chip } from "../ui/Chip.tsx";
 import sectionsJson from "../../data/sections.json";
-import type { ProgressRow } from "../data/types.ts";
 
 type SectionsDoc = { sections: string[] };
 
@@ -25,12 +25,15 @@ const PAGE_SIZE = 50;
 // HSK 3.0 levels. 7 represents the merged "7+" tier (formerly 7/8/9).
 type HskLevel = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
+const NO_FILTERS = { hsk: new Set<HskLevel>(), status: new Set<never>(), starred: "any", section: "all" } as const;
+
 type ParsedParams = {
   q: string;
   hsk: Set<HskLevel>;
   status: Set<"new" | "learning" | "learned">;
   starred: "any" | "yes" | "no";
   section: string | "all";
+  other: boolean; // words outside the HSK list instead
   page: number;
 };
 
@@ -50,7 +53,8 @@ function parseParams(sp: URLSearchParams): ParsedParams {
     starredRaw === "yes" || starredRaw === "no" ? starredRaw : "any";
   const section = sp.get("section") ?? "all";
   const page = Math.max(1, Number(sp.get("page") ?? "1") || 1);
-  return { q, hsk, status, starred, section, page };
+  const other = sp.get("other") === "1";
+  return { q, hsk, status, starred, section, other, page };
 }
 
 function writeParams(sp: URLSearchParams, p: ParsedParams): URLSearchParams {
@@ -65,6 +69,8 @@ function writeParams(sp: URLSearchParams, p: ParsedParams): URLSearchParams {
   else next.delete("starred");
   if (p.section !== "all") next.set("section", p.section);
   else next.delete("section");
+  if (p.other) next.set("other", "1");
+  else next.delete("other");
   if (p.page > 1) next.set("page", String(p.page));
   else next.delete("page");
   return next;
@@ -116,10 +122,17 @@ export function Library() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vocab, progress, spKey, score]);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const { map: dictionary, failed, retry } = useCedictMap(parsed.other);
+  const others = useMemo(
+    () => (dictionary ? otherWords(dictionary, new Set(vocab.map((v) => v.simplified))) : null),
+    [dictionary, vocab],
+  );
+  const otherHits = useMemo(() => (others ? searchOther(others, parsed.q) : []), [others, parsed.q]);
+  const shown = parsed.other ? otherHits : filtered;
+
+  const totalPages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
   const page = Math.min(parsed.page, totalPages);
   const start = (page - 1) * PAGE_SIZE;
-  const pageItems = filtered.slice(start, start + PAGE_SIZE);
   const pager = <Pager page={page} totalPages={totalPages} onGo={(n) => patch({ page: n })} />;
 
   function toggleStatus(s: "new" | "learning" | "learned") {
@@ -141,7 +154,8 @@ export function Library() {
       parsed.hsk.size > 0 ||
       parsed.status.size > 0 ||
       parsed.starred !== "any" ||
-      parsed.section !== "all"
+      parsed.section !== "all" ||
+      parsed.other
     );
   }
 
@@ -152,28 +166,37 @@ export function Library() {
           Dictionary
         </h1>
         <p className="mt-1 text-sm text-text-muted">
-          {filtered.length.toLocaleString()} of{" "}
-          {vocab.length.toLocaleString()} shown
+          {parsed.other && !others
+            ? failed
+              ? "The dictionary couldn't be loaded"
+              : "Loading the dictionary…"
+            : `${shown.length.toLocaleString()} of ${(others ?? vocab).length.toLocaleString()} shown`}
+          {failed && parsed.other ? (
+            <button onClick={retry} className="ml-2 min-h-11 text-accent underline">
+              Try again
+            </button>
+          ) : null}
           {anyFilter() ? (
             <>
-              {" · "}
-              <button
-                onClick={() =>
-                  setSp(
-                    writeParams(sp, {
-                      q: "",
-                      hsk: new Set(),
-                      status: new Set(),
-                      starred: "any",
-                      section: "all",
-                      page: 1,
-                    }),
-                  )
-                }
-                className="underline text-accent"
-              >
-                clear filters
-              </button>
+                  {" · "}
+                  <button
+                    onClick={() =>
+                      setSp(
+                        writeParams(sp, {
+                          q: "",
+                          hsk: new Set(),
+                          status: new Set(),
+                          starred: "any",
+                          section: "all",
+                          other: false,
+                          page: 1,
+                        }),
+                      )
+                    }
+                    className="underline text-accent"
+                  >
+                    clear filters
+                  </button>
             </>
           ) : null}
         </p>
@@ -195,11 +218,20 @@ export function Library() {
             <LevelPicker
               levels={[...parsed.hsk]}
               // replace: a slide would otherwise add a back step per level.
-              onChange={(next) => patch({ hsk: new Set(next as HskLevel[]), resetPage: true }, { replace: true })}
+              onChange={(next) => patch({ hsk: new Set(next as HskLevel[]), other: false, resetPage: true }, { replace: true })}
               size="sm"
             />
           </div>
+          <Chip
+            label="Not in HSK"
+            tall
+            active={parsed.other}
+            // The other filters are about HSK words and your progress with them.
+            onClick={() => patch({ ...NO_FILTERS, other: !parsed.other, resetPage: true })}
+          />
         </FilterRow>
+        {parsed.other ? null : (
+          <>
         <FilterRow label="Status">
           {(["new", "learning", "learned"] as const).map((s) => (
             <Chip
@@ -242,51 +274,30 @@ export function Library() {
             ))}
           </select>
         </FilterRow>
+          </>
+        )}
       </section>
 
-      {pager}
-      <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface">
-        {pageItems.length === 0 ? (
-          <li className="px-4 py-8 text-center text-sm text-text-dim">
-            No words match these filters.
-          </li>
-        ) : (
-          pageItems.map((v) => {
-            const p = progress[v.id] ?? null;
-            return (
-              <li key={v.id} className="px-3 py-3 sm:px-4">
-                <div className="flex items-baseline justify-between gap-2">
-                  <Link
-                    to={`/word/${v.id}`}
-                    state={{ fromLibrarySearch: sp.toString() }}
-                    onClick={() => autoSpeak("library", v.simplified)}
-                    data-tap="tint"
-                    className="flex min-w-0 flex-1 items-baseline gap-2"
-                  >
-                    <span className="zh text-2xl text-text">{v.simplified}</span>
-                    <span className="truncate text-sm text-text-muted">
-                      {v.pinyin}
-                    </span>
-                  </Link>
-                  <RowActions id={v.id} progress={p} />
-                </div>
-                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-text-muted">
-                  <span className="truncate">{v.english[0]}</span>
-                  <span className="rounded-sm bg-surface-raised px-1.5 py-0.5">
-                    HSK {v.hsk_level}
-                  </span>
-                  <span className="rounded-sm bg-surface-raised px-1.5 py-0.5">
-                    {v.section ?? "—"}
-                  </span>
-                  <StatusBadge status={p?.status ?? "new"} />
-                </div>
+      {parsed.other && !others ? null : (
+        <>
+          {pager}
+          <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface">
+            {shown.length === 0 ? (
+              <li className="px-4 py-8 text-center text-sm text-text-dim">
+                No words match these filters.
               </li>
-            );
-          })
-        )}
-      </ul>
+            ) : parsed.other ? (
+              <OtherWordRows words={otherHits.slice(start, start + PAGE_SIZE)} />
+            ) : (
+              filtered.slice(start, start + PAGE_SIZE).map((v) => (
+                <WordRow key={v.id} word={v} progress={progress[v.id] ?? null} search={sp.toString()} />
+              ))
+            )}
+          </ul>
 
-      {pager}
+          {pager}
+        </>
+      )}
     </div>
   );
 }
@@ -304,59 +315,6 @@ function FilterRow({
         {label}
       </span>
       <div className="flex flex-wrap items-center gap-1.5">{children}</div>
-    </div>
-  );
-}
-
-function StatusBadge({
-  status,
-}: {
-  status: "new" | "learning" | "learned";
-}) {
-  const cls =
-    status === "learned"
-      ? "bg-accent-bg text-accent-soft"
-      : status === "learning"
-        ? "bg-surface-raised text-highlight"
-        : "bg-surface-raised text-text-muted";
-  return <span className={`rounded-sm px-1.5 py-0.5 ${cls}`}>{status}</span>;
-}
-
-function RowActions({
-  id,
-  progress,
-}: {
-  id: string;
-  progress: ProgressRow | null;
-}) {
-  const starred = progress?.starred ?? false;
-  const isLearned = progress?.status === "learned";
-  return (
-    <div className="flex shrink-0 items-center gap-1">
-      <button
-        aria-label={starred ? "Unstar" : "Star"}
-        aria-pressed={starred}
-        onClick={() =>
-          updateProgress(id, (prev) => toggleStarred(prev, id))
-        }
-        className={
-          "rounded-sm px-2 py-1 text-lg transition-colors " +
-          (starred ? "text-mark" : "text-text-dim")
-        }
-      >
-        {starred ? "★" : "☆"}
-      </button>
-      <button
-        aria-label={isLearned ? "Mark not known" : "Mark known"}
-        aria-pressed={isLearned}
-        onClick={() => toggleKnown(id)}
-        className={
-          "rounded-sm px-2 py-1 text-lg transition-colors " +
-          (isLearned ? "text-accent" : "text-text-dim")
-        }
-      >
-        {isLearned ? "☑" : "☐"}
-      </button>
     </div>
   );
 }
