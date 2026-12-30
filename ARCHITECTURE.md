@@ -392,7 +392,7 @@ don't use it.
   also of mixed-in words, the words of part 4's game and the questions about the story
   (`fire.ts`). A miss in the game costs only a life. On a flashcard Good and Easy add one, Hard neither adds nor costs, and
   Again puts it out, except at first sight of a new word. It is a flame on an orange bar from 5, a burning bar from 10, a beam from 15,
-  a white gold one from 20. A miss puts it out, also your own "Missed"; "Close" costs
+  from 20 a white gold star with the bar as its tail. A miss puts it out, also your own "Missed"; "Close" costs
   five. It is saved in
   `run.fire` across parts and devices, and the longest run ever in the row
   `streak:lesson`. `flames/` draws it on a canvas: one animation that goes on
