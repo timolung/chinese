@@ -59,7 +59,7 @@ export function WordResults({
                       Flashcards: {missLabel(w.stats.wrong).toLowerCase()} in{" "}
                       {w.stats.reviewed}{" "}
                       {w.stats.reviewed === 1 ? "review" : "reviews"}
-                      {w.stats.next ? ` · next ${w.stats.next}` : ""}
+                      {w.stats.next ? ` · ${w.stats.next.toLowerCase()}` : ""}
                     </p>
                   ) : (
                     <p className="mt-1 text-xs text-text-dim">
