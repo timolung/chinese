@@ -76,10 +76,21 @@ export function LevelPicker({
         ref={box}
         role="group"
         aria-label="HSK levels"
-        className="flex divide-x divide-border overflow-hidden rounded-sm border border-border"
+        className="flex overflow-hidden rounded-sm border border-border"
       >
-        {LEVELS.map((n) => {
+        {LEVELS.map((n, i) => {
           const on = levels.includes(n);
+          // A run of levels on reads as one block: outlined along its top and
+          // bottom, and at the sides only where it ends. Shadows, the first on
+          // top, so the line between two levels doesn't cut the outline.
+          const outline = [
+            "inset 0 1px var(--text)",
+            "inset 0 -1px var(--text)",
+            ...(levels.includes(n - 1) ? [] : ["inset 1px 0 var(--text)"]),
+            ...(levels.includes(n + 1) ? [] : ["inset -1px 0 var(--text)"]),
+          ];
+          const divider = i > 0 ? ["inset 1px 0 var(--border)"] : [];
+          const boxShadow = [...(on ? outline : []), ...divider].join(", ");
           return (
             <button
               key={n}
@@ -90,10 +101,12 @@ export function LevelPicker({
               aria-label={`HSK ${n === 7 ? "7 and up" : n}`}
               // Pointers are handled above; this is for the keyboard.
               onClick={(e) => e.detail === 0 && onChange(paintLevels(levels, n, !on))}
+              style={{ boxShadow }}
               className={
                 "flex-1 transition-colors duration-200 " +
                 (size === "sm" ? "py-1 text-[11px] " : "py-1.5 text-xs ") +
-                (on ? "bg-accent-bg text-accent-fg" : "bg-surface text-text-muted")
+                (i === 0 ? "rounded-l-sm " : i === LEVELS.length - 1 ? "rounded-r-sm " : "") +
+                (on ? "bg-surface-raised font-medium text-text" : "bg-surface text-text-muted")
               }
             >
               {n === 7 ? "7+" : n}
