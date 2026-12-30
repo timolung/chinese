@@ -14,6 +14,8 @@ test("the towns open at the next lesson, and lead to summaries and back", async 
   const page = await phone("/review/lessons");
   await page.getByText("Next lesson").waitFor();
   await expect(page.getByText("Next lesson")).toBeInViewport();
+  await expect(page.locator(".town-plan")).toHaveCount(1); // only the one to do now
+  await expect(page.locator(".town-plan")).toBeInViewport();
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(page.getByRole("button", { name: "Now", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Now", exact: true }).click();
