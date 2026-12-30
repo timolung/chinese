@@ -5,6 +5,7 @@ import type { ProgressRow, Vocab } from "../data/types.ts";
 import { rankSentences } from "../sentences/rank.ts";
 import type { Sentence } from "../sentences/types.ts";
 import { easiest, withinLimit } from "./preferRecorded.ts";
+import { ofOneReading } from "./readings.ts";
 import { pickOne } from "./rng.ts";
 import type { ExerciseType, Rng } from "./types.ts";
 
@@ -44,7 +45,8 @@ export function pickSentence(args: {
   vocabByHeadword: Map<string, Vocab>;
   rng: Rng;
   // Overrides MAX_UNKNOWN for this pick, and chooses only from the sentences
-  // with the fewest unknown words, or one more if recorded. Without it any
+  // with the fewest unknown words, or one more if recorded, of one reading of
+  // the word (readings.ts). Without it any
   // within the limit will do, or most words would get the same sentence every
   // time.
   maxUnknown?: number;
@@ -57,6 +59,8 @@ export function pickSentence(args: {
   const ranked = rankSentences(ok, word, args.progress, args.vocabByHeadword);
   const limit = args.maxUnknown ?? MAX_UNKNOWN[type];
   if (ranked[0].unknown > limit) return null;
-  const choose = args.maxUnknown === undefined ? withinLimit : easiest;
-  return pickOne(choose(ranked, limit), rng).sentence;
+  if (args.maxUnknown === undefined) return pickOne(withinLimit(ranked, limit), rng).sentence;
+  const pinyin = args.vocabByHeadword.get(word)?.pinyin ?? "";
+  const pool = ofOneReading(ranked.filter((r) => r.unknown <= limit), candidates, word, pinyin, rng);
+  return pickOne(easiest(pool, limit), rng).sentence;
 }
