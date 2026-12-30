@@ -41,7 +41,7 @@ export function LessonDetails({ id, title, before = 0 }: {
     <>
       {before ? (
         <p className="text-sm text-text-muted">
-          Jump here by passing a short test, and {before === 1 ? "the lesson" : `the ${before} lessons`} before
+          Jump here by passing a short test with three lives, and {before === 1 ? "the lesson" : `the ${before} lessons`} before
           this one will count as done. Or do just this one now.
         </p>
       ) : null}

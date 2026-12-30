@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import type { Vocab } from "../data/types.ts";
 import { choicesFor, meaningOf } from "./choices.ts";
-import { jumpPassed, jumpQuestions, rightNeeded } from "./jumpTest.ts";
+import { jumpPassed, jumpQuestions, livesAfter } from "./jumpTest.ts";
 import { levelStep, PER_LEVEL } from "./levelTest.ts";
 import { spread } from "./spread.ts";
 
@@ -41,16 +41,20 @@ it("two misses of eight still pass a level, a third doesn't", () => {
   expect(levelStep([false, true, true, false, true, true, true, false])).toEqual({ level: 2, nth: 0 });
 });
 
-it("a jump needs four in five right, and ends as soon as that is settled", () => {
+it("a jump test has three lives: the third miss ends it", () => {
   expect([5, 10, 45, 900].map(jumpQuestions)).toEqual([5, 10, 20, 20]);
-  expect([5, 10, 20].map(rightNeeded)).toEqual([4, 8, 16]);
   const answers = (right: number, missed: number) => [...Array(missed).fill(false), ...Array(right).fill(true)];
-  expect(jumpPassed(answers(15, 4), 20)).toBe(null);
-  expect(jumpPassed(answers(16, 4), 20)).toBe(true);
-  expect(jumpPassed(answers(16, 0), 20)).toBe(true);
-  expect(jumpPassed(answers(3, 5), 20)).toBe(false);
-  expect(jumpPassed(answers(3, 1), 5)).toBe(null);
-  expect(jumpPassed(answers(0, 2), 5)).toBe(false);
+  expect([0, 1, 2, 3].map((missed) => livesAfter(answers(4, missed)))).toEqual([3, 2, 1, 0]);
+  expect(jumpPassed(answers(17, 2), 20)).toBe(null);
+  expect(jumpPassed(answers(18, 2), 20)).toBe(true);
+  expect(jumpPassed(answers(0, 3), 20)).toBe(false);
+  expect(jumpPassed(answers(17, 3), 20)).toBe(false);
+});
+
+it("a jump test with only a few words can't be passed by missing most of them", () => {
+  expect(jumpPassed([false, true, false, true, true], 5)).toBe(true);
+  expect(jumpPassed([false, true, false], 3)).toBe(false);
+  expect(jumpPassed([false], 1)).toBe(false);
 });
 
 it("spreads the words asked over the whole list, none twice", () => {

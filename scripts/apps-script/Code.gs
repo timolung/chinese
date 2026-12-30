@@ -203,7 +203,7 @@ function upsertRows_(name, rows) {
     }
   }
   if (appends.length > 0) {
-    // A new sheet has 1,000 rows, and writing past the last one fails.
+    // A new sheet has 1,000 rows. In case Google doesn't add more by itself.
     const missing = sheet.getLastRow() + appends.length - sheet.getMaxRows();
     if (missing > 0) sheet.insertRowsAfter(sheet.getMaxRows(), missing);
     sheet

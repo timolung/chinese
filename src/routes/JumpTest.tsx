@@ -8,11 +8,12 @@ import { flushProgressNow, useProgress } from "../data/useProgress.ts";
 import { useVocab, vocabById, wordId } from "../data/useVocab.ts";
 import { jumpOver } from "../lesson/jump.ts";
 import { wordIdsOf } from "../lesson/lessonRows.ts";
+import { LivesLeft } from "../games/LivesLeft.tsx";
 import { useLessons } from "../lesson/lessons.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
 import { useStartLesson } from "../lesson/useStartLesson.ts";
 import { shuffled } from "../placement/choices.ts";
-import { jumpPassed, jumpQuestions, rightNeeded } from "../placement/jumpTest.ts";
+import { jumpPassed, jumpQuestions, livesAfter } from "../placement/jumpTest.ts";
 import { JumpResult } from "../placement/JumpResult.tsx";
 import { levelStep, PER_LEVEL, TOP } from "../placement/levelTest.ts";
 import { spread } from "../placement/spread.ts";
@@ -54,7 +55,7 @@ function jump(lessons: RoadLesson[], answers: Answer[]) {
   void flushProgressNow();
 }
 
-function Page({ aside, done, children }: { aside: string; done: number; children: ReactNode }) {
+function Page({ aside, done, children }: { aside: ReactNode; done: number; children: ReactNode }) {
   return (
     <div className="mx-auto max-w-md">
       <div className="flex items-center justify-between text-sm text-text-muted">
@@ -80,7 +81,6 @@ function ToLesson({ id, onAgain }: { id: string; onAgain: () => void }) {
   });
   const [answers, setAnswers] = useState<Answer[]>([]);
   const resultOf = (all: Answer[]) => jumpPassed(all.map((a) => a.right), asked.length);
-  const need = rightNeeded(asked.length);
   if (!asked.length) return <Navigate to={LESSONS_PATH} replace />; // no longer ahead
 
   const passed = resultOf(answers);
@@ -96,13 +96,13 @@ function ToLesson({ id, onAgain }: { id: string; onAgain: () => void }) {
     ) : (
       <JumpResult title="Not yet" missed={missedIn(answers)} note="You missed:"
         main={{ label: "Try again", act: onAgain }} side={{ label: "Do just this lesson", act: begin }}>
-        Jumping here takes {need} of {asked.length} right. Try again with other words, or do just this lesson now.
+        You ran out of lives, so you can't jump here yet. Try again with other words, or do just this lesson now.
       </JumpResult>
     );
   }
   const word = asked[answers.length];
   return (
-    <Page aside={`${need} of ${asked.length} right to pass`} done={answers.length / asked.length}>
+    <Page aside={<LivesLeft left={livesAfter(answers.map((a) => a.right))} />} done={answers.length / asked.length}>
       <WordQuestion key={word.id} word={word} vocab={vocab} onAnswer={(right) => {
         const all = [...answers, { word, right }];
         setAnswers(all);
