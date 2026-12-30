@@ -18,6 +18,10 @@ export const shineOf = (prize: Earned | null, won = false): string =>
 export const shineOfRight = (prize: Earned | null, row: number): string =>
   shineOf(prize, true) || ["", "", "won word-fire", "won word-beam", "won word-star"][stageOf(row)];
 
+// The answer tapped, when right: sage, or the color of the streak from 10 on.
+export const rightAnswer = (row: number): string =>
+  row < 10 ? "border-accent bg-accent-bg text-accent-fg" : shineOfRight(null, row).replace("won", "right-burns");
+
 const SPARKS = [
   { left: "14%", top: "26%" },
   { left: "84%", top: "24%" },

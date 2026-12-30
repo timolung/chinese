@@ -453,7 +453,8 @@ don't use it.
   of a lesson's fire (`src/fire/` has what the two share). It takes the outline from a
   prize, starts at 0 in every game, and is only for show: no points, and prizes still
   come from right answers overall. Select all has no card, so it only shows the number.
-  From 10 the word of a right answer burns too,
+  From 10 the card has a faint tint that
+  breathes, and the word of a right answer and its button take the color too,
   unless it won a prize, which shines in its own metal. A right answer is one soft swell; keep it well under three flashes a second. It is the one chance: missed, the next
   comes as many right answers further (`tally` in `lives.ts`). In each game
   `prizeOf` says what the question would bring, by trying a right answer, and
