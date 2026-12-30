@@ -1,4 +1,4 @@
-import { answerSentence, rateCard } from "./answers.ts";
+import { answerRound, answerSentence, answerTones, rateCard } from "./answers.ts";
 import type { Page } from "@playwright/test";
 import type { Vocab } from "../src/data/types.ts";
 import { themedLessons } from "../src/lesson/themes.ts";
@@ -84,10 +84,21 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
   const exercise = main.getByRole("heading", { name: /blank|in order|^Translate/ });
   const onward = page.getByRole("button", { name: /^(Start part \d|Skip story|Finish lesson)$/ });
   const done = page.getByText(/^\d+ exercises\./); // the recap
+  const tones = main.getByRole("heading", { name: /^Which tones?\?$/ });
+  const round = main.getByRole("heading", { name: /^Tap every/ });
+  const next = page.getByRole("button", { name: "Next", exact: true });
   let sentences = 0;
-  for (let step = 0; step < 90; step++) {
-    await expect(card.or(exercise).or(onward).or(done).first()).toBeVisible();
+  let checks = 0;
+  for (let step = 0; step < 110; step++) {
+    await expect(card.or(exercise).or(tones).or(round).or(onward).or(done).first()).toBeVisible();
     if (await done.isVisible()) break;
+    if (await tones.or(round).isVisible()) {
+      checks++;
+      if (await tones.isVisible()) await answerTones(page);
+      else await answerRound(page);
+      await next.click();
+      continue;
+    }
     if (await card.isVisible()) await rateCard(page, "Good");
     else if (await exercise.isVisible()) {
       if (++sentences === 5) {
@@ -99,6 +110,7 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
     } else await onward.click();
   }
   await expect(done).toBeVisible();
+  expect(checks).toBeGreaterThanOrEqual(5); // the tones of each word, or its readings
   await expect(main.getByText("Finished with fire at level 5 of 5.")).toBeVisible();
   await expect.poll(() => cloud.find("lesson:")?.last_reviewed).toBeTruthy();
 });

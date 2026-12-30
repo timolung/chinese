@@ -75,8 +75,8 @@ function Game({ pool, data, onAgain }: { pool: Vocab[]; data: Data; onAgain: () 
   return (
     <>
       {ending}
-      <div className="space-y-4 pt-3">
-        <div className="flex items-center justify-between gap-3">
+      <div className="session-viewport flex flex-col gap-3 pt-3">
+        <div className="flex shrink-0 items-center justify-between gap-3">
           <BackLink to="/review/games" label="Games" />
           <span className="text-sm tabular-nums text-text-muted">{rightCount(answers)} right</span>
           <LivesLeft left={lives} />

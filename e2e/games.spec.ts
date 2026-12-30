@@ -1,4 +1,4 @@
-import { rightChoice } from "./answers.ts";
+import { answerRound, rightChoice } from "./answers.ts";
 import { expect, learned, test, vocab } from "./phone.ts";
 
 const GAMES = [
@@ -105,3 +105,19 @@ for (const { name, tile, row } of GAMES)
     await expect(page.getByRole("heading", { name: "New high score" })).toBeVisible();
     await expect.poll(() => cloud.row(row)?.correct_count).toBe(2);
   });
+
+test("select all ends after three misses and saves the high score", async ({ cloud, phone }) => {
+  cloud.add(...learned(vocab.slice(0, 300)), { id: "game:select-all", correct_count: 1, updated_at: "2026-01-01T00:00:00.000Z" });
+  const page = await phone("/review/games");
+  await page.locator("main button").filter({ hasText: /^Select all/ }).filter({ hasText: "High score" }).click();
+  const next = page.getByRole("button", { name: "Next", exact: true });
+  for (let turn = 0; turn < 5; turn++) {
+    await expect(page.getByText(`${Math.min(turn, 2)} right`, { exact: true })).toBeVisible();
+    await answerRound(page, turn < 2);
+    await expect(page.getByText("All of them.")).toHaveCount(turn < 2 ? 1 : 0);
+    await next.click();
+  }
+  await expect(page.getByRole("heading", { name: "New high score" })).toBeVisible();
+  await expect(page.getByText("To look at again · 3")).toBeVisible();
+  await expect.poll(() => cloud.row("game:select-all")?.correct_count).toBe(2);
+});

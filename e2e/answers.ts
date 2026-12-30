@@ -3,6 +3,8 @@
 import { readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
 import { shortMeaning } from "../src/games/meaning.ts";
+import { bare, splitSyllables, toneOf } from "../src/select-all/pinyin.ts";
+import { readingsOf, type Data } from "../src/select-all/rounds.ts";
 import { vocab } from "./phone.ts";
 
 type Sentence = { zh: string; en: string; tok: string[] };
@@ -10,6 +12,9 @@ const FILES = ["sentence-corpus", "sentences-tatoeba", "sentences-wiktionary", "
 const sentences: Sentence[] = FILES.flatMap(
   (file) => JSON.parse(readFileSync(`data/${file}.json`, "utf8")).sentences,
 );
+
+const json = (file: string) => JSON.parse(readFileSync(`data/${file}.json`, "utf8"));
+const roundData: Data = { readings: json("word-readings"), rare: json("rare-readings"), sets: json("similar-words") };
 
 const button = (page: Page, name: string | RegExp) =>
   page.getByRole("button", { name, exact: typeof name === "string" });
@@ -92,4 +97,33 @@ export async function rightChoice(page: Page, game: "timed" | "lookalikes"): Pro
   return choices.find((c) =>
     vocab.some((v) => v.pinyin === pinyin && v.simplified.replaceAll(c.trim(), "") === word.replace(/\s/g, "")),
   )!;
+}
+
+// Picks every right tile of the Select all round on screen, or misses it by
+// taking a wrong one too, and checks it.
+export async function answerRound(page: Page, right = true) {
+  const main = page.locator("main");
+  const title = await main.locator("h1").innerText();
+  const target = /“(.+)”|(\p{Script=Han}+)/u.exec(title)!.slice(1).find(Boolean)!;
+  const find = (word: string) => vocab.find((v) => v.simplified === word)!;
+  const fits = (tile: string): boolean => {
+    if (/“/.test(title)) return readingsOf(find(tile), roundData).some((r) => bare(r) === target);
+    if (/way to say/.test(title)) return readingsOf(find(target), roundData).includes(tile);
+    return roundData.sets.some((set) => set.some((x) => x.w === target) && set.some((x) => x.w === tile));
+  };
+  const tiles = main.locator("button[aria-pressed]");
+  const all = (await tiles.allInnerTexts()).map((t) => t.trim());
+  for (const [i, tile] of all.entries()) if (fits(tile)) await tiles.nth(i).click();
+  if (!right) await tiles.nth(all.findIndex((t) => !fits(t))).click();
+  await button(page, "Check").click();
+}
+
+// Picks the tones of the word on screen.
+export async function answerTones(page: Page) {
+  const main = page.locator("main");
+  const word = await main.locator("p.zh").first().innerText();
+  const { pinyin } = vocab.find((v) => v.simplified === word)!;
+  const syllables = splitSyllables(pinyin, [...word].length)!.filter((s) => s !== "r");
+  const rows = main.getByRole("group", { name: /^Tone of/ });
+  for (const [i, s] of syllables.entries()) await rows.nth(i).getByRole("button").nth(toneOf(s) - 1).click();
 }

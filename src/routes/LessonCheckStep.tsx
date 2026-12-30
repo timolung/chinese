@@ -25,7 +25,7 @@ export function LessonCheckStep({
     answerSound(right);
   };
   return (
-    <div className="pt-3">
+    <div className="session-viewport flex flex-col pt-3">
       {header}
       {item.round ? (
         <RoundView round={item.round} onCheck={onAnswer} onNext={onNext} />

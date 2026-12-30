@@ -5,7 +5,8 @@ import { useState } from "react";
 import { shortMeaning } from "../games/meaning.ts";
 import type { Vocab } from "../data/types.ts";
 import { SpeakButton } from "../speech/SpeakButton.tsx";
-import { BottomBar, PRIMARY_BUTTON } from "../ui/BottomBar.tsx";
+import { PRIMARY_BUTTON } from "../ui/BottomBar.tsx";
+import { ActionBelow } from "./ActionBelow.tsx";
 import { toneOf, withTone } from "./pinyin.ts";
 
 const TONES = [1, 2, 3, 4, 5];
@@ -36,7 +37,19 @@ export function ToneCheck({
   };
 
   return (
-    <div className="space-y-5">
+    <ActionBelow
+      action={
+        // There from the start, so nothing moves.
+        <button
+          type="button"
+          disabled={!checked}
+          onClick={onNext}
+          className={PRIMARY_BUTTON + " disabled:opacity-40"}
+        >
+          Next
+        </button>
+      }
+    >
       <div className="flex items-center gap-3">
         <p className="zh text-5xl text-text">{word.simplified}</p>
         <SpeakButton text={word.simplified} size="lg" />
@@ -83,17 +96,6 @@ export function ToneCheck({
           </div>
         );
       })}
-      {/* The bar is there from the start, so nothing moves. */}
-      <BottomBar>
-        <button
-          type="button"
-          disabled={!checked}
-          onClick={onNext}
-          className={PRIMARY_BUTTON + " disabled:opacity-40"}
-        >
-          Next
-        </button>
-      </BottomBar>
-    </div>
+    </ActionBelow>
   );
 }
