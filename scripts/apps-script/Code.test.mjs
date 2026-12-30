@@ -207,6 +207,15 @@ describe("saving progress", () => {
     expect(b.grid().slice(1).map((r) => [r[0], r[2]])).toEqual([["w1", "learned"], ["w2", "learning"], ["w3", "learning"]]);
   });
 
+  it("makes the sheet longer when its 1,000 rows are full", () => {
+    const b = backend();
+    const words = (from, count) => Array.from({ length: count }, (_, i) => word(`w${from + i}`));
+    for (let from = 0; from < 1600; from += 200) expect(b.write(words(from, 200)).ok).toBe(true);
+    expect(b.write([word("w3", { status: "learned", updated_at: T3 }), word("w1600")]).ok).toBe(true);
+    expect(new Set(b.grid().map((r) => r[0])).size).toBe(1602);
+    expect(b.grid()[4][2]).toBe("learned");
+  });
+
   it("only touches the progress tab", () => {
     const notes = fakeSheet([["id", "note"], ["w1", "mine"]]);
     const b = backend({ tabs: { progress: fakeSheet([HEADERS]), notes } });

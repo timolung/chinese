@@ -30,15 +30,39 @@ export function begunLessons(lessons: Lesson[], runs: Runs): RoadLesson[] {
     }));
 }
 
-// With the lessons to come: the one to do now, if none is under way, and one more.
+export const TO_COME = 10; // gray towns after the one to do now
+
+// With the lessons to come: the one to do now, if none is under way, and the ones after it.
 // now: where that one is, or -1 when nothing is left to do.
 export function lessonRoad(vocab: Vocab[], progress: Progress, lessons: Lesson[], runs: Runs) {
   const begun = begunLessons(lessons, runs);
   const going = begun.findIndex((l) => l.id === latestInProgress(runs));
   const busy = new Set(begun.filter((l) => l.part).flatMap((l) => wordIdsOf(l.id)).map(wordId));
-  const next = pathLessons(vocab, progress, busy, going < 0 ? 2 : 1).map((words) => ({ id: lessonIdFor(words), words }));
+  const next = pathLessons(vocab, progress, busy, TO_COME + (going < 0 ? 1 : 0)).map((words) => ({ id: lessonIdFor(words), words }));
   const road: RoadLesson[] = [...begun, ...next];
   return { road, now: going >= 0 ? going : next.length ? begun.length : -1 };
+}
+
+const hardest = (words: string[], levels: Map<string, Vocab>) =>
+  Math.max(...words.map((id) => levels.get(wordId(id))?.hsk_level ?? 0));
+const open = (l: RoadLesson) => !l.lesson;
+
+// What a jump to a lesson to come passes over: the ones to come before it, and those under way
+// that are no harder. Empty when there is nothing to jump over.
+export function lessonsBefore(road: RoadLesson[], id: string, byId: Map<string, Vocab>): RoadLesson[] {
+  const to = road.findIndex((l) => l.id === id);
+  const target = road[to];
+  if (!target || target.part || target.lesson) return [];
+  const level = hardest(target.words, byId);
+  return road.slice(0, to).filter((l) => open(l) && (!l.part || hardest(l.words, byId) <= level));
+}
+
+// The same for starting at a level: every lesson of the levels below.
+export function lessonsBelow(level: number, vocab: Vocab[], progress: Progress, road: RoadLesson[], byId: Map<string, Vocab>): RoadLesson[] {
+  const going = road.filter((l) => open(l) && l.part && hardest(l.words, byId) < level);
+  const busy = new Set(road.filter((l) => l.part).flatMap((l) => l.words).map(wordId));
+  const below = vocab.filter((v) => v.hsk_level < level);
+  return [...going, ...pathLessons(below, progress, busy, Infinity).map((words) => ({ id: lessonIdFor(words), words }))];
 }
 
 export const partsDone = ({ part, lesson }: RoadLesson): number =>

@@ -16,10 +16,11 @@ import { begunLessons, partsDone, type RoadLesson } from "./lessonRoad.ts";
 const LANTERNS = { great: 1, perfect: 3 };
 const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 
-export function LessonTownView({ lesson: l, place, now = false, isNew = false, board = true, onOpen, onNow }: {
+export function LessonTownView({ lesson: l, place, now = false, next = false, isNew = false, board = true, onOpen, onNow }: {
   lesson: RoadLesson;
   place: number; // on the road, from 0
   now?: boolean; // the one to do now
+  next?: boolean; // the first one after that
   isNew?: boolean; // its last building has just gone up
   board?: boolean;
   onOpen?: () => void; // its words
@@ -27,38 +28,43 @@ export function LessonTownView({ lesson: l, place, now = false, isNew = false, b
 }) {
   const look = useMemo(() => lookOf(l.id, place), [l.id, place]);
   const up = partsDone(l);
+  const finished = !!l.lesson && !l.part;
+  const later = !now && !finished && !l.part;
   const award = l.part ? null : l.lesson?.results?.award;
   return (
-    <Town look={look} signs={PART_NAMES} up={up} now={now} isNew={isNew} lanternsEach={award ? LANTERNS[award] : 0}
+    <Town look={look} signs={PART_NAMES} up={up} now={now} later={later} isNew={isNew} lanternsEach={award ? LANTERNS[award] : 0}
       onBuilding={onOpen && ((i) => (now && i === up && onNow ? onNow() : onOpen()))}>
       {board ? (
         <Board lesson={l} onOpen={onOpen} award={award}
-          status={now || l.part ? `Part ${up + 1} of ${PARTS}` : l.lesson ? day(l.lesson.completed!) : "Next lesson"}
+          status={now || l.part ? `Part ${up + 1} of ${PARTS}` : l.lesson ? `Done · ${day(l.lesson.completed!)}` : next ? "Next lesson" : "Jump here"}
           look={award ? `sign-metal ${award === "perfect" ? "gold" : "silver"}`
-            : now ? "border-[2.5px] border-[var(--mark)] bg-surface" : "border border-border bg-surface"}
-          accent={now} />
+            : now ? "border-[2.5px] border-[var(--mark)] bg-surface"
+            : later ? "border border-dashed border-border-hover bg-surface" : "border border-accent-border bg-surface"}
+          tone={now ? "font-semibold text-highlight" : finished ? "text-accent" : "text-text-muted"}
+          words={later ? "text-text-muted" : "text-text"} />
       ) : null}
     </Town>
   );
 }
 
-function Board({ lesson: { words }, status, award, look, accent, onOpen }: {
+function Board({ lesson: { words }, status, award, look, tone, words: ink, onOpen }: {
   lesson: RoadLesson;
   status: string;
   award?: "great" | "perfect" | null;
   look: string;
-  accent: boolean;
+  tone: string; // colors of the line above the words, and of the words
+  words: string;
   onOpen?: () => void;
 }) {
   const more = words.length - 5;
   const content = (
     <>
-      <span className={`flex justify-between gap-2 text-xs ${accent ? "font-semibold text-highlight" : "text-text-muted"}`}>
+      <span className={`flex justify-between gap-2 text-xs ${tone}`}>
         <span className="truncate">{lessonTheme(words, vocabById())}</span>
         <span className={`shrink-0 ${award ? "mr-7" : ""}`}>{status}{onOpen ? " ›" : ""}</span>
       </span>
       <span className="flex gap-2">
-        <span className="zh truncate text-lg leading-snug text-text [word-spacing:0.35rem]">
+        <span className={`zh truncate text-lg leading-snug [word-spacing:0.35rem] ${ink}`}>
           {words.slice(0, 5).map((id) => vocabById().get(id)?.simplified ?? "?").join(" ")}
         </span>
         {more > 0 ? <span className="self-center text-xs text-text-muted">+{more}</span> : null}

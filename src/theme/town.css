@@ -223,6 +223,39 @@
 .town:not([data-style="water"]) .town-gable {
   display: none;
 }
+/* A lesson not to be done yet, in any kind of town. */
+.town.town-later[data-style] {
+  --ground: #1a1a19;
+  --field: #212120;
+  --road-c: #30302e;
+  --stone: #3d3d3b;
+  --water: #252524;
+  --ripple: #3a3a38;
+  --tree: #2a2a28;
+  --tree2: #333331;
+  --h1: #232322;
+  --h2: #2a2a28;
+  --tile: #2c2c2a;
+  --ridge: #3a3a38;
+  --trim: #3a3a38;
+  --cloth2: #4a4a47;
+}
+:root[data-theme="light"] .town.town-later[data-style] {
+  --ground: #ecebe8;
+  --field: #e2e1dd;
+  --road-c: #f7f6f4;
+  --stone: #c4c2bd;
+  --water: #d9d8d4;
+  --ripple: #efeeeb;
+  --tree: #c3c1bc;
+  --tree2: #d0cec9;
+  --h1: #dbdad6;
+  --h2: #cfcdc8;
+  --tile: #cbc9c4;
+  --ridge: #f5f4f2;
+  --trim: #b3b1ab;
+  --cloth2: #f7f6f4;
+}
 /* The building to come, as a plan in clay lines, without its shadow and shading. */
 .town-plan * {
   fill: none;

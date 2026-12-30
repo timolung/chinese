@@ -22,6 +22,7 @@ import { PhotoLesson } from "./routes/PhotoLesson.tsx";
 import { Lessons } from "./routes/Lessons.tsx";
 import { LessonTown } from "./routes/LessonTown.tsx";
 import { LessonSession } from "./routes/LessonSession.tsx";
+import { JumpTest } from "./routes/JumpTest.tsx";
 import { LessonSummary } from "./routes/LessonSummary.tsx";
 import { LessonStoryBar } from "./routes/LessonStoryBar.tsx";
 import { VideoPlayer } from "./routes/VideoPlayer.tsx";
@@ -85,6 +86,7 @@ const router = createHashRouter(
           <Route path="/review/lessons/town/:town" element={<Navigate to={LESSONS_PATH} replace />} />
           <Route path="/review/lessons/photo" element={<PhotoLesson />} />
           <Route path="/review/lessons/session" element={<LessonSession />} />
+          <Route path="/review/lessons/jump/:lessonId?" element={<JumpTest />} />
           <Route
             path="/review/lessons/summary/:lessonId"
             element={<LessonSummary />}

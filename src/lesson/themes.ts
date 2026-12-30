@@ -28,7 +28,7 @@ export function lessonTheme(ids: string[], byId: Map<string, Vocab>): string {
 }
 
 // Keep the first unseen word as the anchor. Prefer its section, then its wider
-// theme, then the rest of the level. Untagged vocabulary keeps frequency order.
+// theme, then the rest of the level, then the next one. Untagged vocabulary keeps frequency order.
 export function themedLessons(ordered: Vocab[], count: number): string[][] {
   const lessons: string[][] = [];
   const left = new Set(ordered);
@@ -49,6 +49,7 @@ export function themedLessons(ordered: Vocab[], count: number): string[][] {
     take((v) => level(v) && theme(v.section) === theme(anchor.section));
     take(level);
     if (!anchor.section) take((v) => !v.section);
+    take(() => true); // the last of a level: on into the next
     lessons.push(ids);
   }
   return lessons;

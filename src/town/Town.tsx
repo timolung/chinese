@@ -33,23 +33,36 @@ function roadSide({ layout, flip }: Look, i: number): number {
   return Math.sign(roadX - x) * (flip ? -1 : 1);
 }
 
-export function Town({ look, signs, up, now = false, isNew = false, lanternsEach = 0, onBuilding, children }: {
+// Little flags on two strings across the town, for one that is finished.
+const FLAGS = ["cloth", "gilt", "lan", "tree2"];
+const HALF = WIDTH / 2;
+const bunting = [0, HALF].map((from) =>
+  L(`M${from} 80q${HALF / 2} 44 ${HALF} 0`, "trim", 1.2) +
+  Array.from({ length: 8 }, (_, i) => {
+    const t = (i + 0.5) / 8;
+    return A(`M${from + HALF * t - 6} ${80 + 88 * t * (1 - t)}h12l-6 12z`, FLAGS[i % FLAGS.length]);
+  }).join(""),
+).join("");
+
+export function Town({ look, signs, up, now = false, later = false, isNew = false, lanternsEach = 0, onBuilding, children }: {
   look: Look;
   signs: string[];
   up: number; // how many buildings stand
   now?: boolean; // the next one is the part to do now: a plan in clay lines
+  later?: boolean; // not to be done yet: all gray
   isNew?: boolean; // the last one has just gone up
   lanternsEach?: number; // on each side of a building
   onBuilding?: (i: number) => void;
   children?: ReactNode; // the board
 }) {
   const { kind, layout, flip, buildings, peek } = look;
+  const finished = up === buildings.length;
   const ground = useMemo(() => land(kind, layout, flip), [kind, layout, flip]);
   const spots = LAYOUTS[layout].buildings.map(([x, y]) => ({ x: flip ? WIDTH - x : x, y }));
   const top = children ? 0 : NO_BOARD;
   const at = (x: number, y: number) => ({ left: `${(x / WIDTH) * 100}%`, top: `${((y - top) / (HEIGHT - top)) * 100}%` });
   return (
-    <section data-style={kind} className={`town relative bg-[var(--ground)] ${children ? "" : "overflow-hidden"}`}
+    <section data-style={kind} className={`town ${later ? "town-later" : ""} relative bg-[var(--ground)] ${children ? "" : "overflow-hidden"}`}
       style={{ aspectRatio: `${WIDTH} / ${HEIGHT - top}` }}>
       <svg viewBox={`0 ${top} ${WIDTH} ${HEIGHT - top}`} aria-hidden="true" className="absolute inset-0 h-full w-full overflow-visible">
         <defs>
@@ -58,7 +71,7 @@ export function Town({ look, signs, up, now = false, isNew = false, lanternsEach
             <stop offset="1" stopColor="var(--glow)" stopOpacity="0" />
           </radialGradient>
         </defs>
-        <g dangerouslySetInnerHTML={{ __html: ground }} />
+        <g dangerouslySetInnerHTML={{ __html: ground + (finished ? bunting : "") }} />
         {look.swims && (kind === "water" || kind === "coast") ? (
           <Swimmer x={spots[0].x < WIDTH / 2 ? 236 : 100} y={kind === "water" ? 90 : 84} cool={peek % 2 === 0} />
         ) : null}
@@ -87,13 +100,20 @@ export function Town({ look, signs, up, now = false, isNew = false, lanternsEach
           <span key={name} style={at(x, y + 7)}
             className={`pointer-events-none absolute -translate-x-1/2 rounded-md bg-surface px-2 text-xs leading-5 ${
               plan ? "border-2 border-[var(--mark)] font-semibold text-highlight"
-              : i < up ? "border border-border text-text-muted"
+              : i < up ? "border border-accent-border text-accent"
               : "border border-dashed border-border-hover text-text-muted"
             }`}>
-            {name}
+            {i < up ? "✓ " : ""}{name}
           </span>
         );
       })}
+      {finished ? [-1, 1].map((side) => (
+        // Two pandas cheer at the last building.
+        <span key={side} className="pointer-events-none absolute w-[8.5%] -translate-x-1/2 -translate-y-full"
+          style={at(spots[up - 1].x + side * 27, spots[up - 1].y + 9)}>
+          <Panda pose={{ ...MOVES.yes(200), nod: side * 0.6 }} />
+        </span>
+      )) : null}
       {now && up < buildings.length ? (
         <span className="pointer-events-none absolute w-[10.5%] -translate-x-1/2 -translate-y-full"
           style={at(spots[up].x + 66 * roadSide(look, up), spots[up].y + 6)}>
