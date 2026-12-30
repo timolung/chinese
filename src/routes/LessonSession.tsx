@@ -1,5 +1,5 @@
 // Runs the current lesson: three parts of exercises, a review with a game, then
-// its story, then the recap. Its town shows at the stops between and at the end.
+// its story, then the recap. Its town shows at the stops between parts and at the end.
 // Connects src/lesson (what comes next) to sentence practice (the
 // exercises). Each result is saved as soon as it is graded, so closing the
 // app never loses one; the graded exercise stays up until Next.
@@ -206,7 +206,6 @@ export function LessonSession() {
           }}
           onNone={() => finishLesson(lessonId, run)}
         />
-        <div className={`mt-6 ${TOWN}`}><OneLessonTown id={lessonId} now isNew board={false} /></div>
       </>
     );
 

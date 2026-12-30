@@ -426,7 +426,7 @@ don't use it.
   word order. Each lesson is a town (`src/town/`) with a building for each of its
   five parts: up once the part is done, a plan in clay lines for the one to do
   now, and a plot before that. The building of a part goes up at the stop after
-  it, and the recap shows the whole town. A finished town has flags, checks on its signs and
+  it (part 4 has none: the story comes straight after), and the recap shows the whole town. A finished town has flags, checks on its signs and
   two pandas; one still to come is all gray. The kind of town changes with every ten
   lessons (`route.ts`); its buildings follow from the lesson's id and its road
   from its place (`layouts.ts`, with a test that nothing overlaps), so nothing is
