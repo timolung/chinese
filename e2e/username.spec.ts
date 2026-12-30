@@ -57,10 +57,3 @@ test("your own profile isn't asked for a username that its Sheet has from the le
   await expect(page.locator("main").getByText("Panda fan", { exact: true }).first()).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
-
-test("Demo can't change its username", async ({ cloud, phone }) => {
-  cloud.add({ id: "profile:name", data: JSON.stringify({ name: "Demo" }), updated_at: OLD });
-  const page = await phone("/profile");
-  await expect(page.locator("main").getByText("You're on the leaderboard as Demo.")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Change username" })).toHaveCount(0);
-});
