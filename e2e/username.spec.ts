@@ -44,8 +44,9 @@ test("your own profile asks for one username, once, and joins the leaderboard on
 
   // Still one name: changing it there changes the profile's.
   await main.getByRole("button", { name: "Change username" }).click();
-  await main.getByLabel("Your username on the leaderboard").fill("Panda fan");
-  await main.getByRole("button", { name: "Save username" }).click();
+  await dialog.getByRole("textbox").fill("Panda fan");
+  await save.click();
+  await expect(dialog).toHaveCount(0);
   await expect(main.getByText("You're on the leaderboard as Panda fan.")).toBeVisible();
   await expect(main.getByText("Panda fan", { exact: true })).toHaveCount(2);
   await expect(main.getByText("Mei")).toHaveCount(0);

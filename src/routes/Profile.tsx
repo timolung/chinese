@@ -11,6 +11,7 @@ import { loginName } from "../login/profiles.ts";
 import { useProfileLabel } from "../login/useProfileLabel.ts";
 import { useProgress } from "../data/useProgress.ts";
 import { presetReadStories } from "../stories/storyFilters.ts";
+import { ChangeUsername } from "../leaderboard/ChangeUsername.tsx";
 import { Membership } from "../leaderboard/Membership.tsx";
 import { KnownGrowthSparkline } from "../stories/KnownGrowthSparkline.tsx";
 import { ProgressStats } from "../profile/ProgressStats.tsx";
@@ -56,9 +57,8 @@ export function Profile() {
       <section className="space-y-3 rounded-lg border border-border bg-surface p-4">
         <div className="space-y-1">
           <p className="text-xs uppercase tracking-wide text-text-dim">Logged in as</p>
-          <p className="font-display text-xl text-text">
-            {label || "—"}
-          </p>
+          <p className="font-display text-xl text-text">{label || "—"}</p>
+          {auth?.profile === "custom" ? <ChangeUsername stats={stats} /> : null}
           {auth ? <BackendUrl url={auth.url} /> : null}
         </div>
         {auth ? (
