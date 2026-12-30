@@ -84,10 +84,10 @@ export function LevelPicker({
           // bottom, and at the sides only where it ends. Shadows, the first on
           // top, so the line between two levels doesn't cut the outline.
           const outline = [
-            "inset 0 1px var(--text)",
-            "inset 0 -1px var(--text)",
-            ...(levels.includes(n - 1) ? [] : ["inset 1px 0 var(--text)"]),
-            ...(levels.includes(n + 1) ? [] : ["inset -1px 0 var(--text)"]),
+            "inset 0 1px var(--accent)",
+            "inset 0 -1px var(--accent)",
+            ...(levels.includes(n - 1) ? [] : ["inset 1px 0 var(--accent)"]),
+            ...(levels.includes(n + 1) ? [] : ["inset -1px 0 var(--accent)"]),
           ];
           const divider = i > 0 ? ["inset 1px 0 var(--border)"] : [];
           const boxShadow = [...(on ? outline : []), ...divider].join(", ");
