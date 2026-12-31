@@ -419,3 +419,165 @@
 议题 | 今天 会议 的 议题 是 环境 保护。 | The topic of today's meeting is environmental protection.
 用得着 | 这些 东西 以后 用得着。 | These things will come in handy later.
 族 | 中国 有 五十六 个 民族， 汉 族 人 最 多。 | China has fifty-six ethnic groups, and the Han are the largest.
+# For other meanings of a word that had no sentence.
+白 | 我 白 跑 了 一 趟。 | I went all that way for nothing.
+本 | 本 店 今天 不 营业。 | This shop is closed today.
+本 | 本 书 一共 有 二十 课。 | This book has twenty lessons in all.
+别 | 她 把 一 朵 花 别 在 衣服 上。 | She pinned a flower to her clothes.
+次 | 这 种 鞋 的 质量 太 次 了。 | The quality of these shoes is really poor.
+次 | 这些 东西 又 贵 又 次。 | These things are expensive and badly made.
+打 | 打 明天 起， 我 每天 跑步。 | From tomorrow on I'll run every day.
+打 | 他 打 上个月 就 没 来 上班。 | He hasn't come to work since last month.
+等 | 我 买 了 苹果、 牛奶、 面包 等。 | I bought apples, milk, bread and so on.
+等 | 他 去 过 北京、 上海 等 地方。 | He has been to Beijing, Shanghai and other such places.
+等 | 他 得 了 一 等 奖。 | He won first prize.
+等 | 我 买 了 一 张 二 等 座 的 票。 | I bought a second-class ticket.
+地方 | 这 是 地方 报纸， 不 是 全国 的。 | This is a local paper, not a national one.
+关 | 考试 是 第一 关， 面试 是 第二 关。 | The exam is the first hurdle, the interview the second.
+关 | 最 难 的 一 关 已经 过去 了。 | The hardest hurdle is behind us.
+好 | 外面 好 冷 啊！ | It's so cold outside!
+好 | 你 的 房间 好 大！ | Your room is so big!
+花 | 她 穿 了 一 条 花 裙子。 | She's wearing a patterned skirt.
+花 | 那 只 花 猫 是 谁 的？ | Whose is that multicolored cat?
+回 | 那 个 地方 我 去 过 一 回。 | I've been to that place once.
+叫 | 杯子 叫 他 打破 了。 | The cup was broken by him.
+叫 | 我 的 自行车 叫 人 偷 了。 | My bike was stolen by someone.
+老 | 你 怎么 老 看 手机？ | Why are you always looking at your phone?
+两 | 我 要 二 两 米饭。 | I'd like two liang (100 grams) of rice.
+两 | 来 三 两 饺子。 | Three liang (150 grams) of dumplings, please.
+毛 | 这 只 狗 的 毛 很 长。 | This dog has long hair.
+那 | 那 我们 走 吧。 | Let's go, then.
+要 | 你 要 有 时间， 我们 一起 去。 | If you have time, let's go together.
+要 | 明天 要 下雨， 我们 就 在家。 | If it rains tomorrow, we'll stay home.
+一下儿 | 天 一下儿 就 黑 了。 | It got dark all at once.
+一下儿 | 他 一下儿 就 哭 了。 | He suddenly started crying.
+正 | 照片 没 挂 正。 | The photo isn't hanging straight.
+才 | 他 很 有 才， 会 写 也 会 画。 | He has a lot of talent: he can write and paint.
+出口 | 这些 茶 都 出口 到 国外。 | All this tea is exported abroad.
+封 | 他 把 窗户 都 封 了 起来。 | He sealed up all the windows.
+怕 | 他 怕 是 不 会 来 了。 | I'm afraid he won't come.
+怕 | 这么 晚 了， 怕 是 没 车 了。 | It's so late, I'm afraid there are no buses left.
+生 | 这 块 肉 太 生 了， 不 能 吃。 | This piece of meat is too raw to eat.
+挺 | 把 你 的 背 挺 直！ | Straighten your back!
+头 | 我 头 一 次 坐 飞机。 | It's my first time on a plane.
+并 | 我们 把 两 张 桌子 并 在 一起。 | We put the two tables together.
+并 | 这 两 个 班 并 成 了 一 个。 | The two classes were merged into one.
+牛 | 你 真 牛！ | You're awesome!
+牛 | 他 一 个 人 就 做 完 了， 太 牛 了。 | He finished it all by himself, amazing.
+所 | 这 正是 我 所 担心 的。 | This is exactly what I'm worried about.
+土 | 这 是 我们 那儿 的 土 方法。 | This is a folk method from where I come from.
+支 | 他们 支 起 了 帐篷。 | They put up a tent.
+支 | 用 木头 把 窗户 支 起来。 | Prop the window open with a piece of wood.
+首 | 他 是 北京 大学 的 首 任 校长。 | He was the first president of Peking University.
+首 | 这 是 我们 今年 的 首 场 比赛。 | This is our first match of the year.
+半天 | 我 今天 只 工作 半天。 | I'm only working half a day today.
+比 | 我们 来 比 一 比， 看 谁 高。 | Let's compare and see who's taller.
+不大 | 我 不大 喜欢 喝 茶。 | I don't much like drinking tea.
+点 | 纸 上 有 一 个 小 点。 | There's a small dot on the paper.
+多 3378253 | 他 有 一 千 多 本 书。 | He has more than a thousand books.
+分 | 这 个 五 块 六 毛 三 分。 | This one is five yuan and sixty-three cents.
+路 | 去 医院 坐 几 路 车？ | Which bus goes to the hospital?
+没事儿 | 你 今天 没事儿 吗？ 我们 去 玩儿 吧。 | Are you free today? Let's go have fun.
+没有 9955479 | 我 没有 你 那么 聪明。 | I'm not as smart as you.
+呢 | 他 还 在 睡觉 呢。 | He's still sleeping.
+上 | 老师 上 了 车。 | The teacher got on the bus.
+下 | 老师 下 了 车。 | The teacher got off the bus.
+先生 | 我 先生 在 医院 工作。 | My husband works at a hospital.
+学 | 孩子 在 学 小 狗 叫。 | The child is imitating a puppy's bark.
+找 | 他 找 了 我 五 块 钱。 | He gave me five yuan in change.
+子 | 他 有 一 子 一 女。 | He has a son and a daughter.
+笔记本 | 我 的 笔记本 坏 了， 上 不 了 网。 | My laptop is broken; I can't get online.
+表 | 请 填 一下儿 这 张 表。 | Please fill in this form.
+倒 | 你 的 书 拿 倒 了。 | You're holding your book upside down. | nǐ de shū ná dào le
+活动 | 坐 久 了， 起来 活动 活动。 | You've been sitting a long time; get up and move around.
+加油 | 车 没 油 了， 我 去 加油。 | The car is out of gas; I'll go fill it up.
+角 10522506 | 牛 有 角。 | Cows have horns.
+节 1216100 | 今天 我 有 四 节 课。 | I have four classes today.
+经过 | 请 你 说说 事情 的 经过。 | Please tell us how it all happened.
+可以 | 这 家 饭店 的 菜 还 可以。 | The food at this restaurant is pretty good.
+名 | 请 写 上 你 的 姓 和 名。 | Please write your surname and given name.
+碰 | 没想到 在 这儿 碰 着 你 了。 | I didn't expect to run into you here.
+让 | 车 来 了， 快 让 一 让。 | A car's coming, make way.
+让 | 我 的 书 让 他 拿走 了。 | My book was taken by him.
+实在 | 他 这 个 人 很 实在。 | He's an honest, dependable person.
+头 | 他 家 有 三 头 牛。 | His family has three cows.
+笑话 | 你 别 笑话 我。 | Don't laugh at me.
+眼 | 他 看 了 我 几 眼。 | He glanced at me a few times.
+意思 | 这 本 书 一点儿 意思 也 没有。 | This book is no fun at all.
+有人 | 请问， 这儿 有人 吗？ | Excuse me, is this seat taken?
+院 | 我们 院 有 一 百 多 个 医生。 | Our hospital has more than a hundred doctors.
+保险 | 把 钱 放 在 银行 比较 保险。 | It's safer to keep money in the bank.
+补 | 昨天 没 上 的 课 明天 补。 | Yesterday's missed class will be made up tomorrow.
+朝 | 这 座 楼 是 哪 个 朝 的？ | Which dynasty is this building from?
+调 | 这 首 歌 的 调 很 好听。 | This song has a lovely tune. | zhè shǒu gē de diào hěn hǎo tīng
+对象 | 他 的 研究 对象 是 老人。 | Old people are the subject of his research.
+分别 | 这 两 个 词 有 什么 分别？ | What's the difference between these two words?
+干吗 | 你 干吗 不 告诉 我？ | Why didn't you tell me?
+共有 | 这 个 房子 是 他们 两 个 人 共有 的。 | The two of them own this house jointly.
+姑娘 | 他 家 有 两 个 姑娘， 都 上 大学 了。 | They have two daughters, both in college.
+好好 | 我 的 手机 昨天 还 好好 的。 | My phone was perfectly fine yesterday.
+合 | 我们 三 个 人 合 买 了 一 个 蛋糕。 | The three of us bought a cake together.
+后面 | 这 个 问题 我们 后面 再说。 | We'll talk about this question later.
+架 | 花 架 上 有 三 盆 花。 | There are three pots of flowers on the flower stand.
+架 | 他们 在 河 上 架 了 一 座 桥。 | They put up a bridge over the river.
+经济 | 坐 地铁 又 快 又 经济。 | The subway is fast and economical.
+就是 | 就是 下雨， 我 也 要 去。 | Even if it rains, I'll go.
+派 | 大家 分成 了 两 派。 | Everyone split into two groups.
+齐 | 桌子 上 的 书 摆 得 很 齐。 | The books on the desk are lined up neatly.
+巧 | 她 的 手 很 巧， 会 做 衣服。 | She's skillful with her hands and can make clothes.
+容易 | 人 累 的 时候 容易 生病。 | People are likely to get sick when they're tired.
+时刻 | 我 时刻 都 在 想 你。 | I think of you constantly.
+台 | 他 走 上 台， 开始 唱歌。 | He walked onto the stage and began to sing.
+台 | 这 个 台 不 好看， 换 一 个。 | This channel isn't any good; try another.
+团 | 桌子 上 有 一 团 纸。 | There's a ball of paper on the table.
+相当 | 他们 两 个 的 水平 相当。 | The two of them are at about the same level.
+形象 | 他 讲 得 很 形象。 | He described it very vividly.
+性 | 学校 应该 教 孩子 性 知识。 | Schools should teach children about sex.
+展开 | 他 把 地图 展开 了。 | He unfolded the map.
+张 | 请 把 嘴 张 开。 | Please open your mouth.
+争 9827324 | 你们 在 争 什么？ | What are you arguing about?
+整 | 你 的 房间 太 乱 了， 快 整 一 整。 | Your room is a mess; tidy it up.
+只是 | 我 想 去， 只是 没 时间。 | I'd like to go, but I have no time.
+转 | 请 把 这 封 信 转 给 他。 | Please pass this letter on to him.
+追 | 他 追 了 她 三 年。 | He tried to win her love for three years.
+准 | 妈妈 没 准 我 去。 | Mom didn't let me go.
+左右 | 别 让 别人 左右 你。 | Don't let others control you.
+阿姨 | 他们 请 了 一 个 阿姨 带 孩子。 | They hired a nanny to look after the child.
+潮 | 你 今天 穿 得 真 潮！ | Your outfit is so trendy today!
+程序 | 办 护照 的 程序 很 简单。 | The procedure for getting a passport is simple.
+尺 | 你 有 尺 吗？ 我 量 一 量。 | Do you have a ruler? Let me measure it.
+刺 | 她 的 手 被 针 刺 了 一下儿。 | A needle pricked her hand.
+粗 | 这 块 布 摸 起来 很 粗。 | This cloth feels rough.
+大陆 2882569 | 非洲 是 一 块 非常 大 的 大陆。 | Africa is a very big continent.
+底 | 他 七月 底 要 去 美国。 | He's going to America at the end of July.
+点名 | 经理 点名 要 他 去。 | The manager asked for him by name.
+恶心 | 这 个 味道 真 恶心。 | This smell is really disgusting.
+反 | 他们 反 的 是 战争， 不 是 人民。 | What they oppose is the war, not the people.
+反映 | 学生 向 校长 反映 了 这 个 问题。 | The students reported this problem to the principal.
+肥 | 这 条 裤子 太 肥 了。 | These trousers are too loose.
+个别 | 老师 找 他 个别 谈话。 | The teacher talked with him one-on-one.
+怪 | 这 孩子 怪 可爱 的。 | This child is quite cute.
+规则 | 这 块 石头 的 形状 很 规则。 | This stone has a very regular shape.
+后头 | 好 日子 还 在 后头 呢。 | The good days are still to come.
+既 | 既 来 了， 就 多 坐 一会儿 吧。 | Since you're here, stay a while longer.
+教训 | 爸爸 教训 了 他 一 顿。 | Dad gave him a scolding.
+进口 | 停车场 的 进口 在 那边。 | The entrance to the parking lot is over there.
+镜头 | 电影 的 最后 一 个 镜头 很 美。 | The last shot of the film is beautiful.
+究竟 | 孩子 究竟 是 孩子， 别 生气。 | A child is a child after all; don't be angry.
+卷 | 现在 的 公司 都 太 卷 了。 | Companies are all too competitive these days.
+拉开 | 两 队 的 比分 拉开 了。 | The gap between the two teams' scores has widened.
+轮 | 这 辆 车 只有 三 个 轮。 | This vehicle has only three wheels.
+牌 | 这 是 什么 牌 的 手机？ | What brand of phone is this?
+牌 | 门 上 挂 着 一 块 牌。 | There's a sign hanging on the door.
+批 | 经理 还 没 批 我 的 假。 | The manager hasn't approved my leave yet.
+批 | 他 又 被 老板 批 了。 | He was criticized by the boss again.
+平均 | 请 把 蛋糕 平均 分成 八 块。 | Please cut the cake into eight equal pieces.
+人家 | 你 怎么 才 来， 人家 等 了 半天 了！ | What took you so long? I've been waiting for ages!
+晒 | 她 喜欢 在 网上 晒 照片。 | She likes showing off photos online.
+闪 | 车 来 了， 快 闪 开！ | A car's coming, get out of the way!
+刷 | 他 一 晚上 都 在 刷 手机。 | He was scrolling on his phone all evening.
+套餐 | 我 换 了 一 个 便宜 的 手机 套餐。 | I switched to a cheap phone plan.
+痛快 | 他 很 痛快 地 答应 了。 | He agreed without hesitation.
+投 10062401 | 你 开始 投 简历 了 吗？ | Have you started sending out résumés?
+投入 | 她 唱 得 非常 投入。 | She was completely absorbed in her singing.
+鲜 | 这 碗 汤 真 鲜！ | This bowl of soup is really tasty!
