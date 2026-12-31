@@ -1,0 +1,5 @@
+[
+  {"q": "七楼有剑吗？", "qEn": "Is there a sword on the seventh floor?", "choices": [["没有", "No"], ["有一把金色的剑", "Yes, a golden one"]], "para": 10, "quote": "这座楼里没有剑"},
+  {"q": "小云的木盒其实是什么？", "qEn": "What was Xiaoyun's wooden box really?", "choices": [["锤子上少的那样东西", "The missing part of the hammer"], ["放钱的盒子", "A money box"]], "para": 16, "quote": "她把木盒放进洞里。大小正好"},
+  {"q": "小云和爷爷跑出去，想做什么？", "qEn": "What did Xiaoyun and Grandpa want to do when they ran out?", "choices": [["劝大家离开", "Urge everyone to leave"], ["请大家上楼看剑", "Invite everyone up to see the sword"]], "para": 20, "quote": "要让他们都走，足足要三个小时"}
+]

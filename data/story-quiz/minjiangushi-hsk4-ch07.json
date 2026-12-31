@@ -1,0 +1,5 @@
+[
+  {"q": "“年”每年什么时候出来？", "qEn": "When does Nian come out each year?", "choices": [["除夕的晚上", "On New Year's Eve"], ["春天的早上", "On spring mornings"]], "para": 2, "quote": "也就是除夕的夜晚"},
+  {"q": "村子里来的陌生老人穿着什么颜色的衣服？", "qEn": "What colour did the strange old man wear?", "choices": [["红色", "Red"], ["白色", "White"]], "para": 7, "quote": "这个老人穿着红色的衣服"},
+  {"q": "最后，年怎么样了？", "qEn": "What happened to Nian in the end?", "choices": [["跑回大海里了", "It ran back into the sea"], ["被老人吃了", "The old man ate it"]], "para": 24, "quote": "它跑回了大海里面，再也不敢出来了"}
+]

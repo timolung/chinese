@@ -1,0 +1,5 @@
+[
+  {"q": "工人们在墙里发现了什么？", "qEn": "What did the workers find in the wall?", "choices": [["一个小盒子", "A small box"], ["一条鱼", "A fish"]], "para": 7, "quote": "石头后面有一个小盒子"},
+  {"q": "那封信是谁写的？", "qEn": "Who wrote the letter?", "choices": [["黄大河", "Huang Dahe"], ["李县长", "County Head Li"]], "para": 12, "quote": "“这是我写的那封信。”"},
+  {"q": "黄大山让他们把资料放在哪里？", "qEn": "Where does Huang Dashan want the papers kept?", "choices": [["碗厂里", "In the bowl factory"], ["北京", "In Beijing"]], "para": 19, "quote": "老师可以来，资料不能走"}
+]

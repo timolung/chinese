@@ -1,0 +1,5 @@
+[
+  {"q": "总统的话里，哪个名字是命令？", "qEn": "Which name in the president's speech was the order?", "choices": [["雷赛布", "Lesseps"], ["伊登", "Eden"]], "para": 1, "quote": "命令只是一个名字：雷赛布"},
+  {"q": "美国人不帮忙了，总统决定怎么做？", "qEn": "The Americans would not help any more. What did the president decide?", "choices": [["把河收回来，归自己的国家", "Take the canal for his own country"], ["把河卖给美国", "Sell the canal to America"]], "para": 7, "quote": "宣布“这条河归我们了”"},
+  {"q": "最后，外国军队怎么样了？", "qEn": "What happened to the foreign armies in the end?", "choices": [["全走了", "They all left"], ["一直住在河边", "They stayed by the canal"]], "para": 13, "quote": "年底，外国军队全走了"}
+]

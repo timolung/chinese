@@ -1,0 +1,5 @@
+[
+  {"q": "孙敬把头发系在哪里？", "qEn": "What did Sun Jing tie his hair to?", "choices": [["房梁上", "The roof beam"], ["桌子上", "The table"]], "para": 2, "quote": "一头系在头发上，一头系在房梁上"},
+  {"q": "苏秦想睡觉的时候，怎么做？", "qEn": "What did Su Qin do when he felt sleepy?", "choices": [["往自己的大腿上刺一下", "Pricked his own thigh"], ["出去喝茶", "Went out for tea"]], "para": 4, "quote": "往自己的大腿上刺一下"},
+  {"q": "后来，有几个国家请苏秦当宰相？", "qEn": "How many states made Su Qin chief minister later?", "choices": [["六个", "Six"], ["一个", "One"]], "para": 5, "quote": "六个国家都请他当宰相"}
+]

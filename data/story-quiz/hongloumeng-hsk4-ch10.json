@@ -1,0 +1,5 @@
+[
+  {"q": "凤姐在贾家做什么？", "qEn": "What does Xifeng do in the Jia family?", "choices": [["安排家里的事情", "She runs the household"], ["教孩子们读书", "She teaches the children"]], "para": 6, "quote": "这些事情，全都是凤姐在管"},
+  {"q": "谁最喜欢凤姐？", "qEn": "Who likes Xifeng most?", "choices": [["贾母", "Grandmother Jia"], ["宝玉", "Baoyu"]], "para": 21, "quote": "贾母最喜欢凤姐"},
+  {"q": "凤姐的身体后来怎么样？", "qEn": "How was Xifeng's health later?", "choices": [["常常生病", "She was often ill"], ["越来越好", "It got better and better"]], "para": 29, "quote": "她开始常常生病"}
+]

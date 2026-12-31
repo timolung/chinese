@@ -1,0 +1,5 @@
+[
+  {"q": "谁告诉牛郎去湖边？", "qEn": "Who told the cowherd to go to the lake?", "choices": [["老牛", "The old ox"], ["他的哥哥", "His brother"]], "para": 4, "quote": "老牛忽然开口说话了"},
+  {"q": "织女是从哪里来的？", "qEn": "Where did the weaver girl come from?", "choices": [["天上", "The sky"], ["大海", "The sea"]], "para": 5, "quote": "织女是天上最善良、最灵巧的仙女"},
+  {"q": "现在他们每年什么时候见面？", "qEn": "When do they meet each year?", "choices": [["七月初七", "The seventh of the seventh month"], ["五月初五", "The fifth of the fifth month"]], "para": 40, "quote": "每年农历七月初七"}
+]

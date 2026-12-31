@@ -1,0 +1,5 @@
+[
+  {"q": "山洞的墙上写着什么？", "qEn": "What is written on the cave wall?", "choices": [["二十三个兵的名字", "The names of twenty-three soldiers"], ["王的故事", "The story of the king"]], "para": 11, "quote": "名字共二十三个，也就是二十三个兵"},
+  {"q": "那些兵在山洞里住了多久？", "qEn": "How long did the soldiers stay in the cave?", "choices": [["两个月", "Two months"], ["二十年", "Twenty years"]], "para": 12, "quote": "我们受了伤，在此住了两个月"},
+  {"q": "最后，谁从河那边过来了？", "qEn": "Who came over from across the river at the end?", "choices": [["黄大河", "Huang Dahe"], ["李长生", "Li Changsheng"]], "para": 22, "quote": "是黄大河！他从河那边过来了"}
+]

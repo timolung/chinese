@@ -1,0 +1,5 @@
+[
+  {"q": "诸葛亮的信是写给谁的？", "qEn": "To whom did Zhuge Liang write the letter?", "choices": [["皇帝刘禅", "Emperor Liu Shan"], ["去世的刘备", "The late Liu Bei"]], "para": 0, "quote": "诸葛亮不放心，出发以前给他写了一封长信"},
+  {"q": "诸葛亮出发去做什么？", "qEn": "What was Zhuge Liang setting out to do?", "choices": [["带兵去打魏国", "Lead an army against Wei"], ["回南阳种地", "Go back to Nanyang to farm"]], "para": 0, "quote": "诸葛亮要带兵去打魏国"},
+  {"q": "刘备来草屋找诸葛亮，一共来了多少次？", "qEn": "How many times in all did Liu Bei come to Zhuge Liang's hut?", "choices": [["三次", "Three"], ["一次", "Once"]], "para": 3, "quote": "三次到我的草屋来找我"}
+]

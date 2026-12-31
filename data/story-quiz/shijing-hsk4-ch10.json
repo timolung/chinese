@@ -1,0 +1,5 @@
+[
+  {"q": "他们要在什么季节结婚？", "qEn": "In which season did they plan to marry?", "choices": [["秋天", "Autumn"], ["春天", "Spring"]], "para": 11, "quote": "约好了秋天结婚"},
+  {"q": "她做了几年的妻子？", "qEn": "How many years was she his wife?", "choices": [["三年", "Three"], ["三十年", "Thirty"]], "para": 15, "quote": "她做了三年的妻子"},
+  {"q": "她回到自己家，家人怎么样？", "qEn": "How did her family treat her when she went back?", "choices": [["笑话她", "They laughed at her"], ["帮助她", "They helped her"]], "para": 15, "quote": "家人也不理解她，只是笑话她"}
+]

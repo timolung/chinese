@@ -1,0 +1,5 @@
+[
+  {"q": "曾联松是做什么的？", "qEn": "What did Zeng Liansong do?", "choices": [["公司的普通工作人员", "He was an ordinary company employee"], ["有名的画家", "He was a famous painter"]], "para": 2, "quote": "只是一家公司的普通工作人员"},
+  {"q": "国旗上的大星代表什么？", "qEn": "What does the big star on the flag stand for?", "choices": [["共产党", "The Communist Party"], ["黄河", "The Yellow River"]], "para": 4, "quote": "一颗大星，代表共产党"},
+  {"q": "委员们从大星里面去掉了什么？", "qEn": "What did the committee take out of the big star?", "choices": [["工具", "The tools"], ["一条黄色的线", "A yellow line"]], "para": 9, "quote": "大星里面的工具亦须去掉"}
+]

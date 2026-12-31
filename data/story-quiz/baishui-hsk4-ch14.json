@@ -1,0 +1,5 @@
+[
+  {"q": "那天夜里的碗，是什么出了问题？", "qEn": "What had gone wrong with the bowl that night?", "choices": [["火", "The fire"], ["水", "The water"]], "para": 3, "quote": "画的人没有画错，拿的人也没有拿错。是火的问题"},
+  {"q": "黄大山以为吃的是谁送的？", "qEn": "Who did Huang Dashan think had brought the food?", "choices": [["张奶奶", "Grandma Zhang"], ["小雨", "Xiaoyu"]], "para": 16, "quote": "我以为是张奶奶送的"},
+  {"q": "兄弟两个人要怎么去大会？", "qEn": "How will the two brothers go to the meeting?", "choices": [["走着去", "On foot"], ["坐火车去", "By train"]], "para": 22, "quote": "“走着去。”黄大河说"}
+]

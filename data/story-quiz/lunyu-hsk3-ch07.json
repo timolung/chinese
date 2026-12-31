@@ -1,0 +1,5 @@
+[
+  {"q": "孔子是在哪里出生的？", "qEn": "Where was Confucius born?", "choices": [["鲁国", "In Lu"], ["齐国", "In Qi"]], "para": 0, "quote": "公元前551年出生在鲁国"},
+  {"q": "有人说，孔子累得像什么？", "qEn": "What did someone say the tired Confucius looked like?", "choices": [["一只没有家的狗", "A dog without a home"], ["一只很大的鸟", "A very big bird"]], "para": 4, "quote": "累得像一只没有家的狗"},
+  {"q": "《论语》是孔子自己写的吗？", "qEn": "Did Confucius write the Analects himself?", "choices": [["不是，是他的学生们写的", "No, his students wrote it down"], ["是他自己写的", "Yes, he did"]], "para": 6, "quote": "《论语》不是孔子写的，是他的学生和学生的学生记下来的"}
+]

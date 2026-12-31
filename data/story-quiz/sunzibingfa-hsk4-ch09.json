@@ -1,0 +1,5 @@
+[
+  {"q": "经过山地的时候，应该在哪里扎营？", "qEn": "Where should you camp in the mountains?", "choices": [["高处", "On high ground"], ["低处", "On low ground"]], "para": 1, "quote": "在高处扎营，不要在低处扎营"},
+  {"q": "敌人过河的时候，什么时候攻击最好？", "qEn": "When is it best to attack an enemy crossing a river?", "choices": [["一半的人过了河的时候", "When half of them are across"], ["刚开始过河的时候", "When they have only just started"]], "para": 2, "quote": "等到一半的人过了河，另一半还没过的时候，再攻击"},
+  {"q": "敌人的营地很安静，说明什么？", "qEn": "What does a quiet enemy camp mean?", "choices": [["他们有信心", "They are confident"], ["他们很害怕", "They are afraid"]], "para": 5, "quote": "如果敌人的营地很安静，说明他们有信心"}
+]

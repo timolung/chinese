@@ -1,0 +1,5 @@
+[
+  {"q": "这首诗一共有多少个字？", "qEn": "How many characters does the poem have?", "choices": [["二十个", "Twenty"], ["一百个", "One hundred"]], "para": 1, "quote": "李白写的真的是这二十个字吗"},
+  {"q": "在宋朝的书里，是“明月光”还是“看月光”？", "qEn": "Do Song dynasty books have \"明月光\" or \"看月光\"?", "choices": [["看月光", "看月光"], ["明月光", "明月光"]], "para": 2, "quote": "在宋朝的书里，这首诗是这样的：“床前看月光"},
+  {"q": "是谁改了这首诗？", "qEn": "Who changed the poem?", "choices": [["没有人知道", "Nobody knows"], ["是李白自己", "Li Bai himself"]], "para": 3, "quote": "是谁改的？没有人知道"}
+]

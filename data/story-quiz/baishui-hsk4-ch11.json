@@ -1,0 +1,5 @@
+[
+  {"q": "小雨把碗的故事放在哪里了？", "qEn": "Where did Xiaoyu put the story of the bowls?", "choices": [["网上", "On the internet"], ["学校里", "At the school"]], "para": 0, "quote": "小雨把白水县的故事写了出来，放在网上"},
+  {"q": "有人想买有鱼的碗，黄爷爷卖了吗？", "qEn": "Someone wanted to buy a bowl with a fish. Did Grandpa Huang sell it?", "choices": [["没有卖", "No"], ["卖了", "Yes"]], "para": 15, "quote": "黄爷爷第一次笑了。“不卖。"},
+  {"q": "晚上，小雨收到了谁的信？", "qEn": "Whose letter did Xiaoyu get in the evening?", "choices": [["一个北方女人的", "A woman's from the north"], ["一个南方孩子的", "A child's from the south"]], "para": 16, "quote": "写信的是一个女人，住在很远的北方"}
+]

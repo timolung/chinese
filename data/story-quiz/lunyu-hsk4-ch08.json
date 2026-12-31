@@ -1,0 +1,5 @@
+[
+  {"q": "孔子在哪里听到了《韶》乐？", "qEn": "Where did Confucius hear the Shao music?", "choices": [["齐国", "In Qi"], ["北京", "In Beijing"]], "para": 1, "quote": "孔子在齐国听到了《韶》乐"},
+  {"q": "听了以后，他三个月没有心思做什么？", "qEn": "After that, what did he have no mind for for three months?", "choices": [["吃肉", "Eating meat"], ["看书", "Reading"]], "para": 1, "quote": "三个月都没有心思吃肉"},
+  {"q": "孔子觉得好的音乐能让人怎么样？", "qEn": "What does Confucius think good music does to people?", "choices": [["变得善良", "Makes them kind"], ["变得有钱", "Makes them rich"]], "para": 2, "quote": "好的音乐能让人心变得善良"}
+]

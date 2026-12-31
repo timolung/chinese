@@ -1,0 +1,5 @@
+[
+  {"q": "农夫在集市上卖什么？", "qEn": "What is the farmer selling at the market?", "choices": [["梨", "Pears"], ["布", "Cloth"]], "para": 1, "quote": "有一个农夫拉着一车梨来卖"},
+  {"q": "农夫给老道士梨了吗？", "qEn": "Did the farmer give the old Daoist a pear?", "choices": [["没有给", "No"], ["给了", "Yes"]], "para": 6, "quote": "\"走开走开！这梨是卖钱的，不是白送的"},
+  {"q": "最后，农夫的车上还有多少梨？", "qEn": "How many pears were left on the farmer's cart?", "choices": [["一个也没有了", "None at all"], ["还有很多", "Still a lot"]], "para": 28, "quote": "车上一个梨都没有了"}
+]

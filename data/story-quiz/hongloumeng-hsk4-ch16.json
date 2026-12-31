@@ -1,0 +1,5 @@
+[
+  {"q": "谁来查贾家？", "qEn": "Who came to search the Jia family?", "choices": [["朝廷的人", "People from the court"], ["他们的朋友", "Their friends"]], "para": 1, "quote": "朝廷的人来查贾家了"},
+  {"q": "贾家的银子和金子怎么了？", "qEn": "What happened to the family's silver and gold?", "choices": [["都被搬走了", "It was all carried away"], ["送给了黛玉", "It was given to Daiyu"]], "para": 9, "quote": "一样一样地被搬了出去"},
+  {"q": "贾家倒了以后，以前的朋友还来吗？", "qEn": "Did their old friends still come after the fall?", "choices": [["一个都不来了", "Not one of them"], ["每天都来", "Yes, every day"]], "para": 15, "quote": "一个都不来了"}
+]

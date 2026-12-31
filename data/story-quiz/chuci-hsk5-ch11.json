@@ -1,0 +1,5 @@
+[
+  {"q": "《天问》里有多少个问题？", "qEn": "How many questions are in \"Questions to Heaven\"?", "choices": [["一百七十多个", "More than one hundred and seventy"], ["九个", "Nine"]], "para": 8, "quote": "《天问》全诗一百七十多个问题，可以大致分为几个部分"},
+  {"q": "诗里回答这些问题了吗？", "qEn": "Does the poem answer the questions?", "choices": [["没有回答", "No"], ["都回答了", "Yes, all of them"]], "para": 17, "quote": "一百七十多个问题，没有一个回答"},
+  {"q": "据说，屈原在墙上看见了什么？", "qEn": "What is Qu Yuan said to have seen on the walls?", "choices": [["很多图画", "Many pictures"], ["一封信", "A letter"]], "para": 5, "quote": "墙壁上画满了天地万物、古今故事的图画"}
+]

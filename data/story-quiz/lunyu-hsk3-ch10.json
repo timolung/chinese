@@ -1,0 +1,5 @@
+[
+  {"q": "“孝”是什么意思？", "qEn": "What does \"孝\" mean?", "choices": [["对父母好", "Being good to your parents"], ["对朋友好", "Being good to your friends"]], "para": 0, "quote": "“孝”是对父母好"},
+  {"q": "孔子说，最难的是什么？", "qEn": "What is hardest, according to Confucius?", "choices": [["一直给父母好脸色", "Always showing your parents a kind face"], ["帮父母干活儿", "Doing work for your parents"]], "para": 2, "quote": "最难的不是帮父母干活儿，是一直给他们好脸色"},
+  {"q": "父母做错了，可以劝吗？", "qEn": "May you advise your parents when they are wrong?", "choices": [["可以，但是要好好地说", "Yes, but speak kindly"], ["不可以，什么都要听他们的", "No, you must obey in everything"]], "para": 4, "quote": "孔子说，可以劝，但是要好好地说"}
+]

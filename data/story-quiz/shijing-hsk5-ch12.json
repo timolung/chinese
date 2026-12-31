@@ -1,0 +1,5 @@
+[
+  {"q": "诗里的“我们”在哪里打树？", "qEn": "Where do the \"we\" of the poem cut trees?", "choices": [["河边", "By the river"], ["城里", "In the city"]], "para": 10, "quote": "我们在河边打树"},
+  {"q": "诗里的“那些人”种地吗？", "qEn": "Do \"those people\" in the poem farm?", "choices": [["不种也不收", "No, they neither plant nor harvest"], ["天天种地", "Yes, every day"]], "para": 11, "quote": "那些人不种不收，怎么就能拿走那么多粮食"},
+  {"q": "“不是白吃的吧”其实是什么意思？", "qEn": "What does \"surely they don't eat for free\" really mean?", "choices": [["他们就是在白吃", "They do eat for free"], ["他们工作很努力", "They work very hard"]], "para": 12, "quote": "实际上意思正好相反——他们就是在白吃"}
+]

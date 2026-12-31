@@ -1,0 +1,5 @@
+[
+  {"q": "以前，每年春天粮食吃完了，村里人做什么？", "qEn": "What did the villagers do each spring when the food ran out?", "choices": [["去外地要饭", "Go and beg elsewhere"], ["去城里上学", "Go to school in the city"]], "para": 2, "quote": "大家就离开家，去外地要饭"},
+  {"q": "十八家人决定怎么做？", "qEn": "What did the eighteen families decide?", "choices": [["把地分到各家", "Divide the land among the families"], ["把地卖给外国人", "Sell the land to foreigners"]], "para": 6, "quote": "地分到各家"},
+  {"q": "把地分到各家以后，粮食怎么样？", "qEn": "How was the harvest after the land was divided?", "choices": [["比往年多得多", "Far bigger than in other years"], ["比往年少", "Smaller than in other years"]], "para": 13, "quote": "往年，全队的粮食最多只有四万斤。这一年，是十三万斤"}
+]

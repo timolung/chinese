@@ -1,0 +1,5 @@
+[
+  {"q": "《天问》里有回答吗？", "qEn": "Are there any answers in \"Questions to Heaven\"?", "choices": [["没有，全是问题", "No, only questions"], ["每个问题都有回答", "Yes, every question is answered"]], "para": 3, "quote": "没有回答，只有一个接一个的问题"},
+  {"q": "《天问》里一共有多少个问题？", "qEn": "How many questions does it have?", "choices": [["一百七十多个", "More than a hundred and seventy"], ["十多个", "A little over ten"]], "para": 3, "quote": "一共问了一百七十多个问题"},
+  {"q": "据说，屈原写《天问》的时候，看着什么？", "qEn": "What is Qu Yuan said to have looked at when he wrote it?", "choices": [["墙上的画", "Paintings on the walls"], ["一条大河", "A big river"]], "para": 25, "quote": "那座大地方的墙上画着很多古代的故事和传说。屈原看着这些画"}
+]

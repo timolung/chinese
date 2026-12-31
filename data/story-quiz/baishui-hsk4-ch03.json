@@ -1,0 +1,5 @@
+[
+  {"q": "县政府想把碗厂卖给谁？", "qEn": "Whom does the county government want to sell the factory to?", "choices": [["金老板", "Boss Jin"], ["小马", "Xiaoma"]], "para": 3, "quote": "白水碗厂这块地方要卖给金老板"},
+  {"q": "大家有多少天可以来说意见？", "qEn": "How many days do people have to give their opinion?", "choices": [["三十天", "Thirty"], ["三天", "Three"]], "para": 7, "quote": "应在三十天之内到县政府来"},
+  {"q": "小雨在三楼找到了什么？", "qEn": "What did Xiaoyu find on the third floor?", "choices": [["一张旧纸", "An old sheet of paper"], ["一个白碗", "A white bowl"]], "para": 15, "quote": "她在两本大书之间发现了一张很旧的纸"}
+]

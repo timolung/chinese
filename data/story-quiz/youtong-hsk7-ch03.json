@@ -1,0 +1,5 @@
+[
+  {"q": "母亲让谁来决定去不去美国？", "qEn": "Whom did the mother let decide about going to America?", "choices": [["孩子自己", "The child himself"], ["亲戚", "The relative"]], "para": 1, "quote": "她让孩子自己决定"},
+  {"q": "从上海到旧金山，他们怎么走？", "qEn": "How did they travel from Shanghai to San Francisco?", "choices": [["坐船", "By ship"], ["坐飞机", "By plane"]], "para": 4, "quote": "再从日本的港口出发，十九天以后，到了旧金山"},
+  {"q": "那天晚上，火车为什么停了？", "qEn": "Why did the train stop that evening?", "choices": [["来了几个贼", "Robbers came"], ["火车没有油了", "The train ran out of fuel"]], "para": 11, "quote": "一共五个贼，拿走了车上的金子"}
+]

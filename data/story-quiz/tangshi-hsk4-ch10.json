@@ -1,0 +1,5 @@
+[
+  {"q": "这首诗写的是什么？", "qEn": "What is this poem about?", "choices": [["庐山的瀑布", "The waterfall at Mount Lu"], ["黄河的大桥", "A bridge on the Yellow River"]], "para": 3, "quote": "最著名的就是这首《望庐山瀑布》"},
+  {"q": "李白觉得瀑布像什么？", "qEn": "What does the waterfall remind Li Bai of?", "choices": [["天上的银河", "The Milky Way in the sky"], ["路边的小河", "A stream by the road"]], "para": 11, "quote": "诗人想到了天上的银河"},
+  {"q": "瀑布真的有三千尺高吗？", "qEn": "Is the waterfall really three thousand feet high?", "choices": [["没有那么高", "No, not that high"], ["真的有", "Yes, it really is"]], "para": 10, "quote": "实际上没有那么高"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "金主席开始想把什么扩大？", "qEn": "What did Chairman Jin want to expand at first?", "choices": [["碗厂", "The bowl factory"], ["医院", "The hospital"]], "para": 1, "quote": "把碗厂扩大，好不好"},
+  {"q": "黄大河说，那首老歌是谁的歌？", "qEn": "Whose song does Huang Dahe say the old song is?", "choices": [["妈妈的", "His mother's"], ["老师的", "His teacher's"]], "para": 9, "quote": "这首老歌，是我妈妈的歌"},
+  {"q": "最后，黄大山让金主席做什么？", "qEn": "What does Huang Dashan have Chairman Jin do in the end?", "choices": [["也来学做碗", "Come and learn to make bowls too"], ["离开白水县", "Leave Baishui County"]], "para": 27, "quote": "他也来学。先学三年"}
+]

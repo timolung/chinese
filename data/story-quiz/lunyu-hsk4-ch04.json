@@ -1,0 +1,5 @@
+[
+  {"q": "谁问孔子怎么治理国家？", "qEn": "Who asked Confucius how he would govern?", "choices": [["子路", "Zilu"], ["老子", "Laozi"]], "para": 0, "quote": "子路问孔子：如果让你治理一个国家"},
+  {"q": "孔子说，第一件事是做什么？", "qEn": "What does Confucius say comes first?", "choices": [["正名", "Putting names right"], ["找朋友", "Finding friends"]], "para": 1, "quote": "孔子说：一定是正名"},
+  {"q": "子路马上同意了吗？", "qEn": "Did Zilu agree at once?", "choices": [["没有", "No"], ["马上同意了", "Yes, at once"]], "para": 2, "quote": "子路说：这也太迂腐了"}
+]

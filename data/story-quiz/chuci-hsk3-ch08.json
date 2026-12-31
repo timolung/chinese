@@ -1,0 +1,5 @@
+[
+  {"q": "端午节是农历的哪一天？", "qEn": "On which day of the lunar calendar is the Dragon Boat Festival?", "choices": [["五月初五", "The fifth of the fifth month"], ["八月十五", "The fifteenth of the eighth month"]], "para": 0, "quote": "每年农历五月初五是端午节"},
+  {"q": "大家为什么把米饭扔进江里？", "qEn": "Why did people throw rice into the river?", "choices": [["怕鱼吃屈原的身体", "So the fish wouldn't eat Qu Yuan's body"], ["米饭坏了", "The rice had gone bad"]], "para": 1, "quote": "大家怕鱼吃他的身体，就把米饭扔进江里"},
+  {"q": "北方人爱吃什么味道的粽子？", "qEn": "What kind of zongzi do northerners like?", "choices": [["甜的", "Sweet"], ["咸的", "Savoury"]], "para": 5, "quote": "北方人爱吃甜粽子"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "这是什么时候？", "qEn": "When is this?", "choices": [["秋天的早上", "An autumn morning"], ["夏天的晚上", "A summer evening"]], "para": 1, "quote": "这是秋天的早上，天气很冷"},
+  {"q": "他喜欢的人在哪里？", "qEn": "Where is the one he loves?", "choices": [["河的那边", "Across the river"], ["他的家里", "In his home"]], "para": 2, "quote": "他喜欢的人在河的那边"},
+  {"q": "他走到她身边了吗？", "qEn": "Did he get to her side?", "choices": [["一直没有走到", "No, never"], ["走到了", "Yes"]], "para": 4, "quote": "他一直走不到她身边"}
+]

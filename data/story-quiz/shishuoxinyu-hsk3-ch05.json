@@ -1,0 +1,5 @@
+[
+  {"q": "谢安年轻的时候愿意当官吗？", "qEn": "Did Xie An want to be an official when he was young?", "choices": [["不愿意", "No"], ["很愿意", "Yes, very much"]], "para": 0, "quote": "谢安年轻的时候不愿意当官"},
+  {"q": "消息送到的时候，谢安在做什么？", "qEn": "What was Xie An doing when the news came?", "choices": [["跟客人下棋", "Playing chess with a guest"], ["在房间里睡觉", "Sleeping in his room"]], "para": 5, "quote": "谢安正在跟客人下棋"},
+  {"q": "最后，哪个国家赢了？", "qEn": "Which state won in the end?", "choices": [["东晋", "Eastern Jin"], ["前秦", "Former Qin"]], "para": 5, "quote": "孩子们已经打赢了"}
+]

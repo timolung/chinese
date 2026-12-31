@@ -1,0 +1,5 @@
+[
+  {"q": "石猴是从哪里出来的？", "qEn": "Where did the stone monkey come from?", "choices": [["石头里", "Out of a stone"], ["河里", "Out of a river"]], "para": 5, "quote": "从里面跳出来一只小猴子"},
+  {"q": "石猴为什么能做大王？", "qEn": "Why could the stone monkey become king?", "choices": [["它跳进了瀑布", "It jumped into the waterfall"], ["它年纪最大", "It was the oldest"]], "para": 22, "quote": "石猴跳进了瀑布里面"},
+  {"q": "美猴王为什么离开花果山？", "qEn": "Why does the Monkey King leave his mountain?", "choices": [["想学长生不老", "To learn how to live forever"], ["想找好吃的", "To find good food"]], "para": 39, "quote": "我一定要找到让我长生不老的方法"}
+]

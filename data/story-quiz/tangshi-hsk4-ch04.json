@@ -1,0 +1,5 @@
+[
+  {"q": "诗里写的是一天里的什么时候？", "qEn": "What time of day does the poem describe?", "choices": [["正午", "Noon"], ["半夜", "Midnight"]], "para": 8, "quote": "正午时分，太阳高高地挂在头顶正上方"},
+  {"q": "地里的那个农民在做什么？", "qEn": "What is the farmer in the field doing?", "choices": [["除杂草", "Weeding"], ["休息", "Resting"]], "para": 8, "quote": "一下一下地用工具去着种的东西旁边的杂草"},
+  {"q": "父母用这首诗告诉孩子什么？", "qEn": "What do parents teach their children with this poem?", "choices": [["不要浪费食物", "Not to waste food"], ["不要跟人吵架", "Not to quarrel"]], "para": 14, "quote": "教导孩子好好对待食物、不要浪费"}
+]

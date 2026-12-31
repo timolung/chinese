@@ -1,0 +1,5 @@
+[
+  {"q": "这首词写的是什么季节？", "qEn": "Which season is the poem about?", "choices": [["秋天", "Autumn"], ["夏天", "Summer"]], "para": 9, "quote": "上半部分描写边上的秋天"},
+  {"q": "写词的时候，范仲淹在哪里？", "qEn": "Where was Fan Zhongyan when he wrote it?", "choices": [["西北边境", "On the northwest border"], ["南方的家里", "At home in the south"]], "para": 7, "quote": "这首词写于范仲淹在西北边境驻守的时期"},
+  {"q": "那里的士兵很想念谁？", "qEn": "Whom do the soldiers there miss?", "choices": [["家人", "Their families"], ["老师", "Their teachers"]], "para": 7, "quote": "一方面非常思念远方的家人"}
+]

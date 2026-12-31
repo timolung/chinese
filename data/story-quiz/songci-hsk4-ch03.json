@@ -1,0 +1,5 @@
+[
+  {"q": "这首词写的是什么时候？", "qEn": "When does the poem take place?", "choices": [["节日的晚上", "On a festival night"], ["下雨的早上", "On a rainy morning"]], "para": 9, "quote": "灯笼在旋转，鱼形和龙形的花灯整夜都在舞动"},
+  {"q": "词人在人群中做什么？", "qEn": "What is the poet doing in the crowd?", "choices": [["找一个人", "Looking for someone"], ["卖花灯", "Selling lanterns"]], "para": 10, "quote": "他在人群中到处寻找一个人"},
+  {"q": "那个人最后在哪里？", "qEn": "Where was that person in the end?", "choices": [["灯光最暗的地方", "Where the lights were dimmest"], ["最热闹的地方", "In the liveliest place"]], "para": 10, "quote": "站在灯光最暗最清冷的地方"}
+]

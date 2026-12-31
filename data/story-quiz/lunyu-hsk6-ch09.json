@@ -1,0 +1,5 @@
+[
+  {"q": "这篇文章谈的是哪本书？", "qEn": "Which book is this essay about?", "choices": [["《论语》", "The Analects"], ["《诗经》", "The Book of Songs"]], "para": 0, "quote": "《论语》的伟大，部分来自于它内部所包含的张力与矛盾"},
+  {"q": "孔子说的“有教无类”，讲的是什么？", "qEn": "What is Confucius's \"有教无类\" about?", "choices": [["教育平等", "Equality in education"], ["怎么写诗", "How to write poems"]], "para": 1, "quote": "孔子既强调“有教无类”的教育平等"},
+  {"q": "《论语》邀请读者做什么？", "qEn": "What do the Analects invite the reader to do?", "choices": [["参与思考", "Take part in the thinking"], ["只接受结论", "Just accept the conclusions"]], "para": 3, "quote": "它始终是一部邀请读者参与思考的书"}
+]

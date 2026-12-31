@@ -1,0 +1,5 @@
+[
+  {"q": "顾荣把自己的烤肉给了谁？", "qEn": "To whom did Gu Rong give his roast meat?", "choices": [["烤肉的人", "The man roasting it"], ["他的弟弟", "His younger brother"]], "para": 1, "quote": "把自己的那一份拿起来，给了他"},
+  {"q": "别的客人做了什么？", "qEn": "What did the other guests do?", "choices": [["都笑了", "They all laughed"], ["都哭了", "They all cried"]], "para": 2, "quote": "别的客人都笑了"},
+  {"q": "后来，那个人为顾荣做了什么？", "qEn": "What did that man do for Gu Rong later?", "choices": [["在危险的时候保护他", "Protected him in danger"], ["送给他很多钱", "Gave him a lot of money"]], "para": 5, "quote": "都有一个人在他左右保护他"}
+]

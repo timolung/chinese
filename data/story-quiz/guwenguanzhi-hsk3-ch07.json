@@ -1,0 +1,5 @@
+[
+  {"q": "《师说》是谁写的？", "qEn": "Who wrote \"On Teachers\"?", "choices": [["韩愈", "Han Yu"], ["李蟠", "Li Pan"]], "para": 0, "quote": "这句话是唐朝的韩愈写的"},
+  {"q": "比自己年纪小的人，韩愈愿意跟他学吗？", "qEn": "Is Han Yu willing to learn from someone younger?", "choices": [["愿意", "Yes"], ["不愿意", "No"]], "para": 3, "quote": "比我年纪小的，懂得比我早，我也跟他学"},
+  {"q": "这篇文章是送给谁的？", "qEn": "Who was the essay written for?", "choices": [["一个十七岁的学生", "A seventeen-year-old student"], ["他的老师", "His teacher"]], "para": 5, "quote": "这篇文章是送给一个十七岁的学生的"}
+]

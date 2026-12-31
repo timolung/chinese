@@ -1,0 +1,5 @@
+[
+  {"q": "稻盛和夫六十五岁的时候，去当了什么？", "qEn": "What did Kazuo Inamori become at sixty-five?", "choices": [["和尚", "A monk"], ["司机", "A driver"]], "para": 7, "quote": "六十五岁，他打算休息了，决定去当和尚"},
+  {"q": "公园里的老太太给了他多少钱？", "qEn": "How much did the old woman in the park give him?", "choices": [["五百日元", "Five hundred yen"], ["五万日元", "Fifty thousand yen"]], "para": 9, "quote": "把五百日元放进了他的袋子里"},
+  {"q": "后来，他去救了一家什么公司？", "qEn": "What kind of company did he go to save later?", "choices": [["航空公司", "An airline"], ["轮船公司", "A shipping company"]], "para": 14, "quote": "日本最大的航空公司倒了。政府想找一个人来救它"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "两个人要在哪里见面？", "qEn": "Where were the two going to meet?", "choices": [["城墙的角上", "At the corner of the city wall"], ["电影院门口", "In front of the cinema"]], "para": 1, "quote": "两个人说好了在城墙的角上见面"},
+  {"q": "“彤管”的“彤”是什么颜色？", "qEn": "What colour is the \"彤\" of \"彤管\"?", "choices": [["红色", "Red"], ["蓝色", "Blue"]], "para": 4, "quote": "“彤”是红色"},
+  {"q": "最后，她又送给他什么？", "qEn": "What else did she give him at the end?", "choices": [["一根嫩芽", "A young shoot"], ["一个手机", "A phone"]], "para": 8, "quote": "最后她又送给他一根白茅的嫩芽"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "羊为什么少了？", "qEn": "Why were there fewer sheep?", "choices": [["狼从洞里进来了", "A wolf came in through a hole"], ["羊都生病了", "The sheep were ill"]], "para": 4, "quote": "狼又从那个洞进来了"},
+  {"q": "第一次少了羊以后，他修洞了吗？", "qEn": "Did he mend the hole after the first sheep was lost?", "choices": [["没有", "No"], ["马上修好了", "Yes, at once"]], "para": 3, "quote": "他没有去修"},
+  {"q": "修好了洞以后，还少羊吗？", "qEn": "Were any more sheep lost after the hole was mended?", "choices": [["再也没有少过", "No, never again"], ["每天少一只", "Yes, one every day"]], "para": 6, "quote": "从那以后，再也没有少过一只羊"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "好汉们每天早上做什么？", "qEn": "What do the heroes do every morning?", "choices": [["练武", "Practise fighting"], ["写字", "Practise writing"]], "para": 1, "quote": "好汉们每天早上练武"},
+  {"q": "谁不喜欢喝酒，常常喝茶？", "qEn": "Who doesn't like wine and often drinks tea?", "choices": [["吴用", "Wu Yong"], ["李逵", "Li Kui"]], "para": 4, "quote": "吴用不喜欢喝酒"},
+  {"q": "他们把贪官的钱分给谁？", "qEn": "To whom do they give the money of corrupt officials?", "choices": [["穷苦百姓", "The poor"], ["别的贪官", "Other corrupt officials"]], "para": 6, "quote": "很大一部分都分给了周围的穷苦百姓"}
+]

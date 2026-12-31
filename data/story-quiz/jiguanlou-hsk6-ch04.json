@@ -1,0 +1,5 @@
+[
+  {"q": "四楼中间的高椅子是什么颜色的？", "qEn": "What colour is the high chair in the middle of the fourth floor?", "choices": [["金色", "Gold"], ["白色", "White"]], "para": 1, "quote": "放着一把很高的金色椅子"},
+  {"q": "小云往椅子上扔了什么？", "qEn": "What did Xiaoyun throw onto the chair?", "choices": [["爷爷的帽子", "Grandpa's hat"], ["爷爷的眼镜", "Grandpa's glasses"]], "para": 17, "quote": "她拿出爷爷的帽子，远远地往椅子上一扔"},
+  {"q": "小云坐在凳子上，看见了什么？", "qEn": "What did Xiaoyun see when she sat on the stool?", "choices": [["一扇很小的门", "A very small door"], ["一扇很大的窗户", "A very big window"]], "para": 21, "quote": "那是一扇很小的门，只有一个孩子那么高"}
+]

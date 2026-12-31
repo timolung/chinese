@@ -1,0 +1,5 @@
+[
+  {"q": "宝玉一岁的时候，拿了什么东西？", "qEn": "What did Baoyu pick up when he was one?", "choices": [["女孩儿用的东西", "Girls' things"], ["书和笔", "Books and pens"]], "para": 0, "quote": "宝玉只拿了女孩儿用的东西"},
+  {"q": "是谁打了宝玉？", "qEn": "Who beat Baoyu?", "choices": [["爸爸", "His father"], ["奶奶", "His grandmother"]], "para": 2, "quote": "让人拿来大板子，自己打他"},
+  {"q": "晚上，谁来看宝玉？", "qEn": "Who came to see Baoyu in the evening?", "choices": [["黛玉", "Daiyu"], ["他的老师", "His teacher"]], "para": 5, "quote": "晚上，黛玉来看宝玉"}
+]

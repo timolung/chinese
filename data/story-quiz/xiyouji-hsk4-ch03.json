@@ -1,0 +1,5 @@
+[
+  {"q": "孙悟空去龙宫找什么？", "qEn": "What did Sun Wukong go to the Dragon Palace for?", "choices": [["兵器", "A weapon"], ["吃的", "Food"]], "para": 19, "quote": "可是没有一件像样的兵器。听说你这龙宫里面宝贝多得很"},
+  {"q": "金箍棒不用的时候，放在哪里？", "qEn": "Where does the staff go when he isn't using it?", "choices": [["耳朵里", "In his ear"], ["家里", "At home"]], "para": 43, "quote": "不用的时候可以藏在耳朵里"},
+  {"q": "最后，龙王们给谁写了信？", "qEn": "To whom did the Dragon Kings write at the end?", "choices": [["玉皇大帝", "The Jade Emperor"], ["老猴子", "The old monkey"]], "para": 54, "quote": "给天上的玉皇大帝写了一封告状信"}
+]

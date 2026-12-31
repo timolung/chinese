@@ -1,0 +1,5 @@
+[
+  {"q": "李煜以前是什么人？", "qEn": "What was Li Yu before?", "choices": [["国王", "A king"], ["农民", "A farmer"]], "para": 5, "quote": "他在政治上不是一个好的国王"},
+  {"q": "李煜被带到了哪里？", "qEn": "Where was Li Yu taken?", "choices": [["宋朝的首都", "The Song capital"], ["他小时候的家", "His childhood home"]], "para": 5, "quote": "他被带到宋朝的首都"},
+  {"q": "他说自己的愁苦像什么？", "qEn": "What does he compare his sorrow to?", "choices": [["江水", "A river's water"], ["小鸟", "A little bird"]], "para": 11, "quote": "愁苦像江水一样多"}
+]

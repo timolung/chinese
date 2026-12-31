@@ -1,0 +1,5 @@
+[
+  {"q": "要知道谁会赢，应该看几个方面？", "qEn": "How many things tell you who will win?", "choices": [["五个", "Five"], ["两个", "Two"]], "para": 1, "quote": "必须从五个方面进行分析"},
+  {"q": "“天”说的是什么？", "qEn": "What does \"heaven\" mean here?", "choices": [["季节和天气", "Season and weather"], ["士兵和将军", "Soldiers and generals"]], "para": 3, "quote": "什么季节？天气怎么样"},
+  {"q": "能打的时候，应该让敌人觉得怎么样？", "qEn": "When you can fight, what should the enemy think?", "choices": [["你不能打", "That you can't"], ["你很能打", "That you can"]], "para": 9, "quote": "你能打的时候，要假装不能打"}
+]

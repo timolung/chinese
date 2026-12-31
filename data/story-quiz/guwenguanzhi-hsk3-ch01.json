@@ -1,0 +1,5 @@
+[
+  {"q": "陶渊明不当官以后，回家做什么？", "qEn": "What did Tao Yuanming do at home after leaving office?", "choices": [["种地", "Farm"], ["教书", "Teach"]], "para": 0, "quote": "他当天就不干了，回家种地"},
+  {"q": "打鱼的人是从哪里进去的？", "qEn": "How did the fisherman get in?", "choices": [["山上的一个小洞", "Through a small hole in the mountain"], ["一座大桥", "Over a big bridge"]], "para": 3, "quote": "他下了船，从洞口进去"},
+  {"q": "后来，长官派的人找到那里了吗？", "qEn": "Did the official's men find the place later?", "choices": [["没有找到", "No"], ["找到了", "Yes"]], "para": 6, "quote": "记号都在，路却没有了"}
+]

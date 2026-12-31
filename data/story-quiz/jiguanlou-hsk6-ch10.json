@@ -1,0 +1,5 @@
+[
+  {"q": "地震以后，名单上的人都在吗？", "qEn": "Was everyone on the list there after the earthquake?", "choices": [["都在", "Yes, everyone"], ["少了很多人", "Many were missing"]], "para": 2, "quote": "“八千零二十六人，都在。”"},
+  {"q": "谁当上了市长？", "qEn": "Who became mayor?", "choices": [["马副市长", "Deputy Mayor Ma"], ["钱股东", "Shareholder Qian"]], "para": 13, "quote": "马副市长当上了市长"},
+  {"q": "钱股东的两个亿，用来做什么？", "qEn": "What was Shareholder Qian's two hundred million used for?", "choices": [["建房子和修楼", "Building houses and repairing the tower"], ["买船和飞机", "Buying ships and planes"]], "para": 14, "quote": "一半用来建房子，一半用来修楼"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "孩子们叫那座楼什么？", "qEn": "What did the children call the building?", "choices": [["地狱", "Hell"], ["花园", "The garden"]], "para": 2, "quote": "孩子们给这座楼取了另外一个名字，叫“地狱”"},
+  {"q": "孩子们在那座楼里学什么？", "qEn": "What did the children study in the building?", "choices": [["中文", "Chinese"], ["法语", "French"]], "para": 3, "quote": "还得到这座楼里住两个星期，从早到晚读古书"},
+  {"q": "新来的吴先生想让孩子们怎么样？", "qEn": "What did the new man, Mr Wu, want for the children?", "choices": [["早一点儿回国", "That they go home sooner"], ["一直住在美国", "That they stay in America for good"]], "para": 6, "quote": "应该早一点儿叫他们回去"}
+]

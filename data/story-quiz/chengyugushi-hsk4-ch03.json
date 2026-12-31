@@ -1,0 +1,5 @@
+[
+  {"q": "音乐家给谁弹琴？", "qEn": "Whom did the musician play for?", "choices": [["一头牛", "An ox"], ["一只猫", "A cat"]], "para": 3, "quote": "于是他在牛的前面坐了下来，开始弹琴"},
+  {"q": "牛在做什么？", "qEn": "What was the ox doing?", "choices": [["吃草", "Eating grass"], ["睡觉", "Sleeping"]], "para": 5, "quote": "还是低着头吃草"},
+  {"q": "牛被音乐感动了吗？", "qEn": "Was the ox moved by the music?", "choices": [["一点反应都没有", "It didn't react at all"], ["感动得流泪", "It was moved to tears"]], "para": 5, "quote": "但是那头牛一点反应都没有"}
+]

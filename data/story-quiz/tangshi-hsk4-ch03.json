@@ -1,0 +1,5 @@
+[
+  {"q": "鹳雀楼在哪条河旁边？", "qEn": "Which river is the Stork Tower beside?", "choices": [["黄河", "The Yellow River"], ["长江", "The Yangtze"]], "para": 7, "quote": "这座楼建在黄河边上"},
+  {"q": "诗人看见太阳怎么样了？", "qEn": "What did the poet see the sun doing?", "choices": [["落到山后面", "Setting behind the mountains"], ["从海里出来", "Rising from the sea"]], "para": 8, "quote": "最后完全消失在山的后面"},
+  {"q": "想看得更远，应该怎么做？", "qEn": "What should you do to see further?", "choices": [["再上一层楼", "Go up one more floor"], ["坐船去看", "Go by boat"]], "para": 10, "quote": "很简单——再上一层楼"}
+]

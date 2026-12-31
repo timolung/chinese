@@ -1,0 +1,5 @@
+[
+  {"q": "大禹的父亲用什么办法治水？", "qEn": "How did Yu's father deal with the flood?", "choices": [["堵水", "By blocking the water"], ["给水找路", "By finding a way for the water"]], "para": 3, "quote": "他花了九年时间来堵水"},
+  {"q": "大禹三次经过家门口，进去了吗？", "qEn": "Yu passed his door three times. Did he go in?", "choices": [["都没有进去", "No, never"], ["每次都进去了", "Yes, every time"]], "para": 15, "quote": "大禹三次经过自己家的门口，但是三次都没有进去"},
+  {"q": "大禹治水用了多少年？", "qEn": "How many years did Yu take to tame the flood?", "choices": [["十三年", "Thirteen"], ["三年", "Three"]], "para": 20, "quote": "大禹用了十三年的时间，终于把洪水治好了"}
+]

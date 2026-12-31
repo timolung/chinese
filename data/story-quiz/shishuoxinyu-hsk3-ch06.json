@@ -1,0 +1,5 @@
+[
+  {"q": "王蓝田吃什么的时候生气了？", "qEn": "What was Wang Lantian eating when he got angry?", "choices": [["鸡蛋", "An egg"], ["面条", "Noodles"]], "para": 1, "quote": "有一次他吃鸡蛋"},
+  {"q": "谢奕骂他的时候，他做了什么？", "qEn": "What did he do when Xie Yi cursed him?", "choices": [["站着不说话", "Stood there and said nothing"], ["也骂谢奕", "Cursed him back"]], "para": 3, "quote": "一动也不动，一句话也不回"},
+  {"q": "上面请他当更大的官，他去了吗？", "qEn": "He was offered a higher post. Did he take it?", "choices": [["马上就去了", "Yes, at once"], ["没有去", "No"]], "para": 5, "quote": "上面请他当更大的官，他马上就去了"}
+]

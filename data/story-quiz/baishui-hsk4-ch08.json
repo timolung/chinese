@@ -1,0 +1,5 @@
+[
+  {"q": "白碗是谁寄给小雨的？", "qEn": "Who sent the white bowl to Xiaoyu?", "choices": [["黄大河", "Huang Dahe"], ["小马的妈妈", "Xiaoma's mother"]], "para": 2, "quote": "那个有鱼的白碗，是我寄给你的"},
+  {"q": "战争的时候，谁给山洞里的兵送饭？", "qEn": "Who took food to the soldiers in the cave during the war?", "choices": [["黄大河", "Huang Dahe"], ["金主席", "Chairman Jin"]], "para": 8, "quote": "大人太高，走不快，非得是孩子不可"},
+  {"q": "碗下面画两条鱼，是什么意思？", "qEn": "What do two fish under the bowl mean?", "choices": [["有敌人", "There are enemies"], ["安全", "It is safe"]], "para": 10, "quote": "画两条鱼，就是‘有敌人，别动’"}
+]

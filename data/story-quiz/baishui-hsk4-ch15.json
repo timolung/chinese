@@ -1,0 +1,5 @@
+[
+  {"q": "大会上，李县长有几票？", "qEn": "How many votes does County Head Li have?", "choices": [["一票", "One"], ["十票", "Ten"]], "para": 2, "quote": "我这个县长也只有一票"},
+  {"q": "大会决定碗厂怎么样？", "qEn": "What did the meeting decide about the factory?", "choices": [["留下来", "It stays"], ["卖掉", "It is sold"]], "para": 19, "quote": "同意留下碗厂的，共三千二百零六票"},
+  {"q": "散会以后，黄家兄弟怎么回去？", "qEn": "How did the Huang brothers go back after the meeting?", "choices": [["走路", "On foot"], ["坐车", "By car"]], "para": 22, "quote": "他们从桥上慢慢地走回去"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "谁把宝玉弄坏的衣服做好了？", "qEn": "Who mended the garment Baoyu had damaged?", "choices": [["晴雯", "Qingwen"], ["袭人", "Xiren"]], "para": 18, "quote": "晴雯说：\"拿来给我看看。\""},
+  {"q": "谁不喜欢晴雯，把她赶走了？", "qEn": "Who disliked Qingwen and sent her away?", "choices": [["王夫人", "Lady Wang"], ["宝玉", "Baoyu"]], "para": 29, "quote": "王夫人下了命令：\"把晴雯赶出去"},
+  {"q": "晴雯死了以后，宝玉为她做了什么？", "qEn": "What did Baoyu do for Qingwen after she died?", "choices": [["写了一篇长文章", "Wrote a long piece"], ["画了一张画", "Painted a picture"]], "para": 39, "quote": "他写了一篇很长很长的文章来怀念晴雯"}
+]

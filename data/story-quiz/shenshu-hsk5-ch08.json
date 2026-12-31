@@ -1,0 +1,5 @@
+[
+  {"q": "盐是谁放的？", "qEn": "Who put the salt there?", "choices": [["小石", "Xiaoshi"], ["高经理", "Manager Gao"]], "para": 14, "quote": "“盐是我放的，放了二十三天。”"},
+  {"q": "小石从小就求树做什么？", "qEn": "What did Xiaoshi ask the tree for from childhood on?", "choices": [["让爸爸妈妈回来", "To bring his parents back"], ["给他很多钱", "To give him a lot of money"]], "para": 17, "quote": "让爸爸妈妈回来"},
+  {"q": "最后，高经理让机器做什么？", "qEn": "What does Manager Gao have the machines do in the end?", "choices": [["开回去", "Drive back"], ["把树搬走", "Take the tree away"]], "para": 23, "quote": "把机器都开回去"}
+]

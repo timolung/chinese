@@ -1,0 +1,5 @@
+[
+  {"q": "樊迟问什么是仁，孔子说了几个字？", "qEn": "Fan Chi asked what ren is. How many characters did Confucius answer with?", "choices": [["两个", "Two"], ["二十个", "Twenty"]], "para": 2, "quote": "孔子说：“爱人。”就两个字"},
+  {"q": "学生们问同一个问题，孔子的回答一样吗？", "qEn": "When students ask the same question, does Confucius give the same answer?", "choices": [["每次都不一样", "It is different each time"], ["每次都一样", "It is the same each time"]], "para": 1, "quote": "学生们问同一个问题，孔子每次的回答都不一样"},
+  {"q": "司马牛是什么样的人？", "qEn": "What is Sima Niu like?", "choices": [["话多，性子急", "Talkative and impatient"], ["很安静，不爱说话", "Quiet and silent"]], "para": 5, "quote": "司马牛话多，性子急"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "小雨收到的箱子里有什么？", "qEn": "What was in the box Xiaoyu received?", "choices": [["一个白色的碗", "A white bowl"], ["一封信", "A letter"]], "para": 0, "quote": "箱子里没有信，却有一个白色的碗"},
+  {"q": "碗是从哪儿寄来的？", "qEn": "Where was the bowl sent from?", "choices": [["白水县", "Baishui County"], ["北京", "Beijing"]], "para": 4, "quote": "却写着是从哪儿寄的：白水县"},
+  {"q": "小雨要去白水县找谁？", "qEn": "Whom does Xiaoyu want to find in Baishui?", "choices": [["寄碗的人", "The person who sent the bowl"], ["钱老师", "Teacher Qian"]], "para": 17, "quote": "是为了寄碗的人，以及他没说出来的话"}
+]

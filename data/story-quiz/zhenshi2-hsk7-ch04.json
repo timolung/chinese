@@ -1,0 +1,5 @@
+[
+  {"q": "狄仁杰把信藏在哪里？", "qEn": "Where did Di Renjie hide the letter?", "choices": [["棉衣里", "In his padded coat"], ["箱子里", "In a chest"]], "para": 9, "quote": "写了一封信，藏在自己的棉衣里"},
+  {"q": "谁带着信去见武则天？", "qEn": "Who took the letter to Wu Zetian?", "choices": [["狄仁杰的儿子", "Di Renjie's son"], ["来俊臣", "Lai Junchen"]], "para": 10, "quote": "儿子拿到棉衣，觉得奇怪，打开一看，马上带着信去见武则天"},
+  {"q": "狄仁杰最后被杀了吗？", "qEn": "Was Di Renjie killed in the end?", "choices": [["没有，他活下来了", "No, he lived"], ["被杀了", "Yes"]], "para": 18, "quote": "七个人都活了下来"}
+]

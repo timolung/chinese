@@ -1,0 +1,5 @@
+[
+  {"q": "贺知章喝醉了骑马，掉进了哪里？", "qEn": "Drunk on his horse, where did He Zhizhang fall?", "choices": [["井里", "Into a well"], ["河里", "Into a river"]], "para": 2, "quote": "眼睛一花掉进了井里"},
+  {"q": "他回老家的时候，谁写诗送他？", "qEn": "Who wrote him a farewell poem when he went home?", "choices": [["皇帝", "The emperor"], ["村口的孩子", "The children at the village"]], "para": 3, "quote": "皇帝亲自写诗送他"},
+  {"q": "村口的孩子叫他什么？", "qEn": "What did the children at the village call him?", "choices": [["客人", "Guest"], ["老师", "Teacher"]], "para": 4, "quote": "“客人，您从哪儿来？”"}
+]

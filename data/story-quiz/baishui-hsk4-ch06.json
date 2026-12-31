@@ -1,0 +1,5 @@
+[
+  {"q": "金主席想建什么？", "qEn": "What does Chairman Jin want to build?", "choices": [["一家大酒店", "A big hotel"], ["一所学校", "A school"]], "para": 1, "quote": "桌子上放着一个用纸做的大酒店"},
+  {"q": "他们在碗厂的院子下面发现了什么？", "qEn": "What did they find under the factory yard?", "choices": [["一条有水的路", "A path with water"], ["很多钱", "A lot of money"]], "para": 13, "quote": "水从路的一边慢慢流过，又干净又凉"},
+  {"q": "碗下面的鱼，头都对着哪里？", "qEn": "Where do the heads of the fish point?", "choices": [["山", "The mountains"], ["河", "The river"]], "para": 25, "quote": "头都对着一个方向：山"}
+]

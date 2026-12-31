@@ -1,0 +1,5 @@
+[
+  {"q": "孙敬把绳子的一头绑在哪里？", "qEn": "Where did Sun Jing tie one end of the rope?", "choices": [["头发上", "To his hair"], ["书上", "To his book"]], "para": 3, "quote": "一头绑在自己的头发上"},
+  {"q": "苏秦困了的时候刺哪里？", "qEn": "Where did Su Qin prick himself when sleepy?", "choices": [["大腿", "His thigh"], ["手", "His hand"]], "para": 7, "quote": "刺一下自己的大腿"},
+  {"q": "他们为什么这样做？", "qEn": "Why did they do this?", "choices": [["想多读书", "To study more"], ["想早点睡觉", "To go to sleep early"]], "para": 0, "quote": "都是关于非常刻苦学习的"}
+]

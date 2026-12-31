@@ -1,0 +1,5 @@
+[
+  {"q": "岳阳楼在哪里？", "qEn": "Where is Yueyang Tower?", "choices": [["洞庭湖边", "By Dongting Lake"], ["北京", "In Beijing"]], "para": 0, "quote": "岳阳楼在洞庭湖边"},
+  {"q": "滕子京请范仲淹做什么？", "qEn": "What did Teng Zijing ask Fan Zhongyan to do?", "choices": [["写一篇文章", "Write an essay"], ["画一张湖水的画", "Paint a picture of the lake"]], "para": 0, "quote": "写信请老朋友范仲淹写一篇文章"},
+  {"q": "范仲淹小时候，家里怎么样？", "qEn": "What was Fan Zhongyan's family like when he was small?", "choices": [["很穷", "Very poor"], ["很有钱", "Very rich"]], "para": 6, "quote": "小时候家里很穷"}
+]

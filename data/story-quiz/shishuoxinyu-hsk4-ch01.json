@@ -1,0 +1,5 @@
+[
+  {"q": "《世说新语》里有多少个故事？", "qEn": "How many stories are in the book?", "choices": [["一千多个", "More than one thousand"], ["十个", "Ten"]], "para": 1, "quote": "全书分三十六类，共一千多个故事"},
+  {"q": "书里的故事长吗？", "qEn": "Are the stories in the book long?", "choices": [["很短", "No, they are short"], ["很长", "Yes, very long"]], "para": 1, "quote": "这些故事大多简短"},
+  {"q": "书里的人是什么时候的？", "qEn": "From which time are the people in the book?", "choices": [["汉末到东晋", "The end of Han to Eastern Jin"], ["现在", "Today"]], "para": 0, "quote": "记录了汉末至东晋大约四百年间上层人的言行"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "湘君和湘夫人是哪条江的神？", "qEn": "Which river do the Lord and Lady of the Xiang belong to?", "choices": [["湘江", "The Xiang"], ["黄河", "The Yellow River"]], "para": 5, "quote": "它们写的是湘江边两个神的爱情故事"},
+  {"q": "那个人在河边等湘君，湘君来了吗？", "qEn": "Someone waits by the river for the Lord of the Xiang. Does he come?", "choices": [["没有来", "No"], ["来了", "Yes"]], "para": 6, "quote": "可是等了很久，湘君还是没有来"},
+  {"q": "《湘夫人》里写的是什么季节？", "qEn": "Which season is in \"The Lady of the Xiang\"?", "choices": [["秋天", "Autumn"], ["春天", "Spring"]], "para": 9, "quote": "这是中国诗歌里最美的秋天描写之一"}
+]

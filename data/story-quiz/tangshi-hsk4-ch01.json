@@ -1,0 +1,5 @@
+[
+  {"q": "写这首诗的时候，李白在哪里？", "qEn": "Where was Li Bai when he wrote this poem?", "choices": [["外地的旅馆", "In an inn far from home"], ["自己的家里", "In his own home"]], "para": 5, "quote": "他自己一人在外地旅行，住在旅馆里"},
+  {"q": "他以为地上的月光是什么？", "qEn": "What did the moonlight on the floor look like to him?", "choices": [["霜", "Frost"], ["水", "Water"]], "para": 7, "quote": "倒像是地上铺了一层白色的秋霜"},
+  {"q": "看着月亮，他想起了什么？", "qEn": "What did he think of as he looked at the moon?", "choices": [["家乡", "His home"], ["考试", "An exam"]], "para": 8, "quote": "看到明月后想到家乡而低头沉思"}
+]

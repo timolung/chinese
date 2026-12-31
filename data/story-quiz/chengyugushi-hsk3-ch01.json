@@ -1,0 +1,5 @@
+[
+  {"q": "兔子撞到了什么？", "qEn": "What did the rabbit run into?", "choices": [["树桩", "A tree stump"], ["一条狗", "A dog"]], "para": 3, "quote": "兔子的头撞到了树桩上，马上就死了"},
+  {"q": "从那天开始，农夫每天做什么？", "qEn": "What did the farmer do every day from then on?", "choices": [["坐在树桩旁边等", "Sit by the stump and wait"], ["在田里努力干活儿", "Work hard in the field"]], "para": 5, "quote": "他每天都坐在树桩旁边，等着再有兔子跑过来撞死"},
+  {"q": "最后，他的田里有什么？", "qEn": "What was in his field in the end?", "choices": [["草", "Weeds"], ["很多水果", "Lots of fruit"]], "para": 7, "quote": "他的田里什么也没种，地上长满了草"}
+]

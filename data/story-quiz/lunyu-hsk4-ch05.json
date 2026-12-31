@@ -1,0 +1,5 @@
+[
+  {"q": "孔子说，有益的朋友有几种？", "qEn": "How many kinds of helpful friends are there, according to Confucius?", "choices": [["三种", "Three"], ["八种", "Eight"]], "para": 0, "quote": "有三种朋友是有益的"},
+  {"q": "下面哪种是有益的朋友？", "qEn": "Which of these is a helpful friend?", "choices": [["诚实的人", "An honest person"], ["奉承你的人", "Someone who flatters you"]], "para": 1, "quote": "有益的朋友：正直的人，诚实的人"},
+  {"q": "真正的朋友会帮你看到什么？", "qEn": "What does a true friend help you see?", "choices": [["自己的错误", "Your own mistakes"], ["别人的钱", "Other people's money"]], "para": 3, "quote": "真正的朋友会帮你看到自己的错误"}
+]

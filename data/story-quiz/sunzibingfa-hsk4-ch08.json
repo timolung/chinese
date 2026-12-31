@@ -1,0 +1,5 @@
+[
+  {"q": "情况变化的时候，将军的计划应该怎么样？", "qEn": "What should a general's plan do when things change?", "choices": [["也跟着变化", "Change too"], ["不能变化", "Stay the same"]], "para": 1, "quote": "情况在不断变化，你的计划也要跟着变化"},
+  {"q": "孙子说，将军有几种危险？", "qEn": "How many dangers does Sunzi say a general has?", "choices": [["五种", "Five"], ["一百种", "One hundred"]], "para": 7, "quote": "孙子还说了将军的五种危险"},
+  {"q": "脾气太大的将军，容易怎么样？", "qEn": "What easily happens to a hot-tempered general?", "choices": [["被敌人激怒", "The enemy makes him angry"], ["被士兵忘记", "His soldiers forget him"]], "para": 8, "quote": "脾气太大——容易被敌人激怒"}
+]

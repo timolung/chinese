@@ -1,0 +1,5 @@
+[
+  {"q": "黄大山说，那天他画了几条鱼？", "qEn": "How many fish does Huang Dashan say he painted that day?", "choices": [["两条", "Two"], ["一条", "One"]], "para": 4, "quote": "让我画两条鱼。我画了，放进火里"},
+  {"q": "“此碗无名”是谁写的？", "qEn": "Who wrote \"This bowl has no name\"?", "choices": [["黄大山的爸爸", "Huang Dashan's father"], ["钱老师", "Teacher Qian"]], "para": 10, "quote": "那是爸爸写的。送信的碗不能写厂名"},
+  {"q": "投资人说，还可以等多少天？", "qEn": "How many more days will the investors wait?", "choices": [["二十天", "Twenty"], ["一百天", "One hundred"]], "para": 18, "quote": "我们再等二十天"}
+]

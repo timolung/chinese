@@ -1,0 +1,5 @@
+[
+  {"q": "周有光以前教什么？", "qEn": "What did Zhou Youguang teach before?", "choices": [["经济", "Economics"], ["音乐", "Music"]], "para": 0, "quote": "教的是经济"},
+  {"q": "周有光主张用什么字母？", "qEn": "Which letters did Zhou Youguang argue for?", "choices": [["拉丁字母", "Latin letters"], ["俄文字母", "Russian letters"]], "para": 7, "quote": "周有光则主张用拉丁字母"},
+  {"q": "在宁夏，两位老人要看守什么？", "qEn": "What did the two old men have to guard in Ningxia?", "choices": [["高粱", "Sorghum"], ["图书馆", "A library"]], "para": 12, "quote": "那里种着很多高粱，快要熟了。行政人员派两位老人去看守"}
+]

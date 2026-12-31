@@ -1,0 +1,5 @@
+[
+  {"q": "《山鬼》写的女神住在哪里？", "qEn": "Where does the goddess of \"The Mountain Spirit\" live?", "choices": [["深山里", "Deep in the mountains"], ["大海里", "In the sea"]], "para": 4, "quote": "它写的是一个住在深山里面的女神"},
+  {"q": "女神等的人来了吗？", "qEn": "Did the one the goddess waited for come?", "choices": [["没有来", "No"], ["来了", "Yes"]], "para": 7, "quote": "她等了很久，可是那个人没有来"},
+  {"q": "后来天气怎么样了？", "qEn": "What happened to the weather?", "choices": [["下起了大雨", "It rained hard"], ["太阳出来了", "The sun came out"]], "para": 8, "quote": "雷声响了起来，雨下得很大"}
+]

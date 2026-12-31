@@ -1,0 +1,5 @@
+[
+  {"q": "第一种脚印是谁的？", "qEn": "Whose were the first footprints?", "choices": [["高经理的", "Manager Gao's"], ["白老师的", "Teacher Bai's"]], "para": 9, "quote": "“是我。”高经理看着照片"},
+  {"q": "王乡长去树下做什么？", "qEn": "What did Township Head Wang do under the tree?", "choices": [["量地", "He measured"], ["放盐", "He put down salt"]], "para": 12, "quote": "“我去量了一下。”"},
+  {"q": "第三种脚印停在哪里？", "qEn": "Where did the third footprints stop?", "choices": [["旅馆的后门", "At the back door of the inn"], ["学校的门口", "At the school gate"]], "para": 17, "quote": "脚印停在旅馆的后门"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "孙子说，看几件事，就知道会不会赢？", "qEn": "How many things tell you whether you will win, according to Sunzi?", "choices": [["五件", "Five"], ["二十件", "Twenty"]], "para": 1, "quote": "看五件事，就知道会不会赢"},
+  {"q": "自己准备好了，要等什么样的人？", "qEn": "When you are ready yourself, what kind of opponent do you wait for?", "choices": [["没有准备的人", "One who isn't ready"], ["准备得更好的人", "One who is better prepared"]], "para": 5, "quote": "自己准备好了，等着没有准备的人"},
+  {"q": "国王不知道前面的情况，却乱说话，军队会怎么样？", "qEn": "What happens to the army when the king gives orders without knowing the situation?", "choices": [["会乱", "It falls into disorder"], ["会赢", "It wins"]], "para": 7, "quote": "这样，军队就乱了"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "打仗最重要的原则是什么？", "qEn": "What is the most important rule of war?", "choices": [["快", "Be quick"], ["慢", "Be slow"]], "para": 2, "quote": "打仗最重要的原则就是：快"},
+  {"q": "到了敌人的地方，应该吃谁的粮食？", "qEn": "In the enemy's land, whose grain should you eat?", "choices": [["敌人的", "The enemy's"], ["自己国家的", "Your own country's"]], "para": 6, "quote": "吃敌人的粮食，比从自己国家运粮食好得多"},
+  {"q": "打仗的时间长了，士兵会怎么样？", "qEn": "What happens to soldiers when a war goes on?", "choices": [["越来越累", "They grow more and more tired"], ["越来越高兴", "They grow happier and happier"]], "para": 4, "quote": "士兵会越来越累，士气会越来越低"}
+]
