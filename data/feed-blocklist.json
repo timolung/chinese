@@ -1570,5 +1570,53 @@
     "first_seen": "2026-12-26T14:45:16.398Z",
     "reason": "no-zh-transcript",
     "last_attempt": "2026-12-26T14:45:16.398Z"
+  },
+  "QYJL4sW6BQE": {
+    "attempts": 3,
+    "first_seen": "2026-12-31T16:00:13.225Z",
+    "reason": "too-long",
+    "last_attempt": "2026-12-31T16:00:13.225Z"
+  },
+  "SkIrap0Enfk": {
+    "attempts": 3,
+    "first_seen": "2026-12-31T16:00:13.225Z",
+    "reason": "too-long",
+    "last_attempt": "2026-12-31T16:00:13.225Z"
+  },
+  "26wyOCvq5Hc": {
+    "attempts": 3,
+    "first_seen": "2026-12-31T16:00:13.226Z",
+    "reason": "too-long",
+    "last_attempt": "2026-12-31T16:00:13.226Z"
+  },
+  "qDqFCHtzB4o": {
+    "attempts": 3,
+    "first_seen": "2026-12-31T16:00:13.227Z",
+    "reason": "too-long",
+    "last_attempt": "2026-12-31T16:00:13.227Z"
+  },
+  "64ofwPmQsJ0": {
+    "attempts": 3,
+    "first_seen": "2026-12-31T16:00:13.227Z",
+    "reason": "too-long",
+    "last_attempt": "2026-12-31T16:00:13.227Z"
+  },
+  "DELqAmK60cw": {
+    "attempts": 3,
+    "first_seen": "2026-12-31T16:00:13.228Z",
+    "reason": "too-long",
+    "last_attempt": "2026-12-31T16:00:13.228Z"
+  },
+  "zIshMU7QDfo": {
+    "attempts": 3,
+    "first_seen": "2026-12-31T16:00:22.500Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2026-12-31T16:00:22.500Z"
+  },
+  "V_o36MJd1Qs": {
+    "attempts": 3,
+    "first_seen": "2026-12-31T16:00:27.882Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2026-12-31T16:00:27.882Z"
   }
 }
