@@ -66,7 +66,7 @@ body,
   --header-h: 0px;
   --bar-h: 0px;
 }
-/* 1.5rem of it is empty, under the icons, as under other buttons (pb-thumb). */
+/* About 1.5rem of it is empty, under the highlight, as under other buttons (pb-thumb). */
 .has-bar {
   --bar-h: calc(5rem + env(safe-area-inset-bottom));
 }

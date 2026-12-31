@@ -18,17 +18,17 @@ export function TabBar() {
   const { due } = useDueCards(LESSONS_PATH);
   return (
     <nav aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-40 h-[var(--bar-h)] border-t border-border bg-bg px-2 pt-1 md:hidden">
+      className="fixed inset-x-0 bottom-0 z-40 h-[var(--bar-h)] border-t border-border bg-bg px-2 pt-2 md:hidden">
       <div className="relative flex h-13">
         <span aria-hidden="true" style={{ width: `${100 / GROUPS.length}%`, transform: `translateX(${Math.max(0, at) * 100}%)` }}
           className={`absolute inset-y-0 left-0 flex items-center justify-center transition-[transform,opacity] duration-250 ease-(--ease-out) motion-reduce:transition-none ${at < 0 ? "opacity-0" : ""}`}>
-          <span className="h-10 w-16 rounded-full bg-accent-bg" />
+          <span className="h-11 w-17 rounded-full bg-accent-bg" />
         </span>
         {GROUPS.map(({ to, label }, i) => (
           <Link key={label} to={to} data-sound="pick" aria-label={label} aria-current={i === at ? "page" : undefined}
             className={`relative flex flex-1 items-center justify-center transition-colors duration-200 ${i === at ? "text-accent-fg" : "text-text-muted"}`}>
             <span className="relative">
-              <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6.5 fill-none stroke-current stroke-[1.7] [stroke-linecap:round] [stroke-linejoin:round]">
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="size-7 fill-none stroke-current stroke-[1.7] [stroke-linecap:round] [stroke-linejoin:round]">
                 <path d={ICONS[label]} />
               </svg>
               {label === "Practice" && due ? (
