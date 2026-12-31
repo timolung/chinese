@@ -1,0 +1,5 @@
+[
+  {"q": "李清照和朋友在哪里喝酒？", "qEn": "Where did Li Qingzhao and her friends drink?", "choices": [["小溪旁边的亭子里", "In a pavilion by a stream"], ["学校里", "At school"]], "para": 7, "quote": "她和朋友们在小溪旁边的亭子里喝酒聊天"},
+  {"q": "她们的船划进了什么地方？", "qEn": "Where did their boat end up?", "choices": [["满是荷花的地方", "Among the lotus flowers"], ["大海里", "At sea"]], "para": 8, "quote": "一不小心划进了满是荷花的地方"},
+  {"q": "什么被她们吓飞了？", "qEn": "What did they scare into flight?", "choices": [["白色的鸟", "White birds"], ["小鱼", "Little fish"]], "para": 8, "quote": "一大群白色的鸟从水边飞了起来"}
+]

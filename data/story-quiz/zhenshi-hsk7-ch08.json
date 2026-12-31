@@ -1,0 +1,5 @@
+[
+  {"q": "警报说，美国发射了什么？", "qEn": "What did the alarm say America had launched?", "choices": [["导弹", "Missiles"], ["卫星", "Satellites"]], "para": 4, "quote": "美国向苏联发射了一颗导弹"},
+  {"q": "彼得罗夫向上面报告说警报是真的吗？", "qEn": "Did Petrov report that the alarm was real?", "choices": [["不，他说是假的", "No, he said it was false"], ["是，他说是真的", "Yes, he said it was real"]], "para": 12, "quote": "警报是假的，是机器出了毛病"},
+  {"q": "卫星把什么当成了导弹？", "qEn": "What did the satellite take for missiles?", "choices": [["太阳照亮的云", "Clouds lit by the sun"], ["一架飞机", "An airplane"]], "para": 15, "quote": "太阳照在很高的云上，亮得像火一样"}
+]

@@ -1,5 +1,5 @@
 [
   {"q": "孙悟空去龙宫想借什么？", "qEn": "What did Sun Wukong want to borrow at the Dragon Palace?", "choices": [["兵器", "A weapon"], ["珍珠", "Pearls"]], "para": 26, "quote": "是想借一件兵器"},
   {"q": "孙悟空最后拿到了什么？", "qEn": "What did Sun Wukong get in the end?", "choices": [["金箍棒", "The golden staff"], ["一把大刀", "A big sword"]], "para": 48, "quote": "孙悟空把金箍棒拿在手里，感觉重量刚刚好"},
-  {"q": "孙悟空走了以后，龙王高兴吗？", "qEn": "Were the Dragon Kings happy after he left?", "choices": [["很生气", "No, they were angry"], ["很高兴", "Yes, very"]], "para": 65, "quote": "东海龙王敖广气得胡子直动"}
+  {"q": "孙悟空走了以后，龙王高兴吗？", "qEn": "Were the Dragon Kings happy after he left?", "choices": [["很生气", "No, they were angry"], ["很高兴", "Yes, very"]], "para": 65, "quote": "东海龙王敖广气得胡子直抖"}
 ]

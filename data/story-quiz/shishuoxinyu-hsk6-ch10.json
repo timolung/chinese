@@ -1,0 +1,5 @@
+[
+  {"q": "从什么时候开始，品评人物变得很重要？", "qEn": "Since when has judging people been important?", "choices": [["汉代", "The Han dynasty"], ["宋代", "The Song dynasty"]], "para": 1, "quote": "汉代以来，品评人物是知识分子社交生活的重要组成部分"},
+  {"q": "《世说新语》通过什么让读者判断人物？", "qEn": "Through what does the book let readers judge people?", "choices": [["故事和言语", "Stories and words"], ["图画", "Pictures"]], "para": 2, "quote": "而是通过具体的故事和言语"},
+  {"q": "《世说新语》只看一个人的道德吗？", "qEn": "Does the book look only at a person's morals?", "choices": [["不是，也看才华", "No, at talent too"], ["是，只看道德", "Yes, only morals"]], "para": 3, "quote": "它不只看道德，也看才华"}
+]

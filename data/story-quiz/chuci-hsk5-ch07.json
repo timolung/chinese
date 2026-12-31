@@ -1,0 +1,5 @@
+[
+  {"q": "屈原在天上看到了什么地方？", "qEn": "What place did Qu Yuan see from the sky?", "choices": [["自己的故乡", "His own homeland"], ["一片大海", "A great sea"]], "para": 11, "quote": "他看到了自己的故乡——楚国"},
+  {"q": "天快黑的时候，屈原希望太阳怎么样？", "qEn": "As the sun was going down, what did he want it to do?", "choices": [["走慢一点", "Go more slowly"], ["走快一点", "Go faster"]], "para": 10, "quote": "屈原让太阳放慢脚步"},
+  {"q": "看到故乡时，他的马怎么样？", "qEn": "What did his horse do when they saw his homeland?", "choices": [["停下来不走了", "It stopped"], ["跑得更快了", "It ran faster"]], "para": 11, "quote": "他的马也停下来不走了"}
+]

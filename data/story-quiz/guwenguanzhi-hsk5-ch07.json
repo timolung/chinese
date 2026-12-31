@@ -1,0 +1,5 @@
+[
+  {"q": "《古文观止》影响了中国人多少年？", "qEn": "For how long has \"Guwen Guanzhi\" influenced Chinese people?", "choices": [["几百年", "Hundreds of years"], ["几个月", "A few months"]], "para": 3, "quote": "影响了几百年来中国人的文学品位"},
+  {"q": "这部书里，魏晋时期的个人主义文章多吗？", "qEn": "Does the book have many individualist essays from Wei and Jin times?", "choices": [["比较少", "No, rather few"], ["非常多", "Yes, very many"]], "para": 2, "quote": "魏晋时期充满个人主义色彩的文章，在这部书中就相对较少"},
+  {"q": "编者选文章有标准吗？", "qEn": "Did the compilers have standards for choosing essays?", "choices": [["有明确的标准", "Yes, clear ones"], ["没有标准", "No, none"]], "para": 0, "quote": "在选文时，有明确的标准"}
+]

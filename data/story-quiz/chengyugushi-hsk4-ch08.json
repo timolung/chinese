@@ -1,0 +1,5 @@
+[
+  {"q": "盲人们以前见过大象吗？", "qEn": "Had the blind men ever come across an elephant before?", "choices": [["没有", "No"], ["见过很多次", "Yes, many times"]], "para": 0, "quote": "他们从来没有见过大象"},
+  {"q": "摸到耳朵的人觉得大象像什么？", "qEn": "What did the one who felt the ear say an elephant is like?", "choices": [["大扇子", "A big fan"], ["一条蛇", "A snake"]], "para": 5, "quote": "大象明明像一把大扇子"},
+  {"q": "他们每个人都摸到了整头大象吗？", "qEn": "Did each of them feel the whole elephant?", "choices": [["没有，只摸到一个部分", "No, only one part"], ["都摸到了", "Yes"]], "para": 11, "quote": "他们每个人都只摸到了大象的一个部分"}
+]

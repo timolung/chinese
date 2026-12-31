@@ -1,0 +1,5 @@
+[
+  {"q": "诗里的“我”是做什么的？", "qEn": "What is the \"I\" of the poem?", "choices": [["士兵", "A soldier"], ["医生", "A doctor"]], "para": 8, "quote": "诗人是一个被征发去打仗的普通士兵"},
+  {"q": "“我”是自己愿意去打仗的吗？", "qEn": "Did he go to war willingly?", "choices": [["不是", "No"], ["是", "Yes"]], "para": 8, "quote": "他不情愿地离开家乡"},
+  {"q": "“我”的什么丢了？", "qEn": "What did he lose?", "choices": [["马", "His horse"], ["鞋", "His shoes"]], "para": 13, "quote": "连马都丢失了"}
+]

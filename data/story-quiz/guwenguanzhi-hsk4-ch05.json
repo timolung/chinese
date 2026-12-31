@@ -1,5 +1,5 @@
 [
-  {"q": "欧阳修写这篇文章时在哪里做官？", "qEn": "Where was Ouyang Xiu an official when he wrote this?", "choices": [["滁州", "Chuzhou"], ["北京", "Beijing"]], "para": 0, "quote": "被降到滁州做地方官"},
-  {"q": "这篇文章写得很难过吗？", "qEn": "Is the essay a sad one?", "choices": [["不，很快乐", "No, it is happy"], ["是，很难过", "Yes, very sad"]], "para": 1, "quote": "却出人意料地明朗和快乐"},
+  {"q": "欧阳修写这篇文章时在哪里做官？", "qEn": "Where was Ouyang Xiu an official when he wrote this?", "choices": [["滁州", "Chuzhou"], ["北京", "Beijing"]], "para": 0, "quote": "被贬至滁州任知州"},
+  {"q": "欧阳修在这篇文章里很难过吗？", "qEn": "Is Ouyang Xiu sad in this essay?", "choices": [["不，他很快乐", "No, he is happy"], ["是，他很难过", "Yes, very sad"]], "para": 1, "quote": "却是出人意料的明朗和喜悦"},
   {"q": "太守因为什么快乐？", "qEn": "What makes the prefect happy?", "choices": [["百姓快乐", "That the people are happy"], ["喝了很多酒", "That he drank a lot"]], "para": 2, "quote": "以百姓的快乐为自己的快乐"}
 ]

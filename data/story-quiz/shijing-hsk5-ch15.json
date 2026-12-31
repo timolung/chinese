@@ -1,5 +1,5 @@
 [
-  {"q": "诗里的女人在哪里等她的恋人？", "qEn": "Where does the woman in the poem wait for her lover?", "choices": [["城门楼上", "On the city gate tower"], ["船上", "On a boat"]], "para": 7, "quote": "她在城门楼上看着远方"},
-  {"q": "她觉得一天不见，像多久？", "qEn": "How long does one day apart feel to her?", "choices": [["三个月", "Three months"], ["三分钟", "Three minutes"]], "para": 12, "quote": "一天不见面，就好像过了三个月那么久"},
-  {"q": "“青青子衿”说的是对方的什么？", "qEn": "What of his does \"青青子衿\" describe?", "choices": [["衣领", "His collar"], ["头发", "His hair"]], "para": 10, "quote": "你那青青的衣领啊"}
+  {"q": "诗里的女人在哪里等她的恋人？", "qEn": "Where does the woman in the poem wait for her lover?", "choices": [["城门楼上", "On the city gate tower"], ["船上", "On a boat"]], "para": 6, "quote": "她站在城门楼上张望"},
+  {"q": "她觉得一天不见，像多久？", "qEn": "How long does one day apart feel to her?", "choices": [["三个月", "Three months"], ["三分钟", "Three minutes"]], "para": 11, "quote": "一天不见面，就好像过了三个月那么久"},
+  {"q": "“青青子衿”说的是对方的什么？", "qEn": "What of his does \"青青子衿\" describe?", "choices": [["衣领", "His collar"], ["头发", "His hair"]], "para": 9, "quote": "你那青青的衣领啊"}
 ]

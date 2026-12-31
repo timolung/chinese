@@ -1,5 +1,5 @@
 [
   {"q": "《前赤壁赋》是谁写的？", "qEn": "Who wrote the \"First Ode on the Red Cliffs\"?", "choices": [["苏轼", "Su Shi"], ["没有人知道", "Nobody knows"]], "para": 0, "quote": "《前赤壁赋》是他散文的最高成就之一"},
-  {"q": "苏轼会画画吗？", "qEn": "Could Su Shi paint?", "choices": [["会", "Yes"], ["不会", "No"]], "para": 0, "quote": "诗、词、散文、书法、画画，无一不精"},
+  {"q": "苏轼会画画吗？", "qEn": "Could Su Shi paint?", "choices": [["会", "Yes"], ["不会", "No"]], "para": 0, "quote": "诗、词、散文、书法、绘画，无一不精"},
   {"q": "“赋”介于诗和什么之间？", "qEn": "A \"fu\" stands between poetry and what?", "choices": [["散文", "Prose"], ["小说", "The novel"]], "para": 1, "quote": "介于诗和散文之间的一种文体"}
 ]

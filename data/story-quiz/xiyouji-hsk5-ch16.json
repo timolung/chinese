@@ -1,5 +1,5 @@
 [
   {"q": "黄袍怪把唐僧变成了什么？", "qEn": "What did the Yellow Robe Monster turn Tang Seng into?", "choices": [["老虎", "A tiger"], ["石头", "A stone"]], "para": 20, "quote": "把唐僧变成了一只老虎"},
-  {"q": "谁去花果山请孙悟空？", "qEn": "Who went to Flower Fruit Mountain to ask Sun Wukong?", "choices": [["猪八戒", "Zhu Bajie"], ["沙僧", "Sha Seng"]], "para": 27, "quote": "猪八戒出了口气，驾着云飞向了花果山"},
+  {"q": "谁去花果山请孙悟空？", "qEn": "Who went to Flower Fruit Mountain to ask Sun Wukong?", "choices": [["猪八戒", "Zhu Bajie"], ["沙僧", "Sha Seng"]], "para": 27, "quote": "猪八戒叹了口气，驾着云飞向了花果山"},
   {"q": "孙悟空答应去救师父了吗？", "qEn": "Did Sun Wukong agree to save his master?", "choices": [["答应了", "Yes"], ["没有答应", "No"]], "para": 59, "quote": "直奔宝象国"}
 ]

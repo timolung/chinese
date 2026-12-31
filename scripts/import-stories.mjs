@@ -9,6 +9,7 @@
 // Flags:
 //   --only-hsk=4           comma list (4-5); default "4,5". Levels 1-3 and 6
 //                          were corrected by hand, so they are never imported.
+//                          Neither are the books in RESTORED.
 //   --limit=N              cap total stories imported
 //   --dry-run              print counts/coverage, don't write
 //   --clean                remove data/stories/ before running
@@ -28,6 +29,14 @@ const REPO_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const STORIES_DIR = join(REPO_ROOT, "data", "stories");
 const INDEX_PATH = join(REPO_ROOT, "data", "stories.index.json");
 const DEFAULT_CACHE = join(homedir(), ".cache", "graded-readers");
+
+// The source later swapped words in these books by machine to fit a level
+// (钓鱼 became 等鱼, 皇帝 became 王王). Ours have the text from before that,
+// taken from its git history. A new import would bring the bad words back.
+const RESTORED = new Set([
+  "chuci", "guwenguanzhi", "minjiangushi", "sanguoyanyi", "shijing",
+  "shishuoxinyu", "songci", "tangshi", "xiyouji",
+]);
 
 function parseArgs(argv) {
   const opts = {
@@ -178,6 +187,7 @@ function run() {
   const index = [];
   let total = 0;
   outer: for (const bookId of bookDirs) {
+    if (RESTORED.has(bookId)) continue;
     const metaPath = join(root, bookId, "metadata.json");
     if (!existsSync(metaPath)) continue;
     const bookMeta = JSON.parse(readFileSync(metaPath, "utf8"));

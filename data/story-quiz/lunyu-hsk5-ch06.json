@@ -1,0 +1,5 @@
+[
+  {"q": "据说孔子有多少弟子？", "qEn": "How many students is Confucius said to have had?", "choices": [["三千人", "Three thousand"], ["三十人", "Thirty"]], "para": 0, "quote": "孔子的弟子据说有三千人"},
+  {"q": "孔子最喜欢哪个弟子？", "qEn": "Which student did Confucius love most?", "choices": [["颜渊", "Yan Yuan"], ["冉有", "Ran You"]], "para": 1, "quote": "是孔子最钟爱的弟子"},
+  {"q": "听说弟子去世，孔子会怎么样？", "qEn": "What did Confucius do on hearing a student had died?", "choices": [["放声大哭", "Weep aloud"], ["哈哈大笑", "Laugh out loud"]], "para": 3, "quote": "孔子听说弟子去世，会放声大哭"}
+]

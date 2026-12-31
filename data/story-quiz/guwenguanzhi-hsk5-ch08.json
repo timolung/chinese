@@ -1,5 +1,5 @@
 [
   {"q": "《滕王阁序》是谁写的？", "qEn": "Who wrote the \"Preface to the Pavilion of Prince Teng\"?", "choices": [["王勃", "Wang Bo"], ["没有人知道", "Nobody knows"]], "para": 0, "quote": "他最著名的作品《滕王阁序》"},
   {"q": "王勃写这篇文章时多大？", "qEn": "How old was Wang Bo when he wrote it?", "choices": [["二十六岁", "Twenty-six"], ["六十二岁", "Sixty-two"]], "para": 0, "quote": "写于他二十六岁时"},
-  {"q": "王勃是在哪里去世的？", "qEn": "Where did Wang Bo die?", "choices": [["海上", "At sea"], ["山上", "On a mountain"]], "para": 2, "quote": "王勃在海上去世"}
+  {"q": "王勃是在哪里去世的？", "qEn": "Where did Wang Bo die?", "choices": [["海上", "At sea"], ["山上", "On a mountain"]], "para": 2, "quote": "王勃渡海溺亡"}
 ]

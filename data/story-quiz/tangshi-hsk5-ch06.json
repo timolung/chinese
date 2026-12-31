@@ -1,5 +1,5 @@
 [
-  {"q": "诗人要去哪里？", "qEn": "Where is the poet going?", "choices": [["江陵", "Jiangling"], ["长安", "Chang'an"]], "para": 4, "quote": "立即乘船顺江而下返回江陵"},
-  {"q": "诗人是怎么走的？", "qEn": "How did the poet travel?", "choices": [["坐船", "By boat"], ["骑马", "On horseback"]], "para": 9, "quote": "他迫不及待地登上了一叶小船"},
-  {"q": "诗人在两岸听到了什么动物的叫声？", "qEn": "Which animals did the poet hear on both banks?", "choices": [["猴子", "Monkeys"], ["老虎", "Tigers"]], "para": 10, "quote": "山间的猴子发出一声声长啸"}
+  {"q": "诗人要去哪里？", "qEn": "Where is the poet going?", "choices": [["江陵", "Jiangling"], ["长安", "Chang'an"]], "para": 4, "quote": "立即乘舟顺江而下返回江陵"},
+  {"q": "诗人是怎么走的？", "qEn": "How did the poet travel?", "choices": [["坐船", "By boat"], ["骑马", "On horseback"]], "para": 9, "quote": "他迫不及待地登上了一叶轻舟"},
+  {"q": "诗人在两岸听到了什么动物的叫声？", "qEn": "Which animals did the poet hear on both banks?", "choices": [["猿猴", "Apes"], ["老虎", "Tigers"]], "para": 10, "quote": "山间的猿猴发出一声声长啸"}
 ]

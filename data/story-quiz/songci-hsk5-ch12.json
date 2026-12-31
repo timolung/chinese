@@ -1,5 +1,5 @@
 [
-  {"q": "这首词写的是谁的爱情故事？", "qEn": "Whose love story is this about?", "choices": [["牛郎和天上的女人", "The cowherd and the woman of heaven"], ["秦观和他的妻子", "Qin Guan and his wife"]], "para": 7, "quote": "让牛郎和天上的女人在桥上相会"},
-  {"q": "他们一年见几次面？", "qEn": "How often do they meet in a year?", "choices": [["一次", "Once"], ["十次", "Ten times"]], "para": 9, "quote": "牛郎天上的女人一年只能见一次面"},
-  {"q": "诗人觉得相爱的人一定要天天在一起吗？", "qEn": "Must people in love be together every day, says the poet?", "choices": [["不一定", "No"], ["一定要", "Yes"]], "para": 10, "quote": "又何必非要天天在一起呢"}
+  {"q": "这首词写的是谁的爱情故事？", "qEn": "Whose love story is this about?", "choices": [["牛郎和织女", "The Cowherd and the Weaver Girl"], ["秦观和他的妻子", "Qin Guan and his wife"]], "para": 6, "quote": "让牛郎和织女在桥上相会"},
+  {"q": "他们一年见几次面？", "qEn": "How often do they meet in a year?", "choices": [["一次", "Once"], ["十次", "Ten times"]], "para": 8, "quote": "牛郎织女一年只能见一次面"},
+  {"q": "诗人觉得相爱的人一定要天天在一起吗？", "qEn": "Must people in love be together every day, says the poet?", "choices": [["不一定", "No"], ["一定要", "Yes"]], "para": 9, "quote": "又何必非要天天在一起呢"}
 ]

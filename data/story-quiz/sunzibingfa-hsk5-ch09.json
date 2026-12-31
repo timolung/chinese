@@ -1,0 +1,5 @@
+[
+  {"q": "在山地，应该在哪里安营？", "qEn": "Where should you camp in the mountains?", "choices": [["高处", "High up"], ["低处", "Low down"]], "para": 2, "quote": "安营扎寨要选择高处"},
+  {"q": "马谡的士兵为什么乱了？", "qEn": "Why did Ma Su's soldiers fall into disorder?", "choices": [["没有水喝", "They had no water"], ["没有衣服", "They had no clothes"]], "para": 3, "quote": "没有水喝，士兵很快就乱了"},
+  {"q": "打水的士兵先自己喝，说明什么？", "qEn": "What does it mean if the men fetching water drink first?", "choices": [["全军缺水", "The whole army lacks water"], ["全军很高兴", "The whole army is happy"]], "para": 15, "quote": "打水的士兵先自己喝——全军缺水"}
+]

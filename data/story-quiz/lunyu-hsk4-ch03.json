@@ -1,0 +1,5 @@
+[
+  {"q": "君子看重什么？", "qEn": "What does the gentleman value?", "choices": [["义", "What is right"], ["利", "Profit"]], "para": 1, "quote": "君子看重义，小人看重利"},
+  {"q": "小人对谁要求高？", "qEn": "Of whom does the petty man ask a lot?", "choices": [["别人", "Others"], ["自己", "Himself"]], "para": 1, "quote": "小人对自己要求低，对别人要求高"},
+  {"q": "成为君子需要出身高贵吗？", "qEn": "Must one be of noble birth to become a gentleman?", "choices": [["不需要", "No"], ["需要", "Yes"]], "para": 2, "quote": "不需要出身高贵，只需要努力修养"}
+]

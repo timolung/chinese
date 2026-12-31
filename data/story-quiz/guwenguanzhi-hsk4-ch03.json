@@ -1,5 +1,5 @@
 [
-  {"q": "《陋室铭》一共有多少个字？", "qEn": "How many characters does \"The Humble Room\" have?", "choices": [["八十一个", "Eighty-one"], ["八千个", "Eight thousand"]], "para": 0, "quote": "全文只有八十一字"},
-  {"q": "刘禹锡写的是什么？", "qEn": "What did Liu Yuxi write about?", "choices": [["自己住的小屋", "The small house he lived in"], ["一条大河", "A big river"]], "para": 1, "quote": "刘禹锡以此形式写自己的住所"},
-  {"q": "他觉得一个地方好不好，要看什么？", "qEn": "What, for him, gives a place its worth?", "choices": [["住在那里的人", "The people who live there"], ["房子有多大", "How big the house is"]], "para": 2, "quote": "而取决于住在那里的人的品格"}
+  {"q": "《陋室铭》一共有多少个字？", "qEn": "How many characters does \"The Humble Room\" have?", "choices": [["八十一个", "Eighty-one"], ["八千个", "Eight thousand"]], "para": 0, "quote": "全文仅八十一字"},
+  {"q": "刘禹锡写的是什么？", "qEn": "What did Liu Yuxi write about?", "choices": [["自己住的小屋", "The small house he lived in"], ["一条大河", "A big river"]], "para": 1, "quote": "刘禹锡以此体裁写自己的居所"},
+  {"q": "他觉得一个地方好不好，要看什么？", "qEn": "What, for him, gives a place its worth?", "choices": [["住在那里的人", "The people who live there"], ["房子有多大", "How big the house is"]], "para": 2, "quote": "而取决于居住者的品德"}
 ]

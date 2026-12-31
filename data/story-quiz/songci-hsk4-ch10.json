@@ -1,0 +1,5 @@
+[
+  {"q": "这首词写的是什么季节？", "qEn": "Which season is this poem about?", "choices": [["春天", "Spring"], ["冬天", "Winter"]], "para": 4, "quote": "这首词写的是一个普通的春天的傍晚"},
+  {"q": "什么鸟飞回来了？", "qEn": "Which birds have come back?", "choices": [["燕子", "Swallows"], ["小鸡", "Chicks"]], "para": 7, "quote": "可是有几只小燕子飞回来了"},
+  {"q": "最后，他一个人在做什么？", "qEn": "What is he doing alone at the end?", "choices": [["在小路上走", "Walking a path"], ["在家里睡觉", "Sleeping at home"]], "para": 8, "quote": "他一个人在小花园的芳香小路上来回走着"}
+]
