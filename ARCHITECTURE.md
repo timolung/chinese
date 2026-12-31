@@ -467,8 +467,8 @@ don't use it.
   jump there by a test on the words before it (`placement/jumpTest.ts`). "Test my level" finds an HSK level instead
   (`placement/levelTest.ts`). A jump (`lesson/jump.ts`) marks the lessons before as complete and their words as learned, with
   a wait that never comes due. Each row carries the time of the jump in `data`, so skipped lessons are known: "Reset progress to here"
-  on one puts it and the skipped ones after it back, and leaves what was really done. A lesson under way is then set aside until it is opened again. "Jump to HSK n" shows once the lesson to do now
-  is scrolled out of sight and goes to where that level starts, which has a button for the test.
+  on one puts it and the skipped ones after it back, and leaves what was really done. A lesson under way is then set aside until it is opened again. "Now" and "Jump to HSK n" (`routes/RoadFoot.tsx`)
+  show at the bottom, over the flashcards due, once the lesson to do now is scrolled out of sight. The jump goes to where that level starts, which has a button for the test.
 - **The start of the road** (`town/RoadStart.tsx`): a panda hiking up to the sign, above the first town and not one of
   the places on the road. An account at its first lesson opens at the top of the page, to see it.
 - **The end of the road** (`town/RoadEnd.tsx`, `routes/JourneyEnd.tsx`): a palace after the last lesson, in gray lines until
@@ -593,7 +593,7 @@ don't use it.
   | `card` | a link stretched over its card with `::after` | a tint on the card |
   | `none` | what is dragged | nothing |
 
-  The drop and the tint are sage, and clay on a clay background (`index.css`).
+  The drop and the tint are sage, and clay on a clay background (`index.css`, `tap/clay.test.ts`).
 
   | `data-sound` | For | Sound |
   |---|---|---|

@@ -212,6 +212,10 @@ html:has(.session-viewport, .login-dialog) body {
   --tap-tint: var(--tap-tint-clay);
   --drop: var(--drop-clay);
 }
+[class*="bg-[var(--stop)]"] {
+  --tap-tint: var(--tap-tint-clay);
+  --drop: var(--drop-stop);
+}
 
 /* Popups: the page behind dims while the card rises. They close at once. */
 @keyframes dim {

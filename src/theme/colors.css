@@ -26,6 +26,7 @@
   --mark-soft: #eec4a9;
   --stop: #b05a20; /* in both looks, with white text on it */
   --on-stop: #ffffff;
+  --drop-stop: #ffbe8a; /* the drop of a tap on it: lighter, or it would not show */
   --now: #4b674a; /* the way back to that lesson, also in both looks */
   --on-now: #ffffff;
   --mark-sage: var(--accent);

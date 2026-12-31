@@ -21,12 +21,12 @@ import { JourneyEnd } from "./JourneyEnd.tsx";
 import { jumpPath, LessonDetails } from "./LessonDetails.tsx";
 import { lessonRoad, lessonsBefore, partsDone, roadLevels, skippedFrom } from "./lessonRoad.ts";
 import { LessonTownView } from "./LessonTownView.tsx";
+import { RoadFoot } from "./RoadFoot.tsx";
 import { levelName } from "./roadNames.ts";
 
-const PILLS = 60; // the height of the buttons at the top, once scrolled away
+const AIR = 12; // over a town that is gone to
 const BELOW = 28; // how far the button of the last part reaches past its town, and a little air
 const covers = (what: string) => document.querySelector<HTMLElement>(what)?.offsetHeight ?? 0; // of the screen
-const PILL = "min-h-11 rounded-full border px-4 text-sm shadow-md";
 
 export function LessonTown() {
   const navigate = useNavigate();
@@ -92,22 +92,10 @@ export function LessonTown() {
           </div>
         ) : null}
       </div>
-      {away ? (
-        <div className="pointer-events-none fixed inset-x-0 top-[calc(var(--header-h)+0.75rem)] z-10">
-          <div className="mx-auto flex max-w-md px-4 [&>button]:pointer-events-auto">
-            {up ? (
-              <button type="button" onClick={() => show(up.at)} className={`${PILL} border-border bg-surface text-text`}>
-                Jump to {levelName(up.level)}
-              </button>
-            ) : null}
-            <button type="button" onClick={() => show(at)}
-              className={`${PILL} ml-auto border-transparent bg-[var(--now)] font-medium text-[var(--on-now)]`}>
-              Now
-            </button>
-          </div>
-        </div>
-      ) : null}
-      {due ? <ReviewFirst due={due} onStart={review} /> : null}
+      <RoadFoot jump={away && up ? { label: `Jump to ${levelName(up.level)}`, go: () => show(up.at) } : undefined}
+        toNow={away ? () => show(at) : undefined}>
+        {due ? <ReviewFirst due={due} onStart={review} /> : null}
+      </RoadFoot>
       {openId ? (
         <BottomSheet label="Lesson" onClose={() => setOpenId(null)}>
           <LessonDetails id={openId} title="font-display text-2xl font-medium"
@@ -154,7 +142,7 @@ function useRoad(count: number, now: number, done: number) {
     const { top, height } = box.current!.getBoundingClientRect();
     const town = height / count;
     const start = top + place * town - covers("header");
-    if (place !== now) return start - PILLS;
+    if (place !== now) return start - AIR;
     const room = innerHeight - covers("header") - covers("nav[aria-label=Main]") - cards;
     return start + (low ? Math.max(0, town + BELOW - room) : 0);
   }, [count, now, done]);
