@@ -8,8 +8,8 @@ export function WordHintsSetting() {
   return (
     <section className="rounded-lg border border-border bg-surface p-4">
       <SettingRow
-        title="Pinyin and English on new words"
-        desc="In sentence exercises. Turned off, a Hint button shows them."
+        title="Show hints on new words"
+        desc="Pinyin and a short meaning, in sentence exercises. Turned off, a Hint button shows them."
         on={wordHints}
         onChange={setWordHints}
       />

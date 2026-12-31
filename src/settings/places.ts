@@ -18,7 +18,7 @@ export const PLACES: Record<Place, { title: string; settings: Array<[SettingKey,
   sentences: {
     title: "Sentence settings",
     settings: [
-      ["wordHints", "Pinyin and English on new words"],
+      ["wordHints", "Show hints on new words"],
       ["effects", "Sounds for right and wrong"],
       ["practiceAnswers", "Say the answer"],
       ["sentenceWords", "Say words you tap or place"],
