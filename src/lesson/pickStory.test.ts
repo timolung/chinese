@@ -87,6 +87,11 @@ describe("readableStories", () => {
     expect(at({ hard: 89, edge: 90, easy: 100 })).toEqual(["edge", "easy"]);
   });
 
+  it("leaves out a page that is only discussion questions", () => {
+    const page = St("xiyouji-hsk3-ch19");
+    expect(readableStories([page, ...stories], () => 100)).toEqual(stories);
+  });
+
   it("keeps none when none is, so there is no story to pick", () => {
     expect(at({ hard: 20, edge: 89, easy: 60 })).toEqual([]);
     expect(pick([], {})).toBeNull();
