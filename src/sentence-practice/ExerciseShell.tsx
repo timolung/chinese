@@ -2,6 +2,7 @@
 
 import { useEffect, type ReactNode } from "react";
 import { ExitPanda } from "../panda/ExitPanda.tsx";
+import { PatternLine } from "../sentences/PatternLine.tsx";
 import type { Sentence } from "../sentences/types.ts";
 import type { Result } from "./types.ts";
 import { SentenceReveal } from "./SentenceReveal.tsx";
@@ -96,6 +97,7 @@ export function ExerciseShell({
       </h1>
       {children}
 
+      {result ? <PatternLine sentence={sentence} /> : null}
       {result && showReveal ? (
         <SentenceReveal
           sentence={sentence}

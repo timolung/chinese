@@ -490,6 +490,8 @@ don't use it.
   the card (`NewWords.tsx`). The words of its sentence have none: a tap opens their card.
   Until a question is answered (also a reply or a mix-up) only new words have the dotted line.
   The English of a fill-in always starts hidden.
+  After an answer, also in lessons, a line says what a pattern means whose words don't tell (什么都 = everything, `sentences/patterns.ts`,
+  hand-picked); a tap opens the grammar note.
 - **Replies** (`replies`): a question, and tiles to build its reply, with a tile or two that don't
   belong. It is word order (`sentence-practice/WordOrder.tsx`) with the question in place of the English.
   Not tied to a deck: only pairs with at most two words not met yet, longest not seen first
@@ -506,7 +508,7 @@ don't use it.
   used only here; a test fails when a word's answer is too long. Timed goes through every
   word chosen; look-alikes is how many you get before the time is up, with what
   you mixed up compared at the end. Select all has no clock: tap every word that
-  sounds like "shi", every way to say 还, or every word similar in meaning to 高兴, until the
+  sounds like "shi", every way to say 还, every word similar in meaning to 高兴, or every meaning of 花 taught up to the highest level chosen, until the
   lives are gone or nothing is left to ask. Its rounds (`select-all/rounds.ts`)
   only use words in the pool, and never offer as wrong a word or reading that could
   pass as right. It is not on the leaderboard. Right answers earn more: in timed a life back
