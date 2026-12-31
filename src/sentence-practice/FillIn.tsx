@@ -5,7 +5,8 @@
 import { useRef, useState } from "react";
 import { useVocab } from "../data/useVocab.ts";
 import { answerSound } from "../feedback/answerSound.ts";
-import { HintButton, nextHint, shortGloss, type HintLevel } from "./HintButton.tsx";
+import { useLiteral } from "./useLiteral.ts";
+import { HintButton, nextHint, glossIn, type HintLevel } from "./HintButton.tsx";
 import { segmentSentence } from "../sentences/segments.ts";
 import type { ExerciseProps } from "./exerciseProps.ts";
 import { useSpreadHints } from "./useSpreadHints.ts";
@@ -27,6 +28,7 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
   const line = useRef<HTMLParagraphElement>(null);
   useSpreadHints(line, hint);
 
+  const literal = useLiteral(sentence.id);
   const blanks = item.blanks ?? [sentence.tok.indexOf(item.word)];
   const answers = blanks.map((i) => sentence.tok[i]);
   const [filled, setFilled] = useState<(string | null)[]>(() => blanks.map(() => null));
@@ -44,7 +46,7 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
   const annotate = (w: string) => {
     const v = hint > 0 && hintable.has(w) ? unfamiliar(w) : null;
     return v
-      ? { pinyin: v.pinyin, gloss: hint === 2 ? shortGloss(v) : undefined }
+      ? { pinyin: v.pinyin, gloss: hint === 2 ? glossIn(sentence, literal, v) : undefined }
       : {};
   };
 

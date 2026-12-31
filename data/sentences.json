@@ -403,7 +403,7 @@
     "sentence_id": "hsk1-0150",
     "zh": "今天真冷，我穿新衣服。",
     "pinyin": "jīn tiān zhēn lěng wǒ chuān xīn yī fu",
-    "en": "It's really cold today, I wear new clothes.",
+    "en": "It's really cold today, so I'm wearing new clothes.",
     "audio": "audio/hsk1-0150.mp3",
     "hsk_level": 1
   },
@@ -3731,7 +3731,7 @@
     "sentence_id": "hsk1-0150",
     "zh": "今天真冷，我穿新衣服。",
     "pinyin": "jīn tiān zhēn lěng wǒ chuān xīn yī fu",
-    "en": "It's really cold today, I wear new clothes.",
+    "en": "It's really cold today, so I'm wearing new clothes.",
     "audio": "audio/hsk1-0150.mp3",
     "hsk_level": 1
   },
@@ -9499,7 +9499,7 @@
     "sentence_id": "hsk2-0310",
     "zh": "晚上的月亮又大又亮。",
     "pinyin": "wǎn shang de yuè liang yòu dà yòu liàng",
-    "en": "The moon tonight is big and bright.",
+    "en": "The moon at night is big and bright.",
     "audio": "audio/hsk2-0310.mp3",
     "hsk_level": 2
   },
@@ -10200,11 +10200,11 @@
     "hsk_level": 3
   },
   "hsk3-3-015": {
-    "sentence_id": "hsk3-0720",
-    "zh": "开车要保安全。",
-    "pinyin": "kāi chē yào bǎo ān quán",
+    "sentence_id": "ada-hsk3-0720",
+    "zh": "开车要注意安全。",
+    "pinyin": "kāi chē yào zhù yì ān quán",
     "en": "Drive safely.",
-    "audio": "audio/hsk3-0720.mp3",
+    "audio": null,
     "hsk_level": 3
   },
   "hsk3-3-016": {
@@ -16307,7 +16307,7 @@
     "sentence_id": "hsk3-0608",
     "zh": "相比去年，进步很大。",
     "pinyin": "xiāng bǐ qù nián jìn bù hěn dà",
-    "en": "Compared with last year, great progress.",
+    "en": "Compared with last year, there has been great progress.",
     "audio": "audio/hsk3-0608.mp3",
     "hsk_level": 3
   },
@@ -17168,19 +17168,19 @@
     "hsk_level": 3
   },
   "hsk3-3-887": {
-    "sentence_id": "hsk3-0081",
-    "zh": "他整天整整忙了十二个小时。",
-    "pinyin": "tā zhěng tiān zhěng zhěng máng le shí èr gè xiǎo shí",
+    "sentence_id": "ada-hsk3-0081",
+    "zh": "他一天整整忙了十二个小时。",
+    "pinyin": "tā yì tiān zhěng zhěng máng le shí èr ge xiǎo shí",
     "en": "He was busy a full twelve hours all day.",
-    "audio": "audio/hsk3-0081.mp3",
+    "audio": null,
     "hsk_level": 3
   },
   "hsk3-3-888": {
-    "sentence_id": "hsk3-0081",
-    "zh": "他整天整整忙了十二个小时。",
-    "pinyin": "tā zhěng tiān zhěng zhěng máng le shí èr gè xiǎo shí",
+    "sentence_id": "ada-hsk3-0081",
+    "zh": "他一天整整忙了十二个小时。",
+    "pinyin": "tā yì tiān zhěng zhěng máng le shí èr ge xiǎo shí",
     "en": "He was busy a full twelve hours all day.",
-    "audio": "audio/hsk3-0081.mp3",
+    "audio": null,
     "hsk_level": 3
   },
   "hsk3-3-889": {
@@ -17515,7 +17515,7 @@
     "sentence_id": "hsk3-0093",
     "zh": "他工作很主动，也很自觉。",
     "pinyin": "tā gōng zuò hěn zhǔ dòng yě hěn zì jué",
-    "en": "He works proactively and self-consciously.",
+    "en": "He works proactively and conscientiously.",
     "audio": "audio/hsk3-0093.mp3",
     "hsk_level": 3
   },
@@ -17699,7 +17699,7 @@
     "sentence_id": "hsk3-0093",
     "zh": "他工作很主动，也很自觉。",
     "pinyin": "tā gōng zuò hěn zhǔ dòng yě hěn zì jué",
-    "en": "He works proactively and self-consciously.",
+    "en": "He works proactively and conscientiously.",
     "audio": "audio/hsk3-0093.mp3",
     "hsk_level": 3
   },
@@ -20003,7 +20003,7 @@
     "sentence_id": "hsk4-0089",
     "zh": "公元两千年以后，北京举办过运动会。",
     "pinyin": "gōng yuán liǎng qiān nián yǐ hòu běi jīng jǔ bàn guo yùn dòng huì",
-    "en": "Beijing hosted the games in 2008 AD.",
+    "en": "After the year 2000 AD, Beijing hosted the games.",
     "audio": "audio/hsk4-0089.mp3",
     "hsk_level": 4
   },
@@ -25667,7 +25667,7 @@
     "sentence_id": "hsk4-0422",
     "zh": "英文有二十六个字母。",
     "pinyin": "yīng wén yǒu èr shí liù gè zì mǔ",
-    "en": "Pinyin uses letters.",
+    "en": "English has twenty-six letters.",
     "audio": "audio/hsk4-0422.mp3",
     "hsk_level": 4
   },
@@ -36267,7 +36267,7 @@
     "sentence_id": "hsk6-0283",
     "zh": "孩子在儿科看病。",
     "pinyin": "hái zi zài ér kē kàn bìng",
-    "en": "The child sees pediatrics.",
+    "en": "The child is seeing a doctor in the pediatrics department.",
     "audio": "audio/hsk6-0283.mp3",
     "hsk_level": 6
   },
@@ -36771,7 +36771,7 @@
     "sentence_id": "hsk6-1015",
     "zh": "他是打球的高手。",
     "pinyin": "tā shì dǎ qiú de gāo shǒu",
-    "en": "He is a chess expert.",
+    "en": "He is an expert ball player.",
     "audio": "audio/hsk6-1015.mp3",
     "hsk_level": 6
   },
@@ -38851,7 +38851,7 @@
     "sentence_id": "hsk6-0638",
     "zh": "他穿棉衣。",
     "pinyin": "tā chuān mián yī",
-    "en": "He wears cotton clothes.",
+    "en": "He is wearing a padded jacket.",
     "audio": "audio/hsk6-0638.mp3",
     "hsk_level": 6
   },
@@ -40419,7 +40419,7 @@
     "sentence_id": "hsk6-0944",
     "zh": "他去车站送行。",
     "pinyin": "tā qù chē zhàn sòng xíng",
-    "en": "He goes to see them off.",
+    "en": "He goes to the station to see someone off.",
     "audio": "audio/hsk6-0944.mp3",
     "hsk_level": 6
   },
@@ -61088,11 +61088,11 @@
     "hsk_level": 7
   },
   "hsk3-7-2217": {
-    "sentence_id": "hsk7-5574",
-    "zh": "看守一时疏忽，竟把犯人跑了。",
-    "pinyin": "kān shǒu yì shí shū hu jìng bǎ fàn rén pǎo le",
+    "sentence_id": "ada-hsk7-5574",
+    "zh": "看守一时疏忽，竟让犯人跑了。",
+    "pinyin": "kān shǒu yì shí shū hu jìng ràng fàn rén pǎo le",
     "en": "The guard was careless for a moment and actually let the prisoner escape.",
-    "audio": "audio/hsk7-5574.mp3",
+    "audio": null,
     "hsk_level": 7
   },
   "hsk3-7-2218": {
@@ -73736,11 +73736,11 @@
     "hsk_level": 7
   },
   "hsk3-7-3799": {
-    "sentence_id": "hsk7-5574",
-    "zh": "看守一时疏忽，竟把犯人跑了。",
-    "pinyin": "kān shǒu yì shí shū hu jìng bǎ fàn rén pǎo le",
+    "sentence_id": "ada-hsk7-5574",
+    "zh": "看守一时疏忽，竟让犯人跑了。",
+    "pinyin": "kān shǒu yì shí shū hu jìng ràng fàn rén pǎo le",
     "en": "The guard was careless for a moment and actually let the prisoner escape.",
-    "audio": "audio/hsk7-5574.mp3",
+    "audio": null,
     "hsk_level": 7
   },
   "hsk3-7-3800": {

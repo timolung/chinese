@@ -3,6 +3,7 @@
 // (green fill, "Hide hint") → back to 0.
 
 import type { Vocab } from "../data/types.ts";
+import type { Sentence } from "../sentences/types.ts";
 
 export type HintLevel = 0 | 1 | 2;
 
@@ -21,6 +22,13 @@ export function shortGloss(v: Vocab): string {
     .replace(/[\s,]+$/, "")
     .trim();
   return core || first;
+}
+
+// The same for a word of a sentence: what it means there, if known. Its other choices and tiles
+// get their usual meaning.
+export function glossIn(sentence: Sentence, literal: string[] | null, v: Vocab): string {
+  const there = literal?.[sentence.tok.indexOf(v.simplified)];
+  return there && !there.endsWith("…") ? there : shortGloss(v);
 }
 
 const STYLE: Record<HintLevel, string> = {

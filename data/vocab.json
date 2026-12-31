@@ -4,11 +4,8 @@
     "simplified": "爱",
     "pinyin": "ài",
     "english": [
-      "love",
-      "like",
-      "be fond of",
-      "be keen on",
-      "cherish"
+      "to love",
+      "to like"
     ],
     "hsk_level": 1,
     "section": "emotions",
@@ -26,7 +23,7 @@
     ],
     "hsk_level": 1,
     "section": "emotions",
-    "pos": "adj",
+    "pos": "n",
     "freq_rank": 8542
   },
   {
@@ -38,7 +35,7 @@
     ],
     "hsk_level": 1,
     "section": "numbers",
-    "pos": "det",
+    "pos": "num",
     "freq_rank": 1153
   },
   {
@@ -46,8 +43,7 @@
     "simplified": "爸爸",
     "pinyin": "bàba",
     "english": [
-      "dad",
-      "father"
+      "dad, father"
     ],
     "hsk_level": 1,
     "section": "family",
@@ -59,8 +55,8 @@
     "simplified": "吧",
     "pinyin": "ba",
     "english": [
-      "particle for suggestions (\"let's…\")",
-      "particle for guesses (\"…right?\")"
+      "let's… (suggestion)",
+      "…right? (a guess)"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -73,8 +69,8 @@
     "pinyin": "bái",
     "english": [
       "white",
-      "clear",
-      "in vain"
+      "in vain",
+      "for nothing"
     ],
     "hsk_level": 1,
     "section": "colors",
@@ -86,7 +82,8 @@
     "simplified": "白天",
     "pinyin": "bái tiān",
     "english": [
-      "daytime"
+      "daytime",
+      "during the day"
     ],
     "hsk_level": 1,
     "section": "time",
@@ -106,7 +103,7 @@
     ],
     "hsk_level": 1,
     "section": "numbers",
-    "pos": "det",
+    "pos": "num",
     "freq_rank": 2596
   },
   {
@@ -114,9 +111,9 @@
     "simplified": "班",
     "pinyin": "bān",
     "english": [
-      "class",
-      "team",
-      "shift"
+      "class (at school)",
+      "measure word for scheduled trains, buses and flights",
+      "work shift"
     ],
     "hsk_level": 1,
     "section": "school",
@@ -129,13 +126,11 @@
     "pinyin": "bàn",
     "english": [
       "half",
-      "semi-",
-      "incomplete",
-      "(after a number) and a half"
+      "half past"
     ],
     "hsk_level": 1,
     "section": "measurements",
-    "pos": "det",
+    "pos": "num",
     "freq_rank": 1026
   },
   {
@@ -143,7 +138,8 @@
     "simplified": "半年",
     "pinyin": "bàn nián",
     "english": [
-      "half a year"
+      "half a year",
+      "six months"
     ],
     "hsk_level": 1,
     "section": "time",
@@ -156,6 +152,7 @@
     "pinyin": "bàn tiān",
     "english": [
       "a long while",
+      "ages",
       "half a day"
     ],
     "hsk_level": 1,
@@ -184,10 +181,7 @@
     "simplified": "帮忙",
     "pinyin": "bāngmáng",
     "english": [
-      "to help",
-      "to lend a hand",
-      "to do a favor",
-      "to do a good turn"
+      "to help, to lend a hand"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -201,7 +195,8 @@
     "english": [
       "bag",
       "to wrap",
-      "to include"
+      "pack of",
+      "packet of"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -229,8 +224,9 @@
     "simplified": "杯",
     "pinyin": "bēi",
     "english": [
-      "cup",
-      "glass (measure word)"
+      "measure word for cups",
+      "cup of",
+      "glass of"
     ],
     "hsk_level": 1,
     "section": "classifiers",
@@ -242,8 +238,7 @@
     "simplified": "杯子",
     "pinyin": "bēizi",
     "english": [
-      "cup",
-      "glass"
+      "cup, glass"
     ],
     "hsk_level": 1,
     "section": "home",
@@ -255,8 +250,7 @@
     "simplified": "北",
     "pinyin": "běi",
     "english": [
-      "north",
-      "(classical) to be defeated"
+      "north"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -268,10 +262,7 @@
     "simplified": "北边",
     "pinyin": "běi biān",
     "english": [
-      "north",
-      "north side",
-      "northern part",
-      "to the north of"
+      "north, north side"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -297,12 +288,11 @@
     "english": [
       "measure word for books",
       "this",
-      "root",
-      "origin"
+      "one's own"
     ],
     "hsk_level": 1,
     "section": "classifiers",
-    "pos": "det",
+    "pos": "m",
     "freq_rank": 131
   },
   {
@@ -310,9 +300,7 @@
     "simplified": "本子",
     "pinyin": "běn zi",
     "english": [
-      "book",
-      "notebook",
-      "edition"
+      "notebook"
     ],
     "hsk_level": 1,
     "section": "school",
@@ -328,7 +316,9 @@
     "simplified": "比",
     "pinyin": "bǐ",
     "english": [
-      "compared with"
+      "than, compared with",
+      "to compare",
+      "to compete"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -341,12 +331,12 @@
     "pinyin": "bié",
     "english": [
       "don't",
-      "other",
-      "to leave"
+      "to pin on",
+      "to clip on"
     ],
     "hsk_level": 1,
     "section": "function-words",
-    "pos": "pron",
+    "pos": "adv",
     "freq_rank": 556
   },
   {
@@ -354,8 +344,7 @@
     "simplified": "别的",
     "pinyin": "bié de",
     "english": [
-      "else",
-      "other"
+      "other, else"
     ],
     "hsk_level": 1,
     "section": "pronouns",
@@ -367,9 +356,9 @@
     "simplified": "别人",
     "pinyin": "biéren",
     "english": [
-      "others",
       "other people",
-      "another person"
+      "others",
+      "someone else"
     ],
     "hsk_level": 1,
     "section": "people",
@@ -381,10 +370,8 @@
     "simplified": "病",
     "pinyin": "bìng",
     "english": [
-      "disease",
-      "illness",
-      "to fall ill",
-      "defect"
+      "illness, to be ill",
+      "disease"
     ],
     "hsk_level": 1,
     "section": "health",
@@ -396,9 +383,7 @@
     "simplified": "病人",
     "pinyin": "bìngrén",
     "english": [
-      "sick person",
-      "patient",
-      "invalid"
+      "patient, sick person"
     ],
     "hsk_level": 1,
     "section": "people",
@@ -410,7 +395,8 @@
     "simplified": "不大",
     "pinyin": "bùdà",
     "english": [
-      "not very/too",
+      "not big, not very",
+      "not much",
       "not often"
     ],
     "hsk_level": 1,
@@ -423,15 +409,12 @@
     "simplified": "不对",
     "pinyin": "bù duì",
     "english": [
-      "incorrect",
-      "wrong",
-      "amiss",
-      "abnormal",
-      "queer"
+      "wrong, incorrect",
+      "not right"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
-    "pos": "adv",
+    "pos": "adj",
     "freq_rank": 9591
   },
   {
@@ -440,10 +423,7 @@
     "pinyin": "bù kè qi",
     "english": [
       "you're welcome",
-      "don't mention it",
-      "impolite",
-      "rude",
-      "blunt"
+      "don't mention it"
     ],
     "hsk_level": 1,
     "section": "greetings",
@@ -454,7 +434,7 @@
     "simplified": "不用",
     "pinyin": "búyòng",
     "english": [
-      "need not"
+      "need not, don't have to"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -466,8 +446,7 @@
     "simplified": "不",
     "pinyin": "bù",
     "english": [
-      "not",
-      "no"
+      "not, no"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -479,11 +458,9 @@
     "simplified": "菜",
     "pinyin": "cài",
     "english": [
-      "vegetable",
-      "greens",
-      "dish",
-      "course",
-      "food"
+      "dish, vegetable",
+      "food",
+      "greens"
     ],
     "hsk_level": 1,
     "section": "food",
@@ -495,8 +472,7 @@
     "simplified": "茶",
     "pinyin": "chá",
     "english": [
-      "tea",
-      "tea plant"
+      "tea"
     ],
     "hsk_level": 1,
     "section": "drinks",
@@ -508,10 +484,9 @@
     "simplified": "差",
     "pinyin": "chà",
     "english": [
-      "to lack",
-      "to be short of",
+      "bad, short of",
       "poor",
-      "bad"
+      "to lack"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -524,7 +499,6 @@
     "pinyin": "cháng",
     "english": [
       "often",
-      "usually",
       "frequently"
     ],
     "hsk_level": 1,
@@ -537,7 +511,8 @@
     "simplified": "常常",
     "pinyin": "chángcháng",
     "english": [
-      "often"
+      "often",
+      "frequently"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
@@ -561,7 +536,8 @@
     "simplified": "唱歌",
     "pinyin": "chànggē",
     "english": [
-      "to sing (a song)"
+      "to sing (songs)",
+      "to sing a song"
     ],
     "hsk_level": 1,
     "section": "entertainment",
@@ -573,12 +549,11 @@
     "simplified": "车",
     "pinyin": "chē",
     "english": [
-      "car",
-      "vehicle"
+      "car, vehicle"
     ],
     "hsk_level": 1,
     "section": "transport",
-    "pos": "adj",
+    "pos": "n",
     "freq_rank": 797
   },
   {
@@ -586,7 +561,9 @@
     "simplified": "车票",
     "pinyin": "chēpiào",
     "english": [
-      "ticket (for train/bus)"
+      "train or bus ticket",
+      "train ticket",
+      "bus ticket"
     ],
     "hsk_level": 1,
     "section": "transport",
@@ -598,8 +575,8 @@
     "simplified": "车上",
     "pinyin": "chēshàng",
     "english": [
-      "in the car",
-      "on the bus or train"
+      "in the car, on the bus",
+      "on the train"
     ],
     "hsk_level": 1,
     "section": "transport",
@@ -611,9 +588,7 @@
     "simplified": "车站",
     "pinyin": "chēzhàn",
     "english": [
-      "station",
-      "rail station",
-      "bus stop"
+      "station, bus stop"
     ],
     "hsk_level": 1,
     "section": "places",
@@ -637,9 +612,7 @@
     "simplified": "吃饭",
     "pinyin": "chīfàn",
     "english": [
-      "to have a meal",
-      "to eat",
-      "to make a living"
+      "to eat, to have a meal"
     ],
     "hsk_level": 1,
     "section": "food",
@@ -651,9 +624,10 @@
     "simplified": "出",
     "pinyin": "chū",
     "english": [
-      "to go out",
-      "to come out",
-      "to produce"
+      "to go out, to come out",
+      "out",
+      "to happen",
+      "to occur"
     ],
     "hsk_level": 1,
     "section": "actions-motion",
@@ -666,7 +640,8 @@
     "pinyin": "chūlái",
     "english": [
       "to come out",
-      "to appear"
+      "to appear",
+      "out"
     ],
     "hsk_level": 1,
     "section": "actions-motion",
@@ -690,15 +665,13 @@
     "simplified": "穿",
     "pinyin": "chuān",
     "english": [
-      "to wear",
-      "to put on",
-      "to dress",
-      "to bore through",
-      "to pierce"
+      "to wear, to put on",
+      "to pierce",
+      "to pass through"
     ],
     "hsk_level": 1,
     "section": "clothing",
-    "pos": "adj",
+    "pos": "v",
     "freq_rank": 687
   },
   {
@@ -718,9 +691,9 @@
     "simplified": "次",
     "pinyin": "cì",
     "english": [
-      "time (how many times)",
-      "next",
-      "second",
+      "time (once, twice)",
+      "occasion",
+      "poor in quality",
       "inferior"
     ],
     "hsk_level": 1,
@@ -734,7 +707,8 @@
     "pinyin": "cóng",
     "english": [
       "from",
-      "through"
+      "since",
+      "ever (as in \"never\")"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -746,15 +720,12 @@
     "simplified": "错",
     "pinyin": "cuò",
     "english": [
-      "wrong",
-      "mistaken",
-      "bad",
-      "poor",
-      "confused"
+      "wrong, mistaken",
+      "mistake"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
-    "pos": "v",
+    "pos": "adj",
     "freq_rank": 1355
   },
   {
@@ -762,9 +733,12 @@
     "simplified": "打",
     "pinyin": "dǎ",
     "english": [
-      "to hit",
-      "to play (a sport)",
-      "to make (a call)"
+      "to play (sports), to hit",
+      "to fight",
+      "to make (a call)",
+      "to type",
+      "from",
+      "since"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -776,8 +750,8 @@
     "simplified": "打车",
     "pinyin": "dǎ chē",
     "english": [
-      "to take a taxi (in town)",
-      "to hitch a lift"
+      "to take a taxi",
+      "to get a cab"
     ],
     "hsk_level": 1,
     "section": "transport",
@@ -789,7 +763,8 @@
     "simplified": "打电话",
     "pinyin": "dǎdiànhuà",
     "english": [
-      "make telephone call"
+      "to make a phone call",
+      "to call"
     ],
     "hsk_level": 1,
     "section": "communication",
@@ -801,8 +776,8 @@
     "simplified": "打开",
     "pinyin": "dǎkāi",
     "english": [
-      "to open",
-      "to turn on"
+      "to open, to turn on",
+      "to switch on"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -814,7 +789,8 @@
     "simplified": "打球",
     "pinyin": "dǎqiú",
     "english": [
-      "play a ball game using arms/hands"
+      "to play ball",
+      "to play a ball game"
     ],
     "hsk_level": 1,
     "section": "sports",
@@ -840,8 +816,7 @@
     "simplified": "大学",
     "pinyin": "dàxué",
     "english": [
-      "university",
-      "college"
+      "university, college"
     ],
     "hsk_level": 1,
     "section": "school",
@@ -853,7 +828,8 @@
     "simplified": "大学生",
     "pinyin": "dàxuéshēng",
     "english": [
-      "university student; college student"
+      "university student",
+      "college student"
     ],
     "hsk_level": 1,
     "section": "people",
@@ -865,10 +841,12 @@
     "simplified": "到",
     "pinyin": "dào",
     "english": [
-      "to arrive",
+      "to arrive, to",
       "to reach",
-      "to",
-      "until"
+      "to go to",
+      "until",
+      "up to",
+      "to manage to (after a verb)"
     ],
     "hsk_level": 1,
     "section": "actions-motion",
@@ -880,9 +858,8 @@
     "simplified": "得到",
     "pinyin": "dé dào",
     "english": [
-      "to get",
-      "to obtain",
-      "to receive"
+      "to get, to receive",
+      "to obtain"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -894,13 +871,12 @@
     "simplified": "地",
     "pinyin": "dì",
     "english": [
-      "ground",
-      "land",
+      "ground, land",
       "field"
     ],
     "hsk_level": 1,
     "section": "nature",
-    "pos": "part",
+    "pos": "n",
     "freq_rank": 28
   },
   {
@@ -908,7 +884,8 @@
     "simplified": "的",
     "pinyin": "de",
     "english": [
-      "possessive and descriptive particle ('s, of)"
+      "of, 's (possessive)",
+      "stresses a fact"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -921,13 +898,16 @@
     "pinyin": "děng",
     "english": [
       "to wait",
+      "to wait for",
       "and so on",
+      "etc.",
       "class",
+      "grade",
       "rank"
     ],
     "hsk_level": 1,
     "section": "function-words",
-    "pos": "conj",
+    "pos": "v",
     "freq_rank": 23
   },
   {
@@ -935,11 +915,8 @@
     "simplified": "地点",
     "pinyin": "dìdiǎn",
     "english": [
-      "location",
-      "site",
-      "locale",
-      "locality",
-      "topographic point"
+      "place, location",
+      "venue"
     ],
     "hsk_level": 1,
     "section": "places",
@@ -953,7 +930,8 @@
     "english": [
       "place",
       "area",
-      "part"
+      "part",
+      "local (not central)"
     ],
     "hsk_level": 1,
     "section": "places",
@@ -965,8 +943,7 @@
     "simplified": "地上",
     "pinyin": "dì shang",
     "english": [
-      "on the ground",
-      "on the floor"
+      "on the ground, on the floor"
     ],
     "hsk_level": 1,
     "section": "places",
@@ -990,7 +967,8 @@
     "simplified": "弟弟",
     "pinyin": "dìdi",
     "english": [
-      "younger brother"
+      "younger brother",
+      "little brother"
     ],
     "hsk_level": 1,
     "section": "family",
@@ -1002,7 +980,8 @@
     "simplified": "第",
     "pinyin": "dì",
     "english": [
-      "prefix for ordinal numbers (第一 \"first\")"
+      "number in order (1st, 2nd)",
+      "prefix for order (first, second...)"
     ],
     "hsk_level": 1,
     "section": "numbers",
@@ -1016,10 +995,11 @@
     "english": [
       "o'clock",
       "a little",
-      "dot",
-      "point",
+      "a bit",
       "to order (food)",
-      "to light"
+      "to choose",
+      "dot",
+      "point"
     ],
     "hsk_level": 1,
     "section": "classifiers",
@@ -1032,10 +1012,8 @@
     "pinyin": "diàn",
     "english": [
       "electricity",
-      "lightning",
-      "electric (bound form)",
-      "to get (or give) an electric shock",
-      "phone call or telegram etc"
+      "power",
+      "battery charge"
     ],
     "hsk_level": 1,
     "section": "technology",
@@ -1047,8 +1025,7 @@
     "simplified": "电话",
     "pinyin": "diànhuà",
     "english": [
-      "telephone",
-      "phone call",
+      "telephone, phone call",
       "phone number"
     ],
     "hsk_level": 1,
@@ -1073,11 +1050,7 @@
     "simplified": "电视",
     "pinyin": "diànshì",
     "english": [
-      "TV",
-      "box",
-      "iconoscope",
-      "video",
-      "television set"
+      "TV, television"
     ],
     "hsk_level": 1,
     "section": "technology",
@@ -1089,8 +1062,8 @@
     "simplified": "电视机",
     "pinyin": "diànshìjī",
     "english": [
-      "television set",
-      "TV"
+      "TV set",
+      "television"
     ],
     "hsk_level": 1,
     "section": "technology",
@@ -1102,7 +1075,7 @@
     "simplified": "电影",
     "pinyin": "diànyǐng",
     "english": [
-      "movie; film"
+      "movie, film"
     ],
     "hsk_level": 1,
     "section": "entertainment",
@@ -1114,8 +1087,7 @@
     "simplified": "电影院",
     "pinyin": "diànyǐngyuàn",
     "english": [
-      "cinema",
-      "movie (house)"
+      "cinema, movie theater"
     ],
     "hsk_level": 1,
     "section": "places",
@@ -1139,10 +1111,7 @@
     "simplified": "东边",
     "pinyin": "dōng bian",
     "english": [
-      "east",
-      "east side",
-      "eastern part",
-      "to the east of"
+      "east, east side"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -1154,8 +1123,7 @@
     "simplified": "东西",
     "pinyin": "dōngxi",
     "english": [
-      "thing",
-      "creature"
+      "thing, stuff"
     ],
     "hsk_level": 1,
     "section": "pronouns",
@@ -1168,7 +1136,9 @@
     "pinyin": "dòng",
     "english": [
       "to move",
-      "to touch"
+      "to touch",
+      "to use (one's brain, force)",
+      "to have the strength to (after a verb)"
     ],
     "hsk_level": 1,
     "section": "actions-motion",
@@ -1180,8 +1150,7 @@
     "simplified": "动作",
     "pinyin": "dòngzuò",
     "english": [
-      "movement; motion; action",
-      "to act; to move"
+      "movement, action"
     ],
     "hsk_level": 1,
     "section": "actions-motion",
@@ -1193,9 +1162,9 @@
     "simplified": "都",
     "pinyin": "dōu",
     "english": [
-      "all",
-      "even",
-      "already"
+      "all, both",
+      "already",
+      "even"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -1222,9 +1191,9 @@
     "simplified": "读书",
     "pinyin": "dúshū",
     "english": [
-      "read",
-      "study",
-      "attend school"
+      "to read, to study",
+      "to read books",
+      "to go to school"
     ],
     "hsk_level": 1,
     "section": "school",
@@ -1236,13 +1205,14 @@
     "simplified": "对",
     "pinyin": "duì",
     "english": [
-      "correct",
-      "true",
-      "toward"
+      "correct, right",
+      "to",
+      "toward",
+      "for"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
-    "pos": "prep",
+    "pos": "adj",
     "freq_rank": 25
   },
   {
@@ -1252,7 +1222,7 @@
     "english": [
       "sorry",
       "excuse me",
-      "to let sb down"
+      "to let someone down"
     ],
     "hsk_level": 1,
     "section": "greetings",
@@ -1264,13 +1234,15 @@
     "simplified": "多",
     "pinyin": "duō",
     "english": [
-      "many",
-      "much",
-      "more"
+      "many, much",
+      "more",
+      "how (old, tall, far...)",
+      "over",
+      "more than (after a number)"
     ],
     "hsk_level": 1,
     "section": "adjectives-size",
-    "pos": "num",
+    "pos": "adj",
     "freq_rank": 55
   },
   {
@@ -1278,12 +1250,11 @@
     "simplified": "多少",
     "pinyin": "duōshao",
     "english": [
-      "how many",
-      "how much"
+      "how many, how much"
     ],
     "hsk_level": 1,
     "section": "measurements",
-    "pos": "det",
+    "pos": "pron",
     "freq_rank": 754
   },
   {
@@ -1315,14 +1286,11 @@
     "simplified": "二",
     "pinyin": "èr",
     "english": [
-      "two",
-      "second",
-      "2",
-      "(Beijing dialect) stupid"
+      "two"
     ],
     "hsk_level": 1,
     "section": "numbers",
-    "pos": "det",
+    "pos": "num",
     "freq_rank": 240
   },
   {
@@ -1330,8 +1298,7 @@
     "simplified": "饭",
     "pinyin": "fàn",
     "english": [
-      "meal",
-      "cooked rice",
+      "meal, cooked rice",
       "food"
     ],
     "hsk_level": 1,
@@ -1382,10 +1349,8 @@
     "simplified": "放",
     "pinyin": "fàng",
     "english": [
-      "to put",
-      "to place",
+      "to put, to place",
       "to release",
-      "to free",
       "to let go"
     ],
     "hsk_level": 1,
@@ -1427,7 +1392,7 @@
     ],
     "hsk_level": 1,
     "section": "actions-motion",
-    "pos": "n",
+    "pos": "v",
     "freq_rank": 846
   },
   {
@@ -1447,8 +1412,7 @@
     "simplified": "非常",
     "pinyin": "fēicháng",
     "english": [
-      "very",
-      "extremely"
+      "very, extremely"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
@@ -1461,10 +1425,11 @@
     "pinyin": "fēn",
     "english": [
       "minute",
+      "point (in a score)",
       "to divide",
-      "point (score)",
-      "cent",
-      "part"
+      "to separate",
+      "to tell apart",
+      "cent"
     ],
     "hsk_level": 1,
     "section": "measurements",
@@ -1476,11 +1441,7 @@
     "simplified": "风",
     "pinyin": "fēng",
     "english": [
-      "wind",
-      "common practice",
-      "custom",
-      "general mood",
-      "style"
+      "wind"
     ],
     "hsk_level": 1,
     "section": "weather",
@@ -1492,8 +1453,7 @@
     "simplified": "干",
     "pinyin": "gàn",
     "english": [
-      "to do",
-      "to work"
+      "to do, to work"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -1506,7 +1466,6 @@
     "pinyin": "gānjìng",
     "english": [
       "clean",
-      "clear",
       "neat"
     ],
     "hsk_level": 1,
@@ -1519,9 +1478,9 @@
     "simplified": "干什么",
     "pinyin": "gànshénme",
     "english": [
+      "to do what, why",
       "what are you doing?",
-      "what for?",
-      "why?"
+      "what for"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -1533,9 +1492,7 @@
     "simplified": "高",
     "pinyin": "gāo",
     "english": [
-      "tall",
-      "high",
-      "surname Gao"
+      "tall, high"
     ],
     "hsk_level": 1,
     "section": "adjectives-size",
@@ -1547,11 +1504,7 @@
     "simplified": "高兴",
     "pinyin": "gāoxìng",
     "english": [
-      "glad",
-      "happy",
-      "cheerful",
-      "merry",
-      "pleased"
+      "happy, glad"
     ],
     "hsk_level": 1,
     "section": "emotions",
@@ -1563,11 +1516,8 @@
     "simplified": "告诉",
     "pinyin": "gàosu",
     "english": [
-      "tell",
-      "preach",
-      "notify",
-      "impart",
-      "inform"
+      "to tell",
+      "to inform"
     ],
     "hsk_level": 1,
     "section": "communication",
@@ -1603,8 +1553,7 @@
     "simplified": "个",
     "pinyin": "gè",
     "english": [
-      "general measure word",
-      "individual"
+      "general measure word"
     ],
     "hsk_level": 1,
     "section": "classifiers",
@@ -1616,11 +1565,7 @@
     "simplified": "给",
     "pinyin": "gěi",
     "english": [
-      "give",
-      "give to",
-      "to",
-      "for",
-      "for the benefit of"
+      "to give, to, for"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -1632,10 +1577,9 @@
     "simplified": "跟",
     "pinyin": "gēn",
     "english": [
-      "with",
-      "and",
-      "to follow",
-      "heel"
+      "with, and",
+      "to (someone)",
+      "to follow"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -1659,11 +1603,7 @@
     "simplified": "工作",
     "pinyin": "gōngzuò",
     "english": [
-      "work",
-      "job",
-      "to work",
-      "(of a machine) to operate",
-      "task"
+      "to work, job"
     ],
     "hsk_level": 1,
     "section": "work",
@@ -1675,11 +1615,13 @@
     "simplified": "关",
     "pinyin": "guān",
     "english": [
-      "shut",
-      "close",
-      "turn off",
-      "lock up",
-      "close down"
+      "to close, to turn off",
+      "to shut",
+      "to lock up",
+      "to concern",
+      "to involve",
+      "barrier",
+      "critical point"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -1691,9 +1633,7 @@
     "simplified": "关上",
     "pinyin": "guān shàng",
     "english": [
-      "to close (a door)",
-      "to turn off (light",
-      "electrical equipment etc)"
+      "to close, to turn off"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -1705,9 +1645,7 @@
     "simplified": "贵",
     "pinyin": "guì",
     "english": [
-      "expensive",
-      "costly",
-      "highly valued"
+      "expensive"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
@@ -1720,9 +1658,7 @@
     "pinyin": "guó",
     "english": [
       "country",
-      "nation",
-      "state",
-      "national"
+      "nation"
     ],
     "hsk_level": 1,
     "section": "places",
@@ -1738,7 +1674,8 @@
     "simplified": "国家",
     "pinyin": "guójiā",
     "english": [
-      "country; nation; state"
+      "country, nation",
+      "state"
     ],
     "hsk_level": 1,
     "section": "places",
@@ -1750,8 +1687,7 @@
     "simplified": "国外",
     "pinyin": "guówài",
     "english": [
-      "abroad",
-      "overseas"
+      "abroad, overseas"
     ],
     "hsk_level": 1,
     "section": "places",
@@ -1763,13 +1699,15 @@
     "simplified": "过",
     "pinyin": "guò",
     "english": [
-      "to pass",
-      "to cross",
-      "to spend (time)"
+      "to pass, to cross",
+      "to spend (time)",
+      "to live",
+      "to celebrate",
+      "have done before"
     ],
     "hsk_level": 1,
     "section": "function-words",
-    "pos": "part",
+    "pos": "v",
     "freq_rank": 57
   },
   {
@@ -1777,11 +1715,9 @@
     "simplified": "还",
     "pinyin": "hái",
     "english": [
-      "still",
+      "still, also",
       "yet",
-      "also",
-      "too",
-      "as well"
+      "in addition"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -1793,8 +1729,7 @@
     "simplified": "还是",
     "pinyin": "háishi",
     "english": [
-      "or (in questions)",
-      "still",
+      "or, still",
       "had better"
     ],
     "hsk_level": 1,
@@ -1807,9 +1742,9 @@
     "simplified": "还有",
     "pinyin": "háiyǒu",
     "english": [
-      "there is also",
-      "in addition",
-      "still have"
+      "still have, also",
+      "there is still",
+      "in addition"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -1865,9 +1800,12 @@
     "simplified": "好",
     "pinyin": "hǎo",
     "english": [
-      "good",
-      "well",
-      "very"
+      "good, well",
+      "fine",
+      "very",
+      "so",
+      "done",
+      "finished (after a verb)"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
@@ -1879,13 +1817,11 @@
     "simplified": "好吃",
     "pinyin": "hǎochī",
     "english": [
-      "delicious",
-      "tasty",
-      "good to eat"
+      "delicious, tasty"
     ],
     "hsk_level": 1,
     "section": "food",
-    "pos": "v",
+    "pos": "adj",
     "freq_rank": 3063
   },
   {
@@ -1895,11 +1831,12 @@
     "english": [
       "good-looking",
       "pretty",
+      "nice",
       "good (to watch or read)"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
-    "pos": "v",
+    "pos": "adj",
     "freq_rank": 6629
   },
   {
@@ -1907,11 +1844,12 @@
     "simplified": "好听",
     "pinyin": "hǎotīng",
     "english": [
-      "pleasant to hear"
+      "nice to hear",
+      "pleasant to listen to"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
-    "pos": "v",
+    "pos": "adj",
     "freq_rank": 17467
   },
   {
@@ -1925,7 +1863,7 @@
     ],
     "hsk_level": 1,
     "section": "entertainment",
-    "pos": "v",
+    "pos": "adj",
     "freq_rank": 70378
   },
   {
@@ -1933,8 +1871,7 @@
     "simplified": "号",
     "pinyin": "hào",
     "english": [
-      "number",
-      "day of the month",
+      "day of the month, number",
       "size"
     ],
     "hsk_level": 1,
@@ -1947,9 +1884,7 @@
     "simplified": "喝",
     "pinyin": "hē",
     "english": [
-      "drink",
-      "to drink",
-      "variant of 嗬[he1]"
+      "to drink"
     ],
     "hsk_level": 1,
     "section": "drinks",
@@ -1961,9 +1896,7 @@
     "simplified": "和",
     "pinyin": "hé",
     "english": [
-      "and",
-      "with",
-      "together with"
+      "and, with"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -1980,7 +1913,7 @@
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
-    "pos": "adj",
+    "pos": "adv",
     "freq_rank": 79
   },
   {
@@ -1988,8 +1921,7 @@
     "simplified": "后",
     "pinyin": "hòu",
     "english": [
-      "after",
-      "behind",
+      "after, behind",
       "later",
       "back"
     ],
@@ -2003,9 +1935,8 @@
     "simplified": "后边",
     "pinyin": "hòubian",
     "english": [
-      "back",
-      "rear",
-      "behind"
+      "behind, back",
+      "rear"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -2030,11 +1961,13 @@
     "pinyin": "huā",
     "english": [
       "flower",
-      "to spend (money or time)"
+      "to spend (money or time)",
+      "patterned",
+      "multicolored"
     ],
     "hsk_level": 1,
     "section": "actions-common",
-    "pos": "v",
+    "pos": "n",
     "freq_rank": 612
   },
   {
@@ -2042,11 +1975,8 @@
     "simplified": "话",
     "pinyin": "huà",
     "english": [
-      "words",
-      "thing",
-      "language",
-      "tongue",
-      "talk"
+      "words, talk",
+      "what someone says"
     ],
     "hsk_level": 1,
     "section": "communication",
@@ -2058,8 +1988,7 @@
     "simplified": "坏",
     "pinyin": "huài",
     "english": [
-      "bad",
-      "broken",
+      "bad, broken",
       "spoiled"
     ],
     "hsk_level": 1,
@@ -2072,8 +2001,7 @@
     "simplified": "回",
     "pinyin": "huí",
     "english": [
-      "to return",
-      "to go back",
+      "to return, to go back",
       "time (occurrence)"
     ],
     "hsk_level": 1,
@@ -2086,10 +2014,8 @@
     "simplified": "回答",
     "pinyin": "huídá",
     "english": [
-      "answer",
-      "reply",
-      "to reply; to answer",
-      "reply; answer"
+      "to answer, answer",
+      "to reply"
     ],
     "hsk_level": 1,
     "section": "communication",
@@ -2101,7 +2027,8 @@
     "simplified": "回到",
     "pinyin": "huídào",
     "english": [
-      "to return to"
+      "to return to",
+      "to go back to"
     ],
     "hsk_level": 1,
     "section": "actions-motion",
@@ -2150,9 +2077,8 @@
     "simplified": "会",
     "pinyin": "huì",
     "english": [
-      "can",
+      "can, will",
       "to know how to",
-      "will",
       "to be likely to",
       "meeting"
     ],
@@ -2190,8 +2116,7 @@
     "simplified": "机票",
     "pinyin": "jī piào",
     "english": [
-      "air ticket",
-      "passenger ticket"
+      "plane ticket"
     ],
     "hsk_level": 1,
     "section": "transport",
@@ -2207,9 +2132,8 @@
     "simplified": "鸡蛋",
     "pinyin": "jī dàn",
     "english": [
-      "(chicken) egg",
-      "hen's egg",
-      "打[da2]"
+      "egg",
+      "chicken egg"
     ],
     "hsk_level": 1,
     "section": "food",
@@ -2225,14 +2149,14 @@
     "simplified": "几",
     "pinyin": "jǐ",
     "english": [
-      "how many",
-      "a few",
+      "how many, a few",
+      "which (number)",
       "several",
       "some"
     ],
     "hsk_level": 1,
     "section": "pronouns",
-    "pos": "det",
+    "pos": "num",
     "freq_rank": 1012
   },
   {
@@ -2240,15 +2164,14 @@
     "simplified": "记",
     "pinyin": "jì",
     "english": [
-      "to record",
-      "to note",
+      "to remember, to write down",
       "to memorize",
-      "to remember",
-      "mark"
+      "to note",
+      "to record"
     ],
     "hsk_level": 1,
     "section": "actions-common",
-    "pos": "n",
+    "pos": "v",
     "freq_rank": 1145
   },
   {
@@ -2268,9 +2191,8 @@
     "simplified": "记住",
     "pinyin": "jì zhu",
     "english": [
-      "to remember",
-      "to bear in mind",
-      "to learn by heart"
+      "to remember, to memorize",
+      "to keep in mind"
     ],
     "hsk_level": 1,
     "section": "actions-mental",
@@ -2282,10 +2204,8 @@
     "simplified": "家",
     "pinyin": "jiā",
     "english": [
-      "family",
-      "household",
-      "home",
-      "house"
+      "home, family",
+      "measure word for businesses"
     ],
     "hsk_level": 1,
     "section": "home",
@@ -2297,7 +2217,8 @@
     "simplified": "家里",
     "pinyin": "jiā lǐ",
     "english": [
-      "home"
+      "home, at home",
+      "in the family"
     ],
     "hsk_level": 1,
     "section": "home",
@@ -2309,7 +2230,8 @@
     "simplified": "家人",
     "pinyin": "jiārén",
     "english": [
-      "family members"
+      "family members",
+      "family"
     ],
     "hsk_level": 1,
     "section": "family",
@@ -2321,13 +2243,11 @@
     "simplified": "间",
     "pinyin": "jiān",
     "english": [
-      "measure word for rooms",
-      "between",
-      "among"
+      "measure word for rooms"
     ],
     "hsk_level": 1,
     "section": "home",
-    "pos": "n",
+    "pos": "m",
     "freq_rank": 291
   },
   {
@@ -2335,8 +2255,7 @@
     "simplified": "见",
     "pinyin": "jiàn",
     "english": [
-      "to see",
-      "to meet"
+      "to see, to meet"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -2348,7 +2267,8 @@
     "simplified": "见面",
     "pinyin": "jiànmiàn",
     "english": [
-      "to meet (sb)"
+      "to meet",
+      "to see each other"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -2373,8 +2293,11 @@
     "pinyin": "jiào",
     "english": [
       "to be called",
+      "to be named",
       "to call",
-      "to shout"
+      "to shout",
+      "to tell (someone to do something)",
+      "by (passive)"
     ],
     "hsk_level": 1,
     "section": "communication",
@@ -2386,7 +2309,8 @@
     "simplified": "教学楼",
     "pinyin": "jiàoxuélóu",
     "english": [
-      "school building; academic building"
+      "classroom building",
+      "school building"
     ],
     "hsk_level": 1,
     "section": "school",
@@ -2410,11 +2334,8 @@
     "simplified": "介绍",
     "pinyin": "jièshào",
     "english": [
-      "introduce",
-      "present",
-      "recommend",
-      "suggest",
-      "let know"
+      "to introduce",
+      "to present"
     ],
     "hsk_level": 1,
     "section": "communication",
@@ -2450,9 +2371,8 @@
     "simplified": "进",
     "pinyin": "jìn",
     "english": [
-      "enter",
-      "come/go into",
-      "advance"
+      "to enter, to go in",
+      "to come in"
     ],
     "hsk_level": 1,
     "section": "actions-motion",
@@ -2464,8 +2384,8 @@
     "simplified": "进来",
     "pinyin": "jìnlái",
     "english": [
-      "come in",
-      "enter"
+      "to come in",
+      "to enter"
     ],
     "hsk_level": 1,
     "section": "actions-motion",
@@ -2489,12 +2409,11 @@
     "simplified": "九",
     "pinyin": "jiǔ",
     "english": [
-      "nine",
-      "9"
+      "nine"
     ],
     "hsk_level": 1,
     "section": "numbers",
-    "pos": "det",
+    "pos": "num",
     "freq_rank": 1055
   },
   {
@@ -2502,10 +2421,12 @@
     "simplified": "就",
     "pinyin": "jiù",
     "english": [
-      "then",
-      "at once",
-      "right away",
-      "an indicator strengthening speaker's evaluation"
+      "then, right away",
+      "as early as",
+      "already",
+      "just",
+      "exactly",
+      "only"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -2517,8 +2438,7 @@
     "simplified": "觉得",
     "pinyin": "juéde",
     "english": [
-      "to think",
-      "to feel"
+      "to think, to feel"
     ],
     "hsk_level": 1,
     "section": "actions-mental",
@@ -2530,8 +2450,8 @@
     "simplified": "开",
     "pinyin": "kāi",
     "english": [
-      "to open",
-      "to turn on",
+      "to open, to turn on",
+      "to bloom",
       "to drive"
     ],
     "hsk_level": 1,
@@ -2544,6 +2464,7 @@
     "simplified": "开车",
     "pinyin": "kāi chē",
     "english": [
+      "to drive",
       "to drive a car"
     ],
     "hsk_level": 1,
@@ -2556,7 +2477,8 @@
     "simplified": "开会",
     "pinyin": "kāihuì",
     "english": [
-      "hold/attend meeting"
+      "to have a meeting",
+      "to attend a meeting"
     ],
     "hsk_level": 1,
     "section": "work",
@@ -2568,7 +2490,8 @@
     "simplified": "开玩笑",
     "pinyin": "kāiwánxiào",
     "english": [
-      "to play a joke; to make fun of; to joke"
+      "to joke",
+      "to make fun of"
     ],
     "hsk_level": 1,
     "section": "entertainment",
@@ -2580,10 +2503,11 @@
     "simplified": "看",
     "pinyin": "kàn",
     "english": [
-      "to look",
-      "to watch",
-      "to read",
-      "to visit"
+      "to look, to watch, to read",
+      "to look at",
+      "to visit",
+      "to think",
+      "to be of the opinion"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -2595,8 +2519,8 @@
     "simplified": "看病",
     "pinyin": "kàn bìng",
     "english": [
-      "to visit a doctor",
-      "to see a patient"
+      "to see a doctor",
+      "to treat a patient"
     ],
     "hsk_level": 1,
     "section": "health",
@@ -2608,7 +2532,8 @@
     "simplified": "看到",
     "pinyin": "kàndào",
     "english": [
-      "to see"
+      "to see",
+      "to catch sight of"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -2620,7 +2545,8 @@
     "simplified": "看见",
     "pinyin": "kànjiàn",
     "english": [
-      "to see"
+      "to see",
+      "to catch sight of"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -2632,8 +2558,7 @@
     "simplified": "考",
     "pinyin": "kǎo",
     "english": [
-      "to take an exam",
-      "to test"
+      "to take an exam, to test"
     ],
     "hsk_level": 1,
     "section": "school",
@@ -2645,7 +2570,7 @@
     "simplified": "考试",
     "pinyin": "kǎoshì",
     "english": [
-      "examination",
+      "exam, to take an exam",
       "test"
     ],
     "hsk_level": 1,
@@ -2670,8 +2595,7 @@
     "simplified": "课",
     "pinyin": "kè",
     "english": [
-      "class",
-      "lesson",
+      "class, lesson",
       "course"
     ],
     "hsk_level": 1,
@@ -2696,8 +2620,8 @@
     "simplified": "课文",
     "pinyin": "kè wén",
     "english": [
-      "text (in a textbook)",
-      "lesson"
+      "lesson text",
+      "text in a textbook"
     ],
     "hsk_level": 1,
     "section": "school",
@@ -2713,8 +2637,12 @@
     "simplified": "口",
     "pinyin": "kǒu",
     "english": [
+      "measure word for family",
+      "measure word for family members",
       "mouth",
-      "measure word for family members"
+      "opening",
+      "mouthful",
+      "bite"
     ],
     "hsk_level": 1,
     "section": "classifiers",
@@ -2726,10 +2654,10 @@
     "simplified": "块",
     "pinyin": "kuài",
     "english": [
-      "yuan (spoken)",
-      "piece",
-      "lump",
-      "chunk"
+      "yuan, piece",
+      "unit of money",
+      "chunk",
+      "measure word for pieces"
     ],
     "hsk_level": 1,
     "section": "classifiers",
@@ -2741,8 +2669,8 @@
     "simplified": "快",
     "pinyin": "kuài",
     "english": [
-      "fast",
-      "quick",
+      "fast, quick",
+      "to hurry",
       "soon",
       "almost"
     ],
@@ -2769,9 +2697,7 @@
     "simplified": "来到",
     "pinyin": "láidào",
     "english": [
-      "arrive",
-      "come",
-      "to arrive; to come"
+      "to arrive, to come to"
     ],
     "hsk_level": 1,
     "section": "actions-motion",
@@ -2784,7 +2710,8 @@
     "pinyin": "lǎo",
     "english": [
       "old",
-      "always"
+      "always",
+      "all the time"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
@@ -2796,9 +2723,7 @@
     "simplified": "老人",
     "pinyin": "lǎorén",
     "english": [
-      "old man or woman",
-      "the elderly",
-      "one's aged parents or grandparents"
+      "old person, the elderly"
     ],
     "hsk_level": 1,
     "section": "people",
@@ -2822,7 +2747,9 @@
     "simplified": "了",
     "pinyin": "le",
     "english": [
-      "particle for a completed action or a change"
+      "completed action or change",
+      "completed action",
+      "change or new situation"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -2835,10 +2762,7 @@
     "pinyin": "lèi",
     "english": [
       "tired",
-      "weary",
-      "to strain",
-      "to wear out",
-      "to work hard"
+      "tiring"
     ],
     "hsk_level": 1,
     "section": "adjectives-feeling",
@@ -2862,8 +2786,7 @@
     "simplified": "里",
     "pinyin": "lǐ",
     "english": [
-      "inside",
-      "variant of 裡|里[li3]"
+      "in, inside"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -2875,7 +2798,8 @@
     "simplified": "里边",
     "pinyin": "lǐ bian",
     "english": [
-      "inside"
+      "inside",
+      "in"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -2888,14 +2812,12 @@
     "pinyin": "liǎng",
     "english": [
       "two",
-      "both (sides)",
-      "either (side)",
-      "a few",
-      "some"
+      "a couple of",
+      "50 grams (unit of weight)"
     ],
     "hsk_level": 1,
     "section": "numbers",
-    "pos": "det",
+    "pos": "num",
     "freq_rank": 127
   },
   {
@@ -2903,9 +2825,7 @@
     "simplified": "零",
     "pinyin": "líng",
     "english": [
-      "zero",
-      "naught",
-      "nil"
+      "zero"
     ],
     "hsk_level": 1,
     "section": "numbers",
@@ -2917,12 +2837,11 @@
     "simplified": "六",
     "pinyin": "liù",
     "english": [
-      "six",
-      "6"
+      "six"
     ],
     "hsk_level": 1,
     "section": "numbers",
-    "pos": "det",
+    "pos": "num",
     "freq_rank": 994
   },
   {
@@ -2930,8 +2849,7 @@
     "simplified": "楼",
     "pinyin": "lóu",
     "english": [
-      "building",
-      "floor",
+      "building, floor",
       "storey"
     ],
     "hsk_level": 1,
@@ -2968,11 +2886,10 @@
     "simplified": "路",
     "pinyin": "lù",
     "english": [
-      "road",
+      "road, way",
       "path",
-      "way",
-      "journey",
-      "distance"
+      "bus route",
+      "bus line"
     ],
     "hsk_level": 1,
     "section": "places",
@@ -2984,8 +2901,7 @@
     "simplified": "路口",
     "pinyin": "lùkǒu",
     "english": [
-      "crossing",
-      "intersection (of roads)"
+      "intersection, crossing"
     ],
     "hsk_level": 1,
     "section": "places",
@@ -2997,9 +2913,7 @@
     "simplified": "路上",
     "pinyin": "lù shang",
     "english": [
-      "on the road",
-      "on a journey",
-      "road surface"
+      "on the road, on the way"
     ],
     "hsk_level": 1,
     "section": "travel",
@@ -3011,9 +2925,7 @@
     "simplified": "妈妈",
     "pinyin": "māma",
     "english": [
-      "mama",
-      "mommy",
-      "mother"
+      "mom, mother"
     ],
     "hsk_level": 1,
     "section": "family",
@@ -3025,8 +2937,7 @@
     "simplified": "马路",
     "pinyin": "mǎlù",
     "english": [
-      "street",
-      "road"
+      "road, street"
     ],
     "hsk_level": 1,
     "section": "places",
@@ -3038,10 +2949,8 @@
     "simplified": "马上",
     "pinyin": "mǎshàng",
     "english": [
-      "at once",
-      "right away",
-      "immediately",
-      "on horseback (i.e. by military force)"
+      "right away, immediately",
+      "at once"
     ],
     "hsk_level": 1,
     "section": "time",
@@ -3053,7 +2962,7 @@
     "simplified": "吗",
     "pinyin": "ma",
     "english": [
-      "question particle (yes/no questions)"
+      "yes/no question (particle)"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -3078,7 +2987,8 @@
     "simplified": "慢",
     "pinyin": "màn",
     "english": [
-      "slow"
+      "slow",
+      "slowly"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
@@ -3091,11 +3001,11 @@
     "pinyin": "máng",
     "english": [
       "busy",
-      "to hurry"
+      "to be busy with"
     ],
     "hsk_level": 1,
     "section": "adjectives-feeling",
-    "pos": "v",
+    "pos": "adj",
     "freq_rank": 782
   },
   {
@@ -3103,15 +3013,14 @@
     "simplified": "毛",
     "pinyin": "máo",
     "english": [
+      "0.1 yuan (spoken)",
       "hair",
       "fur",
-      "feather",
-      "wool",
-      "0.1 yuan"
+      "feather"
     ],
     "hsk_level": 1,
     "section": "nature",
-    "pos": "n",
+    "pos": "m",
     "freq_rank": 1091
   },
   {
@@ -3119,9 +3028,9 @@
     "simplified": "没",
     "pinyin": "méi",
     "english": [
-      "not",
+      "did not, not have",
       "have not",
-      "there is not"
+      "there is no"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -3133,8 +3042,8 @@
     "simplified": "没关系",
     "pinyin": "méiguānxi",
     "english": [
-      "it doesn't matter",
-      "never mind"
+      "it doesn't matter, it's okay",
+      "no problem"
     ],
     "hsk_level": 1,
     "section": "greetings",
@@ -3146,10 +3055,9 @@
     "simplified": "没什么",
     "pinyin": "méi shén me",
     "english": [
+      "it's nothing, never mind",
       "nothing",
-      "it doesn't matter",
-      "it's nothing",
-      "never mind"
+      "not much"
     ],
     "hsk_level": 1,
     "section": "greetings",
@@ -3161,9 +3069,10 @@
     "simplified": "没事儿",
     "pinyin": "méishìr",
     "english": [
-      "it's nothing",
-      "never mind",
-      "to have free time"
+      "it's nothing, never mind",
+      "it's fine",
+      "to be free",
+      "to have nothing to do"
     ],
     "hsk_level": 1,
     "section": "greetings",
@@ -3175,9 +3084,10 @@
     "simplified": "没有",
     "pinyin": "méiyǒu",
     "english": [
-      "not have",
-      "there is not",
-      "be without"
+      "not have, did not",
+      "there is no",
+      "have not",
+      "not as (tall, good...) as"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -3201,9 +3111,8 @@
     "simplified": "门",
     "pinyin": "mén",
     "english": [
-      "door",
-      "gate",
-      "surname Men"
+      "door, gate",
+      "measure word for courses and languages"
     ],
     "hsk_level": 1,
     "section": "home",
@@ -3215,8 +3124,7 @@
     "simplified": "门口",
     "pinyin": "ménkǒu",
     "english": [
-      "doorway",
-      "gate"
+      "doorway, entrance"
     ],
     "hsk_level": 1,
     "section": "home",
@@ -3228,8 +3136,8 @@
     "simplified": "门票",
     "pinyin": "ménpiào",
     "english": [
-      "entrance ticket",
-      "admission ticket"
+      "admission ticket",
+      "entrance ticket"
     ],
     "hsk_level": 1,
     "section": "shopping",
@@ -3241,7 +3149,7 @@
     "simplified": "们",
     "pinyin": "men",
     "english": [
-      "pluralizer after pronouns and nouns of persons"
+      "plural ending for people"
     ],
     "hsk_level": 1,
     "section": "classifiers",
@@ -3301,13 +3209,11 @@
     "simplified": "明白",
     "pinyin": "míngbai",
     "english": [
-      "to understand",
-      "clear",
-      "obvious"
+      "to understand, clear"
     ],
     "hsk_level": 1,
     "section": "actions-mental",
-    "pos": "n",
+    "pos": "v",
     "freq_rank": 722
   },
   {
@@ -3339,10 +3245,8 @@
     "simplified": "拿",
     "pinyin": "ná",
     "english": [
-      "take",
-      "hold",
-      "seize",
-      "capture"
+      "to take, to hold",
+      "to get"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -3358,7 +3262,7 @@
     ],
     "hsk_level": 1,
     "section": "pronouns",
-    "pos": "det",
+    "pos": "pron",
     "freq_rank": 644
   },
   {
@@ -3390,14 +3294,13 @@
     "simplified": "哪些",
     "pinyin": "nǎxiē",
     "english": [
-      "which",
-      "which ones?",
-      "who?",
-      "what?"
+      "which (plural)",
+      "which ones",
+      "what"
     ],
     "hsk_level": 1,
     "section": "pronouns",
-    "pos": "det",
+    "pos": "pron",
     "freq_rank": 3015
   },
   {
@@ -3411,7 +3314,7 @@
     ],
     "hsk_level": 1,
     "section": "pronouns",
-    "pos": "det",
+    "pos": "pron",
     "freq_rank": 45
   },
   {
@@ -3420,7 +3323,7 @@
     "pinyin": "nàbian",
     "english": [
       "over there",
-      "yonder"
+      "that side"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -3445,7 +3348,8 @@
     "simplified": "那儿",
     "pinyin": "nàr",
     "english": [
-      "there"
+      "there",
+      "that place"
     ],
     "hsk_level": 1,
     "section": "pronouns",
@@ -3461,7 +3365,7 @@
     ],
     "hsk_level": 1,
     "section": "pronouns",
-    "pos": "det",
+    "pos": "pron",
     "freq_rank": 457
   },
   {
@@ -3473,7 +3377,7 @@
     ],
     "hsk_level": 1,
     "section": "food",
-    "pos": "adj",
+    "pos": "n",
     "freq_rank": 5987
   },
   {
@@ -3481,8 +3385,7 @@
     "simplified": "奶奶",
     "pinyin": "nǎinai",
     "english": [
-      "grandma (father's mother)",
-      "grandmother"
+      "grandma (father's mother)"
     ],
     "hsk_level": 1,
     "section": "family",
@@ -3494,12 +3397,11 @@
     "simplified": "男",
     "pinyin": "nán",
     "english": [
-      "male",
-      "man"
+      "male, man"
     ],
     "hsk_level": 1,
     "section": "people",
-    "pos": "n",
+    "pos": "adj",
     "freq_rank": 1151
   },
   {
@@ -3531,11 +3433,7 @@
     "simplified": "男人",
     "pinyin": "nánrén",
     "english": [
-      "male",
-      "man",
-      "chap",
-      "mankind",
-      "buck"
+      "man"
     ],
     "hsk_level": 1,
     "section": "people",
@@ -3547,8 +3445,8 @@
     "simplified": "男生",
     "pinyin": "nánshēng",
     "english": [
-      "boy",
-      "male student"
+      "boy, male student",
+      "guy"
     ],
     "hsk_level": 1,
     "section": "people",
@@ -3572,10 +3470,7 @@
     "simplified": "南边",
     "pinyin": "nán bian",
     "english": [
-      "south",
-      "south side",
-      "southern part",
-      "to the south of"
+      "south, south side"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -3587,8 +3482,9 @@
     "simplified": "难",
     "pinyin": "nán",
     "english": [
-      "difficult",
-      "hard"
+      "difficult, hard",
+      "unpleasant",
+      "bad (to eat, hear, look at)"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
@@ -3600,8 +3496,9 @@
     "simplified": "呢",
     "pinyin": "ne",
     "english": [
-      "particle: \"and what about…?\"",
-      "particle for an ongoing state"
+      "and what about…?",
+      "softens a question",
+      "still going on"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -3613,8 +3510,7 @@
     "simplified": "能",
     "pinyin": "néng",
     "english": [
-      "can",
-      "to be able to"
+      "can, to be able to"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -3654,7 +3550,7 @@
     ],
     "hsk_level": 1,
     "section": "time",
-    "pos": "num",
+    "pos": "m",
     "freq_rank": 16
   },
   {
@@ -3666,7 +3562,7 @@
     ],
     "hsk_level": 1,
     "section": "pronouns",
-    "pos": "adj",
+    "pos": "pron",
     "freq_rank": 533
   },
   {
@@ -3674,6 +3570,7 @@
     "simplified": "牛奶",
     "pinyin": "niúnǎi",
     "english": [
+      "milk",
       "cow's milk"
     ],
     "hsk_level": 1,
@@ -3686,8 +3583,7 @@
     "simplified": "女",
     "pinyin": "nǚ",
     "english": [
-      "female",
-      "woman"
+      "female, woman"
     ],
     "hsk_level": 1,
     "section": "people",
@@ -3699,8 +3595,7 @@
     "simplified": "女儿",
     "pinyin": "nǚ'ér",
     "english": [
-      "daughter",
-      "girl"
+      "daughter"
     ],
     "hsk_level": 1,
     "section": "family",
@@ -3748,11 +3643,7 @@
     "simplified": "女生",
     "pinyin": "nǚshēng",
     "english": [
-      "schoolgirl",
-      "girl student",
-      "female student",
-      "female",
-      "girl"
+      "girl, female student"
     ],
     "hsk_level": 1,
     "section": "people",
@@ -3764,9 +3655,8 @@
     "simplified": "旁边",
     "pinyin": "pángbiān",
     "english": [
-      "beside",
-      "side",
-      "next to"
+      "beside, next to",
+      "side"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -3778,7 +3668,8 @@
     "simplified": "跑",
     "pinyin": "pǎo",
     "english": [
-      "to run"
+      "to run",
+      "to run away"
     ],
     "hsk_level": 1,
     "section": "actions-motion",
@@ -3803,8 +3694,8 @@
     "pinyin": "piào",
     "english": [
       "ticket",
-      "ballot",
-      "note"
+      "vote",
+      "ballot"
     ],
     "hsk_level": 1,
     "section": "shopping",
@@ -3816,12 +3707,11 @@
     "simplified": "七",
     "pinyin": "qī",
     "english": [
-      "seven",
-      "7"
+      "seven"
     ],
     "hsk_level": 1,
     "section": "numbers",
-    "pos": "det",
+    "pos": "num",
     "freq_rank": 1107
   },
   {
@@ -3829,9 +3719,10 @@
     "simplified": "起",
     "pinyin": "qǐ",
     "english": [
-      "to rise",
-      "to get up",
-      "to start"
+      "to get up, to rise",
+      "up",
+      "to start",
+      "to arise"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -3843,7 +3734,7 @@
     "simplified": "起床",
     "pinyin": "qǐchuáng",
     "english": [
-      "to get out of bed; to get up"
+      "to get up, to get out of bed"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -3855,8 +3746,11 @@
     "simplified": "起来",
     "pinyin": "qǐlai",
     "english": [
-      "to stand up",
-      "to get up"
+      "to get up, to stand up",
+      "up",
+      "to start to (after a verb)",
+      "together",
+      "away (after a verb)"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -3869,8 +3763,7 @@
     "pinyin": "qìchē",
     "english": [
       "car",
-      "automobile",
-      "bus"
+      "automobile"
     ],
     "hsk_level": 1,
     "section": "transport",
@@ -3882,10 +3775,11 @@
     "simplified": "前",
     "pinyin": "qián",
     "english": [
-      "front",
-      "before",
+      "front, before",
+      "in front of",
       "ago",
-      "first"
+      "first",
+      "top (before a number)"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -3897,8 +3791,7 @@
     "simplified": "前边",
     "pinyin": "qián bian",
     "english": [
-      "in front",
-      "ahead"
+      "in front, ahead"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -3934,8 +3827,7 @@
     "simplified": "钱包",
     "pinyin": "qián bāo",
     "english": [
-      "purse",
-      "wallet"
+      "wallet, purse"
     ],
     "hsk_level": 1,
     "section": "shopping",
@@ -3947,9 +3839,8 @@
     "simplified": "请",
     "pinyin": "qǐng",
     "english": [
-      "please",
-      "to invite",
-      "to ask"
+      "please, to invite",
+      "to treat (to a meal)"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -3961,7 +3852,8 @@
     "simplified": "请假",
     "pinyin": "qǐngjià",
     "english": [
-      "to request leave of absence"
+      "to ask for leave",
+      "to take time off"
     ],
     "hsk_level": 1,
     "section": "work",
@@ -3985,8 +3877,7 @@
     "simplified": "请问",
     "pinyin": "qǐngwèn",
     "english": [
-      "excuse me",
-      "may I ask…?"
+      "excuse me, may I ask"
     ],
     "hsk_level": 1,
     "section": "greetings",
@@ -3998,7 +3889,8 @@
     "simplified": "请坐",
     "pinyin": "qǐng zuò",
     "english": [
-      "please, have a seat"
+      "please sit down",
+      "please have a seat"
     ],
     "hsk_level": 1,
     "section": "greetings",
@@ -4009,7 +3901,8 @@
     "simplified": "球",
     "pinyin": "qiú",
     "english": [
-      "ball"
+      "ball",
+      "ball game"
     ],
     "hsk_level": 1,
     "section": "sports",
@@ -4046,14 +3939,12 @@
     "pinyin": "rè",
     "english": [
       "hot",
-      "to warm up",
       "to heat up",
-      "hot (of weather)",
       "heat"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
-    "pos": "n",
+    "pos": "adj",
     "freq_rank": 662
   },
   {
@@ -4061,8 +3952,7 @@
     "simplified": "人",
     "pinyin": "rén",
     "english": [
-      "person",
-      "people"
+      "person, people"
     ],
     "hsk_level": 1,
     "section": "people",
@@ -4074,8 +3964,7 @@
     "simplified": "认识",
     "pinyin": "rènshi",
     "english": [
-      "know",
-      "recognize"
+      "to know, to recognize"
     ],
     "hsk_level": 1,
     "section": "actions-mental",
@@ -4087,9 +3976,8 @@
     "simplified": "认真",
     "pinyin": "rènzhēn",
     "english": [
-      "serious",
-      "earnest",
-      "take for real"
+      "serious, careful",
+      "conscientious"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
@@ -4101,12 +3989,12 @@
     "simplified": "日",
     "pinyin": "rì",
     "english": [
-      "day",
-      "sun"
+      "day, date",
+      "day of the month"
     ],
     "hsk_level": 1,
     "section": "time",
-    "pos": "m",
+    "pos": "n",
     "freq_rank": 69
   },
   {
@@ -4143,7 +4031,7 @@
     ],
     "hsk_level": 1,
     "section": "numbers",
-    "pos": "det",
+    "pos": "num",
     "freq_rank": 130
   },
   {
@@ -4151,8 +4039,7 @@
     "simplified": "山",
     "pinyin": "shān",
     "english": [
-      "mountain",
-      "hill"
+      "mountain, hill"
     ],
     "hsk_level": 1,
     "section": "nature",
@@ -4177,7 +4064,7 @@
     "simplified": "商店",
     "pinyin": "shāngdiàn",
     "english": [
-      "store; shop"
+      "store, shop"
     ],
     "hsk_level": 1,
     "section": "shopping",
@@ -4189,11 +4076,12 @@
     "simplified": "上",
     "pinyin": "shàng",
     "english": [
-      "up",
-      "on",
+      "on, up",
       "above",
       "to go up",
       "to get on",
+      "to go to (school, work)",
+      "last",
       "previous"
     ],
     "hsk_level": 1,
@@ -4206,9 +4094,7 @@
     "simplified": "上班",
     "pinyin": "shàngbān",
     "english": [
-      "start work",
-      "go to work",
-      "be on duty"
+      "to go to work, be at work"
     ],
     "hsk_level": 1,
     "section": "work",
@@ -4220,11 +4106,8 @@
     "simplified": "上边",
     "pinyin": "shàng bian",
     "english": [
-      "the top",
-      "above",
-      "overhead",
-      "upwards",
-      "the top margin"
+      "on top, above",
+      "the top"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -4236,9 +4119,8 @@
     "simplified": "上车",
     "pinyin": "shàng chē",
     "english": [
-      "to get on or into (a bus",
-      "train",
-      "car etc)"
+      "to get on (a bus, car)",
+      "to get in (a vehicle)"
     ],
     "hsk_level": 1,
     "section": "transport",
@@ -4262,8 +4144,8 @@
     "simplified": "上课",
     "pinyin": "shàngkè",
     "english": [
-      "to go to class",
-      "to have class"
+      "to have class, go to class",
+      "to teach a class"
     ],
     "hsk_level": 1,
     "section": "school",
@@ -4276,10 +4158,7 @@
     "pinyin": "shàng wǎng",
     "english": [
       "to go online",
-      "to connect to the Internet",
-      "(of a document etc) to be uploaded to the Internet",
-      "(tennis",
-      "volleyball etc) to move in close to the net"
+      "to use the internet"
     ],
     "hsk_level": 1,
     "section": "technology",
@@ -4307,8 +4186,8 @@
     "simplified": "上学",
     "pinyin": "shàngxué",
     "english": [
-      "attend school",
-      "be at school"
+      "to go to school",
+      "to attend school"
     ],
     "hsk_level": 1,
     "section": "school",
@@ -4320,9 +4199,10 @@
     "simplified": "少",
     "pinyin": "shǎo",
     "english": [
-      "few",
-      "little",
-      "less"
+      "few, little",
+      "less",
+      "to be missing",
+      "to lack"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
@@ -4335,8 +4215,9 @@
     "pinyin": "shéi",
     "english": [
       "who",
-      "someone",
-      "anyone"
+      "whom",
+      "anyone",
+      "someone"
     ],
     "hsk_level": 1,
     "section": "pronouns",
@@ -4348,9 +4229,7 @@
     "simplified": "身上",
     "pinyin": "shēn shang",
     "english": [
-      "on the body",
-      "at hand",
-      "among"
+      "on the body, on a person"
     ],
     "hsk_level": 1,
     "section": "body",
@@ -4362,8 +4241,7 @@
     "simplified": "身体",
     "pinyin": "shēntǐ",
     "english": [
-      "body",
-      "health"
+      "body, health"
     ],
     "hsk_level": 1,
     "section": "body",
@@ -4376,7 +4254,8 @@
     "pinyin": "shénme",
     "english": [
       "what",
-      "anything"
+      "anything",
+      "something"
     ],
     "hsk_level": 1,
     "section": "pronouns",
@@ -4388,7 +4267,7 @@
     "simplified": "生病",
     "pinyin": "shēngbìng",
     "english": [
-      "to fall ill"
+      "to get sick, to be ill"
     ],
     "hsk_level": 1,
     "section": "health",
@@ -4400,8 +4279,7 @@
     "simplified": "生气",
     "pinyin": "shēngqì",
     "english": [
-      "get angry",
-      "be angry"
+      "to get angry, to be angry"
     ],
     "hsk_level": 1,
     "section": "emotions",
@@ -4425,12 +4303,11 @@
     "simplified": "十",
     "pinyin": "shí",
     "english": [
-      "ten",
-      "10"
+      "ten"
     ],
     "hsk_level": 1,
     "section": "numbers",
-    "pos": "det",
+    "pos": "num",
     "freq_rank": 1066
   },
   {
@@ -4438,9 +4315,8 @@
     "simplified": "时候",
     "pinyin": "shíhou",
     "english": [
-      "time",
-      "moment",
-      "when"
+      "time, when",
+      "moment"
     ],
     "hsk_level": 1,
     "section": "time",
@@ -4464,10 +4340,8 @@
     "simplified": "事",
     "pinyin": "shì",
     "english": [
-      "matter",
-      "thing",
-      "affair",
-      "work"
+      "matter, thing",
+      "something to do"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -4479,11 +4353,7 @@
     "simplified": "试",
     "pinyin": "shì",
     "english": [
-      "to test",
-      "to try",
-      "experiment",
-      "examination",
-      "test"
+      "to try, to test"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -4495,10 +4365,11 @@
     "simplified": "是",
     "pinyin": "shì",
     "english": [
+      "to be (am, is, are)",
       "to be",
-      "am / is / are",
+      "am, is, are",
       "yes",
-      "correct"
+      "that's right"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -4510,7 +4381,7 @@
     "simplified": "是不是",
     "pinyin": "shì bù shì",
     "english": [
-      "is or is not (used to form yes-no questions)"
+      "is it or not?, whether"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -4522,11 +4393,7 @@
     "simplified": "手",
     "pinyin": "shǒu",
     "english": [
-      "hand",
-      "(formal) to hold",
-      "person engaged in certain types of work",
-      "person skilled in certain types of work",
-      "personal(ly)"
+      "hand"
     ],
     "hsk_level": 1,
     "section": "body",
@@ -4538,9 +4405,7 @@
     "simplified": "手机",
     "pinyin": "shǒujī",
     "english": [
-      "cell phone",
-      "mobile phone",
-      "支[zhi1]"
+      "cell phone, mobile phone"
     ],
     "hsk_level": 1,
     "section": "technology",
@@ -4569,8 +4434,7 @@
     "pinyin": "shūbāo",
     "english": [
       "schoolbag",
-      "satchel",
-      "bookbag"
+      "backpack"
     ],
     "hsk_level": 1,
     "section": "school",
@@ -4582,7 +4446,8 @@
     "simplified": "书店",
     "pinyin": "shūdiàn",
     "english": [
-      "bookstore"
+      "bookstore",
+      "bookshop"
     ],
     "hsk_level": 1,
     "section": "shopping",
@@ -4598,7 +4463,7 @@
     ],
     "hsk_level": 1,
     "section": "nature",
-    "pos": "v",
+    "pos": "n",
     "freq_rank": 1588
   },
   {
@@ -4630,9 +4495,7 @@
     "simplified": "睡",
     "pinyin": "shuì",
     "english": [
-      "sleep",
-      "to sleep",
-      "to lie down"
+      "to sleep"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -4644,8 +4507,7 @@
     "simplified": "睡觉",
     "pinyin": "shuìjiào",
     "english": [
-      "to sleep",
-      "to go to bed"
+      "to sleep, to go to bed"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -4657,8 +4519,8 @@
     "simplified": "说",
     "pinyin": "shuō",
     "english": [
-      "to say",
-      "to speak"
+      "to say, to speak",
+      "to talk"
     ],
     "hsk_level": 1,
     "section": "communication",
@@ -4670,11 +4532,7 @@
     "simplified": "说话",
     "pinyin": "shuōhuà",
     "english": [
-      "to speak",
-      "to say",
-      "to talk",
-      "to gossip",
-      "to tell stories"
+      "to speak, to talk"
     ],
     "hsk_level": 1,
     "section": "communication",
@@ -4686,12 +4544,11 @@
     "simplified": "四",
     "pinyin": "sì",
     "english": [
-      "four",
-      "4"
+      "four"
     ],
     "hsk_level": 1,
     "section": "numbers",
-    "pos": "det",
+    "pos": "num",
     "freq_rank": 381
   },
   {
@@ -4699,9 +4556,10 @@
     "simplified": "送",
     "pinyin": "sòng",
     "english": [
-      "to give (as a gift)",
-      "to deliver",
-      "to see sb off"
+      "to give, to deliver",
+      "to send",
+      "to see off",
+      "to take (someone somewhere)"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -4714,7 +4572,7 @@
     "pinyin": "suì",
     "english": [
       "years old",
-      "year (of age)"
+      "year of age"
     ],
     "hsk_level": 1,
     "section": "measurements",
@@ -4726,8 +4584,8 @@
     "simplified": "他",
     "pinyin": "tā",
     "english": [
-      "he",
-      "him"
+      "he, him",
+      "his"
     ],
     "hsk_level": 1,
     "section": "pronouns",
@@ -4739,8 +4597,8 @@
     "simplified": "他们",
     "pinyin": "tāmen",
     "english": [
-      "they",
-      "them"
+      "they, them",
+      "their"
     ],
     "hsk_level": 1,
     "section": "pronouns",
@@ -4752,10 +4610,7 @@
     "simplified": "她",
     "pinyin": "tā",
     "english": [
-      "she",
-      "her",
-      "she (neologism for {1ta1}[2])",
-      ")"
+      "she, her"
     ],
     "hsk_level": 1,
     "section": "pronouns",
@@ -4767,7 +4622,7 @@
     "simplified": "她们",
     "pinyin": "tāmen",
     "english": [
-      "they (female)"
+      "they, them (female)"
     ],
     "hsk_level": 1,
     "section": "pronouns",
@@ -4779,9 +4634,9 @@
     "simplified": "太",
     "pinyin": "tài",
     "english": [
-      "too",
-      "very",
-      "extremely"
+      "too, very",
+      "too much",
+      "so"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
@@ -4818,8 +4673,7 @@
     "simplified": "听",
     "pinyin": "tīng",
     "english": [
-      "to listen",
-      "to hear"
+      "to listen, to hear"
     ],
     "hsk_level": 1,
     "section": "communication",
@@ -4831,7 +4685,6 @@
     "simplified": "听到",
     "pinyin": "tīngdào",
     "english": [
-      "hear",
       "to hear"
     ],
     "hsk_level": 1,
@@ -4844,7 +4697,6 @@
     "simplified": "听见",
     "pinyin": "tīngjiàn",
     "english": [
-      "hear",
       "to hear"
     ],
     "hsk_level": 1,
@@ -4857,8 +4709,7 @@
     "simplified": "听写",
     "pinyin": "tīng xiě",
     "english": [
-      "dictation",
-      "to do a dictation"
+      "to take dictation, dictation"
     ],
     "hsk_level": 1,
     "section": "school",
@@ -4874,7 +4725,8 @@
     "simplified": "同学",
     "pinyin": "tóngxué",
     "english": [
-      "classmate"
+      "classmate",
+      "fellow student"
     ],
     "hsk_level": 1,
     "section": "school",
@@ -4899,9 +4751,8 @@
     "pinyin": "wài",
     "english": [
       "outside",
-      "in addition",
-      "foreign",
-      "external"
+      "out",
+      "foreign"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -4913,10 +4764,7 @@
     "simplified": "外边",
     "pinyin": "wài bian",
     "english": [
-      "outside",
-      "outer surface",
-      "abroad",
-      "place other than one's home"
+      "outside"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -4928,7 +4776,8 @@
     "simplified": "外国",
     "pinyin": "wàiguó",
     "english": [
-      "foreign country"
+      "foreign country",
+      "foreign"
     ],
     "hsk_level": 1,
     "section": "places",
@@ -4952,13 +4801,12 @@
     "simplified": "玩儿",
     "pinyin": "wánr",
     "english": [
-      "to play",
-      "to have fun",
+      "to play, to have fun",
       "to hang out"
     ],
     "hsk_level": 1,
     "section": "entertainment",
-    "pos": "n",
+    "pos": "v",
     "freq_rank": 22825
   },
   {
@@ -4972,7 +4820,7 @@
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
-    "pos": "n",
+    "pos": "adj",
     "freq_rank": 1496
   },
   {
@@ -4980,8 +4828,7 @@
     "simplified": "晚饭",
     "pinyin": "wǎn fàn",
     "english": [
-      "dinner",
-      "supper"
+      "dinner, supper"
     ],
     "hsk_level": 1,
     "section": "food",
@@ -4997,9 +4844,7 @@
     "simplified": "晚上",
     "pinyin": "wǎn shang",
     "english": [
-      "evening",
-      "night",
-      "in the evening"
+      "evening, night"
     ],
     "hsk_level": 1,
     "section": "time",
@@ -5015,7 +4860,8 @@
     "simplified": "网上",
     "pinyin": "wǎng shàng",
     "english": [
-      "online"
+      "online",
+      "on the internet"
     ],
     "hsk_level": 1,
     "section": "technology",
@@ -5027,8 +4873,7 @@
     "simplified": "网友",
     "pinyin": "wǎngyǒu",
     "english": [
-      "online friend",
-      "Internet user"
+      "online friend, internet user"
     ],
     "hsk_level": 1,
     "section": "people",
@@ -5040,9 +4885,7 @@
     "simplified": "忘",
     "pinyin": "wàng",
     "english": [
-      "forget",
-      "overlook",
-      "neglect"
+      "to forget"
     ],
     "hsk_level": 1,
     "section": "actions-mental",
@@ -5066,14 +4909,11 @@
     "simplified": "问",
     "pinyin": "wèn",
     "english": [
-      "ask",
-      "examine",
-      "question",
-      "interrogate"
+      "to ask"
     ],
     "hsk_level": 1,
     "section": "communication",
-    "pos": "n",
+    "pos": "v",
     "freq_rank": 165
   },
   {
@@ -5081,11 +4921,8 @@
     "simplified": "我",
     "pinyin": "wǒ",
     "english": [
-      "I",
-      "me",
-      "ego",
-      "self",
-      "I; me; my"
+      "I, me",
+      "my"
     ],
     "hsk_level": 1,
     "section": "pronouns",
@@ -5097,8 +4934,8 @@
     "simplified": "我们",
     "pinyin": "wǒmen",
     "english": [
-      "we",
-      "we; us; ourselves"
+      "we, us",
+      "our"
     ],
     "hsk_level": 1,
     "section": "pronouns",
@@ -5110,12 +4947,11 @@
     "simplified": "五",
     "pinyin": "wǔ",
     "english": [
-      "five",
-      "5"
+      "five"
     ],
     "hsk_level": 1,
     "section": "numbers",
-    "pos": "det",
+    "pos": "num",
     "freq_rank": 493
   },
   {
@@ -5151,10 +4987,7 @@
     "simplified": "西边",
     "pinyin": "xī biān",
     "english": [
-      "west",
-      "west side",
-      "western part",
-      "to the west of"
+      "west, west side"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -5166,11 +4999,7 @@
     "simplified": "洗",
     "pinyin": "xǐ",
     "english": [
-      "wash",
-      "bathe",
-      "sack",
-      "develop (film)",
-      "shuffle (cards/etc.)"
+      "to wash"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -5182,9 +5011,8 @@
     "simplified": "洗手间",
     "pinyin": "xǐshǒujiān",
     "english": [
-      "restroom",
-      "toilet",
-      "bathroom"
+      "restroom, bathroom",
+      "toilet"
     ],
     "hsk_level": 1,
     "section": "home",
@@ -5209,11 +5037,13 @@
     "simplified": "下",
     "pinyin": "xià",
     "english": [
-      "down",
+      "under, down",
       "below",
-      "next",
       "to get off",
-      "to go down"
+      "to go down",
+      "next",
+      "a bit",
+      "one quick time"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -5225,7 +5055,8 @@
     "simplified": "下班",
     "pinyin": "xiàbān",
     "english": [
-      "to get off work"
+      "to get off work",
+      "to finish work"
     ],
     "hsk_level": 1,
     "section": "work",
@@ -5237,9 +5068,8 @@
     "simplified": "下边",
     "pinyin": "xià bian",
     "english": [
-      "under",
-      "the underside",
-      "below"
+      "below, under",
+      "underneath"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -5251,7 +5081,8 @@
     "simplified": "下车",
     "pinyin": "xiàchē",
     "english": [
-      "get off/out of vehicle"
+      "to get off (a bus, train)",
+      "to get out of a car"
     ],
     "hsk_level": 1,
     "section": "transport",
@@ -5275,8 +5106,8 @@
     "simplified": "下课",
     "pinyin": "xiàkè",
     "english": [
-      "finish class",
-      "get out of class"
+      "to finish class",
+      "to get out of class"
     ],
     "hsk_level": 1,
     "section": "school",
@@ -5305,7 +5136,6 @@
     "simplified": "下雨",
     "pinyin": "xiàyǔ",
     "english": [
-      "rain",
       "to rain"
     ],
     "hsk_level": 1,
@@ -5319,8 +5149,7 @@
     "pinyin": "xiān",
     "english": [
       "first",
-      "before",
-      "in advance"
+      "before others"
     ],
     "hsk_level": 1,
     "section": "time",
@@ -5332,8 +5161,8 @@
     "simplified": "先生",
     "pinyin": "xiānsheng",
     "english": [
-      "Mr.",
-      "sir",
+      "Mr., sir",
+      "gentleman",
       "husband"
     ],
     "hsk_level": 1,
@@ -5348,9 +5177,7 @@
     "english": [
       "now",
       "at present",
-      "at the moment",
-      "modern",
-      "current"
+      "currently"
     ],
     "hsk_level": 1,
     "section": "time",
@@ -5362,9 +5189,9 @@
     "simplified": "想",
     "pinyin": "xiǎng",
     "english": [
-      "to want to",
-      "to think",
-      "to miss"
+      "to want to, to think",
+      "would like to",
+      "to miss (someone)"
     ],
     "hsk_level": 1,
     "section": "actions-mental",
@@ -5376,10 +5203,8 @@
     "simplified": "小",
     "pinyin": "xiǎo",
     "english": [
-      "small",
-      "little",
-      "petty",
-      "minor;young"
+      "small, little",
+      "young"
     ],
     "hsk_level": 1,
     "section": "adjectives-size",
@@ -5391,7 +5216,7 @@
     "simplified": "小孩儿",
     "pinyin": "xiǎoháir",
     "english": [
-      "child"
+      "child, kid"
     ],
     "hsk_level": 1,
     "section": "people",
@@ -5403,8 +5228,7 @@
     "simplified": "小姐",
     "pinyin": "xiǎojie",
     "english": [
-      "Miss",
-      "young lady"
+      "Miss, young lady"
     ],
     "hsk_level": 1,
     "section": "people",
@@ -5416,8 +5240,7 @@
     "simplified": "小朋友",
     "pinyin": "xiǎopéngyǒu",
     "english": [
-      "child",
-      "kid",
+      "child, kid",
       "little friend"
     ],
     "hsk_level": 1,
@@ -5455,7 +5278,8 @@
     "simplified": "小学生",
     "pinyin": "xiǎoxuéshēng",
     "english": [
-      "primary school student"
+      "primary school student",
+      "elementary school student"
     ],
     "hsk_level": 1,
     "section": "school",
@@ -5467,8 +5291,7 @@
     "simplified": "笑",
     "pinyin": "xiào",
     "english": [
-      "to laugh",
-      "to smile"
+      "to laugh, to smile"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -5492,14 +5315,12 @@
     "simplified": "谢谢",
     "pinyin": "xièxie",
     "english": [
-      "thank",
-      "to thank",
-      "thanks",
-      "thank you"
+      "thank you, thanks",
+      "to thank"
     ],
     "hsk_level": 1,
     "section": "greetings",
-    "pos": "n",
+    "pos": "v",
     "freq_rank": 6753
   },
   {
@@ -5507,9 +5328,7 @@
     "simplified": "新",
     "pinyin": "xīn",
     "english": [
-      "new",
-      "fresh",
-      "up-to-date"
+      "new"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
@@ -5581,10 +5400,10 @@
     "simplified": "行",
     "pinyin": "xíng",
     "english": [
-      "OK",
-      "to be all right",
-      "to go",
-      "to travel"
+      "OK, all right",
+      "will do",
+      "capable",
+      "good at something"
     ],
     "hsk_level": 1,
     "section": "actions-motion",
@@ -5596,8 +5415,8 @@
     "simplified": "休息",
     "pinyin": "xiūxi",
     "english": [
-      "rest",
-      "to rest"
+      "to rest",
+      "to take a break"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -5609,14 +5428,13 @@
     "simplified": "学",
     "pinyin": "xué",
     "english": [
-      "study",
-      "learn",
-      "imitate",
-      "mimic"
+      "to learn, to study",
+      "to imitate",
+      "to copy"
     ],
     "hsk_level": 1,
     "section": "actions-mental",
-    "pos": "n",
+    "pos": "v",
     "freq_rank": 420
   },
   {
@@ -5625,7 +5443,7 @@
     "pinyin": "xuésheng",
     "english": [
       "student",
-      "schoolchild"
+      "pupil"
     ],
     "hsk_level": 1,
     "section": "school",
@@ -5637,9 +5455,7 @@
     "simplified": "学习",
     "pinyin": "xuéxí",
     "english": [
-      "study",
-      "learn",
-      "emulate"
+      "to study, to learn"
     ],
     "hsk_level": 1,
     "section": "actions-mental",
@@ -5663,8 +5479,7 @@
     "simplified": "学院",
     "pinyin": "xuéyuàn",
     "english": [
-      "college",
-      "institute",
+      "college, institute",
       "academy"
     ],
     "hsk_level": 1,
@@ -5677,10 +5492,12 @@
     "simplified": "要",
     "pinyin": "yào",
     "english": [
-      "want",
-      "need",
+      "to want, to need to",
       "must",
-      "should"
+      "should",
+      "will",
+      "to be going to",
+      "if"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -5693,7 +5510,7 @@
     "pinyin": "yéye",
     "english": [
       "grandpa (father's father)",
-      "grandfather"
+      "grandfather (father's father)"
     ],
     "hsk_level": 1,
     "section": "family",
@@ -5705,11 +5522,10 @@
     "simplified": "也",
     "pinyin": "yě",
     "english": [
-      "also",
-      "too",
-      "as well",
+      "also, too",
       "either",
-      "even"
+      "even",
+      "(not) at all"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -5733,15 +5549,12 @@
     "simplified": "一",
     "pinyin": "yī",
     "english": [
-      "one",
-      "single",
-      "a (article)",
-      "as soon as",
-      "entire; whole; all; throughout"
+      "one, a",
+      "as soon as"
     ],
     "hsk_level": 1,
     "section": "numbers",
-    "pos": "det",
+    "pos": "num",
     "freq_rank": 20
   },
   {
@@ -5749,7 +5562,8 @@
     "simplified": "衣服",
     "pinyin": "yīfu",
     "english": [
-      "clothes"
+      "clothes",
+      "clothing"
     ],
     "hsk_level": 1,
     "section": "clothing",
@@ -5761,7 +5575,7 @@
     "simplified": "医生",
     "pinyin": "yīshēng",
     "english": [
-      "doctor; medical practitioner"
+      "doctor"
     ],
     "hsk_level": 1,
     "section": "work",
@@ -5797,11 +5611,9 @@
     "simplified": "一会儿",
     "pinyin": "yīhuìr",
     "english": [
-      "a moment",
-      "a while",
+      "a while, a moment",
       "in a moment",
-      "now...now...",
-      "also pr. [yi1 hui3 r5]"
+      "shortly"
     ],
     "hsk_level": 1,
     "section": "time",
@@ -5813,8 +5625,7 @@
     "simplified": "一块儿",
     "pinyin": "yīkuàir",
     "english": [
-      "together",
-      "same place"
+      "together"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -5826,9 +5637,10 @@
     "simplified": "一下儿",
     "pinyin": "yīxià r",
     "english": [
-      "a bit",
+      "a bit, for a moment",
       "briefly",
-      "(after a verb) give it a go"
+      "all at once",
+      "suddenly"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -5839,12 +5651,12 @@
     "simplified": "一样",
     "pinyin": "yīyàng",
     "english": [
-      "same",
-      "alike"
+      "the same, alike",
+      "just like"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
-    "pos": "pron",
+    "pos": "adj",
     "freq_rank": 314
   },
   {
@@ -5852,9 +5664,9 @@
     "simplified": "一边",
     "pinyin": "yībiān",
     "english": [
-      "one side",
+      "while (doing), one side",
       "at the same time",
-      "while (doing)"
+      "side"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -5866,7 +5678,7 @@
     "simplified": "一点儿",
     "pinyin": "yīdiǎnr",
     "english": [
-      "a little bit"
+      "a little, a bit"
     ],
     "hsk_level": 1,
     "section": "numbers",
@@ -5882,7 +5694,7 @@
     ],
     "hsk_level": 1,
     "section": "function-words",
-    "pos": "num",
+    "pos": "adv",
     "freq_rank": 476
   },
   {
@@ -5890,8 +5702,7 @@
     "simplified": "一些",
     "pinyin": "yīxiē",
     "english": [
-      "some",
-      "a few",
+      "some, a few",
       "a little"
     ],
     "hsk_level": 1,
@@ -5906,11 +5717,11 @@
     "english": [
       "to use",
       "with",
-      "need"
+      "by means of"
     ],
     "hsk_level": 1,
     "section": "actions-common",
-    "pos": "prep",
+    "pos": "v",
     "freq_rank": 72
   },
   {
@@ -5918,8 +5729,8 @@
     "simplified": "有",
     "pinyin": "yǒu",
     "english": [
-      "to have",
-      "there is"
+      "to have, there is",
+      "there are"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -5931,19 +5742,19 @@
     "simplified": "有的",
     "pinyin": "yǒude",
     "english": [
-      "some"
+      "some (of them)",
+      "some of them"
     ],
     "hsk_level": 1,
     "section": "function-words",
-    "pos": "v"
+    "pos": "pron"
   },
   {
     "id": "hsk3-1-440",
     "simplified": "有名",
     "pinyin": "yǒumíng",
     "english": [
-      "well-known",
-      "famous"
+      "famous, well-known"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
@@ -5967,8 +5778,10 @@
     "simplified": "有些",
     "pinyin": "yǒuxiē",
     "english": [
-      "some",
-      "somewhat"
+      "some, somewhat",
+      "a few",
+      "a little",
+      "rather"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
@@ -5992,7 +5805,8 @@
     "simplified": "右",
     "pinyin": "yòu",
     "english": [
-      "right (side)"
+      "right (side)",
+      "right side"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -6005,8 +5819,7 @@
     "pinyin": "yòubian",
     "english": [
       "right side",
-      "right",
-      "to the right"
+      "on the right"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -6042,8 +5855,7 @@
     "simplified": "远",
     "pinyin": "yuǎn",
     "english": [
-      "far",
-      "distant (lit./fig.)"
+      "far, distant"
     ],
     "hsk_level": 1,
     "section": "adjectives-size",
@@ -6060,7 +5872,7 @@
     ],
     "hsk_level": 1,
     "section": "time",
-    "pos": "num",
+    "pos": "n",
     "freq_rank": 48
   },
   {
@@ -6068,11 +5880,10 @@
     "simplified": "再",
     "pinyin": "zài",
     "english": [
-      "again",
-      "once more",
-      "further(more)",
-      "in a higher degree",
-      "and then"
+      "again, once more",
+      "any more",
+      "then",
+      "only then"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -6097,11 +5908,8 @@
     "simplified": "在",
     "pinyin": "zài",
     "english": [
-      "at",
-      "in",
-      "on",
-      "to be at",
-      "to be (doing)"
+      "to be at, in, on",
+      "to be doing (right now)"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -6113,14 +5921,11 @@
     "simplified": "在家",
     "pinyin": "zàijiā",
     "english": [
-      "At home",
-      "to be at home",
-      "(at a workplace) to be in (as opposed to being away on official business 出差[chu1 chai1])",
-      "(Buddhism etc) to remain a layman (as opposed to becoming a monk or a nun 出家[chu1 jia1])"
+      "to be at home"
     ],
     "hsk_level": 1,
     "section": "home",
-    "pos": "pron",
+    "pos": "v",
     "freq_rank": 7141
   },
   {
@@ -6129,10 +5934,9 @@
     "pinyin": "zǎo",
     "english": [
       "early",
-      "long ago",
-      "in advance",
-      "beforehand",
-      "prematurely"
+      "earlier",
+      "good morning",
+      "long ago"
     ],
     "hsk_level": 1,
     "section": "time",
@@ -6160,6 +5964,7 @@
     "simplified": "早上",
     "pinyin": "zǎo shang",
     "english": [
+      "morning",
       "early morning"
     ],
     "hsk_level": 1,
@@ -6176,8 +5981,10 @@
     "simplified": "怎么",
     "pinyin": "zěnme",
     "english": [
-      "how",
-      "why"
+      "how, why",
+      "how come",
+      "what's wrong",
+      "what's the matter"
     ],
     "hsk_level": 1,
     "section": "pronouns",
@@ -6189,15 +5996,12 @@
     "simplified": "站",
     "pinyin": "zhàn",
     "english": [
-      "to stand",
-      "to stop; to halt",
-      "to support; to side with (sb or sth)",
-      "station; stop (for transportation)",
-      "station; center (for a particular function)"
+      "station, bus stop",
+      "to stand"
     ],
     "hsk_level": 1,
     "section": "actions-motion",
-    "pos": "v",
+    "pos": "n",
     "freq_rank": 304
   },
   {
@@ -6205,10 +6009,9 @@
     "simplified": "找",
     "pinyin": "zhǎo",
     "english": [
-      "look for",
-      "seek",
-      "call on",
-      "approach"
+      "to look for",
+      "to try to find",
+      "to give change"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -6237,7 +6040,7 @@
     ],
     "hsk_level": 1,
     "section": "pronouns",
-    "pos": "det",
+    "pos": "pron",
     "freq_rank": 14
   },
   {
@@ -6245,8 +6048,7 @@
     "simplified": "这边",
     "pinyin": "zhèbiān",
     "english": [
-      "this side",
-      "here"
+      "this side, over here"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -6258,7 +6060,8 @@
     "simplified": "这里",
     "pinyin": "zhèlǐ",
     "english": [
-      "here"
+      "here",
+      "this place"
     ],
     "hsk_level": 1,
     "section": "places",
@@ -6270,7 +6073,8 @@
     "simplified": "这儿",
     "pinyin": "zhèr",
     "english": [
-      "here"
+      "here",
+      "this place"
     ],
     "hsk_level": 1,
     "section": "places",
@@ -6286,7 +6090,7 @@
     ],
     "hsk_level": 1,
     "section": "pronouns",
-    "pos": "det",
+    "pos": "pron",
     "freq_rank": 115
   },
   {
@@ -6294,7 +6098,8 @@
     "simplified": "着",
     "pinyin": "zhe",
     "english": [
-      "particle for a continuing state or action"
+      "shows a continuing state",
+      "shows a continuing state or action"
     ],
     "hsk_level": 1,
     "section": "function-words",
@@ -6306,9 +6111,8 @@
     "simplified": "真",
     "pinyin": "zhēn",
     "english": [
-      "really",
-      "truly",
-      "real"
+      "really, real",
+      "truly"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
@@ -6320,9 +6124,8 @@
     "simplified": "真的",
     "pinyin": "zhēnde",
     "english": [
-      "really",
-      "truly",
-      "indeed"
+      "really, truly",
+      "for real"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
@@ -6334,10 +6137,12 @@
     "simplified": "正",
     "pinyin": "zhèng",
     "english": [
-      "just (doing)",
-      "precisely",
+      "in the middle of (doing)",
+      "just now",
+      "exactly",
+      "just",
       "straight",
-      "main"
+      "upright"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
@@ -6349,11 +6154,12 @@
     "simplified": "正在",
     "pinyin": "zhèngzài",
     "english": [
-      "to be in the process of (doing sth); to be currently ...-ing"
+      "to be doing right now",
+      "in the process of"
     ],
     "hsk_level": 1,
     "section": "function-words",
-    "pos": "n",
+    "pos": "adv",
     "freq_rank": 1741
   },
   {
@@ -6361,7 +6167,7 @@
     "simplified": "知道",
     "pinyin": "zhīdào",
     "english": [
-      "to know; to become aware of"
+      "to know"
     ],
     "hsk_level": 1,
     "section": "actions-mental",
@@ -6373,12 +6179,11 @@
     "simplified": "知识",
     "pinyin": "zhīshi",
     "english": [
-      "knowledge",
-      "intellectual"
+      "knowledge"
     ],
     "hsk_level": 1,
     "section": "school",
-    "pos": "v",
+    "pos": "n",
     "freq_rank": 1019
   },
   {
@@ -6386,10 +6191,10 @@
     "simplified": "中",
     "pinyin": "zhōng",
     "english": [
-      "middle",
-      "center",
-      "in",
-      "China"
+      "in, middle",
+      "among",
+      "during",
+      "center"
     ],
     "hsk_level": 1,
     "section": "directions",
@@ -6413,8 +6218,7 @@
     "simplified": "中间",
     "pinyin": "zhōngjiān",
     "english": [
-      "middle",
-      "between",
+      "middle, between",
       "among"
     ],
     "hsk_level": 1,
@@ -6427,7 +6231,8 @@
     "simplified": "中文",
     "pinyin": "zhōngwén",
     "english": [
-      "Chinese language"
+      "Chinese language",
+      "Chinese"
     ],
     "hsk_level": 1,
     "section": "communication",
@@ -6439,8 +6244,7 @@
     "simplified": "中午",
     "pinyin": "zhōng wǔ",
     "english": [
-      "noon",
-      "midday"
+      "noon, midday"
     ],
     "hsk_level": 1,
     "section": "time",
@@ -6456,7 +6260,7 @@
     "simplified": "中学",
     "pinyin": "zhōngxué",
     "english": [
-      "middle school",
+      "middle school, high school",
       "secondary school"
     ],
     "hsk_level": 1,
@@ -6469,7 +6273,8 @@
     "simplified": "中学生",
     "pinyin": "zhōng xué shēng",
     "english": [
-      "middle-school student",
+      "middle or high schooler",
+      "middle school student",
       "high school student"
     ],
     "hsk_level": 1,
@@ -6482,10 +6287,8 @@
     "simplified": "重",
     "pinyin": "zhòng",
     "english": [
-      "heavy",
-      "weighty",
-      "important",
-      "considerable in amount/value"
+      "heavy, serious",
+      "to weigh"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
@@ -6498,8 +6301,7 @@
     "pinyin": "zhòngyào",
     "english": [
       "important",
-      "significant",
-      "major"
+      "significant"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
@@ -6511,8 +6313,9 @@
     "simplified": "住",
     "pinyin": "zhù",
     "english": [
-      "to live",
-      "to stay"
+      "to live, to stay",
+      "firmly",
+      "to a stop (after a verb)"
     ],
     "hsk_level": 1,
     "section": "actions-motion",
@@ -6524,8 +6327,9 @@
     "simplified": "准备",
     "pinyin": "zhǔnbèi",
     "english": [
-      "prepare",
-      "get ready"
+      "to prepare, to get ready",
+      "to plan to",
+      "to intend to"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -6537,8 +6341,7 @@
     "simplified": "桌子",
     "pinyin": "zhuōzi",
     "english": [
-      "table",
-      "desk"
+      "table, desk"
     ],
     "hsk_level": 1,
     "section": "home",
@@ -6550,8 +6353,8 @@
     "simplified": "字",
     "pinyin": "zì",
     "english": [
-      "character",
-      "word"
+      "character, written word",
+      "handwriting"
     ],
     "hsk_level": 1,
     "section": "communication",
@@ -6563,8 +6366,9 @@
     "simplified": "子",
     "pinyin": "zǐ",
     "english": [
-      "son",
-      "child"
+      "noun ending, child",
+      "noun ending with no meaning of its own",
+      "son"
     ],
     "hsk_level": 1,
     "section": "people",
@@ -6576,11 +6380,8 @@
     "simplified": "走",
     "pinyin": "zǒu",
     "english": [
-      "to walk",
-      "to go",
-      "to run",
-      "to move (of vehicle)",
-      "to visit"
+      "to walk, to leave",
+      "to go"
     ],
     "hsk_level": 1,
     "section": "actions-motion",
@@ -6592,7 +6393,8 @@
     "simplified": "走路",
     "pinyin": "zǒulù",
     "english": [
-      "to walk"
+      "to walk",
+      "to go on foot"
     ],
     "hsk_level": 1,
     "section": "actions-motion",
@@ -6604,8 +6406,7 @@
     "simplified": "最",
     "pinyin": "zuì",
     "english": [
-      "most",
-      "-est"
+      "most, -est"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
@@ -6617,12 +6418,12 @@
     "simplified": "最好",
     "pinyin": "zuìhǎo",
     "english": [
-      "best",
-      "had better"
+      "had better, best",
+      "it would be best to"
     ],
     "hsk_level": 1,
     "section": "adjectives-quality",
-    "pos": "adj",
+    "pos": "adv",
     "freq_rank": 9359
   },
   {
@@ -6630,10 +6431,9 @@
     "simplified": "最后",
     "pinyin": "zuìhòu",
     "english": [
+      "last, in the end",
       "final",
-      "last",
-      "finally",
-      "ultimate"
+      "finally"
     ],
     "hsk_level": 1,
     "section": "time",
@@ -6657,11 +6457,12 @@
     "simplified": "左",
     "pinyin": "zuǒ",
     "english": [
-      "left (side)"
+      "left",
+      "left side"
     ],
     "hsk_level": 1,
     "section": "directions",
-    "pos": "num",
+    "pos": "n",
     "freq_rank": 608
   },
   {
@@ -6669,8 +6470,8 @@
     "simplified": "左边",
     "pinyin": "zuǒ bian",
     "english": [
-      "left",
-      "the left side",
+      "left side",
+      "on the left",
       "to the left of"
     ],
     "hsk_level": 1,
@@ -6684,7 +6485,8 @@
     "pinyin": "zuò",
     "english": [
       "to sit",
-      "to take (a bus, train, plane)"
+      "to take (a bus, train, plane)",
+      "to go by"
     ],
     "hsk_level": 1,
     "section": "actions-motion",
@@ -6708,11 +6510,7 @@
     "simplified": "做",
     "pinyin": "zuò",
     "english": [
-      "make",
-      "do",
-      "to make; to produce",
-      "to write; to compose",
-      "to do; to engage in; to hold (a party etc)"
+      "to do, to make"
     ],
     "hsk_level": 1,
     "section": "actions-common",
@@ -8313,13 +8111,16 @@
     "pinyin": "děng",
     "english": [
       "to wait",
+      "to wait for",
       "and so on",
+      "etc.",
       "class",
+      "grade",
       "rank"
     ],
     "hsk_level": 2,
     "section": "function-words",
-    "pos": "conj",
+    "pos": "v",
     "freq_rank": 23
   },
   {
@@ -8656,13 +8457,14 @@
     "simplified": "对",
     "pinyin": "duì",
     "english": [
-      "correct",
-      "true",
-      "toward"
+      "correct, right",
+      "to",
+      "toward",
+      "for"
     ],
     "hsk_level": 2,
     "section": "adjectives-quality",
-    "pos": "prep",
+    "pos": "adj",
     "freq_rank": 25
   },
   {
@@ -8699,13 +8501,15 @@
     "simplified": "多",
     "pinyin": "duō",
     "english": [
-      "many",
-      "much",
-      "more"
+      "many, much",
+      "more",
+      "how (old, tall, far...)",
+      "over",
+      "more than (after a number)"
     ],
     "hsk_level": 2,
     "section": "adjectives-quality",
-    "pos": "num",
+    "pos": "adj",
     "freq_rank": 55
   },
   {
@@ -8910,10 +8714,11 @@
     "pinyin": "fēn",
     "english": [
       "minute",
+      "point (in a score)",
       "to divide",
-      "point (score)",
-      "cent",
-      "part"
+      "to separate",
+      "to tell apart",
+      "cent"
     ],
     "hsk_level": 2,
     "section": "classifiers",
@@ -9522,13 +9327,15 @@
     "simplified": "过",
     "pinyin": "guò",
     "english": [
-      "to pass",
-      "to cross",
-      "to spend (time)"
+      "to pass, to cross",
+      "to spend (time)",
+      "to live",
+      "to celebrate",
+      "have done before"
     ],
     "hsk_level": 2,
     "section": "function-words",
-    "pos": "part",
+    "pos": "v",
     "freq_rank": 57
   },
   {
@@ -9582,9 +9389,12 @@
     "simplified": "好",
     "pinyin": "hǎo",
     "english": [
-      "good",
-      "well",
-      "very"
+      "good, well",
+      "fine",
+      "very",
+      "so",
+      "done",
+      "finished (after a verb)"
     ],
     "hsk_level": 2,
     "section": "adjectives-quality",
@@ -9824,11 +9634,13 @@
     "pinyin": "huā",
     "english": [
       "flower",
-      "to spend (money or time)"
+      "to spend (money or time)",
+      "patterned",
+      "multicolored"
     ],
     "hsk_level": 2,
     "section": "actions-common",
-    "pos": "v",
+    "pos": "n",
     "freq_rank": 612
   },
   {
@@ -9972,8 +9784,7 @@
     "simplified": "回",
     "pinyin": "huí",
     "english": [
-      "to return",
-      "to go back",
+      "to return, to go back",
       "time (occurrence)"
     ],
     "hsk_level": 2,
@@ -9998,9 +9809,8 @@
     "simplified": "会",
     "pinyin": "huì",
     "english": [
-      "can",
+      "can, will",
       "to know how to",
-      "will",
       "to be likely to",
       "meeting"
     ],
@@ -10167,10 +9977,8 @@
     "simplified": "家",
     "pinyin": "jiā",
     "english": [
-      "family",
-      "household",
-      "home",
-      "house"
+      "home, family",
+      "measure word for businesses"
     ],
     "hsk_level": 2,
     "section": "family",
@@ -11281,7 +11089,8 @@
     "pinyin": "lǎo",
     "english": [
       "old",
-      "always"
+      "always",
+      "all the time"
     ],
     "hsk_level": 2,
     "section": "adjectives-quality",
@@ -11493,14 +11302,12 @@
     "pinyin": "liǎng",
     "english": [
       "two",
-      "both (sides)",
-      "either (side)",
-      "a few",
-      "some"
+      "a couple of",
+      "50 grams (unit of weight)"
     ],
     "hsk_level": 2,
     "section": "numbers",
-    "pos": "det",
+    "pos": "num",
     "freq_rank": 127
   },
   {
@@ -11893,7 +11700,7 @@
     ],
     "hsk_level": 2,
     "section": "pronouns",
-    "pos": "det",
+    "pos": "pron",
     "freq_rank": 45
   },
   {
@@ -14590,11 +14397,13 @@
     "simplified": "下",
     "pinyin": "xià",
     "english": [
-      "down",
+      "under, down",
       "below",
-      "next",
       "to get off",
-      "to go down"
+      "to go down",
+      "next",
+      "a bit",
+      "one quick time"
     ],
     "hsk_level": 2,
     "section": "directions",
@@ -14770,10 +14579,8 @@
     "simplified": "小",
     "pinyin": "xiǎo",
     "english": [
-      "small",
-      "little",
-      "petty",
-      "minor;young"
+      "small, little",
+      "young"
     ],
     "hsk_level": 2,
     "section": "adjectives-size",
@@ -15391,11 +15198,9 @@
     "simplified": "一会儿",
     "pinyin": "yīhuìr",
     "english": [
-      "a moment",
-      "a while",
+      "a while, a moment",
       "in a moment",
-      "now...now...",
-      "also pr. [yi1 hui3 r5]"
+      "shortly"
     ],
     "hsk_level": 2,
     "section": "time",
@@ -16244,15 +16049,12 @@
     "simplified": "站",
     "pinyin": "zhàn",
     "english": [
-      "to stand",
-      "to stop; to halt",
-      "to support; to side with (sb or sth)",
-      "station; stop (for transportation)",
-      "station; center (for a particular function)"
+      "station, bus stop",
+      "to stand"
     ],
     "hsk_level": 2,
     "section": "actions-motion",
-    "pos": "v",
+    "pos": "n",
     "freq_rank": 304
   },
   {
@@ -17143,8 +16945,8 @@
     "pinyin": "bái",
     "english": [
       "white",
-      "clear",
-      "in vain"
+      "in vain",
+      "for nothing"
     ],
     "hsk_level": 3,
     "section": "colors",
@@ -18430,10 +18232,8 @@
     "simplified": "重",
     "pinyin": "zhòng",
     "english": [
-      "heavy",
-      "weighty",
-      "important",
-      "considerable in amount/value"
+      "heavy, serious",
+      "to weigh"
     ],
     "hsk_level": 3,
     "section": "adjectives-quality",
@@ -20914,10 +20714,10 @@
     "simplified": "行",
     "pinyin": "xíng",
     "english": [
-      "OK",
-      "to be all right",
-      "to go",
-      "to travel"
+      "OK, all right",
+      "will do",
+      "capable",
+      "good at something"
     ],
     "hsk_level": 3,
     "section": "actions-motion",
@@ -21894,8 +21694,11 @@
     "pinyin": "jiào",
     "english": [
       "to be called",
+      "to be named",
       "to call",
-      "to shout"
+      "to shout",
+      "to tell (someone to do something)",
+      "by (passive)"
     ],
     "hsk_level": 3,
     "section": "communication",
@@ -23255,7 +23058,9 @@
     "simplified": "了",
     "pinyin": "le",
     "english": [
-      "particle for a completed action or a change"
+      "completed action or change",
+      "completed action",
+      "change or new situation"
     ],
     "hsk_level": 3,
     "section": "function-words",
@@ -23523,15 +23328,14 @@
     "simplified": "毛",
     "pinyin": "máo",
     "english": [
+      "0.1 yuan (spoken)",
       "hair",
       "fur",
-      "feather",
-      "wool",
-      "0.1 yuan"
+      "feather"
     ],
     "hsk_level": 3,
     "section": "adjectives-quality",
-    "pos": "n",
+    "pos": "m",
     "freq_rank": 1091
   },
   {
@@ -29303,10 +29107,12 @@
     "simplified": "正",
     "pinyin": "zhèng",
     "english": [
-      "just (doing)",
-      "precisely",
+      "in the middle of (doing)",
+      "just now",
+      "exactly",
+      "just",
       "straight",
-      "main"
+      "upright"
     ],
     "hsk_level": 3,
     "section": "adjectives-quality",
@@ -30956,11 +30762,11 @@
     "pinyin": "bié",
     "english": [
       "don't",
-      "other",
-      "to leave"
+      "to pin on",
+      "to clip on"
     ],
     "hsk_level": 4,
-    "pos": "pron",
+    "pos": "adv",
     "freq_rank": 556
   },
   {
@@ -31951,9 +31757,9 @@
     "simplified": "次",
     "pinyin": "cì",
     "english": [
-      "time (how many times)",
-      "next",
-      "second",
+      "time (once, twice)",
+      "occasion",
+      "poor in quality",
       "inferior"
     ],
     "hsk_level": 4,
@@ -32077,9 +31883,12 @@
     "simplified": "打",
     "pinyin": "dǎ",
     "english": [
-      "to hit",
-      "to play (a sport)",
-      "to make (a call)"
+      "to play (sports), to hit",
+      "to fight",
+      "to make (a call)",
+      "to type",
+      "from",
+      "since"
     ],
     "hsk_level": 4,
     "pos": "v",
@@ -32654,7 +32463,8 @@
     "english": [
       "place",
       "area",
-      "part"
+      "part",
+      "local (not central)"
     ],
     "hsk_level": 4,
     "pos": "n",
@@ -34040,11 +33850,13 @@
     "simplified": "关",
     "pinyin": "guān",
     "english": [
-      "shut",
-      "close",
-      "turn off",
-      "lock up",
-      "close down"
+      "to close, to turn off",
+      "to shut",
+      "to lock up",
+      "to concern",
+      "to involve",
+      "barrier",
+      "critical point"
     ],
     "hsk_level": 4,
     "pos": "v",
@@ -34407,9 +34219,12 @@
     "simplified": "好",
     "pinyin": "hǎo",
     "english": [
-      "good",
-      "well",
-      "very"
+      "good, well",
+      "fine",
+      "very",
+      "so",
+      "done",
+      "finished (after a verb)"
     ],
     "hsk_level": 4,
     "pos": "adj",
@@ -34544,10 +34359,12 @@
     "pinyin": "huā",
     "english": [
       "flower",
-      "to spend (money or time)"
+      "to spend (money or time)",
+      "patterned",
+      "multicolored"
     ],
     "hsk_level": 4,
-    "pos": "v",
+    "pos": "n",
     "freq_rank": 612
   },
   {
@@ -37150,7 +36967,7 @@
       "which"
     ],
     "hsk_level": 4,
-    "pos": "det",
+    "pos": "pron",
     "freq_rank": 644
   },
   {
@@ -41376,10 +41193,12 @@
     "simplified": "要",
     "pinyin": "yào",
     "english": [
-      "want",
-      "need",
+      "to want, to need to",
       "must",
-      "should"
+      "should",
+      "will",
+      "to be going to",
+      "if"
     ],
     "hsk_level": 4,
     "pos": "v",
@@ -42335,7 +42154,8 @@
     "simplified": "着",
     "pinyin": "zhe",
     "english": [
-      "particle for a continuing state or action"
+      "shows a continuing state",
+      "shows a continuing state or action"
     ],
     "hsk_level": 4,
     "pos": "part",
@@ -45132,9 +44952,12 @@
     "simplified": "打",
     "pinyin": "dǎ",
     "english": [
-      "to hit",
-      "to play (a sport)",
-      "to make (a call)"
+      "to play (sports), to hit",
+      "to fight",
+      "to make (a call)",
+      "to type",
+      "from",
+      "since"
     ],
     "hsk_level": 5,
     "pos": "v",
@@ -54607,9 +54430,10 @@
     "simplified": "一下儿",
     "pinyin": "yīxià r",
     "english": [
-      "a bit",
+      "a bit, for a moment",
       "briefly",
-      "(after a verb) give it a go"
+      "all at once",
+      "suddenly"
     ],
     "hsk_level": 5,
     "pos": "num"
@@ -57230,11 +57054,10 @@
     "english": [
       "measure word for books",
       "this",
-      "root",
-      "origin"
+      "one's own"
     ],
     "hsk_level": 6,
-    "pos": "det",
+    "pos": "m",
     "freq_rank": 131
   },
   {
@@ -63178,10 +63001,11 @@
     "simplified": "看",
     "pinyin": "kàn",
     "english": [
-      "to look",
-      "to watch",
-      "to read",
-      "to visit"
+      "to look, to watch, to read",
+      "to look at",
+      "to visit",
+      "to think",
+      "to be of the opinion"
     ],
     "hsk_level": 6,
     "pos": "v",

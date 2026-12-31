@@ -1077,7 +1077,7 @@
 {"for":"tat-1423381","q":{"id":"rep-tat-1423381","zh":"你昨天做什么了？","py":"nǐ zuó tiān zuò shén me le","en":"What did you do yesterday?","lvl":1,"tok":["你","昨天","做","什么","了"],"g":[]},"decoys":["亿","从"]},
 {"for":"hsk3-0625","q":{"id":"rep-hsk3-0625","zh":"那我先走了，再见！","py":"nà wǒ xiān zǒu le zài jiàn","en":"I'm off, then. Bye!","lvl":1,"tok":["那","我","先","走","了","再见"],"g":[]},"decoys":["假","哪儿"]},
 {"for":"hsk3-0207","q":{"id":"rep-hsk3-0207","zh":"这篇文章怎么样？","py":"zhè piān wén zhāng zěn me yàng","en":"How is this article?","lvl":3,"tok":["这","篇","文章","怎么样"],"g":[]},"decoys":["鞋","被"]},
-{"for":"hsk3-0081","q":{"id":"rep-hsk3-0081","zh":"他昨天忙吗？","py":"tā zuó tiān máng ma","en":"Was he busy yesterday?","lvl":1,"tok":["他","昨天","忙","吗"],"g":[]},"decoys":["消失","怎么"]},
+{"for":"ada-hsk3-0081","q":{"id":"rep-hsk3-0081","zh":"他昨天忙吗？","py":"tā zuó tiān máng ma","en":"Was he busy yesterday?","lvl":1,"tok":["他","昨天","忙","吗"],"g":[]},"decoys":["消失","怎么"]},
 {"for":"hsk3-0219","q":{"id":"rep-hsk3-0219","zh":"听了他的歌，你有什么感觉？","py":"tīng le tā de gē nǐ yǒu shén me gǎn jué","en":"How did his song make you feel?","lvl":2,"tok":["听","了","他","的","歌","你","有","什么","感觉"],"g":[]},"decoys":["道","离"]},
 {"for":"hsk3-0237","q":{"id":"rep-hsk3-0237","zh":"他说是他做的吗？","py":"tā shuō shì tā zuò de ma","en":"Did he say he did it?","lvl":1,"tok":["他","说","是","他","做","的","吗"],"g":[]},"decoys":["建","把"]},
 {"for":"tat-864313","q":{"id":"rep-tat-864313","zh":"你怎么知道是我？","py":"nǐ zěn me zhī dào shì wǒ","en":"How did you know it was me?","lvl":1,"tok":["你","怎么","知道","是","我"],"g":[]},"decoys":["乐","多少"]},
