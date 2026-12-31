@@ -2,6 +2,7 @@
 // limits, keep only the comprehensible candidates, pick randomly.
 
 import type { ProgressRow, Vocab } from "../data/types.ts";
+import { inFirstLessons } from "../data/firstLessons.ts";
 import { rankSentences } from "../sentences/rank.ts";
 import type { Sentence } from "../sentences/types.ts";
 import { easiest, withinLimit } from "./preferRecorded.ts";
@@ -60,7 +61,8 @@ export function pickSentence(args: {
   const limit = args.maxUnknown ?? MAX_UNKNOWN[type];
   if (ranked[0].unknown > limit) return null;
   if (args.maxUnknown === undefined) return pickOne(withinLimit(ranked, limit), rng).sentence;
-  const pinyin = args.vocabByHeadword.get(word)?.pinyin ?? "";
+  const v = args.vocabByHeadword.get(word);
+  const pinyin = v?.pinyin ?? "";
   const pool = ofOneReading(ranked.filter((r) => r.unknown <= limit), candidates, word, pinyin, rng);
-  return pickOne(easiest(pool, limit), rng).sentence;
+  return pickOne(easiest(pool, limit, !!v && inFirstLessons(v)), rng).sentence;
 }

@@ -20,6 +20,8 @@ export type BuildCtx = {
   rng: Rng;
 };
 
+const BEGINNER = 200; // words met: the first lessons have 150
+
 const ALL: ExerciseType[] = ["fill", "order", "translate"];
 
 export function fallbackOrder(preferred: ExerciseType): ExerciseType[] {
@@ -77,6 +79,11 @@ export function makeItem(
   if (!v) return null;
   const candidates = ctx.corpus.byWord.get(v.simplified) ?? [];
   const known = (w: Vocab) => !isUnseen(ctx.progress[w.id]);
+  // With few words met, a lesson on HSK 1 words only offers those, even if that makes for fewer
+  // or easier choices.
+  const met = peers ? ctx.vocab.filter((w) => known(w) || peers.includes(w)) : [];
+  const beginner = !!peers && met.length <= BEGINNER && peers.every((w) => w.hsk_level === 1);
+  const offered = beginner ? met : ctx.vocab;
   for (const type of types) {
     const s = pickSentence({
       candidates,
@@ -108,23 +115,27 @@ export function makeItem(
       const answers = blanks.map((i) => ctx.vocabByHeadword.get(s.tok[i]) ?? v);
       // 1 blank: 3 distractors (4 choices). 2 blanks: 2 each (6 choices).
       const per = blanks.length === 1 ? 3 : 2;
+      const least = beginner ? 2 : per;
       const exclude = new Set(s.tok);
       const avoidGloss = new Set(answers.flatMap((a) => [...glossWords(a)]));
       const ds: Vocab[] = [];
       for (const a of answers) {
         const mixed =
           peers && a.simplified === v.simplified
-            ? pickHard(ctx, { target: a, peers, exclude, avoidGloss, known }).slice(0, per)
+            ? pickHard({ ...ctx, vocab: offered }, { target: a, peers, exclude, avoidGloss, known }).slice(0, per)
             : [];
         for (const d of mixed) exclude.add(d.simplified);
-        const got = [
-          ...mixed,
-          ...pickDistractors({ target: a, vocab: ctx.vocab, k: per - mixed.length, exclude, avoidGloss, rng: ctx.rng, known }),
-        ];
-        for (const d of got) exclude.add(d.simplified);
+        const got = [...mixed];
+        const add = (vocab: Vocab[], k: number) => {
+          const more = pickDistractors({ target: a, vocab, k, exclude, avoidGloss, rng: ctx.rng, known });
+          for (const d of more) exclude.add(d.simplified);
+          got.push(...more);
+        };
+        add(offered, per - got.length);
+        if (got.length < least) add(ctx.vocab, least - got.length);
         ds.push(...got);
       }
-      if (ds.length < per * answers.length) continue;
+      if (ds.length < least * answers.length) continue;
       item.blanks = blanks;
       item.choices = shuffle(
         [...answers.map((a) => a.simplified), ...ds.map((d) => d.simplified)],
@@ -134,7 +145,7 @@ export function makeItem(
       const decoys = pickDecoys({
         sentence: s,
         target: v,
-        vocab: ctx.vocab,
+        vocab: offered,
         vocabByHeadword: ctx.vocabByHeadword,
         rng: ctx.rng,
         known,
