@@ -107,7 +107,7 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
   await page.getByRole("button", { name: "Start lesson" }).click();
   const main = page.locator("main");
   const card = page.getByText("Tap the card to reveal.");
-  const exercise = main.getByRole("heading", { name: /blank|in order|^Translate/ });
+  const exercise = main.getByRole("heading", { name: /blank|in order|reply|^Translate/ });
   const onward = page.getByRole("button", { name: /^(Start part \d|Skip|Read story|Finish lesson)$/ });
   const done = page.getByText(/^\d+ exercises\./); // the recap
   const tones = main.getByRole("heading", { name: /^Which tones?\?$/ });
@@ -220,19 +220,19 @@ test("a close and a missed translation come back in the same part", async ({ clo
     await press(rating);
   };
   await grade("Close");
-  await isAt(/order/i);
+  await isAt(/order|reply/i);
   await answerSentence(page);
   await grade("Missed");
   await isAt(/blank/i);
   await answerSentence(page);
-  await isAt(/order/i);
+  await isAt(/order|reply/i);
   await answerSentence(page);
   await isAt(/^Translate/);
   for (const next of ["Start part 4", "Skip", "Read story"]) {
     const button = page.getByRole("button", { name: next, exact: true });
     const card = page.getByText("Tap the card to reveal.");
     for (let i = 0; i < 16; i++) {
-      await expect(button.or(card).or(title.filter({ hasText: /blank|order|^Translate/i })).first()).toBeVisible();
+      await expect(button.or(card).or(title.filter({ hasText: /blank|order|reply|^Translate/i })).first()).toBeVisible();
       if (await button.isVisible()) break;
       if (await card.isVisible()) await rateCard(page, "Good");
       else await answerSentence(page);
