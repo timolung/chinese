@@ -1,5 +1,5 @@
 [
   {"q": "猴子是从什么里面出来的？", "qEn": "What did the monkey come out of?", "choices": [["石头", "A stone"], ["一棵树", "A tree"]], "para": 18, "quote": "花果山上的一块石头，生出了一只猴子"},
-  {"q": "瀑布后面有什么？", "qEn": "What is behind the waterfall?", "choices": [["一个洞", "A cave"], ["一条路", "A road"]], "para": 39, "quote": "瀑布后面，竟然是一个巨大的洞穴"},
+  {"q": "瀑布后面有什么？", "qEn": "What is behind the waterfall?", "choices": [["一个洞", "A cave"], ["一座山", "A mountain"]], "para": 39, "quote": "瀑布后面，竟然是一个巨大的洞穴"},
   {"q": "美猴王为什么要离开花果山？", "qEn": "Why did the Monkey King leave the mountain?", "choices": [["想学长生不老", "To learn how to live forever"], ["想找更好吃的桃子", "To find better peaches"]], "para": 66, "quote": "我一定要学会长生不老的本领"}
 ]
