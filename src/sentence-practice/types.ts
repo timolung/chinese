@@ -31,6 +31,9 @@ export type Grade = "correct" | "close" | "wrong";
 // tiles used when the word itself was left out).
 export type Result = { item: Item; grade: Grade; picked?: string };
 
-export type Deck = { mode: ReviewMode; type: TypeChoice };
+// What narrows any mode. No levels means every HSK level.
+export type WordFilter = { section?: string; levels?: number[] };
+export type DeckMode = ReviewMode | { kind: "all" };
+export type Deck = { mode: DeckMode; type: TypeChoice; filter?: WordFilter };
 
 export type Rng = () => number;

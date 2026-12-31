@@ -3,32 +3,28 @@
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import sectionsJson from "../../data/sections.json";
-import type { ReviewMode } from "../review/queries.ts";
 import { SENTENCE_SIZES, useSentenceSize } from "../review/sizeSetting.ts";
 import { SizeChips } from "../review/SizeChips.tsx";
+import { LevelPicker } from "../ui/LevelPicker.tsx";
 import { useSavedChoice } from "../ui/useSavedChoice.ts";
 import { buildDeck, deckWordIds } from "./deck.ts";
 import { usePracticeSession } from "./store.ts";
 import { useBuildCtx } from "./useBuildCtx.ts";
-import type { TypeChoice } from "./types.ts";
+import type { DeckMode, TypeChoice } from "./types.ts";
 
 const sections = (sectionsJson as { sections: string[] }).sections;
 
-type DeckKey = "due" | "learning" | "learned" | "starred" | `section:${string}`;
+type DeckKey = "due" | "learning" | "learned" | "starred" | "all";
 
 const DECKS: Array<[DeckKey, string]> = [
   ["learning", "Learning"],
   ["due", "Due"],
   ["learned", "Learned"],
   ["starred", "Starred"],
+  ["all", "All"],
 ];
 
-function modeFor(key: DeckKey): ReviewMode {
-  if (key.startsWith("section:"))
-    return { kind: "section", section: key.slice(8) };
-  if (key === "starred") return { kind: "starred-all" };
-  return { kind: key as "due" | "learning" | "learned" };
-}
+const modeFor = (key: DeckKey): DeckMode => ({ kind: key === "starred" ? "starred-all" : key });
 
 const TYPES: Array<{ key: TypeChoice; label: string; hint: string }> = [
   { key: "mix", label: "Mix", hint: "by how well you know each word" },
@@ -52,20 +48,28 @@ export function PracticeSetup() {
   const [deckKey, setDeckKey] = useSavedChoice<DeckKey>(
     "sentences.deck.v1",
     "learning",
-    (k) => DECKS.some(([key]) => key === k) || sections.some((s) => k === `section:${s}`),
+    (k) => DECKS.some(([key]) => key === k),
   );
+  // "" is every section.
+  const [section, setSection] = useSavedChoice("sentences.section.v1", "", (s) => sections.includes(s));
   const [type, setType] = useSavedChoice<TypeChoice>("sentences.type.v1", "mix", (t) =>
     TYPES.some(({ key }) => key === t),
   );
 
+  const [levels, setLevels] = useSavedChoice<number[]>(
+    "sentences.hsk.v1",
+    [],
+    (l) => Array.isArray(l) && l.every((n) => Number.isInteger(n) && n >= 1 && n <= 7),
+  );
+
   const available = useMemo(
-    () => (ctx ? deckWordIds(ctx, modeFor(deckKey), type).length : 0),
-    [ctx, deckKey, type],
+    () => (ctx ? deckWordIds(ctx, modeFor(deckKey), type, { section, levels }).length : 0),
+    [ctx, deckKey, type, section, levels],
   );
 
   function go() {
     if (!ctx) return;
-    const deck = { mode: modeFor(deckKey), type };
+    const deck = { mode: modeFor(deckKey), type, filter: { section, levels } };
     const items = buildDeck(ctx, deck, size);
     if (items.length === 0) return;
     start(deck, items);
@@ -90,17 +94,24 @@ export function PracticeSetup() {
             </button>
           ))}
           <select
-            value={deckKey.startsWith("section:") ? deckKey : ""}
-            onChange={(e) => e.target.value && setDeckKey(e.target.value as DeckKey)}
-            className={pill(deckKey.startsWith("section:"))}
+            aria-label="Section"
+            value={section}
+            onChange={(e) => setSection(e.target.value)}
+            className={pill(section !== "")}
           >
-            <option value="">Section…</option>
+            <option value="">All sections</option>
             {sections.map((s) => (
-              <option key={s} value={`section:${s}`}>
+              <option key={s} value={s}>
                 {s}
               </option>
             ))}
           </select>
+        </div>
+        <div className="flex items-center gap-3 py-1">
+          <span className="text-xs uppercase tracking-wide text-text-dim">HSK</span>
+          <div className="max-w-xs flex-1">
+            <LevelPicker levels={levels} onChange={setLevels} />
+          </div>
         </div>
         <p className="text-xs text-text-dim">
           {ctx ? `${available} words with sentences` : "Loading sentences…"}

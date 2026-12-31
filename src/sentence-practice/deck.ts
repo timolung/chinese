@@ -1,12 +1,12 @@
 // Deck → word ids → items. Shared by setup ("Start") and recap ("New round").
 
 import { needWeight, weightedShuffle } from "../review/need.ts";
-import { buildQueue, type ReviewMode } from "../review/queries.ts";
+import { buildQueue } from "../review/queries.ts";
 import { endOfLocalDay } from "../review/time.ts";
 import { buildItems, type BuildCtx } from "./buildItems.ts";
 import { unknownCount } from "../sentences/rank.ts";
 import { MAX_UNKNOWN, fitsType } from "./pickSentence.ts";
-import type { Deck, ExerciseType, Item, TypeChoice } from "./types.ts";
+import type { Deck, DeckMode, ExerciseType, Item, TypeChoice, WordFilter } from "./types.ts";
 
 const ALL = 100_000;
 
@@ -14,11 +14,18 @@ const ALL_TYPES: ExerciseType[] = ["fill", "order", "translate"];
 
 export function deckWordIds(
   ctx: BuildCtx,
-  mode: ReviewMode,
+  mode: DeckMode,
   choice: TypeChoice,
+  { section, levels = [] }: WordFilter = {},
 ): string[] {
   const clock = mode.kind === "due" ? endOfLocalDay() : new Date();
-  const ids = buildQueue(ctx.vocab, ctx.progress, mode, clock, { limit: ALL });
+  const vocab = ctx.vocab.filter(
+    (v) => (!section || v.section === section) && (!levels.length || levels.includes(v.hsk_level)),
+  );
+  const ids =
+    mode.kind === "all"
+      ? vocab.map((v) => v.id)
+      : buildQueue(vocab, ctx.progress, mode, clock, { limit: ALL });
   const types = choice === "mix" ? ALL_TYPES : [choice];
   // Only words with a sentence usable by the chosen type (length limits
   // and unknown-word cap); Mix accepts any type.
@@ -37,7 +44,7 @@ export function buildDeck(ctx: BuildCtx, deck: Deck, limit: number): Item[] {
     ctx,
     // The words that need it most tend to come up.
     weightedShuffle(
-      deckWordIds(ctx, deck.mode, deck.type),
+      deckWordIds(ctx, deck.mode, deck.type, deck.filter),
       (id) => needWeight(ctx.progress[id]),
       ctx.rng,
     ),
