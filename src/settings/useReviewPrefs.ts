@@ -10,16 +10,20 @@ export type ReviewPrefs = {
   // "Show pinyin" toggle. When false, the card is bare (just the
   // character) — the original behaviour.
   showFrontHints: boolean;
+  // When true, new words in sentence exercises always have their pinyin
+  // and a short meaning. When false, a Hint button shows them.
+  wordHints: boolean;
 };
 
 const defaults: ReviewPrefs = {
   showFrontHints: true,
+  wordHints: true,
 };
 
 let state: ReviewPrefs | null = null;
 const subs = new Set<() => void>();
 
-function load(): ReviewPrefs {
+export function load(): ReviewPrefs {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return { ...defaults };
@@ -29,6 +33,8 @@ function load(): ReviewPrefs {
         typeof parsed.showFrontHints === "boolean"
           ? parsed.showFrontHints
           : defaults.showFrontHints,
+      wordHints:
+        typeof parsed.wordHints === "boolean" ? parsed.wordHints : defaults.wordHints,
     };
   } catch {
     return { ...defaults };
@@ -52,12 +58,15 @@ function notify() {
   for (const s of subs) s();
 }
 
-export function setShowFrontHints(value: boolean): void {
-  const next: ReviewPrefs = { ...ensure(), showFrontHints: value };
+function change(part: Partial<ReviewPrefs>) {
+  const next: ReviewPrefs = { ...ensure(), ...part };
   state = next;
   save(next);
   notify();
 }
+
+export const setShowFrontHints = (value: boolean): void => change({ showFrontHints: value });
+export const setWordHints = (value: boolean): void => change({ wordHints: value });
 
 export function useReviewPrefs(): ReviewPrefs {
   const [, bump] = useState(0);
