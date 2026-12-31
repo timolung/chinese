@@ -36,9 +36,6 @@
 {"id":"ada-3eb77c9835","zh":"四分之三的学生来了。","py":"sì fēn zhī sān de xué shēng lái le","en":"Three quarters of the students came.","lvl":4,"tok":["四","分之","三","的","学生","来","了"],"g":[],"for":"…分之…"},
 {"id":"ada-cd04ada9ed","zh":"他只买名牌儿衣服。","py":"tā zhǐ mǎi míng páir yī fu","en":"He only buys brand-name clothes.","lvl":4,"tok":["他","只","买","名牌儿","衣服"],"g":[],"for":"名牌儿"},
 {"id":"ada-beefc47cef","zh":"这双鞋是名牌儿的。","py":"zhè shuāng xié shì míng páir de","en":"These shoes are a famous brand.","lvl":4,"tok":["这","双","鞋","是","名牌儿","的"],"g":[],"for":"名牌儿"},
-{"id":"ada-da7040042a","zh":"这块地还没耕。","py":"zhè kuài dì hái méi gēng","en":"This field hasn't been plowed yet.","lvl":4,"tok":["这","块","地","还","没","耕"],"g":[],"for":"耕"},
-{"id":"ada-893bb0c114","zh":"春天到了，该耕地了。","py":"chūn tiān dào le gāi gēng dì le","en":"Spring is here. It's time to plow the land.","lvl":4,"tok":["春天","到","了","该","耕","地","了"],"g":[],"for":"耕"},
-{"id":"ada-5fa4dda3f8","zh":"农民在用牛耕田。","py":"nóng mín zài yòng niú gēng tián","en":"The farmer is plowing the field with an ox.","lvl":6,"tok":["农民","在","用","牛","耕","田"],"g":[],"for":"耕"},
 {"id":"ada-5f7b56c6aa","zh":"我给你发微信。","py":"wǒ gěi nǐ fā wēi xìn","en":"I'll message you on WeChat.","lvl":4,"tok":["我","给","你","发","微信"],"g":[],"for":"微信"},
 {"id":"tat-12818194","zh":"能加你微信吗？","py":"néng jiā nǐ wēi xìn ma","en":"Can I add you on WeChat?","lvl":4,"tok":["能","加","你","微信","吗"],"g":[],"for":"微信"},
 {"id":"ada-7efeaef3af","zh":"我喜欢这个系列的电影。","py":"wǒ xǐ huan zhè ge xì liè de diàn yǐng","en":"I like this series of movies.","lvl":4,"tok":["我","喜欢","这","个","系列","的","电影"],"g":[],"for":"系列"},
@@ -405,5 +402,9 @@
 {"id":"ada-39f566401c","zh":"他睡了足有十个小时。","py":"tā shuì le zú yǒu shí ge xiǎo shí","en":"He slept for a full ten hours.","lvl":6,"tok":["他","睡","了","足","有","十","个","小时"],"g":[],"for":"足"},
 {"id":"ada-a010e19cb7","zh":"你是什么族？","py":"nǐ shì shén me zú","en":"What ethnic group are you from?","lvl":6,"tok":["你","是","什么","族"],"g":[],"for":"族"},
 {"id":"ada-6600c6b6f6","zh":"下午有一个学生座谈会。","py":"xià wǔ yǒu yí ge xué shēng zuò tán huì","en":"There's a student discussion meeting this afternoon.","lvl":6,"tok":["下午","有","一","个","学生","座谈会"],"g":[],"for":"座谈会"},
-{"id":"ada-90362eead1","zh":"我保你没事儿。","py":"wǒ bǎo nǐ méi shìr","en":"I guarantee you'll be fine.","lvl":3,"tok":["我","保","你","没事儿"],"g":[],"for":"保"}
+{"id":"ada-90362eead1","zh":"我保你没事儿。","py":"wǒ bǎo nǐ méi shìr","en":"I guarantee you'll be fine.","lvl":3,"tok":["我","保","你","没事儿"],"g":[],"for":"保"},
+{"id":"ada-ceb7e158ce","zh":"森林里有很多动物。","py":"sēn lín lǐ yǒu hěn duō dòng wù","en":"There are many animals in the forest.","lvl":4,"tok":["森林","里","有","很","多","动物"],"g":[],"for":"森林"},
+{"id":"ada-6bfe1dd00e","zh":"他们在森林里走了很久。","py":"tā men zài sēn lín lǐ zǒu le hěn jiǔ","en":"They walked in the forest for a long time.","lvl":4,"tok":["他们","在","森林","里","走","了","很","久"],"g":[],"for":"森林"},
+{"id":"ada-ec761a64d8","zh":"这次考试没有时间限制。","py":"zhè cì kǎo shì méi yǒu shí jiān xiàn zhì","en":"There is no time limit on this test.","lvl":4,"tok":["这","次","考试","没有","时间","限制"],"g":[],"for":"限制"},
+{"id":"ada-779d64c12e","zh":"她正在准备升学考试。","py":"tā zhèng zài zhǔn bèi shēng xué kǎo shì","en":"She is preparing for the entrance exam to the next school.","lvl":6,"tok":["她","正在","准备","升学","考试"],"g":[],"for":"升学"}
 ]}

@@ -38,9 +38,6 @@
 …分之… | 四 分之 三 的 学生 来 了。 | Three quarters of the students came.
 名牌儿 | 他 只 买 名牌儿 衣服。 | He only buys brand-name clothes.
 名牌儿 | 这 双 鞋 是 名牌儿 的。 | These shoes are a famous brand.
-耕 | 这 块 地 还 没 耕。 | This field hasn't been plowed yet.
-耕 | 春天 到 了， 该 耕 地 了。 | Spring is here. It's time to plow the land. | chūn tiān dào le gāi gēng dì le
-耕 | 农民 在 用 牛 耕 田。 | The farmer is plowing the field with an ox.
 微信 | 我 给 你 发 微信。 | I'll message you on WeChat.
 微信 12818194 | 能 加 你 微信 吗？ | Can I add you on WeChat?
 系列 | 我 喜欢 这 个 系列 的 电影。 | I like this series of movies.
@@ -409,3 +406,7 @@
 族 | 你 是 什么 族？ | What ethnic group are you from?
 座谈会 | 下午 有 一 个 学生 座谈会。 | There's a student discussion meeting this afternoon.
 保 | 我 保 你 没事儿。 | I guarantee you'll be fine.
+森林 | 森林 里 有 很 多 动物。 | There are many animals in the forest.
+森林 | 他们 在 森林 里 走 了 很 久。 | They walked in the forest for a long time.
+限制 | 这 次 考试 没有 时间 限制。 | There is no time limit on this test.
+升学 | 她 正在 准备 升学 考试。 | She is preparing for the entrance exam to the next school.

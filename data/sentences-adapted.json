@@ -145,7 +145,7 @@
 {"id":"ada-15d56200aa","zh":"他们去了一家高档饭店。","py":"tā men qù le yì jiā gāo dàng fàn diàn","en":"They went to an upscale restaurant.","lvl":6,"tok":["他们","去","了","一","家","高档","饭店"],"g":[],"for":"高档"},
 {"id":"ada-1b497dc37b","zh":"城乡之间的差距还很大。","py":"chéng xiāng zhī jiān de chā jù hái hěn dà","en":"The gap between city and countryside is still wide.","lvl":6,"tok":["城乡","之间","的","差距","还","很","大"],"g":[],"for":"城乡"},
 {"id":"ada-1b68710c92","zh":"那声音好似打雷。","py":"nà shēng yīn hǎo sì dǎ léi","en":"It sounded like thunder.","lvl":6,"tok":["那","声音","好似","打雷"],"g":[],"for":"好似"},
-{"id":"ada-1c0c46363d","zh":"现在国产手机很受欢迎。","py":"xiàn zài guó chǎn shǒu jī hěn shòu huān yíng","en":"Phones made at home are popular now.","lvl":6,"tok":["现在","国产","手机","很","受","欢迎"],"g":[],"for":"国产"},
+{"id":"ada-1c0c46363d","zh":"现在国产手机很受欢迎。","py":"xiàn zài guó chǎn shǒu jī hěn shòu huān yíng","en":"Domestically made phones are very popular now.","lvl":6,"tok":["现在","国产","手机","很","受","欢迎"],"g":[],"for":"国产"},
 {"id":"ada-1da68cce04","zh":"总统这次出访了三个国家。","py":"zǒng tǒng zhè cì chū fǎng le sān ge guó jiā","en":"The president visited three countries on this trip.","lvl":6,"tok":["总统","这","次","出访","了","三","个","国家"],"g":[],"for":"出访"},
 {"id":"ada-1fb0c30ddd","zh":"新政策取得了明显的成效。","py":"xīn zhèng cè qǔ dé le míng xiǎn de chéng xiào","en":"The new policy has had clear results.","lvl":6,"tok":["新","政策","取得","了","明显","的","成效"],"g":[],"for":"成效"},
 {"id":"ada-208060b3e5","zh":"我们应该保护野生动物。","py":"wǒ men yīng gāi bǎo hù yě shēng dòng wù","en":"We should protect wild animals.","lvl":6,"tok":["我们","应该","保护","野生","动物"],"g":[],"for":"野生"},

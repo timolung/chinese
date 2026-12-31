@@ -4200,12 +4200,12 @@
     "hsk_level": 2
   },
   "hsk3-2-029": {
-    "sentence_id": "hsk3-0573",
-    "zh": "结果显示一切正常。",
-    "pinyin": "jié guǒ xiǎn shì yí qiè zhèng cháng",
-    "en": "Results show everything is normal.",
-    "audio": "audio/hsk3-0573.mp3",
-    "hsk_level": 3
+    "sentence_id": "tat-13546200",
+    "zh": "我表示由衷的感谢。",
+    "pinyin": "wǒ biǎo shì yóu zhōng de gǎn xiè",
+    "en": "I'm sincerely grateful.",
+    "audio": null,
+    "hsk_level": 7
   },
   "hsk3-2-030": {
     "sentence_id": "hsk2-0226",
@@ -5352,11 +5352,11 @@
     "hsk_level": 2
   },
   "hsk3-2-173": {
-    "sentence_id": "hsk2-0223",
-    "zh": "为我们的友好干杯！",
-    "pinyin": "wèi wǒ men de yǒu hǎo gān bēi",
+    "sentence_id": "ada-hsk2-0223",
+    "zh": "为我们的友好关系干杯！",
+    "pinyin": "wèi wǒ men de yǒu hǎo guān xì gān bēi",
     "en": "A toast to our friendship!",
-    "audio": "audio/hsk2-0223.mp3",
+    "audio": null,
     "hsk_level": 2
   },
   "hsk3-2-174": {
@@ -5432,11 +5432,11 @@
     "hsk_level": 2
   },
   "hsk3-2-183": {
-    "sentence_id": "hsk2-0079",
-    "zh": "前年我还在高中。",
-    "pinyin": "qián nián wǒ hái zài gāo zhōng",
+    "sentence_id": "ada-hsk2-0079",
+    "zh": "前年我还在上高中。",
+    "pinyin": "qián nián wǒ hái zài shàng gāo zhōng",
     "en": "The year before last I was still in high school.",
-    "audio": "audio/hsk2-0079.mp3",
+    "audio": null,
     "hsk_level": 2
   },
   "hsk3-2-184": {
@@ -5488,11 +5488,11 @@
     "hsk_level": 2
   },
   "hsk3-2-190": {
-    "sentence_id": "hsk2-0168",
-    "zh": "学校面前是一条公路。",
-    "pinyin": "xué xiào miàn qián shì yì tiáo gōng lù",
+    "sentence_id": "ada-hsk2-0168",
+    "zh": "学校前面是一条公路。",
+    "pinyin": "xué xiào qián miàn shì yì tiáo gōng lù",
     "en": "In front of the school is a highway.",
-    "audio": "audio/hsk2-0168.mp3",
+    "audio": null,
     "hsk_level": 2
   },
   "hsk3-2-191": {
@@ -5640,11 +5640,11 @@
     "hsk_level": 2
   },
   "hsk3-2-209": {
-    "sentence_id": "hsk2-0445",
-    "zh": "大海很大，海也很蓝。",
-    "pinyin": "dà hǎi hěn dà hǎi yě hěn lán",
+    "sentence_id": "ada-hsk2-0445",
+    "zh": "大海很大，也很蓝。",
+    "pinyin": "dà hǎi hěn dà yě hěn lán",
     "en": "The sea is vast and blue.",
-    "audio": "audio/hsk2-0445.mp3",
+    "audio": null,
     "hsk_level": 2
   },
   "hsk3-2-210": {
@@ -6136,11 +6136,11 @@
     "hsk_level": 2
   },
   "hsk3-2-271": {
-    "sentence_id": "hsk2-0061",
-    "zh": "这本书五块四角。",
-    "pinyin": "zhè běn shū wǔ kuài sì jiǎo",
+    "sentence_id": "ada-hsk2-0061",
+    "zh": "这本书五元四角。",
+    "pinyin": "zhè běn shū wǔ yuán sì jiǎo",
     "en": "This book costs 5.4 yuan.",
-    "audio": "audio/hsk2-0061.mp3",
+    "audio": null,
     "hsk_level": 2
   },
   "hsk3-2-272": {
@@ -6424,11 +6424,11 @@
     "hsk_level": 2
   },
   "hsk3-2-307": {
-    "sentence_id": "hsk2-0122",
-    "zh": "这个卡怎么使用？",
-    "pinyin": "zhè ge kǎ zěn me shǐ yòng",
+    "sentence_id": "ada-hsk2-0122",
+    "zh": "这张卡怎么使用？",
+    "pinyin": "zhè zhāng kǎ zěn me shǐ yòng",
     "en": "How do I use this card?",
-    "audio": "audio/hsk2-0122.mp3",
+    "audio": null,
     "hsk_level": 2
   },
   "hsk3-2-308": {
@@ -6640,11 +6640,11 @@
     "hsk_level": 2
   },
   "hsk3-2-334": {
-    "sentence_id": "hsk2-0445",
-    "zh": "大海很大，海也很蓝。",
-    "pinyin": "dà hǎi hěn dà hǎi yě hěn lán",
+    "sentence_id": "ada-hsk2-0445",
+    "zh": "大海很大，也很蓝。",
+    "pinyin": "dà hǎi hěn dà yě hěn lán",
     "en": "The sea is vast and blue.",
-    "audio": "audio/hsk2-0445.mp3",
+    "audio": null,
     "hsk_level": 2
   },
   "hsk3-2-335": {
@@ -6968,11 +6968,11 @@
     "hsk_level": 2
   },
   "hsk3-2-375": {
-    "sentence_id": "hsk2-0168",
-    "zh": "学校面前是一条公路。",
-    "pinyin": "xué xiào miàn qián shì yì tiáo gōng lù",
+    "sentence_id": "ada-hsk2-0168",
+    "zh": "学校前面是一条公路。",
+    "pinyin": "xué xiào qián miàn shì yì tiáo gōng lù",
     "en": "In front of the school is a highway.",
-    "audio": "audio/hsk2-0168.mp3",
+    "audio": null,
     "hsk_level": 2
   },
   "hsk3-2-376": {
@@ -7112,11 +7112,11 @@
     "hsk_level": 2
   },
   "hsk3-2-393": {
-    "sentence_id": "hsk2-0388",
-    "zh": "这个歌真难听。",
-    "pinyin": "zhè ge gē zhēn nán tīng",
+    "sentence_id": "ada-hsk2-0388",
+    "zh": "这首歌真难听。",
+    "pinyin": "zhè shǒu gē zhēn nán tīng",
     "en": "This song sounds awful.",
-    "audio": "audio/hsk2-0388.mp3",
+    "audio": null,
     "hsk_level": 2
   },
   "hsk3-2-394": {
@@ -7416,11 +7416,11 @@
     "hsk_level": 2
   },
   "hsk3-2-431": {
-    "sentence_id": "hsk2-0079",
-    "zh": "前年我还在高中。",
-    "pinyin": "qián nián wǒ hái zài gāo zhōng",
+    "sentence_id": "ada-hsk2-0079",
+    "zh": "前年我还在上高中。",
+    "pinyin": "qián nián wǒ hái zài shàng gāo zhōng",
     "en": "The year before last I was still in high school.",
-    "audio": "audio/hsk2-0079.mp3",
+    "audio": null,
     "hsk_level": 2
   },
   "hsk3-2-432": {
@@ -7840,11 +7840,11 @@
     "hsk_level": 2
   },
   "hsk3-2-484": {
-    "sentence_id": "hsk2-0122",
-    "zh": "这个卡怎么使用？",
-    "pinyin": "zhè ge kǎ zěn me shǐ yòng",
+    "sentence_id": "ada-hsk2-0122",
+    "zh": "这张卡怎么使用？",
+    "pinyin": "zhè zhāng kǎ zěn me shǐ yòng",
     "en": "How do I use this card?",
-    "audio": "audio/hsk2-0122.mp3",
+    "audio": null,
     "hsk_level": 2
   },
   "hsk3-2-485": {
@@ -8107,7 +8107,7 @@
     "sentence_id": "hsk2-0433",
     "zh": "这个地方的特点是安静。",
     "pinyin": "zhè ge dì fang de tè diǎn shì ān jìng",
-    "en": "This place's feature is its quietness.",
+    "en": "What stands out about this place is how quiet it is.",
     "audio": "audio/hsk2-0433.mp3",
     "hsk_level": 2
   },
@@ -9376,11 +9376,11 @@
     "hsk_level": 2
   },
   "hsk3-2-676": {
-    "sentence_id": "hsk2-0223",
-    "zh": "为我们的友好干杯！",
-    "pinyin": "wèi wǒ men de yǒu hǎo gān bēi",
+    "sentence_id": "ada-hsk2-0223",
+    "zh": "为我们的友好关系干杯！",
+    "pinyin": "wèi wǒ men de yǒu hǎo guān xì gān bēi",
     "en": "A toast to our friendship!",
-    "audio": "audio/hsk2-0223.mp3",
+    "audio": null,
     "hsk_level": 2
   },
   "hsk3-2-677": {
@@ -11731,7 +11731,7 @@
     "sentence_id": "hsk3-0101",
     "zh": "请复印三份文件。",
     "pinyin": "qǐng fù yìn sān fèn wén jiàn",
-    "en": "Please photocopy three copies of the document.",
+    "en": "Please make three copies of the document.",
     "audio": "audio/hsk3-0101.mp3",
     "hsk_level": 3
   },
@@ -15784,11 +15784,11 @@
     "hsk_level": 3
   },
   "hsk3-3-714": {
-    "sentence_id": "hsk3-0698",
-    "zh": "以前人们用信通信。",
-    "pinyin": "yǐ qián rén men yòng xìn tōng xìn",
+    "sentence_id": "ada-hsk3-0698",
+    "zh": "以前人们靠写信通信。",
+    "pinyin": "yǐ qián rén men kào xiě xìn tōng xìn",
     "en": "People used to communicate by letter.",
-    "audio": "audio/hsk3-0698.mp3",
+    "audio": null,
     "hsk_level": 3
   },
   "hsk3-3-715": {
@@ -16099,7 +16099,7 @@
     "sentence_id": "hsk3-0101",
     "zh": "请复印三份文件。",
     "pinyin": "qǐng fù yìn sān fèn wén jiàn",
-    "en": "Please photocopy three copies of the document.",
+    "en": "Please make three copies of the document.",
     "audio": "audio/hsk3-0101.mp3",
     "hsk_level": 3
   },
@@ -18147,7 +18147,7 @@
     "sentence_id": "hsk4-0557",
     "zh": "红灯是停车的标志。",
     "pinyin": "hóng dēng shì tíng chē de biāo zhì",
-    "en": "A red light is the stop sign.",
+    "en": "A red light is a signal to stop.",
     "audio": "audio/hsk4-0557.mp3",
     "hsk_level": 4
   },
@@ -19027,7 +19027,7 @@
     "sentence_id": "hsk4-0413",
     "zh": "这是大众喜爱的节目。",
     "pinyin": "zhè shì dà zhòng xǐ ài de jié mù",
-    "en": "A show the public loves.",
+    "en": "This is a show the public loves.",
     "audio": "audio/hsk4-0413.mp3",
     "hsk_level": 4
   },
@@ -19283,7 +19283,7 @@
     "sentence_id": "hsk4-0336",
     "zh": "这是一个典型的例子。",
     "pinyin": "zhè shì yí ge diǎn xíng de lì zi",
-    "en": "A typical example.",
+    "en": "This is a typical example.",
     "audio": "audio/hsk4-0336.mp3",
     "hsk_level": 4
   },
@@ -20067,7 +20067,7 @@
     "sentence_id": "hsk4-0399",
     "zh": "时间固定在周五。",
     "pinyin": "shí jiān gù dìng zài zhōu wǔ",
-    "en": "The time is fixed on Fridays.",
+    "en": "The time is fixed for Friday.",
     "audio": "audio/hsk4-0399.mp3",
     "hsk_level": 4
   },
@@ -21659,7 +21659,7 @@
     "sentence_id": "hsk4-0353",
     "zh": "这里被列为重点保护区。",
     "pinyin": "zhè lǐ bèi liè wéi zhòng diǎn bǎo hù qū",
-    "en": "Listed as a key protected zone.",
+    "en": "This place is listed as a key protected area.",
     "audio": "audio/hsk4-0353.mp3",
     "hsk_level": 4
   },
@@ -22656,11 +22656,11 @@
     "hsk_level": 4
   },
   "hsk3-4-608": {
-    "sentence_id": "hsk7-1354",
-    "zh": "随着城市不断扩张，耕地面积越来越少。",
-    "pinyin": "suí zhe chéng shì bú duàn kuò zhāng gēng dì miàn jī yuè lái yuè shǎo",
-    "en": "As cities keep expanding, there is less and less farmland.",
-    "audio": "audio/hsk7-1354.mp3",
+    "sentence_id": "hsk7-5168",
+    "zh": "在森林里迷路的时候，指南针很有用。",
+    "pinyin": "zài sēn lín lǐ mí lù de shí hou zhǐ nán zhēn hěn yǒu yòng",
+    "en": "A compass is very useful when you're lost in a forest.",
+    "audio": "audio/hsk7-5168.mp3",
     "hsk_level": 7
   },
   "hsk3-4-609": {
@@ -22976,11 +22976,11 @@
     "hsk_level": 4
   },
   "hsk3-4-648": {
-    "sentence_id": "hsk4-0521",
-    "zh": "我把借的钱收回了。",
-    "pinyin": "wǒ bǎ jiè de qián shōu huí le",
+    "sentence_id": "ada-hsk4-0521",
+    "zh": "我把借出去的钱收回来了。",
+    "pinyin": "wǒ bǎ jiè chū qù de qián shōu huí lái le",
     "en": "I got back the money I lent.",
-    "audio": "audio/hsk4-0521.mp3",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-649": {
@@ -24427,7 +24427,7 @@
     "sentence_id": "hsk4-0139",
     "zh": "他的学问很深，学术水平很高。",
     "pinyin": "tā de xué wen hěn shēn xué shù shuǐ píng hěn gāo",
-    "en": "He is deeply learned with high academic level.",
+    "en": "He is very learned, with high academic attainments.",
     "audio": "audio/hsk4-0139.mp3",
     "hsk_level": 4
   },
@@ -24643,7 +24643,7 @@
     "sentence_id": "hsk4-0278",
     "zh": "他业余时间学画画儿。",
     "pinyin": "tā yè yú shí jiān xué huà huà r",
-    "en": "He paints in his spare time.",
+    "en": "He is learning to paint in his spare time.",
     "audio": "audio/hsk4-0278.mp3",
     "hsk_level": 4
   },
@@ -26291,7 +26291,7 @@
     "sentence_id": "hsk5-0226",
     "zh": "这些还不足以说明问题。",
     "pinyin": "zhè xiē hái bù zú yǐ shuō míng wèn tí",
-    "en": "This isn't enough to explain it.",
+    "en": "This isn't enough to prove the point.",
     "audio": "audio/hsk5-0226.mp3",
     "hsk_level": 5
   },
@@ -27475,7 +27475,7 @@
     "sentence_id": "hsk5-0453",
     "zh": "两种观点对立。",
     "pinyin": "liǎng zhǒng guān diǎn duì lì",
-    "en": "The two views oppose.",
+    "en": "The two views are opposed.",
     "audio": "audio/hsk5-0453.mp3",
     "hsk_level": 5
   },
@@ -27867,7 +27867,7 @@
     "sentence_id": "hsk5-0907",
     "zh": "他高度重视这件事。",
     "pinyin": "tā gāo dù zhòng shì zhè jiàn shì",
-    "en": "He highly values this.",
+    "en": "He takes this matter very seriously.",
     "audio": "audio/hsk5-0907.mp3",
     "hsk_level": 5
   },
@@ -30235,7 +30235,7 @@
     "sentence_id": "hsk5-0136",
     "zh": "平原上很平，没有山。",
     "pinyin": "píng yuán shàng hěn píng méi yǒu shān",
-    "en": "There are many fields on the plain.",
+    "en": "The plain is very flat, with no mountains.",
     "audio": "audio/hsk5-0136.mp3",
     "hsk_level": 5
   },
@@ -36091,7 +36091,7 @@
     "sentence_id": "hsk6-0450",
     "zh": "闹钟定时响。",
     "pinyin": "nào zhōng dìng shí xiǎng",
-    "en": "The alarm rings on time.",
+    "en": "The alarm goes off at a set time.",
     "audio": "audio/hsk6-0450.mp3",
     "hsk_level": 6
   },
@@ -36208,11 +36208,11 @@
     "hsk_level": 6
   },
   "hsk3-6-241": {
-    "sentence_id": "hsk6-0929",
-    "zh": "他蹲下来系鞋。",
-    "pinyin": "tā dūn xià lái jì xié",
+    "sentence_id": "ada-hsk6-0929",
+    "zh": "他蹲下来系鞋带。",
+    "pinyin": "tā dūn xià lái jì xié dài",
     "en": "He crouched to tie his shoe.",
-    "audio": "audio/hsk6-0929.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-242": {
@@ -36739,7 +36739,7 @@
     "sentence_id": "hsk6-1017",
     "zh": "他受过高等教育。",
     "pinyin": "tā shòu guo gāo děng jiào yù",
-    "en": "He had higher education.",
+    "en": "He has a higher education.",
     "audio": "audio/hsk6-1017.mp3",
     "hsk_level": 6
   },
@@ -36755,7 +36755,7 @@
     "sentence_id": "hsk6-0067",
     "zh": "高考的成绩很重要。",
     "pinyin": "gāo kǎo de chéng jì hěn zhòng yào",
-    "en": "The college entrance exam matters.",
+    "en": "College entrance exam scores are very important.",
     "audio": "audio/hsk6-0067.mp3",
     "hsk_level": 6
   },
@@ -40056,11 +40056,11 @@
     "hsk_level": 6
   },
   "hsk3-6-722": {
-    "sentence_id": "hsk6-0072",
-    "zh": "他升学到了高中。",
-    "pinyin": "tā shēng xué dào le gāo zhōng",
+    "sentence_id": "ada-hsk6-0072",
+    "zh": "他升入了高中。",
+    "pinyin": "tā shēng rù le gāo zhōng",
     "en": "He advanced to high school.",
-    "audio": "audio/hsk6-0072.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-723": {
@@ -41067,7 +41067,7 @@
     "sentence_id": "hsk6-0497",
     "zh": "往年这时候很冷。",
     "pinyin": "wǎng nián zhè shí hou hěn lěng",
-    "en": "It's cold around now in past years.",
+    "en": "In past years, it was cold around this time.",
     "audio": "audio/hsk6-0497.mp3",
     "hsk_level": 6
   },
@@ -41560,11 +41560,11 @@
     "hsk_level": 6
   },
   "hsk3-6-910": {
-    "sentence_id": "hsk6-0885",
-    "zh": "这是袖珍的字典。",
-    "pinyin": "zhè shì xiù zhēn de zì diǎn",
+    "sentence_id": "ada-hsk6-0885",
+    "zh": "这是一本袖珍字典。",
+    "pinyin": "zhè shì yì běn xiù zhēn zì diǎn",
     "en": "This is a pocket dictionary.",
-    "audio": "audio/hsk6-0885.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-911": {
@@ -42883,7 +42883,7 @@
     "sentence_id": "hsk6-0863",
     "zh": "至于结果，还不知道。",
     "pinyin": "zhì yú jié guǒ hái bù zhī dào",
-    "en": "As for the result, unknown yet.",
+    "en": "As for the result, it's not known yet.",
     "audio": "audio/hsk6-0863.mp3",
     "hsk_level": 6
   },
@@ -56611,7 +56611,7 @@
     "sentence_id": "hsk4-0557",
     "zh": "红灯是停车的标志。",
     "pinyin": "hóng dēng shì tíng chē de biāo zhì",
-    "en": "A red light is the stop sign.",
+    "en": "A red light is a signal to stop.",
     "audio": "audio/hsk4-0557.mp3",
     "hsk_level": 4
   },
@@ -61088,11 +61088,11 @@
     "hsk_level": 7
   },
   "hsk3-7-2217": {
-    "sentence_id": "ada-hsk7-5574",
-    "zh": "看守一时疏忽，竟让犯人跑了。",
-    "pinyin": "kān shǒu yì shí shū hu jìng ràng fàn rén pǎo le",
+    "sentence_id": "hsk7-5574",
+    "zh": "看守一时疏忽，竟把犯人跑了。",
+    "pinyin": "kān shǒu yì shí shū hu jìng bǎ fàn rén pǎo le",
     "en": "The guard was careless for a moment and actually let the prisoner escape.",
-    "audio": null,
+    "audio": "audio/hsk7-5574.mp3",
     "hsk_level": 7
   },
   "hsk3-7-2218": {
@@ -69080,11 +69080,11 @@
     "hsk_level": 7
   },
   "hsk3-7-3217": {
-    "sentence_id": "hsk2-0122",
-    "zh": "这个卡怎么使用？",
-    "pinyin": "zhè ge kǎ zěn me shǐ yòng",
+    "sentence_id": "ada-hsk2-0122",
+    "zh": "这张卡怎么使用？",
+    "pinyin": "zhè zhāng kǎ zěn me shǐ yòng",
     "en": "How do I use this card?",
-    "audio": "audio/hsk2-0122.mp3",
+    "audio": null,
     "hsk_level": 2
   },
   "hsk3-7-3218": {
@@ -73539,7 +73539,7 @@
     "sentence_id": "hsk6-1017",
     "zh": "他受过高等教育。",
     "pinyin": "tā shòu guo gāo děng jiào yù",
-    "en": "He had higher education.",
+    "en": "He has a higher education.",
     "audio": "audio/hsk6-1017.mp3",
     "hsk_level": 6
   },
@@ -73736,11 +73736,11 @@
     "hsk_level": 7
   },
   "hsk3-7-3799": {
-    "sentence_id": "ada-hsk7-5574",
-    "zh": "看守一时疏忽，竟让犯人跑了。",
-    "pinyin": "kān shǒu yì shí shū hu jìng ràng fàn rén pǎo le",
+    "sentence_id": "hsk7-5574",
+    "zh": "看守一时疏忽，竟把犯人跑了。",
+    "pinyin": "kān shǒu yì shí shū hu jìng bǎ fàn rén pǎo le",
     "en": "The guard was careless for a moment and actually let the prisoner escape.",
-    "audio": null,
+    "audio": "audio/hsk7-5574.mp3",
     "hsk_level": 7
   },
   "hsk3-7-3800": {
@@ -76787,7 +76787,7 @@
     "sentence_id": "hsk7-4062",
     "zh": "根据他的年龄推算，他应该是七十年代出生的。",
     "pinyin": "gēn jù tā de nián líng tuī suàn tā yīng gāi shì qī shí nián dài chū shēng de",
-    "en": "Reckoning from his age, he should have been born in the seventies.",
+    "en": "Judging from his age, he must have been born in the seventies.",
     "audio": "audio/hsk7-4062.mp3",
     "hsk_level": 7
   },
@@ -77848,11 +77848,11 @@
     "hsk_level": 7
   },
   "hsk3-7-4313": {
-    "sentence_id": "hsk7-4185",
-    "zh": "这位作家的文写得很朴实，读起来很亲切。",
-    "pinyin": "zhè wèi zuò jiā de wén xiě de hěn pǔ shí dú qǐ lái hěn qīn qiè",
+    "sentence_id": "ada-hsk7-4185",
+    "zh": "这位作家的文章写得很朴实，读起来很亲切。",
+    "pinyin": "zhè wèi zuò jiā de wén zhāng xiě de hěn pǔ shí dú qǐ lái hěn qīn qiè",
     "en": "This writer's prose is very plain and feels warm and familiar to read.",
-    "audio": "audio/hsk7-4185.mp3",
+    "audio": null,
     "hsk_level": 7
   },
   "hsk3-7-4314": {

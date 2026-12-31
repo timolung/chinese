@@ -29,7 +29,7 @@ for (const file of process.argv.slice(2)) {
     const { w, s } = key[n];
     labels[w] = label;
     meanings[w] = rest.filter((m) => !/^x\s*=/.test(m)).map((m) => {
-      const [, en, hsk, letters] = m.match(/^(.*?)\s*@(\d)\s*(?:=\s*([a-h, ]*))?$/);
+      const [, en, hsk, letters] = m.match(/^(.*?)\s*@(\d)(?:-9)?\s*(?:=\s*([a-h, ]*))?$/);
       const glosses = en.split(/;\s*/); // "to work; work" is one
       return { en: glosses.filter((g, i) => !glosses.slice(0, i).some((x) => plain(x) === plain(g))), hsk: Number(hsk), s: [...(letters ?? "").replace(/[^a-h]/g, "")].map((l) => s["abcdefgh".indexOf(l)]) };
     });

@@ -1103,7 +1103,7 @@
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk5/ch14",
     "word_count": 307,
-    "out_of_level_pct": 0.2182
+    "out_of_level_pct": 0.215
   },
   {
     "id": "chengyugushi-hsk5-ch15",
@@ -1299,7 +1299,7 @@
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk5/ch28",
     "word_count": 307,
-    "out_of_level_pct": 0.2182
+    "out_of_level_pct": 0.215
   },
   {
     "id": "chengyugushi-hsk5-ch29",
@@ -1943,7 +1943,7 @@
     "source": "graded-readers",
     "source_ref": "chuci/hsk4/ch3",
     "word_count": 695,
-    "out_of_level_pct": 0.2518
+    "out_of_level_pct": 0.2475
   },
   {
     "id": "chuci-hsk4-ch04",
@@ -1971,7 +1971,7 @@
     "source": "graded-readers",
     "source_ref": "chuci/hsk4/ch5",
     "word_count": 818,
-    "out_of_level_pct": 0.2176
+    "out_of_level_pct": 0.2164
   },
   {
     "id": "chuci-hsk4-ch06",
@@ -2223,7 +2223,7 @@
     "source": "graded-readers",
     "source_ref": "chuci/hsk5/ch13",
     "word_count": 1872,
-    "out_of_level_pct": 0.2473
+    "out_of_level_pct": 0.2468
   },
   {
     "id": "chuci-hsk6-ch01",
@@ -2293,7 +2293,7 @@
     "source": "graded-readers",
     "source_ref": "chuci/hsk6/ch5",
     "word_count": 429,
-    "out_of_level_pct": 0.2424
+    "out_of_level_pct": 0.2401
   },
   {
     "id": "chuci-hsk6-ch06",
@@ -2377,7 +2377,7 @@
     "source": "graded-readers",
     "source_ref": "chuci/hsk6/ch11",
     "word_count": 596,
-    "out_of_level_pct": 0.2836
+    "out_of_level_pct": 0.2819
   },
   {
     "id": "chuci-hsk6-ch12",
@@ -2419,7 +2419,7 @@
     "source": "graded-readers",
     "source_ref": "chuci/hsk6/ch14",
     "word_count": 459,
-    "out_of_level_pct": 0.2767
+    "out_of_level_pct": 0.2723
   },
   {
     "id": "guwenguanzhi-hsk1-ch01",
@@ -4365,7 +4365,7 @@
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk6/ch5",
     "word_count": 2698,
-    "out_of_level_pct": 0.2902
+    "out_of_level_pct": 0.2898
   },
   {
     "id": "hongloumeng-hsk6-ch06",
@@ -4379,7 +4379,7 @@
     "source": "graded-readers",
     "source_ref": "hongloumeng/hsk6/ch6",
     "word_count": 1828,
-    "out_of_level_pct": 0.2828
+    "out_of_level_pct": 0.2823
   },
   {
     "id": "hongloumeng-hsk6-ch07",
@@ -5527,7 +5527,7 @@
     "source": "graded-readers",
     "source_ref": "liaozhai/hsk5/ch7",
     "word_count": 1464,
-    "out_of_level_pct": 0.2384
+    "out_of_level_pct": 0.2377
   },
   {
     "id": "liaozhai-hsk5-ch08",
@@ -6773,7 +6773,7 @@
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk4/ch2",
     "word_count": 1022,
-    "out_of_level_pct": 0.1967
+    "out_of_level_pct": 0.1947
   },
   {
     "id": "minjiangushi-hsk4-ch03",
@@ -6913,7 +6913,7 @@
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk4/ch12",
     "word_count": 1211,
-    "out_of_level_pct": 0.2263
+    "out_of_level_pct": 0.2254
   },
   {
     "id": "minjiangushi-hsk5-ch01",
@@ -6941,7 +6941,7 @@
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk5/ch2",
     "word_count": 1460,
-    "out_of_level_pct": 0.2459
+    "out_of_level_pct": 0.2445
   },
   {
     "id": "minjiangushi-hsk5-ch03",
@@ -7109,7 +7109,7 @@
     "source": "graded-readers",
     "source_ref": "minjiangushi/hsk6/ch2",
     "word_count": 471,
-    "out_of_level_pct": 0.3248
+    "out_of_level_pct": 0.3227
   },
   {
     "id": "minjiangushi-hsk6-ch03",
@@ -7501,7 +7501,7 @@
     "source": "wikisource",
     "source_ref": "zh.wikisource.org/端午節",
     "word_count": 2535,
-    "out_of_level_pct": 0.2067
+    "out_of_level_pct": 0.2063
   },
   {
     "id": "nahan-hsk7-ch19",
@@ -8047,7 +8047,7 @@
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk4/ch12",
     "word_count": 1818,
-    "out_of_level_pct": 0.2684
+    "out_of_level_pct": 0.2679
   },
   {
     "id": "sanguoyanyi-hsk4-ch13",
@@ -8159,7 +8159,7 @@
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk4/ch20",
     "word_count": 12484,
-    "out_of_level_pct": 0.2565
+    "out_of_level_pct": 0.2563
   },
   {
     "id": "sanguoyanyi-hsk5-ch01",
@@ -8243,7 +8243,7 @@
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk5/ch6",
     "word_count": 1575,
-    "out_of_level_pct": 0.3321
+    "out_of_level_pct": 0.3327
   },
   {
     "id": "sanguoyanyi-hsk5-ch07",
@@ -8257,7 +8257,7 @@
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk5/ch7",
     "word_count": 14513,
-    "out_of_level_pct": 0.3308
+    "out_of_level_pct": 0.3307
   },
   {
     "id": "sanguoyanyi-hsk5-ch08",
@@ -8607,7 +8607,7 @@
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk5/ch32",
     "word_count": 519,
-    "out_of_level_pct": 0.3237
+    "out_of_level_pct": 0.3218
   },
   {
     "id": "sanguoyanyi-hsk5-ch33",
@@ -8621,7 +8621,7 @@
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk5/ch33",
     "word_count": 302,
-    "out_of_level_pct": 0.3411
+    "out_of_level_pct": 0.3377
   },
   {
     "id": "sanguoyanyi-hsk5-ch34",
@@ -8747,7 +8747,7 @@
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk5/ch42",
     "word_count": 17179,
-    "out_of_level_pct": 0.3028
+    "out_of_level_pct": 0.3027
   },
   {
     "id": "sanguoyanyi-hsk6-ch01",
@@ -9111,7 +9111,7 @@
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk6/ch26",
     "word_count": 578,
-    "out_of_level_pct": 0.3806
+    "out_of_level_pct": 0.3789
   },
   {
     "id": "sanguoyanyi-hsk6-ch27",
@@ -9279,7 +9279,7 @@
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk6/ch35-4",
     "word_count": 2604,
-    "out_of_level_pct": 0.3821
+    "out_of_level_pct": 0.3817
   },
   {
     "id": "sanguoyanyi-hsk6-ch35-5",
@@ -9293,7 +9293,7 @@
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk6/ch35-5",
     "word_count": 3603,
-    "out_of_level_pct": 0.363
+    "out_of_level_pct": 0.3628
   },
   {
     "id": "sanguoyanyi-hsk6-ch35-6",
@@ -9965,7 +9965,7 @@
     "source": "graded-readers",
     "source_ref": "shijing/hsk4/ch1",
     "word_count": 445,
-    "out_of_level_pct": 0.2157
+    "out_of_level_pct": 0.2135
   },
   {
     "id": "shijing-hsk4-ch02",
@@ -10021,7 +10021,7 @@
     "source": "graded-readers",
     "source_ref": "shijing/hsk4/ch5",
     "word_count": 373,
-    "out_of_level_pct": 0.2654
+    "out_of_level_pct": 0.2627
   },
   {
     "id": "shijing-hsk4-ch06",
@@ -10077,7 +10077,7 @@
     "source": "graded-readers",
     "source_ref": "shijing/hsk4/ch9",
     "word_count": 377,
-    "out_of_level_pct": 0.2865
+    "out_of_level_pct": 0.2838
   },
   {
     "id": "shijing-hsk4-ch10",
@@ -10203,7 +10203,7 @@
     "source": "graded-readers",
     "source_ref": "shijing/hsk5/ch6",
     "word_count": 658,
-    "out_of_level_pct": 0.2675
+    "out_of_level_pct": 0.266
   },
   {
     "id": "shijing-hsk5-ch07",
@@ -10217,7 +10217,7 @@
     "source": "graded-readers",
     "source_ref": "shijing/hsk5/ch7",
     "word_count": 681,
-    "out_of_level_pct": 0.1938
+    "out_of_level_pct": 0.1909
   },
   {
     "id": "shijing-hsk5-ch08",
@@ -10427,7 +10427,7 @@
     "source": "graded-readers",
     "source_ref": "shijing/hsk6/ch5",
     "word_count": 392,
-    "out_of_level_pct": 0.2679
+    "out_of_level_pct": 0.2653
   },
   {
     "id": "shijing-hsk6-ch06",
@@ -12863,7 +12863,7 @@
     "source": "graded-readers",
     "source_ref": "songci/hsk4/ch10",
     "word_count": 288,
-    "out_of_level_pct": 0.2292
+    "out_of_level_pct": 0.2222
   },
   {
     "id": "songci-hsk4-ch11",
@@ -13003,7 +13003,7 @@
     "source": "graded-readers",
     "source_ref": "songci/hsk5/ch8",
     "word_count": 802,
-    "out_of_level_pct": 0.2531
+    "out_of_level_pct": 0.2519
   },
   {
     "id": "songci-hsk5-ch09",
@@ -13017,7 +13017,7 @@
     "source": "graded-readers",
     "source_ref": "songci/hsk5/ch9",
     "word_count": 792,
-    "out_of_level_pct": 0.2601
+    "out_of_level_pct": 0.2614
   },
   {
     "id": "songci-hsk5-ch10",
@@ -13045,7 +13045,7 @@
     "source": "graded-readers",
     "source_ref": "songci/hsk5/ch11",
     "word_count": 680,
-    "out_of_level_pct": 0.2103
+    "out_of_level_pct": 0.2074
   },
   {
     "id": "songci-hsk5-ch12",
@@ -13241,7 +13241,7 @@
     "source": "graded-readers",
     "source_ref": "songci/hsk6/ch9",
     "word_count": 906,
-    "out_of_level_pct": 0.2881
+    "out_of_level_pct": 0.2892
   },
   {
     "id": "songci-hsk6-ch10",
@@ -13577,7 +13577,7 @@
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk3/ch2",
     "word_count": 343,
-    "out_of_level_pct": 0.2536
+    "out_of_level_pct": 0.2566
   },
   {
     "id": "sunzibingfa-hsk3-ch03",
@@ -14067,7 +14067,7 @@
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk6/ch1",
     "word_count": 1331,
-    "out_of_level_pct": 0.2119
+    "out_of_level_pct": 0.2149
   },
   {
     "id": "sunzibingfa-hsk6-ch02",
@@ -14165,7 +14165,7 @@
     "source": "graded-readers",
     "source_ref": "sunzibingfa/hsk6/ch8",
     "word_count": 486,
-    "out_of_level_pct": 0.1461
+    "out_of_level_pct": 0.144
   },
   {
     "id": "sunzibingfa-hsk6-ch09",
@@ -14879,7 +14879,7 @@
     "source": "graded-readers",
     "source_ref": "tangshi/hsk5/ch6",
     "word_count": 910,
-    "out_of_level_pct": 0.3374
+    "out_of_level_pct": 0.3363
   },
   {
     "id": "tangshi-hsk5-ch07",
@@ -15005,7 +15005,7 @@
     "source": "graded-readers",
     "source_ref": "tangshi/hsk6/ch3",
     "word_count": 353,
-    "out_of_level_pct": 0.2975
+    "out_of_level_pct": 0.2946
   },
   {
     "id": "tangshi-hsk6-ch04",
@@ -16027,7 +16027,7 @@
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk4/ch27",
     "word_count": 513,
-    "out_of_level_pct": 0.2963
+    "out_of_level_pct": 0.2904
   },
   {
     "id": "xiyouji-hsk4-ch28",
@@ -16041,7 +16041,7 @@
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk4/ch28",
     "word_count": 1582,
-    "out_of_level_pct": 0.2566
+    "out_of_level_pct": 0.256
   },
   {
     "id": "xiyouji-hsk5-ch01",
