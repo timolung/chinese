@@ -1,6 +1,8 @@
-// The answer tile: sentence with tappable words, audio, pinyin, English.
+// The answered sentence, where the question was: tappable words, its sound, pinyin and
+// English, and right below it what a grammar pattern in it means.
 
 import { useEffect, useRef } from "react";
+import { PatternLine } from "../sentences/PatternLine.tsx";
 import { SentencePlayButton } from "../sentences/SentencePlayButton.tsx";
 import { segmentSentence } from "../sentences/segments.ts";
 import type { Sentence } from "../sentences/types.ts";
@@ -10,46 +12,49 @@ import { Tap, useIsVocab } from "./Tap.tsx";
 export function SentenceReveal({
   sentence,
   srcRef,
-  autoPlay = true,
   onWordTap,
+  asked,
+  right = false,
 }: {
   sentence: Sentence;
   srcRef: string;
-  autoPlay?: boolean;
   onWordTap?: (word: string) => void;
+  asked?: Map<number, boolean>; // the words that were blank, by place in `tok`: filled in right?
+  right?: boolean; // the sentence was built right
 }) {
   const revealRef = useRef<HTMLDivElement>(null);
   const isVocab = useIsVocab();
-  // Tall exercises (word order) can push this under the fixed bottom
-  // bar; bring it into view when it appears.
+  // The page may have been scrolled down to the choices.
   useEffect(() => {
     revealRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, []);
+  let tokIndex = -1;
   return (
-    <div
-      ref={revealRef}
-      className="scroll-mb-32 space-y-1 rounded-lg border border-border bg-surface p-4"
-    >
-      <div className="flex items-start justify-between gap-3">
-        <p className="zh text-2xl text-text">
-          {segmentSentence(sentence).map((seg, i) =>
-            seg.kind === "token" ? (
-              <Tap key={i} word={seg.text} onWordTap={onWordTap} isVocab={isVocab} />
-            ) : (
-              <span key={i}>{seg.text}</span>
-            ),
-          )}
-        </p>
-        <SentencePlayButton
-          key={sentence.id}
-          sentence={sentence}
-          srcRef={srcRef}
-          autoPlay={autoPlay && getSoundOn("practiceAnswers")}
-          className="h-9 w-9 shrink-0 rounded-full text-base"
-        />
+    <div ref={revealRef} className="scroll-mt-4 scroll-mb-32 space-y-2">
+      <div
+        className={"space-y-1 rounded-lg border bg-surface p-4 " + (right ? "animate-right border-accent" : "border-border")}
+      >
+        <div className="flex items-start justify-between gap-3">
+          <p className="zh text-2xl text-text">
+            {segmentSentence(sentence).map((seg, i) => {
+              if (seg.kind !== "token") return <span key={i}>{seg.text}</span>;
+              const filled = asked?.get(++tokIndex);
+              const color = filled === undefined ? "" : filled ? "text-accent" : "text-[var(--warn)]";
+              return <Tap key={i} word={seg.text} onWordTap={onWordTap} isVocab={isVocab} className={color} />;
+            })}
+          </p>
+          <SentencePlayButton
+            key={sentence.id}
+            sentence={sentence}
+            srcRef={srcRef}
+            autoPlay={getSoundOn("practiceAnswers")}
+            className="h-11 w-11 shrink-0 rounded-full text-base"
+          />
+        </div>
+        <p className="text-base text-text-muted">{sentence.py}</p>
+        <p className="text-base text-text-dim">{sentence.en}</p>
       </div>
-      <p className="text-base text-text-muted">{sentence.py}</p>
-      <p className="text-base text-text-dim">{sentence.en}</p>
+      <PatternLine sentence={sentence} />
     </div>
   );
 }

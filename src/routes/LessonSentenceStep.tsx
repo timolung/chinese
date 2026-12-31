@@ -10,7 +10,7 @@ import { noteMixUps } from "../mix-ups/store.ts";
 import { Question } from "../replies/Question.tsx";
 import { ExerciseShell } from "../sentence-practice/ExerciseShell.tsx";
 import type { ExerciseProps } from "../sentence-practice/exerciseProps.ts";
-import { EXERCISE, showsOwnAnswer } from "../sentence-practice/exercises.ts";
+import { EXERCISE, isTyped } from "../sentence-practice/exercises.ts";
 import { shortGloss } from "../sentence-practice/HintButton.tsx";
 import type { Grade, Item, Result } from "../sentence-practice/types.ts";
 import type { FullCtx } from "../sentence-practice/useBuildCtx.ts";
@@ -136,15 +136,11 @@ export function LessonSentenceStep({
       total={0}
       type={question ? "reply" : item.type}
       retry={false}
-      sentence={sentence}
-      srcRef={srcRef}
       result={result}
       onNext={next}
       onExit={() => {}}
-      onWordTap={onWordTap}
-      showReveal={!showsOwnAnswer(item.type)}
     >
-      {showsOwnAnswer(item.type) ? <WordHelp words={help} /> : null}
+      {isTyped(item.type) ? <WordHelp words={help} /> : null}
       {question ? (
         <WordOrder
           {...exercise}

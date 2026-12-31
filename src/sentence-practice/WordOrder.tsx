@@ -1,6 +1,7 @@
 // Build the sentence from shuffled tiles; decoy tiles must be left out.
-// The right order grades itself (Next); otherwise the answer shows with a
-// bottom bar to self-grade, and a grade moves on.
+// Once checked, the sentence takes the place of the question. The right order
+// grades itself (Next); otherwise what you built stays below it, with a bottom
+// bar to self-grade, and a grade moves on.
 
 import { useState, type ReactNode } from "react";
 import { answerSound } from "../feedback/answerSound.ts";
@@ -97,76 +98,87 @@ export function WordOrder({
   return (
     <div className="space-y-5">
       {prompt?.(done)}
-      <div className="flex items-start justify-between gap-3">
-        {/* With decoys the meaning is needed to know which tiles belong. */}
-        {prompt ? (
-          <p className="text-base text-text-muted">
-            Use {sentence.tok.length} of the {tiles.length} words.
-          </p>
-        ) : tiles.some((t) => t.decoy) ? (
-          <div className="space-y-1">
-            <p className="font-display text-xl text-text">{sentence.en}</p>
-            <LiteralToggle glosses={literal} />
-          </div>
-        ) : (
-          <p className="text-base text-text-muted">Use all the words.</p>
-        )}
-        {wordHints ? null : (
-          <HintButton level={hint} count={hintCount} onCycle={() => setTapped(nextHint(tapped))} />
-        )}
-      </div>
-      <div
-        className={
-          "flex min-h-[5.75rem] flex-wrap gap-2 rounded-lg border border-dashed p-2 " +
-          (!done
-            ? "border-border"
-            : missed
-              ? "border-[var(--warn)]"
-              : "animate-right border-[var(--accent)]")
-        }
-        {...(done ? {} : container)}
-      >
-        {placed.map((i, pos) => (
-          <button
-            key={i}
-            disabled={done}
-            {...tile(pos)}
-            data-tap="none"
-            className={
-              tileCls +
-              " touch-none select-none [-webkit-touch-callout:none]" +
-              (dragging === pos ? " scale-110 shadow-md" : "") +
-              (done && tiles[i].decoy
-                ? " animate-wrong border-[var(--warn)]/60 text-[var(--warn)] line-through"
-                : " border-accent-border bg-accent-bg")
-            }
-          >
-            {label(i)}
-          </button>
-        ))}
-      </div>
-      <div className="flex flex-wrap gap-2">
-        {tiles.map((t, i) => (
-          <button
-            key={i}
-            disabled={used.has(i) || done}
-            onClick={() => {
-              setPlaced([...placed, i]);
-              if (!heard) autoSpeak("sentenceWords", t.text); // or it could be matched by ear
-            }}
-            className={
-              tileCls +
-              (used.has(i)
-                ? " border-border text-transparent"
-                : done && t.decoy
-                  ? " border-border text-text-dim line-through"
+      {done ? (
+        <>
+          <SentenceReveal
+            sentence={sentence}
+            srcRef={srcRef ?? ""}
+            onWordTap={onWordTap}
+            right={result?.grade === "correct"}
+          />
+          {prompt ? null : <LiteralToggle glosses={literal} />}
+        </>
+      ) : (
+        <div className="flex items-start justify-between gap-3">
+          {/* With decoys the meaning is needed to know which tiles belong. */}
+          {prompt ? (
+            <p className="text-base text-text-muted">
+              Use {sentence.tok.length} of the {tiles.length} words.
+            </p>
+          ) : tiles.some((t) => t.decoy) ? (
+            <div className="space-y-1">
+              <p className="font-display text-xl text-text">{sentence.en}</p>
+              <LiteralToggle glosses={literal} />
+            </div>
+          ) : (
+            <p className="text-base text-text-muted">Use all the words.</p>
+          )}
+          {wordHints ? null : (
+            <HintButton level={hint} count={hintCount} onCycle={() => setTapped(nextHint(tapped))} />
+          )}
+        </div>
+      )}
+      {/* Built right, it is the sentence above. */}
+      {done && !missed ? null : (
+        <div
+          className={
+            "flex min-h-[5.75rem] flex-wrap gap-2 rounded-lg border border-dashed p-2 " +
+            (done ? "border-[var(--warn)]" : "border-border")
+          }
+          {...(done ? {} : container)}
+        >
+          {placed.map((i, pos) => (
+            <button
+              key={i}
+              disabled={done}
+              {...tile(pos)}
+              data-tap="none"
+              className={
+                tileCls +
+                " touch-none select-none [-webkit-touch-callout:none]" +
+                (dragging === pos ? " scale-110 shadow-md" : "") +
+                (done && tiles[i].decoy
+                  ? " animate-wrong border-[var(--warn)]/60 text-[var(--warn)] line-through"
+                  : " border-accent-border bg-accent-bg")
+              }
+            >
+              {label(i)}
+            </button>
+          ))}
+        </div>
+      )}
+      {done ? null : (
+        <div className="flex flex-wrap gap-2">
+          {tiles.map((t, i) => (
+            <button
+              key={i}
+              disabled={used.has(i)}
+              onClick={() => {
+                setPlaced([...placed, i]);
+                if (!heard) autoSpeak("sentenceWords", t.text); // or it could be matched by ear
+              }}
+              className={
+                tileCls +
+                (used.has(i)
+                  ? " border-border text-transparent"
                   : " border-border bg-surface hover:border-accent-border")
-            }
-          >
-            {label(i)}
-          </button>
-        ))}
-      </div>
+              }
+            >
+              {label(i)}
+            </button>
+          ))}
+        </div>
+      )}
       {!done ? (
         <div>
           <button
@@ -179,16 +191,7 @@ export function WordOrder({
           {below}
         </div>
       ) : null}
-      {missed && !result ? (
-        <>
-          <SentenceReveal
-            sentence={sentence}
-            srcRef={srcRef ?? ""}
-            onWordTap={onWordTap}
-          />
-          <GradeBar onGrade={grade} />
-        </>
-      ) : null}
+      {missed && !result ? <GradeBar onGrade={grade} /> : null}
     </div>
   );
 }

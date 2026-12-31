@@ -9,7 +9,7 @@ export function Listen(props: ExerciseProps) {
   return (
     <WordOrder
       {...props}
-      prompt={() => (
+      prompt={(done) => done ? null : ( // the answer has its own sound
         <div className="flex items-center justify-center gap-4">
           <SentencePlayButton sentence={sentence} srcRef={srcRef} autoPlay className="h-20 w-20 rounded-full text-3xl" />
           <SentencePlayButton sentence={sentence} srcRef={srcRef} slow className="h-13 w-13 rounded-full text-sm" />

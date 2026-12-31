@@ -6,6 +6,7 @@
 import { useState } from "react";
 import { answerSound } from "../feedback/answerSound.ts";
 import { stopSentence } from "../sentences/playSentence.ts";
+import { PatternLine } from "../sentences/PatternLine.tsx";
 import { segmentSentence } from "../sentences/segments.ts";
 import { SentencePlayButton } from "../sentences/SentencePlayButton.tsx";
 import { getSoundOn } from "../settings/useSoundPref.ts";
@@ -99,6 +100,7 @@ export function Read({
           <LiteralToggle glosses={literal} />
         </div>
       ) : null}
+      {done ? <PatternLine sentence={sentence} /> : null}
       {checked && !result ? <GradeBar onGrade={grade} /> : null}
     </div>
   );

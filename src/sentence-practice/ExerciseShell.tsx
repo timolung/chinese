@@ -1,11 +1,8 @@
-// Frame around one exercise: progress, exit, post-answer reveal, Next.
+// Frame around one exercise: progress, exit, Next. The exercise shows its own answer.
 
 import { useEffect, type ReactNode } from "react";
 import { ExitPanda } from "../panda/ExitPanda.tsx";
-import { PatternLine } from "../sentences/PatternLine.tsx";
-import type { Sentence } from "../sentences/types.ts";
 import type { Result } from "./types.ts";
-import { SentenceReveal } from "./SentenceReveal.tsx";
 import { stopSentence } from "../sentences/playSentence.ts";
 import { SettingsButton } from "../settings/SettingsButton.tsx";
 
@@ -23,14 +20,9 @@ export function ExerciseShell({
   total,
   type,
   retry,
-  sentence,
-  srcRef,
   result,
   onNext,
   onExit,
-  onWordTap,
-  autoPlayReveal = true,
-  showReveal = true,
   header,
   children,
 }: {
@@ -38,18 +30,9 @@ export function ExerciseShell({
   total: number;
   type: keyof typeof TITLE;
   retry: boolean;
-  sentence: Sentence;
-  srcRef: string;
   result: Result | null;
   onNext: () => void;
   onExit: () => void;
-  onWordTap?: (word: string) => void;
-  // False when the exercise already auto-played the sentence (translate
-  // reference box), so the reveal doesn't play it twice.
-  autoPlayReveal?: boolean;
-  // False when the exercise shows its own answer tile (translate), so
-  // the answer doesn't jump to a second tile after grading.
-  showReveal?: boolean;
   // Replaces the exit / counter / progress bar row.
   header?: ReactNode;
   children: ReactNode;
@@ -96,16 +79,6 @@ export function ExerciseShell({
         {TITLE[type]}
       </h1>
       {children}
-
-      {result ? <PatternLine sentence={sentence} /> : null}
-      {result && showReveal ? (
-        <SentenceReveal
-          sentence={sentence}
-          srcRef={srcRef}
-          autoPlay={autoPlayReveal}
-          onWordTap={onWordTap}
-        />
-      ) : null}
 
       {result ? (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-bg/95 backdrop-blur">

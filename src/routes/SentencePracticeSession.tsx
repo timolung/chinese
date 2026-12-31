@@ -11,7 +11,7 @@ import { noteMixUps } from "../mix-ups/store.ts";
 import { requeueItems } from "../sentence-practice/buildItems.ts";
 import { buildDeck } from "../sentence-practice/deck.ts";
 import { ExerciseShell } from "../sentence-practice/ExerciseShell.tsx";
-import { EXERCISE, showsOwnAnswer } from "../sentence-practice/exercises.ts";
+import { EXERCISE } from "../sentence-practice/exercises.ts";
 import { Recap } from "../sentence-practice/Recap.tsx";
 import {
   isAnswered,
@@ -127,16 +127,12 @@ export function SentencePracticeSession() {
       total={session.items.length}
       type={item.type}
       retry={item.attempt === 2}
-      sentence={sentence}
-      srcRef={ctx.corpus.srcRef}
       result={result}
       onNext={session.next}
       onExit={() => {
         void flushProgressNow();
         navigate("/review/sentences");
       }}
-      onWordTap={onWordTap}
-      showReveal={!showsOwnAnswer(item.type)}
     >
       <Exercise
         key={session.index}

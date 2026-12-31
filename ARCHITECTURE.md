@@ -490,7 +490,8 @@ don't use it.
   the card (`NewWords.tsx`). The words of its sentence have none: a tap opens their card.
   Until a question is answered (also a reply or a mix-up) only new words have the dotted line.
   The English of a fill-in always starts hidden.
-  After an answer, also in lessons, a line says what a pattern means whose words don't tell (什么都 = everything, `sentences/patterns.ts`,
+  Once answered, the sentence with its sound, pinyin and English takes the place of the question (`SentenceReveal.tsx`),
+  so nothing has to be scrolled to; typed ones keep the question. Right below, also in lessons, a line says what a pattern means whose words don't tell (什么都 = everything, `sentences/patterns.ts`,
   hand-picked); a tap opens the grammar note.
 - **Replies** (`replies`): a question, and tiles to build its reply, with a tile or two that don't
   belong. It is word order (`sentence-practice/WordOrder.tsx`) with the question in place of the English.

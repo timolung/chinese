@@ -9,5 +9,5 @@ import { WordOrder } from "./WordOrder.tsx";
 
 export const EXERCISE = { fill: FillIn, order: WordOrder, listen: Listen, translate: Translate, read: Read };
 
-// Shows (and plays) its own answer tile, so the shell shouldn't add one.
-export const showsOwnAnswer = (type: ExerciseType) => type === "translate" || type === "read";
+// Typed: the question stays above what was typed, with the answer below to compare.
+export const isTyped = (type: ExerciseType) => type === "translate" || type === "read";

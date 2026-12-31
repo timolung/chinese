@@ -90,12 +90,9 @@ function Round({ replies, srcRef }: { replies: Reply[]; srcRef: string }) {
       total={turns.length}
       type="reply"
       retry={item.attempt === 2}
-      sentence={reply.a}
-      srcRef={srcRef}
       result={result}
       onNext={onNext}
       onExit={leave}
-      onWordTap={onWordTap}
     >
       <WordOrder
         key={index}
