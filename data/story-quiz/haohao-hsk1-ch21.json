@@ -1,0 +1,5 @@
+[
+  {"q": "他几点上班？", "qEn": "What time does he start work?", "choices": [["九点", "nine o'clock"],["八点半", "half past eight"]], "para": 1, "quote": "我九点上班"},
+  {"q": "八点半，他想喝什么？", "qEn": "What does he want to drink at half past eight?", "choices": [["茶", "tea"],["水", "water"]], "para": 3, "quote": "我想喝点茶"},
+  {"q": "他今天上班吗？", "qEn": "Is he working today?", "choices": [["不上班", "No"],["上班", "Yes"]], "para": 7, "quote": "我今天不上班"}
+]

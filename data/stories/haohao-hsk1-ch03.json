@@ -1,0 +1,25 @@
+{
+ "id": "haohao-hsk1-ch03",
+ "title_zh": "是你吗？",
+ "title_raw": "是你吗？",
+ "title_en": "Is That You?",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "pronouns",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch03",
+ "word_count": 29,
+ "out_of_level_pct": 0.1034,
+ "paragraphs_raw": [
+  "“你好！是你吗？”",
+  "“是我！你好吗？”",
+  "“我很好，谢谢。他好吗？”",
+  "“他很好。他是好人。”",
+  "“她好吗？”",
+  "“她不好。”",
+  "“对不起。”",
+  "“没关系。再见！”"
+ ]
+}

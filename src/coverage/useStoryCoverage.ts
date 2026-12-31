@@ -1,7 +1,8 @@
 // Readability scores for the current user, recomputed as words are learned.
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useKnownCharacters } from "../data/knownCharacters.ts";
+import { isFirstStory } from "../data/firstLessons.ts";
+import { useKnownCharacters, useMetCharacters } from "../data/knownCharacters.ts";
 import { scoreStory, type CharCounts, type Score } from "./coverage.ts";
 import { loadStoryChars } from "./storyCharsStore.ts";
 
@@ -11,6 +12,7 @@ export function useStoryCoverage(): {
   retry: () => void;
 } {
   const known = useKnownCharacters();
+  const met = useMetCharacters();
   const [stories, setStories] = useState<Map<string, CharCounts> | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -33,10 +35,10 @@ export function useStoryCoverage(): {
     return (id: string) => {
       const s = stories?.get(id);
       if (!s) return null;
-      if (!cache.has(id)) cache.set(id, scoreStory(s, known));
+      if (!cache.has(id)) cache.set(id, scoreStory(s, isFirstStory(id) ? met : known));
       return cache.get(id)!;
     };
-  }, [stories, known]);
+  }, [stories, known, met]);
 
   return {
     status: stories ? "ready" : failed ? "failed" : "loading",

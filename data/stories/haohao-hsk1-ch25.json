@@ -1,0 +1,26 @@
+{
+ "id": "haohao-hsk1-ch25",
+ "title_zh": "下雨了",
+ "title_raw": "下雨了",
+ "title_en": "It's Raining",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "weather",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch25",
+ "word_count": 58,
+ "out_of_level_pct": 0.0862,
+ "paragraphs_raw": [
+  "“下雨了！我不喜欢下雨。”",
+  "“你怎么回家？”",
+  "“我妈妈会来。她说她五点来。”",
+  "“现在五点半了。她怎么没有来？”",
+  "“她没有来，那我去你家吧！”",
+  "“好，来吧！我家有水果。你喜欢水果吗？”",
+  "“喜欢！看，我妈妈来了！”",
+  "“那你回家吧。”",
+  "“不，妈妈也喜欢水果！”"
+ ]
+}

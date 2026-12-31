@@ -1,0 +1,5 @@
+[
+  {"q": "这是哪国菜？", "qEn": "Which country's food is it?", "choices": [["中国菜", "Chinese food"],["不是中国菜", "not Chinese food"]], "para": 2, "quote": "这是中国菜"},
+  {"q": "他要米饭吗？", "qEn": "Does he want rice?", "choices": [["要", "Yes"],["不要", "No"]], "para": 5, "quote": "要。我也要水果"},
+  {"q": "那个水果是他的吗？", "qEn": "Is that fruit his?", "choices": [["不是", "No"],["是", "Yes"]], "para": 8, "quote": "那个不是您的"}
+]

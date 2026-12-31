@@ -52,8 +52,10 @@ import type { Place } from "../settings/places.ts";
 import { useRoundData } from "../select-all/useRoundData.ts";
 import { lessonCheck, type LessonCheck } from "./lessonCheck.ts";
 import { LessonCheckStep } from "./LessonCheckStep.tsx";
-import { hasOtherFill, isChineseFirst, stageItem } from "./lessonItem.ts";
+import { hasOtherFill, stageItem } from "./lessonItem.ts";
+import { lessonStageItem } from "./lessonReply.ts";
 import { lessonCard, lessonReviewItem, lookalikeIn } from "./lessonReviewItem.ts";
+import { useQuestions } from "../replies/questionStore.ts";
 import { LessonPartFour } from "./LessonPartFour.tsx";
 import { LessonSentenceStep } from "./LessonSentenceStep.tsx";
 import { LessonStoryStep } from "./LessonStoryStep.tsx";
@@ -71,6 +73,7 @@ export function LessonSession() {
   const picked = useRef<{ key: string; item: Item | null }>(null);
   const pickedCard = useRef<{ key: string; card: Vocab | null }>(null);
   const roundData = useRoundData();
+  const questions = useQuestions();
   const pickedCheck = useRef<{ key: string; item: LessonCheck | null }>(null);
 
   useEffect(newStreak, [activeId]);
@@ -290,7 +293,7 @@ export function LessonSession() {
       key={key}
       ctx={ctx}
       build={() =>
-        stage === "flash" ? null : stageItem(ctx, word, stage, isChineseFirst(run), peers)
+        stage === "flash" ? null : lessonStageItem(ctx, run, word, stage, questions, peers)
       }
       turn={run.turn}
       header={header("sentences")}

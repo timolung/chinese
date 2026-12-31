@@ -1,0 +1,5 @@
+[
+  {"q": "现在几点？", "qEn": "What time is it now?", "choices": [["七点半", "half past seven"],["五点", "five o'clock"]], "para": 0, "quote": "现在七点半"},
+  {"q": "不想去学校的人是谁？", "qEn": "Who doesn't want to go to school?", "choices": [["老师", "the teacher"],["学生", "a student"]], "para": 8, "quote": "你是老师"},
+  {"q": "老师几点回家？", "qEn": "What time does the teacher come home?", "choices": [["下午五点", "five in the afternoon"],["上午九点", "nine in the morning"]], "para": 6, "quote": "你下午五点回家"}
+]

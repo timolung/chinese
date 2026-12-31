@@ -1,0 +1,5 @@
+[
+  {"q": "史传文学以哪本书为代表？", "qEn": "Which book represents historical biography?", "choices": [["《史记》", "Records of the Grand Historian"], ["《情史》", "History of Love"]], "para": 1, "quote": "史传文学，以《史记》为代表"},
+  {"q": "《世说新语》关注的是什么？", "qEn": "What does A New Account of the Tales of the World focus on?", "choices": [["人物瞬间的行为、言语和表情", "people's passing actions, words and expressions"], ["历史大事", "great historical events"]], "para": 1, "quote": "而是人物瞬间的行为、言语和表情"},
+  {"q": "《世说新语》的故事长吗？", "qEn": "Are its stories long?", "choices": [["很短", "No, very short"], ["很长", "Yes, very long"]], "para": 1, "quote": "但故事极为简短"}
+]

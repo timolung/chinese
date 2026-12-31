@@ -27,6 +27,10 @@ const INDEX_PATH = join(REPO_ROOT, "data", "stories.index.json");
 const WORDS_PATH = join(REPO_ROOT, "data", "story-words.json");
 const CHARS_PATH = join(REPO_ROOT, "data", "story-chars.json");
 
+const readData = (name) => JSON.parse(readFileSync(join(REPO_ROOT, "data", name), "utf8"));
+const FIRST_LESSONS = readData("first-lessons.json");
+const wordId = new Map(readData("vocab.json").map((v) => [v.simplified, v.id]).reverse());
+
 function rawTitle(story) {
   if (typeof story.title_raw === "string") return story.title_raw;
   if (Array.isArray(story.title_tokens))
@@ -54,6 +58,18 @@ function vocabCounts(words) {
   for (const { vocab_id } of words)
     if (vocab_id) counts[vocab_id] = (counts[vocab_id] ?? 0) + 1;
   return counts;
+}
+
+// 你好 and 六十七 are split as one word. The stories of the first lessons are written
+// for the five words of theirs, so those count inside a longer one too.
+function addLessonWords(story, counts) {
+  const n = story.id.match(/^haohao-hsk1-ch(\d+)$/)?.[1];
+  if (!n) return;
+  const text = rawParagraphs(story).join("\n");
+  for (const word of FIRST_LESSONS[n - 1].words) {
+    const id = wordId.get(word);
+    counts[id] ??= text.split(word).length - 1;
+  }
 }
 
 function charCounts(story) {
@@ -107,6 +123,7 @@ function main() {
     const words = wordTokens(story);
     entries.push(indexEntry(story, words));
     storyWords[story.id] = vocabCounts(words);
+    addLessonWords(story, storyWords[story.id]);
     storyChars[story.id] = charCounts(story);
   }
   entries.sort((a, b) => a.id.localeCompare(b.id));

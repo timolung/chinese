@@ -1,0 +1,28 @@
+{
+ "id": "haohao-hsk1-ch12",
+ "title_zh": "这是谁的书？",
+ "title_raw": "这是谁的书？",
+ "title_en": "Whose Book Is This?",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "pronouns",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch12",
+ "word_count": 49,
+ "out_of_level_pct": 0.1429,
+ "paragraphs_raw": [
+  "“这是谁的书？”",
+  "“这是我的书。”",
+  "“那本呢？”",
+  "“那本也是我的。”",
+  "“这本书叫什么名字？”",
+  "“这本书叫《你好，好好》。”",
+  "“你有几本书？”",
+  "“我有九十八本书。你呢？”",
+  "“我没有书。”",
+  "“没有？这本书是你的！”",
+  "“谢谢你！”"
+ ]
+}

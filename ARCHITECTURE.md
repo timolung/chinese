@@ -100,6 +100,7 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/sentences-adapted.json` | `import-adapted-sentences.mjs` | 2,429 more, a second sentence for HSK 5–9 words that had one, written around a real use of the word (`for`); no recordings, 600 KB | as above |
 | `data/sentences-first.json` | `import-first-sentences.mjs` | 480 easy ones for the first lessons, made only of their words; no recordings, 80 KB | as above |
 | `data/replies.json` | written by hand from story dialogue (`from`) | 40 questions with a reply, and the words that don't belong in it | `src/replies` |
+| `data/reply-questions.json` | `import-reply-questions.mjs`, from lines written by hand | a question for one of the app's sentences (`for`), so it can be built as a reply, and the words that don't belong in it | lessons (`src/routes/lessonReply.ts`), `src/replies` |
 | `data/grammar-points.json` | `import-sentence-corpus.mjs` | 70 grammar points for HSK 1–2 with sentence counts | grammar browser |
 | `data/grammar-notes.json` | `import-grammar-notes.mjs` | 421 grammar points for HSK 3–9, each with a note and the ids of up to 40 sentences, 170 KB | grammar browser (lazy) |
 | `data/sentence-literal.json` | `build-sentence-literal.mjs` | `{ [sentenceId]: gloss per tok }`, 1.6 MB | sentence practice, lessons (lazy) |
@@ -134,6 +135,11 @@ in both 真有其事 each chapter is an event on its own, 一百二十个孩子 
 [book] [chapter ...]` checks them: every word used 3 times or more, and at
 least 95% of the text made of words learned by then. Run it after editing
 one. A new book goes in its `BOOKS`.
+
+`haohao-hsk1` (你好，好好, 30 very short dialogues) closes the set first lessons:
+chapter n has the five words of lesson n of `data/first-lessons.json` and no
+character from a later one (`src/routes/firstStories.test.ts`). Change the list and
+the chapters have to follow.
 
 Read by scripts only, never shipped. The hand-curated ones are where to
 correct a wrong meaning or reading, followed by rerunning the script:
@@ -420,7 +426,9 @@ don't use it.
   word rests until the next, and the recap says it needs more practice. A word
   rated Again on its first flashcard gets two fill-ins, if it has two
   sentences. Redoing a lesson
-  prefers sentences it hasn't had (`lessonItem.ts`). Sentences with a
+  prefers sentences it hasn't had (`lessonItem.ts`). Two words of a lesson build the reply
+  to a question instead of putting a sentence in order, where one of their sentences has a
+  question with at most two words not met yet (`lessonReply.ts`). Sentences with a
   recording are favoured over ones the browser reads out
   (`sentence-practice/preferRecorded.ts`). For a word with several readings,
   two sentences in three or more use the one on its card, and the others share the

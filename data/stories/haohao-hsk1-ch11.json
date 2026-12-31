@@ -1,0 +1,24 @@
+{
+ "id": "haohao-hsk1-ch11",
+ "title_zh": "九个女儿",
+ "title_raw": "九个女儿",
+ "title_en": "Nine Daughters",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "pronouns",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch11",
+ "word_count": 37,
+ "out_of_level_pct": 0.2432,
+ "paragraphs_raw": [
+  "“你家有几个人？”",
+  "“我家有十一个人。”",
+  "“十一个人！你有几个儿子？”",
+  "“我没有儿子。我有女儿。”",
+  "“你有几个女儿？”",
+  "“我有九个女儿。你有女儿吗？”",
+  "“没有。我有九个儿子！”"
+ ]
+}

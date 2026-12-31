@@ -1,0 +1,5 @@
+[
+  {"q": "这个杯子多少钱？", "qEn": "How much is this cup?", "choices": [["八十块", "eighty yuan"],["三块", "three yuan"]], "para": 2, "quote": "这个杯子八十块钱"},
+  {"q": "他有多少钱？", "qEn": "How much money does he have?", "choices": [["三块", "three yuan"],["八十块", "eighty yuan"]], "para": 5, "quote": "我有三块钱"},
+  {"q": "他买什么？", "qEn": "What does he buy?", "choices": [["水", "water"],["杯子", "a cup"]], "para": 7, "quote": "我买水"}
+]

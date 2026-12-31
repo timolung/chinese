@@ -3,6 +3,7 @@
 // of them, so there a word only counts if it is used often enough to be in most
 // parts.
 
+import { isFirstStory } from "../data/firstLessons.ts";
 import type { Vocab } from "../data/types.ts";
 
 // The parts of a story index entry used here.
@@ -58,7 +59,7 @@ export function pickStory(
 ): StoryPick | null {
   if (stories.length === 0 || words.length === 0) return null;
   const level = words.reduce((n, w) => n + w.hsk_level, 0) / words.length;
-  const scored = stories.map((story) => {
+  const all = stories.map((story) => {
     const counts = storyWords[story.id] ?? {};
     const enough = partsIn(story);
     const wordIds = words.map((w) => w.id).filter((id) => counts[id] >= enough);
@@ -69,6 +70,10 @@ export function pickStory(
       distance: Math.abs(story.hsk_level - level),
     };
   });
+  // The first stories are always readable and the shortest, so without this they
+  // would come back in every later lesson no other story fits.
+  const scored = all.filter((s) => s.wordIds.length > 0 || !isFirstStory(s.story.id));
+  if (scored.length === 0) return null;
   let pool = scored;
   if (scored.every((s) => s.wordIds.length === 0)) {
     const section = commonest(words.map((w) => w.section));

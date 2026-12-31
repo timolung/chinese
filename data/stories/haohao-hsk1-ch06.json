@@ -1,0 +1,26 @@
+{
+ "id": "haohao-hsk1-ch06",
+ "title_zh": "我的中文老师",
+ "title_raw": "我的中文老师",
+ "title_en": "My Chinese Teacher",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "places",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch06",
+ "word_count": 46,
+ "out_of_level_pct": 0.0652,
+ "paragraphs_raw": [
+  "“你好！你是哪国人？”",
+  "“我是中国人。你呢？”",
+  "“我不是中国人。”",
+  "“你说中文吗？”",
+  "“是的，我说中文。”",
+  "“你的中文老师是谁？”",
+  "“是你！你说中文，我说中文！”",
+  "“好！你是我的学生！”",
+  "“谢谢老师！”"
+ ]
+}

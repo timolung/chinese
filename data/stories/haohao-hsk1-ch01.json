@@ -1,0 +1,22 @@
+{
+ "id": "haohao-hsk1-ch01",
+ "title_zh": "你好",
+ "title_raw": "你好",
+ "title_en": "Hello",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "pronouns",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch01",
+ "word_count": 11,
+ "out_of_level_pct": 0.3636,
+ "paragraphs_raw": [
+  "“你好！”",
+  "“你好！”",
+  "“你好吗？”",
+  "“我很好。你好吗？”",
+  "“很好！”"
+ ]
+}

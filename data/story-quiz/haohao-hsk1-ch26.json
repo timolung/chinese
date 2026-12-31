@@ -1,0 +1,5 @@
+[
+  {"q": "他说他在学习什么？", "qEn": "What does he say he is studying?", "choices": [["中文", "Chinese"],["做菜", "cooking"]], "para": 3, "quote": "我在学习中文"},
+  {"q": "他在做什么？", "qEn": "What is he doing?", "choices": [["打电话", "talking on the phone"],["看书", "reading a book"]], "para": 5, "quote": "我正在打电话"},
+  {"q": "他朋友是哪国人？", "qEn": "What country is his friend from?", "choices": [["中国人", "China"],["不是中国人", "not China"]], "para": 7, "quote": "我朋友是中国人"}
+]

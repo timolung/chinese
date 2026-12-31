@@ -1,0 +1,5 @@
+[
+  {"q": "爸爸在哪儿工作？", "qEn": "Where does Dad work?", "choices": [["在医院", "at a hospital"],["在学校", "at a school"]], "para": 1, "quote": "他在医院工作"},
+  {"q": "爸爸星期六上班吗？", "qEn": "Does Dad work on Saturdays?", "choices": [["不上班", "No"],["上班", "Yes"]], "para": 7, "quote": "他星期六不上班"},
+  {"q": "哥哥和姐姐是医生吗？", "qEn": "Are the older brother and sister doctors?", "choices": [["都是医生", "both are"],["都不是医生", "neither is"]], "para": 5, "quote": "我哥哥和姐姐也都是医生"}
+]

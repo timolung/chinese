@@ -1,0 +1,5 @@
+[
+  {"q": "老师家有谁？", "qEn": "Who is in the teacher's family?", "choices": [["爸爸和妈妈", "Mom and Dad"],["朋友和学生", "friends and students"]], "para": 1, "quote": "我家有我爸爸和我妈妈"},
+  {"q": "好好说爸爸叫什么？", "qEn": "What does Haohao say her dad is called?", "choices": [["“爸爸”", "\"Dad\""],["“老师”", "\"Teacher\""]], "para": 4, "quote": "他叫‘爸爸’"},
+  {"q": "好好说妈妈叫什么？", "qEn": "What does Haohao say her mom is called?", "choices": [["“妈妈”", "\"Mom\""],["“好好”", "\"Haohao\""]], "para": 6, "quote": "她叫‘妈妈’"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "许先生每天晚上去河边做什么？", "qEn": "What does Mr. Xu do by the river every night?", "choices": [["喝酒、钓鱼", "drink and fish"], ["洗衣服", "wash clothes"]], "para": 0, "quote": "他一边喝酒一边钓鱼"},
+  {"q": "王六郎是什么人？", "qEn": "Who is Wang Liulang?", "choices": [["在河里淹死的鬼", "the ghost of someone who drowned in the river"], ["许先生的儿子", "Mr. Xu's son"]], "para": 9, "quote": "我是一个鬼。我在这条河里淹死了"},
+  {"q": "王六郎最后做了什么？", "qEn": "What does Wang Liulang become in the end?", "choices": [["土地神", "a local god"], ["老师", "a teacher"]], "para": 26, "quote": "他们要让我做一个地方的土地神"}
+]

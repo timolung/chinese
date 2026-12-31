@@ -1,0 +1,5 @@
+[
+  {"q": "奇兵从哪里攻击敌人？", "qEn": "From where do surprise troops attack the enemy?", "choices": [["侧面或者后方", "from the side or behind"], ["正面", "from the front"]], "para": 4, "quote": "从侧面或者后方出其不意地攻击敌人"},
+  {"q": "韩信的主力部队在哪里？", "qEn": "Where are Han Xin's main troops?", "choices": [["背靠河流", "with their backs to a river"], ["在很高的山上", "on a high mountain"]], "para": 6, "quote": "韩信把主力部队背靠河流列阵"},
+  {"q": "圆石头的力量为什么巨大？", "qEn": "Why does the round stone have such force?", "choices": [["因为它从高处滚下来", "because it rolls down from high up"], ["因为石头本身的力量大", "because the stone itself is powerful"]], "para": 14, "quote": "而是因为它处于有利的位置"}
+]

@@ -1,0 +1,26 @@
+{
+ "id": "haohao-hsk1-ch23",
+ "title_zh": "我不想去学校",
+ "title_raw": "我不想去学校",
+ "title_en": "I Don't Want to Go to School",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "actions-common",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch23",
+ "word_count": 46,
+ "out_of_level_pct": 0.1957,
+ "paragraphs_raw": [
+  "“起床！现在七点半！”",
+  "“妈妈，我想睡觉。”",
+  "“起床，吃饭，去学校！”",
+  "“我不想去学校。我想在家看书。”",
+  "“不能在家看书。你要去学校。”",
+  "“妈妈，我几点能回家？”",
+  "“你下午五点回家。”",
+  "“我想睡觉！”",
+  "“不能睡觉！你四十五岁，你是老师！”"
+ ]
+}

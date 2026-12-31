@@ -148,3 +148,10 @@ One story in ten chapters: the boys China sent to school in New England from
     [Wager Mutiny](https://en.wikipedia.org/wiki/Wager_Mutiny),
     [James Lind](https://en.wikipedia.org/wiki/James_Lind),
     [Milne on what Lind achieved](https://www.jameslindlibrary.org/articles/who-was-james-lind-and-what-exactly-did-he-achieve/)
+
+## 你好，好好 (Hello, Haohao, `haohao-hsk1`)
+
+Dialogues for the first lessons, put together from the easy sentences of
+[Tatoeba](https://tatoeba.org) (CC BY 2.0 FR), about a third of them word for word and
+the rest fitted to the scene. 我不想去学校 is an old joke about a teacher; 太冷，太热
+borrows from Goldilocks.

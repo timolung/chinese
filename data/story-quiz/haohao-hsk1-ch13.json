@@ -1,0 +1,5 @@
+[
+  {"q": "昨天是几号？", "qEn": "What was the date yesterday?", "choices": [["二十九号", "the 29th"],["三十一号", "the 31st"]], "para": 3, "quote": "昨天是十月二十九号"},
+  {"q": "明天是几号？", "qEn": "What is the date tomorrow?", "choices": [["三十一号", "the 31st"],["二十九号", "the 29th"]], "para": 5, "quote": "明天是十月三十一号"},
+  {"q": "有十月四十号吗？", "qEn": "Is there an October 40?", "choices": [["没有", "No"],["有", "Yes"]], "para": 7, "quote": "没有"}
+]

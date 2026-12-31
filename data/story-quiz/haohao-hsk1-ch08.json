@@ -1,0 +1,5 @@
+[
+  {"q": "好好十岁吗？", "qEn": "Is Haohao ten?", "choices": [["不，她三岁", "No, she's three"],["是的，她十岁", "Yes, she's ten"]], "para": 1, "quote": "我三岁"},
+  {"q": "谁三十二岁？", "qEn": "Who is thirty-two?", "choices": [["好好的妈妈", "Haohao's mom"],["好好的老师", "Haohao's teacher"]], "para": 3, "quote": "她三十二岁"},
+  {"q": "谁说“一、二、三……十”？", "qEn": "Who says \"one, two, three... ten\"?", "choices": [["好好", "Haohao"],["好好的妈妈", "Haohao's mom"]], "para": 7, "quote": "一、二、三……十"}
+]

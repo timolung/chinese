@@ -1,0 +1,5 @@
+[
+  {"q": "王先生在路上看见了谁？", "qEn": "Who does Mr. Wang see on the road?", "choices": [["一个漂亮的女人", "a beautiful woman"], ["一个小孩子", "a small child"]], "para": 0, "quote": "王先生在路上看见一个年轻漂亮的女人"},
+  {"q": "老人对王先生说了什么？", "qEn": "What does the old man tell Mr. Wang?", "choices": [["他身边有鬼", "There is a ghost near him"], ["他家很漂亮", "His home is beautiful"]], "para": 2, "quote": "你身边有鬼"},
+  {"q": "最后，王先生怎么样了？", "qEn": "What happens to Mr. Wang in the end?", "choices": [["他活了", "He lives again"], ["没有人能救他", "No one can save him"]], "para": 5, "quote": "最后真的把他救活了"}
+]

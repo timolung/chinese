@@ -1,0 +1,5 @@
+[
+  {"q": "有什么喝的？", "qEn": "What is there to drink?", "choices": [["茶和水", "tea and water"],["没有喝的", "nothing"]], "para": 2, "quote": "有茶，也有水"},
+  {"q": "朋友想喝水吗？", "qEn": "Does the friend want water?", "choices": [["不想", "No"],["想", "Yes"]], "para": 3, "quote": "我不想喝水"},
+  {"q": "朋友想吃吗？", "qEn": "Does the friend want to eat?", "choices": [["不想", "No"],["想", "Yes"]], "para": 7, "quote": "我不想吃"}
+]

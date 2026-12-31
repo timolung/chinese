@@ -1,0 +1,27 @@
+{
+ "id": "haohao-hsk1-ch17",
+ "title_zh": "八十块的杯子",
+ "title_raw": "八十块的杯子",
+ "title_en": "The Eighty-Yuan Cup",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "shopping",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch17",
+ "word_count": 43,
+ "out_of_level_pct": 0.1628,
+ "paragraphs_raw": [
+  "“你好！你想买什么？”",
+  "“我想买这个杯子。多少钱？”",
+  "“这个杯子八十块钱。”",
+  "“八十块！”",
+  "“你有多少钱？”",
+  "“我有三块钱。”",
+  "“那你要买水吗？水三块钱。”",
+  "“好，我买水！”",
+  "“你有杯子吗？”",
+  "“没有！”"
+ ]
+}
