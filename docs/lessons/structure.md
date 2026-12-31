@@ -39,7 +39,7 @@ halfway, it can be carried on with until the app closes.
 | Pairs mixed up before | 3 | In place of cards in part 4 |
 
 The grammar question asks what a pattern means or which of three orders is right. Its sentences are picked
-by hand (`data/grammar-questions.json`), and all their words must be known.
+by hand for HSK 1 to 6 (`data/grammar-questions.json`), and all their words must be known.
 
 ## Part 4 and the story
 
