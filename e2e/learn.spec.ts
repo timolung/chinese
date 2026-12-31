@@ -195,7 +195,7 @@ test("a wrong fill-in puts the fire out", async ({ cloud, phone }) => {
   else await expect(streak.filter({ hasText: /^1[67] / })).toHaveCount(0); // out, or five less if some blanks were right
 });
 
-test("a close and a missed translation come back in the same part", async ({ cloud, phone }) => {
+test("a close and a missed translation come back until right in the same part", async ({ cloud, phone }) => {
   const [v, ...others] = learnOrder(vocab).filter((x) => x.hsk_level === 3).slice(0, 5);
   const word = ({ id }: Vocab) => ({ id, stage: 4, credit: 0, shown: 3, last: -1, misses: 0, lapsed: false, state: "done", used: [] });
   // As many sentences of other words as a lesson mixes in, so only its own come up.
@@ -230,7 +230,6 @@ test("a close and a missed translation come back in the same part", async ({ clo
   };
   await grade("Close");
   await grade("Missed");
-  await rateCard(page, "Good");
   await isAt(/^Translate/);
   for (const next of ["Start part 4", "Skip", "Read story"]) {
     const button = page.getByRole("button", { name: next, exact: true });

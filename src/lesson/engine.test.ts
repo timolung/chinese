@@ -79,25 +79,56 @@ describe("climbing", () => {
 
 describe("falling back", () => {
   const c = "correct";
-  it("shows the flashcard after a wrong sentence, then the same kind of exercise again", () => {
-    expect(stageOf(solo([c, "miss"]), "a")).toBe("flash");
-    expect(stageOf(solo([c, "miss", c]), "a")).toBe("fill");
-    expect(stageOf(solo([c, c, "miss"]), "a")).toBe("flash");
-    expect(stageOf(solo([c, c, "miss", c]), "a")).toBe("order");
-    expect(stageOf(solo([c, c, c, "miss", c]), "a")).toBe("translate");
-    // Never further back, however often it goes wrong.
-    expect(stageOf(solo([c, c, c, "miss", "miss", c, "miss", c]), "a")).toBe("translate");
-    expect(word(solo([c, c, c, "miss", c, c]), "a")).toMatchObject({ state: "done", misses: 1, translateMisses: 1 });
+  const other = (outcomes: Outcome[], another = true) =>
+    outcomes.reduce(
+      (r, outcome, i) => step(r, { outcome, another, redo: STAGES[nextWord(r)!.stage] === "flash" ? undefined : { kind: "sentence", id: "a", sentence: `s${i}`, type: "fill" } }, all),
+      startRun(["a"]),
+    );
+  const at = (...args: Parameters<typeof other>) => stageOf(other(...args), "a");
+
+  it("shows the flashcard after a wrong fill-in, then one other sentence", () => {
+    expect(at([c, "miss"])).toBe("flash");
+    expect(at([c, "miss", "miss"])).toBe("flash"); // until it is known
+    expect(at([c, "miss", c])).toBe("fill");
+    expect(at([c, "miss", c, c])).toBe("order");
+    expect(at([c, "miss", c, "miss"])).toBe("order"); // no third one
+    expect(at([c, "miss", c], false)).toBe("order"); // there is no other
   });
 
-  it("asks the same again after a close one, without the flashcard", () => {
-    expect(stageOf(solo([c, c, c, "partial"]), "a")).toBe("translate");
-    expect(word(solo([c, c, c, "partial"]), "a").misses).toBe(0);
+  it("asks one other sentence after a wrong one to build, without the flashcard", () => {
+    expect(at([c, c, "miss"])).toBe("order");
+    expect(at([c, c, "miss", c])).toBe("translate");
+    expect(at([c, c, "miss", "miss"])).toBe("translate");
+    expect(at([c, c, "miss"], false)).toBe("translate");
   });
 
-  it("goes on with the exercise that was missed if the part ends before", () => {
-    const r = startNextPart(startNextPart(solo([c, c, "miss"])));
-    expect(stageOf(r, "a")).toBe("order");
+  it("asks nothing extra after a translation, or a close one", () => {
+    for (const outcome of ["miss", "partial"] as const)
+      expect(word(other([c, c, c, outcome]), "a")).toMatchObject({ state: "done", translateOff: true });
+    expect(word(other([c, c, c, "miss"]), "a")).toMatchObject({ misses: 1, translateMisses: 1 });
+    expect(at([c, "partial"])).toBe("order");
+  });
+
+  it("keeps each sentence that wasn't right for the end of the part", () => {
+    const run = [c, "miss", c, "miss"].reduce(
+      (r, outcome, i) => grade(r, { outcome: outcome as Outcome, another: true, redo: { kind: "grammar", sentence: `s${i}` } }, all),
+      startRun(["a"]),
+    );
+    expect(nextWord(run)).toBeNull();
+    expect(run.redo!.map((r) => "sentence" in r && r.sentence)).toEqual(["s1", "s3"]);
+  });
+
+  it("brings a missed flashcard back after the other flashcards, before any sentence", () => {
+    let r = five();
+    const asked: string[] = [];
+    for (let i = 0; i < 7; i++) {
+      const w = nextWord(r)!;
+      expect(STAGES[w.stage]).toBe("flash");
+      asked.push(w.id);
+      r = grade(r, { outcome: w.id === "b" && i < 6 ? "miss" : c }, all);
+    }
+    expect(asked).toEqual(["a", "b", "c", "d", "e", "b", "b"]);
+    expect(STAGES[nextWord(r)!.stage]).toBe("fill");
   });
 
   it("does not hold the first flashcard against a word", () => {
@@ -138,17 +169,12 @@ describe("a word not known on its first flashcard", () => {
     expect(stageOf(play(["partial", "partial", c]), "a")).toBe("order");
   });
 
-  it("tries a missed second one again instead of going back", () => {
-    const missed = play(["miss", c, c, "miss"]);
-    expect(word(missed, "a").misses).toBe(1);
-    expect(stageOf(missed, "a")).toBe("fill");
-    expect(stageOf(step(missed, { outcome: c, another: true }, all), "a")).toBe("order");
-  });
-
-  it("goes back after missing the first one, and then needs only one", () => {
-    expect(stageOf(play(["miss", c, "miss"]), "a")).toBe("flash");
-    expect(stageOf(play(["miss", c, "miss", c]), "a")).toBe("fill");
-    expect(stageOf(play(["miss", c, "miss", c, c]), "a")).toBe("order");
+  it("gets the flashcard and one more after missing either", () => {
+    for (const before of [["miss", c], ["miss", c, c]] as Outcome[][]) {
+      expect(stageOf(play([...before, "miss"]), "a")).toBe("flash");
+      expect(stageOf(play([...before, "miss", c]), "a")).toBe("fill");
+      expect(stageOf(play([...before, "miss", c, c]), "a")).toBe("order");
+    }
   });
 });
 
@@ -156,7 +182,7 @@ describe("missing stages", () => {
   const noFill: Available = (_, s) => s !== "fill";
   it("are skipped going up and down", () => {
     expect(stageOf(solo(["correct"], noFill), "a")).toBe("order");
-    expect(stageOf(solo(["correct", "miss"], noFill), "a")).toBe("flash");
+    expect(stageOf(solo(["correct", "miss"], noFill), "a")).toBe("translate");
   });
   it("leave a flashcard-only word done after its flashcard", () => {
     const r = solo(["correct"], (_, s) => s === "flash");
@@ -170,7 +196,7 @@ describe("missing stages", () => {
 });
 
 describe("whole lessons", () => {
-  const PER_PART = 40;
+  const PER_PART = 60;
   it.each([0, 0.2, 0.4])("always end, with %d of the sentences missed", (missed) => {
     for (let seed = 1; seed <= 1000; seed++) {
       const rng = seeded(seed);
@@ -190,7 +216,7 @@ describe("whole lessons", () => {
         for (let w = nextWord(r); w; w = nextWord(r)) {
           expect(w.stage === 0 || available(w.id, STAGES[w.stage])).toBe(true);
           if (w.last >= 0 && recent.at(-1) === w.id)
-            expect(r.words.filter((x) => x.state === "active" && x.stage < 2 + (r.part ?? 0) && x.tries !== MAX_TRIES)).toHaveLength(1);
+            expect(r.words.filter((x) => x.state === "active" && x.stage < (w.stage ? 2 + (r.part ?? 0) : 1))).toHaveLength(1);
           recent.push(w.id);
           const x = rng();
           r = grade(r, { outcome: x < missed ? "miss" : x < missed * 1.3 ? "partial" : "correct" }, available);
@@ -208,19 +234,6 @@ describe("whole lessons", () => {
 });
 
 describe("sentences used", () => {
-  it("are tried once more after a miss, then left", () => {
-    let r = solo(["correct"]);
-    const answer = (outcome: Outcome, sentenceId?: string) => {
-      r = step(r, { outcome, sentenceId }, all);
-      return word(r, "a").retry;
-    };
-    expect(answer("miss", "s1")).toBe("s1"); // back to the flashcard
-    expect(answer("correct")).toBe("s1");
-    expect(answer("miss", "s1")).toBeUndefined();
-    expect(answer("miss", "s2")).toBe("s2");
-    expect(answer("correct", "s2")).toBeUndefined();
-  });
-
   it("are kept oldest first, with repeats moved to the end", () => {
     let r = startRun(["a"]);
     for (const sentenceId of ["s1", "s2", "s1"])
@@ -252,32 +265,22 @@ describe("parts", () => {
     expect(progressOf(startNextPart(r))).toBeCloseTo(0.8);
   });
 
-  it("practise a word put back without going back themselves", () => {
-    let r = startNextPart(play(startNextPart(play(five(), () => "correct")), () => "correct"));
+  it("practise a missed word without going back themselves", () => {
+    let r = startNextPart(play(five(), () => "correct"));
     const missed = nextWord(r)!.id;
-    r = grade(r, { outcome: "miss" }, all);
-    expect(stageOf(r, missed)).toBe("flash");
+    r = grade(r, { outcome: "miss", another: true }, all);
+    expect(stageOf(r, missed)).toBe("order");
+    expect(partNumber(r)).toBe(2);
+    r = play(r, () => "correct");
+    expect(stageOf(r, missed)).toBe("translate");
     expect(partNumber(r)).toBe(3);
-    r = play(r, () => "correct");
-    expect(word(r, missed).state).toBe("done");
-    expect(partNumber(r)).toBe(4);
   });
 
-  it("let a word that won't stick rest until the next one", () => {
-    let r = play(five(), (id) => (id === "c" ? "miss" : "correct"));
-    expect(wordsThrough(r)).toBe(4);
-    expect(word(r, "c")).toMatchObject({ state: "active", stuck: true, tries: MAX_TRIES });
-    r = startNextPart(r);
-    expect(word(r, "c").tries).toBe(0);
-    r = play(r, () => "correct");
-    expect(wordsThrough(r)).toBe(5);
-    expect(word(r, "c").stuck).toBe(true); // still listed in the recap
-  });
-
-  it("leave a word that never sticks behind after the last of them", () => {
-    const r = solo(Array(3 * MAX_TRIES).fill("miss"));
-    expect(word(r, "a")).toMatchObject({ state: "aside", stuck: true });
-    expect(nextWord(r)).toBeNull();
-    expect(partNumber(r)).toBe(4);
+  it("go on until each word is known, however long it takes", () => {
+    let r = startRun(["a"]);
+    for (let i = 0; i < 2 * MAX_TRIES; i++) r = grade(r, { outcome: "miss" }, all);
+    expect(stageOf(r, "a")).toBe("flash");
+    expect(word(r, "a").stuck).toBe(true); // listed in the recap
+    expect(wordsThrough(play(r, () => "correct"))).toBe(1);
   });
 });

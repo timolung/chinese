@@ -47,6 +47,8 @@ function useHelp(sentence: Sentence | undefined, ctx: BuildCtx, target: string):
   return [...out.values()];
 }
 
+export type Asked = { sentenceId: string; type: Item["type"]; reply: boolean };
+
 export function LessonSentenceStep({
   ctx,
   build,
@@ -62,7 +64,7 @@ export function LessonSentenceStep({
   build: () => Item | null;
   turn: number;
   header: ReactNode;
-  onAnswer: (outcome: Outcome, from: { sentenceId: string }) => void;
+  onAnswer: (outcome: Outcome, from: Asked) => void;
   onNext: () => void;
   onSkip: () => void; // translate only
   onCantListen?: () => void; // for the exercises after this one
@@ -116,7 +118,7 @@ export function LessonSentenceStep({
       answered.current = true;
       setResult({ item, grade, picked });
       noteMixUps(mixUpsIn(item, sentence, picked, ctx.vocabByHeadword));
-      onAnswer(OUTCOME[grade], { sentenceId: item.sentenceId });
+      onAnswer(OUTCOME[grade], { sentenceId: item.sentenceId, type: item.type, reply: !!question });
     },
     onWordTap,
     srcRef,

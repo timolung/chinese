@@ -77,6 +77,13 @@ component that can bridge instead.
   test. Never loosen one to hide a real failure.
 - **Check looks with temporary screenshots**, and don't commit them.
 
+## Lessons
+
+Before changing what a lesson teaches, asks or repeats, read
+[docs/lessons](docs/lessons/README.md): word order, the parts and their
+limits, sentence difficulty, and what happens after a miss. Update it in the
+same commit.
+
 ## Costs
 
 - **Do not spend LLM API credits** (Claude, OpenAI or any other)

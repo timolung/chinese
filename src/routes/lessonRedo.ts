@@ -1,15 +1,17 @@
-// The next thing to ask once more at the end of a part (src/lesson/redo.ts), built again
+// The next thing to ask again in this part (src/lesson/redo.ts), built again
 // with its choices in another order. One that can't be built any more is passed over. Pure.
 
 import type { Vocab } from "../data/types.ts";
 import { grammarQuestion, type GrammarData, type GrammarQuestion } from "../grammar-question/pick.ts";
 import type { Run } from "../lesson/engine.ts";
-import type { Redo } from "../lesson/redo.ts";
+import { redoNow, type Redo } from "../lesson/redo.ts";
 import { pairId, type Pair } from "../mix-ups/pairs.ts";
 import { studied, type Data } from "../select-all/rounds.ts";
 import { makeItem, onlySentence, type BuildCtx } from "../sentence-practice/buildItems.ts";
 import type { Item } from "../sentence-practice/types.ts";
 import { makeCheck, type LessonCheck } from "./lessonCheck.ts";
+import type { Questions } from "../replies/questionStore.ts";
+import { replyItem } from "./lessonReply.ts";
 import { meaningQuestion, type MeaningQuestion } from "./lessonMeaning.ts";
 
 type Shown =
@@ -19,17 +21,18 @@ type Shown =
   | { card: Vocab }
   | { sentence: Item }
   | { pair: Pair };
+type From = { data: Data; grammar: GrammarData; pairs: Pair[]; questions: Questions | null; canListen: boolean };
 export type LessonRedo = { redo: Redo; show: Shown };
 
-export function lessonRedo(ctx: BuildCtx, run: Run, data: Data, grammar: GrammarData, pairs: Pair[]): LessonRedo | null {
-  for (const redo of run.redo ?? []) {
-    const show = build(ctx, run, data, grammar, pairs, redo);
+export function lessonRedo(ctx: BuildCtx, run: Run, from: From): LessonRedo | null {
+  for (const redo of redoNow(run)) {
+    const show = build(ctx, run, from, redo);
     if (show) return { redo, show };
   }
   return null;
 }
 
-function build(ctx: BuildCtx, run: Run, data: Data, grammar: GrammarData, pairs: Pair[], redo: Redo): Shown | null {
+function build(ctx: BuildCtx, run: Run, { data, grammar, pairs, questions, canListen }: From, redo: Redo): Shown | null {
   const { rng, corpus, vocabById } = ctx;
   if (redo.kind === "grammar") {
     const question = grammarQuestion(grammar, corpus.byId, () => true, new Set(), rng, redo.sentence);
@@ -53,8 +56,11 @@ function build(ctx: BuildCtx, run: Run, data: Data, grammar: GrammarData, pairs:
     const check = makeCheck({ id: redo.id, kind: redo.check }, word, pool, data, rng, ctx, about);
     return check && { check };
   }
+  const reply = redo.reply && questions && replyItem(ctx, redo.id, redo.sentence, questions);
+  if (reply) return { sentence: reply };
+  const type = redo.type === "listen" && !canListen ? "order" : redo.type;
   const s = corpus.byId.get(redo.sentence);
   const one = s && onlySentence(ctx, word.simplified, s);
-  const sentence = one && makeItem(one, redo.id, [redo.type], 1, undefined, Infinity, mine);
+  const sentence = one && makeItem(one, redo.id, [type], 1, undefined, Infinity, mine);
   return sentence ? { sentence } : null;
 }

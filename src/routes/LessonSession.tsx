@@ -24,6 +24,7 @@ import {
   type Outcome,
   type Run,
 } from "../lesson/engine.ts";
+import { bringBack } from "../lesson/bringBack.ts";
 import { addCheck } from "../lesson/checks.ts";
 import { finishLesson } from "../lesson/finishLesson.ts";
 import { FlashStep } from "../lesson/FlashStep.tsx";
@@ -36,10 +37,9 @@ import { toNextPart } from "../lesson/partFour.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
 import {
   OUTCOME,
-  reviewTomorrow,
   scheduleRating,
 } from "../lesson/schedule.ts";
-import { applyRating, dueByTomorrow, type Rating } from "../review/sm2.ts";
+import { applyRating, type Rating } from "../review/sm2.ts";
 import { waitsFor } from "../review/waits.ts";
 import { useBuildCtx } from "../sentence-practice/useBuildCtx.ts";
 import type { Vocab } from "../data/types.ts";
@@ -54,19 +54,19 @@ import { lessonCheck, type LessonCheck } from "./lessonCheck.ts";
 import { lessonExtra, type LessonExtra } from "./lessonExtra.ts";
 import { LessonExtraStep } from "./LessonExtraStep.tsx";
 import { LessonCheckStep } from "./LessonCheckStep.tsx";
-import { hasOtherFill, stageItem } from "./lessonItem.ts";
+import { hasOther, stageItem } from "./lessonItem.ts";
 import { lessonStageItem } from "./lessonReply.ts";
 import { lessonCard, lessonReviewItem, lookalikeIn } from "./lessonReviewItem.ts";
 import { duePairs } from "../mix-ups/store.ts";
 import { saveMeaning } from "../data/extrasStore.ts";
 import { meaningHad } from "../lesson/extras.ts";
-import { missed } from "../lesson/redo.ts";
+import { missed, type Redo } from "../lesson/redo.ts";
 import { useLessonRedo } from "./useLessonRedo.tsx";
 import { withMixUps } from "./lessonMixUps.ts";
 import { useQuestions } from "../replies/questionStore.ts";
 import { LessonMixedCard } from "./LessonMixedCard.tsx";
 import { LessonPartFour } from "./LessonPartFour.tsx";
-import { LessonSentenceStep } from "./LessonSentenceStep.tsx";
+import { LessonSentenceStep, type Asked } from "./LessonSentenceStep.tsx";
 import { LessonStoryStep } from "./LessonStoryStep.tsx";
 import { OneLessonTown } from "./LessonTownView.tsx";
 
@@ -119,23 +119,25 @@ export function LessonSession() {
   const available: Available = (wordId, stage) =>
     stage === "flash" || stageItem(ctx, { id: wordId, used: [] }, stage, true) !== null;
 
-  function commit(outcome: Outcome, from: { rating?: Rating; sentenceId?: string }) {
+  function commit(outcome: Outcome, from: { rating: Rating } | Asked) {
     // Ignore a second tap on an exercise that is already saved.
     if (!ctx || !word || useLessonRuns.getState().runs[lessonId]?.run !== run) return;
+    const rating = "rating" in from ? from.rating : undefined;
+    const asked = "rating" in from ? undefined : from;
     // Not word.id: an older lesson can hold the id of a repeated word.
     const id = ctx.vocabById.get(word.id)?.id ?? word.id;
-    const write = scheduleRating(word, getProgress(id), outcome, from.rating);
+    const write = scheduleRating(word, getProgress(id), outcome, rating);
     if (write) updateProgress(id, (prev) => applyRating(prev, id, write));
-    recordActivity(from.rating ? "card" : "sentence");
-    const { sentenceId } = from;
-    const another = !!word.isNew && !!sentenceId && hasOtherFill(ctx, word.id, sentenceId);
-    const next = opening && from.rating
-      ? gradeOpening(run, from.rating)
-      : grade(run, { outcome, sentenceId, lapsed: write === "again", another }, available);
+    recordActivity(rating ? "card" : "sentence");
+    const sentenceId = asked?.sentenceId;
+    // A sentence that was heard can also be put in order from English.
+    const another = !!asked && hasOther(ctx, word.id, asked.sentenceId, asked.type === "listen" ? "order" : asked.type, outcome === "miss");
+    const redo: Redo | undefined = asked && { kind: "sentence", id: word.id, sentence: asked.sentenceId, type: asked.type, reply: asked.reply };
+    const next = opening && rating
+      ? gradeOpening(run, rating)
+      : grade(run, { outcome, sentenceId, lapsed: write === "again", another, redo }, available);
     save(lessonId, { run: next });
-    const row = getProgress(id);
-    if (row && next.words.some((w) => w.id === word.id && reviewTomorrow(w, outcome)))
-      updateProgress(id, (prev) => dueByTomorrow(prev ?? row));
+    bringBack(next, word.id, id, outcome);
     if (!openingWord(next) && !nextWord(next)) void flushProgressNow();
   }
 
@@ -179,7 +181,9 @@ export function LessonSession() {
       );
   }
 
-  const redoStep = word ? null : redoOf(ctx, lessonId, run, header, setAnswered);
+  const partKey = `${lessonId}:${run.part}`;
+  const canListen = quietPart !== partKey;
+  const redoStep = redoOf(ctx, lessonId, run, header, setAnswered, canListen, () => setQuietPart(partKey));
 
   if (run.partFour && !atStory(run))
     return (
@@ -291,7 +295,7 @@ export function LessonSession() {
         if (useLessonRuns.getState().runs[lessonId]?.run !== run) return;
         const next = addReview(run, item.wordId, outcome);
         const { wordId: id, sentenceId: sentence, type } = item;
-        save(lessonId, { run: outcome === "miss" ? missed(next, { kind: "sentence", id, sentence, type }) : next });
+        save(lessonId, { run: outcome && outcome !== "correct" ? missed(next, { kind: "sentence", id, sentence, type }) : next });
       };
       return (
         <LessonSentenceStep
@@ -314,7 +318,6 @@ export function LessonSession() {
   }
 
   const stage = opening ? "flash" : STAGES[word.stage];
-  const partKey = `${lessonId}:${run.part}`;
   const key = `${lessonId}:${run.turn}:${word.id}:${stage}`;
   const card = ctx.vocabById.get(word.id);
   if (stage === "flash" && card)
@@ -336,7 +339,7 @@ export function LessonSession() {
       key={key}
       ctx={ctx}
       build={() =>
-        stage === "flash" ? null : lessonStageItem(ctx, run, word, stage, questions, peers, quietPart !== partKey)
+        stage === "flash" ? null : lessonStageItem(ctx, run, word, stage, questions, peers, canListen)
       }
       turn={run.turn}
       header={header("sentences")}

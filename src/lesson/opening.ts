@@ -1,12 +1,10 @@
 // Part 1 already introduces each word with a flashcard. Parts 2 and 3 keep a
 // short queue in the saved run, independent of each word's sentence stage.
 import type { Rating } from "../review/sm2.ts";
-import { MAX_TRIES, startNextPart, type Run } from "./engine.ts";
+import { startNextPart, type Run } from "./engine.ts";
 import { afterCard } from "./fire.ts";
 import { REVIEW_PART } from "./parts.ts";
 import { OUTCOME } from "./schedule.ts";
-
-const SENTENCES = 5; // tries kept for them: a miss and the way back up
 
 export function openNextPart(run: Run): Run {
   const next = startNextPart(run);
@@ -28,10 +26,9 @@ export function gradeOpening(run: Run, rating: Rating | null): Run {
   const tries = (w.tries ?? 0) + 1;
   const missed = rating === "again";
   const extra = missed ? 2 : rating === "hard" ? 1 : 0;
-  // Only the first pass assigns repeats. Leave room for sentence practice.
-  const room = MAX_TRIES - tries - SENTENCES;
-  if (run.firstPass)
-    for (let i = 0; i < Math.min(extra, room); i++) opening.push(w.id);
+  // The first pass assigns repeats; after that, only until the last one is known.
+  if (run.firstPass) for (let i = 0; i < extra; i++) opening.push(w.id);
+  else if (missed && !opening.includes(w.id)) opening.push(w.id);
   const next = {
     ...w,
     shown: w.shown + 1,

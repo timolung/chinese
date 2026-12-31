@@ -78,10 +78,7 @@ it("the fill-in before it leaves its sentence alone when there are others", () =
     expect(kept).not.toContain(lessonStageItem(ctx, run, word, "fill", questions, [])!.sentenceId);
 });
 
-it("a missed reply is asked again, then the word goes on to other sentences", () => {
-  const retry = kept[0];
-  const missed = { ...word, used: [retry], retry };
-  expect(lessonStageItem(ctx, run, missed, "order", questions, [])!).toMatchObject({ sentenceId: retry, question: questions.get(retry)!.q });
+it("goes on to other sentences once its replies are used", () => {
   const after = lessonStageItem(ctx, run, { ...word, used: kept }, "order", questions, [])!;
   expect(after.question).toBeUndefined();
 });

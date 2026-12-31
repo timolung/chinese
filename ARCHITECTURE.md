@@ -385,15 +385,15 @@ don't use it.
   180 days is done (`isDone`): no longer due, but still learned, and still in games,
   stories and lessons. That takes about six Good in a row, never a Hard. "Again", or
   going badly in a lesson, brings it back.
-- **Lessons** (`lesson`): usually five words, each climbing flashcard → fill-in
+- **Lessons** (`lesson`; the rules and reasons are in [docs/lessons](docs/lessons/README.md)): usually five words, each climbing flashcard → fill-in
   → build the sentence → translate, in five parts (`parts.ts`): up to fill-in,
   building, translating, a review with a game, then a story. One row and one run
   hold the whole lesson, and only
   that counts as completed or gets an award; a part is just `run.part`, with
   a stop after it (`PartDone.tsx`). A lesson begun when there were three parts
   is moved over when read (`toFiveParts`). Parts 2 and 3 open with a flashcard of
-  each word (`opening.ts`); Again and Hard add up to two or one repeat cards
-  respectively. Part 4 (`partFour.ts`, `routes/LessonPartFour.tsx`) has up to ten
+  each word (`opening.ts`); Again and Hard add two or one repeat cards
+  respectively, and Again on the last of them another. Part 4 (`partFour.ts`, `routes/LessonPartFour.tsx`) has up to ten
   flashcards of other words learned or being learned, picked at random by need, then
   a round of Timed (`timed/TimedRound.tsx`, shared with Games) up to half your best
   score. The round can be skipped, and neither affects the award.
@@ -427,13 +427,9 @@ don't use it.
   (`landing.ts`). Getting to 10 throws sparks, 15 streaks of light and 20 stardust
   (`src/fire/burst.ts`, once, over the whole screen; games too). The sounds and panda have a separate streak that leaves out
   self-grades and resets when the lesson opens. A word that
-  misses two sentences or runs out of tries is due tomorrow (`schedule.ts`). After a wrong
-  sentence comes the word's flashcard, then the same kind of exercise again; after a close
-  translation, just another translation. The missed
-  sentence comes back once, then others with the same meaning are used. Anything else missed in a part (a quick
-  check, the grammar question, a mixed-in card or sentence, a mixed-up pair) is asked once more
-  at its end (`redo.ts`, `routes/useLessonRedo.tsx`; in part 4 before the timed round). After eight exercises in a part a
-  word rests until the next, and the recap says it needs more practice. A word
+  misses two sentences or takes eight tries in a part is due tomorrow (`schedule.ts`). What is missed is asked again in the
+  same part until it is right (`engine.ts`, `redo.ts`, `routes/useLessonRedo.tsx`), with at most one new sentence per word
+  and exercise: see [docs/lessons/misses.md](docs/lessons/misses.md). A word
   rated Again on its first flashcard gets two fill-ins, if it has two
   sentences. Redoing a lesson
   prefers sentences it hasn't had (`lessonItem.ts`). Two words of a lesson build the reply

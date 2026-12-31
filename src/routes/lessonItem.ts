@@ -1,5 +1,5 @@
 // An exercise for a lesson word, and which sentence it uses:
-//   1. the sentence just missed, once more; after that, other ones of the same meaning
+//   1. after a miss, another one of the same meaning (the missed one comes later, lessonRedo.ts)
 //   2. one it hasn't had in this lesson or earlier times through it, then
 //      the one from an earlier time it had longest ago, if easy enough
 //   3. any it hasn't had in this lesson, then the one it had longest ago
@@ -9,7 +9,7 @@
 
 import type { Vocab } from "../data/types.ts";
 import type { Run, Stage, WordRun } from "../lesson/engine.ts";
-import { makeItem, onlySentence, type BuildCtx } from "../sentence-practice/buildItems.ts";
+import { makeItem, type BuildCtx } from "../sentence-practice/buildItems.ts";
 import type { ExerciseType, Item } from "../sentence-practice/types.ts";
 
 // Unfamiliar words, at most. Many words have only a few sentences, so a lower
@@ -18,23 +18,18 @@ const EASY = 3;
 
 export function lessonItem(
   ctx: BuildCtx,
-  word: Pick<WordRun, "id" | "used" | "seen" | "retry" | "missed">,
+  word: Pick<WordRun, "id" | "used" | "seen" | "missed">,
   type: ExerciseType,
   peers?: Vocab[], // the lesson's words, to mix into the choices
 ): Item | null {
-  const { id, used, seen = [], retry } = word;
-  const make = (exclude: string[], maxUnknown: number, from = ctx) =>
-    makeItem(from, id, [type], 1, new Set(exclude), maxUnknown, peers);
+  const { id, used, seen = [] } = word;
+  const make = (exclude: string[], maxUnknown: number) =>
+    makeItem(ctx, id, [type], 1, new Set(exclude), maxUnknown, peers);
 
-  const missed = retry && ctx.corpus.byId.get(retry);
   const text = ctx.vocabById.get(id)?.simplified;
-  const same = word.missed && text && !retry && sameMeaning(ctx, text, word.missed);
+  const same = word.missed && text && sameMeaning(ctx, text, word.missed);
   if (same) {
     const item = lessonItem(same, { ...word, missed: undefined }, type, peers);
-    if (item) return item;
-  }
-  if (missed && text) {
-    const item = make([], Infinity, onlySentence(ctx, text, missed));
     if (item) return item;
   }
   if (seen.length > 0)
@@ -50,7 +45,7 @@ export function lessonItem(
 }
 
 // The context with only the word's sentences that use it as this one does; null if it has one meaning.
-function sameMeaning(ctx: BuildCtx, text: string, sentence: string): BuildCtx | null {
+export function sameMeaning(ctx: BuildCtx, text: string, sentence: string): BuildCtx | null {
   const meanings = ctx.meanings?.(text) ?? [];
   if (meanings.length < 2) return null;
   // One not sorted by meaning counts as the main one.
@@ -63,13 +58,13 @@ function sameMeaning(ctx: BuildCtx, text: string, sentence: string): BuildCtx | 
   };
 }
 
-// Whether the word has a sentence to fill in besides this one.
-export function hasOtherFill(ctx: BuildCtx, id: string, sentenceId: string): boolean {
-  const item = lessonItem(ctx, { id, used: [sentenceId] }, "fill");
+// Whether the word has a sentence for this exercise besides this one; of the same meaning, if missed.
+export function hasOther(ctx: BuildCtx, id: string, sentenceId: string, type: ExerciseType, missed = false): boolean {
+  const item = lessonItem(ctx, { id, used: [sentenceId], ...(missed ? { missed: sentenceId } : {}) }, type);
   return !!item && item.sentenceId !== sentenceId;
 }
 
-type Word = Parameters<typeof lessonItem>[1] & Pick<WordRun, "translateMisses">;
+type Word = Parameters<typeof lessonItem>[1];
 
 // The exercise for a stage. Reading is the goal, so half of them are led by the
 // Chinese: every other fill-in hides its English, and every other last stage
@@ -84,13 +79,7 @@ export function stageItem(
 ): Item | null {
   if (stage === "translate") {
     const [a, b] = chineseFirst ? (["read", "translate"] as const) : (["translate", "read"] as const);
-    const item = lessonItem(ctx, word, a, peers) ?? lessonItem(ctx, word, b, peers);
-    // After a missed one, a different sentence matters more than which way
-    // round it goes: fewer are short enough to type in Chinese.
-    const repeats = item && !word.retry && item.sentenceId === word.used.at(-1);
-    if (!word.translateMisses || !repeats) return item;
-    const other = lessonItem(ctx, word, item.type === a ? b : a, peers);
-    return other && other.sentenceId !== item.sentenceId ? other : item;
+    return lessonItem(ctx, word, a, peers) ?? lessonItem(ctx, word, b, peers);
   }
   return lessonItem(ctx, word, stage, peers);
 }

@@ -50,12 +50,12 @@ it("words without a reply are built from a recording not come across before", ()
   for (const id of plan.keys()) expect(item(run.words.find((w) => w.id === id)!, "order").question).toBeDefined();
 });
 
-it("a missed one is heard once more, and is shown in English when the learner can't listen", () => {
+it("after a missed one another is heard, or shown in English when the learner can't listen", () => {
   const [word] = others;
-  const retry = item(word, "order").sentenceId;
-  const missed = { ...word, used: [retry], retry };
-  expect(item(missed, "order")).toMatchObject({ type: "listen", sentenceId: retry });
-  expect(item(missed, "order", ctx, false)).toMatchObject({ type: "order", sentenceId: retry });
+  const missed = item(word, "order").sentenceId;
+  const next = { ...word, used: [missed], missed };
+  expect(item(next, "order").sentenceId).not.toBe(missed);
+  expect(item(next, "order", ctx, false).type).toBe("order");
 });
 
 it("without a recording it is word order as before", () => {

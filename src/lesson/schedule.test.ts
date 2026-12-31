@@ -101,19 +101,19 @@ describe("words to review tomorrow", () => {
 
   it("are those that miss two sentences, not one", () => {
     expect(brought(["correct", "miss", "correct"])).toEqual([false, false, false]);
-    expect(brought(["correct", "miss", "correct", "correct", "miss"]).at(-1)).toBe(true);
+    expect(brought(["correct", "miss", "correct", "miss"]).at(-1)).toBe(true);
   });
 
   it("don't include ones that only missed translations", () => {
     const c = "correct";
-    expect(brought([c, c, c, "miss", c, c, "miss"])).not.toContain(true);
+    expect(brought([c, c, c, "miss"])).not.toContain(true);
   });
 
-  it("include any that ran out of tries", () => {
-    // Close, over and over: no miss, and it never gets through part 3.
+  it("include any that took too many tries", () => {
+    // Never known at first sight, which is no miss, then Hard over and over.
     let run = startRun(["w"]);
-    for (let i = 0; i < 3 + MAX_TRIES; i++)
-      run = step(run, { outcome: i > 2 ? "partial" : "correct" }, () => true);
+    run = { ...run, words: [{ ...run.words[0], tries: MAX_TRIES - 1 }] };
+    run = step(run, { outcome: "miss" }, () => true);
     expect(run.words[0]).toMatchObject({ misses: 0, stuck: true });
     expect(reviewTomorrow(run.words[0], "partial")).toBe(true);
   });

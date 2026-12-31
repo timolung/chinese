@@ -7,8 +7,8 @@ import type { BuildCtx } from "../sentence-practice/buildItems.ts";
 import { seeded } from "../sentence-practice/rng.ts";
 import type { Item } from "../sentence-practice/types.ts";
 import type { Sentence } from "../sentences/types.ts";
-import { grade, STAGES, startRun, type Run, type Stage } from "../lesson/engine.ts";
-import { hasOtherFill, isChineseFirst, lessonItem, stageItem } from "./lessonItem.ts";
+import { grade, startRun } from "../lesson/engine.ts";
+import { hasOther, isChineseFirst, lessonItem, stageItem } from "./lessonItem.ts";
 
 const read = (f: string) => JSON.parse(readFileSync(`data/${f}`, "utf8"));
 const rawVocab = read("vocab.json");
@@ -40,20 +40,12 @@ function playWord(id: string, seen: string[]): string[] {
 }
 
 describe("a lesson word's sentence", () => {
-  it("is the one just missed, whichever exercise comes next", () => {
-    const v = vocab.find((x) => (byWord.get(x.simplified) ?? []).length > 10)!;
-    const { sentenceId } = lessonItem(ctx, { id: v.id, used: [] }, "order")!;
-    const word = { id: v.id, used: [sentenceId], retry: sentenceId };
-    expect(lessonItem(ctx, word, "fill")!.sentenceId).toBe(sentenceId);
-    expect(lessonItem(ctx, { ...word, retry: undefined }, "fill")!.sentenceId).not.toBe(sentenceId);
-  });
-
   it("knows whether there is another one to fill in", () => {
     const has = (count: (n: number) => boolean) => {
       const v = vocab.find(
         (x) => count((byWord.get(x.simplified) ?? []).length) && lessonItem(ctx, { id: x.id, used: [] }, "fill"),
       )!;
-      return hasOtherFill(ctx, v.id, lessonItem(ctx, { id: v.id, used: [] }, "fill")!.sentenceId);
+      return hasOther(ctx, v.id, lessonItem(ctx, { id: v.id, used: [] }, "fill")!.sentenceId, "fill");
     };
     expect(has((n) => n === 1)).toBe(false);
     expect(has((n) => n > 10)).toBe(true);
@@ -106,40 +98,6 @@ describe("which way round an exercise goes", () => {
     expect(ways({ a: ["s1", "s2", "s3"] })).toEqual(first.map((way) => !way));
   });
 
-  it("turns round after a missed translation rather than repeat its sentence", () => {
-    // Only the first of its three is short and easy enough to type.
-    const id = vocab.find((v) => v.simplified === "随")!.id;
-    const word = { id, used: ["hsk3-0338"], translateMisses: 1 };
-    const ask = (w: Parameters<typeof stageItem>[1]) => stageItem(ctx, w, "translate", false)!;
-    expect(ask({ ...word, retry: "hsk3-0338" })).toMatchObject({ sentenceId: "hsk3-0338", type: "translate" });
-    expect(ask(word).type).toBe("read");
-    expect(ask(word).sentenceId).not.toBe("hsk3-0338");
-    // Nothing missed: keep to the direction whose turn it is.
-    expect(ask({ ...word, translateMisses: 0 }).type).toBe("translate");
-  });
-
-  it("asks a missed sentence once more after the flashcard, then another one", () => {
-    const v = vocab.find((x) => (byWord.get(x.simplified) ?? []).length > 10)!;
-    let run: Run = { ...startRun([v.id]), part: 2 };
-    run = { ...run, words: [{ ...run.words[0], stage: 3, shown: 3 }] };
-    const ask = () => {
-      const [word] = run.words;
-      return stageItem(ctx, word, STAGES[word.stage] as Exclude<Stage, "flash">, isChineseFirst(run))!;
-    };
-    const answer = (outcome: "correct" | "miss") => {
-      const item = ask();
-      run = grade(run, { outcome, sentenceId: item.sentenceId }, () => true);
-      return item;
-    };
-    const flashcard = () => (run = grade(run, { outcome: "correct" }, () => true));
-    const missed = answer("miss");
-    flashcard();
-    expect(answer("miss").sentenceId).toBe(missed.sentenceId);
-    flashcard();
-    expect(answer("correct").sentenceId).not.toBe(missed.sentenceId);
-    expect(run.words[0].state).toBe("done");
-  });
-
   it("keeps to the meaning that was missed", () => {
     const v = vocab.find((x) => (byWord.get(x.simplified) ?? []).length > 10)!;
     const ids = byWord.get(v.simplified)!.map((s) => s.id);
@@ -149,5 +107,8 @@ describe("which way round an exercise goes", () => {
       const next = lessonItem(two, { id: v.id, used: [ids[0]], missed: ids[0] }, "fill")!;
       expect(ids.slice(1, 3)).toContain(next.sentenceId);
     }
+    expect(hasOther(two, v.id, ids[0], "fill", true)).toBe(true);
+    const alone = { ...two, meanings: (w: string) => (w === v.simplified ? [{ ...meanings[0], s: ids.slice(1) }, { ...meanings[1], s: ids.slice(0, 1) }] : []) };
+    expect(hasOther(alone, v.id, ids[0], "fill", true)).toBe(false);
   });
 });

@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { grade, MAX_TRIES, nextWord, startRun, type Run } from "./engine.ts";
+import { grade, nextWord, startRun, type Run } from "./engine.ts";
 import { gradeOpening, openingWord, openNextPart } from "./opening.ts";
 
 const all = () => true;
@@ -36,11 +36,10 @@ it("offers two extra tries for Again and one for Hard; Easy skips no sentence", 
   expect(gradeOpening(run, "easy").words[0].stage).toBe(run.words[0].stage);
 });
 
-it("leaves tries for the sentences however the cards go", () => {
+it("asks a card again until it is known", () => {
   let run = partTwo();
-  while (openingWord(run)) run = gradeOpening(run, "again");
-  for (const w of run.words) {
-    expect(w.misses).toBe(3);
-    expect(MAX_TRIES - w.tries!).toBe(5);
-  }
+  for (let i = 0; i < 20; i++) run = gradeOpening(run, "again");
+  expect(new Set(run.opening)).toEqual(new Set(["a", "b"]));
+  while (openingWord(run)) run = gradeOpening(run, "good");
+  expect(nextWord(run)).not.toBeNull();
 });

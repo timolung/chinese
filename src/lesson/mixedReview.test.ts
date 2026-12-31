@@ -36,7 +36,7 @@ describe("reviews mixed into a lesson", () => {
   });
 
   it("stop at the limit in a lesson full of misses", () => {
-    const { run } = play(startRun([..."abcde"]), () => "miss");
+    const { run } = play(startRun([..."abcde"]), (turn) => (turn < 40 ? "miss" : "correct"));
     expect(run.reviews).toHaveLength(MAX_REVIEWS);
   });
 
@@ -77,6 +77,6 @@ describe("flashcards mixed into a lesson", () => {
   });
 
   it("stop at the limit in a lesson full of misses", () => {
-    expect(log(() => "miss").run.cards).toHaveLength(MAX_CARDS);
+    expect(log((turn) => (turn < 40 ? "miss" : "correct")).run.cards).toHaveLength(MAX_CARDS);
   });
 });

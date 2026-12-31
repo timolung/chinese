@@ -32,16 +32,15 @@ function onlyOne(ctx: BuildCtx, run: Run, word: WordRun): string | undefined {
 }
 
 export function withoutHeard(ctx: BuildCtx, run: Run, word: WordRun, usual: (w: WordRun) => Item | null): Item | null {
-  const kept = word.retry ? undefined : onlyOne(ctx, run, word);
+  const kept = onlyOne(ctx, run, word);
   const item = kept && usual({ ...word, used: [...word.used.filter((id) => id !== kept), kept] });
-  return item && item.sentenceId !== kept && easy(ctx, run, item.word, item.sentenceId) ? item : usual(word);
+  return item && item.sentenceId !== kept && item.sentenceId !== word.missed && easy(ctx, run, item.word, item.sentenceId) ? item : usual(word);
 }
 
-// `usual`: what it would be put in order. That comes instead when nothing is left to hear, or
-// for a sentence just missed that has no recording.
+// `usual`: what it would be put in order. That comes instead when nothing is left to hear.
 export function heardItem(ctx: BuildCtx, run: Run, word: WordRun, peers: Vocab[], usual: Item | null): Item | null {
   const item = lessonItem(ctx, word, "listen", peers);
   if (!item || !easy(ctx, run, item.word, item.sentenceId)) return usual;
   if (item.sentenceId === usual?.sentenceId) return item;
-  return word.retry || word.used.includes(item.sentenceId) ? usual : item;
+  return word.used.includes(item.sentenceId) ? usual : item;
 }

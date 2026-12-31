@@ -1,4 +1,4 @@
-// Something missed earlier in this part, asked once more.
+// Something missed earlier in this part, asked again until it is right.
 
 import type { ReactNode } from "react";
 import { recordActivity } from "../data/activity.ts";
@@ -23,6 +23,8 @@ export function LessonRedoStep({
   header,
   onAnswer,
   onNext,
+  onSkip,
+  onCantListen,
 }: {
   item: LessonRedo;
   ctx: FullCtx;
@@ -30,6 +32,8 @@ export function LessonRedoStep({
   header: (place?: Place) => ReactNode;
   onAnswer: (right: boolean) => void; // stays on screen until onNext
   onNext: () => void;
+  onSkip: () => void; // off the list, at once
+  onCantListen: () => void;
 }) {
   const label = (place?: Place) => (
     <>
@@ -41,10 +45,6 @@ export function LessonRedoStep({
     recordActivity("drill");
     answerSound(right);
     onAnswer(right);
-  };
-  const leave = () => {
-    onAnswer(false);
-    onNext();
   };
 
   if ("sentence" in show)
@@ -59,8 +59,9 @@ export function LessonRedoStep({
           onAnswer(outcome === "correct");
         }}
         onNext={onNext}
-        onSkip={leave}
-        onUnavailable={leave}
+        onSkip={onSkip}
+        onCantListen={onCantListen}
+        onUnavailable={onSkip}
       />
     );
   if ("check" in show) return <LessonCheckStep item={show.check} header={label()} onAnswer={onAnswer} onNext={onNext} />;

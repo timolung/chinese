@@ -1,8 +1,9 @@
 // Lesson progression, as a pure reducer. Each word climbs flashcard →
 // fill-in → build the sentence → translate on its own: right answers move
-// it up. After a wrong sentence it shows its flashcard and then asks the same kind of
-// exercise again; after a close one, just that. A
-// word not known on its first flashcard gets a second fill-in.
+// it up. A wrong fill-in brings its flashcard and then another sentence, a wrong sentence to
+// build just another one, a wrong translation nothing. The missed sentence itself is asked
+// again at the end of the part, until it is right (redo.ts). A word not known on its first
+// flashcard gets a second fill-in.
 // Knows nothing about sentences; the caller says which stages a word has.
 //
 // The lesson is split into parts with a stop in between, so it can be spread
@@ -25,11 +26,12 @@ export type Outcome = "correct" | "partial" | "miss";
 export type WordRun = {
   id: string;
   stage: number; // index into STAGES
-  returnTo?: number; // the stage missed, after its flashcard
+  returnTo?: number; // the stage to go on with, after the flashcard of a missed fill-in
+  again?: boolean; // on the other sentence after a miss; there is only one
   credit: number; // toward the next stage: correct 2, partial 1
   shown: number; // exercises so far
   tries?: number; // of those, in this part
-  stuck?: true; // used up all of a part's tries once
+  stuck?: true; // took MAX_TRIES in a part once
   last: number; // turn it was last shown on, -1 = never
   misses: number;
   // Of those, on translate. Missing on runs saved before these existed.
@@ -41,9 +43,6 @@ export type WordRun = {
   used: string[]; // sentence ids, oldest first
   // Sentences from earlier times through this lesson, oldest first.
   seen?: string[];
-  // The sentence just missed, to be tried again. Only once: missing it again
-  // moves on to others.
-  retry?: string;
   // The sentence last missed, until one is right: the next keeps its meaning of the word.
   missed?: string;
 };
@@ -73,7 +72,7 @@ export type PartFour = { left: string[]; done: number }; // its flashcards (part
 
 export type Available = (wordId: string, stage: Stage) => boolean;
 
-export const MAX_TRIES = 8; // per word in each part, so a lesson always ends
+export const MAX_TRIES = 8; // in a part; a word that takes more needs more practice
 const SPACING = 2; // other exercises between two showings of a word
 
 // The stage words climb to in each part with exercises. The other two have none.
@@ -118,13 +117,19 @@ export function startRun(wordIds: string[], seen: Seen = {}): Run {
   };
 }
 
+const isFirstCard = (w: WordRun) => w.state === "active" && w.stage === 0 && w.returnTo === undefined;
+
+// Whether the part still has flashcards to go through, before its sentences.
+export const cardsLeft = (run: Run): boolean => !!run.opening?.length || (partOf(run) === 0 && run.words.some(isFirstCard));
+
 // The word to practise now; null when the part is over. Lowest stage first, so
-// words move up roughly together, skipping words shown too recently. A word
-// that has used up its tries rests until the next part.
+// words move up roughly together, skipping words shown too recently. The flashcards
+// come first, and a missed one again after the others.
 export function nextWord(run: Run): WordRun | null {
-  const left = run.words.filter(
-    (w) => w.state === "active" && w.stage < partEnd(run) && (w.tries ?? 0) < MAX_TRIES,
-  );
+  const cards = run.words.filter(isFirstCard);
+  const left = cards.length
+    ? cards
+    : run.words.filter((w) => w.state === "active" && w.stage < partEnd(run));
   const gap = Math.min(SPACING, left.length - 1);
   const ready = left.filter((w) => w.last < 0 || w.last < run.turn - gap);
   if (ready.length === 0) return null;
@@ -173,11 +178,15 @@ function stageAbove(w: WordRun, available: Available): number {
 
 function climb(w: WordRun, available: Available): WordRun {
   const back = w.returnTo;
-  const stage = back && available(w.id, STAGES[back]) ? back : stageAbove(w, available);
+  const stage =
+    back && (back >= STAGES.length || available(w.id, STAGES[back]))
+      ? back
+      : stageAbove(back ? { ...w, stage: back } : w, available);
   return {
     ...w,
     stage,
     returnTo: undefined,
+    again: w.stage === 0 ? w.again : undefined, // still the only other one after its flashcard
     credit: 0,
     isNew: w.isNew && w.stage === 0,
     state: stage >= STAGES.length ? "done" : w.state,
@@ -190,25 +199,24 @@ function applyOutcome(
   available: Available,
   another: boolean,
 ): WordRun {
-  const newFill = !!w.isNew && STAGES[w.stage] === "fill";
-  if (outcome === "miss") {
+  const stage = STAGES[w.stage];
+  const misses = w.misses + Number(outcome === "miss");
+  if (stage === "flash") {
     // The first flashcard introduces the word; not knowing it is expected.
-    if (w.shown === 0) return { ...w, credit: 0, isNew: true };
-    // The second fill-in is extra practice: try it again, don't start over.
-    if (newFill && w.credit > 0) return { ...w, misses: w.misses + 1 };
-    return {
-      ...w,
-      stage: 0,
-      returnTo: w.stage || w.returnTo,
-      credit: 0,
-      misses: w.misses + 1,
-      isNew: w.isNew && w.stage === 0,
-    };
+    if (outcome === "miss") return w.shown === 0 ? { ...w, credit: 0, isNew: true } : { ...w, credit: 0, misses };
+    const credit = w.credit + CREDIT[outcome];
+    return credit >= 2 ? climb(w, available) : { ...w, credit };
   }
-  if (outcome === "partial" && w.stage > 0) return { ...w, credit: 0 };
-  const credit = w.credit + CREDIT[outcome];
-  const need = newFill && another ? 4 : 2;
-  return credit >= need ? climb(w, available) : { ...w, credit };
+  if (outcome === "miss" && stage !== "translate" && !w.again) {
+    if (stage === "fill") {
+      const returnTo = another ? w.stage : stageAbove(w, available);
+      return { ...w, stage: 0, returnTo, again: another, credit: 0, misses, isNew: false };
+    }
+    if (another) return { ...w, again: true, misses };
+  }
+  // Close, or missed again: that sentence comes back by itself, and the word goes on.
+  if (outcome !== "miss" && w.isNew && stage === "fill" && another && w.credit === 0) return { ...w, credit: 2 };
+  return { ...climb(w, available), misses };
 }
 
 function replace(run: Run, next: WordRun, turn: number): Run {
@@ -216,10 +224,10 @@ function replace(run: Run, next: WordRun, turn: number): Run {
 }
 
 // Apply the current exercise's outcome and move on. another: the word has more
-// sentences to fill in than this one.
+// sentences for this exercise than this one. redo: what asks it again, if it isn't right.
 export function grade(
   run: Run,
-  result: { outcome: Outcome; sentenceId?: string; lapsed?: boolean; another?: boolean },
+  result: { outcome: Outcome; sentenceId?: string; lapsed?: boolean; another?: boolean; redo?: Redo },
   available: Available,
 ): Run {
   const w = nextWord(run);
@@ -232,6 +240,7 @@ export function grade(
   return replace(
     {
       ...run,
+      ...(result.redo && result.outcome !== "correct" ? { redo: [...(run.redo ?? []), result.redo] } : {}),
       fire:
         STAGES[w.stage] === "flash"
           ? afterCard(run.fire, result.outcome, w.shown === 0)
@@ -249,11 +258,6 @@ export function grade(
       used: sentenceId
         ? [...w.used.filter((id) => id !== sentenceId), sentenceId]
         : w.used,
-      retry: !sentenceId
-        ? w.retry
-        : result.outcome === "miss" && w.retry !== sentenceId
-          ? sentenceId
-          : undefined,
       missed: !sentenceId ? w.missed : result.outcome === "miss" ? sentenceId : undefined,
     },
     run.turn + 1,

@@ -9,7 +9,7 @@ import type { Questions } from "../replies/questionStore.ts";
 import { knownBy, makeTurn, type Known } from "../replies/replies.ts";
 import type { BuildCtx } from "../sentence-practice/buildItems.ts";
 import type { Item } from "../sentence-practice/types.ts";
-import { isChineseFirst, stageItem } from "./lessonItem.ts";
+import { isChineseFirst, sameMeaning, stageItem } from "./lessonItem.ts";
 import { heardItem, withoutHeard } from "./lessonListen.ts";
 
 export const REPLIES_PER_LESSON = 2;
@@ -67,15 +67,20 @@ export function lessonStageItem(
   if (stage === "fill") return usual({ ...word, used: [...kept.filter((id) => !word.used.includes(id)), ...word.used] });
   if (stage !== "order") return usual(word);
 
-  const fresh = kept.filter((id) => !word.used.includes(id));
+  const text = textOf(ctx, word.id);
+  const same = word.missed && sameMeaning(ctx, text, word.missed)?.corpus.byWord.get(text);
+  const fresh = kept.filter((id) => !word.used.includes(id) && (!same || same.some((s) => s.id === id)));
   const seen = word.seen ?? [];
-  const id = word.retry
-    ? kept.find((s) => s === word.retry)
-    : (fresh.find((s) => !seen.includes(s)) ?? fresh[0]);
-  const a = id && ctx.corpus.byId.get(id);
-  if (!a) return orHeard();
-  const { q, decoys } = questions.get(id)!;
+  const id = fresh.find((s) => !seen.includes(s)) ?? fresh[0];
+  return (id && replyItem(ctx, word.id, id, questions)) || orHeard();
+}
+
+export function replyItem(ctx: BuildCtx, wordId: string, sentence: string, questions: Questions): Item | null {
+  const a = ctx.corpus.byId.get(sentence);
+  const asked = questions.get(sentence);
+  if (!a || !asked) return null;
+  const { q, decoys } = asked;
   const known = knownBy(ctx.vocab, ctx.progress);
   const { item } = makeTurn({ q, a, decoys }, known, ctx.rng);
-  return { ...item, wordId: word.id, word: textOf(ctx, word.id), question: q };
+  return { ...item, wordId, word: textOf(ctx, wordId), question: q };
 }
