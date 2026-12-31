@@ -1,0 +1,5 @@
+[
+  {"q": "刘备那年多大？", "qEn": "How old was Liu Bei that year?", "choices": [["二十八岁", "Twenty-eight"], ["十八岁", "Eighteen"]], "para": 1, "quote": "刘备那年二十八岁"},
+  {"q": "他们三个人在哪里做了兄弟？", "qEn": "Where did the three become brothers?", "choices": [["桃园里", "In a peach garden"], ["河边", "By a river"]], "para": 4, "quote": "桃园里花开得正好，他们在树下做了兄弟"},
+  {"q": "谁拿钱请人做了武器？", "qEn": "Who paid for the weapons?", "choices": [["张飞", "Zhang Fei"], ["刘备", "Liu Bei"]], "para": 5, "quote": "张飞拿出自己的钱，请人做了武器"}
+]

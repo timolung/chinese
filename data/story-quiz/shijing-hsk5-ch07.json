@@ -1,5 +1,5 @@
 [
-  {"q": "别人送给诗人什么？", "qEn": "What do people give the poet?", "choices": [["水果", "Fruit"], ["马", "A horse"]], "para": 10, "quote": "你送给我一个水果，我回给你一个美的东西"},
-  {"q": "诗人回给别人的东西珍贵吗？", "qEn": "Is what the poet gives in return precious?", "choices": [["很珍贵", "Very"], ["很普通", "Quite ordinary"]], "para": 11, "quote": "我都用最珍贵的东西来回给你"},
-  {"q": "诗人为什么回给别人东西？", "qEn": "Why does the poet give something back?", "choices": [["想和他一直好", "To stay close always"], ["不喜欢他送的东西", "He dislikes the gift"]], "para": 10, "quote": "我这样做是因为我希望我们之间的感情能够一直长久"}
+  {"q": "别人送给诗人什么？", "qEn": "What do people give the poet?", "choices": [["木瓜", "A quince"], ["马", "A horse"]], "para": 9, "quote": "你送给我一个木瓜，我回赠你一枚美玉做的佩饰"},
+  {"q": "诗人回给别人的东西珍贵吗？", "qEn": "Is what the poet gives in return precious?", "choices": [["很珍贵", "Very"], ["很普通", "Quite ordinary"]], "para": 10, "quote": "我都用最珍贵的玉石来回赠你"},
+  {"q": "诗人为什么回给别人东西？", "qEn": "Why does the poet give something back?", "choices": [["想和他一直好", "To stay close always"], ["不喜欢他送的东西", "He dislikes the gift"]], "para": 9, "quote": "我这样做是因为我希望我们之间的情谊能够永远长久"}
 ]

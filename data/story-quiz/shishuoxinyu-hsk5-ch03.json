@@ -1,5 +1,5 @@
 [
-  {"q": "这本书的开篇是什么？", "qEn": "What does the book open with?", "choices": [["好品行", "Good conduct"], ["天气", "The weather"]], "para": 0, "quote": "《世说新语》开篇就是\"好品行\""},
-  {"q": "陈仲弓怎么对待偷东西的人？", "qEn": "How did Chen Zhonggong treat a thief?", "choices": [["很宽容", "With forgiveness"], ["打了他", "He beat him"]], "para": 1, "quote": "陈仲弓对待偷东西的人的宽容"},
-  {"q": "华歆和别人一起坐什么？", "qEn": "What did Hua Xin and the others travel in?", "choices": [["船", "A boat"], ["火车", "A train"]], "para": 1, "quote": "华歆和别人一起坐船的故事"}
+  {"q": "这本书的开篇是什么？", "qEn": "What does the book open with?", "choices": [["德行", "Virtue"], ["天气", "The weather"]], "para": 0, "quote": "《世说新语》开篇即是\"德行\""},
+  {"q": "陈仲弓怎么对待偷东西的人？", "qEn": "How did Chen Zhonggong treat a thief?", "choices": [["很宽容", "With forgiveness"], ["打了他", "He beat him"]], "para": 1, "quote": "陈仲弓处置梁上君子的宽容"},
+  {"q": "华歆和别人一起坐什么？", "qEn": "What did Hua Xin and the others travel in?", "choices": [["船", "A boat"], ["火车", "A train"]], "para": 1, "quote": "华歆、王朗同乘船的故事"}
 ]

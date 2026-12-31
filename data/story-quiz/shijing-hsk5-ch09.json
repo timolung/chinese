@@ -1,0 +1,5 @@
+[
+  {"q": "他们在哪里见面？", "qEn": "Where are they to meet?", "choices": [["城墙的角落", "By a corner of the city wall"], ["河边", "By a river"]], "para": 9, "quote": "那个安静美丽的女子和男子约好在城墙的角落见面"},
+  {"q": "男子为什么看不到女子？", "qEn": "Why can't the young man see the woman?", "choices": [["她故意躲起来了", "She is hiding on purpose"], ["她忘了来", "She forgot to come"]], "para": 9, "quote": "却故意躲起来不让他看见"},
+  {"q": "女子送给男子的东西是什么颜色的？", "qEn": "What color is the thing she gives him?", "choices": [["红色", "Red"], ["蓝色", "Blue"]], "para": 10, "quote": "送给男子一支红色的管状物"}
+]

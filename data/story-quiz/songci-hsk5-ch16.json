@@ -1,5 +1,5 @@
 [
-  {"q": "李清照写这首词的时候，丈夫在哪里？", "qEn": "Where was Li Qingzhao's husband when she wrote this?", "choices": [["外地", "Away from home"], ["她身边", "By her side"]], "para": 7, "quote": "她的先生在外地做官，两人暂时分开"},
-  {"q": "这首词写的是哪个节日？", "qEn": "Which festival is the poem about?", "choices": [["重阳节", "The Double Ninth Festival"], ["春节", "The Spring Festival"]], "para": 7, "quote": "这首词大约写于李清照新婚后不久的一个重阳节"},
-  {"q": "她说自己比什么还瘦？", "qEn": "What does she say she is thinner than?", "choices": [["黄花", "The yellow flowers"], ["小鸟", "A little bird"]], "para": 10, "quote": "她比外面的黄色黄花还要消瘦"}
+  {"q": "李清照写这首词的时候，丈夫在哪里？", "qEn": "Where was Li Qingzhao's husband when she wrote this?", "choices": [["外地", "Away from home"], ["她身边", "By her side"]], "para": 6, "quote": "赵明诚在外地做官，两人暂时分开"},
+  {"q": "这首词写的是哪个节日？", "qEn": "Which festival is the poem about?", "choices": [["重阳节", "The Double Ninth Festival"], ["春节", "The Spring Festival"]], "para": 6, "quote": "这首词大约写于李清照新婚后不久的一个重阳节"},
+  {"q": "她说自己比什么还瘦？", "qEn": "What does she say she is thinner than?", "choices": [["黄花", "The yellow flowers"], ["小鸟", "A little bird"]], "para": 9, "quote": "她比外面的黄色菊花还要消瘦"}
 ]

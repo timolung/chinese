@@ -1,0 +1,5 @@
+[
+  {"q": "带着全部的军队一起走，会怎么样？", "qEn": "What happens if you take the whole army along?", "choices": [["走得慢", "You go slowly"], ["走得快", "You go fast"]], "para": 2, "quote": "如果你带着全部的军队一起走，走得就慢"},
+  {"q": "敌人假装逃跑的时候，应该怎么做？", "qEn": "What should you do when the enemy pretends to flee?", "choices": [["不要追", "Don't chase them"], ["快点儿追", "Chase them quickly"]], "para": 7, "quote": "敌人假装逃跑的时候，不要追"},
+  {"q": "应该给敌人留一条路吗？", "qEn": "Should you leave the enemy a way out?", "choices": [["应该", "Yes"], ["不应该", "No"]], "para": 8, "quote": "要给敌人留一条路"}
+]

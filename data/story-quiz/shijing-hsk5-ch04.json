@@ -1,5 +1,5 @@
 [
-  {"q": "这首诗祝福的是谁？", "qEn": "Whom does this poem bless?", "choices": [["新结婚的女人", "A newly married woman"], ["刚出生的孩子", "A newborn child"]], "para": 6, "quote": "桃夭是一个祝福新结婚女人的诗歌"},
-  {"q": "诗里写的是什么树？", "qEn": "Which tree is in the poem?", "choices": [["桃树", "A peach tree"], ["竹子", "Bamboo"]], "para": 14, "quote": "全诗从头到尾以桃树比做新的女人"},
-  {"q": "第一部分写的是桃树的什么？", "qEn": "What part of the peach tree is in the first verse?", "choices": [["花", "The blossoms"], ["叶子", "The leaves"]], "para": 9, "quote": "第一部分写桃花"}
+  {"q": "这首诗祝福的是谁？", "qEn": "Whom does this poem bless?", "choices": [["新娘", "A bride"], ["刚出生的孩子", "A newborn child"]], "para": 5, "quote": "是一首祝贺新娘出嫁的诗歌"},
+  {"q": "诗里写的是什么树？", "qEn": "Which tree is in the poem?", "choices": [["桃树", "A peach tree"], ["竹子", "Bamboo"]], "para": 14, "quote": "全诗自始至终以桃树比喻新娘"},
+  {"q": "第一章写的是桃树的什么？", "qEn": "What part of the peach tree is in the first verse?", "choices": [["花", "The blossoms"], ["叶子", "The leaves"]], "para": 9, "quote": "第一章写桃花"}
 ]

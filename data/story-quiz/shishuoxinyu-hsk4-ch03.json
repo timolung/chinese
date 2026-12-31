@@ -1,5 +1,5 @@
 [
-  {"q": "那天夜里天气怎么样？", "qEn": "What was the weather like that night?", "choices": [["下雪", "It was snowing"], ["天很热", "It was hot"]], "para": 0, "quote": "王徽之雪夜去看朋友的故事"},
+  {"q": "那天夜里天气怎么样？", "qEn": "What was the weather like that night?", "choices": [["下雪", "It was snowing"], ["天很热", "It was hot"]], "para": 0, "quote": "王徽之雪夜访戴的故事"},
   {"q": "王徽之去看谁？", "qEn": "Whom did Wang Huizhi go to see?", "choices": [["戴逵", "Dai Kui"], ["他的弟弟", "His younger brother"]], "para": 1, "quote": "王徽之去见戴逵"},
-  {"q": "王徽之为什么去看朋友？", "qEn": "Why did Wang Huizhi go to see his friend?", "choices": [["心里很想他", "He missed him"], ["答应了他", "He had promised"]], "para": 1, "quote": "而是因为那一夜雪中自然产生的真实思念"}
+  {"q": "王徽之为什么去看朋友？", "qEn": "Why did Wang Huizhi go to see his friend?", "choices": [["心里很想他", "He missed him"], ["答应了他", "He had promised"]], "para": 1, "quote": "而是因为那一夜雪中涌起的真实思念"}
 ]

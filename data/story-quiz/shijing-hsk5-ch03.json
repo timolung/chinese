@@ -1,5 +1,5 @@
 [
-  {"q": "诗里的那个人在哪里？", "qEn": "Where is the person in the poem?", "choices": [["河水的对面", "Across the river"], ["诗人的家里", "In the poet's home"]], "para": 9, "quote": "他心中的那个人，就在河水的对面"},
-  {"q": "诗人最后走到那个人那里了吗？", "qEn": "Did the poet reach that person?", "choices": [["一直没有到", "No, never"], ["很快就到了", "Yes, quickly"]], "para": 10, "quote": "但始终不能到达"},
-  {"q": "第一部分写的是什么时候？", "qEn": "What time does the first part describe?", "choices": [["深秋的早上", "A morning in late autumn"], ["夏天的晚上", "A summer evening"]], "para": 9, "quote": "第一部分描写了一个深秋早上的画面"}
+  {"q": "诗里的那个人在哪里？", "qEn": "Where is the person in the poem?", "choices": [["河水的对面", "Across the river"], ["诗人的家里", "In the poet's home"]], "para": 8, "quote": "他心中的那个人，就在河水的对岸"},
+  {"q": "诗人最后走到那个人那里了吗？", "qEn": "Did the poet reach that person?", "choices": [["一直没有到", "No, never"], ["很快就到了", "Yes, quickly"]], "para": 9, "quote": "但始终无法到达"},
+  {"q": "第一章写的是什么时候？", "qEn": "What time does the first part describe?", "choices": [["深秋的早上", "A morning in late autumn"], ["夏天的晚上", "A summer evening"]], "para": 8, "quote": "第一章描绘了一幅深秋清晨的画面"}
 ]

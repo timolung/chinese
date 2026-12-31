@@ -1,5 +1,5 @@
 [
   {"q": "张飞喝醉以后常常做什么？", "qEn": "What did Zhang Fei often do when drunk?", "choices": [["打士兵", "Beat his soldiers"], ["唱歌", "Sing"]], "para": 15, "quote": "听说了张飞酗酒打人的事情"},
   {"q": "张飞是被谁杀的？", "qEn": "Who killed Zhang Fei?", "choices": [["他的两个部将", "Two of his own officers"], ["曹操", "Cao Cao"]], "para": 28, "quote": "两把短刀同时刺入张飞的身体"},
-  {"q": "刘备决定去打哪里？", "qEn": "Where did Liu Bei decide to attack?", "choices": [["东吴", "Eastern Wu"], ["成都", "Chengdu"]], "para": 39, "quote": "打东吴，为关羽和张飞报复"}
+  {"q": "刘备决定去打哪里？", "qEn": "Where did Liu Bei decide to attack?", "choices": [["东吴", "Eastern Wu"], ["成都", "Chengdu"]], "para": 39, "quote": "讨伐东吴，为关羽和张飞报仇"}
 ]

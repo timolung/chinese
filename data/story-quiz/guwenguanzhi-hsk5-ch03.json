@@ -1,5 +1,5 @@
 [
   {"q": "韩愈是古文运动的什么人？", "qEn": "What was Han Yu to the guwen movement?", "choices": [["主将", "A leader"], ["敌人", "An enemy"]], "para": 0, "quote": "也是古文运动的主将"},
   {"q": "韩愈觉得应该向谁学习？", "qEn": "From whom should one learn, according to Han Yu?", "choices": [["有道的人", "People who know the Way"], ["地位高的人", "People of high rank"]], "para": 1, "quote": "任何人都应该虚心向有道的人学习"},
-  {"q": "韩愈的文章用很多华丽的修辞吗？", "qEn": "Does Han Yu use much ornate language?", "choices": [["不用", "No"], ["用很多", "Yes, a lot"]], "para": 2, "quote": "不用华丽的修辞"}
+  {"q": "韩愈的文章用很多华丽的修辞吗？", "qEn": "Does Han Yu use much ornate language?", "choices": [["不用", "No"], ["用很多", "Yes, a lot"]], "para": 2, "quote": "不事华丽的修辞"}
 ]

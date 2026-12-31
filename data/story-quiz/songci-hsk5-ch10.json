@@ -1,5 +1,5 @@
 [
-  {"q": "这首词写的是哪个季节？", "qEn": "Which season is this poem about?", "choices": [["秋天", "Autumn"], ["春天", "Spring"]], "para": 7, "quote": "从词中描写的深秋景象"},
-  {"q": "李清照抬头看到了什么？", "qEn": "What did Li Qingzhao see when she looked up?", "choices": [["一群大雁", "A flock of wild geese"], ["一架飞机", "An airplane"]], "para": 10, "quote": "一群大雁从天空飞过"},
-  {"q": "写这首词时，她的丈夫还在吗？", "qEn": "Was her husband still alive when she wrote this?", "choices": [["已经去世了", "No, he had died"], ["还在她身边", "Yes, at her side"]], "para": 7, "quote": "应该是在她丈夫去世之后"}
+  {"q": "这首词写的是哪个季节？", "qEn": "Which season is this poem about?", "choices": [["秋天", "Autumn"], ["春天", "Spring"]], "para": 6, "quote": "从词中描写的深秋景象"},
+  {"q": "李清照抬头看到了什么？", "qEn": "What did Li Qingzhao see when she looked up?", "choices": [["一群大雁", "A flock of wild geese"], ["一架飞机", "An airplane"]], "para": 9, "quote": "一群大雁从天空飞过"},
+  {"q": "写这首词时，她的丈夫还在吗？", "qEn": "Was her husband still alive when she wrote this?", "choices": [["已经去世了", "No, he had died"], ["还在她身边", "Yes, at her side"]], "para": 6, "quote": "应该是在她丈夫去世之后"}
 ]

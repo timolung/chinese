@@ -1,5 +1,5 @@
 [
-  {"q": "范仲淹写这首词的时候在哪里？", "qEn": "Where was Fan Zhongyan when he wrote this?", "choices": [["西北边境", "The northwest border"], ["南方的海边", "The southern coast"]], "para": 7, "quote": "这首词写于范仲淹在西北边境驻守的时期"},
-  {"q": "将士们思念什么？", "qEn": "What did the soldiers miss?", "choices": [["远方的家人", "Their families far away"], ["城里的饭店", "The restaurants in town"]], "para": 7, "quote": "一方面又极度思念远方的家人"},
-  {"q": "范仲淹年少时每天吃什么？", "qEn": "What did Fan Zhongyan eat each day as a youth?", "choices": [["两碗粥", "Two bowls of porridge"], ["很多牛肉", "Plenty of beef"]], "para": 5, "quote": "每天只吃两碗粥"}
+  {"q": "范仲淹写这首词的时候在哪里？", "qEn": "Where was Fan Zhongyan when he wrote this?", "choices": [["西北边境", "The northwest border"], ["南方的海边", "The southern coast"]], "para": 6, "quote": "这首词写于范仲淹在西北边境驻守的时期"},
+  {"q": "将士们思念谁？", "qEn": "Whom did the soldiers miss?", "choices": [["远方的家人", "Their families far away"], ["小时候的老师", "Their childhood teachers"]], "para": 6, "quote": "一方面又极度思念远方的家人"},
+  {"q": "范仲淹年少时每天吃什么？", "qEn": "What did Fan Zhongyan eat each day as a youth?", "choices": [["两碗粥", "Two bowls of porridge"], ["很多牛肉", "Plenty of beef"]], "para": 4, "quote": "每天只吃两碗粥"}
 ]

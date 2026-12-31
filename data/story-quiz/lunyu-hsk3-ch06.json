@@ -1,0 +1,5 @@
+[
+  {"q": "孔子说，是不是君子要看什么？", "qEn": "What makes a gentleman, says Confucius?", "choices": [["自己是什么样的人", "What kind of person you are"], ["爸爸是谁", "Who your father is"]], "para": 1, "quote": "看你自己是什么样的人"},
+  {"q": "出了问题，君子先看谁？", "qEn": "When something goes wrong, at whom does a gentleman look first?", "choices": [["自己", "Himself"], ["别人", "Others"]], "para": 2, "quote": "君子先看看自己，小人先怪别人"},
+  {"q": "司马牛为什么难过？", "qEn": "Why was Sima Niu sad?", "choices": [["他没有兄弟", "He had no brothers"], ["他没有钱", "He had no money"]], "para": 5, "quote": "别人都有兄弟，只有我没有"}
+]

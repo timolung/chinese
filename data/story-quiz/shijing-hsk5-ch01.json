@@ -1,0 +1,5 @@
+[
+  {"q": "《诗经》里有多少首诗？", "qEn": "How many poems are in the Book of Songs?", "choices": [["三百零五首", "305"], ["一千首", "1,000"]], "para": 0, "quote": "三百零五首诗歌"},
+  {"q": "“风”是什么？", "qEn": "What are the \"Airs\"?", "choices": [["各地的歌", "Folk songs from different places"], ["写天气的诗", "Poems about the weather"]], "para": 1, "quote": "\"风\"是各地的民间歌谣"},
+  {"q": "孔子觉得读诗好吗？", "qEn": "Did Confucius think reading poems was good?", "choices": [["很好", "Yes, very"], ["不好", "No"]], "para": 3, "quote": "认为读诗可以培养人的品德"}
+]

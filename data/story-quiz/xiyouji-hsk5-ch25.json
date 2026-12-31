@@ -1,0 +1,5 @@
+[
+  {"q": "唐僧为什么赶走孙悟空？", "qEn": "Why did Tang Seng send Sun Wukong away?", "choices": [["他打死了强盗", "He killed robbers"], ["他偷吃了东西", "He stole food"]], "para": 9, "quote": "我不需要一个只会杀人的徒弟"},
+  {"q": "观音菩萨能分出真假孙悟空吗？", "qEn": "Could Guanyin tell the two Sun Wukongs apart?", "choices": [["不能", "No"], ["能", "Yes"]], "para": 34, "quote": "都完全一样。她无法分辨"},
+  {"q": "假的孙悟空其实是谁？", "qEn": "Who was the false Sun Wukong?", "choices": [["六耳猕猴", "The Six-Eared Macaque"], ["沙僧", "Sha Seng"]], "para": 53, "quote": "你，就是六耳猕猴"}
+]
