@@ -1,7 +1,8 @@
 // The first lessons of a new learner, set by hand: the most common words (了, 是, 在)
 // are not the ones to begin with. Used for the order of new words and lesson names.
 
-import lessons from "../../data/first-lessons.json";
+// The feature tests load this in Node, which wants the type.
+import lessons from "../../data/first-lessons.json" with { type: "json" };
 import type { Vocab } from "./types.ts";
 
 const places = new Map(lessons.flatMap((l) => l.words).map((word, i) => [word, i]));
