@@ -66,8 +66,9 @@ body,
   --header-h: 0px;
   --bar-h: 0px;
 }
+/* 1.5rem of it is empty, under the icons, as under other buttons (pb-thumb). */
 .has-bar {
-  --bar-h: calc(4.25rem + env(safe-area-inset-bottom));
+  --bar-h: calc(5rem + env(safe-area-inset-bottom));
 }
 @media (width >= 48rem) {
   :root {
