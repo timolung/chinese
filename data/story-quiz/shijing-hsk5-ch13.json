@@ -1,5 +1,5 @@
 [
-  {"q": "这个诗写的是谁的生活？", "qEn": "Whose life does the poem describe?", "choices": [["农民", "Farmers"], ["有钱人", "Rich people"]], "para": 7, "quote": "这个诗完整地描写了一年之中农民的劳动和生活"},
-  {"q": "九月要准备什么？", "qEn": "What must be prepared in the ninth month?", "choices": [["冬天的衣服", "Winter clothes"], ["春天的花", "Spring flowers"]], "para": 11, "quote": "到了九月，就要准备冬天的衣服了"},
-  {"q": "做好的漂亮衣服是给谁穿的？", "qEn": "Who are the fine clothes for?", "choices": [["上面的人", "The people above them"], ["农民自己", "The farmers themselves"]], "para": 13, "quote": "这些美丽的东西不是给自己穿的，而是要给上面的人穿的"}
+  {"q": "这首诗写的是谁的生活？", "qEn": "Whose life does the poem describe?", "choices": [["农民", "Farmers"], ["有钱人", "Rich people"]], "para": 6, "quote": "这首诗完整地描绘了一年之中农民的劳动和生活"},
+  {"q": "九月要准备什么？", "qEn": "What must be prepared in the ninth month?", "choices": [["冬天的衣服", "Winter clothes"], ["春天的花", "Spring flowers"]], "para": 10, "quote": "到了九月，就要准备冬天的衣服了"},
+  {"q": "做好的漂亮衣服是给谁穿的？", "qEn": "Who are the fine clothes for?", "choices": [["贵族公子", "The nobles' sons"], ["农民自己", "The farmers themselves"]], "para": 12, "quote": "这些美丽的布料不是给自己穿的，而是要献给贵族公子做衣裳"}
 ]

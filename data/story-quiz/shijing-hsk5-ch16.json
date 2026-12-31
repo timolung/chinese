@@ -1,5 +1,5 @@
 [
-  {"q": "没有衣服，诗里的人怎么做？", "qEn": "What do the people in the poem do about having no clothes?", "choices": [["两个人一起穿", "Share the same clothes"], ["去买新的", "Buy new ones"]], "para": 10, "quote": "来，我和你共穿一件衣服！我们准备好我们的武器"},
-  {"q": "诗里写的是谁的感情？", "qEn": "Whose friendship is the poem about?", "choices": [["战友", "Comrades in arms"], ["父母和孩子", "Parents and children"]], "para": 17, "quote": "而是对战友感情的赞美"},
-  {"q": "诗里的人准备好了什么？", "qEn": "What have the people in the poem made ready?", "choices": [["武器", "Weapons"], ["水果", "Fruit"]], "para": 10, "quote": "我们准备好我们的武器。你的敌人就是我的敌人"}
+  {"q": "没有衣服，诗里的人怎么做？", "qEn": "What do the people in the poem do about having no clothes?", "choices": [["两个人一起穿", "Share the same clothes"], ["去买新的", "Buy new ones"]], "para": 9, "quote": "来，我和你共穿一件战袍！君王要出兵打仗了，我们修理好我们的戈矛"},
+  {"q": "诗里写的是谁的感情？", "qEn": "Whose friendship is the poem about?", "choices": [["战友", "Comrades in arms"], ["父母和孩子", "Parents and children"]], "para": 16, "quote": "而是对战友情谊的赞美"},
+  {"q": "诗里的人准备好了什么？", "qEn": "What have the people in the poem made ready?", "choices": [["武器", "Weapons"], ["水果", "Fruit"]], "para": 9, "quote": "我们修理好我们的戈矛。你的仇人就是我的仇人"}
 ]

@@ -1,5 +1,5 @@
 [
-  {"q": "李煜原来是做什么的？", "qEn": "What was Li Yu before?", "choices": [["国君", "A ruler"], ["农民", "A farmer"]], "para": 5, "quote": "南方的国家最后一位国君"},
-  {"q": "李煜写这首词的时候在哪里？", "qEn": "Where was Li Yu when he wrote this?", "choices": [["宋朝的首都", "In the Song capital"], ["自己的宫殿", "In his own palace"]], "para": 7, "quote": "被囚禁在宋朝首都的日子里"},
-  {"q": "李煜把愁比作什么？", "qEn": "To what does Li Yu compare his sorrow?", "choices": [["向东流的江水", "A river flowing east"], ["冬天的大雪", "Heavy winter snow"]], "para": 11, "quote": "就像那一整条大江的春水一样"}
+  {"q": "李煜原来是做什么的？", "qEn": "What was Li Yu before?", "choices": [["国君", "A ruler"], ["农民", "A farmer"]], "para": 4, "quote": "南唐最后一位国君"},
+  {"q": "李煜写这首词的时候在哪里？", "qEn": "Where was Li Yu when he wrote this?", "choices": [["宋朝的首都", "In the Song capital"], ["自己的宫殿", "In his own palace"]], "para": 6, "quote": "被囚禁在宋朝首都的日子里"},
+  {"q": "李煜把愁比作什么？", "qEn": "To what does Li Yu compare his sorrow?", "choices": [["向东流的江水", "A river flowing east"], ["冬天的大雪", "Heavy winter snow"]], "para": 10, "quote": "就像那一整条大江的春水一样"}
 ]

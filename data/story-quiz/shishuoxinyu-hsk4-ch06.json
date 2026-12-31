@@ -1,5 +1,5 @@
 [
-  {"q": "魏晋名士追求什么？", "qEn": "What did the famous scholars of Wei and Jin seek?", "choices": [["自由", "Freedom"], ["很多朋友", "Many friends"]], "para": 0, "quote": "不管礼法、追求精神自由"},
-  {"q": "那时候的老百姓也能这样生活吗？", "qEn": "Could ordinary people live that way then?", "choices": [["不能", "No"], ["能", "Yes"]], "para": 2, "quote": "普通老百姓没有办法得到这种精神上的特别待遇"},
-  {"q": "在哪本书里能看到这些名士的故事？", "qEn": "In which book can you read about these scholars?", "choices": [["《世说新语》", "A New Account of the Tales of the World"], ["《西游记》", "Journey to the West"]], "para": 0, "quote": "《世说新语》所表现的魏晋名士"}
+  {"q": "魏晋名士追求什么？", "qEn": "What did the famous scholars of Wei and Jin seek?", "choices": [["自由", "Freedom"], ["很多朋友", "Many friends"]], "para": 0, "quote": "不拘礼法、追求精神自由"},
+  {"q": "那时候的老百姓也能这样生活吗？", "qEn": "Could ordinary people live that way then?", "choices": [["不能", "No"], ["能", "Yes"]], "para": 2, "quote": "普通百姓无法享有这种精神奢侈的特权"},
+  {"q": "在哪本书里能看到这些名士的故事？", "qEn": "In which book can you read about these scholars?", "choices": [["《世说新语》", "A New Account of the Tales of the World"], ["《西游记》", "Journey to the West"]], "para": 0, "quote": "《世说新语》所呈现的魏晋名士"}
 ]

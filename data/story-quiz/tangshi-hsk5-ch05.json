@@ -1,5 +1,5 @@
 [
   {"q": "这首诗写的是谁的辛苦？", "qEn": "Whose hard work is the poem about?", "choices": [["农民的", "The farmers'"], ["学生的", "The students'"]], "para": 11, "quote": "则将农民的辛苦具象化"},
-  {"q": "诗里的农民在什么时候劳动？", "qEn": "When is the farmer in the poem working?", "choices": [["中午", "At noon"], ["晚上", "At night"]], "para": 7, "quote": "正午时分，太阳高挂在天空的正中央"},
+  {"q": "诗里的农民在什么时候劳动？", "qEn": "When is the farmer in the poem working?", "choices": [["中午", "At noon"], ["晚上", "At night"]], "para": 7, "quote": "正午时分，太阳高悬在天空的正中央"},
   {"q": "李绅小时候，家里怎么样？", "qEn": "What was Li Shen's home like when he was young?", "choices": [["很穷", "Poor"], ["很有钱", "Rich"]], "para": 3, "quote": "他年少丧父，家境贫寒"}
 ]

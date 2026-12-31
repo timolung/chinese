@@ -1,5 +1,5 @@
 [
-  {"q": "苏轼和朋友在哪里？", "qEn": "Where are Su Shi and his friends?", "choices": [["水上", "On the water"], ["山上", "On a mountain"]], "para": 1, "quote": "他和朋友在赤壁之下的水上"},
+  {"q": "苏轼和朋友在哪里？", "qEn": "Where are Su Shi and his friends?", "choices": [["水上", "On the water"], ["山上", "On a mountain"]], "para": 1, "quote": "他和朋友泛舟于赤壁之下"},
   {"q": "那是什么时候？", "qEn": "When was it?", "choices": [["秋天的晚上", "An autumn night"], ["春天的早上", "A spring morning"]], "para": 1, "quote": "在一个秋天的月夜"},
-  {"q": "苏轼想到了历史上的谁？", "qEn": "Whom from history did Su Shi think of?", "choices": [["曹操", "Cao Cao"], ["他的爸爸", "His father"]], "para": 2, "quote": "他想到曹操的大志"}
+  {"q": "苏轼想到了历史上的谁？", "qEn": "Whom from history did Su Shi think of?", "choices": [["曹操", "Cao Cao"], ["他的爸爸", "His father"]], "para": 2, "quote": "他想到曹操的雄心壮志"}
 ]

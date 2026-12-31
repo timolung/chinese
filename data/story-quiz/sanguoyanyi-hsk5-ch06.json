@@ -1,5 +1,5 @@
 [
   {"q": "吕伯奢家的人磨刀是为了什么？", "qEn": "Why were Lü Boshe's people sharpening knives?", "choices": [["杀猪", "To kill a pig"], ["杀曹操", "To kill Cao Cao"]], "para": 8, "quote": "那些人磨刀是为了杀猪招待他"},
-  {"q": "曹操把天子接到了哪里？", "qEn": "Where did Cao Cao bring the emperor?", "choices": [["许昌", "Xuchang"], ["长安", "Chang'an"]], "para": 29, "quote": "将汉天子迎接到了自己的根据地"},
+  {"q": "曹操把天子接到了哪里？", "qEn": "Where did Cao Cao bring the emperor?", "choices": [["许昌", "Xuchang"], ["长安", "Chang'an"]], "para": 29, "quote": "将汉献帝迎接到了自己的根据地"},
   {"q": "曹操的马冲进麦田以后，他割了自己的什么？", "qEn": "After his horse ran into the wheat, what did Cao Cao cut?", "choices": [["头发", "His hair"], ["手指", "His finger"]], "para": 38, "quote": "他用剑割下自己的一缕头发"}
 ]

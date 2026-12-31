@@ -1,5 +1,5 @@
 [
-  {"q": "在这场大战里，东晋有多少人？", "qEn": "How many men did Eastern Jin have in the battle?", "choices": [["八万", "Eighty thousand"], ["九十万", "Nine hundred thousand"]], "para": 1, "quote": "东晋以八万人对付北方的近九十万大军"},
+  {"q": "在这场大战里，东晋有多少人？", "qEn": "How many men did Eastern Jin have in the battle?", "choices": [["八万", "Eighty thousand"], ["九十万", "Nine hundred thousand"]], "para": 1, "quote": "东晋以八万兵力对抗前秦的近九十万大军"},
   {"q": "国家有危险的时候，谢安怎么样？", "qEn": "How was Xie An when the country was in danger?", "choices": [["很冷静", "Calm"], ["很害怕", "Afraid"]], "para": 2, "quote": "以他的冷静来稳定人心"},
-  {"q": "打赢以后，谢安把功劳给了谁？", "qEn": "To whom did Xie An give the credit after the victory?", "choices": [["谢玄他们", "Xie Xuan and the others"], ["他自己", "Himself"]], "para": 3, "quote": "他把功劳给了谢玄和前面的人"}
+  {"q": "谢安说，打赢是因为谁？", "qEn": "To whom did Xie An credit the victory?", "choices": [["谢玄他们", "Xie Xuan and the others"], ["他自己", "Himself"]], "para": 3, "quote": "他归功于谢玄和前线将士"}
 ]

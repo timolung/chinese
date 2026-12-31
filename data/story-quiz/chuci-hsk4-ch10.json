@@ -1,5 +1,5 @@
 [
   {"q": "屈原在江边遇到了谁？", "qEn": "Whom did Qu Yuan meet by the river?", "choices": [["一个打鱼的老人", "An old fisherman"], ["楚国的王", "The king of Chu"]], "para": 9, "quote": "一个打鱼的老人看到了他"},
-  {"q": "屈原同意渔父的建议吗？", "qEn": "Did Qu Yuan accept the fisherman's advice?", "choices": [["不同意", "No"], ["同意", "Yes"]], "para": 15, "quote": "屈原不同意了渔父的建议"},
+  {"q": "屈原同意渔父的建议吗？", "qEn": "Did Qu Yuan accept the fisherman's advice?", "choices": [["不同意", "No"], ["同意", "Yes"]], "para": 15, "quote": "屈原拒绝了渔父的建议"},
   {"q": "渔父离开的时候做什么？", "qEn": "What did the fisherman do as he left?", "choices": [["唱歌", "He sang"], ["哭", "He wept"]], "para": 16, "quote": "他唱着一首歌"}
 ]
