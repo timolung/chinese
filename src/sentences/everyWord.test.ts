@@ -26,6 +26,13 @@ it("every word can be filled in and translated", () => {
   expect(without.map((v) => v.simplified).sort()).toEqual([...NEVER_ALONE].sort());
 });
 
+it("up to HSK 6 every word has two, so a lesson doesn't repeat one all the way", () => {
+  const count = new Map<string, number>();
+  for (const s of sentences) for (const t of new Set(s.tok)) count.set(t, (count.get(t) ?? 0) + 1);
+  const few = vocab.filter((v) => v.hsk_level <= 6 && (count.get(inText(v.simplified)) ?? 0) < 2);
+  expect(few.map((v) => v.simplified)).toEqual([]);
+});
+
 it("each is cut into the words of its own text, and has one id", () => {
   for (const s of sentences) expect(s.tok.join(""), s.id).toBe(s.zh.replace(/[^\p{Script=Han}]/gu, ""));
   expect(new Set(sentences.map((s) => s.id)).size).toBe(sentences.length);

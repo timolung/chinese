@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Sentences for words that had fewer than three: data/more-sentences.txt, written by
+// Sentences for words that had none or only one: data/more-sentences.txt, written by
 // hand and cut into words there, as splitting them is what went wrong for these words.
 //   node scripts/import-more-sentences.mjs
 // Writes data/sentences-more.json, in the same form as data/sentence-corpus.json. Run
@@ -26,9 +26,9 @@ const sentences = readFileSync(join(DATA, "more-sentences.txt"), "utf8")
     const zh = text.replaceAll(" ", "");
     if (!tok.includes(inText) || !/[。？！]$/.test(zh) || !en) throw new Error(line);
     const id = tatoeba ? `tat-${tatoeba}` : `ada-${createHash("sha256").update(zh).digest("hex").slice(0, 10)}`;
-    // Every 儿 here is an ending: huàr.
+    // Every 儿 here but 女儿 is an ending: huàr.
     const lvl = Math.max(...tok.map((t) => levelOf(t) ?? 1), levelOf(word));
-    return { id, zh, py: py || toPinyin(zh, tok).replace(/ (r|er|ér)(?= |$)/g, "r"), en, lvl, tok, g: [], for: word };
+    return { id, zh, py: py || toPinyin(zh, tok).replace(/(?<!nǚ) (r|er|ér)(?= |$)/g, "r"), en, lvl, tok, g: [], for: word };
   });
 writeFileSync(
   join(DATA, "sentences-more.json"),

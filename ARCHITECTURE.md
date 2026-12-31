@@ -99,7 +99,7 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/sentences-wiktionary.json` | `import-wiktionary.mjs` | 412 more, for HSK 5–9 words still short; no recordings | as above |
 | `data/sentences-adapted.json` | `import-adapted-sentences.mjs` | 2,429 more, a second sentence for HSK 5–9 words that had one, written around a real use of the word (`for`); no recordings, 600 KB | as above |
 | `data/sentences-first.json` | `import-first-sentences.mjs` | 480 easy ones for the first lessons, made only of their words; no recordings, 80 KB | as above |
-| `data/sentences-more.json` | `import-more-sentences.mjs`, from `data/more-sentences.txt` (hand-written) | 92 more, for words that had fewer than three; no recordings | as above |
+| `data/sentences-more.json` | `import-more-sentences.mjs`, from `data/more-sentences.txt` (hand-written) | 406 more, for words that had none or, up to HSK 6, only one; no recordings | as above |
 | `data/replies.json` | written by hand from story dialogue (`from`) | 40 questions with a reply, and the words that don't belong in it | `src/replies` |
 | `data/reply-questions.json` | `import-reply-questions.mjs`, from lines written by hand | a question for one of the app's sentences (`for`), so it can be built as a reply, and the words that don't belong in it | lessons (`src/routes/lessonReply.ts`), `src/replies` |
 | `data/grammar-points.json` | `import-sentence-corpus.mjs` | 70 grammar points for HSK 1–2 with sentence counts | grammar browser |

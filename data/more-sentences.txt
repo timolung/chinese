@@ -101,3 +101,310 @@
 攻 | 这 支 球队 会 攻 也 会 守。 | This team can attack and defend.
 自理 | 他 的 生活 已经 不 能 自理。 | He can no longer take care of himself.
 自理 | 这 次 旅行 的 费用 自理。 | You pay your own costs on this trip.
+# A second sentence for HSK 1-6 words that had one.
+不客气 | 不客气， 这 是 我 的 工作。 | You're welcome. It's my job.
+渴 7822206 | 你 不 渴 吗？ | Aren't you thirsty?
+里边 | 杯子 里边 有 水。 | There's water in the cup.
+没事儿 | 没事儿， 你 先 吃 吧。 | It's fine, you eat first.
+南边 | 学校 南边 有 一 家 商店。 | There's a shop south of the school.
+前边 | 前边 那 个 人 是 我 哥哥。 | The person in front is my older brother.
+请坐 | 您 好， 请坐， 请 喝 茶。 | Hello, please have a seat and some tea.
+听写 | 今天 上午 有 听写。 | There's a dictation this morning.
+爱人 7148495 | 我 的 爱人 很 会 做饭。 | My spouse is great at cooking.
+比如说 | 我 爱 运动， 比如说 跑步。 | I love sports, running for example.
+笔记本 480810 | 那 本 笔记本 是 谁 的？ | Whose notebook is that?
+不一定 | 他 明天 不一定 来。 | He may not come tomorrow.
+不一会儿 | 她 不一会儿 就 睡着 了。 | She fell asleep in no time.
+出院 13199804 | 他 就要 出院 了。 | He'll be discharged soon.
+出租 894425 | 我 在 找 一 间 出租 的 房间。 | I'm looking for a room for rent.
+东南 | 我 家 在 城市 的 东南 边。 | My home is in the southeast of the city.
+短信 8858016 | 她 给 她 男朋友 发 了 一 条 短信。 | She texted her boyfriend.
+方便面 | 他 晚上 只 吃 了 方便面。 | He only had instant noodles this evening.
+干杯 | 来， 大家 一起 干杯！ | Come on, cheers, everyone!
+级 | 她 汉语 考 过 了 四 级。 | She passed level four in Chinese.
+叫作 864465 | 这 只 鸟 叫作 什么？ | What do you call this bird?
+考生 | 考生 都 在 门口 等 着。 | The examinees are all waiting at the door.
+快餐 | 我 中午 常常 吃 快餐。 | I often have fast food at noon.
+里头 | 包 里头 有 什么？ | What's in the bag?
+例如 | 我 喜欢 水果， 例如 苹果。 | I like fruit, apples for example.
+留学生 | 我们 学校 有 很 多 留学生。 | There are many international students at our school.
+名称 | 这 家 公司 的 名称 很 长。 | This company's name is very long.
+那会儿 | 那会儿 我们 都 很 小。 | We were all very young back then.
+难看 10320820 | 她 写 的 字 很 难看。 | She's got terrible handwriting.
+难受 2298641 | 我 生病 了， 很 难受！ | I'm sick, and it's miserable!
+难听 | 他 说话 很 难听。 | He says nasty things.
+排球 833121 | 你 喜欢 打 排球 吗？ | Do you like playing volleyball?
+千克 | 我 买 了 两 千克 苹果。 | I bought two kilograms of apples.
+球鞋 | 这 双 球鞋 太 小 了。 | These sneakers are too small.
+日报 | 爸爸 每 天 早上 看 日报。 | Dad reads the daily paper every morning.
+问路 348516 | 有 个 女人 向 我 问路。 | A woman asked me for directions.
+西北 | 西北 的 冬天 很 冷。 | Winter is very cold in the northwest.
+西餐 | 我 不 太 喜欢 吃 西餐。 | I don't really like Western food.
+西南 | 他们 去 西南 旅行 了。 | They went traveling in the southwest.
+西医 | 他 是 一 位 有名 的 西医。 | He's a well-known doctor of Western medicine.
+药水 | 这 种 药水 很 难 喝。 | This medicine tastes awful.
+一路平安 | 再见， 祝 你们 一路平安！ | Goodbye, have a safe trip!
+一路顺风 | 明天 你 就 走 了， 一路顺风！ | You leave tomorrow. Have a good trip!
+阴天 | 昨天 是 阴天， 没有 太阳。 | Yesterday was cloudy, with no sun.
+音节 12216821 | 这 个 词 有 多少 个 音节？ | How many syllables are in this word?
+院长 | 院长 正在 开会。 | The director is in a meeting.
+站住 | 站住！ 你 要 去 哪儿？ | Stop! Where are you going?
+中餐 3630686 | 我们 点 了 中餐。 | We've ordered Chinese food.
+中级 | 她 在 学 中级 汉语。 | She's studying intermediate Chinese.
+走开 | 他 生气 地 走开 了。 | He walked away angrily.
+组长 | 组长 让 我们 再 等 一 下。 | The group leader told us to wait a little longer.
+北部 | 北部 的 山 很 高。 | The mountains in the north are high.
+本事 | 你 真 有 本事！ | You're really capable!
+长处 335044 | 每 个 人 都 有 他 的 长处 和 短处。 | Everyone has strengths and weaknesses.
+初级 | 这 本 初级 课本 很 容易。 | This beginner's textbook is easy.
+初中 | 我 妹妹 还 在 上 初中。 | My younger sister is still in junior high.
+带动 | 她 的 热情 带动 了 大家。 | Her enthusiasm got everyone going.
+单元 | 我们 今天 学习 第 一 单元。 | Today we're studying unit one.
+东部 | 他 的 老家 在 东部。 | His hometown is in the east.
+短处 | 他 知道 自己 的 短处。 | He knows his own weaknesses.
+短裤 | 天气 热， 他 穿着 短裤。 | It's hot, and he's wearing shorts.
+对象 | 妈妈 想 给 他 找 个 对象。 | Mom wants to find him a girlfriend.
+反正 1180718 | 反正 已经 太 晚 了。 | It's too late, anyhow.
+复印 | 我 去 复印 一 下 这 本 书。 | I'll go and photocopy this book.
+高速 | 火车 正在 高速 前进。 | The train is moving at high speed.
+歌迷 | 他 有 很 多 年轻 的 歌迷。 | He has many young fans.
+广大 | 广大 观众 都 喜欢 这 部 电影。 | Audiences everywhere like this movie.
+哈哈 | 哈哈， 你 又 错 了！ | Haha, you're wrong again!
+加工 | 这些 水果 要 送 去 加工。 | This fruit is going to be processed.
+交费 | 我 已经 在 网上 交费 了。 | I've already paid online.
+仅仅 | 他 仅仅 用 了 一 个 小时。 | It took him only an hour.
+开展 | 我们 要 开展 一 个 新 活动。 | We're going to start a new activity.
+连续剧 | 奶奶 每 天 晚上 看 连续剧。 | Grandma watches TV series every evening.
+凉水 | 他 用 凉水 洗 了 洗 脸。 | He washed his face with cold water.
+领先 | 他 一直 领先， 最后 赢 了。 | He led all the way and won in the end.
+另一方面 | 另一方面， 这样 更 便宜。 | On the other hand, it's cheaper this way.
+美术 | 我 姐姐 是 美术 老师。 | My older sister is an art teacher.
+南部 | 南部 的 夏天 常常 下雨。 | It often rains in the south in summer.
+年初 | 我们 年初 就 认识 了。 | We met at the beginning of the year.
+皮包 | 她 的 手机 在 皮包 里。 | Her phone is in her handbag.
+齐 | 人 都 来 齐 了， 开始 吧。 | Everyone's here. Let's begin.
+其次 | 质量 第 一， 价格 其次。 | Quality comes first, and price second.
+巧 | 你 也 在 这儿， 太 巧 了！ | You're here too! What a coincidence!
+试题 | 这些 试题 你 都 会 做 吗？ | Can you do all of these exam questions?
+所长 | 所长 今天 不 在 办公室。 | The director isn't in the office today.
+体现 | 这 件 事 体现 了 他 的 能力。 | This shows his ability.
+跳高 | 她 是 学校 的 跳高 第 一。 | She's the best high jumper in the school.
+跳远 | 我 参加 了 跳远 比赛。 | I took part in the long jump.
+推进 | 我们 要 快点儿 推进 这 个 计划。 | We need to move this plan along faster.
+推开 | 她 推开 窗户， 往 外 看。 | She pushed the window open and looked out.
+一方面 | 他 不 来， 一方面 是 太 忙。 | One reason he isn't coming is that he's too busy.
+银牌 | 我们 队 拿 了 一 块 银牌。 | Our team won a silver medal.
+影视 | 她 是 一 位 影视 演员。 | She's a film and TV actress.
+有的是 | 他 家 有的是 书。 | He has plenty of books at home.
+预习 | 我 晚上 要 预习 新 课。 | I have to prepare the new lesson tonight.
+职工 | 这 家 工厂 有 五 百 名 职工。 | This factory has five hundred workers.
+志愿 | 她 在 医院 做 志愿 工作。 | She does volunteer work at a hospital.
+中部 | 这 座 城市 在 中国 中部。 | This city is in central China.
+专题 | 他 写 了 一 个 专题 报告。 | He wrote a report on a special topic.
+自觉 | 孩子 们 自觉 地 排队。 | The children lined up without being told.
+爱国 | 他 是 一 位 爱国 诗人。 | He was a patriotic poet.
+爱护 2138624 | 要 爱护 小 动物！ | Don't mistreat small animals!
+安置 | 他们 被 安置 在 学校 里。 | They were housed in the school.
+百货 | 我 妈妈 在 百货 商店 工作。 | My mom works in a department store.
+摆动 | 小 狗 的 尾巴 不停 地 摆动。 | The puppy's tail keeps wagging.
+避 | 我们 进去 避 一 下 雨 吧。 | Let's go in and get out of the rain.
+冰雪 | 路上 都 是 冰雪， 要 小心。 | The road is covered with ice and snow, so be careful.
+参考 | 你 的 意见 我 会 参考。 | I'll take your opinion into account.
+常识 1746046 | 他 缺乏 常识。 | He is lacking in common sense.
+抄写 | 老师 让 我们 抄写 生词。 | The teacher had us copy out the new words.
+沉重 | 他 的 心情 很 沉重。 | He has a heavy heart.
+尺 | 桌子 长 五 尺。 | The table is five chi long.
+尺子 | 你 能 借 我 一 把 尺子 吗？ | Can you lend me a ruler?
+抽奖 | 今天 的 抽奖 几 点 开始？ | What time does today's prize draw start?
+春季 | 春季 是 旅游 的 好 时候。 | Spring is a good time to travel.
+纯净水 | 请 给 我 一 瓶 纯净水。 | A bottle of purified water, please.
+此外 | 此外， 他 还 会 说 日语。 | Besides, he can also speak Japanese.
+刺 | 花 上 有 刺， 别 碰。 | The flower has thorns, so don't touch it.
+粗 | 他 的 腿 很 粗。 | He has thick legs.
+促使 | 是 什么 促使 你 来 中国？ | What made you come to China?
+大哥 | 我 大哥 比 我 大 五 岁。 | My eldest brother is five years older than me.
+大姐 | 大姐， 请问 车站 在 哪儿？ | Excuse me, miss, where is the station?
+大妈 | 楼下 的 大妈 很 热情。 | The lady downstairs is very friendly.
+大爷 | 大爷， 您 今年 多 大 了？ | How old are you this year, sir?
+大众 | 他 的 歌 很 受 大众 欢迎。 | His songs are very popular with the public.
+担保 | 我 担保 他 不 会 迟到。 | I guarantee he won't be late.
+倒车 | 他 还 不 会 倒车。 | He can't back up a car yet.
+登录 | 我 登录 不 了 这 个 网站。 | I can't log in to this website. | wǒ dēng lù bù liǎo zhè ge wǎng zhàn
+电灯 | 睡觉 前 别 忘 了 关 电灯。 | Don't forget to turn off the light before bed.
+电源 | 电脑 没有 接 电源。 | The computer isn't plugged in.
+动摇 | 他 的 信心 开始 动摇 了。 | His confidence began to waver.
+对比 | 这 两 张 照片 的 对比 很 明显。 | The contrast between these two photos is obvious.
+方针 | 公司 的 方针 没有 变。 | The company's policy hasn't changed.
+分散 | 学生 们 分散 在 各个 城市。 | The students are spread across different cities.
+复制 | 请 不要 复制 这些 照片。 | Please don't copy these photos.
+概括 | 他 概括 了 文章 的 主要 内容。 | He summed up the main points of the article.
+个别 | 只有 个别 学生 没 通过 考试。 | Only a few students didn't pass the exam.
+个体 | 每 个 个体 都 不 一样。 | Every individual is different.
+公元 | 这 座 桥 公元 六 百 年 就 有 了。 | This bridge was already there in 600 AD.
+构造 | 医生 很 了解 身体 的 构造。 | Doctors know the structure of the body well.
+毫升 | 这 瓶 水 有 五 百 毫升。 | This bottle holds five hundred milliliters of water.
+汇 | 我 给 父母 汇 了 一些 钱。 | I sent my parents some money.
+汇报 | 请 你 汇报 一 下 情况。 | Please report on the situation.
+伙伴 8215723 | 我 是 你 的 伙伴。 | I'm your partner.
+获 | 她 在 比赛 中 获 了 奖。 | She won a prize in the competition.
+季 | 雨 季 就要 来 了。 | The rainy season is about to begin.
+假如 | 假如 明天 下雨， 我们 就 不 去。 | If it rains tomorrow, we won't go.
+降价 | 这 种 手机 下 个 月 会 降价。 | The price of this phone will drop next month.
+紧密 | 我们 的 工作 和 生活 紧密 相关。 | Our work and our lives are closely linked.
+近代 | 他 喜欢 看 中国 近代 历史。 | He likes reading modern Chinese history.
+疗养 | 医生 让 他 去 海边 疗养。 | The doctor told him to go to the seaside to recover.
+列入 | 他 的 名字 被 列入 名单。 | His name was put on the list.
+列为 | 这 个 问题 被 列为 重点。 | This issue was made a priority.
+轮船 | 我们 坐 轮船 去 旅行。 | We're going on a trip by ship.
+末 | 他 上 个 世纪 末 出国 了。 | He went abroad at the end of the last century.
+哪怕 | 哪怕 下雨， 我 也 要 去。 | I'm going even if it rains.
+内科 | 请问， 内科 在 几 楼？ | Excuse me, which floor is internal medicine on?
+胖子 | 他 小时候 是 个 胖子。 | He was fat as a child.
+片面 | 你 不要 片面 地 看 问题。 | Don't take a one-sided view of things.
+平方 | 三 的 平方 是 九。 | The square of three is nine.
+迫切 3437289 | 她 迫切 地 需要 钱。 | She needed money desperately.
+期中 | 下 个 星期 有 期中 考试。 | There's a midterm exam next week.
+其余 | 我 只 认识 他， 其余 的 都 不 认识。 | I only know him. I don't know any of the others.
+汽油 | 车 里 没有 汽油 了。 | The car is out of gas.
+燃料 | 飞机 的 燃料 不 多 了。 | The plane doesn't have much fuel left.
+商务 | 他 去 北京 参加 商务 活动。 | He's going to Beijing for a business event.
+数码 | 我 想 买 一 台 数码 相机。 | I want to buy a digital camera.
+刷子 | 这 把 刷子 太 硬 了。 | This brush is too hard.
+帅哥 1891368 | 那 位 帅哥 是 我们 的 老师。 | That handsome young man is our teacher.
+率先 | 他 率先 回答 了 问题。 | He was the first to answer the question.
+随手 859258 | 请 随手 关 门。 | Please close the door behind you.
+特征 | 他 的 脸 没有 什么 特征。 | There's nothing distinctive about his face.
+填空 | 填空 比 写 作文 容易。 | Filling in blanks is easier than writing an essay.
+外汇 | 银行 可以 换 外汇。 | You can change foreign currency at the bank.
+网址 | 你 能 把 网址 发 给 我 吗？ | Can you send me the web address?
+夏季 | 这儿 的 夏季 很 短。 | Summer is short here.
+鲜明 | 这 两 种 颜色 对比 鲜明。 | These two colors contrast sharply.
+相片 | 这 是 我 小时候 的 相片。 | This is a picture of me as a child.
+小型 | 他 开 了 一 家 小型 工厂。 | He opened a small factory.
+型 | 你 是 什么 血 型？ | What's your blood type?
+胸部 | 他 觉得 胸部 有点儿 疼。 | He feels some pain in his chest.
+学分 | 这 门 课 有 三 个 学分。 | This course is worth three credits.
+学时 | 这 门 课 一共 三 十 学时。 | This course has thirty class hours in total.
+延续 | 这 个 传统 延续 到 了 今天。 | This tradition has continued to this day.
+研制 | 他们 正在 研制 一 种 新 药。 | They're developing a new drug.
+一律 | 学生 一律 免费。 | It's free for all students.
+遗传 809782 | 知识 不 是 遗传 的。 | Knowledge is not heritable.
+以及 | 桌子 上 有 笔、 本子 以及 词典。 | There are pens, notebooks and a dictionary on the table.
+以内 | 我 三 天 以内 给 你 答案。 | I'll give you an answer within three days.
+用途 | 手机 有 很 多 用途。 | Cell phones have many uses.
+优良 | 他 每 门 课 的 成绩 都 很 优良。 | His grades are very good in every subject.
+于是 | 我 很 累， 于是 先 走 了。 | I was tired, so I left early.
+语音 | 他 给 我 发 了 一 条 语音。 | He sent me a voice message.
+圆满 | 我们 圆满 完成 了 任务。 | We completed the task successfully.
+制订 | 我们 一起 制订 了 学习 计划。 | We drew up a study plan together.
+智力 | 这 个 游戏 能 提高 智力。 | This game can improve your intelligence.
+智能 | 他 刚 买 了 一 部 智能 手机。 | He just bought a smartphone.
+中介 | 我 不 想 找 中介。 | I don't want to go through an agent.
+中奖 1411695 | 我 中奖 了。 | I won the lottery.
+著作 | 他 一生 写 了 很 多 著作。 | He wrote many works in his lifetime.
+转告 | 我 会 把 这 件 事 转告 她。 | I'll pass this on to her.
+转弯 | 到 前面 路口 转弯。 | Turn at the next intersection.
+综合 | 他 的 综合 能力 很 强。 | His all-round ability is strong.
+总之 | 总之， 我 不 同意 他 的 看法。 | In short, I don't agree with him.
+不敢当 | 不敢当， 我 还 要 向 您 学习。 | You flatter me. I still have a lot to learn from you.
+叉 | 他 用 叉 吃 水果。 | He eats fruit with a fork.
+肠 | 他 的 肠 出 了 问题。 | He has a problem with his intestines.
+承办 | 北京 承办 了 这 次 比赛。 | Beijing hosted this competition.
+愁 | 别 愁， 我们 会 有 办法 的。 | Don't worry, we'll find a way.
+大都 | 来 这儿 的 大都 是 年轻 人。 | Most of the people who come here are young.
+大都 | 他 的 朋友 大都 结婚 了。 | Most of his friends are married.
+大伙儿 | 大伙儿 都 同意 他 的 意见。 | Everybody agrees with him.
+大奖赛 | 她 在 大奖赛 中 得 了 第 二。 | She came second in the grand prix. | tā zài dà jiǎng sài zhōng dé le dì èr
+胆 | 你 的 胆 真 大！ | You're so brave!
+电子版 | 请 把 电子版 发 给 我。 | Please send me the electronic version.
+豆制品 | 多 吃 豆制品 对 身体 好。 | Eating more bean products is good for you.
+广 | 他 认识 的 人 很 广。 | He knows all kinds of people.
+汇款 | 我 收到 了 父母 的 汇款。 | I received the money my parents sent.
+活泼 | 我 喜欢 活泼 的 孩子。 | I like lively children.
+键 | 按 一 下 这 个 键 就 可以 了。 | Just press this key.
+狂 | 外面 刮 着 狂 风。 | A fierce wind is blowing outside.
+亏 | 他 做生意 亏 了 不少 钱。 | He lost a lot of money in business.
+杀毒 | 我 的 电脑 每 天 自动 杀毒。 | My computer scans for viruses every day.
+摄像 | 这里 不 可以 摄像。 | Filming isn't allowed here.
+实惠 | 这 家 饭馆 的 菜 又 好吃 又 实惠。 | The food here is both tasty and good value.
+书柜 | 他 的 书柜 里 都 是 历史 书。 | His bookcase is full of history books.
+鼠 482304 | 狗 追 猫， 猫 追 鼠。 | A dog runs after a cat, and the cat after a mouse.
+水产品 | 这 个 市场 卖 水产品。 | This market sells seafood.
+搜 | 你 可以 上网 搜 一 下。 | You can search for it online.
+桃 | 这 个 桃 很 甜。 | This peach is very sweet.
+协议书 | 双方 都 签 了 协议书。 | Both sides signed the agreement.
+羽绒服 | 外面 很 冷， 穿上 羽绒服 吧。 | It's cold outside. Put on your down jacket.
+怨 | 这 件 事 不 能 怨 你。 | You can't be blamed for this.
+赠 | 买 一 赠 一， 今天 最后 一 天。 | Buy one, get one free. Today is the last day.
+赠送 | 他 把 书 都 赠送 给 了 学校。 | He gave all his books to the school.
+办学 | 他 用 自己 的 钱 办学。 | He runs a school with his own money.
+半决赛 | 半决赛 明天 晚上 开始。 | The semifinals start tomorrow evening.
+笔试 | 下午 先 笔试， 再 面试。 | In the afternoon there's a written test, then an interview.
+扁 | 球 没 气 了， 变 扁 了。 | The ball lost its air and went flat.
+补考 | 我 考试 没 及格， 得 补考。 | I failed the exam and have to retake it. | wǒ kǎo shì méi jí gé děi bǔ kǎo
+补助 | 学校 每 月 给 他 补助。 | The school gives him an allowance every month.
+参展 | 他 的 画 这 次 也 参展 了。 | His paintings were in the exhibition this time too.
+厂商 | 你 可以 直接 联系 厂商。 | You can contact the manufacturer directly.
+炒作 | 这 条 新闻 只是 炒作。 | This news is just hype.
+此致 | 信 的 最后 写 着 “此致”。 | The letter ends with "Yours sincerely".
+低温 354559 | 低温 使 水 变成 冰。 | Low temperatures turn water into ice.
+吊 | 房间 中间 吊 着 一 个 灯。 | A lamp hangs in the middle of the room.
+调研 | 我们 去 农村 调研 了 一 个 月。 | We spent a month doing research in the countryside.
+短片 | 这 部 短片 只有 五 分钟。 | This short film is only five minutes long.
+蹲 | 她 蹲 在 地上 看 花。 | She's squatting on the ground looking at the flowers.
+多媒体 | 老师 用 多媒体 上课。 | The teacher uses multimedia in class.
+夺 | 中国 队 夺 了 第 一。 | The Chinese team took first place.
+改装 | 这 辆 车 是 改装 过 的。 | This car has been modified.
+肝 | 喝 太 多 酒 对 肝 不 好。 | Drinking too much is bad for your liver.
+高科技 | 这 是 一 家 高科技 公司。 | This is a high-tech company.
+公安 | 他 爸爸 是 公安。 | His dad is a police officer.
+顾 | 她 工作 太 忙， 顾 不 了 家。 | She's too busy with work to look after her family. | tā gōng zuò tài máng gù bù liǎo jiā
+狠 | 他 狠 狠 地 关上 了 门。 | He slammed the door hard.
+昏 | 天气 太 热， 他 热 昏 了。 | It was so hot that he passed out.
+解 | 这 道 题 我 解 不 出来。 | I can't solve this problem.
+借鉴 | 这 个 办法 值得 借鉴。 | This method is worth learning from.
+就是说 | 就是说， 你 不 想 去？ | In other words, you don't want to go?
+据 | 据 他 说， 明天 不 上课。 | According to him, there's no class tomorrow.
+开设 | 他们 在 这儿 开设 了 新 公司。 | They opened a new company here.
+口试 | 我 最 怕 英语 口试。 | I dread English oral exams the most.
+矿 | 这 座 山 里 有 矿。 | There are minerals in this mountain.
+阔 | 前面 的 路 越 走 越 阔。 | The road ahead gets wider and wider.
+栏目 | 这 个 栏目 介绍 中国 菜。 | This program is about Chinese food.
+蓝领 | 有些 蓝领 的 工资 很 高。 | Some blue-collar workers earn a lot.
+利 | 做 这 个 没有 利。 | There's no profit in this.
+聊天儿 | 别 聊天儿 了， 上课 了。 | Stop chatting. Class has started.
+楼房 | 这里 以前 没有 楼房。 | There used to be no tall buildings here.
+慢车 | 慢车 每 一 站 都 停。 | The slow train stops at every station.
+棉 | 冬天 要 穿 棉 衣服。 | You need padded clothes in winter.
+膜 | 我 给 手机 贴 了 一 张 膜。 | I put a protective film on my phone.
+评选 | 我们 在 评选 最 好 的 作品。 | We're choosing the best work.
+乳制品 | 他 不 能 吃 乳制品。 | He can't eat dairy products.
+勺 | 我 喝 了 两 勺 汤。 | I had two spoonfuls of soup.
+升学 | 他 为 升学 的 事 着急。 | He's worried about getting into the next school.
+升值 | 他 的 画 以后 会 升值。 | His paintings will be worth more in the future.
+试点 | 这 个 办法 先 在 北京 试点。 | This approach will be tried out in Beijing first.
+双打 | 我们 赢 了 男子 双打。 | We won the men's doubles.
+爽 | 夏天 喝 冰 水 真 爽。 | Ice water feels great in summer.
+司长 | 司长 去 开会 了。 | The bureau chief went to a meeting.
+虽 | 房子 虽 小， 但 很 舒服。 | The house is small, but very comfortable.
+掏 | 她 掏 出 手机 看 时间。 | She took out her phone to check the time.
+同期 | 收入 比 去年 同期 多。 | Income is up on the same period last year.
+退票 | 开车 以后 不 能 退票。 | Tickets can't be returned after departure.
+外币 | 你们 收 外币 吗？ | Do you accept foreign currency?
+文娱 | 学校 的 文娱 活动 很 多。 | The school has lots of recreational activities.
+小于 | 这 个 数 小于 一 百。 | This number is less than one hundred.
+悬 | 桥 悬 在 两 座 山 之间。 | The bridge hangs between two mountains.
+沿 | 沿 这 条 路 一直 走。 | Go straight along this road.
+仰 | 她 仰 着 头 看 月亮。 | She's looking up at the moon.
+野 | 山 里 有 很 多 野 花。 | There are many wildflowers in the mountains.
+音像 | 这 家 音像 店 已经 关 了。 | This music and video store has closed.
+影迷 | 门口 有 很 多 影迷 在 等 他。 | Many movie fans are waiting for him at the door.
+影星 | 她 小时候 想 当 影星。 | She wanted to be a movie star when she was little.
+园 | 园 里 的 花 都 开 了。 | The flowers in the garden are all in bloom.
+晕车 | 我 坐 公交车 会 晕车。 | I get carsick on the bus.
+指数 | 今天 的 空气 指数 不错。 | Today's air quality index is good.
+钟头 1216097 | 我 女儿 每 天 睡 八 个 钟头。 | My daughter sleeps eight hours a day. | wǒ nǚ ér měi tiān shuì bā ge zhōng tóu
+总量 | 今年 的 总量 比 去年 大。 | This year's total is larger than last year's.
+足 | 他 睡 了 足 有 十 个 小时。 | He slept for a full ten hours.
+族 | 你 是 什么 族？ | What ethnic group are you from?
+座谈会 | 下午 有 一 个 学生 座谈会。 | There's a student discussion meeting this afternoon.
