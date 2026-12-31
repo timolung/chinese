@@ -10,6 +10,7 @@ import { autoSpeak } from "../speech/autoSpeak.ts";
 import { isCorrectOrder } from "./grading.ts";
 import type { ExerciseProps } from "./exerciseProps.ts";
 import { useUnfamiliar } from "./useUnfamiliar.ts";
+import { useReviewPrefs } from "../settings/useReviewPrefs.ts";
 import { Annotated } from "./Annotated.tsx";
 import { stopSentence } from "../sentences/playSentence.ts";
 import { GradeBar } from "./GradeBar.tsx";
@@ -39,12 +40,14 @@ export function WordOrder({
   );
   const literal = useLiteral(sentence.id);
   const unfamiliar = useUnfamiliar();
-  const [hint, setHint] = useState<HintLevel>(0);
+  const { wordHints } = useReviewPrefs();
+  const [tapped, setTapped] = useState<HintLevel>(0);
+  const hint: HintLevel = wordHints ? 2 : tapped;
   const hintCount = new Set(
     tiles.filter((t) => t.text !== item.word && unfamiliar(t.text)).map((t) => t.text),
   ).size;
   // Pinyin under any unfamiliar tile (decoys included, so a hint never
-  // reveals which tiles are real), only while Hint is on.
+  // reveals which tiles are real), only while hints are on.
   // Fixed tile height, tall enough for a two-line gloss; a tile only gets
   // wider when its hint needs it.
   const label = (i: number) => {
@@ -94,7 +97,9 @@ export function WordOrder({
         ) : (
           <p className="text-base text-text-muted">Use all the words.</p>
         )}
-        <HintButton level={hint} count={hintCount} onCycle={() => setHint(nextHint(hint))} />
+        {wordHints ? null : (
+          <HintButton level={hint} count={hintCount} onCycle={() => setTapped(nextHint(tapped))} />
+        )}
       </div>
       <div
         className={

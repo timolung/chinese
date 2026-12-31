@@ -10,6 +10,7 @@ import { segmentSentence } from "../sentences/segments.ts";
 import type { ExerciseProps } from "./exerciseProps.ts";
 import { useSpreadHints } from "./useSpreadHints.ts";
 import { useUnfamiliar } from "./useUnfamiliar.ts";
+import { useReviewPrefs } from "../settings/useReviewPrefs.ts";
 import { Tap, useIsVocab } from "./Tap.tsx";
 import { gradeBlanks } from "./blanks.ts";
 import { Annotated } from "./Annotated.tsx";
@@ -19,7 +20,9 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
   const isVocab = useIsVocab();
   const vocab = useVocab();
   const unfamiliar = useUnfamiliar();
-  const [hint, setHint] = useState<HintLevel>(0);
+  const { wordHints } = useReviewPrefs();
+  const [tapped, setTapped] = useState<HintLevel>(0);
+  const hint: HintLevel = wordHints ? 2 : tapped;
   const [showEnglish, setShowEnglish] = useState(false);
   const line = useRef<HTMLParagraphElement>(null);
   useSpreadHints(line, hint);
@@ -89,7 +92,9 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
             Show English
           </button>
         )}
-        <HintButton level={hint} count={hintable.size} onCycle={() => setHint(nextHint(hint))} />
+        {wordHints ? null : (
+          <HintButton level={hint} count={hintable.size} onCycle={() => setTapped(nextHint(tapped))} />
+        )}
       </div>
       <p ref={line} className="zh text-3xl leading-[3] text-text">
         {segmentSentence(sentence).map((seg, i) => {

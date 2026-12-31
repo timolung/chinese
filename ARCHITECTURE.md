@@ -449,8 +449,10 @@ don't use it.
 - **Sentence practice** (`sentence-practice`): fill-in, word order,
   translate. A miss brings the sentence back at the end, then a different
   one. Words that need it most come up more (`review/need.ts`).
-  `useSpreadHints.ts` adds space only where hints would
-  overlap.
+  Words not met yet have their pinyin and a short meaning in fill-in and word order,
+  unless that is turned off in Settings (`wordHints`); then a Hint button shows them.
+  The English of a fill-in always starts hidden. `useSpreadHints.ts` adds space only
+  where hints would overlap.
 - **Games**: `games` holds what they share (word filter, answer
   language, sound, short meanings, three lives). `timed`, `lookalikes`
   and `select-all` are the games. They never change word progress. Answers in English are the
