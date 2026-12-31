@@ -1,0 +1,5 @@
+[
+  {"q": "打扫的老人叫什么名字？", "qEn": "What is the old cleaner's name?", "choices": [["江北", "Jiang Bei"], ["老周", "Lao Zhou"]], "para": 2, "quote": "老周说出了一个名字：“江北。”"},
+  {"q": "桌子上的红纸写着什么？", "qEn": "What was written on the red paper on the table?", "choices": [["对不起", "Sorry"], ["谢谢你", "Thank you"]], "para": 22, "quote": "“对不起。”"},
+  {"q": "最后，什么开过来了？", "qEn": "What came driving up at the end?", "choices": [["五台大机器", "Five big machines"], ["一辆公共汽车", "A bus"]], "para": 23, "quote": "只见五台大机器正从大路上开过来"}
+]

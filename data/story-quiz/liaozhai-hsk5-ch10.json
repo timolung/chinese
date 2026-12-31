@@ -1,0 +1,5 @@
+[
+  {"q": "男子说他会偷什么？", "qEn": "What did the man say he could steal?", "choices": [["天上的桃", "Peaches from heaven"], ["官员的钱", "The officials' money"]], "para": 7, "quote": "偷天上王母娘娘的桃"},
+  {"q": "少年是怎么上去的？", "qEn": "How did the boy go up?", "choices": [["爬绳子", "He climbed a rope"], ["坐在大鸟上", "On a big bird"]], "para": 15, "quote": "只好抓住绳子，开始往上爬"},
+  {"q": "最后，少年从哪里出来了？", "qEn": "Where did the boy come out of at the end?", "choices": [["箱子里", "A box"], ["河里", "A river"]], "para": 40, "quote": "一个少年从箱子里站了起来"}
+]

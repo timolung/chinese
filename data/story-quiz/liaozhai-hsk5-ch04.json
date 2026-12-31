@@ -1,0 +1,5 @@
+[
+  {"q": "王七上劳山想学什么？", "qEn": "What did Wang Qi want to learn on Mount Lao?", "choices": [["法术", "Magic"], ["做饭", "Cooking"]], "para": 4, "quote": "求师父教我道法仙术"},
+  {"q": "在山上，王七每天做什么？", "qEn": "What did Wang Qi do every day on the mountain?", "choices": [["砍柴、挑水", "Chop wood and carry water"], ["读书、写字", "Read and write"]], "para": 28, "quote": "每天除了砍柴就是挑水"},
+  {"q": "王七回家后表演穿墙，成功了吗？", "qEn": "Back home, did Wang Qi manage to walk through the wall?", "choices": [["没有，他撞到了墙", "No, he hit the wall"], ["成功了", "Yes"]], "para": 44, "quote": "他的脑袋结结实实地撞在了坚硬的石墙上"}
+]

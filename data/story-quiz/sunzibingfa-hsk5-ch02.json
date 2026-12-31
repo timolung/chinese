@@ -1,0 +1,5 @@
+[
+  {"q": "孙子觉得打仗的时间长好吗？", "qEn": "Does Sunzi think a long war is good?", "choices": [["不好，要快", "No, it should be quick"], ["很好，要慢", "Yes, it should be slow"]], "para": 7, "quote": "打仗最看重的是迅速取胜，而不是持久作战"},
+  {"q": "拿破仑在俄国是胜了还是败了？", "qEn": "Did Napoleon win or lose in Russia?", "choices": [["败了", "He lost"], ["胜了", "He won"]], "para": 4, "quote": "漫长的冬天和物资的短缺打败了拿破仑"},
+  {"q": "在敌人的领地，粮食最好从哪里来？", "qEn": "On enemy land, where should food come from?", "choices": [["从当地来", "From the area itself"], ["从自己的国家运来", "Shipped from home"]], "para": 15, "quote": "从当地获取粮食和物资"}
+]

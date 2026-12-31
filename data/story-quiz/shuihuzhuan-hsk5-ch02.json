@@ -1,0 +1,5 @@
+[
+  {"q": "林冲在军队里教什么？", "qEn": "What does Lin Chong teach in the army?", "choices": [["怎么用枪和棒", "How to use spear and staff"], ["怎么骑马", "How to ride"]], "para": 2, "quote": "他负责教军队的人怎么使用枪和棒"},
+  {"q": "高衙内是在哪里看到林冲的太太的？", "qEn": "Where did Gao Yanei see Lin Chong's wife?", "choices": [["庙里", "At a temple"], ["饭店里", "At a restaurant"]], "para": 6, "quote": "高衙内在庙里看到了她"},
+  {"q": "林冲打高衙内了吗？", "qEn": "Did Lin Chong hit Gao Yanei?", "choices": [["没有打", "No"], ["打了", "Yes"]], "para": 11, "quote": "林冲的拳头停在了空中"}
+]

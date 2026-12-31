@@ -1,0 +1,5 @@
+[
+  {"q": "树上挂着什么？", "qEn": "What hangs on the tree?", "choices": [["红色的小纸", "Small red papers"], ["蓝色的灯", "Blue lamps"]], "para": 5, "quote": "只见树上挂着几百张红色的小纸"},
+  {"q": "方雪给谁打了电话？", "qEn": "Whom did Fang Xue phone?", "choices": [["大学同学白老师", "Teacher Bai, a university classmate"], ["王奶奶", "Granny Wang"]], "para": 17, "quote": "给大学同学白老师打了个电话"},
+  {"q": "白老师是研究什么的？", "qEn": "What does Teacher Bai study?", "choices": [["树", "Trees"], ["历史", "History"]], "para": 17, "quote": "白老师是研究树的"}
+]

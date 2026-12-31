@@ -1,0 +1,5 @@
+[
+  {"q": "这一章主要讲什么？", "qEn": "What is this chapter mainly about?", "choices": [["情报工作", "Intelligence work"], ["怎么用火", "How to use fire"]], "para": 1, "quote": "最后一章讨论的是情报工作"},
+  {"q": "孙子觉得哪种间谍最重要？", "qEn": "Which kind of spy matters most to Sunzi?", "choices": [["反间", "The turned spy"], ["死间", "The doomed spy"]], "para": 19, "quote": "孙子认为反间最为重要"},
+  {"q": "孙子觉得可以靠求鬼神了解敌人吗？", "qEn": "Does Sunzi think one can learn about the enemy by praying to spirits?", "choices": [["不可以，要靠人", "No, only through people"], ["可以", "Yes"]], "para": 6, "quote": "这种“先知”不能通过祈求鬼神来获得"}
+]

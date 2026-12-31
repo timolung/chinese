@@ -1,0 +1,5 @@
+[
+  {"q": "这篇文章讲的是谁的思想？", "qEn": "Whose ideas is this text about?", "choices": [["孔子", "Confucius"], ["老子", "Laozi"]], "para": 1, "quote": "礼，在孔子的思想中"},
+  {"q": "什么是礼的情感维度？", "qEn": "What is the emotional side of ritual (礼)?", "choices": [["乐", "Music"], ["权力", "Power"]], "para": 2, "quote": "乐，则是礼的情感维度"},
+  {"q": "孔子觉得文化只是知识吗？", "qEn": "Did Confucius think culture is only knowledge?", "choices": [["不只是知识", "No, more than that"], ["只是知识", "Yes, only that"]], "para": 3, "quote": "文化不只是知识"}
+]

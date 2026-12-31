@@ -1,0 +1,5 @@
+[
+  {"q": "王生让那个女子住在哪里？", "qEn": "Where did Wang Sheng let the woman stay?", "choices": [["书房", "In his study"], ["市场", "At the market"]], "para": 7, "quote": "王生把她偷偷安置在自己的书房里"},
+  {"q": "王生从窗户里看到了什么？", "qEn": "What did Wang Sheng see through the window?", "choices": [["一个恶鬼", "An evil ghost"], ["一只小猫", "A small cat"]], "para": 18, "quote": "是一个面目狰狞的恶鬼"},
+  {"q": "最后，王生活过来了吗？", "qEn": "Did Wang Sheng come back to life in the end?", "choices": [["活过来了", "Yes"], ["没有", "No"]], "para": 48, "quote": "他睁开了眼睛"}
+]

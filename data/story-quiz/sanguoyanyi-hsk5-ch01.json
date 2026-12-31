@@ -1,0 +1,5 @@
+[
+  {"q": "谁把天书交给了张角？", "qEn": "Who gave Zhang Jiao the heavenly book?", "choices": [["一位老人", "An old man"], ["他的弟弟", "His brother"]], "para": 8, "quote": "将一本名为《太平要术》的天书交给了张角"},
+  {"q": "起义的人头上戴着什么颜色的头巾？", "qEn": "What color scarf did the rebels wear?", "choices": [["黄色", "Yellow"], ["红色", "Red"]], "para": 14, "quote": "他命令所有信徒头裹黄色头巾作为标志"},
+  {"q": "最后，在城门口看告示的年轻人是谁？", "qEn": "Who is the young man reading the notice at the gate?", "choices": [["刘备", "Liu Bei"], ["张角", "Zhang Jiao"]], "para": 19, "quote": "这个年轻人，就是刘备"}
+]

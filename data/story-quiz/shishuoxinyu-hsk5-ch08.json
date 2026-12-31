@@ -1,0 +1,5 @@
+[
+  {"q": "“竹林七贤”一共有几个人？", "qEn": "How many people were the \"Seven Sages of the Bamboo Grove\"?", "choices": [["七个", "Seven"], ["三个", "Three"]], "para": 0, "quote": "嵇康、阮籍和其他五个人，七人聚集在竹林中"},
+  {"q": "他们在哪里喝酒清谈？", "qEn": "Where did they drink and talk?", "choices": [["竹林里", "In a bamboo grove"], ["大海边", "By the sea"]], "para": 0, "quote": "七人聚集在竹林中，喝酒清谈"},
+  {"q": "清谈是没有目的的聊天吗？", "qEn": "Was \"pure talk\" aimless chat?", "choices": [["不是，是思想辩论", "No, a debate of ideas"], ["是", "Yes"]], "para": 1, "quote": "它不是没有目的的聊天"}
+]

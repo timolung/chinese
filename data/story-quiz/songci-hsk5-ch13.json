@@ -1,0 +1,5 @@
+[
+  {"q": "苏轼和朋友在路上遇到了什么？", "qEn": "What did Su Shi and his friends meet on the road?", "choices": [["大雨", "Heavy rain"], ["大雪", "Heavy snow"]], "para": 7, "quote": "苏轼和朋友在沙湖道上遇到了一场突然的大雨"},
+  {"q": "同行的人带雨具了吗？", "qEn": "Did the others have rain gear?", "choices": [["没有带", "No"], ["都带了", "Yes, all of them"]], "para": 7, "quote": "同行的人都没有带雨具"},
+  {"q": "苏轼在雨里做什么？", "qEn": "What did Su Shi do in the rain?", "choices": [["慢慢行走", "Walk slowly"], ["骑马逃跑", "Ride away"]], "para": 7, "quote": "在雨中悠然自得地慢慢行走"}
+]
