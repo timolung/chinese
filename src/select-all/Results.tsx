@@ -12,6 +12,13 @@ const TITLE: Record<Round["kind"], (target: string) => string> = {
   sound: (t) => `“${t}” words`,
   reading: (t) => `Ways to say ${t}`,
   meaning: (t) => `Similar in meaning to ${t}`,
+  senses: (t) => `Meanings of ${t}`,
+};
+const FONT: Record<Round["kind"], string> = {
+  sound: "zh text-xl",
+  reading: "font-pinyin text-lg",
+  meaning: "zh text-xl",
+  senses: "text-base",
 };
 
 export function Results({
@@ -59,11 +66,11 @@ export function Results({
                         key={t.main}
                         type="button"
                         onClick={() =>
-                          setPopup({ text: round.kind === "reading" ? round.target : t.main, vocab_id: t.id ?? round.word.id })
+                          setPopup({ text: t.id ? t.main : round.target, vocab_id: t.id ?? round.word.id })
                         }
                         className="min-h-11 text-left"
                       >
-                        <span className={round.kind === "reading" ? "font-pinyin text-lg" : "zh text-xl"}>{t.main}</span>{" "}
+                        <span className={FONT[round.kind]}>{t.main}</span>{" "}
                         <span className="text-xs text-text-muted">{t.sub}</span>
                       </button>
                     ))}

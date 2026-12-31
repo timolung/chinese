@@ -7,6 +7,8 @@ import { rankSentences } from "../sentences/rank.ts";
 import { hasRecording } from "../sentences/recording.ts";
 import type { Sentence } from "../sentences/types.ts";
 import { easiest, withinLimit } from "./preferRecorded.ts";
+import type { WordMeaning } from "../word-card/useWordMeanings.ts";
+import { ofOneMeaning } from "./meaningsInUse.ts";
 import { ofOneReading } from "./readings.ts";
 import { pickOne } from "./rng.ts";
 import type { ExerciseType, Rng } from "./types.ts";
@@ -55,8 +57,9 @@ export function pickSentence(args: {
   // within the limit will do, or most words would get the same sentence every
   // time.
   maxUnknown?: number;
+  meanings?: WordMeaning[]; // those to practice
 }): Sentence | null {
-  const { candidates, word, wordLevel, type, exclude, rng } = args;
+  const { candidates, word, wordLevel, type, exclude, rng, meanings = [] } = args;
   const ok = candidates.filter(
     (s) => !exclude?.has(s.id) && fitsType(s, type, wordLevel),
   );
@@ -64,9 +67,10 @@ export function pickSentence(args: {
   const ranked = rankSentences(ok, word, args.progress, args.vocabByHeadword);
   const limit = args.maxUnknown ?? MAX_UNKNOWN[type];
   if (ranked[0].unknown > limit) return null;
-  if (args.maxUnknown === undefined) return pickOne(withinLimit(ranked, limit), rng).sentence;
+  const some = ranked.filter((r) => r.unknown <= limit);
+  if (args.maxUnknown === undefined) return pickOne(withinLimit(ofOneMeaning(some, meanings, rng), limit), rng).sentence;
   const v = args.vocabByHeadword.get(word);
   const pinyin = v?.pinyin ?? "";
-  const pool = ofOneReading(ranked.filter((r) => r.unknown <= limit), candidates, word, pinyin, rng);
+  const pool = ofOneMeaning(ofOneReading(some, candidates, word, pinyin, rng), meanings, rng);
   return pickOne(easiest(pool, limit, !!v && inFirstLessons(v)), rng).sentence;
 }

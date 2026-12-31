@@ -93,7 +93,7 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/char-gloss.json` | `build-char-gloss.mjs` | `{ [char]: { pinyin, english[] } }` for characters that aren't HSK words on their own | character popup (lazy) |
 | `data/char-readings.json` | `build-char-readings.mjs` | `{ [char]: Reading[] }` for characters read more than one way | character popup (lazy) |
 | `data/word-readings.json` | hand-written | `{ [word]: { pinyin, english[] }[] }`: the other readings of 188 words that have more than one (地 dì, also de); the usual one is in `vocab.json` | `src/word-card` under the meanings, dictionary search (lazy) |
-| `data/word-meanings.json`, `data/word-labels.json` | `import-word-meanings.mjs` | `{ [word]: { en[], hsk, s[] }[] }`: the meanings of a word apart from each other, the main one first, with the level that teaches each and sentences that use it; and its label, `english[0]` in `vocab.json`. HSK 1 so far. `word-pos.json` (part of speech) and `word-meaning-examples.json` (sentences) are its hand-written corrections. Checked by `src/word-card/wordMeanings.test.ts` | `src/word-card` (lazy), `build-sentence-literal.mjs` |
+| `data/word-meanings.json`, `data/word-labels.json` | `import-word-meanings.mjs` | `{ [word]: { en[], hsk, s[] }[] }`: the meanings of a word apart from each other, the main one first, with the level that teaches each and sentences that use it; and its label, `english[0]` in `vocab.json`. HSK 1 to 4 so far. `word-pos.json` (part of speech) and `word-meaning-examples.json` (sentences) are its hand-written corrections. Checked by `src/word-card/wordMeanings.test.ts` | `src/word-card` (lazy), `build-sentence-literal.mjs` |
 | `data/sentences.json` | `import-sentences.mjs` | one example sentence per word, 3.2 MB | `ExamplePanel` |
 | `data/sentence-corpus.json` | `import-sentence-corpus.mjs` | 9,931 tokenized sentences, 2.8 MB | `src/sentences`, sentence practice, lessons |
 | `data/sentences-tatoeba.json` | `import-tatoeba.mjs` | 9,216 more in the same form, for HSK 3–9 words that had too few; no recordings, no grammar tags, 2.1 MB | loaded with the corpus by `src/sentences/corpusStore.ts` |
@@ -407,7 +407,8 @@ don't use it.
   word: flashcards, which count as a review only if due, and sentences, only
   as fill-ins in part 1, which never affect the schedule. Neither affects the
   award. Between exercises come quick checks (`checks.ts`), once per word:
-  its tones after the fill-in (every reading instead, if it has more than one),
+  its tones after the fill-in (every reading instead, if it has more than one, or what it means in
+  a sentence, if it has several meanings, `routes/lessonMeaning.ts`),
   other words said the same after it is built into a sentence, and words close in
   meaning once it is finished: one kind in each of the first three parts. They only use words the learner knows or is
   learning (`routes/lessonCheck.ts`), and one that can't be filled is left out.
@@ -440,7 +441,9 @@ don't use it.
   recording are favoured over ones the browser reads out
   (`sentence-practice/preferRecorded.ts`). For a word with several readings,
   two sentences in three or more use the one on its card, and the others share the
-  rest by how common they are (`sentence-practice/readings.ts`). The closing story (`pickStory.ts`) has
+  rest by how common they are (`sentence-practice/readings.ts`). For one with several meanings, a third
+  use another than the main one (`meaningsInUse.ts`), if it is taught up to the level you have reached
+  (`data/reachedLevel.ts`, `word-card/taughtMeanings.ts`). The closing story (`pickStory.ts`) has
   the most of the lesson's words among those at least 90% readable by
   `coverage`, so it can change as you learn more. With none that readable,
   the lesson finishes without one.
@@ -483,7 +486,8 @@ don't use it.
   A section and HSK levels narrow any choice of words, by the level of the word, not of the sentence (`deck.ts`).
   Choices of a fill-in and tiles of word order that weren't met yet have their pinyin and a
   short meaning, as a tap picks them, unless that is turned off in Settings (`wordHints`); then
-  a Hint button shows them. The words of a fill-in's sentence have none: a tap opens their card.
+  a Hint button shows them. In a fill-in they are lines under the choices with every meaning, and a tap opens
+  the card (`NewWords.tsx`). The words of its sentence have none: a tap opens their card.
   Until a question is answered (also a reply or a mix-up) only new words have the dotted line.
   The English of a fill-in always starts hidden.
 - **Replies** (`replies`): a question, and tiles to build its reply, with a tile or two that don't

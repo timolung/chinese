@@ -147,7 +147,7 @@ export function LessonSession() {
   if (roundData) {
     const key = `${lessonId}:${run.turn}:check${run.checks?.length}`;
     if (pickedCheck.current?.key !== key)
-      pickedCheck.current = { key, item: lessonCheck(run, ctx.vocab, ctx.vocabById, ctx.progress, roundData) };
+      pickedCheck.current = { key, item: lessonCheck(run, ctx.vocab, ctx.vocabById, ctx.progress, roundData, ctx.rng, ctx) };
     const { item } = pickedCheck.current;
     if (item)
       return (

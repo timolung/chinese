@@ -1,20 +1,19 @@
 // Sentence with one or two blanks. Tap a choice to fill the next empty
 // blank; tap a filled blank to clear it. Submits automatically once every
 // blank is filled. Words of the sentence open their cards at any time, choices
-// after answering: before, a tap picks one, so new ones have hints instead.
+// after answering: before, a tap picks one, so new ones have a line below instead.
 
 import { useState } from "react";
 import { useVocab } from "../data/useVocab.ts";
 import { answerSound } from "../feedback/answerSound.ts";
-import { useLiteral } from "./useLiteral.ts";
-import { HintButton, nextHint, glossIn, type HintLevel } from "./HintButton.tsx";
+import { HintButton, nextHint, type HintLevel } from "./HintButton.tsx";
+import { NewWords } from "./NewWords.tsx";
 import { segmentSentence } from "../sentences/segments.ts";
 import type { ExerciseProps } from "./exerciseProps.ts";
 import { useUnfamiliar } from "./useUnfamiliar.ts";
 import { useReviewPrefs } from "../settings/useReviewPrefs.ts";
 import { Tap, useIsVocab } from "./Tap.tsx";
 import { gradeBlanks } from "./blanks.ts";
-import { Annotated } from "./Annotated.tsx";
 import { autoSpeak } from "../speech/autoSpeak.ts";
 
 export function FillIn({ item, sentence, result, onAnswer, onWordTap }: ExerciseProps) {
@@ -26,7 +25,6 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
   const hint: HintLevel = wordHints ? 2 : tapped;
   const [showEnglish, setShowEnglish] = useState(false);
 
-  const literal = useLiteral(sentence.id);
   const blanks = item.blanks ?? [sentence.tok.indexOf(item.word)];
   const answers = blanks.map((i) => sentence.tok[i]);
   const [filled, setFilled] = useState<(string | null)[]>(() => blanks.map(() => null));
@@ -35,13 +33,7 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
     : filled;
   const used = new Set(shown.filter(Boolean) as string[]);
 
-  const hintable = new Set(item.choices!.filter((c) => unfamiliar(c)));
-  const annotate = (w: string) => {
-    const v = hint > 0 && hintable.has(w) ? unfamiliar(w) : null;
-    return v
-      ? { pinyin: v.pinyin, gloss: hint === 2 ? glossIn(sentence, literal, v) : undefined }
-      : {};
-  };
+  const newWords = item.choices!.map(unfamiliar).filter((v) => !!v);
 
   function submit(next: (string | null)[]) {
     const f = next.map((x) => x ?? "");
@@ -67,7 +59,7 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
         .map((a, i) => (shown[i] && shown[i] !== a ? shown[i] : null))
         .filter(Boolean)
         .map((w) => vocab.find((v) => v.simplified === w))
-        .filter((v) => !!v)
+        .filter((v) => !!v && !(hint === 2 && newWords.includes(v))) // said above
     : [];
 
   let tokIndex = -1;
@@ -88,7 +80,7 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
           </button>
         )}
         {wordHints ? null : (
-          <HintButton level={hint} count={hintable.size} onCycle={() => setTapped(nextHint(tapped))} />
+          <HintButton level={hint} count={newWords.length} onCycle={() => setTapped(nextHint(tapped))} />
         )}
       </div>
       <p className="zh text-3xl leading-[1.8] text-text">
@@ -151,7 +143,7 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
                 autoSpeak("sentenceWords", c);
               }}
               className={
-                "zh flex h-20 items-center justify-center rounded-lg border px-3 text-2xl transition-colors " +
+                "zh flex h-16 items-center justify-center rounded-lg border px-3 text-2xl transition-colors " +
                 {
                   idle: "border-border bg-surface hover:border-accent-border",
                   used: "border-border bg-surface text-transparent",
@@ -163,11 +155,13 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
                 }[state]
               }
             >
-              {state === "used" ? c : <Annotated {...annotate(c)}>{c}</Annotated>}
+              {c}
             </button>
           );
         })}
       </div>
+
+      {hint > 0 ? <NewWords words={newWords} english={hint === 2} onWordTap={onWordTap} /> : null}
 
       {wrongPicks.map((w) => (
         <p key={w!.id} className="text-base text-text-muted">

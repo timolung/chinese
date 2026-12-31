@@ -5,6 +5,7 @@ import rareUrl from "../../data/rare-readings.json?url";
 import setsUrl from "../../data/similar-words.json?url";
 import { lazyJson } from "../breakdown-drilldown/lazyJson.ts";
 import { useWordReadings } from "../word-card/useWordReadings.ts";
+import { useWordMeanings } from "../word-card/useWordMeanings.ts";
 import type { Data } from "./rounds.ts";
 
 const useRare = lazyJson<Data["rare"]>(rareUrl);
@@ -14,5 +15,9 @@ export function useRoundData(): Data | null {
   const readings = useWordReadings();
   const rare = useRare();
   const sets = useSets();
-  return useMemo(() => readings && rare && sets && { readings, rare, sets }, [readings, rare, sets]);
+  const meanings = useWordMeanings();
+  return useMemo(
+    () => readings && rare && sets && meanings && { readings, rare, sets, meanings },
+    [readings, rare, sets, meanings],
+  );
 }

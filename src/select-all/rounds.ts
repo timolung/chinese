@@ -1,12 +1,15 @@
-// The three kinds of Select all round: tap every tile that fits.
+// The four kinds of Select all round: tap every tile that fits.
 //   sound    every "shi" word, any tone
 //   reading  every way to say 还
 //   meaning  every word similar in meaning to 高兴
+//   senses   every meaning of 花
 // Every word on a tile comes from `pool`: words the learner knows or is
 // learning. A round the pool can't fill is null. Pure.
 
 import type { Progress, Vocab } from "../data/types.ts";
-import { overlaps, toMeaning } from "../games/meaning.ts";
+import { overlaps, shortMeaning, toMeaning } from "../games/meaning.ts";
+import { taughtMeanings } from "../word-card/taughtMeanings.ts";
+import type { WordMeaning } from "../word-card/useWordMeanings.ts";
 import { bare, splitSyllables, toneOf, withTone } from "./pinyin.ts";
 
 export type Tile = {
@@ -18,7 +21,7 @@ export type Tile = {
 };
 
 export type Round = {
-  kind: "sound" | "reading" | "meaning";
+  kind: "sound" | "reading" | "meaning" | "senses";
   target: string; // the syllable, or the word
   word: Vocab; // the one it is about
   use?: string; // meaning: when to use that word
@@ -29,6 +32,7 @@ export type Data = {
   readings: Record<string, { pinyin: string; english: string[] }[]>; // word-readings.json
   rare: Record<string, string[]>; // rare-readings.json: real, but not taught
   sets: { w: string; use: string }[][]; // similar-words.json
+  meanings: Record<string, WordMeaning[]>; // word-meanings.json
 };
 
 export type Rand = () => number;
@@ -178,11 +182,44 @@ export function meaningRound(pool: Vocab[], data: Data, rand: Rand, skip: Set<st
   return null;
 }
 
-const MAKE = { sound: soundRound, reading: readingRound, meaning: meaningRound };
+// What a word says first on its card. In full, like the right ones: "to play (a ball game)".
+const firstMeaning = (v: Vocab, data: Data) => data.meanings[v.simplified]?.[0].en[0] ?? shortMeaning(v.english, v.simplified);
+
+// `count` meanings of other words that can't pass for one of v, in any reading, nor for each other.
+export function otherMeanings(pool: Vocab[], data: Data, rand: Rand, v: Vocab, count: number): string[] {
+  const all = [...v.english, ...(data.readings[v.simplified] ?? []).flatMap((r) => r.english)];
+  const taken = all.map((en) => toMeaning([en]));
+  const out: string[] = [];
+  for (const x of shuffle(unique(pool), rand)) {
+    if (out.length === count) break;
+    const label = firstMeaning(x, data);
+    const m = toMeaning([label]);
+    if (x.simplified === v.simplified || taken.some((t) => overlaps(t, m))) continue;
+    taken.push(m);
+    out.push(label);
+  }
+  return out;
+}
+
+// Only the meanings taught up to the highest level in the pool: 花 is just "flower" in HSK 1.
+export function sensesRound(pool: Vocab[], data: Data, rand: Rand, skip: Set<string>): Round | null {
+  const level = Math.max(1, ...pool.map((v) => v.hsk_level));
+  for (const v of shuffle(unique(pool), rand)) {
+    const right = taughtMeanings(data.meanings[v.simplified], level).map((m) => m.en[0]);
+    if (right.length < 2 || skip.has(v.simplified)) continue;
+    const wrong = otherMeanings(pool, data, rand, v, TILES);
+    const tile = (ok: boolean) => (main: string): Tile => ({ main, right: ok });
+    const tiles = mix(right.map(tile(true)), wrong.map(tile(false)), rand);
+    if (tiles) return { kind: "senses", target: v.simplified, word: v, tiles };
+  }
+  return null;
+}
+
+const MAKE = { sound: soundRound, reading: readingRound, meaning: meaningRound, senses: sensesRound };
 
 // A round of any kind on something not asked yet; null when there is none left.
 export function nextRound(pool: Vocab[], data: Data, rand: Rand, asked: Round[]): Round | null {
-  for (const kind of shuffle(["sound", "reading", "meaning"] as const, rand)) {
+  for (const kind of shuffle(["sound", "reading", "meaning", "senses"] as const, rand)) {
     const skip = new Set(asked.filter((r) => r.kind === kind).map((r) => r.target));
     const round = MAKE[kind](pool, data, rand, skip);
     if (round) return round;

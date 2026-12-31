@@ -22,6 +22,13 @@ const LOOK: Record<Look, string> = {
   rest: "border-border bg-surface text-text-dim",
 };
 
+const FONT: Record<Round["kind"], string> = {
+  sound: "zh text-2xl",
+  reading: "font-pinyin text-xl",
+  meaning: "zh text-2xl",
+  senses: "text-base leading-tight",
+};
+
 function lookOf(tile: Tile, picked: boolean, checked: boolean): Look {
   if (!checked) return picked ? "picked" : "open";
   if (tile.right) return picked ? "right" : "missed";
@@ -40,7 +47,6 @@ export function RoundView({
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [checked, setChecked] = useState(false);
   const [popup, setPopup] = useState<WordPopupToken | null>(null);
-  const words = round.kind !== "reading";
   const uses = round.tiles.filter((t) => t.right && t.use);
 
   const openWord = () => setPopup({ text: round.word.simplified, vocab_id: round.word.id });
@@ -48,7 +54,7 @@ export function RoundView({
   const tap = (tile: Tile) => {
     if (checked) {
       if (tile.id) setPopup({ text: tile.main, vocab_id: tile.id });
-      else openWord(); // a right reading: the word it is of
+      else openWord(); // a right reading or meaning: the word it is of
       return;
     }
     const next = new Set(picked);
@@ -92,13 +98,13 @@ export function RoundView({
               key={tile.main}
               type="button"
               aria-pressed={on}
-              // A wrong reading is of no word, so it has no card.
+              // A wrong reading or meaning has no card.
               disabled={checked && !tile.id && !tile.right}
               data-result={checked ? look : undefined}
               onClick={() => tap(tile)}
               className={`flex min-h-16 min-w-0 flex-col items-center justify-center rounded-md border px-2 py-1 transition-colors ${LOOK[look]}`}
             >
-              <span className={words ? "zh text-2xl" : "font-pinyin text-xl"}>{tile.main}</span>
+              <span className={FONT[round.kind]}>{tile.main}</span>
               {checked && tile.sub ? <span className="line-clamp-1 text-xs">{tile.sub}</span> : null}
             </button>
           );
@@ -135,10 +141,16 @@ function Prompt({
         {kind === "sound" ? <>Tap every “{target}” word</> : null}
         {kind === "reading" ? <>Tap every way to say {zh}</> : null}
         {kind === "meaning" ? <>Tap every word similar in meaning to {zh}</> : null}
+        {kind === "senses" ? <>Tap every meaning of {zh}</> : null}
       </h1>
       <p role="status" className="text-sm text-text-muted">
         {verdict ??
-          { sound: "Any tone.", reading: "It has more than one.", meaning: `${word.pinyin} · ${gloss}` }[kind]}
+          {
+            sound: "Any tone.",
+            reading: "It has more than one.",
+            meaning: `${word.pinyin} · ${gloss}`,
+            senses: `${word.pinyin} · It has more than one.`,
+          }[kind]}
       </p>
     </div>
   );

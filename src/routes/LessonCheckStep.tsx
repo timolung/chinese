@@ -1,9 +1,10 @@
-// One quick check in a lesson (src/lesson/checks.ts): its tones, or a Select all
-// round about the word.
+// One quick check in a lesson (src/lesson/checks.ts): its tones, what it means in a
+// sentence, or a Select all round about the word.
 
 import { useLayoutEffect, type ReactNode } from "react";
 import { recordActivity } from "../data/activity.ts";
 import { answerSound } from "../feedback/answerSound.ts";
+import { MeaningCheck } from "../select-all/MeaningCheck.tsx";
 import { RoundView } from "../select-all/RoundView.tsx";
 import { ToneCheck } from "../select-all/ToneCheck.tsx";
 import type { LessonCheck } from "./lessonCheck.ts";
@@ -32,6 +33,8 @@ export function LessonCheckStep({
       {header}
       {item.round ? (
         <RoundView round={item.round} onCheck={answered} onNext={onNext} />
+      ) : item.meaning ? (
+        <MeaningCheck word={item.word} {...item.meaning} onAnswer={answered} onNext={onNext} />
       ) : (
         <ToneCheck word={item.word} syllables={item.syllables} onAnswer={answered} onNext={onNext} />
       )}

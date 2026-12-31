@@ -3,6 +3,7 @@
 import type { ProgressRow, Vocab } from "../data/types.ts";
 import { isUnseen } from "../review/sm2.ts";
 import type { Corpus } from "../sentences/corpusStore.ts";
+import type { WordMeaning } from "../word-card/useWordMeanings.ts";
 import { inText } from "../sentences/inText.ts";
 import type { Sentence } from "../sentences/types.ts";
 import { pickDecoys } from "./decoys.ts";
@@ -20,6 +21,7 @@ export type BuildCtx = {
   vocabByHeadword: Map<string, Vocab>;
   progress: Record<string, ProgressRow>;
   rng: Rng;
+  meanings?: (word: string) => WordMeaning[]; // those to practice
 };
 
 const BEGINNER = 200; // words met: the first lessons have 150
@@ -98,6 +100,7 @@ export function makeItem(
       vocabByHeadword: ctx.vocabByHeadword,
       rng: ctx.rng,
       maxUnknown,
+      meanings: ctx.meanings?.(listed.simplified),
     });
     if (!s) continue;
     const item: Item = {

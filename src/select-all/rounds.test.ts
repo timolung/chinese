@@ -2,13 +2,14 @@ import { describe, expect, it } from "vitest";
 import rare from "../../data/rare-readings.json";
 import sets from "../../data/similar-words.json";
 import vocabJson from "../../data/vocab.json";
+import meanings from "../../data/word-meanings.json";
 import readings from "../../data/word-readings.json";
 import type { Vocab } from "../data/types.ts";
 import { bare } from "./pinyin.ts";
-import { isRight, meaningRound, nextRound, readingRound, readingsOf, soundRound, type Data, type Round } from "./rounds.ts";
+import { isRight, meaningRound, nextRound, readingRound, readingsOf, sensesRound, soundRound, type Data, type Round } from "./rounds.ts";
 
 const vocab = vocabJson as Vocab[];
-const data = { readings, rare, sets } as unknown as Data;
+const data = { readings, rare, sets, meanings } as unknown as Data;
 const words = (...list: string[]) => list.map((w) => vocab.find((v) => v.simplified === w)!);
 const none = new Set<string>();
 
@@ -57,6 +58,31 @@ describe("rounds", () => {
     expect(right(round)).toEqual([round!.target === "高兴" ? "快乐" : "高兴"]);
   });
 
+  it("asks for the meanings of a word taught so far", () => {
+    const hsk = (n: number) => vocab.filter((v) => v.hsk_level <= n);
+    const flower = (n: number) => {
+      const only = new Set(hsk(n).map((v) => v.simplified).filter((w) => w !== "花"));
+      return right(sensesRound(hsk(n), data, seeded(3), only));
+    };
+    expect(flower(2)).toEqual(["flower", "to spend (money or time)"]);
+    expect(flower(4)).toEqual(["flower", "patterned", "to spend (money or time)"]);
+    expect(sensesRound(hsk(1), data, seeded(3), new Set(hsk(1).map((v) => v.simplified).filter((w) => w !== "花")))).toBeNull();
+  });
+
+  it("never calls a real meaning wrong, in any reading", () => {
+    const pool = vocab.filter((v) => v.hsk_level <= 4);
+    const skip = new Set<string>();
+    for (let i = 1; i < 200; i++) {
+      const round = sensesRound(pool, data, seeded(i), skip);
+      if (!round) break;
+      skip.add(round.target);
+      const real = [...round.word.english, ...(data.readings[round.target] ?? []).flatMap((r) => r.english)];
+      for (const t of round.tiles) if (!t.right) expect(real, round.target).not.toContain(t.main);
+      expect(new Set(round.tiles.map((t) => t.main)).size).toBe(6);
+    }
+    expect(skip.size).toBeGreaterThan(150);
+  });
+
   it("is nothing when the known words can't fill it", () => {
     expect(nextRound(words("高兴", "快乐"), data, seeded(1), [])).toBeNull();
     expect(soundRound(words("高兴", "是", "十", "买", "书"), data, seeded(1), none, words("高兴")[0])).toBeNull();
@@ -70,7 +96,7 @@ describe("rounds", () => {
     for (let r = nextRound(pool, data, rand, asked); r; r = nextRound(pool, data, rand, asked)) {
       asked.push(r);
       expect(known.has(r.word.simplified)).toBe(true);
-      if (r.kind !== "reading") for (const t of r.tiles) expect(known.has(t.main), t.main).toBe(true);
+      if (r.kind === "sound" || r.kind === "meaning") for (const t of r.tiles) expect(known.has(t.main), t.main).toBe(true);
       if (r.kind === "sound")
         for (const t of r.tiles) if (t.right) expect(bare(t.sub!)).toBe(r.target);
       expect(new Set(r.tiles.map((t) => t.main)).size).toBe(r.tiles.length);
@@ -81,7 +107,7 @@ describe("rounds", () => {
       expect(isRight(r, new Set())).toBe(false);
     }
     expect(new Set(asked.map((r) => r.kind + r.target)).size).toBe(asked.length);
-    expect(new Set(asked.map((r) => r.kind)).size).toBe(3);
+    expect(new Set(asked.map((r) => r.kind)).size).toBe(4);
     expect(asked.length).toBeGreaterThan(30);
   });
 });

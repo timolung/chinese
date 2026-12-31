@@ -4,12 +4,15 @@
 import type { Progress, Vocab } from "../data/types.ts";
 import { checksDue, type Check } from "../lesson/checks.ts";
 import type { Run } from "../lesson/engine.ts";
+import type { BuildCtx } from "../sentence-practice/buildItems.ts";
 import { splitSyllables } from "../select-all/pinyin.ts";
 import { meaningRound, readingRound, soundRound, studied, type Data, type Rand, type Round } from "../select-all/rounds.ts";
+import { meaningQuestion, type MeaningQuestion } from "./lessonMeaning.ts";
 
 export type LessonCheck = { check: Check } & (
   | { round: Round }
-  | { round: null; word: Vocab; syllables: string[] } // pick the tones
+  | { round: null; word: Vocab; meaning: MeaningQuestion } // which meaning a sentence uses
+  | { round: null; word: Vocab; meaning?: undefined; syllables: string[] } // pick the tones
 );
 
 const NONE = new Set<string>();
@@ -21,6 +24,7 @@ export function lessonCheck(
   progress: Progress,
   data: Data,
   rand: Rand = Math.random,
+  ctx?: BuildCtx, // the sentences, for a word with several meanings
 ): LessonCheck | null {
   const due = checksDue(run);
   if (due.length === 0) return null;
@@ -38,6 +42,8 @@ export function lessonCheck(
     // More than one way to say it: which ones, instead of the tone of one.
     const round = readingRound(pool, data, rand, NONE, word);
     if (round) return { check, round };
+    const meaning = ctx && meaningQuestion(ctx, pool, data, word, rand);
+    if (meaning) return { check, round: null, word, meaning };
     const syllables = splitSyllables(word.pinyin, [...word.simplified].length);
     if (syllables) return { check, round: null, word, syllables };
   }

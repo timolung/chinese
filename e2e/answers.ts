@@ -16,7 +16,7 @@ const sentences: Sentence[] = FILES.flatMap(
 
 const json = (file: string) => JSON.parse(readFileSync(`data/${file}.json`, "utf8"));
 const questions: { for: string; q: Sentence }[] = json("reply-questions").questions;
-const roundData: Data = { readings: json("word-readings"), rare: json("rare-readings"), sets: json("similar-words") };
+const roundData: Data = { readings: json("word-readings"), rare: json("rare-readings"), sets: json("similar-words"), meanings: json("word-meanings") };
 
 const button = (page: Page, name: string | RegExp) =>
   page.getByRole("button", { name, exact: typeof name === "string" });
@@ -126,6 +126,7 @@ export async function answerRound(page: Page, right = true) {
   const fits = (tile: string): boolean => {
     if (/“/.test(title)) return readingsOf(find(tile), roundData).some((r) => bare(r) === target);
     if (/way to say/.test(title)) return readingsOf(find(target), roundData).includes(tile);
+    if (/meaning of/.test(title)) return roundData.meanings[target].some((m) => m.en[0] === tile);
     return roundData.sets.some((set) => set.some((x) => x.w === target) && set.some((x) => x.w === tile));
   };
   const tiles = main.locator("button[aria-pressed]");
@@ -133,6 +134,16 @@ export async function answerRound(page: Page, right = true) {
   for (const [i, tile] of all.entries()) if (fits(tile)) await tiles.nth(i).click();
   if (!right) await tiles.nth(all.findIndex((t) => !fits(t))).click();
   await button(page, "Check").click();
+}
+
+// Picks what the word means in the sentence on screen.
+export async function answerMeaning(page: Page) {
+  const main = page.locator("main");
+  const word = /does (\p{Script=Han}+)/u.exec(await main.locator("h1").innerText())![1];
+  const [line] = await chinese(main.locator("p.zh").first());
+  const ids = sentences.filter((s) => s.zh.replace(/\s/g, "") === line).map((s) => s.id);
+  const meaning = roundData.meanings[word].find((m) => m.s.some((id) => ids.includes(id)))!;
+  await button(page, meaning.en[0]).click();
 }
 
 // Picks the tones of the word on screen.

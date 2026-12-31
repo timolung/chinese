@@ -1,7 +1,7 @@
 // Quick checks between a lesson's exercises, once per word each. They don't
 // take a turn or move the word; only the fire counts them. One in each of
 // the parts with exercises; a word that catches up in a later part goes without.
-//   tone     part 1, after its fill-in
+//   tone     part 1, after its fill-in: or its readings or its meaning in a sentence, if it has several
 //   sound    part 2, after its sentence is built: other words said the same
 //   meaning  part 3, once it is finished: other words similar in meaning
 // Which of them a word can have is up to the caller (lessonCheck.ts).
