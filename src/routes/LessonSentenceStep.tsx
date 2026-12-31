@@ -12,7 +12,7 @@ import { ExerciseShell } from "../sentence-practice/ExerciseShell.tsx";
 import type { ExerciseProps } from "../sentence-practice/exerciseProps.ts";
 import { EXERCISE, isTyped } from "../sentence-practice/exercises.ts";
 import { shortGloss } from "../sentence-practice/HintButton.tsx";
-import type { Grade, Item, Result } from "../sentence-practice/types.ts";
+import type { Item, Result } from "../sentence-practice/types.ts";
 import type { FullCtx } from "../sentence-practice/useBuildCtx.ts";
 import { useLiteral } from "../sentence-practice/useLiteral.ts";
 import { useUnfamiliar } from "../sentence-practice/useUnfamiliar.ts";
@@ -20,12 +20,8 @@ import { stopSentence } from "../sentences/playSentence.ts";
 import type { Sentence } from "../sentences/types.ts";
 import { WordOrder } from "../sentence-practice/WordOrder.tsx";
 import { WordPopup, type WordPopupToken } from "../word-card/WordPopup.tsx";
+import { otherMissed, outcomeOf } from "./lessonBlanks.ts";
 
-const OUTCOME: Record<Grade, Outcome> = {
-  correct: "correct",
-  close: "partial",
-  wrong: "miss",
-};
 const HAN = /\p{Script=Han}/u;
 
 // Words of the sentence the learner hasn't met, never the one being tested.
@@ -47,7 +43,8 @@ function useHelp(sentence: Sentence | undefined, ctx: BuildCtx, target: string):
   return [...out.values()];
 }
 
-export type Asked = { sentenceId: string; type: Item["type"]; reply: boolean };
+// others: words of other blanks that were filled in wrong.
+export type Asked = { sentenceId: string; type: Item["type"]; reply: boolean; others: string[] };
 
 export function LessonSentenceStep({
   ctx,
@@ -118,7 +115,12 @@ export function LessonSentenceStep({
       answered.current = true;
       setResult({ item, grade, picked });
       noteMixUps(mixUpsIn(item, sentence, picked, ctx.vocabByHeadword));
-      onAnswer(OUTCOME[grade], { sentenceId: item.sentenceId, type: item.type, reply: !!question });
+      onAnswer(outcomeOf(item.type, grade), {
+        sentenceId: item.sentenceId,
+        type: item.type,
+        reply: !!question,
+        others: otherMissed(item, sentence.tok, picked),
+      });
     },
     onWordTap,
     srcRef,

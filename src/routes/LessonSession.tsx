@@ -141,9 +141,12 @@ export function LessonSession() {
     // A sentence that was heard can also be put in order from English.
     const another = !!asked && hasOther(ctx, word.id, asked.sentenceId, asked.type === "listen" ? "order" : asked.type, outcome === "miss");
     const redo: Redo | undefined = asked && { kind: "sentence", id: word.id, sentence: asked.sentenceId, type: asked.type, reply: asked.reply };
-    const next = opening && rating
+    const graded = opening && rating
       ? gradeOpening(run, rating)
       : grade(run, { outcome, sentenceId, lapsed: write === "again", another, redo }, available);
+    // Another of the lesson's words, wrong in the same sentence: its flashcard, too.
+    const others = run.words.filter((w) => w.id !== word.id && asked?.others.includes(ctx.vocabById.get(w.id)?.simplified ?? ""));
+    const next = others.reduce((r, { id }) => missed(r, { kind: "card", id }), graded);
     save(lessonId, { run: next });
     bringBack(next, word.id, id, outcome);
     if (!openingWord(next) && !nextWord(next)) void flushProgressNow();

@@ -11,7 +11,8 @@
 | Translation, missed or close | Nothing | The same one, at the end of the part; Skip ends it |
 | Tones and other quick checks, grammar, returning meanings, mixed-in sentences, mix-ups | Nothing | The same one, at the end of the part |
 
-A fill-in with the word right and another blank wrong counts as close: it only comes back at the end.
+A fill-in with any blank wrong is a miss, also when the word it was for is right. If another wrong blank is one of
+the lesson's words, that word's flashcard is shown right away, too.
 
 ## Caps
 
@@ -26,7 +27,7 @@ are optional.
 
 ## What a miss costs
 
-- **The fire** goes out; close takes five off. Not knowing a new word at first sight costs nothing, nor does
+- **The fire** goes out; a translation that is close takes five off. Not knowing a new word at first sight costs nothing, nor does
   skipping. A right redo counts again.
 - **The next review**: a word with two misses, not counting translations, is due tomorrow, and so is
   one that takes eight tries in a part. The recap says that one needs more practice.
