@@ -1,0 +1,24 @@
+{
+ "id": "haohao-hsk1-ch20",
+ "title_zh": "请坐",
+ "title_raw": "请坐",
+ "title_en": "Please Sit",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "actions-common",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch20",
+ "word_count": 43,
+ "out_of_level_pct": 0.1395,
+ "paragraphs_raw": [
+  "“请坐！”",
+  "“谢谢。我坐哪儿？”",
+  "“请坐这儿。请喝茶！”",
+  "“谢谢。这个能吃吗？”",
+  "“能，请吃！你会说中文吗？”",
+  "“会，我会说中文。你的桌子很好，多少钱？”",
+  "“对不起，桌子不能买。这是我家的桌子！”"
+ ]
+}

@@ -1,0 +1,5 @@
+[
+  {"q": "谁是中国人？", "qEn": "Who is Chinese?", "choices": [["老师", "the teacher"],["学生", "the student"]], "para": 1, "quote": "我是中国人"},
+  {"q": "学生说什么？", "qEn": "What does the student speak?", "choices": [["中文", "Chinese"],["不说中文", "doesn't speak Chinese"]], "para": 4, "quote": "我说中文"},
+  {"q": "谁是老师？", "qEn": "Who is the teacher?", "choices": [["中国人", "the Chinese person"],["不是中国人的人", "the person who isn't Chinese"]], "para": 7, "quote": "你是我的学生"}
+]

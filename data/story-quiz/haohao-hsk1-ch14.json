@@ -1,0 +1,5 @@
+[
+  {"q": "今天星期几？", "qEn": "What day is it today?", "choices": [["星期六", "Saturday"],["星期三", "Wednesday"]], "para": 1, "quote": "今天星期六"},
+  {"q": "朋朋今天去学校吗？", "qEn": "Is Pengpeng going to school today?", "choices": [["不去", "No"],["去", "Yes"]], "para": 3, "quote": "我不去学校"},
+  {"q": "朋朋一年有几个生日？", "qEn": "How many birthdays does Pengpeng have in a year?", "choices": [["一个", "one"],["十个", "ten"]], "para": 6, "quote": "一年有一个生日"}
+]

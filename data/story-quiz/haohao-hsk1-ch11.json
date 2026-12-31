@@ -1,0 +1,5 @@
+[
+  {"q": "十一个人的家，有儿子吗？", "qEn": "Is there a son in the family of eleven?", "choices": [["没有儿子", "No sons"],["有儿子", "There are sons"]], "para": 3, "quote": "我没有儿子"},
+  {"q": "她有几个女儿？", "qEn": "How many daughters does she have?", "choices": [["九个", "nine"],["十一个", "eleven"]], "para": 5, "quote": "我有九个女儿"},
+  {"q": "谁有九个儿子？", "qEn": "Who has nine sons?", "choices": [["没有女儿的人", "the one with no daughters"],["有女儿的人", "the one with daughters"]], "para": 6, "quote": "没有。我有九个儿子"}
+]

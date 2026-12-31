@@ -1,0 +1,26 @@
+{
+ "id": "haohao-hsk1-ch04",
+ "title_zh": "你叫什么？",
+ "title_raw": "你叫什么？",
+ "title_en": "What Are You Called?",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "communication",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch04",
+ "word_count": 33,
+ "out_of_level_pct": 0.0606,
+ "paragraphs_raw": [
+  "“您好！”",
+  "“你好！你叫什么名字？”",
+  "“好好。”",
+  "“很好！你叫什么名字？”",
+  "“我叫好好！”",
+  "“对不起！你叫好好！”",
+  "“没关系。您呢？”",
+  "“我很好，谢谢。”",
+  "“不，不！您叫什么名字？”"
+ ]
+}

@@ -1,0 +1,5 @@
+[
+  {"q": "他早上要喝什么？", "qEn": "What does he have to drink in the early morning?", "choices": [["茶", "tea"],["水", "water"]], "para": 1, "quote": "我要喝茶"},
+  {"q": "他什么时候去朋友家？", "qEn": "When does he go to a friend's house?", "choices": [["下午", "in the afternoon"],["中午", "at noon"]], "para": 7, "quote": "下午不能。我要去朋友家"},
+  {"q": "上午他要买什么？", "qEn": "What does he have to buy in the morning?", "choices": [["菜", "groceries"],["书", "books"]], "para": 3, "quote": "上午我要去买菜"}
+]

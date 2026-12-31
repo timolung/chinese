@@ -1,0 +1,25 @@
+{
+ "id": "haohao-hsk1-ch24",
+ "title_zh": "太冷，太热",
+ "title_raw": "太冷，太热",
+ "title_en": "Too Cold, Too Hot",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "weather",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch24",
+ "word_count": 49,
+ "out_of_level_pct": 0.1837,
+ "paragraphs_raw": [
+  "“今天天气很冷。你想喝热茶吗？”",
+  "“好，谢谢。这个茶太热了！”",
+  "“这个呢？”",
+  "“这个太冷了！”",
+  "“那你喝这个。这个不冷，也不热。”",
+  "“很好！我喝这个。”",
+  "“现在呢？你冷吗？”",
+  "“我不冷了。现在我太热了！”"
+ ]
+}

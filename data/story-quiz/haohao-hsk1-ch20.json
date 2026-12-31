@@ -1,0 +1,5 @@
+[
+  {"q": "他会说中文吗？", "qEn": "Can he speak Chinese?", "choices": [["会", "Yes"],["不会", "No"]], "para": 5, "quote": "我会说中文"},
+  {"q": "他想买什么？", "qEn": "What does he want to buy?", "choices": [["桌子", "the table"],["茶", "the tea"]], "para": 5, "quote": "你的桌子很好，多少钱"},
+  {"q": "他能买桌子吗？", "qEn": "Can he buy the table?", "choices": [["不能", "No"],["能", "Yes"]], "para": 6, "quote": "桌子不能买"}
+]

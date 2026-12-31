@@ -1,0 +1,24 @@
+{
+ "id": "haohao-hsk1-ch07",
+ "title_zh": "你家有谁？",
+ "title_raw": "你家有谁？",
+ "title_en": "Who Is in Your Family?",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "family",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch07",
+ "word_count": 35,
+ "out_of_level_pct": 0.0857,
+ "paragraphs_raw": [
+  "“老师，您家有谁？”",
+  "“我家有我爸爸和我妈妈。你家呢？”",
+  "“我家有爸爸、妈妈和我。”",
+  "“好好，你爸爸叫什么名字？”",
+  "“他叫‘爸爸’。”",
+  "“你妈妈呢？”",
+  "“她叫‘妈妈’！”"
+ ]
+}

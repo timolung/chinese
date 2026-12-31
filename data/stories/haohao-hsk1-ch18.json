@@ -1,0 +1,26 @@
+{
+ "id": "haohao-hsk1-ch18",
+ "title_zh": "我的书在哪儿？",
+ "title_raw": "我的书在哪儿？",
+ "title_en": "Where Is My Book?",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "function-words",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch18",
+ "word_count": 51,
+ "out_of_level_pct": 0.0784,
+ "paragraphs_raw": [
+  "“妈妈，我的书在哪儿？”",
+  "“在学校吗？”",
+  "“不在学校。”",
+  "“你想一想，在你爸爸那儿吗？”",
+  "“也不在他那儿。”",
+  "“这儿有一本书，是你的吗？”",
+  "“不是，那是爸爸的书。”",
+  "“这儿也有一本书。在水里！”",
+  "“那本是我的！”"
+ ]
+}

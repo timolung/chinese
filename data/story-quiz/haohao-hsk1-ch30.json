@@ -1,0 +1,5 @@
+[
+  {"q": "昨天晚上他看了什么？", "qEn": "What did he watch last night?", "choices": [["电视", "TV"],["电影", "a movie"]], "para": 3, "quote": "昨天晚上看的是电视"},
+  {"q": "上午他在看什么？", "qEn": "What was he looking at in the morning?", "choices": [["手机", "his phone"],["书", "a book"]], "para": 5, "quote": "上午我在看手机"},
+  {"q": "他的书在哪儿？", "qEn": "Where is his book?", "choices": [["在手机里", "on his phone"],["在桌子那儿", "by the table"]], "para": 9, "quote": "我的书在手机里"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "今天天气热吗？", "qEn": "Is it hot today?", "choices": [["很冷", "It's cold"],["很热", "It's hot"]], "para": 0, "quote": "今天天气很冷"},
+  {"q": "他喝哪个茶？", "qEn": "Which tea does he drink?", "choices": [["不冷也不热的", "the one that's neither cold nor hot"],["太热的", "the one that's too hot"]], "para": 4, "quote": "这个不冷，也不热"},
+  {"q": "现在他冷吗？", "qEn": "Is he cold now?", "choices": [["不冷，太热了", "No, too hot"],["很冷", "Yes, very cold"]], "para": 7, "quote": "现在我太热了"}
+]

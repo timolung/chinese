@@ -1,0 +1,26 @@
+{
+ "id": "haohao-hsk1-ch14",
+ "title_zh": "朋朋的生日",
+ "title_raw": "朋朋的生日",
+ "title_en": "Pengpeng's Birthday",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "time",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch14",
+ "word_count": 39,
+ "out_of_level_pct": 0.2564,
+ "paragraphs_raw": [
+  "“朋朋，今天星期几？”",
+  "“今天星期六。”",
+  "“你去学校吗？”",
+  "“妈妈，我不去学校。今天是我的生日！”",
+  "“是的！你几岁？”",
+  "“九岁！妈妈，一年有几个生日？”",
+  "“一年有一个生日。”",
+  "“没有十个吗？”",
+  "“没有！”"
+ ]
+}

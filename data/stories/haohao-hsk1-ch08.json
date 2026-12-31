@@ -1,0 +1,25 @@
+{
+ "id": "haohao-hsk1-ch08",
+ "title_zh": "一、二、三",
+ "title_raw": "一、二、三",
+ "title_en": "One, Two, Three",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "numbers",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch08",
+ "word_count": 32,
+ "out_of_level_pct": 0.1875,
+ "paragraphs_raw": [
+  "“好好，你十岁吗？”",
+  "“不是，我三岁。”",
+  "“你妈妈呢？她三岁吗？”",
+  "“不是！她三十二岁。”",
+  "“很好！你说一、二、三！”",
+  "“一、二、三！”",
+  "“十呢？”",
+  "“一、二、三……十！”"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "haohao-hsk1-ch10",
+ "title_zh": "你有哥哥吗？",
+ "title_raw": "你有哥哥吗？",
+ "title_en": "Do You Have an Older Brother?",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "family",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch10",
+ "word_count": 49,
+ "out_of_level_pct": 0.1224,
+ "paragraphs_raw": [
+  "“朋朋，你有哥哥吗？”",
+  "“有，我有三个哥哥。”",
+  "“你有姐姐吗？”",
+  "“有，我有一个姐姐。我有弟弟，有妹妹。你呢，好好？”",
+  "“我家有三个人：爸爸、妈妈和我。”",
+  "“你是我的好朋友。我是你哥哥！”",
+  "“谢谢你，哥哥！”"
+ ]
+}

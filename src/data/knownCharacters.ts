@@ -22,6 +22,15 @@ export function charactersOf(
   return out;
 }
 
+const MET: ReviewStatus[] = ["learned", "learning"];
+
+// Characters in every word met so far, also ones still being learned.
+export function useMetCharacters(): Set<string> {
+  const vocab = useVocab();
+  const { data: progress } = useProgress();
+  return useMemo(() => charactersOf(vocab, progress, MET), [vocab, progress]);
+}
+
 // Characters in learned words.
 export function useKnownCharacters(): Set<string> {
   const vocab = useVocab();

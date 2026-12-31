@@ -1,0 +1,25 @@
+{
+ "id": "haohao-hsk1-ch21",
+ "title_zh": "你几点上班？",
+ "title_raw": "你几点上班？",
+ "title_en": "What Time Do You Start Work?",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "time",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch21",
+ "word_count": 47,
+ "out_of_level_pct": 0.1489,
+ "paragraphs_raw": [
+  "“你什么时候上班？”",
+  "“我九点上班。现在几点？”",
+  "“现在八点半。你现在去吗？”",
+  "“不，我想喝点茶。”",
+  "“现在八点四十五分。你去吗？”",
+  "“不，我想吃点水果。”",
+  "“现在九点！你今天不去吗？”",
+  "“我今天不上班。今天是星期六！”"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "id": "haohao-hsk1-ch13",
+ "title_zh": "今天几号？",
+ "title_raw": "今天几号？",
+ "title_en": "What's the Date Today?",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "time",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch13",
+ "word_count": 30,
+ "out_of_level_pct": 0.3333,
+ "paragraphs_raw": [
+  "“老师，今天几号？”",
+  "“今天是十月三十号。”",
+  "“昨天呢？”",
+  "“昨天是十月二十九号。”",
+  "“明天是几号？”",
+  "“明天是十月三十一号。”",
+  "“老师，有十月四十号吗？”",
+  "“没有！”"
+ ]
+}

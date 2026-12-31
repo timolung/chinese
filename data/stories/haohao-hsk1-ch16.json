@@ -1,0 +1,26 @@
+{
+ "id": "haohao-hsk1-ch16",
+ "title_zh": "有什么好吃的？",
+ "title_raw": "有什么好吃的？",
+ "title_en": "What's Good Here?",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "food",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch16",
+ "word_count": 44,
+ "out_of_level_pct": 0.1364,
+ "paragraphs_raw": [
+  "“您好！您想吃什么？”",
+  "“有什么好吃的？”",
+  "“这是中国菜，很好吃。”",
+  "“好，我要这个菜。”",
+  "“您要米饭吗？”",
+  "“要。我也要水果。”",
+  "“您要哪个水果？”",
+  "“我要那个。”",
+  "“对不起，那个不是您的，是我的！”"
+ ]
+}

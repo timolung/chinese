@@ -1,0 +1,5 @@
+[
+  {"q": "他想买什么？", "qEn": "What does he want to buy?", "choices": [["衣服", "clothes"],["水果", "fruit"]], "para": 3, "quote": "我想买衣服"},
+  {"q": "他看的衣服怎么了？", "qEn": "What's wrong with the clothes he looks at?", "choices": [["太大了", "They're too big"],["很好", "Nothing, they're fine"]], "para": 5, "quote": "太大了"},
+  {"q": "他买衣服了吗？", "qEn": "Did he buy clothes?", "choices": [["没有买", "No"],["买了", "Yes"]], "para": 7, "quote": "我不买衣服了"}
+]

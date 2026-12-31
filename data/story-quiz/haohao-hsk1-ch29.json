@@ -1,0 +1,5 @@
+[
+  {"q": "妈妈几岁的时候认识了爸爸？", "qEn": "How old was Mom when she met Dad?", "choices": [["二十岁", "twenty"],["三十岁", "thirty"]], "para": 1, "quote": "我二十岁的时候认识了他"},
+  {"q": "那时候爸爸有很多钱吗？", "qEn": "Did Dad have a lot of money then?", "choices": [["没有钱", "No"],["有很多钱", "Yes"]], "para": 3, "quote": "他没有钱"},
+  {"q": "现在爸爸的什么东西太多了？", "qEn": "What does Dad have too many of now?", "choices": [["书", "books"],["衣服", "clothes"]], "para": 7, "quote": "他的书太多了"}
+]

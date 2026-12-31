@@ -1,0 +1,25 @@
+{
+ "id": "haohao-hsk1-ch15",
+ "title_zh": "这是谁的茶？",
+ "title_raw": "这是谁的茶？",
+ "title_en": "Whose Tea Is This?",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "actions-mental",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch15",
+ "word_count": 50,
+ "out_of_level_pct": 0.1,
+ "paragraphs_raw": [
+  "“你想喝什么？”",
+  "“有什么喝的吗？”",
+  "“有茶，也有水。”",
+  "“我不想喝水。这是谁的茶？”",
+  "“这是我的茶。”",
+  "“你也喝茶吗？”",
+  "“是的，我也喝茶。你想吃什么？”",
+  "“我不想吃，谢谢。我想喝你的茶！”"
+ ]
+}

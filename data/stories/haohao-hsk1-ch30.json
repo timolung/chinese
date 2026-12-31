@@ -1,0 +1,27 @@
+{
+ "id": "haohao-hsk1-ch30",
+ "title_zh": "少看点电视吧",
+ "title_raw": "少看点电视吧",
+ "title_en": "Watch Less TV",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "technology",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch30",
+ "word_count": 56,
+ "out_of_level_pct": 0.1786,
+ "paragraphs_raw": [
+  "“你在看什么？”",
+  "“我在看电影。”",
+  "“你昨天晚上也看了电影。”",
+  "“不是，昨天晚上看的是电视。”",
+  "“今天上午你做了什么？”",
+  "“上午我在看手机。”",
+  "“下午呢？”",
+  "“下午我在看电脑。”",
+  "“你很少看书。少看点电视，多看点书吧！”",
+  "“好，我现在看书。我的书在手机里！”"
+ ]
+}

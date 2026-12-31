@@ -1,0 +1,24 @@
+{
+ "id": "haohao-hsk1-ch02",
+ "title_zh": "没关系",
+ "title_raw": "没关系",
+ "title_en": "It's All Right",
+ "book_id": "haohao",
+ "book_title_zh": "你好，好好",
+ "book_title_en": "Hello, Haohao",
+ "hsk_level": 1,
+ "section": "greetings",
+ "source": "original",
+ "source_ref": "haohao/hsk1/ch02",
+ "word_count": 18,
+ "out_of_level_pct": 0.1111,
+ "paragraphs_raw": [
+  "“对不起！”",
+  "“没关系。你好吗？”",
+  "“我很好，谢谢。你好吗？”",
+  "“很好！”",
+  "“谢谢你！”",
+  "“不客气。再见！”",
+  "“再见！”"
+ ]
+}

@@ -135,6 +135,11 @@ in both 真有其事 each chapter is an event on its own, 一百二十个孩子 
 least 95% of the text made of words learned by then. Run it after editing
 one. A new book goes in its `BOOKS`.
 
+`haohao-hsk1` (你好，好好, 30 very short dialogues) closes the set first lessons:
+chapter n has the five words of lesson n of `data/first-lessons.json` and no
+character from a later one (`src/routes/firstStories.test.ts`). Change the list and
+the chapters have to follow.
+
 Read by scripts only, never shipped. The hand-curated ones are where to
 correct a wrong meaning or reading, followed by rerunning the script:
 

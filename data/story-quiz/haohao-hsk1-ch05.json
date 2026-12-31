@@ -1,0 +1,5 @@
+[
+  {"q": "好好是谁？", "qEn": "Who is Haohao?", "choices": [["老师的学生", "the teacher's student"],["老师的朋友", "the teacher's friend"]], "para": 2, "quote": "我是您的学生"},
+  {"q": "她是好好的什么人？", "qEn": "Who is she to Haohao?", "choices": [["朋友", "a friend"],["老师", "a teacher"]], "para": 4, "quote": "她是我的朋友"},
+  {"q": "她是学生吗？", "qEn": "Is she a student?", "choices": [["不是", "No"],["是", "Yes"]], "para": 6, "quote": "她不是学生"}
+]
