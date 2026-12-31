@@ -2,7 +2,8 @@ import type { Sentence } from "../sentences/types.ts";
 import type { ReviewMode } from "../review/queries.ts";
 
 // translate: English → Chinese. read: Chinese → English, lessons only so far.
-export type ExerciseType = "fill" | "order" | "translate" | "read";
+// listen: order, but the sentence is heard instead of shown in English.
+export type ExerciseType = "fill" | "order" | "listen" | "translate" | "read";
 export type TypeChoice = Exclude<ExerciseType, "read"> | "mix";
 
 export type Tile = { text: string; decoy: boolean };
@@ -18,7 +19,7 @@ export type Item = {
   // fill: indices into sentence.tok that are blanked, ascending. The
   // target's index is always included; a second known word may be too.
   blanks?: number[];
-  tiles?: Tile[]; // order: shuffled real + decoy tiles
+  tiles?: Tile[]; // order, listen: shuffled real + decoy tiles
   question?: Sentence; // order, in lessons: the line this one replies to
 };
 

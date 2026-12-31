@@ -11,6 +11,7 @@ import { SettingsButton } from "../settings/SettingsButton.tsx";
 const TITLE = {
   fill: "Fill in the blank",
   order: "Put the words in order",
+  listen: "Build what you hear",
   translate: "Translate into Chinese",
   read: "Translate into English",
   reply: "Build the reply",

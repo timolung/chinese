@@ -72,6 +72,7 @@ export function LessonSession() {
   // Picked once per turn, so a sync doesn't swap the exercise on screen.
   const picked = useRef<{ key: string; item: Item | null }>(null);
   const pickedCard = useRef<{ key: string; card: Vocab | null }>(null);
+  const [quietPart, setQuietPart] = useState(""); // no listening until the next part
   const roundData = useRoundData();
   const questions = useQuestions();
   const pickedCheck = useRef<{ key: string; item: LessonCheck | null }>(null);
@@ -272,6 +273,7 @@ export function LessonSession() {
   }
 
   const stage = opening ? "flash" : STAGES[word.stage];
+  const partKey = `${lessonId}:${run.part}`;
   const key = `${lessonId}:${run.turn}:${word.id}:${stage}`;
   const card = ctx.vocabById.get(word.id);
   if (stage === "flash" && card)
@@ -293,7 +295,7 @@ export function LessonSession() {
       key={key}
       ctx={ctx}
       build={() =>
-        stage === "flash" ? null : lessonStageItem(ctx, run, word, stage, questions, peers)
+        stage === "flash" ? null : lessonStageItem(ctx, run, word, stage, questions, peers, quietPart !== partKey)
       }
       turn={run.turn}
       header={header("sentences")}
@@ -307,6 +309,7 @@ export function LessonSession() {
         save(lessonId, { run: next });
         if (!openingWord(next) && !nextWord(next)) void flushProgressNow();
       }}
+      onCantListen={() => setQuietPart(partKey)}
       onUnavailable={() => save(lessonId, { run: opening ? gradeOpening(run, null) : skipStage(run, available) })}
     />
   );

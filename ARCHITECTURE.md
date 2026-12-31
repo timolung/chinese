@@ -428,7 +428,9 @@ don't use it.
   sentences. Redoing a lesson
   prefers sentences it hasn't had (`lessonItem.ts`). Two words of a lesson build the reply
   to a question instead of putting a sentence in order, where one of their sentences has a
-  question with at most two words not met yet (`lessonReply.ts`). Sentences with a
+  question with at most two words not met yet (`lessonReply.ts`). The others build a sentence they
+  hear, if there is a recorded one they can follow (`lessonListen.ts`); "Can't listen now" goes back to
+  word order for the rest of the part. Sentences with a
   recording are favoured over ones the browser reads out
   (`sentence-practice/preferRecorded.ts`). For a word with several readings,
   two sentences in three or more use the one on its card, and the others share the
@@ -467,8 +469,10 @@ don't use it.
   the places on the road. An account at its first lesson opens at the top of the page, to see it.
 - **The end of the road** (`town/RoadEnd.tsx`, `routes/JourneyEnd.tsx`): a palace after the last lesson, in gray lines until
   every lesson is done. Then the congratulations show, once on all devices (the row `road:end`), and again when it is tapped.
-- **Sentence practice** (`sentence-practice`): fill-in, word order,
-  translate. A miss brings the sentence back at the end, then a different
+- **Sentence practice** (`sentence-practice`): fill-in, word order, listen,
+  translate. Listen is word order with the sentence played instead of shown in English, only
+  for those with a recording; one wrong tile sounds like the word where a word already met does
+  (`listenDecoys.ts`). A miss brings the sentence back at the end, then a different
   one. Words that need it most come up more (`review/need.ts`).
   Words not met yet have their pinyin and a short meaning in fill-in and word order,
   unless that is turned off in Settings (`wordHints`); then a Hint button shows them.

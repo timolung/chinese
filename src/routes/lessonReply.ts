@@ -10,6 +10,7 @@ import { knownBy, makeTurn, type Known } from "../replies/replies.ts";
 import type { BuildCtx } from "../sentence-practice/buildItems.ts";
 import type { Item } from "../sentence-practice/types.ts";
 import { isChineseFirst, stageItem } from "./lessonItem.ts";
+import { heardItem, withoutHeard } from "./lessonListen.ts";
 
 export const REPLIES_PER_LESSON = 2;
 const MAX_UNKNOWN = 2; // unfamiliar words, in the question and in the reply; none in the first lessons
@@ -44,7 +45,8 @@ export function replyPlan(ctx: BuildCtx, run: Run, questions: Questions): Map<st
   return plan;
 }
 
-// The exercise for a stage, a reply where one is planned.
+// The exercise for a stage: a reply where one is planned, and the other words' sentences to build
+// are heard, unless the learner can't listen now.
 export function lessonStageItem(
   ctx: BuildCtx,
   run: Run,
@@ -52,10 +54,15 @@ export function lessonStageItem(
   stage: Exclude<Stage, "flash">,
   questions: Questions | null,
   peers: Vocab[],
+  canListen = true,
 ): Item | null {
   const usual = (w: WordRun) => stageItem(ctx, w, stage, isChineseFirst(run), peers);
+  const orHeard = () => {
+    if (!canListen || stage === "translate") return usual(word);
+    return stage === "fill" ? withoutHeard(ctx, run, word, usual) : heardItem(ctx, run, word, peers, usual(word));
+  };
   const kept = (questions && replyPlan(ctx, run, questions).get(word.id)) ?? [];
-  if (!questions || !kept.length) return usual(word);
+  if (!questions || !kept.length) return orHeard();
   // Until then, other sentences where there are any.
   if (stage === "fill") return usual({ ...word, used: [...kept.filter((id) => !word.used.includes(id)), ...word.used] });
   if (stage !== "order") return usual(word);
@@ -66,7 +73,7 @@ export function lessonStageItem(
     ? kept.find((s) => s === word.retry)
     : (fresh.find((s) => !seen.includes(s)) ?? fresh[0]);
   const a = id && ctx.corpus.byId.get(id);
-  if (!a) return usual(word);
+  if (!a) return orHeard();
   const { q, decoys } = questions.get(id)!;
   const known = knownBy(ctx.vocab, ctx.progress);
   const { item } = makeTurn({ q, a, decoys }, known, ctx.rng);

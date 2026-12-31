@@ -63,7 +63,7 @@ test("closing a sentence word returns to the same sentences on a flashcard", asy
   await expect(page.getByRole("button", { name: /^Sentences \(/ })).toBeVisible();
 });
 
-for (const type of ["Fill-in", "Word order", "Translate"])
+for (const type of ["Fill-in", "Word order", "Listen", "Translate"])
   test(`sentence practice grades ${type}`, async ({ cloud, phone }) => {
     cloud.add(...learned(hsk(1).slice(0, 200)));
     const page = await phone("/review/sentences");
@@ -107,7 +107,7 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
   await page.getByRole("button", { name: "Start lesson" }).click();
   const main = page.locator("main");
   const card = page.getByText("Tap the card to reveal.");
-  const exercise = main.getByRole("heading", { name: /blank|in order|reply|^Translate/ });
+  const exercise = main.getByRole("heading", { name: /blank|in order|reply|hear|^Translate/ });
   const onward = page.getByRole("button", { name: /^(Start part \d|Skip|Read story|Finish lesson)$/ });
   const done = page.getByText(/^\d+ exercises\./); // the recap
   const tones = main.getByRole("heading", { name: /^Which tones?\?$/ });
@@ -220,19 +220,19 @@ test("a close and a missed translation come back in the same part", async ({ clo
     await press(rating);
   };
   await grade("Close");
-  await isAt(/order|reply/i);
+  await isAt(/order|reply|hear/i);
   await answerSentence(page);
   await grade("Missed");
   await isAt(/blank/i);
   await answerSentence(page);
-  await isAt(/order|reply/i);
+  await isAt(/order|reply|hear/i);
   await answerSentence(page);
   await isAt(/^Translate/);
   for (const next of ["Start part 4", "Skip", "Read story"]) {
     const button = page.getByRole("button", { name: next, exact: true });
     const card = page.getByText("Tap the card to reveal.");
     for (let i = 0; i < 16; i++) {
-      await expect(button.or(card).or(title.filter({ hasText: /blank|order|reply|^Translate/i })).first()).toBeVisible();
+      await expect(button.or(card).or(title.filter({ hasText: /blank|order|reply|hear|^Translate/i })).first()).toBeVisible();
       if (await button.isVisible()) break;
       if (await card.isVisible()) await rateCard(page, "Good");
       else await answerSentence(page);

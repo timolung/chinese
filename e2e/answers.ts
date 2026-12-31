@@ -5,6 +5,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 import { shortMeaning } from "../src/games/meaning.ts";
 import { bare, splitSyllables, toneOf } from "../src/select-all/pinyin.ts";
 import { readingsOf, type Data } from "../src/select-all/rounds.ts";
+import { hasRecording } from "../src/sentences/recording.ts";
 import { vocab } from "./phone.ts";
 
 type Sentence = { id: string; zh: string; en: string; tok: string[] };
@@ -49,14 +50,17 @@ export async function answerSentence(page: Page, { advance = true } = {}) {
     const choices = await chinese(main.locator(".grid button"));
     for (const choice of blanksOf(line, choices, await main.innerText()))
       await main.locator(".grid button").nth(choices.indexOf(choice)).click();
-  } else if (/order|reply/i.test(kind)) {
+  } else if (/order|reply|hear/i.test(kind)) {
     const tiles = main.locator("button.zh");
     const words = await chinese(tiles);
     const shown = await main.innerText();
     const fits = sentences.filter((s) => s.tok.every((t) => words.includes(t)));
     const asked = /reply/i.test(kind) && (await main.locator("p.zh").first().innerText()).replace(/\s/g, "");
     const replies = questions.filter((r) => r.q.zh === asked).map((r) => r.for);
-    const sentence = asked ? fits.find((s) => replies.includes(s.id))! : fits.find((s) => shown.includes(s.en)) ?? fits.find((s) => s.tok.length === words.length)!;
+    // The sound can't be told here, so the one that uses as many words.
+    const count = Number(/Use (\d+) of/.exec(shown)?.[1]);
+    const heard = /hear/i.test(kind) && fits.find((s) => s.tok.length === count && hasRecording(s.id));
+    const sentence = heard ? heard : asked ? fits.find((s) => replies.includes(s.id))! : fits.find((s) => shown.includes(s.en)) ?? fits.find((s) => s.tok.length === words.length)!;
     if (!sentence) throw new Error(`no sentence for ${words} in: ${shown}`);
     const used = new Set<number>();
     for (const [placed, word] of sentence.tok.entries()) {

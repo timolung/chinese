@@ -7,12 +7,15 @@ import { playSentence } from "./playSentence.ts";
 import { useVolumeHint } from "./useVolumeHint.ts";
 import type { Sentence } from "./types.ts";
 
+const SLOW = 0.65; // of the recorded speed
+
 export function SentencePlayButton({
   sentence,
   srcRef,
   label,
   className = "",
   autoPlay = false,
+  slow = false,
 }: {
   sentence: Sentence;
   srcRef: string;
@@ -21,6 +24,8 @@ export function SentencePlayButton({
   className?: string;
   // Play once on mount (with the playing animation).
   autoPlay?: boolean;
+  // Plays it slowly, and says so instead of the icon.
+  slow?: boolean;
 }) {
   const [playing, setPlaying] = useState(false);
   const volumeHint = useVolumeHint();
@@ -28,6 +33,7 @@ export function SentencePlayButton({
     playSentence(sentence, srcRef, {
       onStart: () => setPlaying(true),
       onEnd: () => setPlaying(false),
+      rate: slow ? SLOW : undefined,
     });
   useEffect(() => {
     if (autoPlay) play();
@@ -37,7 +43,7 @@ export function SentencePlayButton({
   return (
     <button
       type="button"
-      aria-label="Play sentence"
+      aria-label={slow ? "Play slowly" : "Play sentence"}
       aria-pressed={playing}
       onClick={(e) => {
         e.stopPropagation();
@@ -52,7 +58,7 @@ export function SentencePlayButton({
         className
       }
     >
-      <SpeakerIcon />
+      {slow ? <span>Slow</span> : <SpeakerIcon />}
       {label ? <span>{label}</span> : null}
     </button>
   );
