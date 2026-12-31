@@ -1,0 +1,5 @@
+[
+  {"q": "宋江喝的酒里有什么？", "qEn": "What was in the wine Song Jiang drank?", "choices": [["毒药", "Poison"], ["水果", "Fruit"]], "para": 4, "quote": "酒里被人下了慢性毒药"},
+  {"q": "宋江把毒酒给了谁？", "qEn": "To whom did Song Jiang give the poisoned wine?", "choices": [["李逵", "Li Kui"], ["吴用", "Wu Yong"]], "para": 9, "quote": "他把那杯毒酒递给了李逵"},
+  {"q": "谁来到了宋江的坟前？", "qEn": "Who came to Song Jiang's grave?", "choices": [["花荣和吴用", "Hua Rong and Wu Yong"], ["高俅和蔡京", "Gao Qiu and Cai Jing"]], "para": 14, "quote": "花荣和吴用赶到了宋江的坟前"}
+]

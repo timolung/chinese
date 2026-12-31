@@ -2096,8 +2096,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chuci/hsk5/ch4",
-    "word_count": 956,
-    "out_of_level_pct": 0.2354
+    "word_count": 955,
+    "out_of_level_pct": 0.2356
   },
   {
     "id": "chuci-hsk5-ch05",
@@ -2166,8 +2166,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "chuci/hsk5/ch9",
-    "word_count": 1407,
-    "out_of_level_pct": 0.3113
+    "word_count": 1409,
+    "out_of_level_pct": 0.3123
   },
   {
     "id": "chuci-hsk5-ch10",
@@ -2810,8 +2810,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "guwenguanzhi/hsk5/ch3",
-    "word_count": 144,
-    "out_of_level_pct": 0.2569
+    "word_count": 145,
+    "out_of_level_pct": 0.2552
   },
   {
     "id": "guwenguanzhi-hsk5-ch04",
@@ -8298,8 +8298,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "sanguoyanyi/hsk5/ch40",
-    "word_count": 1191,
-    "out_of_level_pct": 0.3543
+    "word_count": 1187,
+    "out_of_level_pct": 0.353
   },
   {
     "id": "sanguoyanyi-hsk5-ch41",
@@ -9535,8 +9535,8 @@
   },
   {
     "id": "shijing-hsk4-ch01",
-    "title_zh": "关雎（国风",
-    "title_en": "周南）",
+    "title_zh": "关雎（国风·周南）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9544,13 +9544,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shijing/hsk4/ch1",
-    "word_count": 444,
-    "out_of_level_pct": 0.214
+    "word_count": 445,
+    "out_of_level_pct": 0.2157
   },
   {
     "id": "shijing-hsk4-ch02",
-    "title_zh": "蒹葭（国风",
-    "title_en": "秦风）",
+    "title_zh": "蒹葭（国风·秦风）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9563,8 +9563,8 @@
   },
   {
     "id": "shijing-hsk4-ch03",
-    "title_zh": "桃夭（国风",
-    "title_en": "周南）",
+    "title_zh": "桃夭（国风·周南）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9591,8 +9591,8 @@
   },
   {
     "id": "shijing-hsk4-ch05",
-    "title_zh": "硕鼠（国风",
-    "title_en": "魏风）",
+    "title_zh": "硕鼠（国风·魏风）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9605,8 +9605,8 @@
   },
   {
     "id": "shijing-hsk4-ch06",
-    "title_zh": "木瓜（国风",
-    "title_en": "卫风）",
+    "title_zh": "木瓜（国风·卫风）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9614,13 +9614,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shijing/hsk4/ch6",
-    "word_count": 332,
-    "out_of_level_pct": 0.1837
+    "word_count": 344,
+    "out_of_level_pct": 0.186
   },
   {
     "id": "shijing-hsk4-ch07",
-    "title_zh": "击鼓（国风",
-    "title_en": "邶风）",
+    "title_zh": "击鼓（国风·邶风）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9633,8 +9633,8 @@
   },
   {
     "id": "shijing-hsk4-ch08",
-    "title_zh": "静女（国风",
-    "title_en": "邶风）",
+    "title_zh": "静女（国风·邶风）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9647,8 +9647,8 @@
   },
   {
     "id": "shijing-hsk4-ch09",
-    "title_zh": "黍离（国风",
-    "title_en": "王风）",
+    "title_zh": "黍离（国风·王风）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9661,8 +9661,8 @@
   },
   {
     "id": "shijing-hsk4-ch10",
-    "title_zh": "氓（国风",
-    "title_en": "卫风）",
+    "title_zh": "氓（国风·卫风）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9670,13 +9670,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shijing/hsk4/ch10",
-    "word_count": 641,
-    "out_of_level_pct": 0.2574
+    "word_count": 644,
+    "out_of_level_pct": 0.2562
   },
   {
     "id": "shijing-hsk4-ch11",
-    "title_zh": "伐檀（国风",
-    "title_en": "魏风）",
+    "title_zh": "伐檀（国风·魏风）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9689,8 +9689,8 @@
   },
   {
     "id": "shijing-hsk4-ch12",
-    "title_zh": "七月（国风",
-    "title_en": "豳风）",
+    "title_zh": "七月（国风·豳风）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9717,8 +9717,8 @@
   },
   {
     "id": "shijing-hsk5-ch02",
-    "title_zh": "关雎（国风",
-    "title_en": "周南）",
+    "title_zh": "关雎（国风·周南）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9731,8 +9731,8 @@
   },
   {
     "id": "shijing-hsk5-ch03",
-    "title_zh": "蒹葭（国风",
-    "title_en": "秦风）",
+    "title_zh": "蒹葭（国风·秦风）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9740,13 +9740,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shijing/hsk5/ch3",
-    "word_count": 744,
-    "out_of_level_pct": 0.2742
+    "word_count": 742,
+    "out_of_level_pct": 0.2736
   },
   {
     "id": "shijing-hsk5-ch04",
-    "title_zh": "桃夭（国风",
-    "title_en": "周南）",
+    "title_zh": "桃夭（国风·周南）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9773,8 +9773,8 @@
   },
   {
     "id": "shijing-hsk5-ch06",
-    "title_zh": "硕鼠（国风",
-    "title_en": "魏风）",
+    "title_zh": "硕鼠（国风·魏风）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9787,8 +9787,8 @@
   },
   {
     "id": "shijing-hsk5-ch07",
-    "title_zh": "木瓜（国风",
-    "title_en": "卫风）",
+    "title_zh": "木瓜（国风·卫风）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9796,13 +9796,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shijing/hsk5/ch7",
-    "word_count": 666,
-    "out_of_level_pct": 0.1922
+    "word_count": 681,
+    "out_of_level_pct": 0.1938
   },
   {
     "id": "shijing-hsk5-ch08",
-    "title_zh": "击鼓（国风",
-    "title_en": "邶风）",
+    "title_zh": "击鼓（国风·邶风）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9815,8 +9815,8 @@
   },
   {
     "id": "shijing-hsk5-ch09",
-    "title_zh": "静女（国风",
-    "title_en": "邶风）",
+    "title_zh": "静女（国风·邶风）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9829,8 +9829,8 @@
   },
   {
     "id": "shijing-hsk5-ch10",
-    "title_zh": "黍离（国风",
-    "title_en": "王风）",
+    "title_zh": "黍离（国风·王风）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9838,13 +9838,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shijing/hsk5/ch10",
-    "word_count": 747,
-    "out_of_level_pct": 0.2878
+    "word_count": 746,
+    "out_of_level_pct": 0.2882
   },
   {
     "id": "shijing-hsk5-ch11",
-    "title_zh": "氓（国风",
-    "title_en": "卫风）",
+    "title_zh": "氓（国风·卫风）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9857,8 +9857,8 @@
   },
   {
     "id": "shijing-hsk5-ch12",
-    "title_zh": "伐檀（国风",
-    "title_en": "魏风）",
+    "title_zh": "伐檀（国风·魏风）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9871,8 +9871,8 @@
   },
   {
     "id": "shijing-hsk5-ch13",
-    "title_zh": "七月（国风",
-    "title_en": "豳风）",
+    "title_zh": "七月（国风·豳风）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9885,8 +9885,8 @@
   },
   {
     "id": "shijing-hsk5-ch14",
-    "title_zh": "卷耳（国风",
-    "title_en": "周南）",
+    "title_zh": "卷耳（国风·周南）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9899,8 +9899,8 @@
   },
   {
     "id": "shijing-hsk5-ch15",
-    "title_zh": "子衿（国风",
-    "title_en": "郑风）",
+    "title_zh": "子衿（国风·郑风）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -9908,13 +9908,13 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shijing/hsk5/ch15",
-    "word_count": 774,
-    "out_of_level_pct": 0.2261
+    "word_count": 790,
+    "out_of_level_pct": 0.2291
   },
   {
     "id": "shijing-hsk5-ch16",
-    "title_zh": "无衣（国风",
-    "title_en": "秦风）",
+    "title_zh": "无衣（国风·秦风）",
+    "title_en": null,
     "book_id": "shijing",
     "book_title_zh": "诗经",
     "book_title_en": "Book of Songs",
@@ -10440,8 +10440,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk4/ch1",
-    "word_count": 130,
-    "out_of_level_pct": 0.3615
+    "word_count": 129,
+    "out_of_level_pct": 0.3643
   },
   {
     "id": "shishuoxinyu-hsk4-ch02",
@@ -10454,8 +10454,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk4/ch2",
-    "word_count": 161,
-    "out_of_level_pct": 0.2919
+    "word_count": 158,
+    "out_of_level_pct": 0.2848
   },
   {
     "id": "shishuoxinyu-hsk4-ch03",
@@ -10538,8 +10538,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk4/ch8",
-    "word_count": 188,
-    "out_of_level_pct": 0.266
+    "word_count": 195,
+    "out_of_level_pct": 0.2615
   },
   {
     "id": "shishuoxinyu-hsk5-ch01",
@@ -10580,8 +10580,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "shishuoxinyu/hsk5/ch3",
-    "word_count": 125,
-    "out_of_level_pct": 0.28
+    "word_count": 142,
+    "out_of_level_pct": 0.2958
   },
   {
     "id": "shishuoxinyu-hsk5-ch04",
@@ -12498,8 +12498,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "songci/hsk5/ch2",
-    "word_count": 816,
-    "out_of_level_pct": 0.2488
+    "word_count": 818,
+    "out_of_level_pct": 0.2482
   },
   {
     "id": "songci-hsk5-ch03",
@@ -12554,8 +12554,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "songci/hsk5/ch6",
-    "word_count": 826,
-    "out_of_level_pct": 0.2397
+    "word_count": 828,
+    "out_of_level_pct": 0.2391
   },
   {
     "id": "songci-hsk5-ch07",
@@ -12666,8 +12666,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "songci/hsk5/ch14",
-    "word_count": 953,
-    "out_of_level_pct": 0.2613
+    "word_count": 952,
+    "out_of_level_pct": 0.2616
   },
   {
     "id": "songci-hsk5-ch15",
@@ -14402,8 +14402,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk5/ch2",
-    "word_count": 883,
-    "out_of_level_pct": 0.3069
+    "word_count": 881,
+    "out_of_level_pct": 0.3076
   },
   {
     "id": "tangshi-hsk5-ch03",
@@ -14430,8 +14430,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "tangshi/hsk5/ch4",
-    "word_count": 838,
-    "out_of_level_pct": 0.3091
+    "word_count": 837,
+    "out_of_level_pct": 0.3094
   },
   {
     "id": "tangshi-hsk5-ch05",
@@ -15802,8 +15802,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk5/ch13",
-    "word_count": 1449,
-    "out_of_level_pct": 0.2588
+    "word_count": 1446,
+    "out_of_level_pct": 0.2593
   },
   {
     "id": "xiyouji-hsk5-ch14",
@@ -15844,8 +15844,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk5/ch16",
-    "word_count": 1152,
-    "out_of_level_pct": 0.25
+    "word_count": 1153,
+    "out_of_level_pct": 0.2489
   },
   {
     "id": "xiyouji-hsk5-ch17",
@@ -15900,8 +15900,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk5/ch20",
-    "word_count": 2125,
-    "out_of_level_pct": 0.3148
+    "word_count": 2121,
+    "out_of_level_pct": 0.3168
   },
   {
     "id": "xiyouji-hsk5-ch21",

@@ -1,0 +1,5 @@
+[
+  {"q": "贾家建的大花园叫什么？", "qEn": "What is the Jia family's great garden called?", "choices": [["大观园", "The Grand View Garden"], ["桃花园", "The Peach Blossom Garden"]], "para": 4, "quote": "这座花园有一个美丽的名字——大观园"},
+  {"q": "贾家为了迎接谁建花园？", "qEn": "For whose visit was the garden built?", "choices": [["元春", "Yuanchun"], ["刘姥姥", "Granny Liu"]], "para": 2, "quote": "为了迎接元春回来，贾家决定花大量的银子"},
+  {"q": "黛玉住的地方种了什么？", "qEn": "What grows where Daiyu lives?", "choices": [["竹子", "Bamboo"], ["苹果树", "Apple trees"]], "para": 17, "quote": "黛玉选了潇湘馆。那里种了一大片竹子"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "兔子是怎么死的？", "qEn": "How did the rabbit die?", "choices": [["撞在树桩上", "It ran into a stump"], ["被农夫打死", "The farmer killed it"]], "para": 1, "quote": "一头撞在了田边的一个树桩上"},
+  {"q": "后来农夫还种地吗？", "qEn": "Did the farmer go on farming?", "choices": [["不种了", "No"], ["还种", "Yes"]], "para": 4, "quote": "农夫就放弃了种地"},
+  {"q": "农夫又等到兔子了吗？", "qEn": "Did another rabbit come?", "choices": [["没有", "No"], ["又等到了很多", "Yes, many"]], "para": 5, "quote": "他一只兔子也没有等到"}
+]

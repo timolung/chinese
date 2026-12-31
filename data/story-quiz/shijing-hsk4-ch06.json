@@ -1,0 +1,5 @@
+[
+  {"q": "你送我木瓜，我送你什么？", "qEn": "You give me a quince; what do I give you?", "choices": [["美玉", "Fine jade"], ["好吃的水果", "Tasty fruit"]], "para": 7, "quote": "我送你一块美丽的玉"},
+  {"q": "“我”送玉是为了回报吗？", "qEn": "Is the jade given as repayment?", "choices": [["不是", "No"], ["是", "Yes"]], "para": 7, "quote": "这不是为了回报你"},
+  {"q": "“我”希望什么永远好下去？", "qEn": "What do I hope will last forever?", "choices": [["友谊或爱情", "Friendship or love"], ["天气", "The weather"]], "para": 7, "quote": "而是为了让我们的友谊（或爱情）永远好下去"}
+]

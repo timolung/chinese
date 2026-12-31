@@ -1,0 +1,5 @@
+[
+  {"q": "《世说新语》开创了以什么为核心的叙事？", "qEn": "On what does the kind of storytelling it began center?", "choices": [["人物性格", "Character"], ["战争", "War"]], "para": 1, "quote": "它开创了以人物性格为核心的叙事传统"},
+  {"q": "《世说新语》的故事被改编成戏曲了吗？", "qEn": "Were its stories turned into operas?", "choices": [["改编了", "Yes"], ["没有", "No"]], "para": 2, "quote": "很多《世说新语》中的故事被改编为戏曲"},
+  {"q": "顾恺之是做什么的？", "qEn": "What was Gu Kaizhi?", "choices": [["画家", "A painter"], ["医生", "A doctor"]], "para": 3, "quote": "顾恺之等魏晋画家的人物画"}
+]

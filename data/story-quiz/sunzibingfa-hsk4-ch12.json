@@ -1,0 +1,5 @@
+[
+  {"q": "用火攻击敌人有几种方法？", "qEn": "How many ways are there to attack with fire?", "choices": [["五种", "Five"], ["两种", "Two"]], "para": 0, "quote": "用火攻击敌人有五种方法"},
+  {"q": "用火攻击需要什么样的天气？", "qEn": "What weather does a fire attack need?", "choices": [["干燥，风大", "Dry and windy"], ["下雨", "Rainy"]], "para": 6, "quote": "天气要干燥，风力要大"},
+  {"q": "将军可以因为不高兴就下令攻击吗？", "qEn": "May a general attack just because he is unhappy?", "choices": [["不可以", "No"], ["可以", "Yes"]], "para": 9, "quote": "将军不能因为不高兴就下令攻击"}
+]

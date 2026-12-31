@@ -1,5 +1,5 @@
 [
   {"q": "辛弃疾写这首词的时候多大？", "qEn": "How old was Xin Qiji when he wrote this?", "choices": [["六十五岁", "Sixty-five"], ["二十岁", "Twenty"]], "para": 6, "quote": "此时他已经六十五岁了"},
   {"q": "这首词里用了很多什么？", "qEn": "What is this poem full of?", "choices": [["历史典故", "Historical allusions"], ["动物的名字", "Names of animals"]], "para": 4, "quote": "他连续引用了五个历史典故"},
-  {"q": "两年以后，南宋出兵打北方，结果怎么样？", "qEn": "Two years later the Southern Song attacked the north. How did it end?", "choices": [["大败", "A great defeat"], ["大胜", "A great victory"]], "para": 16, "quote": "结果大败而归"}
+  {"q": "第二年，南宋出兵打北方，结果怎么样？", "qEn": "The next year the Southern Song attacked the north. How did it end?", "choices": [["大败", "A great defeat"], ["大胜", "A great victory"]], "para": 16, "quote": "结果大败而归"}
 ]

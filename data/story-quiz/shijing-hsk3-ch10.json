@@ -1,0 +1,5 @@
+[
+  {"q": "傍晚，谁站在门口？", "qEn": "Who stands at the door at dusk?", "choices": [["一个女人", "A woman"], ["一个孩子", "A child"]], "para": 1, "quote": "一个女人站在门口"},
+  {"q": "谁没有回来？", "qEn": "Who has not come back?", "choices": [["她的丈夫", "Her husband"], ["她的羊", "Her sheep"]], "para": 2, "quote": "她的丈夫被国家叫去做事了"},
+  {"q": "她最后希望他怎么样？", "qEn": "What does she hope for him in the end?", "choices": [["有饭吃，有水喝", "That he has food and water"], ["有很多钱", "That he has a lot of money"]], "para": 6, "quote": "她只希望今天晚上他有饭吃，有水喝"}
+]

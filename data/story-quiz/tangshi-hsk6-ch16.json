@@ -1,0 +1,5 @@
+[
+  {"q": "这里说的是几首诗？", "qEn": "How many poems are being talked about?", "choices": [["十首", "Ten"], ["一百首", "A hundred"]], "para": 0, "quote": "十首诗读完了"},
+  {"q": "这些诗有什么共同的特点？", "qEn": "What do these poems have in common?", "choices": [["话只说一半", "They say only half"], ["话说得很多", "They say a great deal"]], "para": 1, "quote": "话总是只说一半"},
+  {"q": "十岁和四十岁读同一首诗，感受一样吗？", "qEn": "Does a poem feel the same at ten and at forty?", "choices": [["不同", "No"], ["一样", "Yes"]], "para": 2, "quote": "感受是完全不同的"}
+]

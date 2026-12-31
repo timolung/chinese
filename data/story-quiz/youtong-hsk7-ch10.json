@@ -1,0 +1,5 @@
+[
+  {"q": "张康仁想在加州当什么？", "qEn": "What did Zhang Kangren want to be in California?", "choices": [["律师", "A lawyer"], ["医生", "A doctor"]], "para": 3, "quote": "再一次报名当律师"},
+  {"q": "加州的法院在一八九〇年同意了吗？", "qEn": "Did the California court agree in 1890?", "choices": [["没有同意", "No"], ["同意了", "Yes"]], "para": 3, "quote": "一八九〇年，加州的法院说：不行"},
+  {"q": "美国还回来的钱用来做什么？", "qEn": "What was the money America gave back used for?", "choices": [["送学生去美国读书", "Sending students to America"], ["修铁路", "Building railways"]], "para": 8, "quote": "用来送学生去美国读书"}
+]

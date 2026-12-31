@@ -1,0 +1,5 @@
+[
+  {"q": "他们比赛画什么？", "qEn": "What did they compete at drawing?", "choices": [["蛇", "A snake"], ["鸟", "A bird"]], "para": 1, "quote": "每人在地上画一条蛇"},
+  {"q": "第一个画完的人给蛇加上了什么？", "qEn": "What did the first to finish add to the snake?", "choices": [["脚", "Feet"], ["眼睛", "Eyes"]], "para": 6, "quote": "给蛇画了四只脚"},
+  {"q": "最后，第一个画完的人喝到酒了吗？", "qEn": "Did the first to finish get the wine in the end?", "choices": [["没有", "No"], ["喝到了", "Yes"]], "para": 11, "quote": "反而输了"}
+]

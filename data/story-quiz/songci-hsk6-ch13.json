@@ -1,0 +1,5 @@
+[
+  {"q": "那天路上忽然怎么了？", "qEn": "What suddenly happened on the road that day?", "choices": [["下大雨", "Heavy rain fell"], ["刮大雪", "A snowstorm"]], "para": 12, "quote": "突然遇到了大雨"},
+  {"q": "苏轼觉得狼狈吗？", "qEn": "Did Su Shi feel wretched?", "choices": [["不觉得", "No"], ["觉得", "Yes"]], "para": 12, "quote": "只有苏轼毫不在意"},
+  {"q": "苏轼手里拿着什么走路？", "qEn": "What did Su Shi walk with?", "choices": [["竹杖", "A bamboo staff"], ["雨伞", "An umbrella"]], "para": 15, "quote": "“竹杖芒鞋轻胜马”——简朴的生活方式"}
+]
