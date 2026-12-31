@@ -34,6 +34,7 @@ import { addCard, addReview, cardDue, reviewDue } from "../lesson/mixedReview.ts
 import { gradeOpening, openingWord } from "../lesson/opening.ts";
 import { PartDone } from "../lesson/PartDone.tsx";
 import { toNextPart } from "../lesson/partFour.ts";
+import { isReplay, lessonOf } from "../lesson/replay.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
 import {
   OUTCOME,
@@ -94,7 +95,9 @@ export function LessonSession() {
   const going = !finished && activeId ? runs[activeId]?.run : undefined;
   useLeaveGuard(
     going && going.turn > 0 && (openingWord(going) || nextWord(going) || going.redo?.length || (going.partFour && !atStory(going)))
-      ? "Your lesson is saved. You can carry on with it later from Lessons."
+      ? isReplay(activeId!)
+        ? "You can carry on with this part from Lessons until you close the app."
+        : "Your lesson is saved. You can carry on with it later from Lessons."
       : null,
   );
 
@@ -114,6 +117,11 @@ export function LessonSession() {
 
   const lessonId = activeId!;
   const run = answered ?? runs[lessonId].run;
+  const replay = isReplay(lessonId); // one part done again: ends where the next would begin
+  const endReplay = () => {
+    finishLesson(lessonId, run);
+    navigate("/review/lessons", { state: LEAVE });
+  };
   const opening = openingWord(run);
   const word = opening ?? nextWord(run);
   const available: Available = (wordId, stage) =>
@@ -189,11 +197,13 @@ export function LessonSession() {
     return (
       <LessonPartFour
         redo={redoStep}
+        alone={replay}
         run={run}
         ctx={ctx}
         header={header}
         onRun={(next) => save(lessonId, { run: next })}
         onDone={() => {
+          if (replay) return endReplay();
           save(lessonId, { run: toNextPart(run, ctx.vocab, ctx.progress) });
           void flushProgressNow();
         }}
@@ -201,6 +211,16 @@ export function LessonSession() {
     );
 
   if (redoStep) return redoStep;
+
+  if (!word && !atStory(run) && replay)
+    return (
+      <PartDone
+        run={run}
+        town={<div className={TOWN}><OneLessonTown id={lessonOf(lessonId)} board={false} /></div>}
+        vocabById={ctx.vocabById}
+        onStop={endReplay}
+      />
+    );
 
   if (!word && !atStory(run)) {
     const next = withMixUps(toNextPart(run, ctx.vocab, ctx.progress), duePairs(ctx.progress));

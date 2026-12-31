@@ -314,3 +314,41 @@ it("a lesson set aside waits, with its parts, until it is opened again", async (
   expect(app.latestInProgress(app.s().runs)).toBe(A);
   expect(app.s().runs[A].run.turn).toBe(3);
 });
+
+describe("a part done again", () => {
+  const R = "replay:0:" + A;
+  const begin = () => startRun(["a1", "a2"]);
+
+  it("leaves the lesson and the one to do now alone, also when it ends", async () => {
+    const app = await boot();
+    const { finishLesson } = await import("./finishLesson.ts");
+    app.s().open(A);
+    answer(app, A);
+    const lesson = app.s().runs[A];
+    const row = app.progress.getProgress(A);
+    app.s().replay(R, begin);
+    answer(app, R);
+    expect(app.s().activeId).toBe(R);
+    expect(app.latestInProgress(app.s().runs)).toBe(A);
+    app.s().open(B); // something synced meanwhile
+    expect(app.s().runs[R].run.turn).toBe(1);
+    finishLesson(R, app.s().runs[R].run);
+    expect(app.s().runs[R]).toBeUndefined();
+    expect(app.s().finished).toBeNull();
+    expect(app.s().runs[A]).toEqual(lesson);
+    expect(app.progress.getProgress(A)).toEqual(row);
+    expect(app.progress.getProgress(R)).toBeNull();
+  });
+
+  it("goes on where it was left, also after a reload, but not after logging out", async () => {
+    const app = await boot();
+    app.s().replay(R, begin);
+    answer(app, R);
+    const again = await boot();
+    again.s().replay(R, begin);
+    expect(again.s().runs[R].run.turn).toBe(1);
+    again.auth.logout();
+    expect(again.s().runs[R]).toBeUndefined();
+    expect((await boot()).s().runs[R]).toBeUndefined();
+  });
+});

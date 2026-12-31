@@ -53,7 +53,7 @@ export function Town({ look, signs, up, now = false, later = false, isNew = fals
   later?: boolean; // not to be done yet: all gray
   isNew?: boolean; // the last one has just gone up
   lanternsEach?: number; // on each side of a building
-  onBuilding?: (i: number) => void;
+  onBuilding?: (i: number) => void; // makes those that stand buttons, with a sage outline
   stop?: Stop; // makes the part to do now a button that stands out
   children?: ReactNode; // the board
 }) {
@@ -82,9 +82,12 @@ export function Town({ look, signs, up, now = false, later = false, isNew = fals
           const { x, y } = spots[i];
           const plan = now && i === up;
           return (
-            <g key={i} onClick={onBuilding && (() => onBuilding(i))} className={onBuilding && "cursor-pointer"}>
+            <g key={i} onClick={plan ? stop?.onStart : undefined} className={plan && stop ? "cursor-pointer" : undefined}>
               {i === peek && i < up ? <Peek building={building} x={x} y={y} /> : null}
               {plan && stop ? <Disc building={building} x={x} y={y} quiet={stop.quiet} /> : null}
+              {onBuilding && i < up ? (
+                <g className="town-outline" dangerouslySetInnerHTML={{ __html: build(building, x, y, 4) }} />
+              ) : null}
               <g className={plan ? "town-plan" : isNew && i === up - 1 ? "town-up" : undefined}
                 style={{ transformOrigin: `${x}px ${y}px` }}
                 dangerouslySetInnerHTML={{
@@ -97,6 +100,15 @@ export function Town({ look, signs, up, now = false, later = false, isNew = fals
         })}
       </svg>
       {children}
+      {onBuilding ? signs.slice(0, up).map((name, i) => {
+        const { x, y } = spots[i];
+        const width = Math.max(64, widthOf(buildings[i]) + 12);
+        return (
+          <button key={name} type="button" aria-label={`${name}, done`} onClick={() => onBuilding(i)} data-tap="drop"
+            className="absolute! -translate-x-1/2 -translate-y-full rounded-lg"
+            style={{ ...at(x, y + 28), width: `${(width / WIDTH) * 100}%`, height: `${(88 / (HEIGHT - top)) * 100}%` }} />
+        );
+      }) : null}
       {signs.map((name, i) => {
         const { x, y } = spots[i];
         const plan = now && i === up;

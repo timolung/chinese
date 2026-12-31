@@ -76,7 +76,7 @@ export const MAX_TRIES = 8; // in a part; a word that takes more needs more prac
 const SPACING = 2; // other exercises between two showings of a word
 
 // The stage words climb to in each part with exercises. The other two have none.
-const PART_ENDS = [STAGES.indexOf("order"), STAGES.indexOf("translate"), STAGES.length];
+export const PART_ENDS = [STAGES.indexOf("order"), STAGES.indexOf("translate"), STAGES.length];
 export const PARTS = STORY_PART + 1;
 
 const partOf = (run: Run) => run.part ?? 0;

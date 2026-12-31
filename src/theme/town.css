@@ -270,6 +270,20 @@
 .town-plan [fill="var(--cast)"] {
   display: none;
 }
+/* Behind a building that can be tapped: the same one in thick sage lines. White is
+   kept for the part to do now. */
+.town-outline * {
+  stroke: var(--mark-sage);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.town-outline text,
+.town-outline [opacity],
+.town-outline [fill^="url"],
+.town-outline [fill="var(--glow)"],
+.town-outline [fill="var(--cast)"] {
+  display: none;
+}
 /* With .gold or .silver, which set the metal. */
 .sign-metal {
   border: 2.5px solid transparent;

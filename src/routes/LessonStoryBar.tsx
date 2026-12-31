@@ -5,6 +5,7 @@
 
 import { useLocation, useNavigate } from "react-router-dom";
 import { finishLesson } from "../lesson/finishLesson.ts";
+import { isReplay } from "../lesson/replay.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
 import { useLessonStory, type LessonStory } from "../lesson/useLessonStory.ts";
 import { LESSON_PATH } from "../lesson/useNewLesson.ts";
@@ -52,11 +53,11 @@ function Bar({ lessonId, storyId, run, done, asks }: LessonStory & { done: boole
             </button>
           ) : done ? (
             <button onClick={finish} className={PRIMARY}>
-              Finish lesson
+              {isReplay(lessonId) ? "Finish part" : "Finish lesson"}
             </button>
           ) : (
             <p className="flex-1 pb-3 text-center text-sm text-text-muted">
-              Tap Done at the end to finish your lesson.
+              Tap Done at the end to finish {isReplay(lessonId) ? "this part" : "your lesson"}.
             </p>
           )}
         </div>

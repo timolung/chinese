@@ -25,11 +25,11 @@ export function PartDone({
   onNext,
 }: {
   run: Run;
-  next: number; // the part to start, from 1
+  next?: number; // the part to start, from 1; none after a part done again
   town: ReactNode; // with the building of this part
   vocabById: Map<string, Vocab>;
   onStop: () => void;
-  onNext: () => void;
+  onNext?: () => void;
 }) {
   const behind = run.words.length - wordsThrough(run);
   return (
@@ -39,9 +39,10 @@ export function PartDone({
           Part {(run.part ?? 0) + 1} complete
         </h1>
         <p className="mt-2 text-sm text-text-muted">
-          {NEXT[next]} The words stick better if you come back tomorrow, but you can
-          also go on now.
-          {behind > 0 && next <= REVIEW_PART
+          {next
+            ? `${NEXT[next]} The words stick better if you come back tomorrow, but you can also go on now.`
+            : "Done once more. The lesson stays as it was."}
+          {behind > 0 && next && next <= REVIEW_PART
             ? ` ${behind} ${behind === 1 ? "word needs" : "words need"} another go.`
             : ""}
         </p>
@@ -49,12 +50,14 @@ export function PartDone({
       {town}
       <WordResults words={resultsOf(run).words} vocabById={vocabById} />
       <BottomBar>
-        <button type="button" onClick={onStop} className={SECONDARY_BUTTON}>
+        <button type="button" onClick={onStop} className={next ? SECONDARY_BUTTON : PRIMARY_BUTTON}>
           Back to lessons
         </button>
-        <button type="button" onClick={onNext} className={PRIMARY_BUTTON}>
-          Start part {next}
-        </button>
+        {next ? (
+          <button type="button" onClick={onNext} className={PRIMARY_BUTTON}>
+            Start part {next}
+          </button>
+        ) : null}
       </BottomBar>
     </div>
   );

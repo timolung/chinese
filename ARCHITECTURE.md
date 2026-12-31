@@ -463,7 +463,9 @@ don't use it.
   lessons (`route.ts`); its buildings follow from the lesson's id and its road
   from its place (`layouts.ts`, with a test that nothing overlaps), so nothing is
   saved. `routes/lessonRoad.ts` puts the towns in order, and a town's board opens
-  the lesson's words.
+  the lesson's words. A building that stands has a sage outline and opens its part
+  (`routes/LessonPartDetails.tsx`), to do it again: a run of its own (`lesson/replay.ts`) that is
+  kept in `runStore.ts` on this device only and never changes the lesson.
   "Lesson from a photo" reads simplified Chinese from the camera or photo
   library with a local OCR worker. Learners can edit or paste text and select
   1–14 words. Only the selected vocabulary IDs are saved.

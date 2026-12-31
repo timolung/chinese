@@ -16,7 +16,7 @@ import { missLabel, WordResults } from "../lesson/WordResults.tsx";
 // The test to pass for jumping to a lesson, or without one, the test that finds a level.
 export const jumpPath = (id = "") => `/review/lessons/jump/${encodeURIComponent(id)}`;
 
-const MAIN = "min-h-11 rounded-md border border-accent-border bg-accent-bg px-4 py-2 text-sm font-medium text-accent-fg";
+export const MAIN = "min-h-11 rounded-md border border-accent-border bg-accent-bg px-4 py-2 text-sm font-medium text-accent-fg";
 const SIDE = "min-h-11 rounded-md border border-border bg-surface px-4 py-2 text-sm text-text";
 
 export function LessonDetails({ id, title, before = 0, onReset }: {
@@ -51,7 +51,7 @@ export function LessonDetails({ id, title, before = 0, onReset }: {
           <button type="button" onClick={() => navigate(jumpPath(id))} className={MAIN}>Jump to here</button>
         ) : null}
         <button type="button" onClick={lesson ? go(open) : () => start(words)} className={before ? SIDE : MAIN}>
-          {begun ? "Continue lesson" : completed && !marked ? "Redo lesson" : before ? "Do just this lesson" : "Do this lesson"}
+          {begun ? "Continue lesson" : completed ? "Redo this lesson" : before ? "Do just this lesson" : "Do this lesson"}
         </button>
         {begun && !completed ? (
           <button type="button" onClick={go(restart)} className={SIDE}>Start over</button>
@@ -62,7 +62,6 @@ export function LessonDetails({ id, title, before = 0, onReset }: {
       </div>
     </>
   );
-  const first = before > 0 || (jumped && !!onReset); // opened to go there, others to see the words
   return (
     <div className="space-y-5">
       <div>
@@ -86,12 +85,11 @@ export function LessonDetails({ id, title, before = 0, onReset }: {
           </p>
         ) : null}
       </div>
-      {first ? actions : null}
+      {actions}
       <WordResults
         words={results?.words ?? words.map((w) => ({ id: w, misses: null, aside: false }))}
         vocabById={vocabById()}
       />
-      {first ? null : actions}
     </div>
   );
 }

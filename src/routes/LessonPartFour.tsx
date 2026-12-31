@@ -30,6 +30,7 @@ export function LessonPartFour({
   ctx,
   header,
   redo,
+  alone = false,
   onRun,
   onDone,
 }: {
@@ -37,6 +38,7 @@ export function LessonPartFour({
   ctx: BuildCtx;
   header: (place?: Place) => ReactNode;
   redo: ReactNode; // what was missed, after the cards; null when there is nothing
+  alone?: boolean; // done again by itself, with no story after it
   onRun: (next: Run) => void;
   onDone: () => void;
 }) {
@@ -119,10 +121,10 @@ export function LessonPartFour({
             onBack={onDone}
             buttons={
               hasWon(game) ? (
-                button("Go on to the story", onDone, PRIMARY_BUTTON)
+                button(alone ? "Back to lessons" : "Go on to the story", onDone, PRIMARY_BUTTON)
               ) : (
                 <>
-                  {button("Go on without it", onDone, SECONDARY_BUTTON)}
+                  {button(alone ? "Back to lessons" : "Go on without it", onDone, SECONDARY_BUTTON)}
                   {button("Try again", again, PRIMARY_BUTTON)}
                 </>
               )
@@ -154,7 +156,7 @@ export function LessonPartFour({
             }, PRIMARY_BUTTON)}
           </>
         ) : (
-          button("Go on to the story", onDone, PRIMARY_BUTTON)
+          button(alone ? "Back to lessons" : "Go on to the story", onDone, PRIMARY_BUTTON)
         )}
       </BottomBar>
     </>

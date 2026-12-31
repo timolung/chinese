@@ -17,7 +17,7 @@ import { begunLessons, partsDone, type RoadLesson } from "./lessonRoad.ts";
 const LANTERNS = { great: 1, perfect: 3 };
 const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 
-export function LessonTownView({ lesson: l, place, now = false, toCome = "", starts, isNew = false, board = true, onOpen, stop, onTest }: {
+export function LessonTownView({ lesson: l, place, now = false, toCome = "", starts, isNew = false, board = true, onOpen, onPart, stop, onTest }: {
   lesson: RoadLesson;
   place: number; // on the road, from 0
   now?: boolean; // the one to do now
@@ -26,6 +26,7 @@ export function LessonTownView({ lesson: l, place, now = false, toCome = "", sta
   isNew?: boolean; // its last building has just gone up
   board?: boolean;
   onOpen?: () => void; // its words
+  onPart?: (part: number) => void; // a part that is done, from 0
   stop?: Omit<Stop, "hint">; // starts its next part
   onTest?: () => void; // the test to jump to that level
 }) {
@@ -36,7 +37,7 @@ export function LessonTownView({ lesson: l, place, now = false, toCome = "", sta
   const award = l.part ? null : l.lesson?.results?.award;
   return (
     <Town look={look} signs={PART_NAMES} up={up} now={now} later={later} isNew={isNew} lanternsEach={award ? LANTERNS[award] : 0}
-      onBuilding={onOpen && ((i) => (now && i === up && stop ? stop.onStart() : onOpen()))}
+      onBuilding={onPart}
       stop={stop && up < PARTS ? { ...stop, hint: `${PART_NAMES[up]}, ${up + 1} of ${PARTS}` } : undefined}>
       {board ? (
         <Board lesson={l} onOpen={onOpen} award={award}

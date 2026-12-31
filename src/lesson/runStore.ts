@@ -2,6 +2,7 @@
 // (lessonRows.ts), so leaving keeps your place and another device can carry
 // on. Once the lesson is finished only the sentences it used are kept, so
 // redoing it can use others.
+// A part done again (replay.ts) is among the runs too, but only on this device and until the app closes.
 
 import { create } from "zustand";
 import { getAuth, subscribeAuth } from "../data/auth.ts";
@@ -11,6 +12,7 @@ import { getAllProgress, getProgress, subscribeProgress } from "../data/useProgr
 import { seenIn, startRun, type Run, type Seen } from "./engine.ts";
 import { isMarked, LESSON_ID_PREFIX, wordIdsOf } from "./lessonRows.ts";
 import { toFiveParts } from "./parts.ts";
+import { isReplay } from "./replay.ts";
 
 export type SavedRun = {
   run: Run;
@@ -30,6 +32,8 @@ type State = {
   // Make a lesson the current one, picking up its run if it has one.
   open: (lessonId: string) => void;
   restart: (lessonId: string) => void;
+  // Do a part again, picking it up if it was left halfway. One at a time.
+  replay: (replayId: string, begin: () => Run) => void;
   // The ones under way keep their place, but are no longer the one to do now.
   setAside: () => void;
   save: (lessonId: string, patch: Partial<Omit<SavedRun, "at">>) => void;
@@ -58,6 +62,29 @@ function setActive(id: string | null): { activeId: string | null } {
   return { activeId: id };
 }
 
+const REPLAY_KEY = "lesson.replay";
+type Runs = Record<string, SavedRun>;
+
+const withoutReplay = (runs: Runs): Runs => Object.fromEntries(Object.entries(runs).filter(([id]) => !isReplay(id)));
+const replayIn = (runs: Runs): Runs => Object.fromEntries(Object.entries(runs).filter(([id]) => isReplay(id)));
+
+function savedReplay(): Runs {
+  try {
+    return JSON.parse(sessionStorage.getItem(REPLAY_KEY) ?? "{}");
+  } catch {
+    return {};
+  }
+}
+
+function keepReplay(replay: Runs): Runs {
+  try {
+    sessionStorage.setItem(REPLAY_KEY, JSON.stringify(replay));
+  } catch {
+    /* only lasts until a reload */
+  }
+  return replay;
+}
+
 // Parsed once per change, so a run stays the same object between renders.
 const parsed = new Map<string, { data: string; saved: SavedRun | null }>();
 
@@ -81,7 +108,7 @@ function load(): Record<string, SavedRun> {
   return runs;
 }
 
-function seenBefore(id: string): Seen | undefined {
+export function seenBefore(id: string): Seen | undefined {
   const data = readData<{ run?: Run; seen?: Seen }>(getProgress(id));
   return Array.isArray(data?.run?.words) ? seenIn(data.run) : data?.seen;
 }
@@ -94,7 +121,7 @@ export const useLessonRuns = create<State>((set, get) => {
   });
   return {
     activeId: savedActive(),
-    runs: load(),
+    runs: { ...load(), ...savedReplay() },
     finished: null,
     open(id) {
       const { aside, ...run } = get().runs[id] ?? fresh(id);
@@ -105,18 +132,30 @@ export const useLessonRuns = create<State>((set, get) => {
       writeData(id, fresh(id));
       set({ ...setActive(id), finished: null });
     },
+    replay(id, begin) {
+      const { runs } = get();
+      const replay = keepReplay({ [id]: runs[id] ?? { run: begin(), at: Date.now() } });
+      set({ ...setActive(id), finished: null, runs: { ...withoutReplay(runs), ...replay } });
+    },
     setAside() {
       const { runs } = get();
       for (const id of Object.keys(runs))
         if (inProgress(runs, id) && !runs[id].aside) writeData(id, { ...runs[id], aside: true });
     },
     save(id, patch) {
-      const prev = get().runs[id];
-      if (prev) writeData(id, { ...prev, ...patch, at: Date.now() });
+      const { runs } = get();
+      const prev = runs[id];
+      if (prev && isReplay(id)) set({ runs: { ...runs, ...keepReplay({ [id]: { ...prev, ...patch, at: Date.now() } }) } });
+      else if (prev) writeData(id, { ...prev, ...patch, at: Date.now() });
     },
     finish(id) {
       const done = get().runs[id];
       if (!done) return;
+      if (isReplay(id)) {
+        keepReplay({});
+        set({ ...setActive(null), finished: null, runs: withoutReplay(get().runs) });
+        return;
+      }
       set({ ...setActive(null), finished: { id, run: done.run } });
       writeData(id, { seen: seenIn(done.run) });
     },
@@ -130,8 +169,8 @@ export const useLessonRuns = create<State>((set, get) => {
 });
 
 subscribeProgress(() => {
-  const runs = load();
   const old = useLessonRuns.getState().runs;
+  const runs = { ...load(), ...replayIn(old) };
   const ids = Object.keys(runs);
   if (ids.length === Object.keys(old).length && ids.every((id) => runs[id] === old[id])) return;
   useLessonRuns.setState({ runs });
@@ -139,7 +178,9 @@ subscribeProgress(() => {
 
 // Log out / switch profile.
 subscribeAuth(() => {
-  if (!getAuth()) useLessonRuns.setState({ ...setActive(null), finished: null });
+  if (getAuth()) return;
+  keepReplay({});
+  useLessonRuns.setState({ ...setActive(null), finished: null, runs: withoutReplay(useLessonRuns.getState().runs) });
 });
 
 // Lessons begun before they synced were kept in localStorage per backend
@@ -163,9 +204,9 @@ export function adoptLegacyRuns(): void {
 }
 adoptLegacyRuns();
 
-// Opened but not one answer given doesn't count as in progress.
+// Opened but not one answer given doesn't count as in progress, nor does a part done again.
 export function inProgress(runs: Record<string, SavedRun>, id: string): boolean {
-  return (runs[id]?.run.turn ?? 0) > 0;
+  return !isReplay(id) && (runs[id]?.run.turn ?? 0) > 0;
 }
 
 // The lesson "Continue lesson" resumes: the last one touched.

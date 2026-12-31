@@ -19,6 +19,7 @@ import { LESSONS_PATH } from "../ui/lessonNavigation.ts";
 import { ConfirmReset } from "./ConfirmReset.tsx";
 import { JourneyEnd } from "./JourneyEnd.tsx";
 import { jumpPath, LessonDetails } from "./LessonDetails.tsx";
+import { LessonPartDetails } from "./LessonPartDetails.tsx";
 import { lessonRoad, lessonsBefore, partsDone, roadLevels, skippedFrom } from "./lessonRoad.ts";
 import { LessonTownView } from "./LessonTownView.tsx";
 import { RoadFoot } from "./RoadFoot.tsx";
@@ -38,6 +39,7 @@ export function LessonTown() {
   const { road, now } = useMemo(() => lessonRoad(vocab, progress, lessons, runs), [vocab, progress, lessons, runs]);
   const levels = useMemo(() => roadLevels(road, vocabById()), [road]);
   const [openId, setOpenId] = useState<string | null>(null);
+  const [openPart, setOpenPart] = useState<{ id: string; part: number } | null>(null);
   const [resetting, setResetting] = useState<string[]>();
 
   const places = road.length + 1; // the end of the road is one too
@@ -81,7 +83,7 @@ export function LessonTown() {
             <div key={l.id} className="absolute inset-x-0" style={{ top: `${(place / places) * 100}%` }}>
               <LessonTownView lesson={l} place={place} now={place === now} starts={starts.get(place)}
                 toCome={place === now + 1 ? "Next lesson" : "Jump here"} onTest={() => navigate(jumpPath(l.id))}
-                onOpen={() => setOpenId(l.id)}
+                onOpen={() => setOpenId(l.id)} onPart={(part) => setOpenPart({ id: l.id, part })}
                 stop={place === now ? { label: run ? "Continue" : "Start", name, onStart: act, says, quiet: due > 0 } : undefined} />
             </div>
           );
@@ -101,6 +103,11 @@ export function LessonTown() {
           <LessonDetails id={openId} title="font-display text-2xl font-medium"
             before={lessonsBefore(road, openId, vocabById()).length}
             onReset={() => setResetting(skippedFrom(road, openId))} />
+        </BottomSheet>
+      ) : null}
+      {openPart ? (
+        <BottomSheet label="Lesson part" onClose={() => setOpenPart(null)}>
+          <LessonPartDetails {...openPart} />
         </BottomSheet>
       ) : null}
       {resetting ? (

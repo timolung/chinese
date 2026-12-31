@@ -22,6 +22,12 @@ five words with nothing missed.
 - **Wrong choices** in a fill-in are a word that looks like the answer, another lesson word and one that
   looks like that.
 
+## Doing a part again
+
+A part that is done can be redone by itself from its building in the town. It asks what the part always asks and
+then stops. The words' reviews count like in any lesson, but the lesson keeps its place, date and results. Left
+halfway, it can be carried on with until the app closes.
+
 ## Mixed in, per lesson
 
 | What | At most | When |
