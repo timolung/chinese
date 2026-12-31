@@ -1,15 +1,15 @@
 // Sentence with one or two blanks. Tap a choice to fill the next empty
 // blank; tap a filled blank to clear it. Submits automatically once every
-// blank is filled. After answering, words and choices open word cards.
+// blank is filled. Words of the sentence open their cards at any time, choices
+// after answering: before, a tap picks one, so new ones have hints instead.
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useVocab } from "../data/useVocab.ts";
 import { answerSound } from "../feedback/answerSound.ts";
 import { useLiteral } from "./useLiteral.ts";
 import { HintButton, nextHint, glossIn, type HintLevel } from "./HintButton.tsx";
 import { segmentSentence } from "../sentences/segments.ts";
 import type { ExerciseProps } from "./exerciseProps.ts";
-import { useSpreadHints } from "./useSpreadHints.ts";
 import { useUnfamiliar } from "./useUnfamiliar.ts";
 import { useReviewPrefs } from "../settings/useReviewPrefs.ts";
 import { Tap, useIsVocab } from "./Tap.tsx";
@@ -25,8 +25,6 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
   const [tapped, setTapped] = useState<HintLevel>(0);
   const hint: HintLevel = wordHints ? 2 : tapped;
   const [showEnglish, setShowEnglish] = useState(false);
-  const line = useRef<HTMLParagraphElement>(null);
-  useSpreadHints(line, hint);
 
   const literal = useLiteral(sentence.id);
   const blanks = item.blanks ?? [sentence.tok.indexOf(item.word)];
@@ -37,12 +35,7 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
     : filled;
   const used = new Set(shown.filter(Boolean) as string[]);
 
-  const blankSet = new Set(blanks);
-  // Hints cover unfamiliar context words and unfamiliar choices.
-  const hintable = new Set([
-    ...sentence.tok.filter((t, i) => !blankSet.has(i) && unfamiliar(t)),
-    ...item.choices!.filter((c) => unfamiliar(c)),
-  ]);
+  const hintable = new Set(item.choices!.filter((c) => unfamiliar(c)));
   const annotate = (w: string) => {
     const v = hint > 0 && hintable.has(w) ? unfamiliar(w) : null;
     return v
@@ -98,7 +91,7 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
           <HintButton level={hint} count={hintable.size} onCycle={() => setTapped(nextHint(tapped))} />
         )}
       </div>
-      <p ref={line} className="zh text-3xl leading-[3] text-text">
+      <p className="zh text-3xl leading-[1.8] text-text">
         {segmentSentence(sentence).map((seg, i) => {
           if (seg.kind !== "token") return <span key={i}>{seg.text}</span>;
           tokIndex++;
@@ -132,13 +125,8 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
               </button>
             );
           }
-          return hint > 0 && hintable.has(seg.text) ? (
-            <Tap key={i} word={seg.text} onWordTap={onWordTap} isVocab={isVocab}>
-              <Annotated {...annotate(seg.text)}>{seg.text}</Annotated>
-            </Tap>
-          ) : (
-            <Tap key={i} word={seg.text} onWordTap={onWordTap} isVocab={isVocab} />
-          );
+          // The gap keeps the dotted lines of two words apart.
+          return <Tap key={i} word={seg.text} onWordTap={onWordTap} isVocab={isVocab} className="mx-0.5" />;
         })}
       </p>
 

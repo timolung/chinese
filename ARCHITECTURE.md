@@ -480,10 +480,10 @@ don't use it.
   for those with a recording; one wrong tile sounds like the word where a word already met does
   (`listenDecoys.ts`). A miss brings the sentence back at the end, then a different
   one. Words that need it most come up more (`review/need.ts`).
-  Words not met yet have their pinyin and a short meaning in fill-in and word order,
-  unless that is turned off in Settings (`wordHints`); then a Hint button shows them.
-  The English of a fill-in always starts hidden. `useSpreadHints.ts` adds space only
-  where hints would overlap.
+  Choices of a fill-in and tiles of word order that weren't met yet have their pinyin and a
+  short meaning, as a tap picks them, unless that is turned off in Settings (`wordHints`); then
+  a Hint button shows them. The words of a fill-in's sentence have none: a tap opens their card.
+  The English of a fill-in always starts hidden.
 - **Replies** (`replies`): a question, and tiles to build its reply, with a tile or two that don't
   belong. It is word order (`sentence-practice/WordOrder.tsx`) with the question in place of the English.
   Not tied to a deck: only pairs with at most two words not met yet, longest not seen first

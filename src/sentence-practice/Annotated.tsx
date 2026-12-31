@@ -1,9 +1,8 @@
 // Word with pinyin floated above and an optional short gloss below.
 // The annotations are absolutely positioned so hints never move text up or
-// down: callers reserve the vertical room (tall line-height or a fixed
-// tile/button height). Sideways, `fit` makes the word as wide as its hints;
-// in a sentence, see useSpreadHints. Not <ruby>, which iOS Safari lays out
-// inline.
+// down: callers reserve the vertical room (a fixed tile/button height).
+// Sideways, `fit` makes the word as wide as its hints. Not <ruby>, which iOS
+// Safari lays out inline.
 
 import type { ReactNode } from "react";
 

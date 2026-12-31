@@ -1,5 +1,5 @@
 // (word) → Vocab if the learner doesn't know it yet (not learned/learning),
-// else null. Used to show pinyin hints over unfamiliar context words.
+// else null. Used for the hints on tiles and choices.
 
 import { useMemo } from "react";
 import { useProgress } from "../data/useProgress.ts";

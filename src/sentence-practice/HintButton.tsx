@@ -1,4 +1,4 @@
-// Three-step hint for unfamiliar context words:
+// Three-step hint for unfamiliar choices and tiles:
 // 0 off → 1 pinyin (green outline, "Show eng") → 2 pinyin + English
 // (green fill, "Hide hint") → back to 0.
 
