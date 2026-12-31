@@ -1,6 +1,6 @@
 // One sentence exercise in a lesson, using sentence practice's exercises.
 
-import { useRef, useState, type ReactNode } from "react";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 import type { Outcome } from "../lesson/engine.ts";
 import { tokenPinyin } from "../lesson/tokenPinyin.ts";
 import { WordHelp, type HelpWord } from "../lesson/WordHelp.tsx";
@@ -14,6 +14,7 @@ import type { Grade, Item, Result } from "../sentence-practice/types.ts";
 import type { FullCtx } from "../sentence-practice/useBuildCtx.ts";
 import { useLiteral } from "../sentence-practice/useLiteral.ts";
 import { useUnfamiliar } from "../sentence-practice/useUnfamiliar.ts";
+import { stopSentence } from "../sentences/playSentence.ts";
 import type { Sentence } from "../sentences/types.ts";
 import { WordOrder } from "../sentence-practice/WordOrder.tsx";
 import { WordPopup, type WordPopupToken } from "../word-card/WordPopup.tsx";
@@ -52,6 +53,7 @@ export function LessonSentenceStep({
   onAnswer,
   onNext,
   onSkip,
+  onCantListen,
   onUnavailable,
 }: {
   ctx: FullCtx;
@@ -61,10 +63,17 @@ export function LessonSentenceStep({
   onAnswer: (outcome: Outcome, from: { sentenceId: string }) => void;
   onNext: () => void;
   onSkip: () => void; // translate only
+  onCantListen?: () => void; // for the exercises after this one
   onUnavailable: () => void;
 }) {
   // Built once, so answering doesn't swap the sentence.
-  const [item] = useState(build);
+  const [built] = useState(build);
+  const [quiet, setQuiet] = useState(false);
+  // The same sentence and tiles, with its English instead of its sound.
+  const item = useMemo<Item | null>(
+    () => (built?.type === "listen" && quiet ? { ...built, type: "order" } : built),
+    [built, quiet],
+  );
   const [result, setResult] = useState<Result | null>(null);
   // Translate answers and moves on in one tap, before state updates land.
   const answered = useRef(false);
@@ -110,6 +119,11 @@ export function LessonSentenceStep({
     srcRef,
     onNext: next,
     onSkip,
+    onCantListen: () => {
+      stopSentence();
+      setQuiet(true);
+      onCantListen?.();
+    },
   };
 
   return (

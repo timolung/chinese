@@ -9,6 +9,7 @@ import { pickDecoys } from "./decoys.ts";
 import { chooseBlanks } from "./blanks.ts";
 import { glossWords, pickDistractors, pickLookalike, pickPeers } from "./distractors.ts";
 import { pickSentence } from "./pickSentence.ts";
+import { listenDecoys } from "./listenDecoys.ts";
 import { shuffle } from "./rng.ts";
 import type { ExerciseType, Item, Rng, Tile, TypeChoice } from "./types.ts";
 
@@ -143,7 +144,7 @@ export function makeItem(
         [...answers.map((a) => a.simplified), ...ds.map((d) => d.simplified)],
         ctx.rng,
       );
-    } else if (type === "order") {
+    } else if (type === "order" || type === "listen") {
       const decoys = pickDecoys({
         sentence: s,
         target: v,
@@ -153,7 +154,18 @@ export function makeItem(
         known,
         peers,
       });
-      item.tiles = shuffledTiles(s, decoys, ctx.rng);
+      const wrong =
+        type === "order"
+          ? decoys
+          : listenDecoys({
+              decoys,
+              sentence: s,
+              target: v,
+              vocab: ctx.vocab.filter((w) => known(w) || peers?.includes(w)),
+              vocabByHeadword: ctx.vocabByHeadword,
+              rng: ctx.rng,
+            });
+      item.tiles = shuffledTiles(s, wrong, ctx.rng);
     }
     return item;
   }
