@@ -1,9 +1,12 @@
 // One question about a story. The first tap answers it; then the right choice is
 // marked and the paragraph it comes from is shown.
+// Without qEn it is asked in English, so there is nothing to translate.
 
 import { useLayoutEffect, useState } from "react";
 import { BottomBar, PRIMARY_BUTTON } from "../ui/BottomBar.tsx";
 import type { Question } from "./quiz.ts";
+
+const HAN = /\p{Script=Han}/u;
 
 const LOOK = {
   open: "border-border bg-surface text-text",
@@ -43,8 +46,8 @@ export function QuestionView({
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="zh text-2xl font-medium leading-snug">{question.q}</h1>
-        {inEnglish ? (
+        <h1 className={`${question.qEn ? "zh " : ""}text-2xl font-medium leading-snug`}>{question.q}</h1>
+        {!question.qEn ? null : inEnglish ? (
           <p className="mt-1 text-sm text-text-muted">{question.qEn}</p>
         ) : (
           <button
@@ -71,8 +74,8 @@ export function QuestionView({
               }}
               className={`min-h-14 rounded-md border px-4 py-2 text-left transition-colors ${LOOK[look]}`}
             >
-              <span className="zh block text-xl">{zh}</span>
-              {inEnglish ? <span className="block text-sm">{en}</span> : null}
+              <span className={`${HAN.test(zh) ? "zh " : ""}block text-xl`}>{zh}</span>
+              {inEnglish && en ? <span className="block text-sm">{en}</span> : null}
             </button>
           );
         })}

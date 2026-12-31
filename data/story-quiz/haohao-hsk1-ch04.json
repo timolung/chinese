@@ -1,0 +1,5 @@
+[
+  {"q": "What does 你叫什么名字？ mean?", "choices": [["What's your name?"], ["How are you?"]], "para": 1, "quote": "你叫什么名字？"},
+  {"q": "What is the student's name?", "choices": [["好好"], ["名字"]], "para": 4, "quote": "我叫好好！"},
+  {"q": "Which one is a polite “you”?", "choices": [["您"], ["她"]], "para": 6, "quote": "您呢？"}
+]

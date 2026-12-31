@@ -1,0 +1,5 @@
+[
+  {"q": "Someone says 对不起！ What is the answer?", "choices": [["没关系。"], ["再见！"]], "para": 1, "quote": "没关系。"},
+  {"q": "What does 谢谢你！ mean?", "choices": [["Thank you!"], ["I'm sorry!"]], "para": 4, "quote": "谢谢你！"},
+  {"q": "Which one is “Goodbye!”?", "choices": [["再见！"], ["不客气。"]], "para": 6, "quote": "再见！"}
+]

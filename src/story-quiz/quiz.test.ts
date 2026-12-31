@@ -21,14 +21,15 @@ function problemsOf(quiz: Quiz, story: StoryText): string[] {
   return quiz.flatMap(({ q, qEn, choices, para, quote }) => {
     const zh = choices.map(([c]) => c);
     const hard = [q, ...zh]
-      .flatMap((s) => segment(s, dict))
+      .flatMap((s) => segment(s.replace(/[a-z]+/gi, " "), dict))
       .filter((t) => t.kind === "word" && !text.includes(t.text) && (levels.get(t.text) ?? 9) > level);
     return [
       !story.paragraphs_raw[para] && `${q}: no paragraph ${para}`,
       !(quote && story.paragraphs_raw[para]?.includes(quote)) && `${q}: the quote is not in paragraph ${para}`,
       choices.length !== 2 && `${q}: ${choices.length} choices`,
       new Set(zh).size < zh.length && `${q}: the same choice twice`,
-      (!qEn || choices.some(([, en]) => !en)) && `${q}: English missing`,
+      // The first lessons ask in English and give no translation.
+      (qEn ? choices.some(([, en]) => !en) : !/^[A-Z]/.test(q) || choices.some(([, en]) => en)) && `${q}: English missing`,
       hard.length > 0 && `${q}: too hard: ${hard.map((t) => t.text).join(" ")}`,
     ].filter((p) => p !== false);
   });
@@ -53,6 +54,7 @@ describe("questions about stories", () => {
     expect(problem({ choices: [a, a] })).toContain("twice");
     expect(problem({ choices: [a, b, ["猫", "a cat"]] })).toContain("3 choices");
     expect(problem({ choices: [a, [b[0], ""]] })).toContain("English");
+    expect(problem({ qEn: undefined })).toContain("English");
     expect(problem({ choices: [a, ["因为经济危机", "x"]] })).toContain("too hard");
   });
 });
