@@ -13,7 +13,8 @@ const LONGEST = 5; // characters in a split-off word
 
 export const vocab = JSON.parse(readFileSync(join(REPO_ROOT, "data", "vocab.json"), "utf8"));
 
-// The order lessons teach words in (learnOrder in src/review/queries.ts).
+// The order lessons teach words in (learnOrder in src/review/queries.ts), but for
+// the set first lessons, all HSK 1.
 const learnOrder = [...vocab].sort(
   (a, b) => a.hsk_level - b.hsk_level || (a.freq_rank ?? Infinity) - (b.freq_rank ?? Infinity),
 );

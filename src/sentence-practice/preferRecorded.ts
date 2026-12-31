@@ -14,7 +14,18 @@ const recorded = (ranked: RankedSentence[]) =>
   ranked.filter((r) => hasRecording(r.sentence.id));
 
 // Lessons: the easiest recorded ones, or else the easiest of all.
-export function easiest(ranked: RankedSentence[], limit: number): RankedSentence[] {
+export function easiest(
+  ranked: RankedSentence[],
+  limit: number,
+  beginner = false, // the first lessons: easy comes before recorded
+): RankedSentence[] {
+  if (beginner) {
+    const fewest = ranked.filter((r) => r.unknown === ranked[0].unknown);
+    if (ranked[0].unknown === 0) return recorded(fewest).length ? recorded(fewest) : fewest;
+    // Something is new in all of them, so at least nothing hard.
+    const level = Math.min(...fewest.map((r) => r.sentence.lvl));
+    return fewest.filter((r) => r.sentence.lvl === level);
+  }
   const most = Math.min(ranked[0].unknown + EXTRA_UNKNOWN, limit);
   const [best] = recorded(ranked).filter((r) => r.unknown <= most);
   const pool = best ? recorded(ranked) : ranked;
