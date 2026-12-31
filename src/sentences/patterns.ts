@@ -7,7 +7,7 @@ import type { Sentence } from "./types.ts";
 export type Pattern = {
   zh: string;
   en: string;
-  note?: string; // the point in data/grammar-notes.json that says more
+  note?: string; // the grammar point that says more
 };
 
 type Rule = {
@@ -83,11 +83,11 @@ const RULES: Rule[] = [
     is: re(`再 (?:难|大|多|忙|贵|远|晚|苦|累|陡|好|小|快|冷|热|华丽|精密) .*(也|都)`),
     say: (m) => ({ zh: `再…${m[1]}`, en: "however, no matter how" }),
   },
-  { is: re("一边 .*一边"), say: () => ({ zh: "一边…一边", en: "while, at the same time" }) },
+  { is: re("一边 .*一边"), say: () => ({ zh: "一边…一边", en: "while, at the same time", note: "x-yibian" }) },
   {
     is: / (?<!很 )(快要|就要|快|要) [^，。？！]*了 /u,
     en: /about to|\bsoon\b|almost|nearly|going to|approaching/i,
-    say: (m) => ({ zh: `${m[1]}…了`, en: "almost, about to" }),
+    say: (m) => ({ zh: `${m[1]}…了`, en: "almost, about to", note: "2-81" }),
   },
   { is: re("对 .*来说"), say: () => ({ zh: "对…来说", en: "for (someone), as they see it", note: "3-40" }) },
 ];

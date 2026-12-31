@@ -104,7 +104,8 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/replies.json` | written by hand from story dialogue (`from`) | 40 questions with a reply, and the words that don't belong in it | `src/replies` |
 | `data/reply-questions.json` | `import-reply-questions.mjs`, from lines written by hand | a question for one of the app's sentences (`for`), so it can be built as a reply, and the words that don't belong in it | lessons (`src/routes/lessonReply.ts`), `src/replies` |
 | `data/grammar-points.json` | `import-sentence-corpus.mjs` | 70 grammar points for HSK 1–2 with sentence counts | grammar browser |
-| `data/grammar-notes.json` | `import-grammar-notes.mjs` | 421 grammar points for HSK 3–9, each with a note and the ids of up to 40 sentences, 170 KB | grammar browser (lazy) |
+| `data/grammar-basics.json` | hand-written | the notes of those 70, and for any point the words it is about where its name doesn't say | as below |
+| `data/grammar-notes.json` | `import-grammar-notes.mjs` | 421 grammar points for HSK 3–9, each with a note and the ids of up to 40 sentences, 170 KB | grammar browser, grammar line, word cards (`src/sentences/GrammarOfWord.tsx`) (lazy) |
 | `data/sentence-literal.json` | `build-sentence-literal.mjs` | `{ [sentenceId]: gloss per tok }`, 1.6 MB | sentence practice, lessons (lazy) |
 | `data/lookalikes.json` | `build-lookalikes.mjs` | groups of easily confused characters | look-alikes game, lessons |
 | `data/rare-readings.json` | `build-rare-readings.mjs` | `{ [word]: pinyin[] }`, real readings the app doesn't teach, so Select all never calls one wrong | `src/select-all` (lazy) |

@@ -5,6 +5,7 @@ import { useEnrichment } from "../data/useEnrichment.ts";
 import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
 import { ExampleWithPopup } from "../word-card/ExampleWithPopup.tsx";
 import { OtherReadings } from "../word-card/OtherReadings.tsx";
+import { GrammarButton } from "../word-card/GrammarButton.tsx";
 import { Meanings } from "../word-card/Meanings.tsx";
 import { MeaningsTag } from "../word-card/MeaningsTag.tsx";
 import { ReadingsTag } from "../word-card/ReadingsTag.tsx";
@@ -40,6 +41,7 @@ export function CardDetail({ card }: { card: Vocab }) {
         word={card.simplified}
       />
       <ExampleWithPopup key={`example-${card.id}`} wordId={card.id} />
+      <GrammarButton key={`grammar-${card.id}`} id={card.id} word={card.simplified} />
       <SentencesButton
         key={`sentences-${card.id}`}
         id={card.id}

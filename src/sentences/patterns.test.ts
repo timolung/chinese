@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import basics from "../../data/grammar-basics.json";
 import notes from "../../data/grammar-notes.json";
 import { patternIn } from "./patterns.ts";
 
@@ -37,7 +38,7 @@ describe("patternIn", () => {
   });
 
   it("only points to notes there are", () => {
-    const ids = new Set(notes.map((n) => n.id));
-    for (const id of ["3-07", "3-38", "3-40", "3-41", "3-42", "3-63", "3-75", "4-53", "4-54", "4-66"]) expect(ids).toContain(id);
+    const ids = new Set([...basics, ...notes].map((n) => n.id));
+    for (const id of ["3-07", "3-38", "3-40", "3-41", "3-42", "3-63", "3-75", "4-53", "4-54", "4-66", "2-81", "x-yibian"]) expect(ids).toContain(id);
   });
 });

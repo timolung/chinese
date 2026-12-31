@@ -9,6 +9,7 @@ import { BottomSheet } from "../ui/BottomSheet.tsx";
 import { WordHeader } from "../ui/WordHeader.tsx";
 import { vocabMeta } from "../ui/vocabMeta.ts";
 import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
+import { GrammarEntryRow, GrammarPanel } from "../sentences/GrammarOfWord.tsx";
 import { SentencesEntry } from "../sentences/SentencesEntry.tsx";
 import { SimilarWordsEntry } from "../similar-words/SimilarWordsEntry.tsx";
 import { SimilarWordsPanel } from "../similar-words/SimilarWordsPanel.tsx";
@@ -31,15 +32,15 @@ type Props = {
   token: WordPopupToken;
   onClose?: () => void;
   dismissOnContentTap?: boolean;
-  // Open straight into the sentence list (flashcard entry point).
-  initialView?: "word" | "sentences";
+  // Open straight into its sentences or grammar (flashcard entry points).
+  initialView?: "word" | "sentences" | "grammar";
 };
 
 export function WordPopup({ token, onClose, initialView, dismissOnContentTap }: Props) {
   const vocab = useVocab();
   // Reset whenever the caller passes a different token.
   const [base, setBase] = useState(token);
-  const [view, setView] = useState<"word" | "sentences" | "similar">(
+  const [view, setView] = useState<"word" | "sentences" | "similar" | "grammar">(
     initialView ?? "word",
   );
   const [child, setChild] = useState<WordPopupToken | null>(null);
@@ -70,6 +71,12 @@ export function WordPopup({ token, onClose, initialView, dismissOnContentTap }: 
       <div className="space-y-3">
         {view === "sentences" && v ? (
           <SentenceListPanel
+            word={v.simplified}
+            onBack={() => setView("word")}
+            onTokenTap={openWord}
+          />
+        ) : view === "grammar" && v ? (
+          <GrammarPanel
             word={v.simplified}
             onBack={() => setView("word")}
             onTokenTap={openWord}
@@ -105,6 +112,7 @@ export function WordPopup({ token, onClose, initialView, dismissOnContentTap }: 
                 onOpen={() => setView("similar")}
               />
             )}
+            {v && <GrammarEntryRow word={v.simplified} onOpen={() => setView("grammar")} />}
             {v && (
               <SentencesEntry
                 word={v.simplified}
@@ -125,7 +133,7 @@ export function WordPopup({ token, onClose, initialView, dismissOnContentTap }: 
         <WordPopup
           token={child}
           onClose={() => setChild(null)}
-          dismissOnContentTap={view === "sentences"}
+          dismissOnContentTap={view === "sentences" || view === "grammar"}
         />
       ) : null}
     </>

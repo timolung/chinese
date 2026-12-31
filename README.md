@@ -68,20 +68,21 @@ money. The other scripts don't use it.
 ## Attribution
 
 - Words: [krmanik/HSK-3.0](https://github.com/krmanik/HSK-3.0) (MIT code,
-  CC BY 4.0 corpus).
+  CC BY 4.0 corpus). For HSK 1 to 4 the meanings were grouped, ordered and
+  partly reworded with Claude.
 - Sentences and audio:
   [no7z/hsk-sentences-audio](https://github.com/no7z/hsk-sentences-audio)
   (MIT code, CC BY-SA 4.0 data). About 9,600 more, read out by the
   browser's own voice: from [Tatoeba](https://tatoeba.org) (CC BY 2.0 FR;
   each one's page is `tatoeba.org/sentences/show/<id>`, its id without the
   `tat-`; the English of about 900 was written with Claude), and from
-  [Wiktionary](https://en.wiktionary.org) (CC BY-SA 4.0; `wik-` ids). About 2,400 more (`ada-` ids) were written
+  [Wiktionary](https://en.wiktionary.org) (CC BY-SA 4.0; `wik-` ids). About 2,900 more (`ada-` ids) were written
   with Claude around how a word is used in Wiktionary's examples, the
   stories or CC-CEDICT, and are shared under CC BY-SA 4.0.
 - Dictionary: [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict).
 - Grammar points for HSK 3 and up: the official list, from
   [ivankra/hsk30](https://github.com/ivankra/hsk30) (MIT code). The English
-  names and notes were written with Claude.
+  names and notes were written with Claude, and so were the notes for HSK 1 and 2.
 - Character breakdowns:
   [Make Me a Hanzi](https://github.com/skishore/makemeahanzi).
 - Stories: [graded-readers](https://github.com/lbm364dl/graded-readers)
