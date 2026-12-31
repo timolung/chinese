@@ -1,0 +1,5 @@
+[
+  {"q": "那个男人看起来怎么样？", "qEn": "What did the man seem like?", "choices": [["很老实", "Honest"], ["很可怕", "Frightening"]], "para": 13, "quote": "那个看起来老实的男人来到她那里"},
+  {"q": "结婚以后，丈夫怎么样了？", "qEn": "What happened to the husband after the wedding?", "choices": [["变了心", "His heart changed"], ["一直对她很好", "He was always good to her"]], "para": 10, "quote": "两人结婚后，男人变了心"},
+  {"q": "最后，女人做了什么决定？", "qEn": "What did the woman decide in the end?", "choices": [["算了，不再跟他在一起", "To let it go and not be with him any more"], ["再等他三年", "To wait three more years for him"]], "para": 18, "quote": "既然你不做到了，那就算了吧"}
+]

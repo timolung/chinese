@@ -1,0 +1,5 @@
+[
+  {"q": "战国时代，最后剩下几个大国？", "qEn": "How many big states were left in the Warring States period?", "choices": [["七个", "Seven"], ["两个", "Two"]], "para": 0, "quote": "只剩下七个大国"},
+  {"q": "楚国人种什么？", "qEn": "What did the people of Chu grow?", "choices": [["水稻", "Rice"], ["小米", "Millet"]], "para": 1, "quote": "楚国人种水稻，吃鱼"},
+  {"q": "屈原主张怎么做？", "qEn": "What was Qu Yuan for?", "choices": [["六个国家团结起来", "The six states uniting"], ["跟秦国做朋友", "Being friends with Qin"]], "para": 6, "quote": "主张“六国团结”的人里，有一个年轻的大臣"}
+]

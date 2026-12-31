@@ -1,0 +1,5 @@
+[
+  {"q": "校长问谁愿意去美国，第一个站起来的是谁？", "qEn": "The headmaster asked who would go to America. Who stood up first?", "choices": [["容闳", "Yung Wing"], ["他的六个女同学", "His six female classmates"]], "para": 4, "quote": "第一个站起来的，就是他"},
+  {"q": "中学毕业以后，容闳想上哪所大学？", "qEn": "Which university did Yung Wing want to go to after school?", "choices": [["耶鲁大学", "Yale"], ["北京大学", "Peking University"]], "para": 6, "quote": "他想上耶鲁大学"},
+  {"q": "他向北京提了几条建议？", "qEn": "How many proposals did he make to Beijing?", "choices": [["四条", "Four"], ["四十条", "Forty"]], "para": 11, "quote": "他向北京提了四条建议"}
+]

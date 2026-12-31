@@ -1,0 +1,5 @@
+[
+  {"q": "屈原在诗里去了哪里？", "qEn": "Where does Qu Yuan go in the poem?", "choices": [["天上", "Up into the sky"], ["海里", "Into the sea"]], "para": 6, "quote": "屈原在诗里飞到了天上"},
+  {"q": "他在天上回头，看到了什么？", "qEn": "What does he see when he looks back from the sky?", "choices": [["自己的国家", "His own country"], ["很大的海", "A great sea"]], "para": 8, "quote": "他看到了自己的国家——楚国"},
+  {"q": "屈原真的飞到了天上吗？", "qEn": "Did Qu Yuan really fly into the sky?", "choices": [["不是真的，是想象", "No, he imagined it"], ["是真的", "Yes, really"]], "para": 7, "quote": "这段旅程当然不是真的，而是屈原的想象"}
+]

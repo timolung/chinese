@@ -1,0 +1,5 @@
+[
+  {"q": "诗里写的是什么季节？", "qEn": "Which season is it in the poem?", "choices": [["秋天", "Autumn"], ["夏天", "Summer"]], "para": 9, "quote": "秋天的早上，河边的草又多又好看"},
+  {"q": "他想找的人在哪里？", "qEn": "Where is the one he is looking for?", "choices": [["河的另一边", "On the other side of the river"], ["他的家里", "In his home"]], "para": 9, "quote": "她在哪里呢？在河的另一边"},
+  {"q": "他最后找到她了吗？", "qEn": "Did he find her in the end?", "choices": [["一直找不到", "No, never"], ["找到了", "Yes"]], "para": 14, "quote": "一直在找，一直找不到，但是从来没有停下来"}
+]

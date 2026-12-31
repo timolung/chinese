@@ -1,0 +1,5 @@
+[
+  {"q": "石猴是从哪里出来的？", "qEn": "Where did the stone monkey come from?", "choices": [["一块大石头里", "Out of a big stone"], ["一条小河里", "Out of a small river"]], "para": 4, "quote": "从石头里面，跳出来一只猴子"},
+  {"q": "瀑布后面有什么？", "qEn": "What is behind the waterfall?", "choices": [["一个很大的山洞", "A very big cave"], ["一座很大的房子", "A very big house"]], "para": 19, "quote": "瀑布后面，是一个很大很大的山洞"},
+  {"q": "猴子们为什么叫石猴大王？", "qEn": "Why did the monkeys call the stone monkey their king?", "choices": [["他第一个跳进了瀑布", "He was the first to jump into the waterfall"], ["他年纪最大", "He was the oldest"]], "para": 24, "quote": "你先进来的，你就是我们的大王"}
+]

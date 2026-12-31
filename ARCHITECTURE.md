@@ -108,7 +108,7 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/story-english/<id>.json` | `story-english.mjs` | `{ [paragraph]: English }`, for some stories so far; written with Claude | `src/story-english` (lazy) |
 | `data/stories.index.json` | `rebuild-stories-index.mjs` | index of all stories | story list, lessons |
 | `data/story-chars.json` | `rebuild-stories-index.mjs` | `{ [storyId]: "的12一5人" }` character counts, 1.2 MB | `src/coverage` "% readable" (lazy) |
-| `data/story-quiz/<id>.json` | written with Claude | three questions about a story with their English; the first choice is right | `src/story-quiz` (lazy) |
+| `data/story-quiz/<id>.json` | written with Claude | three questions about a story with their English and two choices each, the first right; `quote` is the text that proves the answer. Only facts the story states, checked by a second reader who didn't know the answers | `src/story-quiz` (lazy) |
 | `data/story-words.json` | `rebuild-stories-index.mjs` | words in each story, 3.3 MB | picks a lesson's closing story |
 | `data/cedict.json` | `build-cedict.mjs` | 11 MB dictionary, **gitignored**, built per deploy | `StoryReader` word lookup |
 | `data/feed.json` | `refresh-feed.mjs` | ~50 recent videos (anything under 14 days old is kept past the cap) | `/reels` |
@@ -424,7 +424,7 @@ don't use it.
   the most of the lesson's words among those at least 90% readable by
   `coverage`, so it can change as you learn more. With none that readable,
   the lesson finishes without one.
-  A story with questions (`story-quiz`, so far 老街故事) asks them once it is read,
+  A story with questions (`story-quiz`, so far 老街故事 and those that HSK 1 to 4 lessons pick) asks them once it is read,
   a missed one again after the others. The ones left are saved with the lesson.
   Neither the story nor its questions can be skipped, and the questions can be redone from the story (`routes/StoryQuestions.tsx`).
   A new learner starts with 30 set lessons by situation (`data/first-lessons.json`: hello,

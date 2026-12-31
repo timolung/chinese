@@ -1,0 +1,5 @@
+[
+  {"q": "画家在墙上画了几条龙？", "qEn": "How many dragons did the painter paint on the wall?", "choices": [["四条", "Four"], ["十条", "Ten"]], "para": 1, "quote": "他在一座大房子的墙上画了四条龙"},
+  {"q": "龙的身上，画家没有画什么？", "qEn": "What did the painter leave out?", "choices": [["眼睛", "The eyes"], ["鳞", "The scales"]], "para": 3, "quote": "四条龙都没有画上眼睛"},
+  {"q": "画上眼睛的两条龙怎么了？", "qEn": "What happened to the two dragons that were given eyes?", "choices": [["飞走了", "They flew away"], ["还在墙上", "They are still on the wall"]], "para": 9, "quote": "那两条画了眼睛的龙不见了！它们真的飞上天了"}
+]

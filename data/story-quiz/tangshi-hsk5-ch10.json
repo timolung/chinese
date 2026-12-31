@@ -1,0 +1,5 @@
+[
+  {"q": "贺知章离开家乡多少年以后才回来？", "qEn": "After how many years did He Zhizhang come home?", "choices": [["五十多年", "More than fifty"], ["五年", "Five"]], "para": 7, "quote": "这一离去，竟然是五十多年"},
+  {"q": "他说话的口音变了吗？", "qEn": "Had his accent changed?", "choices": [["没有变", "No"], ["变了", "Yes"]], "para": 8, "quote": "五十年的京城生活没有磨没了他的家乡口音"},
+  {"q": "村口的孩子以为他是什么人？", "qEn": "Who did the children at the village think he was?", "choices": [["客人", "A visitor"], ["他们的老师", "Their teacher"]], "para": 9, "quote": "老爷爷，您是从哪里来的客人啊"}
+]

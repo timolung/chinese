@@ -1,0 +1,5 @@
+[
+  {"q": "黛玉住的地方离宝玉远吗？", "qEn": "Does Daiyu live far from Baoyu?", "choices": [["不远", "No"], ["很远", "Yes, very far"]], "para": 1, "quote": "黛玉住的潇湘馆离宝玉住的怡红院不远"},
+  {"q": "宝玉说他心里有谁？", "qEn": "Who does Baoyu say is in his heart?", "choices": [["只有黛玉", "Only Daiyu"], ["只有宝钗", "Only Baochai"]], "para": 15, "quote": "你放心。我心里只有你"},
+  {"q": "黛玉的父母还在吗？", "qEn": "Are Daiyu's parents alive?", "choices": [["不在了", "No"], ["还在", "Yes"]], "para": 22, "quote": "黛玉没有父亲了，也没有母亲了"}
+]

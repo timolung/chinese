@@ -1,0 +1,5 @@
+[
+  {"q": "贺知章回到家乡的时候，多大年纪了？", "qEn": "How old was He Zhizhang when he returned home?", "choices": [["八十六岁", "Eighty-six"], ["三十七岁", "Thirty-seven"]], "para": 7, "quote": "八十六岁的贺知章终于要回家了"},
+  {"q": "五十年以后，他的什么没有变？", "qEn": "What of his had not changed after fifty years?", "choices": [["口音", "His accent"], ["头发", "His hair"]], "para": 10, "quote": "口音没变，人却老了"},
+  {"q": "村口的孩子们问他什么？", "qEn": "What did the children at the village entrance ask him?", "choices": [["从哪里来", "Where he came from"], ["多大年纪了", "How old he was"]], "para": 11, "quote": "老爷爷，您是从哪里来的呀"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "“温”本来是什么意思？", "qEn": "What did \"温\" mean originally?", "choices": [["把冷了的饭菜再热一热", "To warm up cold food"], ["把新书放在桌子上", "To put a new book on the table"]], "para": 1, "quote": "它本来的意思是把冷了的饭菜再热一热"},
+  {"q": "孔子老年的时候特别喜欢哪本书？", "qEn": "Which book did Confucius love in old age?", "choices": [["《易经》", "The Book of Changes"], ["《三字经》", "The Three Character Classic"]], "para": 2, "quote": "他老年的时候特别喜欢《易经》"},
+  {"q": "孔子跟师襄学什么？", "qEn": "What did Confucius learn from Shi Xiang?", "choices": [["弹琴", "Playing the qin"], ["画画儿", "Painting"]], "para": 3, "quote": "他还跟一个叫师襄的人学弹琴"}
+]

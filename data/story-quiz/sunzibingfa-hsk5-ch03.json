@@ -1,0 +1,5 @@
+[
+  {"q": "孙子觉得最好的办法是什么？", "qEn": "What does Sunzi think is best?", "choices": [["不打就让敌人屈服", "Making the enemy yield without a fight"], ["攻击敌人的城", "Attacking the enemy's cities"]], "para": 2, "quote": "不通过战斗就让敌人屈服，这才是最高明中最高明的"},
+  {"q": "孙子觉得最差的办法是什么？", "qEn": "What does Sunzi think is worst?", "choices": [["攻城", "Attacking a city"], ["伐谋", "Attacking the enemy's plans"]], "para": 9, "quote": "围攻敌人的城池。这是最糟糕的选择"},
+  {"q": "了解敌人，也了解自己，会怎么样？", "qEn": "What if you know the enemy and yourself?", "choices": [["没有危险", "You are in no danger"], ["一定会输", "You are sure to lose"]], "para": 19, "quote": "了解敌人，也了解自己，打一百次仗都不会有危险"}
+]

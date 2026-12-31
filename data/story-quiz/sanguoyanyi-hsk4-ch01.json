@@ -1,0 +1,5 @@
+[
+  {"q": "刘备以前靠什么生活？", "qEn": "How did Liu Bei make a living before?", "choices": [["卖草鞋和草席", "Selling straw shoes and mats"], ["卖酒", "Selling wine"]], "para": 7, "quote": "靠编草鞋和卖草席来生活"},
+  {"q": "他们三个人在哪里结为兄弟？", "qEn": "Where did the three become brothers?", "choices": [["桃花园", "A peach garden"], ["小酒馆", "A small tavern"]], "para": 30, "quote": "张飞家后面的桃花园里"},
+  {"q": "三个人里，谁是大哥？", "qEn": "Who is the eldest brother of the three?", "choices": [["刘备", "Liu Bei"], ["张飞", "Zhang Fei"]], "para": 34, "quote": "因为刘备年纪最大，所以他是大哥"}
+]

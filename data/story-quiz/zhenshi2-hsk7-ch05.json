@@ -1,0 +1,5 @@
+[
+  {"q": "曼彻斯特的工人们写信给谁？", "qEn": "Whom did the workers of Manchester write to?", "choices": [["美国总统林肯", "President Lincoln"], ["法国的国王", "The king of France"]], "para": 7, "quote": "致美国总统，亚伯拉罕·林肯"},
+  {"q": "棉花没有了，很多工人怎么样了？", "qEn": "What happened to many workers when the cotton ran out?", "choices": [["没有了工作", "They had no work"], ["当了军人", "They became soldiers"]], "para": 4, "quote": "有三十三万工人没有工作"},
+  {"q": "林肯收到信以后，回信了吗？", "qEn": "Did Lincoln answer the letter?", "choices": [["写了回信", "Yes, he wrote back"], ["没有回信", "No"]], "para": 11, "quote": "十九天以后，林肯写了回信"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "年轻人看见女孩儿的时候，她手里拿着什么？", "qEn": "What was the girl holding when the young man saw her?", "choices": [["花", "Flowers"], ["书", "A book"]], "para": 0, "quote": "女孩儿手里拿着花"},
+  {"q": "婴宁跟谁住在一起？", "qEn": "Who does Yingning live with?", "choices": [["一个老妈妈", "An old woman"], ["她的姐姐", "Her older sister"]], "para": 2, "quote": "跟一个老妈妈住在一起"},
+  {"q": "后来，年轻人和婴宁怎么样了？", "qEn": "What happened to the young man and Yingning later?", "choices": [["结婚了", "They got married"], ["没有再见面", "They did not meet again"]], "para": 4, "quote": "他们结婚了"}
+]

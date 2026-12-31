@@ -1,0 +1,5 @@
+[
+  {"q": "贾政为什么打宝玉？", "qEn": "Why does Jia Zheng beat Baoyu?", "choices": [["宝玉不好好读书", "Baoyu doesn't study"], ["宝玉丢了玉", "Baoyu lost the jade"]], "para": 13, "quote": "\"你不好好读书！\""},
+  {"q": "谁来了以后，贾政不敢再打了？", "qEn": "Whose arrival made Jia Zheng stop?", "choices": [["贾母", "Grandmother Jia"], ["黛玉", "Daiyu"]], "para": 22, "quote": "贾母的眼泪一下子就流出来了"},
+  {"q": "宝钗给宝玉带来了什么？", "qEn": "What did Baochai bring Baoyu?", "choices": [["药", "Medicine"], ["书", "Books"]], "para": 38, "quote": "她带了一盒药"}
+]

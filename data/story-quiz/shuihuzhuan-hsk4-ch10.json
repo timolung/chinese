@@ -1,0 +1,5 @@
+[
+  {"q": "李逵最喜欢谁？", "qEn": "Whom does Li Kui like most?", "choices": [["宋江", "Song Jiang"], ["老虎", "Tigers"]], "para": 3, "quote": "李逵最喜欢的人就是宋江"},
+  {"q": "李逵的母亲怎么了？", "qEn": "What happened to Li Kui's mother?", "choices": [["被老虎吃了", "Tigers ate her"], ["跟他上了梁山", "She went up Liangshan with him"]], "para": 19, "quote": "他的母亲被老虎吃了"},
+  {"q": "李逵杀了几只老虎？", "qEn": "How many tigers did Li Kui kill?", "choices": [["四只", "Four"], ["一只", "One"]], "para": 21, "quote": "李逵杀了四只老虎"}
+]

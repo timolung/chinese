@@ -1,0 +1,5 @@
+[
+  {"q": "打仗的时候，应该攻击敌人的哪里？", "qEn": "Where should you attack the enemy?", "choices": [["弱的地方", "Where he is weak"], ["强的地方", "Where he is strong"]], "para": 2, "quote": "攻击敌人虚弱的地方，避开敌人强大的地方"},
+  {"q": "敌人不知道你要攻击哪里，就会怎么样？", "qEn": "What does the enemy do when he doesn't know where you will attack?", "choices": [["到处都防守", "Defend everywhere"], ["马上回家", "Go home at once"]], "para": 5, "quote": "敌人不知道你要攻击哪里，他就到处都要防守"},
+  {"q": "孙子说，打仗应该像什么？", "qEn": "What does Sunzi say fighting should be like?", "choices": [["水", "Water"], ["火", "Fire"]], "para": 8, "quote": "打仗的最高水平是\"像水一样\""}
+]

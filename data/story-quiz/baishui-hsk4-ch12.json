@@ -1,0 +1,5 @@
+[
+  {"q": "夜里，黄大山下去做什么？", "qEn": "What did Huang Dashan go down to do at night?", "choices": [["把有鱼的碗拿上来", "Bring up the bowls with the fish on them"], ["找他的弟弟", "Look for his brother"]], "para": 4, "quote": "他要把那些有鱼的碗拿上来"},
+  {"q": "医生说，黄大山多少岁了？", "qEn": "How old is Huang Dashan, according to the doctor?", "choices": [["九十四岁", "Ninety-four"], ["四十九岁", "Forty-nine"]], "para": 6, "quote": "老人九十四岁了"},
+  {"q": "黄大河是黄大山的什么人？", "qEn": "Who is Huang Dahe to Huang Dashan?", "choices": [["弟弟", "His younger brother"], ["儿子", "His son"]], "para": 9, "quote": "家里的人，只有河那边的弟弟"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "愚公想挖什么？", "qEn": "What does Yugong want to dig away?", "choices": [["门前的两座山", "The two mountains by his door"], ["村子里的路", "The village road"]], "para": 5, "quote": "我们把门前的这两座山挖了"},
+  {"q": "他们把石头和土扔到哪里？", "qEn": "Where do they throw the stones and earth?", "choices": [["海里", "Into the sea"], ["村子里", "Into the village"]], "para": 8, "quote": "扔到渤海里去"},
+  {"q": "智叟觉得愚公挖山这件事怎么样？", "qEn": "What does Zhisou think of Yugong's digging?", "choices": [["很可笑", "It is laughable"], ["很聪明", "It is clever"]], "para": 13, "quote": "觉得这是天底下最可笑的事情"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "第一种学生像什么？", "qEn": "What is the first kind of student like?", "choices": [["一个装满了书的箱子", "A box full of books"], ["一辆很快的汽车", "A very fast car"]], "para": 2, "quote": "他像一个装满了书的箱子"},
+  {"q": "孔子一天不吃不睡，一直在想，有用吗？", "qEn": "Confucius spent a day thinking without food or sleep. Did it help?", "choices": [["一点儿用都没有", "Not at all"], ["很有用", "Very much"]], "para": 3, "quote": "一直在想，结果一点儿用都没有"},
+  {"q": "孔子一开始觉得颜回怎么样？", "qEn": "What did Confucius think of Yan Hui at first?", "choices": [["有点儿笨", "A bit slow"], ["太爱说话", "Too talkative"]], "para": 5, "quote": "孔子一开始觉得他有点儿笨"}
+]

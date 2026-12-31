@@ -1,0 +1,5 @@
+[
+  {"q": "宝钗生病的时候会怎么样？", "qEn": "What happens when Baochai is ill?", "choices": [["咳嗽", "She coughs"], ["不能走路", "She can't walk"]], "para": 1, "quote": "一生病就咳嗽"},
+  {"q": "做“冷香丸”要先找什么？", "qEn": "What must be found first to make \"Cold Fragrance Pills\"?", "choices": [["花", "Flowers"], ["鱼", "Fish"]], "para": 2, "quote": "要做这个药，得先找花"},
+  {"q": "下雨的晚上，宝钗让人给黛玉送来什么？", "qEn": "What did Baochai send Daiyu on the rainy night?", "choices": [["燕窝和糖", "Bird's nest and sugar"], ["书和笔", "Books and pens"]], "para": 8, "quote": "送来一大包燕窝，还有一包雪白的糖"}
+]

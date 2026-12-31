@@ -1,0 +1,5 @@
+[
+  {"q": "孙子说，最差的办法是什么？", "qEn": "What is the worst way, according to Sunzi?", "choices": [["打对方的城", "Attack the other side's cities"], ["让对方没有朋友", "Leave the other side without friends"]], "para": 1, "quote": "最差的，是打对方的城"},
+  {"q": "墨子走了多长时间去见楚王？", "qEn": "How long did Mozi walk to see the king of Chu?", "choices": [["十天十夜", "Ten days and ten nights"], ["一个小时", "One hour"]], "para": 3, "quote": "走了十天十夜"},
+  {"q": "最后，楚王打宋国了吗？", "qEn": "Did the king of Chu attack Song in the end?", "choices": [["没有打", "No"], ["打了", "Yes"]], "para": 5, "quote": "好吧，我不打宋国了"}
+]

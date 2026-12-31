@@ -1,0 +1,5 @@
+[
+  {"q": "贾家让宝玉和谁结婚？", "qEn": "Whom does the Jia family have Baoyu marry?", "choices": [["宝钗", "Baochai"], ["黛玉", "Daiyu"]], "para": 1, "quote": "贾家正式做了一个决定：让宝玉和宝钗结婚"},
+  {"q": "宝玉丢了什么？", "qEn": "What has Baoyu lost?", "choices": [["他的玉", "His jade"], ["他的书", "His books"]], "para": 4, "quote": "他的通灵宝玉忽然不见了"},
+  {"q": "骗宝玉的办法是谁想的？", "qEn": "Who thought of the way to trick Baoyu?", "choices": [["凤姐", "Xifeng"], ["宝钗", "Baochai"]], "para": 11, "quote": "凤姐想了一个办法"}
+]

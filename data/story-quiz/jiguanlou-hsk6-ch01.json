@@ -1,0 +1,5 @@
+[
+  {"q": "机关楼一共有几层？", "qEn": "How many floors does the tower have?", "choices": [["七层", "Seven"], ["三层", "Three"]], "para": 0, "quote": "一共七层"},
+  {"q": "小云在米里摸到了什么？", "qEn": "What did Xiaoyun find in the rice?", "choices": [["一个小木盒和一张纸", "A small wooden box and a note"], ["一把钥匙和一封信", "A key and a letter"]], "para": 5, "quote": "却在米里摸到了一个小木盒，还有一张纸"},
+  {"q": "爷爷去了哪里？", "qEn": "Where did Grandpa go?", "choices": [["机关楼里", "Into the tower"], ["海边", "To the seaside"]], "para": 6, "quote": "小云：我入楼了"}
+]

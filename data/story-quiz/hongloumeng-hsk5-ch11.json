@@ -1,0 +1,5 @@
+[
+  {"q": "袭人原来是谁的丫鬟？", "qEn": "Whose maid was Xiren before?", "choices": [["贾母的", "Grandmother Jia's"], ["王夫人的", "Lady Wang's"]], "para": 2, "quote": "是贾母身边的丫鬟，后来被派到宝玉这里来的"},
+  {"q": "宝玉的衣服烧了一个洞，谁补好了？", "qEn": "Who mended the hole burned in Baoyu's garment?", "choices": [["晴雯", "Qingwen"], ["外面的裁缝", "A tailor from outside"]], "para": 26, "quote": "晴雯就这样，披着一件薄薄的衣服，坐在灯下补那件衣服"},
+  {"q": "谁把晴雯赶出了贾府？", "qEn": "Who drove Qingwen out of the house?", "choices": [["王夫人", "Lady Wang"], ["袭人", "Xiren"]], "para": 39, "quote": "王夫人突然下了一道命令：把晴雯赶出贾府"}
+]

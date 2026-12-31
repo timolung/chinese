@@ -1,0 +1,5 @@
+[
+  {"q": "王生让那个女人住在哪里？", "qEn": "Where did Wang Sheng let the woman live?", "choices": [["自己家里", "In his own home"], ["朋友家里", "At a friend's home"]], "para": 3, "quote": "你可以住在我家里"},
+  {"q": "道士给了王生什么东西挂在门上？", "qEn": "What did the Daoist give Wang Sheng to hang on the door?", "choices": [["拂尘", "A fly whisk"], ["一张画", "A picture"]], "para": 17, "quote": "道士把自己手里的拂尘给了他"},
+  {"q": "谁去找人救王生？", "qEn": "Who went to find someone to save Wang Sheng?", "choices": [["他的妻子", "His wife"], ["他的父母", "His parents"]], "para": 20, "quote": "但是她听说那个道士可以帮忙，就去找道士"}
+]

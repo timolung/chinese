@@ -1,0 +1,5 @@
+[
+  {"q": "孔子觉得自己是圣人吗？", "qEn": "Did Confucius think of himself as a sage?", "choices": [["不觉得", "No"], ["觉得", "Yes"]], "para": 0, "quote": "他本人从来不以圣人自居"},
+  {"q": "很穷的学生，孔子愿意教吗？", "qEn": "Was Confucius willing to teach poor students?", "choices": [["愿意", "Yes"], ["不愿意", "No"]], "para": 1, "quote": "贫富如何，他都愿意教"},
+  {"q": "对不同的学生，孔子的回答一样吗？", "qEn": "Did Confucius give different students the same answer?", "choices": [["不一样", "No"], ["都一样", "Yes, always"]], "para": 2, "quote": "同样的问题，他对不同的学生给出不同的回答"}
+]

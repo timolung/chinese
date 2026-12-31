@@ -1,0 +1,5 @@
+[
+  {"q": "孙子说，打仗是什么样的事？", "qEn": "What kind of matter is war, according to Sunzi?", "choices": [["国家的大事", "A big matter for the country"], ["一件小事", "A small matter"]], "para": 0, "quote": "打仗是国家的大事"},
+  {"q": "打仗以前要想几件事？", "qEn": "How many things must you think about before a war?", "choices": [["五件", "Five"], ["十件", "Ten"]], "para": 1, "quote": "要想五件事"},
+  {"q": "考试以前准备好了，会怎么样？", "qEn": "What happens if you prepare well before an exam?", "choices": [["考试的时候不怕", "You are not afraid during the exam"], ["考试的时候很怕", "You are very afraid during the exam"]], "para": 4, "quote": "考试以前准备好了，考试的时候就不怕"}
+]

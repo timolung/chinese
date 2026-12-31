@@ -1,0 +1,5 @@
+[
+  {"q": "通灵宝玉变回了什么？", "qEn": "What did the jade turn back into?", "choices": [["一块大石头", "A big stone"], ["一个人", "A person"]], "para": 1, "quote": "它变回了一块大石头"},
+  {"q": "石头上面刻满了什么？", "qEn": "What was the stone covered with?", "choices": [["文字", "Writing"], ["花", "Flowers"]], "para": 4, "quote": "石头上面刻满了密密麻麻的文字"},
+  {"q": "谁把石头上的故事抄了下来？", "qEn": "Who copied down the story on the stone?", "choices": [["一个和尚", "A monk"], ["宝玉的爸爸", "Baoyu's father"]], "para": 17, "quote": "有一天，一个和尚从这里经过"}
+]

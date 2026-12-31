@@ -1,0 +1,5 @@
+[
+  {"q": "孔子离开鲁国以后，去了很多国家，一共多少年？", "qEn": "For how many years did Confucius travel after leaving Lu?", "choices": [["十四年", "Fourteen"], ["两年", "Two"]], "para": 2, "quote": "之后的十四年，他带着弟子周游列国"},
+  {"q": "那些国家重用孔子了吗？", "qEn": "Did those states give Confucius an important post?", "choices": [["没有", "No"], ["重用了", "Yes"]], "para": 2, "quote": "但始终没有得到重用"},
+  {"q": "《论语》是谁整理的？", "qEn": "Who put the Analects together?", "choices": [["孔子的弟子们", "Confucius's students"], ["鲁国的国君", "The ruler of Lu"]], "para": 4, "quote": "他的弟子们将他的言行整理成《论语》"}
+]

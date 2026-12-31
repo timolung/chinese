@@ -1,0 +1,5 @@
+[
+  {"q": "子羽长得怎么样？", "qEn": "What did Ziyu look like?", "choices": [["不好看", "Not good-looking"], ["很好看", "Very good-looking"]], "para": 1, "quote": "有一个学生长得不好看，叫子羽"},
+  {"q": "后来，子羽去了哪里？", "qEn": "Where did Ziyu go later?", "choices": [["南方", "The south"], ["北方", "The north"]], "para": 2, "quote": "后来，他去了南方"},
+  {"q": "后来，孔子说自己看对子羽了吗？", "qEn": "Later, did Confucius say he had judged Ziyu rightly?", "choices": [["没有，他看错了", "No, he had judged him wrongly"], ["看对了", "Yes"]], "para": 3, "quote": "对子羽，我看错了"}
+]

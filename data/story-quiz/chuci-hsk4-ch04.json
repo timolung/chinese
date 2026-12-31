@@ -1,0 +1,5 @@
+[
+  {"q": "诗里说，什么过得很快？", "qEn": "What does the poem say passes quickly?", "choices": [["时间", "Time"], ["大船", "A big boat"]], "para": 7, "quote": "屈原先写了时间过得很快"},
+  {"q": "屈原为什么流眼泪？", "qEn": "Why does Qu Yuan weep?", "choices": [["人民的生活太苦", "The people's life is too hard"], ["他找不到朋友", "He can't find his friends"]], "para": 9, "quote": "因为他看到人民的生活太苦了"},
+  {"q": "前面的路很长，屈原会怎么做？", "qEn": "The road ahead is long. What will Qu Yuan do?", "choices": [["一直寻找", "Keep on searching"], ["回家休息", "Go home and rest"]], "para": 11, "quote": "可是屈原说他会一直寻找"}
+]

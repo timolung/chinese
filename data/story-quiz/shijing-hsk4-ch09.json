@@ -1,0 +1,5 @@
+[
+  {"q": "西周的都城后来变成了什么？", "qEn": "What did the capital of the Western Zhou turn into?", "choices": [["种东西的地方", "A place where crops grow"], ["一个大饭馆", "A big restaurant"]], "para": 6, "quote": "看到那里已经变成了种东西的地方"},
+  {"q": "写诗的人心情怎么样？", "qEn": "How did the writer of the poem feel?", "choices": [["非常难过", "Very sad"], ["非常高兴", "Very happy"]], "para": 6, "quote": "他非常难过，写下了这个诗"},
+  {"q": "诗里哪句话一直出现？", "qEn": "Which sentence keeps coming back in the poem?", "choices": [["天上的天，是谁做了这些", "Heaven above, who did all this"], ["今天天气真好", "The weather is so nice today"]], "para": 13, "quote": "\"天上的天，是谁做了这些\"一直出现"}
+]

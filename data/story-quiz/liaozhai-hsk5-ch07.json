@@ -1,0 +1,5 @@
+[
+  {"q": "王六郎是怎么死的？", "qEn": "How did Wang Liulang die?", "choices": [["掉进河里淹死的", "He drowned in the river"], ["生病死的", "He died of an illness"]], "para": 8, "quote": "六年前我在这条河里淹死了"},
+  {"q": "王六郎把抱着孩子的女人拉下水了吗？", "qEn": "Did Wang Liulang pull the woman with the child under?", "choices": [["没有", "No"], ["拉下去了", "Yes"]], "para": 30, "quote": "但最后，我把她托住了"},
+  {"q": "后来，王六郎成了什么？", "qEn": "What did Wang Liulang become later?", "choices": [["招远县的土地神", "The local god of Zhaoyuan"], ["一个渔夫", "A fisherman"]], "para": 36, "quote": "封我做招远县的土地神"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "学做碗，分几个阶段？", "qEn": "How many stages are there in learning to make bowls?", "choices": [["三个", "Three"], ["十个", "Ten"]], "para": 2, "quote": "学做碗，分三个阶段"},
+  {"q": "黄大山做好了碗，然后做了什么？", "qEn": "Huang Dashan finished his bowl. What did he do then?", "choices": [["把它打坏了", "He broke it"], ["把它卖了", "He sold it"]], "para": 11, "quote": "他看了看，却用手把它打坏了"},
+  {"q": "那天晚上，小马做碗的时候，想给谁用？", "qEn": "Who did Xiao Ma want the bowl to be for as he made it that evening?", "choices": [["妈妈", "His mother"], ["黄大河", "Huang Dahe"]], "para": 15, "quote": "这个碗，要给妈妈用"}
+]

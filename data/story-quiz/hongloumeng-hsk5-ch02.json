@@ -1,0 +1,5 @@
+[
+  {"q": "荣国府真正的当家人是谁？", "qEn": "Who really runs the Rongguo mansion?", "choices": [["贾母", "Grandmother Jia"], ["贾珍", "Jia Zhen"]], "para": 7, "quote": "而是一位老太太——贾母"},
+  {"q": "贾母最喜欢什么？", "qEn": "What does Grandmother Jia love most?", "choices": [["热闹", "Lively company"], ["安静", "Quiet"]], "para": 11, "quote": "贾母最大的爱好是热闹"},
+  {"q": "贾珠怎么了？", "qEn": "What happened to Jia Zhu?", "choices": [["生病去世了", "He fell ill and died"], ["去南方当官了", "He became an official in the south"]], "para": 27, "quote": "他很早就因病去世了"}
+]

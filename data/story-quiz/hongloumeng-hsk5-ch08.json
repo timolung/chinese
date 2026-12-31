@@ -1,0 +1,5 @@
+[
+  {"q": "宝玉送给黛玉什么？", "qEn": "What did Baoyu give Daiyu?", "choices": [["两条旧手帕", "Two old handkerchiefs"], ["一把金锁", "A gold lock"]], "para": 14, "quote": "宝玉送了黛玉两条旧手帕"},
+  {"q": "宝玉认真地对黛玉说了哪句话？", "qEn": "What did Baoyu say to Daiyu in earnest?", "choices": [["你放心", "Set your heart at rest"], ["你走吧", "Go away"]], "para": 29, "quote": "\"你放心。\""},
+  {"q": "王夫人想让宝玉和谁结婚？", "qEn": "Whom does Lady Wang want Baoyu to marry?", "choices": [["宝钗", "Baochai"], ["黛玉", "Daiyu"]], "para": 39, "quote": "而王夫人的心里，已经选定了宝钗"}
+]

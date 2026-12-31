@@ -1,0 +1,5 @@
+[
+  {"q": "给亭子起名字的是谁？", "qEn": "Who gave the pavilion its name?", "choices": [["欧阳修", "Ouyang Xiu"], ["山里的和尚", "The monk in the hills"]], "para": 1, "quote": "给亭子起名字的是欧阳修自己"},
+  {"q": "“醉翁”是什么意思？", "qEn": "What does \"醉翁\" mean?", "choices": [["喝醉的老头儿", "A drunken old man"], ["打鱼的年轻人", "A young fisherman"]], "para": 2, "quote": "就是喝醉的老头儿"},
+  {"q": "欧阳修想要的不是酒，是什么？", "qEn": "Ouyang Xiu wants not wine but what?", "choices": [["山和水的美", "The beauty of hills and water"], ["很多钱", "A lot of money"]], "para": 3, "quote": "他想要的不是酒，是山和水的美"}
+]

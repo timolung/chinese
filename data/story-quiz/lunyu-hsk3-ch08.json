@@ -1,0 +1,5 @@
+[
+  {"q": "子贡觉得，自己跟颜回比，谁更好？", "qEn": "Who does Zigong think is better, himself or Yan Hui?", "choices": [["颜回", "Yan Hui"], ["自己", "Himself"]], "para": 2, "quote": "我怎么敢跟他比"},
+  {"q": "颜回的生活怎么样？", "qEn": "What was Yan Hui's life like?", "choices": [["很穷，可是很快乐", "Poor but happy"], ["很有钱，可是不快乐", "Rich but unhappy"]], "para": 3, "quote": "别人都受不了这种生活，他却一直很快乐"},
+  {"q": "宰予做了什么，让老师生气？", "qEn": "What did Zai Yu do that made the teacher angry?", "choices": [["白天睡大觉", "Slept in the daytime"], ["忘了老师的名字", "Forgot the teacher's name"]], "para": 4, "quote": "宰予白天睡大觉"}
+]

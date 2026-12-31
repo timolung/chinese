@@ -1,0 +1,5 @@
+[
+  {"q": "贺知章回来的时候，多少岁了？", "qEn": "How old was He Zhizhang when he came back?", "choices": [["八十多岁", "Over eighty"], ["三十多岁", "Over thirty"]], "para": 1, "quote": "他回来的时候，已经八十多岁了"},
+  {"q": "他的头发怎么样了？", "qEn": "What about his hair?", "choices": [["白了", "It had turned white"], ["跟以前一样", "It was the same as before"]], "para": 2, "quote": "可是头发已经白了"},
+  {"q": "那几个孩子认识他吗？", "qEn": "Did the children know him?", "choices": [["不认识", "No"], ["认识", "Yes"]], "para": 3, "quote": "他们看见他，都不认识"}
+]

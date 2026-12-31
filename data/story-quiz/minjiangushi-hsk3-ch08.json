@@ -1,0 +1,5 @@
+[
+  {"q": "愚公想把什么搬走？", "qEn": "What does Yugong want to move?", "choices": [["两座大山", "Two big mountains"], ["自己的房子", "His own house"]], "para": 2, "quote": "这两座山挡住了我们的路"},
+  {"q": "智叟觉得愚公怎么样？", "qEn": "What did Zhisou think of Yugong?", "choices": [["太笨了", "That he was too foolish"], ["很聪明", "That he was clever"]], "para": 8, "quote": "愚公啊愚公，你真是太笨了"},
+  {"q": "最后，山是谁搬走的？", "qEn": "Who moved the mountains in the end?", "choices": [["两个大力士", "Two very strong men"], ["村子里的小孩", "The village children"]], "para": 12, "quote": "他派了两个大力士下来"}
+]

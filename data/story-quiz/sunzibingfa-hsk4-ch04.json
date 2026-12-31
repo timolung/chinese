@@ -1,0 +1,5 @@
+[
+  {"q": "会打仗的人先做什么？", "qEn": "What does a good fighter do first?", "choices": [["让自己不被打败", "Makes sure he can't be beaten"], ["马上攻击敌人", "Attacks the enemy at once"]], "para": 0, "quote": "先让自己不可能被打败"},
+  {"q": "防守的时候，应该像什么？", "qEn": "What should defence be like?", "choices": [["藏在地下", "Hidden under the ground"], ["从天上打下来", "Striking from the sky"]], "para": 5, "quote": "防守的时候，要像藏在深深的地下一样"},
+  {"q": "好的将军是靠运气赢的吗？", "qEn": "Does a good general win by luck?", "choices": [["不是", "No"], ["是", "Yes"]], "para": 6, "quote": "好的将军打仗不靠运气"}
+]

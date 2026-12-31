@@ -1,0 +1,5 @@
+[
+  {"q": "许姓渔夫打鱼的时候，先做什么？", "qEn": "What does the fisherman Xu do before he fishes?", "choices": [["倒一杯酒", "Pour out a cup of wine"], ["唱一首歌", "Sing a song"]], "para": 0, "quote": "都会带一壶酒，先倒一杯酒在地上"},
+  {"q": "王六郎其实是什么？", "qEn": "What is Wang Liulang really?", "choices": [["鬼", "A ghost"], ["老师", "A teacher"]], "para": 13, "quote": "我不是活人。我是一个鬼"},
+  {"q": "那个抱着孩子的女人掉进水里以后，死了吗？", "qEn": "Did the woman with the child die after falling into the water?", "choices": [["没有死", "No"], ["死了", "Yes"]], "para": 26, "quote": "但是母子都安全"}
+]

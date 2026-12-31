@@ -1,0 +1,5 @@
+[
+  {"q": "叶公最喜欢什么？", "qEn": "What did Lord Ye like most?", "choices": [["龙", "Dragons"], ["马", "Horses"]], "para": 0, "quote": "叶公最大的爱好就是龙"},
+  {"q": "真龙为什么来找叶公？", "qEn": "Why did the real dragon come to Lord Ye?", "choices": [["因为听说叶公喜欢龙", "Because it heard he liked dragons"], ["因为想喝水", "Because it wanted to drink"]], "para": 4, "quote": "世界上居然有人这么喜欢我！我一定要去看看他"},
+  {"q": "看到真龙以后，叶公做了什么？", "qEn": "What did Lord Ye do when he saw the real dragon?", "choices": [["跑了出去", "Ran away"], ["请它喝茶", "Invited it for tea"]], "para": 10, "quote": "他大叫一声，头也不回地跑了出去"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "故事里，老人送给王什么？", "qEn": "In the tale, what did the old man give the king?", "choices": [["一个白碗", "A white bowl"], ["一个金碗", "A gold bowl"]], "para": 1, "quote": "一位老人送给他一个白碗"},
+  {"q": "北京的那个碗，下面有几条鱼？", "qEn": "How many fish are under the bowl in Beijing?", "choices": [["两条", "Two"], ["一条", "One"]], "para": 6, "quote": "下面不是一条鱼，是两条"},
+  {"q": "金主席小时候，家里怎么样？", "qEn": "What was Chairman Jin's home like when he was a child?", "choices": [["很穷", "Very poor"], ["很有钱", "Very rich"]], "para": 14, "quote": "我小时候，家里很穷，共六口人"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "宝玉交的朋友琪官是做什么的？", "qEn": "What does Baoyu's friend Qiguan do?", "choices": [["唱戏的", "He sings opera"], ["看病的", "He is a doctor"]], "para": 2, "quote": "宝玉和一个叫琪官的唱戏的人交了朋友"},
+  {"q": "宝玉挨打的时候，谁最先赶到？", "qEn": "Who arrived first when Baoyu was being beaten?", "choices": [["贾母", "Grandmother Jia"], ["宝钗", "Baochai"]], "para": 22, "quote": "贾母是最先赶到的"},
+  {"q": "宝玉养伤养了多久才下地？", "qEn": "How long was Baoyu in bed with his wounds?", "choices": [["半个多月", "More than half a month"], ["一天", "One day"]], "para": 52, "quote": "宝玉躺在床上养了半个多月才能下地"}
+]

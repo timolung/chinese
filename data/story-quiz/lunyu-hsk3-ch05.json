@@ -1,0 +1,5 @@
+[
+  {"q": "看到别人的优点，应该怎么做？", "qEn": "What should you do when you see someone's strong points?", "choices": [["跟着学", "Learn from them"], ["不告诉别人", "Tell nobody"]], "para": 0, "quote": "我看到他们的优点，就跟着学"},
+  {"q": "孔子参加大礼的时候，常常做什么？", "qEn": "What did Confucius keep doing at the state ceremony?", "choices": [["问问题", "Asking questions"], ["睡觉", "Sleeping"]], "para": 3, "quote": "看见什么都要问"},
+  {"q": "项橐在路中间用土做了什么？", "qEn": "What did Xiang Tuo build from earth in the middle of the road?", "choices": [["一座城", "A city"], ["一辆车", "A cart"]], "para": 4, "quote": "在路中间用土做了一座城"}
+]

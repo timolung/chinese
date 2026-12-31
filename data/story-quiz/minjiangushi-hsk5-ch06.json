@@ -1,0 +1,5 @@
+[
+  {"q": "“年”最喜欢吃什么？", "qEn": "What does Nian most like to eat?", "choices": [["小孩子", "Children"], ["水果", "Fruit"]], "para": 6, "quote": "尤其偏爱小孩子"},
+  {"q": "老人在谁的家里住了一晚？", "qEn": "In whose house did the old man stay the night?", "choices": [["一个老太太家", "An old woman's"], ["村长家", "The village head's"]], "para": 12, "quote": "如果你肯让我在你家住一晚"},
+  {"q": "什么颜色让年害怕？", "qEn": "Which colour frightens Nian?", "choices": [["红色", "Red"], ["绿色", "Green"]], "para": 22, "quote": "门上贴着两张大大的红纸"}
+]

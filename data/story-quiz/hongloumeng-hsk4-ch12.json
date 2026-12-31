@@ -1,0 +1,5 @@
+[
+  {"q": "贾家现在有什么问题？", "qEn": "What is the Jia family's problem now?", "choices": [["钱不够了", "There isn't enough money"], ["人太少了", "There are too few people"]], "para": 4, "quote": "钱慢慢地就不够了"},
+  {"q": "谁想帮家里少花一些钱？", "qEn": "Who tried to help the family spend less?", "choices": [["探春", "Tanchun"], ["迎春", "Yingchun"]], "para": 16, "quote": "她试过帮忙管家，想省一些钱"},
+  {"q": "黛玉觉得好日子会很长吗？", "qEn": "Does Daiyu think the good days will last?", "choices": [["不会", "No"], ["会", "Yes"]], "para": 26, "quote": "好日子不会太长的"}
+]

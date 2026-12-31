@@ -1,0 +1,5 @@
+[
+  {"q": "小雨收到的新碗，是从哪里寄来的？", "qEn": "Where was Xiaoyu's new bowl sent from?", "choices": [["白水县", "Baishui County"], ["北京", "Beijing"]], "para": 0, "quote": "还是从白水县寄来的"},
+  {"q": "有一家大公司想买老碗，碗厂的人卖了吗？", "qEn": "A big company wanted to buy the old bowl. Did the factory people sell it?", "choices": [["没有卖", "No"], ["卖了", "Yes"]], "para": 6, "quote": "我们作出了决定：不卖"},
+  {"q": "新碗的下面写着什么？", "qEn": "What is written under the new bowl?", "choices": [["此碗有家", "This bowl has a home"], ["此碗无名", "This bowl has no name"]], "para": 12, "quote": "写的是：“此碗有家。”"}
+]

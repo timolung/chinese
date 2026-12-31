@@ -1,0 +1,5 @@
+[
+  {"q": "贾家谁最有地位？", "qEn": "Who has the highest standing in the Jia family?", "choices": [["贾母", "Grandmother Jia"], ["贾赦", "Jia She"]], "para": 6, "quote": "是整个家族里面最有地位的人"},
+  {"q": "宝玉出生的时候，嘴里有什么？", "qEn": "What was in Baoyu's mouth when he was born?", "choices": [["一块玉", "A piece of jade"], ["很多花", "Flowers"]], "para": 16, "quote": "他的嘴里面含着一块玉"},
+  {"q": "宝玉的爸爸是谁？", "qEn": "Who is Baoyu's father?", "choices": [["贾政", "Jia Zheng"], ["贾珍", "Jia Zhen"]], "para": 13, "quote": "贾政的妻子是王夫人"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "故事里，谁对金子多看了一眼？", "qEn": "Who in the story took another look at the gold?", "choices": [["华歆", "Hua Xin"], ["管宁", "Guan Ning"]], "para": 2, "quote": "他只是因为华歆对金子多看了一眼"},
+  {"q": "管宁后来跟华歆怎么样了？", "qEn": "What did Guan Ning do about Hua Xin?", "choices": [["不再做朋友", "Stopped being friends with him"], ["成了更好的朋友", "Became a closer friend"]], "para": 2, "quote": "立刻分开不再做朋友"},
+  {"q": "后来，谁做了大人物？", "qEn": "Who became an important man later?", "choices": [["华歆", "Hua Xin"], ["管宁", "Guan Ning"]], "para": 3, "quote": "管宁隐居不出，华歆做了大人物"}
+]

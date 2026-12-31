@@ -1,0 +1,5 @@
+[
+  {"q": "这是什么时候的事？", "qEn": "When does this take place?", "choices": [["秋天的晚上", "An autumn evening"], ["夏天的早上", "A summer morning"]], "para": 0, "quote": "秋天的晚上，雨刚停"},
+  {"q": "柳永要怎么去南边？", "qEn": "How is Liu Yong going south?", "choices": [["坐船", "By boat"], ["坐飞机", "By plane"]], "para": 0, "quote": "柳永要坐船去南边了"},
+  {"q": "谁来送他？", "qEn": "Who came to see him off?", "choices": [["他喜欢的人", "The person he loves"], ["他的老师", "His teacher"]], "para": 0, "quote": "他喜欢的人来送他"}
+]

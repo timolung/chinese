@@ -1,0 +1,5 @@
+[
+  {"q": "孙子把地形分成了几种？", "qEn": "Into how many kinds does Sunzi divide the ground?", "choices": [["六种", "Six"], ["两种", "Two"]], "para": 1, "quote": "孙子把地形分成了六种"},
+  {"q": "“挂”地是什么样的地方？", "qEn": "What is \"hanging\" ground like?", "choices": [["去容易，回来难", "Easy to go, hard to come back"], ["去难，回来容易", "Hard to go, easy to come back"]], "para": 3, "quote": "你去的时候容易，回来的时候难"},
+  {"q": "“支”地，应该去吗？", "qEn": "Should you go to \"branching\" ground?", "choices": [["不要去", "No"], ["应该去", "Yes"]], "para": 4, "quote": "你去也不利，敌人来也不利。这种地方不要去"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "屈原是哪个国家的人？", "qEn": "Which state was Qu Yuan from?", "choices": [["楚国", "Chu"], ["秦国", "Qin"]], "para": 3, "quote": "屈原出生在楚国一个非常重要的家庭"},
+  {"q": "楚怀王去了秦国以后，回来了吗？", "qEn": "Did King Huai come back from Qin?", "choices": [["再也没有回来", "No, never"], ["很快就回来了", "Yes, soon"]], "para": 20, "quote": "就被秦国不让走了，再也没有回来"},
+  {"q": "现在，每年什么节日大家会纪念屈原？", "qEn": "At which festival is Qu Yuan remembered every year?", "choices": [["端午节", "The Dragon Boat Festival"], ["春节", "The Spring Festival"]], "para": 43, "quote": "每年端午节的时候，这里会举办大型的纪念活动"}
+]

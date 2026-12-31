@@ -1,0 +1,5 @@
+[
+  {"q": "诗人经过了什么地方？", "qEn": "What place did the poet pass?", "choices": [["旧都", "The old capital"], ["一座新桥", "A new bridge"]], "para": 6, "quote": "经过旧都的地方"},
+  {"q": "诗人看到那里长满了东西，心情怎么样？", "qEn": "How did the poet feel seeing the place all overgrown?", "choices": [["很悲伤", "Sad"], ["很高兴", "Happy"]], "para": 6, "quote": "心中充满了对故国的悲伤"},
+  {"q": "诗里的“我”走路走得怎么样？", "qEn": "How does the \"I\" of the poem walk?", "choices": [["很慢", "Slowly"], ["很快", "Quickly"]], "para": 11, "quote": "诗人在废的地方中慢慢地走，脚步沉重"}
+]

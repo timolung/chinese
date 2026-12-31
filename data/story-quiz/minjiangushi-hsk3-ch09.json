@@ -1,0 +1,5 @@
+[
+  {"q": "以前天上有几个太阳？", "qEn": "How many suns were there in the sky once?", "choices": [["十个", "Ten"], ["两个", "Two"]], "para": 0, "quote": "很久很久以前，天上有十个太阳"},
+  {"q": "后羿射下来几个太阳？", "qEn": "How many suns did Hou Yi shoot down?", "choices": [["九个", "Nine"], ["一个", "One"]], "para": 17, "quote": "他一共射了九支箭。九个太阳从天上掉了下来"},
+  {"q": "十个太阳一起出来，大地怎么样了？", "qEn": "What happened to the earth when all ten suns came out?", "choices": [["河流都干了", "The rivers dried up"], ["下起了大雪", "It snowed hard"]], "para": 5, "quote": "河流干了，湖泊干了"}
+]

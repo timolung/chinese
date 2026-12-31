@@ -1,0 +1,5 @@
+[
+  {"q": "宝玉想做官吗？", "qEn": "Does Baoyu want to be an official?", "choices": [["不想", "No"], ["很想", "Yes, very much"]], "para": 8, "quote": "我不想做官。做官的人太假了"},
+  {"q": "贾政要打宝玉的时候，谁来保护他？", "qEn": "Who protects Baoyu when Jia Zheng wants to beat him?", "choices": [["贾母", "Grandmother Jia"], ["贾珍", "Jia Zhen"]], "para": 21, "quote": "要是打坏了我的宝玉，我跟他没完"},
+  {"q": "小丫鬟打碎了花瓶，宝玉说什么？", "qEn": "A maid broke a vase. What did Baoyu say?", "choices": [["别罚她", "Don't punish her"], ["赶她出去", "Throw her out"]], "para": 28, "quote": "他走过去说：\"别罚她了"}
+]

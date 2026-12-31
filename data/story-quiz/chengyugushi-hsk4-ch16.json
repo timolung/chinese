@@ -1,0 +1,5 @@
+[
+  {"q": "朋友看到酒杯里有什么？", "qEn": "What did the friend see in the wine cup?", "choices": [["一条小蛇", "A little snake"], ["一条小鱼", "A little fish"]], "para": 4, "quote": "我看到酒杯里有一条小蛇"},
+  {"q": "酒杯里的“蛇”其实是什么？", "qEn": "What was the \"snake\" in the cup really?", "choices": [["弓的影子", "The reflection of a bow"], ["一根头发", "A hair"]], "para": 8, "quote": "你看到的蛇就是墙上那张弓的影子"},
+  {"q": "知道了原因以后，朋友怎么样了？", "qEn": "What happened to the friend once he knew the reason?", "choices": [["病好了", "He got well"], ["病得更严重了", "He got worse"]], "para": 9, "quote": "知道了真的原因以后，他的病一下子就好了"}
+]

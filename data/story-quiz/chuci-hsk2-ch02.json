@@ -1,0 +1,5 @@
+[
+  {"q": "《离骚》是谁写的？", "qEn": "Who wrote \"The Lament\"?", "choices": [["屈原", "Qu Yuan"], ["他的学生", "His student"]], "para": 0, "quote": "《离骚》是屈原写的"},
+  {"q": "诗里，天上的门开了吗？", "qEn": "In the poem, did heaven's gate open?", "choices": [["没有开", "No"], ["开了", "Yes"]], "para": 3, "quote": "可是天上的门也不开"},
+  {"q": "他从天上往下看，看见了什么？", "qEn": "What did he see when he looked down from the sky?", "choices": [["楚国", "The state of Chu"], ["大海", "The sea"]], "para": 4, "quote": "忽然往下一看，看见了楚国"}
+]

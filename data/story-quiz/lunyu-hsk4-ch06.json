@@ -1,0 +1,5 @@
+[
+  {"q": "孔子觉得看到了不如做什么？", "qEn": "What does Confucius think is better than seeing?", "choices": [["自己去做", "Doing it yourself"], ["听别人说", "Hearing about it"]], "para": 0, "quote": "看到了，不如亲自做到"},
+  {"q": "孔子批评什么样的人？", "qEn": "What kind of people does Confucius criticise?", "choices": [["只背书不去做的人", "Those who only recite and don't act"], ["做事太快的人", "Those who act too fast"]], "para": 1, "quote": "他批评那些只是背诵经典却不去实践的人"},
+  {"q": "子路做事快吗？", "qEn": "Is Zilu quick to act?", "choices": [["特别快", "Yes, very quick"], ["特别慢", "No, very slow"]], "para": 2, "quote": "他的学生子路行动特别快"}
+]

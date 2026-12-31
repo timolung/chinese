@@ -1,0 +1,5 @@
+[
+  {"q": "谁带着大象经过？", "qEn": "Who came by with an elephant?", "choices": [["一个商人", "A merchant"], ["一个老师", "A teacher"]], "para": 1, "quote": "一个商人带着一头大象经过他们住的地方"},
+  {"q": "第二个盲人摸到了耳朵，他说大象像什么？", "qEn": "The second blind man touched an ear. What did he say an elephant is like?", "choices": [["扇子", "A fan"], ["绳子", "A rope"]], "para": 4, "quote": "大象分明像一把巨大的扇子"},
+  {"q": "一共有几个盲人摸了大象？", "qEn": "How many blind men touched the elephant?", "choices": [["六个", "Six"], ["两个", "Two"]], "para": 9, "quote": "六个盲人各执己见，互不相让"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "第一个盲人摸到了大象的什么？", "qEn": "What part of the elephant did the first blind man touch?", "choices": [["腿", "A leg"], ["耳朵", "An ear"]], "para": 3, "quote": "第一个盲人摸到了大象的腿"},
+  {"q": "摸到鼻子的盲人说，大象像什么？", "qEn": "What did the man who touched the trunk say it was like?", "choices": [["一条长长的蛇", "A long snake"], ["一面墙", "A wall"]], "para": 5, "quote": "大象像一条长长的蛇"},
+  {"q": "有人摸到大象的全部吗？", "qEn": "Did anyone touch the whole elephant?", "choices": [["没有", "No"], ["有一个人摸到了", "Yes, one of them"]], "para": 9, "quote": "没有人摸到大象的全部"}
+]

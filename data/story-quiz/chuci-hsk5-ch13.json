@@ -1,0 +1,5 @@
+[
+  {"q": "在楚辞里，香草代表什么？", "qEn": "What do fragrant plants stand for in the Chuci?", "choices": [["美德", "Virtue"], ["爱情", "Love"]], "para": 2, "quote": "各种香草代表着不同的美德"},
+  {"q": "人们在哪个节日纪念屈原？", "qEn": "At which festival do people remember Qu Yuan?", "choices": [["端午节", "The Dragon Boat Festival"], ["春节", "The Spring Festival"]], "para": 24, "quote": "屈原和端午节之间的联系，是中国文化中一个独特的现象"},
+  {"q": "《诗经》是哪里的作品？", "qEn": "Where does the Book of Songs come from?", "choices": [["北方", "The north"], ["南方", "The south"]], "para": 13, "quote": "北方（黄河流域）"}
+]

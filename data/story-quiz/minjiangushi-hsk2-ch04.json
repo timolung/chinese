@@ -1,0 +1,5 @@
+[
+  {"q": "祝英台为什么穿男人的衣服？", "qEn": "Why did Zhu Yingtai wear men's clothes?", "choices": [["想去学校读书", "She wanted to go to school"], ["想去找工作", "She wanted to find work"]], "para": 0, "quote": "祝英台很想去学校读书，可是古时候，女孩子不能上学"},
+  {"q": "山伯跟英台一起学习了几年？", "qEn": "How many years did Shanbo and Yingtai study together?", "choices": [["三年", "Three"], ["十年", "Ten"]], "para": 2, "quote": "他们一起学习了三年"},
+  {"q": "最后，从墓里飞出来的是什么？", "qEn": "What flew out of the grave in the end?", "choices": [["两只蝴蝶", "Two butterflies"], ["两只鹅", "Two geese"]], "para": 8, "quote": "两只蝴蝶从里面飞出来"}
+]

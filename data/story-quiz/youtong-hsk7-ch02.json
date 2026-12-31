@@ -1,0 +1,5 @@
+[
+  {"q": "朝廷每年送多少个孩子去美国？", "qEn": "How many children did the court send to America each year?", "choices": [["三十个", "Thirty"], ["三百个", "Three hundred"]], "para": 0, "quote": "每年送三十个孩子去美国"},
+  {"q": "容闳去哪里找愿意报名的孩子？", "qEn": "Where did Yung Wing go to find children willing to sign up?", "choices": [["香港和自己的老家", "Hong Kong and his own home town"], ["北京和东北", "Beijing and the northeast"]], "para": 5, "quote": "他去了香港"},
+  {"q": "在船上，孩子们想喝茶，送来的是什么？", "qEn": "On the ship the children wanted tea. What were they brought?", "choices": [["牛奶", "Milk"], ["酒", "Wine"]], "para": 10, "quote": "他们想喝茶，送来的是牛奶"}
+]

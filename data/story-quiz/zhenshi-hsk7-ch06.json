@@ -1,0 +1,5 @@
+[
+  {"q": "伊丽莎白是做什么工作的？", "qEn": "What was Elisabeth's job?", "choices": [["律师", "She was a lawyer"], ["医生", "She was a doctor"]], "para": 2, "quote": "她五十二岁，是一位律师"},
+  {"q": "她要写进宪法的五个词是什么意思？", "qEn": "What do the five words she wanted in the constitution mean?", "choices": [["男人和女人权利平等", "Men and women have equal rights"], ["妻子要听丈夫的", "Wives must obey their husbands"]], "para": 6, "quote": "就是：男人和女人权利平等"},
+  {"q": "一九四九年一月，委员们同意了吗？", "qEn": "Did the committee agree in January 1949?", "choices": [["都同意了", "Yes, everyone"], ["还是不同意", "No, still not"]], "para": 11, "quote": "众人都举起了手，没有一个人反对"}
+]

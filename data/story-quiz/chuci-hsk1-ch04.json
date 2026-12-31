@@ -1,0 +1,5 @@
+[
+  {"q": "《天问》里有多少个问题？", "qEn": "How many questions are in \"Questions to Heaven\"?", "choices": [["一百七十多个", "More than a hundred and seventy"], ["七个", "Seven"]], "para": 1, "quote": "一共有一百七十多个"},
+  {"q": "天回答他了吗？", "qEn": "Did heaven answer him?", "choices": [["没有回答", "No"], ["回答了", "Yes"]], "para": 3, "quote": "他问天，天没有回答"},
+  {"q": "现在，中国的什么也叫“天问”？", "qEn": "What else in China is now called \"Tianwen\"?", "choices": [["一个火星探测器", "A Mars probe"], ["一个火车站", "A train station"]], "para": 4, "quote": "中国有一个火星探测器，名字就叫“天问”"}
+]

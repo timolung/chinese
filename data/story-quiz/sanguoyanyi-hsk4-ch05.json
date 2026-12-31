@@ -1,0 +1,5 @@
+[
+  {"q": "小时候的曹操为什么假装生病？", "qEn": "Why did young Cao Cao pretend to be ill?", "choices": [["让父亲不相信叔叔", "So his father wouldn't believe his uncle"], ["不想去上学", "He didn't want to go to school"]], "para": 4, "quote": "父亲再也不相信叔叔说的关于曹操的坏话了"},
+  {"q": "荀彧原来在谁那里做事？", "qEn": "Whom did Xun Yu work for before?", "choices": [["袁绍", "Yuan Shao"], ["董卓", "Dong Zhuo"]], "para": 15, "quote": "他原来在袁绍那里做事"},
+  {"q": "曹操把天子接到了哪里？", "qEn": "Where did Cao Cao bring the emperor?", "choices": [["许昌", "Xuchang"], ["长安", "Chang'an"]], "para": 24, "quote": "到了自己的根据地许昌"}
+]

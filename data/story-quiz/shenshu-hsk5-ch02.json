@@ -1,0 +1,5 @@
+[
+  {"q": "小石在哪里工作？", "qEn": "Where does Xiaoshi work?", "choices": [["旅馆", "At the inn"], ["学校", "At the school"]], "para": 2, "quote": "我叫小石，在旅馆工作"},
+  {"q": "夜里的第三声是什么？", "qEn": "What was the third sound in the night?", "choices": [["水的声音", "The sound of water"], ["狗的叫声", "A dog barking"]], "para": 22, "quote": "第三声来了，很轻，是水的声音"},
+  {"q": "那位“老朋友”其实是什么？", "qEn": "What is the \"old friend\" really?", "choices": [["一棵树", "A tree"], ["一位老人", "An old man"]], "para": 26, "quote": "那是一棵树。"}
+]

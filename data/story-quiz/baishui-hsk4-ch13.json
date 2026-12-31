@@ -1,0 +1,5 @@
+[
+  {"q": "李长生家的女人带来了什么？", "qEn": "What did the woman from Li Changsheng's family bring?", "choices": [["爷爷的本子", "Her grandfather's notebook"], ["一个新碗", "A new bowl"]], "para": 2, "quote": "带来了爷爷的本子"},
+  {"q": "钱老师的机器能看见什么？", "qEn": "What can Teacher Qian's machine see?", "choices": [["眼睛看不见的颜色", "Colours the eye can't see"], ["很远的地方", "Faraway places"]], "para": 6, "quote": "这台机器能看见眼睛看不见的颜色"},
+  {"q": "那个碗下面，其实有几条鱼？", "qEn": "How many fish are really under that bowl?", "choices": [["两条", "Two"], ["三条", "Three"]], "para": 8, "quote": "都是两条鱼。"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "这些中国工人去了哪个国家干活儿？", "qEn": "In which country did these Chinese workers work?", "choices": [["法国", "France"], ["英国", "England"]], "para": 7, "quote": "到了法国，他们修路，修铁路"},
+  {"q": "一开始，晏阳初帮大家做什么？", "qEn": "What did Yan Yangchu do for them at first?", "choices": [["写信", "Write letters"], ["做饭", "Cook"]], "para": 9, "quote": "他的工作很简单：帮大家写信"},
+  {"q": "后来，他教大家多少个字？", "qEn": "How many characters did he teach them later?", "choices": [["一千个", "One thousand"], ["十个", "Ten"]], "para": 12, "quote": "再教最常用的字，一共选了一千个"}
+]

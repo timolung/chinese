@@ -1,0 +1,5 @@
+[
+  {"q": "那天，县政府里的双方在谈什么？", "qEn": "What did the two sides at the county office talk about?", "choices": [["碗厂要不要卖", "Whether to sell the bowl factory"], ["要不要修铁路", "Whether to build a railway"]], "para": 0, "quote": "白水县的老碗厂要不要卖"},
+  {"q": "小马给大家看了什么？", "qEn": "What did Xiao Ma show everyone?", "choices": [["一张图", "A map"], ["一本小说", "A novel"]], "para": 5, "quote": "我给大家看一张图"},
+  {"q": "金主席把图放反以后，想把酒店建在哪里？", "qEn": "After turning his plan round, where does Chairman Jin want the hotel?", "choices": [["碗厂后面的山边", "By the hill behind the factory"], ["碗厂前面", "In front of the factory"]], "para": 15, "quote": "碗厂在前面，酒店在后面的山边"}
+]

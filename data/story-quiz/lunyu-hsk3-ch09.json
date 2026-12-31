@@ -1,0 +1,5 @@
+[
+  {"q": "孔子多少岁的时候决定要学习？", "qEn": "At what age did Confucius decide to study?", "choices": [["十五岁", "Fifteen"], ["五十岁", "Fifty"]], "para": 1, "quote": "十五岁，他决定要学习"},
+  {"q": "孔子三十岁的时候，做什么？", "qEn": "What did Confucius do when he was thirty?", "choices": [["开始教书", "He began to teach"], ["当大官", "He was a high official"]], "para": 3, "quote": "他只是开始教书了"},
+  {"q": "“学无止境”这四个字是孔子说的吗？", "qEn": "Did Confucius say the words \"学无止境\"?", "choices": [["不是，是后来的人说的", "No, people said it later"], ["是孔子说的", "Yes, he did"]], "para": 6, "quote": "“学无止境”这四个字不是孔子说的，是后来的人说的"}
+]

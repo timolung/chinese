@@ -1,0 +1,5 @@
+[
+  {"q": "那座老房子的墙上画着什么？", "qEn": "What was painted on the walls of the old house?", "choices": [["天和地", "Heaven and earth"], ["汽车和飞机", "Cars and planes"]], "para": 1, "quote": "墙上画着天和地"},
+  {"q": "屈原问，月亮的肚子里为什么有什么？", "qEn": "Qu Yuan asked why there is what in the moon's belly?", "choices": [["一只兔子", "A rabbit"], ["一条鱼", "A fish"]], "para": 3, "quote": "月亮的肚子里为什么有一只兔子"},
+  {"q": "听说，他把问题写在了哪里？", "qEn": "Where is he said to have written his questions?", "choices": [["墙上", "On the wall"], ["手上", "On his hand"]], "para": 5, "quote": "听说，他把这些问题写在了墙上"}
+]

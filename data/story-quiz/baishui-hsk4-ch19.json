@@ -1,0 +1,5 @@
+[
+  {"q": "网络上的假碗是用什么做的？", "qEn": "How were the fake bowls on the internet made?", "choices": [["机器", "By machine"], ["手", "By hand"]], "para": 2, "quote": "懂碗的人一看就知道，那是机器做的"},
+  {"q": "热水冲进碗里，出现了什么？", "qEn": "What appeared when hot water was poured into the bowl?", "choices": [["第二条鱼", "A second fish"], ["四个字", "Four characters"]], "para": 17, "quote": "第二条鱼出来了"},
+  {"q": "那个卖假碗的年轻人想做什么？", "qEn": "What does the young man who sold fake bowls want?", "choices": [["学做碗", "To learn to make bowls"], ["买碗厂", "To buy the factory"]], "para": 21, "quote": "也做不出来。我想……我想学"}
+]

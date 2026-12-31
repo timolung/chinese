@@ -1,0 +1,5 @@
+[
+  {"q": "足球教练为什么读《孙子兵法》？", "qEn": "Why do football coaches read \"The Art of War\"?", "choices": [["想知道怎么赢比赛", "To learn how to win a match"], ["想学画画儿", "To learn to paint"]], "para": 1, "quote": "足球教练读它，想知道怎么赢下一场比赛"},
+  {"q": "一九七二年，人们在哪里发现了很多竹简？", "qEn": "Where were many bamboo slips found in 1972?", "choices": [["一座古墓里", "In an old tomb"], ["一条大河里", "In a big river"]], "para": 2, "quote": "人们在山东的一座古墓里发现了很多竹简"},
+  {"q": "孙子说得最多的是什么？", "qEn": "What does Sunzi talk about most?", "choices": [["怎么不打", "How not to fight"], ["怎么打", "How to fight"]], "para": 3, "quote": "孙子说得最多的不是怎么打，是怎么不打"}
+]

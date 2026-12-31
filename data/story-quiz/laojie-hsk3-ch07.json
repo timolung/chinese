@@ -1,5 +1,5 @@
 [
-  {"q": "大家开始时为什么帮不了飞飞？", "qEn": "Why can't anyone help Feifei at first?", "choices": [["他说不清楚家在哪儿", "He can't say clearly where his home is"], ["他一直在哭，不愿意说话", "He keeps crying and won't talk"], ["他不想回家", "He doesn't want to go home"]], "para": 12},
-  {"q": "为什么来了很多属狗的男人？", "qEn": "Why do so many men born in the Year of the Dog come?", "choices": [["他们想帮忙", "They want to help"], ["他们都有小狗", "They all have dogs"], ["他们要吃面条儿", "They want to eat noodles"]], "para": 21},
-  {"q": "孩子们为什么叫他“属什么经理”？", "qEn": "Why do the children call him \"Manager What's-Your-Animal\"?", "choices": [["他常常问孩子属什么", "He often asks children what their animal is"], ["他总是忘了自己属什么", "He always forgets his own animal"], ["他很怕狗", "He is very afraid of dogs"]], "para": 27}
+  {"q": "飞飞属什么？", "qEn": "What is Feifei's animal sign?", "choices": [["狗", "Dog"], ["鸡", "Rooster"]], "para": 16, "quote": "“我属狗！”飞飞马上说"},
+  {"q": "为什么来了很多属狗的男人？", "qEn": "Why do so many men born in the Year of the Dog come?", "choices": [["他们想帮忙", "They want to help"], ["他们要吃面条儿", "They want to eat noodles"]], "para": 21, "quote": "可是我也属狗，来看看你们需要不需要帮忙"},
+  {"q": "孩子们为什么叫他“属什么经理”？", "qEn": "Why do the children call him \"Manager What's-Your-Animal\"?", "choices": [["他常常问孩子属什么", "He often asks children what their animal is"], ["他很怕狗", "He is very afraid of dogs"]], "para": 27, "quote": "每个来夜市的孩子，他都要问一句：“你属什么？”"}
 ]

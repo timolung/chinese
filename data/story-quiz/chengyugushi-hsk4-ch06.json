@@ -1,0 +1,5 @@
+[
+  {"q": "勾践在对手那里过了几年？", "qEn": "How many years did Goujian spend with his enemy?", "choices": [["三年", "Three"], ["三十年", "Thirty"]], "para": 2, "quote": "勾践在对手那里过了三年非常痛苦的生活"},
+  {"q": "回国以后，他每天吃饭以前先尝什么？", "qEn": "Back home, what did he taste before every meal?", "choices": [["苦胆", "A bitter gall bladder"], ["糖", "Sugar"]], "para": 5, "quote": "他都要先尝一口苦胆的味道"},
+  {"q": "最后，勾践打赢了吗？", "qEn": "Did Goujian win in the end?", "choices": [["打赢了", "Yes"], ["又打输了", "No, he lost again"]], "para": 8, "quote": "勾践终于带着自己的军队，打败了对手"}
+]

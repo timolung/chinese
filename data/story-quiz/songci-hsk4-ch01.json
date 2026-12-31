@@ -1,0 +1,5 @@
+[
+  {"q": "苏轼是在哪个节日的晚上写这首词的？", "qEn": "On which festival night did Su Shi write this?", "choices": [["中秋节", "The Mid-Autumn Festival"], ["春节", "The Spring Festival"]], "para": 7, "quote": "这首词写于1076年中秋节的晚上"},
+  {"q": "那天晚上，苏轼很想谁？", "qEn": "Whom did Su Shi miss that night?", "choices": [["弟弟", "His younger brother"], ["老师", "His teacher"]], "para": 7, "quote": "非常想念弟弟，就写下了这首千古名作"},
+  {"q": "他为什么不飞到天上去？", "qEn": "Why doesn't he fly up to the sky?", "choices": [["怕天上太冷", "He fears it is too cold there"], ["怕天上太热", "He fears it is too hot there"]], "para": 9, "quote": "可是他又害怕天上太冷了"}
+]

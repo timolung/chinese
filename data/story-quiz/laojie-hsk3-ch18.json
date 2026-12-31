@@ -1,5 +1,5 @@
 [
-  {"q": "大海弄错了什么？", "qEn": "What did Dahai get wrong?", "choices": [["信息发给了每个人", "The messages went to everyone"], ["他用错了药", "He used the wrong medicine"], ["他去错了菜地", "He went to the wrong field"]], "para": 3},
-  {"q": "老师为什么很满意？", "qEn": "Why is the teacher so pleased?", "choices": [["很多人开始关心菜", "Many people started to care about the vegetables"], ["大海的菜最大", "Dahai's vegetables are the biggest"], ["大海卖菜的收入最多", "Dahai earned the most from his vegetables"]], "para": 13},
-  {"q": "飞飞为什么又吃饭了？", "qEn": "Why does Feifei start eating again?", "choices": [["小白给他发了信息", "Little White sent him a message"], ["大家都放下了筷子", "Everyone put down their chopsticks"], ["他不喜欢小白了", "He no longer likes Little White"]], "para": 18}
+  {"q": "大海弄错了什么？", "qEn": "What did Dahai get wrong?", "choices": [["信息发给了每个人", "The messages went to everyone"], ["他去错了菜地", "He went to the wrong field"]], "para": 3, "quote": "信息没有发给他一个人，发给了老街的每个人"},
+  {"q": "老师为什么很满意？", "qEn": "Why is the teacher so pleased?", "choices": [["很多人开始关心菜", "Many people started to care about the vegetables"], ["大海的菜最大", "Dahai's vegetables are the biggest"]], "para": 13, "quote": "你的科技增加了人。现在的农业，最大的难题不是菜，是没有人关心菜"},
+  {"q": "飞飞给最大的菜起了什么名字？", "qEn": "What name did Feifei give the biggest vegetable?", "choices": [["小白", "Little White"], ["小花", "Little Flower"]], "para": 8, "quote": "最大的叫小白"}
 ]

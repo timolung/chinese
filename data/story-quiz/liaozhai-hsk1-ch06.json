@@ -1,0 +1,5 @@
+[
+  {"q": "陆判的脸是什么颜色的？", "qEn": "What colour is Judge Lu's face?", "choices": [["绿色的", "Green"], ["白色的", "White"]], "para": 1, "quote": "绿脸，红胡子"},
+  {"q": "陆判给朱先生换了什么？", "qEn": "What did Judge Lu change for Mr Zhu?", "choices": [["心", "His heart"], ["手", "His hand"]], "para": 4, "quote": "你的心不好用，我给你换了一个"},
+  {"q": "换了以后，朱先生读书怎么样？", "qEn": "How was Mr Zhu's reading after the change?", "choices": [["读什么都记得住", "He remembered everything he read"], ["读什么都记不住", "He remembered nothing he read"]], "para": 4, "quote": "从那天起，他读什么都记得住"}
+]

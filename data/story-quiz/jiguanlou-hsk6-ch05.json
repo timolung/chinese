@@ -1,0 +1,5 @@
+[
+  {"q": "小云在五楼发现，爷爷伤了哪里？", "qEn": "On the fifth floor, what did Xiaoyun work out that Grandpa had hurt?", "choices": [["手", "His hand"], ["眼睛", "His eyes"]], "para": 4, "quote": "看来爷爷只是伤了手"},
+  {"q": "写信的周大明是什么人？", "qEn": "Who was Zhou Daming, who wrote the letter?", "choices": [["一名军人", "A soldier"], ["一位医生", "A doctor"]], "para": 5, "quote": "我叫周大明，是部队里的一名军人"},
+  {"q": "那天夜里，钟响了以后发生了什么？", "qEn": "What happened that night after the bell rang?", "choices": [["地震", "An earthquake"], ["大火", "A big fire"]], "para": 11, "quote": "过了不到十分钟，地动了"}
+]

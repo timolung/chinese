@@ -1,0 +1,5 @@
+[
+  {"q": "《国殇》写的是谁？", "qEn": "Who is \"Hymn to the Fallen\" about?", "choices": [["为国家死去的战士", "Soldiers who died for their country"], ["天上的神", "The gods in the sky"]], "para": 4, "quote": "只有《国殇》写的是人——为国家为国死去的战士"},
+  {"q": "诗里，敌人多得像什么？", "qEn": "In the poem, the enemies are as many as what?", "choices": [["天上的云", "The clouds in the sky"], ["树上的叶子", "The leaves on the trees"]], "para": 5, "quote": "敌人多得像天上的云"},
+  {"q": "诗里的战士最后怎么样了？", "qEn": "What happens to the soldiers in the poem in the end?", "choices": [["都死了", "They all die"], ["都回家了", "They all go home"]], "para": 7, "quote": "诗的后半部分，战士们都死了"}
+]

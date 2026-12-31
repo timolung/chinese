@@ -1,0 +1,5 @@
+[
+  {"q": "刘禹锡的房间怎么样？", "qEn": "What is Liu Yuxi's room like?", "choices": [["很小", "Very small"], ["很大", "Very big"]], "para": 0, "quote": "刘禹锡的房间很小"},
+  {"q": "门口的草是什么颜色的？", "qEn": "What colour is the grass by the door?", "choices": [["绿的", "Green"], ["白的", "White"]], "para": 4, "quote": "门口的草是绿的"},
+  {"q": "来他家的是什么人？", "qEn": "What kind of people come to his home?", "choices": [["有学问的人", "Learned people"], ["不会看书的人", "People who can't read"]], "para": 4, "quote": "来他家的，都是有学问的人"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "楚国在中国的什么地方？", "qEn": "Which part of China was Chu in?", "choices": [["南方", "The south"], ["北方", "The north"]], "para": 2, "quote": "楚国在中国的南方"},
+  {"q": "楚国的人喜欢用什么来装饰自己？", "qEn": "What did the people of Chu like to adorn themselves with?", "choices": [["花和草", "Flowers and herbs"], ["石头", "Stones"]], "para": 8, "quote": "楚国的人特别喜欢用花和草来装饰自己"},
+  {"q": "楚国的人主要吃什么？", "qEn": "What did the people of Chu mainly eat?", "choices": [["大米", "Rice"], ["面包", "Bread"]], "para": 16, "quote": "楚国的人以吃大米为主"}
+]

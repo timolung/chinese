@@ -1,0 +1,5 @@
+[
+  {"q": "女娲用什么做了小人？", "qEn": "What did Nüwa make the little people from?", "choices": [["泥土", "Earth"], ["石头", "Stone"]], "para": 3, "quote": "她从地上抓了一把泥土"},
+  {"q": "天上裂开了一个大洞，女娲用什么补天？", "qEn": "The sky cracked open. What did Nüwa mend it with?", "choices": [["五种颜色的石头", "Stones of five colours"], ["白色的云", "White clouds"]], "para": 11, "quote": "找到了五种颜色的石头"},
+  {"q": "最后，女娲变成了什么？", "qEn": "What did Nüwa turn into in the end?", "choices": [["一座山", "A mountain"], ["一条河", "A river"]], "para": 17, "quote": "她躺在大地上，变成了一座山"}
+]

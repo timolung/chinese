@@ -1,0 +1,5 @@
+[
+  {"q": "詹天佑在耶鲁学的是什么？", "qEn": "What did Zhan Tianyou study at Yale?", "choices": [["修铁路", "Building railways"], ["画画儿", "Painting"]], "para": 0, "quote": "詹天佑在耶鲁学的是修铁路"},
+  {"q": "他修的铁路从北京到哪里？", "qEn": "Where did his railway from Beijing go?", "choices": [["张家口", "Zhangjiakou"], ["上海", "Shanghai"]], "para": 2, "quote": "从北京往西北走，到张家口去"},
+  {"q": "最难的那一段，铁路是什么形状的？", "qEn": "What shape is the railway on the hardest stretch?", "choices": [["一个“人”字", "The character 人"], ["一个圆圈", "A circle"]], "para": 6, "quote": "正好是一个“人”字"}
+]

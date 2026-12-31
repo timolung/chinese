@@ -1,0 +1,5 @@
+[
+  {"q": "成立诗社是谁的主意？", "qEn": "Whose idea was the poetry club?", "choices": [["探春", "Tanchun"], ["宝玉", "Baoyu"]], "para": 1, "quote": "探春忽然有了一个主意"},
+  {"q": "大家在诗社里做什么？", "qEn": "What do they do in the club?", "choices": [["写诗比赛", "Compete at writing poems"], ["唱歌跳舞", "Sing and dance"]], "para": 2, "quote": "一起写诗比赛。写得好的有奖"},
+  {"q": "黛玉把落下来的花怎么了？", "qEn": "What did Daiyu do with the fallen flowers?", "choices": [["埋在土里", "She buried them in the earth"], ["放在水里", "She put them in the water"]], "para": 25, "quote": "她轻轻地把花瓣放进坑里面，用土盖好"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "用老法子做一个碗，要多长时间？", "qEn": "How long does it take to make a bowl the old way?", "choices": [["两个月", "Two months"], ["两分钟", "Two minutes"]], "para": 4, "quote": "机器做一个碗只要两分钟，用老法做，要两个月"},
+  {"q": "现在全县谁还会这种老法？", "qEn": "Who in the county still knows the old way?", "choices": [["黄大山", "Huang Dashan"], ["张奶奶", "Grandma Zhang"]], "para": 6, "quote": "全县只有一个人会，就是黄大山"},
+  {"q": "那十年里，黄师傅每天做什么？", "qEn": "What did Master Huang do every day in those ten years?", "choices": [["打扫厕所", "Clean toilets"], ["在商店卖碗", "Sell bowls in a shop"]], "para": 8, "quote": "每天只能打扫厕所，共打扫了十年"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "《九章》一共有几首诗？", "qEn": "How many poems are in the \"Nine Pieces\"?", "choices": [["九首", "Nine"], ["两首", "Two"]], "para": 0, "quote": "《九章》真的是九首诗"},
+  {"q": "《橘颂》写的是什么？", "qEn": "What is the \"Ode to the Orange Tree\" about?", "choices": [["一棵橘子树", "An orange tree"], ["一条大河", "A big river"]], "para": 1, "quote": "他写的是一棵橘子树"},
+  {"q": "《哀郢》写的是哪一天？", "qEn": "Which day does \"Lament for Ying\" describe?", "choices": [["离开都城的那一天", "The day he left the capital"], ["回到都城的那一天", "The day he returned to the capital"]], "para": 2, "quote": "《哀郢》写的是离开都城的那一天"}
+]

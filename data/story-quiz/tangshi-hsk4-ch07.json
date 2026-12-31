@@ -1,0 +1,5 @@
+[
+  {"q": "诗里的清明节，天气怎么样？", "qEn": "What is the weather like at Qingming in the poem?", "choices": [["下雨", "Rainy"], ["下雪", "Snowy"]], "para": 7, "quote": "下起了一直不停不很的细雨"},
+  {"q": "诗人问牧童什么？", "qEn": "What does the poet ask the herd boy?", "choices": [["哪里有酒家", "Where there is a tavern"], ["哪里有医院", "Where there is a hospital"]], "para": 9, "quote": "请问这附近哪里有酒家"},
+  {"q": "牧童怎么回答诗人？", "qEn": "How does the herd boy answer the poet?", "choices": [["用手指向远方", "He points into the distance"], ["唱了一首歌", "He sings a song"]], "para": 10, "quote": "用小手指向了远方"}
+]

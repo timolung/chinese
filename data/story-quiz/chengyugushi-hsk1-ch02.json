@@ -1,0 +1,5 @@
+[
+  {"q": "他们一共有几杯酒？", "qEn": "How many cups of wine did they have?", "choices": [["一杯", "One"], ["十杯", "Ten"]], "para": 0, "quote": "他们有一杯酒"},
+  {"q": "第一个画好的人又给蛇画了什么？", "qEn": "What did the first one to finish add to the snake?", "choices": [["脚", "Feet"], ["衣服", "Clothes"]], "para": 3, "quote": "我再给蛇画几只脚"},
+  {"q": "最后，谁拿走了酒？", "qEn": "Who took the wine in the end?", "choices": [["第二个画好的人", "The second one to finish"], ["第一个画好的人", "The first one to finish"]], "para": 4, "quote": "第二个人已经画好了。那个人拿走了酒"}
+]

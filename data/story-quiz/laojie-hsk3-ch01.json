@@ -1,5 +1,5 @@
 [
-  {"q": "小雨为什么说拿画的不是坏人？", "qEn": "Why does Xiaoyu say it wasn't a bad person who took the painting?", "choices": [["因为钱还在", "Because the money is still there"], ["因为门没坏", "Because the door isn't broken"], ["因为墙是凉的", "Because the wall is cold"]], "para": 6},
-  {"q": "大海为什么把画拿走？", "qEn": "Why did Dahai take the painting away?", "choices": [["怕雨水把画打坏", "He was afraid the rain would ruin it"], ["想把画卖给别人", "He wanted to sell it to someone"], ["想学画画儿", "He wanted to learn to paint"]], "para": 13},
-  {"q": "高爷爷看了信上的日期，发现了什么？", "qEn": "What did Grandpa Gao find out from the date on the letter?", "choices": [["今年可以打开信了", "The letter can be opened this year"], ["信是昨天才写好的", "The letter was only written yesterday"], ["信不是给他的", "The letter isn't for him"]], "para": 19}
+  {"q": "小雨为什么说拿画的不是坏人？", "qEn": "Why does Xiaoyu say it wasn't a bad person who took the painting?", "choices": [["因为钱还在", "Because the money is still there"], ["因为门没有关", "Because the door wasn't shut"]], "para": 6, "quote": "坏人一定先拿钱"},
+  {"q": "大海为什么把画拿走？", "qEn": "Why did Dahai take the painting away?", "choices": [["怕雨水把画打坏", "He was afraid the rain would ruin it"], ["想把画卖给别人", "He wanted to sell it to someone"]], "para": 13, "quote": "画快被打坏了。爷爷已经睡了，我就把画拿下来"},
+  {"q": "高爷爷看了信上的日期，发现了什么？", "qEn": "What did Grandpa Gao find out from the date on the letter?", "choices": [["今年可以打开信了", "The letter can be opened this year"], ["信是昨天才写好的", "The letter was only written yesterday"]], "para": 19, "quote": "“五十年后，”他说，“就是今年。”"}
 ]

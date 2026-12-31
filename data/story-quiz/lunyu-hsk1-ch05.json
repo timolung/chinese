@@ -1,0 +1,5 @@
+[
+  {"q": "曾子是谁的学生？", "qEn": "Whose student was Zengzi?", "choices": [["孔子的学生", "Confucius's student"], ["爸爸的学生", "His father's student"]], "para": 0, "quote": "曾子是孔子的学生"},
+  {"q": "他什么时候问自己问题？", "qEn": "When did he ask himself the questions?", "choices": [["每天晚上", "Every evening"], ["每天早上", "Every morning"]], "para": 1, "quote": "每天晚上，他问自己三个问题"},
+  {"q": "他每天问自己几个问题？", "qEn": "How many questions did he ask himself each day?", "choices": [["三个", "Three"], ["九个", "Nine"]], "para": 1, "quote": "他问自己三个问题"}
+]

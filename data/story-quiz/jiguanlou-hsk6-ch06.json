@@ -1,0 +1,5 @@
+[
+  {"q": "爷爷在六楼做什么？", "qEn": "What was Grandpa doing on the sixth floor?", "choices": [["下棋", "Playing chess"], ["睡觉", "Sleeping"]], "para": 7, "quote": "您在这里坐了三天，就是为了下棋"},
+  {"q": "小云最后把五颗红棋子怎么了？", "qEn": "What did Xiaoyun do with the five red pieces in the end?", "choices": [["都拿下来", "She took them all off"], ["都往前走", "She moved them all forward"]], "para": 14, "quote": "最后，把它们全都拿了下来"},
+  {"q": "发言人说什么时候打开机关楼？", "qEn": "When does the spokesman say they will open the tower?", "choices": [["明天中午", "Tomorrow at noon"], ["下个月", "Next month"]], "para": 20, "quote": "明天中午十二点，我们将打开这座"}
+]

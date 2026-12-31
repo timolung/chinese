@@ -1,0 +1,5 @@
+[
+  {"q": "宝钗知道宝玉心里爱的是谁吗？", "qEn": "Does Baochai know whom Baoyu loves?", "choices": [["知道，是黛玉", "Yes, Daiyu"], ["不知道", "No"]], "para": 4, "quote": "她知道宝玉心里爱的是黛玉"},
+  {"q": "宝钗难过的时候，会告诉别人吗？", "qEn": "Does Baochai tell others when she is sad?", "choices": [["不会", "No"], ["会", "Yes"]], "para": 11, "quote": "宝钗把所有的情绪都藏在了心里"},
+  {"q": "宝钗的哥哥常常让家里人怎么样？", "qEn": "How does Baochai's brother affect the family?", "choices": [["很担心", "He makes them worry"], ["很放心", "He puts them at ease"]], "para": 29, "quote": "宝钗的哥哥薛蟠是她另一个沉重的负担"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "哥哥分家的时候，只给了牛郎什么？", "qEn": "What was all that his brother gave Niulang when they split the home?", "choices": [["一头老牛", "An old ox"], ["一座大房子", "A big house"]], "para": 1, "quote": "只给了牛郎一头老牛"},
+  {"q": "谁把织女带走了？", "qEn": "Who took Zhinü away?", "choices": [["王母娘娘", "The Queen Mother"], ["哥哥嫂子", "The brother and his wife"]], "para": 13, "quote": "王母娘娘带着很多人从天上下来了。他们一把抓住了织女"},
+  {"q": "他们一年能见几天？", "qEn": "How many days a year can they meet?", "choices": [["一天", "One"], ["一百天", "A hundred"]], "para": 23, "quote": "虽然一年只能见一天"}
+]

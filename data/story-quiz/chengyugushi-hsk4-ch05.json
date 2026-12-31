@@ -1,0 +1,5 @@
+[
+  {"q": "愚公想搬走什么？", "qEn": "What did Yugong want to move?", "choices": [["门前的两座大山", "The two mountains in front of his door"], ["家里的大石头", "The big stones in his house"]], "para": 2, "quote": "把门前的这两座山挖平"},
+  {"q": "愚公说，土和石头放到哪里？", "qEn": "Where did Yugong say the earth and stones would go?", "choices": [["大海里", "Into the sea"], ["智叟的家里", "To Zhisou's home"]], "para": 4, "quote": "愚公说：\"放到大海里去。\""},
+  {"q": "最后，是谁把山搬走了？", "qEn": "Who moved the mountains away in the end?", "choices": [["神派来的两个人", "Two men sent by a god"], ["智叟和他的妻子", "Zhisou and his wife"]], "para": 9, "quote": "他派了两个大力的人下来，把那两座山搬走了"}
+]

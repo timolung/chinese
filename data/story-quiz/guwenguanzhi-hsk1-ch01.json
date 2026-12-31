@@ -1,0 +1,5 @@
+[
+  {"q": "他忘了路，在水的两边看见了什么？", "qEn": "He lost his way. What did he see on both sides of the water?", "choices": [["桃花", "Peach blossoms"], ["很多人", "Many people"]], "para": 1, "quote": "他看见水的两边都是桃花"},
+  {"q": "那里的人多长时间没有出去了？", "qEn": "How long had the people there not gone out?", "choices": [["几百年", "Hundreds of years"], ["几天", "A few days"]], "para": 4, "quote": "他们已经几百年没有出去了"},
+  {"q": "后来他带人去找，找到那个地方了吗？", "qEn": "Later he took people to look for the place. Did they find it?", "choices": [["没有找到", "No"], ["找到了", "Yes"]], "para": 6, "quote": "后来，他带人去找那个地方，再也没有找到"}
+]

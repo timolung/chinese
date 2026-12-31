@@ -1,0 +1,5 @@
+[
+  {"q": "美猴王找了多少年才找到师父？", "qEn": "How many years did the Monkey King search for his master?", "choices": [["八年", "Eight"], ["一年", "One"]], "para": 7, "quote": "就这样找了整整八年"},
+  {"q": "“孙悟空”这个名字是谁取的？", "qEn": "Who gave him the name \"Sun Wukong\"?", "choices": [["菩提老祖", "Master Puti"], ["小男孩", "The little boy"]], "para": 25, "quote": "我再给你取一个名字……嗯，叫'悟空'吧"},
+  {"q": "师父最后为什么让孙悟空走？", "qEn": "Why did the master send Sun Wukong away?", "choices": [["他在别人面前表演本领", "He showed off his skills to others"], ["他学得太慢", "He learned too slowly"]], "para": 65, "quote": "不要在别人面前显示你的本领吗"}
+]
