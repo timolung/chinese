@@ -1,5 +1,5 @@
 [
   {"q": "诸葛亮想和谁联合？", "qEn": "With whom did Zhuge Liang want to ally?", "choices": [["孙权", "Sun Quan"], ["曹操", "Cao Cao"]], "para": 1, "quote": "联合东吴孙权，共同抵抗曹操"},
   {"q": "谁邀请诸葛亮去东吴？", "qEn": "Who invited Zhuge Liang to Eastern Wu?", "choices": [["鲁肃", "Lu Su"], ["刘琦", "Liu Qi"]], "para": 3, "quote": "主动邀请诸葛亮前往东吴面见孙权"},
-  {"q": "刘备和诸葛亮一起去东吴吗？", "qEn": "Did Liu Bei go to Wu with Zhuge Liang?", "choices": [["没有，诸葛亮一个人去", "No, Zhuge Liang went alone"], ["一起去", "Yes"]], "para": 4, "quote": "你孤身一人，如何应对"}
+  {"q": "刘备要和诸葛亮一起去东吴吗？", "qEn": "Is Liu Bei going to Wu with Zhuge Liang?", "choices": [["不，诸葛亮一个人去", "No, Zhuge Liang is going alone"], ["对，他们一起去", "Yes, they are going together"]], "para": 4, "quote": "你孤身一人，如何应对"}
 ]
