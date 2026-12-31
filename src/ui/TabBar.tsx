@@ -7,7 +7,7 @@ import { LESSONS_PATH } from "./lessonNavigation.ts";
 import { groupAt, GROUPS } from "./pages.ts";
 
 const ICONS: Record<string, string> = {
-  Learn: "M2 9.5 12 5l10 4.5L12 14zM6 11.5V16c2 2 10 2 12 0v-4.5M22 9.5V15", // a graduation hat
+  Learn: "M1.5 9 12 4l10.5 5L12 14zM6 11.2V17c0 1.6 2.7 2.9 6 2.9s6-1.3 6-2.9v-5.8M22.5 9v6", // a graduation hat
   Practice: "M8 12h8M5 6h3v12H5zM16 6h3v12h-3zM2 9.5v5M22 9.5v5", // a dumbbell
   Immerse: "M4 10h16v10H4zM4 10 3.2 6.3 18.7 3l.8 3.7zM8 5.3l2.5 3.4M13 4.2l2.5 3.4", // a clapperboard
   Me: "M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.5 3.5-6.5 8-6.5s8 2 8 6.5",
