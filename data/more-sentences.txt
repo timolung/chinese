@@ -581,3 +581,53 @@
 投 10062401 | 你 开始 投 简历 了 吗？ | Have you started sending out résumés?
 投入 | 她 唱 得 非常 投入。 | She was completely absorbed in her singing.
 鲜 | 这 碗 汤 真 鲜！ | This bowl of soup is really tasty!
+# HSK 5 meanings that had no sentence, and the last ones of HSK 1 to 4.
+辈 | 他们 那 一 辈 人 都 很 节约。 | People of their generation were all very thrifty.
+不得了 | 不得了 了， 着火 了！ | This is terrible, there's a fire!
+叉 | 请 在 错 的 答案 旁边 打 一 个 叉。 | Please put a cross next to the wrong answers.
+乘 10758568 | 二 乘 五 是 十。 | Two times five is ten.
+乘 10281810 | 四 乘 三 是 十二。 | Four times three is twelve.
+呆 | 他 看上去 有点儿 呆， 其实 很 聪明。 | He looks a bit slow, but he's actually very smart.
+呆 | 听到 这 个 消息， 她 呆 住 了。 | When she heard the news, her face went blank.
+呆 | 你 怎么 这么 呆， 连 这 个 都 不 懂？ | How can you be so slow? You don't even get this?
+胆 | 医生 说 他 的 胆 有 问题。 | The doctor says there's a problem with his gallbladder.
+回头 | 我们 回头 再 聊。 | Let's talk later.
+回头 | 我 回头 给 你 打 电话。 | I'll call you later.
+回头 | 这 件 事 回头 再 说 吧。 | Let's talk about this some other time.
+加以 | 他 很 聪明， 加以 非常 努力， 所以 进步 很 快。 | He is smart and, in addition, works very hard, so he is improving fast.
+将 13829038 | 请 将 这 本 书 带 在 身边。 | Please keep this book with you.
+将 | 请 将 手机 关 掉。 | Please turn off your phone.
+交代 | 妈妈 交代 我 早 点儿 回家。 | Mom told me to come home early.
+交代 | 老板 交代 的 工作 我 已经 做 完 了。 | I've finished the work the boss gave me.
+肯定 13111469 | 谢谢 您 的 肯定！ | Thank you for the recognition!
+肯定 | 老师 肯定 了 他 的 努力。 | The teacher recognized his hard work.
+拼 | 为了 赢 这 场 比赛， 大家 都 拼 了。 | Everyone went all out to win this match.
+染 | 他 染 上 了 一 种 怪 病。 | He caught a strange disease.
+热量 | 太阳 给 我们 带来 光 和 热量。 | The sun gives us light and heat.
+上下 | 他 今年 五十 岁 上下。 | He is about fifty years old.
+实惠 | 这些 新 办法 给 大家 带来 了 实惠。 | These new measures have brought everyone real benefits.
+偷 | 他 在 门 外 偷 听 我们 说话。 | He is outside the door, secretly listening to us talk.
+完了 | 我 先 吃饭， 完了 再 写 作业。 | I'll eat first and then do my homework.
+完了 | 他们 去 看 了 电影， 完了 一起 吃 了 晚饭。 | They went to a movie, and after that they had dinner together.
+完了 | 你 先 洗 手， 完了 来 帮 我 做饭。 | Wash your hands first, then come and help me cook.
+无奈 | 我 很 想 去， 无奈 没有 时间。 | I'd love to go, but unfortunately I don't have time.
+乡 | 他 在 乡 里 当 老师。 | He works as a teacher in the township.
+乡 | 这 个 乡 有 十 个 村。 | This township has ten villages.
+乡 | 他 每 个 周末 都 下 乡 看 父母。 | He goes to the countryside every weekend to see his parents.
+心疼 | 花 了 这么 多 钱， 我 有点儿 心疼。 | I spent so much money that it hurts a little.
+也好 | 你 不 去 也好， 在家 休息 吧。 | It's fine if you don't go. Get some rest at home.
+原始 | 这 是 最 原始 的 记录。 | This is the original record.
+直线 | 最近 菜 的 价格 直线 上涨。 | The price of vegetables has shot up lately.
+指标 | 我们 已经 完成 了 今年 的 生产 指标。 | We've already met this year's production target.
+中 1589735 | 给 我 拿 件 中 号 的。 | Get me a medium one.
+排 | 我 坐 在 第一 排。 | I'm sitting in the first row.
+排 391112 | 在 第二 排 房子 的 第三 家。 | It's the third house in the second row.
+保 | 他 为了 保 命， 只好 逃走 了。 | To save his life, he had to run away.
+环 5780604 | 那 是 谁 的 环？ | Whose ring is that?
+环 | 钥匙 上 有 一 个 小 环。 | There's a small ring on the key.
+痛 | 他 痛 哭 了 一 场。 | He cried his heart out.
+发挥 13363500 | 为了 保持 竞争 力， 我们 得 发挥 我们 的 优势。 | To stay competitive, we have to make use of our strengths.
+发挥 11698187 | 发挥 您 的 想象 力。 | Use your imagination.
+结 | 他 把 两 根 绳子 结 在 一起。 | He tied the two ropes together.
+平方 | 这 个 房间 有 二十 平方。 | This room is twenty square meters.
+平方 | 他 的 房子 有 一百 平方。 | His apartment is a hundred square meters.

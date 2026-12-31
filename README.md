@@ -68,7 +68,7 @@ money. The other scripts don't use it.
 ## Attribution
 
 - Words: [krmanik/HSK-3.0](https://github.com/krmanik/HSK-3.0) (MIT code,
-  CC BY 4.0 corpus). For HSK 1 to 4 the meanings were grouped, ordered and
+  CC BY 4.0 corpus). For HSK 1 to 5 the meanings were grouped, ordered and
   partly reworded with Claude.
 - Sentences and audio:
   [no7z/hsk-sentences-audio](https://github.com/no7z/hsk-sentences-audio)

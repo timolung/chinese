@@ -25891,7 +25891,7 @@
     "sentence_id": "hsk5-0172",
     "zh": "别抱怨，要珍惜现在。",
     "pinyin": "bié bào yuàn yào zhēn xī xiàn zài",
-    "en": "Don't complain; cherish now.",
+    "en": "Don't complain; cherish the present.",
     "audio": "audio/hsk5-0172.mp3",
     "hsk_level": 5
   },
@@ -25955,7 +25955,7 @@
     "sentence_id": "hsk5-0915",
     "zh": "他的鼻子很高。",
     "pinyin": "tā de bí zi hěn gāo",
-    "en": "He has a high nose.",
+    "en": "He has a high-bridged nose.",
     "audio": "audio/hsk5-0915.mp3",
     "hsk_level": 5
   },
@@ -25971,7 +25971,7 @@
     "sentence_id": "hsk5-0024",
     "zh": "男性和女性的比重差不多。",
     "pinyin": "nán xìng hé nǚ xìng de bǐ zhòng chà bu duō",
-    "en": "The male and female ratios are about equal.",
+    "en": "The proportions of men and women are about equal.",
     "audio": "audio/hsk5-0024.mp3",
     "hsk_level": 5
   },
@@ -26144,11 +26144,11 @@
     "hsk_level": 5
   },
   "hsk3-5-049": {
-    "sentence_id": "hsk5-0807",
-    "zh": "他身体薄弱。",
-    "pinyin": "tā shēn tǐ bó ruò",
-    "en": "His body is frail.",
-    "audio": "audio/hsk5-0807.mp3",
+    "sentence_id": "ada-hsk5-0807",
+    "zh": "他的意志很薄弱。",
+    "pinyin": "tā de yì zhì hěn bó ruò",
+    "en": "He has a weak will.",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-050": {
@@ -26195,7 +26195,7 @@
     "sentence_id": "hsk5-0809",
     "zh": "公司补偿了他的损失。",
     "pinyin": "gōng sī bǔ cháng le tā de sǔn shī",
-    "en": "The company compensated his loss.",
+    "en": "The company compensated him for his loss.",
     "audio": "audio/hsk5-0809.mp3",
     "hsk_level": 5
   },
@@ -26232,11 +26232,11 @@
     "hsk_level": 5
   },
   "hsk3-5-060": {
-    "sentence_id": "hsk5-0227",
-    "zh": "食物不良会影响健康。",
-    "pinyin": "shí wù bù liáng huì yǐng xiǎng jiàn kāng",
-    "en": "Bad food harms health.",
-    "audio": "audio/hsk5-0227.mp3",
+    "sentence_id": "ada-hsk5-0227",
+    "zh": "不良的饮食习惯会影响健康。",
+    "pinyin": "bù liáng de yǐn shí xí guàn huì yǐng xiǎng jiàn kāng",
+    "en": "Bad eating habits harm health.",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-061": {
@@ -26280,11 +26280,11 @@
     "hsk_level": 5
   },
   "hsk3-5-066": {
-    "sentence_id": "hsk5-0225",
-    "zh": "他说个不止。",
-    "pinyin": "tā shuō gè bù zhǐ",
-    "en": "He talks endlessly.",
-    "audio": "audio/hsk5-0225.mp3",
+    "sentence_id": "ada-hsk5-0225",
+    "zh": "他大笑不止。",
+    "pinyin": "tā dà xiào bù zhǐ",
+    "en": "He couldn't stop laughing.",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-067": {
@@ -26307,7 +26307,7 @@
     "sentence_id": "hsk5-0714",
     "zh": "你猜他多大？",
     "pinyin": "nǐ cāi tā duō dà",
-    "en": "Guess how old he is?",
+    "en": "Can you guess how old he is?",
     "audio": "audio/hsk5-0714.mp3",
     "hsk_level": 5
   },
@@ -26363,7 +26363,7 @@
     "sentence_id": "hsk5-0899",
     "zh": "餐饮业很发达。",
     "pinyin": "cān yǐn yè hěn fā dá",
-    "en": "The dining industry is developed.",
+    "en": "The food and beverage industry is highly developed.",
     "audio": "audio/hsk5-0899.mp3",
     "hsk_level": 5
   },
@@ -26560,11 +26560,11 @@
     "hsk_level": 2
   },
   "hsk3-5-101": {
-    "sentence_id": "hsk5-0028",
-    "zh": "这位模范工人得了称号。",
-    "pinyin": "zhè wèi mó fàn gōng rén dé le chēng hào",
+    "sentence_id": "ada-hsk5-0028",
+    "zh": "这位模范工人获得了荣誉称号。",
+    "pinyin": "zhè wèi mó fàn gōng rén huò dé le róng yù chēng hào",
     "en": "This model worker earned a title.",
-    "audio": "audio/hsk5-0028.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-102": {
@@ -26603,7 +26603,7 @@
     "sentence_id": "hsk5-0933",
     "zh": "这次活动由他承办。",
     "pinyin": "zhè cì huó dòng yóu tā chéng bàn",
-    "en": "He undertakes this event.",
+    "en": "He is in charge of organizing this event.",
     "audio": "audio/hsk5-0933.mp3",
     "hsk_level": 5
   },
@@ -26731,7 +26731,7 @@
     "sentence_id": "hsk5-0896",
     "zh": "他频繁地出差。",
     "pinyin": "tā pín fán de chū chāi",
-    "en": "He travels frequently.",
+    "en": "He frequently goes on business trips.",
     "audio": "audio/hsk5-0896.mp3",
     "hsk_level": 5
   },
@@ -27043,7 +27043,7 @@
     "sentence_id": "hsk5-0437",
     "zh": "大伙儿一起商量。",
     "pinyin": "dà huǒr yì qǐ shāng liang",
-    "en": "Everyone discusses together.",
+    "en": "Everyone talks it over together.",
     "audio": "audio/hsk5-0437.mp3",
     "hsk_level": 5
   },
@@ -27115,7 +27115,7 @@
     "sentence_id": "hsk5-0404",
     "zh": "他呆在家里没出门。",
     "pinyin": "tā dāi zài jiā lǐ méi chū mén",
-    "en": "He stayed home all day.",
+    "en": "He stayed at home and didn't go out.",
     "audio": "audio/hsk5-0404.mp3",
     "hsk_level": 5
   },
@@ -27272,11 +27272,11 @@
     "hsk_level": 4
   },
   "hsk3-5-190": {
-    "sentence_id": "hsk5-0498",
-    "zh": "努力才能得以成功。",
-    "pinyin": "nǔ lì cái néng dé yǐ chéng gōng",
+    "sentence_id": "ada-hsk5-0498",
+    "zh": "只有努力，才得以成功。",
+    "pinyin": "zhǐ yǒu nǔ lì cái dé yǐ chéng gōng",
     "en": "Only effort brings success.",
-    "audio": "audio/hsk5-0498.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-191": {
@@ -27320,11 +27320,11 @@
     "hsk_level": 5
   },
   "hsk3-5-196": {
-    "sentence_id": "hsk5-0939",
-    "zh": "地震是一种灾。",
-    "pinyin": "dì zhèn shì yì zhǒng zāi",
+    "sentence_id": "ada-hsk5-0939",
+    "zh": "地震是一种天灾。",
+    "pinyin": "dì zhèn shì yì zhǒng tiān zāi",
     "en": "An earthquake is a kind of disaster.",
-    "audio": "audio/hsk5-0939.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-197": {
@@ -27344,11 +27344,11 @@
     "hsk_level": 5
   },
   "hsk3-5-199": {
-    "sentence_id": "hsk5-0025",
-    "zh": "很多人士都来参加了典礼。",
-    "pinyin": "hěn duō rén shì dōu lái cān jiā le diǎn lǐ",
+    "sentence_id": "ada-hsk5-0025",
+    "zh": "各界人士都来参加了典礼。",
+    "pinyin": "gè jiè rén shì dōu lái cān jiā le diǎn lǐ",
     "en": "People from all walks attended the ceremony.",
-    "audio": "audio/hsk5-0025.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-200": {
@@ -27648,11 +27648,11 @@
     "hsk_level": 5
   },
   "hsk3-5-237": {
-    "sentence_id": "hsk5-0340",
-    "zh": "他把问题分解开。",
-    "pinyin": "tā bǎ wèn tí fēn jiě kāi",
+    "sentence_id": "ada-hsk5-0340",
+    "zh": "他把问题分解开了。",
+    "pinyin": "tā bǎ wèn tí fēn jiě kāi le",
     "en": "He broke the problem down.",
-    "audio": "audio/hsk5-0340.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-238": {
@@ -27728,18 +27728,18 @@
     "hsk_level": 5
   },
   "hsk3-5-247": {
-    "sentence_id": "hsk5-0713",
-    "zh": "他简直疯狂地高兴。",
-    "pinyin": "tā jiǎn zhí fēng kuáng de gāo xìng",
+    "sentence_id": "ada-hsk5-0713",
+    "zh": "他高兴得简直要疯狂了。",
+    "pinyin": "tā gāo xìng de jiǎn zhí yào fēng kuáng le",
     "en": "He was simply wild with joy.",
-    "audio": "audio/hsk5-0713.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-248": {
     "sentence_id": "hsk5-0536",
     "zh": "他扶老人过马路。",
     "pinyin": "tā fú lǎo rén guò mǎ lù",
-    "en": "He helps the elder cross the road.",
+    "en": "He helps an elderly person cross the road.",
     "audio": "audio/hsk5-0536.mp3",
     "hsk_level": 5
   },
@@ -28152,19 +28152,19 @@
     "hsk_level": 5
   },
   "hsk3-5-300": {
-    "sentence_id": "hsk5-0930",
-    "zh": "这条路很广。",
-    "pinyin": "zhè tiáo lù hěn guǎng",
-    "en": "This road is wide.",
-    "audio": "audio/hsk5-0930.mp3",
+    "sentence_id": "ada-hsk5-0930",
+    "zh": "这片草原很广。",
+    "pinyin": "zhè piàn cǎo yuán hěn guǎng",
+    "en": "This grassland is vast.",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-301": {
-    "sentence_id": "hsk5-0480",
-    "zh": "这个问题很广泛。",
-    "pinyin": "zhè ge wèn tí hěn guǎng fàn",
+    "sentence_id": "ada-hsk5-0480",
+    "zh": "这个问题广泛存在。",
+    "pinyin": "zhè ge wèn tí guǎng fàn cún zài",
     "en": "This problem is very widespread.",
-    "audio": "audio/hsk5-0480.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-302": {
@@ -28240,11 +28240,11 @@
     "hsk_level": 5
   },
   "hsk3-5-311": {
-    "sentence_id": "hsk5-0852",
-    "zh": "他吃得过于多。",
-    "pinyin": "tā chī de guò yú duō",
-    "en": "He eats too much.",
-    "audio": "audio/hsk5-0852.mp3",
+    "sentence_id": "ada-hsk5-0852",
+    "zh": "他吃得过于油腻。",
+    "pinyin": "tā chī de guò yú yóu nì",
+    "en": "His diet is too greasy.",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-312": {
@@ -28491,7 +28491,7 @@
     "sentence_id": "hsk5-0411",
     "zh": "他回头看了一眼。",
     "pinyin": "tā huí tóu kàn le yì yǎn",
-    "en": "He looked back once.",
+    "en": "He glanced back.",
     "audio": "audio/hsk5-0411.mp3",
     "hsk_level": 5
   },
@@ -28515,7 +28515,7 @@
     "sentence_id": "hsk5-0670",
     "zh": "他去银行汇款。",
     "pinyin": "tā qù yín háng huì kuǎn",
-    "en": "He remits money at the bank.",
+    "en": "He went to the bank to send money.",
     "audio": "audio/hsk5-0670.mp3",
     "hsk_level": 5
   },
@@ -28608,11 +28608,11 @@
     "hsk_level": 5
   },
   "hsk3-5-357": {
-    "sentence_id": "hsk5-0425",
-    "zh": "他给基金付了钱。",
-    "pinyin": "tā gěi jī jīn fù le qián",
+    "sentence_id": "ada-hsk5-0425",
+    "zh": "他往基金里存了钱。",
+    "pinyin": "tā wǎng jī jīn lǐ cún le qián",
     "en": "He paid money into the fund.",
-    "audio": "audio/hsk5-0425.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-358": {
@@ -28696,11 +28696,11 @@
     "hsk_level": 5
   },
   "hsk3-5-368": {
-    "sentence_id": "hsk5-0444",
-    "zh": "他把书夹在手里。",
-    "pinyin": "tā bǎ shū jiā zài shǒu lǐ",
+    "sentence_id": "ada-hsk5-0444",
+    "zh": "他把书夹在胳膊下。",
+    "pinyin": "tā bǎ shū jiā zài gē bo xià",
     "en": "He tucked the book under his arm.",
-    "audio": "audio/hsk5-0444.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-369": {
@@ -28768,11 +28768,11 @@
     "hsk_level": 5
   },
   "hsk3-5-377": {
-    "sentence_id": "hsk5-0652",
-    "zh": "老师检验了我们的作业。",
-    "pinyin": "lǎo shī jiǎn yàn le wǒ men de zuò yè",
-    "en": "The teacher checked our homework.",
-    "audio": "audio/hsk5-0652.mp3",
+    "sentence_id": "ada-hsk5-0652",
+    "zh": "老师检验了我们的学习成果。",
+    "pinyin": "lǎo shī jiǎn yàn le wǒ men de xué xí chéng guǒ",
+    "en": "The teacher tested what we had learned.",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-378": {
@@ -28843,7 +28843,7 @@
     "sentence_id": "hsk5-0113",
     "zh": "请用鼠标点击这个键。",
     "pinyin": "qǐng yòng shǔ biāo diǎn jī zhè ge jiàn",
-    "en": "Please click this key with the mouse.",
+    "en": "Please click this button with the mouse.",
     "audio": "audio/hsk5-0113.mp3",
     "hsk_level": 5
   },
@@ -29059,7 +29059,7 @@
     "sentence_id": "hsk5-0962",
     "zh": "他喝多了，成了酒鬼。",
     "pinyin": "tā hē duō le chéng le jiǔ guǐ",
-    "en": "He drinks too much and became a drunkard.",
+    "en": "He drank too much and became a drunkard.",
     "audio": "audio/hsk5-0962.mp3",
     "hsk_level": 5
   },
@@ -29368,11 +29368,11 @@
     "hsk_level": 5
   },
   "hsk3-5-452": {
-    "sentence_id": "hsk5-0713",
-    "zh": "他简直疯狂地高兴。",
-    "pinyin": "tā jiǎn zhí fēng kuáng de gāo xìng",
+    "sentence_id": "ada-hsk5-0713",
+    "zh": "他高兴得简直要疯狂了。",
+    "pinyin": "tā gāo xìng de jiǎn zhí yào fēng kuáng le",
     "en": "He was simply wild with joy.",
-    "audio": "audio/hsk5-0713.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-453": {
@@ -29443,7 +29443,7 @@
     "sentence_id": "hsk5-0051",
     "zh": "桃、梨、葡萄都是水果。",
     "pinyin": "táo lí pú tao dōu shì shuǐ guǒ",
-    "en": "Peaches, pears, grapes are all fruit.",
+    "en": "Peaches, pears, and grapes are all fruit.",
     "audio": "audio/hsk5-0051.mp3",
     "hsk_level": 5
   },
@@ -29512,11 +29512,11 @@
     "hsk_level": 5
   },
   "hsk3-5-470": {
-    "sentence_id": "hsk5-0597",
-    "zh": "连接两个电脑。",
-    "pinyin": "lián jiē liǎng gè diàn nǎo",
+    "sentence_id": "ada-hsk5-0597",
+    "zh": "连接两台电脑。",
+    "pinyin": "lián jiē liǎng tái diàn nǎo",
     "en": "Connect the two computers.",
-    "audio": "audio/hsk5-0597.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-471": {
@@ -29792,11 +29792,11 @@
     "hsk_level": 5
   },
   "hsk3-5-505": {
-    "sentence_id": "hsk5-0185",
-    "zh": "他的眼光很敏感。",
-    "pinyin": "tā de yǎn guāng hěn mǐn gǎn",
-    "en": "He is keenly perceptive.",
-    "audio": "audio/hsk5-0185.mp3",
+    "sentence_id": "ada-hsk5-0185",
+    "zh": "他眼光很好，对市场变化很敏感。",
+    "pinyin": "tā yǎn guāng hěn hǎo duì shì chǎng biàn huà hěn mǐn gǎn",
+    "en": "He has a good eye and is sensitive to changes in the market.",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-506": {
@@ -29899,7 +29899,7 @@
     "sentence_id": "hsk5-0024",
     "zh": "男性和女性的比重差不多。",
     "pinyin": "nán xìng hé nǚ xìng de bǐ zhòng chà bu duō",
-    "en": "The male and female ratios are about equal.",
+    "en": "The proportions of men and women are about equal.",
     "audio": "audio/hsk5-0024.mp3",
     "hsk_level": 5
   },
@@ -30000,18 +30000,18 @@
     "hsk_level": 5
   },
   "hsk3-5-531": {
-    "sentence_id": "hsk5-0096",
-    "zh": "这家工厂主要生产农产品。",
-    "pinyin": "zhè jiā gōng chǎng zhǔ yào shēng chǎn nóng chǎn pǐn",
-    "en": "This factory mainly makes farm products.",
-    "audio": "audio/hsk5-0096.mp3",
+    "sentence_id": "ada-hsk5-0096",
+    "zh": "这家工厂主要加工农产品。",
+    "pinyin": "zhè jiā gōng chǎng zhǔ yào jiā gōng nóng chǎn pǐn",
+    "en": "This factory mainly processes farm products.",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-532": {
     "sentence_id": "hsk5-0024",
     "zh": "男性和女性的比重差不多。",
     "pinyin": "nán xìng hé nǚ xìng de bǐ zhòng chà bu duō",
-    "en": "The male and female ratios are about equal.",
+    "en": "The proportions of men and women are about equal.",
     "audio": "audio/hsk5-0024.mp3",
     "hsk_level": 5
   },
@@ -30203,7 +30203,7 @@
     "sentence_id": "hsk5-0896",
     "zh": "他频繁地出差。",
     "pinyin": "tā pín fán de chū chāi",
-    "en": "He travels frequently.",
+    "en": "He frequently goes on business trips.",
     "audio": "audio/hsk5-0896.mp3",
     "hsk_level": 5
   },
@@ -30275,7 +30275,7 @@
     "sentence_id": "hsk5-0051",
     "zh": "桃、梨、葡萄都是水果。",
     "pinyin": "táo lí pú tao dōu shì shuǐ guǒ",
-    "en": "Peaches, pears, grapes are all fruit.",
+    "en": "Peaches, pears, and grapes are all fruit.",
     "audio": "audio/hsk5-0051.mp3",
     "hsk_level": 5
   },
@@ -30328,11 +30328,11 @@
     "hsk_level": 5
   },
   "hsk3-5-572": {
-    "sentence_id": "hsk5-0402",
-    "zh": "他写了一个启事。",
-    "pinyin": "tā xiě le yí ge qǐ shì",
-    "en": "He posted a notice.",
-    "audio": "audio/hsk5-0402.mp3",
+    "sentence_id": "ada-hsk5-0402",
+    "zh": "他写了一则启事。",
+    "pinyin": "tā xiě le yì zé qǐ shì",
+    "en": "He wrote a notice.",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-573": {
@@ -30611,7 +30611,7 @@
     "sentence_id": "hsk5-0156",
     "zh": "山里的泉水很干净。",
     "pinyin": "shān lǐ de quán shuǐ hěn gān jìng",
-    "en": "The spring water in the mountains is clear.",
+    "en": "The spring water in the mountains is clean.",
     "audio": "audio/hsk5-0156.mp3",
     "hsk_level": 5
   },
@@ -30704,11 +30704,11 @@
     "hsk_level": 5
   },
   "hsk3-5-619": {
-    "sentence_id": "hsk5-0025",
-    "zh": "很多人士都来参加了典礼。",
-    "pinyin": "hěn duō rén shì dōu lái cān jiā le diǎn lǐ",
+    "sentence_id": "ada-hsk5-0025",
+    "zh": "各界人士都来参加了典礼。",
+    "pinyin": "gè jiè rén shì dōu lái cān jiā le diǎn lǐ",
     "en": "People from all walks attended the ceremony.",
-    "audio": "audio/hsk5-0025.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-620": {
@@ -31539,7 +31539,7 @@
     "sentence_id": "hsk5-0606",
     "zh": "在网上搜一下答案。",
     "pinyin": "zài wǎng shàng sōu yí xià dá àn",
-    "en": "Search the answer online.",
+    "en": "Search for the answer online.",
     "audio": "audio/hsk5-0606.mp3",
     "hsk_level": 5
   },
@@ -31651,7 +31651,7 @@
     "sentence_id": "hsk5-0542",
     "zh": "他抬起头看着我。",
     "pinyin": "tā tái qǐ tóu kàn zhe wǒ",
-    "en": "He raised his head at me.",
+    "en": "He raised his head and looked at me.",
     "audio": "audio/hsk5-0542.mp3",
     "hsk_level": 5
   },
@@ -31707,7 +31707,7 @@
     "sentence_id": "hsk5-0051",
     "zh": "桃、梨、葡萄都是水果。",
     "pinyin": "táo lí pú tao dōu shì shuǐ guǒ",
-    "en": "Peaches, pears, grapes are all fruit.",
+    "en": "Peaches, pears, and grapes are all fruit.",
     "audio": "audio/hsk5-0051.mp3",
     "hsk_level": 5
   },
@@ -31776,11 +31776,11 @@
     "hsk_level": 5
   },
   "hsk3-5-753": {
-    "sentence_id": "hsk5-0602",
-    "zh": "请把答案提示一下。",
-    "pinyin": "qǐng bǎ dá àn tí shì yí xià",
+    "sentence_id": "ada-hsk5-0602",
+    "zh": "请提示一下答案。",
+    "pinyin": "qǐng tí shì yí xià dá àn",
     "en": "Please hint at the answer.",
-    "audio": "audio/hsk5-0602.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-754": {
@@ -31824,11 +31824,11 @@
     "hsk_level": 5
   },
   "hsk3-5-759": {
-    "sentence_id": "hsk5-0072",
-    "zh": "这门学科属于天文。",
-    "pinyin": "zhè mén xué kē shǔ yú tiān wén",
+    "sentence_id": "ada-hsk5-0072",
+    "zh": "这门学科属于天文领域。",
+    "pinyin": "zhè mén xué kē shǔ yú tiān wén lǐng yù",
     "en": "This subject belongs to astronomy.",
-    "audio": "audio/hsk5-0072.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-760": {
@@ -32195,7 +32195,7 @@
     "sentence_id": "hsk5-0812",
     "zh": "他穿了一身西装。",
     "pinyin": "tā chuān le yì shēn xī zhuāng",
-    "en": "He wears a suit.",
+    "en": "He is wearing a suit.",
     "audio": "audio/hsk5-0812.mp3",
     "hsk_level": 5
   },
@@ -32371,7 +32371,7 @@
     "sentence_id": "hsk6-0938",
     "zh": "军队向前进攻。",
     "pinyin": "jūn duì xiàng qián jìn gōng",
-    "en": "The army attacks forward.",
+    "en": "The army pressed forward with its attack.",
     "audio": "audio/hsk6-0938.mp3",
     "hsk_level": 6
   },
@@ -32475,7 +32475,7 @@
     "sentence_id": "hsk5-0627",
     "zh": "他斜着身子看。",
     "pinyin": "tā xié zhe shēn zi kàn",
-    "en": "He looks aslant.",
+    "en": "He is watching with his body tilted to one side.",
     "audio": "audio/hsk5-0627.mp3",
     "hsk_level": 5
   },
@@ -32571,7 +32571,7 @@
     "sentence_id": "hsk5-0275",
     "zh": "周末他喜欢休闲。",
     "pinyin": "zhōu mò tā xǐ huan xiū xián",
-    "en": "He likes leisure on weekends.",
+    "en": "He likes to relax on weekends.",
     "audio": "audio/hsk5-0275.mp3",
     "hsk_level": 5
   },
@@ -32624,11 +32624,11 @@
     "hsk_level": 5
   },
   "hsk3-5-859": {
-    "sentence_id": "hsk5-0072",
-    "zh": "这门学科属于天文。",
-    "pinyin": "zhè mén xué kē shǔ yú tiān wén",
+    "sentence_id": "ada-hsk5-0072",
+    "zh": "这门学科属于天文领域。",
+    "pinyin": "zhè mén xué kē shǔ yú tiān wén lǐng yù",
     "en": "This subject belongs to astronomy.",
-    "audio": "audio/hsk5-0072.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-860": {
@@ -32728,11 +32728,11 @@
     "hsk_level": 5
   },
   "hsk3-5-872": {
-    "sentence_id": "hsk5-0185",
-    "zh": "他的眼光很敏感。",
-    "pinyin": "tā de yǎn guāng hěn mǐn gǎn",
-    "en": "He is keenly perceptive.",
-    "audio": "audio/hsk5-0185.mp3",
+    "sentence_id": "ada-hsk5-0185",
+    "zh": "他眼光很好，对市场变化很敏感。",
+    "pinyin": "tā yǎn guāng hěn hǎo duì shì chǎng biàn huà hěn mǐn gǎn",
+    "en": "He has a good eye and is sensitive to changes in the market.",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-873": {
@@ -32843,7 +32843,7 @@
     "sentence_id": "hsk5-0214",
     "zh": "一旦决定，就别后悔。",
     "pinyin": "yí dàn jué dìng jiù bié hòu huǐ",
-    "en": "Once decided, don't regret.",
+    "en": "Once you've decided, don't regret it.",
     "audio": "audio/hsk5-0214.mp3",
     "hsk_level": 5
   },
@@ -33107,7 +33107,7 @@
     "sentence_id": "hsk5-0691",
     "zh": "小区有一个游泳池。",
     "pinyin": "xiǎo qū yǒu yí ge yóu yǒng chí",
-    "en": "The area has a pool.",
+    "en": "The residential complex has a swimming pool.",
     "audio": "audio/hsk5-0691.mp3",
     "hsk_level": 5
   },
@@ -33184,11 +33184,11 @@
     "hsk_level": 5
   },
   "hsk3-5-929": {
-    "sentence_id": "hsk5-0893",
-    "zh": "请做好预备。",
-    "pinyin": "qǐng zuò hǎo yù bèi",
+    "sentence_id": "ada-hsk5-0893",
+    "zh": "请预备好。",
+    "pinyin": "qǐng yù bèi hǎo",
     "en": "Please get ready.",
-    "audio": "audio/hsk5-0893.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-930": {
@@ -33224,11 +33224,11 @@
     "hsk_level": 5
   },
   "hsk3-5-934": {
-    "sentence_id": "hsk5-0378",
-    "zh": "这是原始的树林。",
-    "pinyin": "zhè shì yuán shǐ de shù lín",
+    "sentence_id": "ada-hsk5-0378",
+    "zh": "这是一片原始森林。",
+    "pinyin": "zhè shì yí piàn yuán shǐ sēn lín",
     "en": "This is a primeval forest.",
-    "audio": "audio/hsk5-0378.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-935": {
@@ -33320,11 +33320,11 @@
     "hsk_level": 5
   },
   "hsk3-5-946": {
-    "sentence_id": "hsk5-0939",
-    "zh": "地震是一种灾。",
-    "pinyin": "dì zhèn shì yì zhǒng zāi",
+    "sentence_id": "ada-hsk5-0939",
+    "zh": "地震是一种天灾。",
+    "pinyin": "dì zhèn shì yì zhǒng tiān zāi",
     "en": "An earthquake is a kind of disaster.",
-    "audio": "audio/hsk5-0939.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-947": {
@@ -33579,7 +33579,7 @@
     "sentence_id": "hsk5-0172",
     "zh": "别抱怨，要珍惜现在。",
     "pinyin": "bié bào yuàn yào zhēn xī xiàn zài",
-    "en": "Don't complain; cherish now.",
+    "en": "Don't complain; cherish the present.",
     "audio": "audio/hsk5-0172.mp3",
     "hsk_level": 5
   },
@@ -33587,7 +33587,7 @@
     "sentence_id": "hsk5-0721",
     "zh": "这个礼物上有珍珠。",
     "pinyin": "zhè ge lǐ wù shàng yǒu zhēn zhū",
-    "en": "This necklace has pearls.",
+    "en": "This gift has pearls on it.",
     "audio": "audio/hsk5-0721.mp3",
     "hsk_level": 5
   },
@@ -33616,11 +33616,11 @@
     "hsk_level": 5
   },
   "hsk3-5-983": {
-    "sentence_id": "hsk5-0958",
-    "zh": "医生诊断出了病。",
-    "pinyin": "yī shēng zhěn duàn chū le bìng",
+    "sentence_id": "ada-hsk5-0958",
+    "zh": "医生诊断出了他的病。",
+    "pinyin": "yī shēng zhěn duàn chū le tā de bìng",
     "en": "The doctor diagnosed the illness.",
-    "audio": "audio/hsk5-0958.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-984": {
@@ -33728,11 +33728,11 @@
     "hsk_level": 5
   },
   "hsk3-5-997": {
-    "sentence_id": "hsk5-0249",
-    "zh": "桌子之下有一个盒子。",
-    "pinyin": "zhuō zi zhī xià yǒu yí ge hé zi",
+    "sentence_id": "ada-hsk5-0249",
+    "zh": "桌子下面有一个盒子。",
+    "pinyin": "zhuō zi xià miàn yǒu yí ge hé zi",
     "en": "There is a box under the table.",
-    "audio": "audio/hsk5-0249.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-998": {
@@ -33803,7 +33803,7 @@
     "sentence_id": "hsk5-0784",
     "zh": "这是他的职务。",
     "pinyin": "zhè shì tā de zhí wù",
-    "en": "This is his duty.",
+    "en": "This is his position.",
     "audio": "audio/hsk5-0784.mp3",
     "hsk_level": 5
   },
@@ -34395,7 +34395,7 @@
     "sentence_id": "hsk6-0274",
     "zh": "多运动有利于保健。",
     "pinyin": "duō yùn dòng yǒu lì yú bǎo jiàn",
-    "en": "Exercise benefits health care.",
+    "en": "Exercising more is good for staying healthy.",
     "audio": "audio/hsk6-0274.mp3",
     "hsk_level": 6
   },
@@ -37939,7 +37939,7 @@
     "sentence_id": "hsk6-0938",
     "zh": "军队向前进攻。",
     "pinyin": "jūn duì xiàng qián jìn gōng",
-    "en": "The army attacks forward.",
+    "en": "The army pressed forward with its attack.",
     "audio": "audio/hsk6-0938.mp3",
     "hsk_level": 6
   },
@@ -39283,7 +39283,7 @@
     "sentence_id": "hsk6-0899",
     "zh": "他被评选为模范。",
     "pinyin": "tā bèi píng xuǎn wéi mó fàn",
-    "en": "He was selected as a model.",
+    "en": "He was selected as a role model.",
     "audio": "audio/hsk6-0899.mp3",
     "hsk_level": 6
   },
@@ -72187,7 +72187,7 @@
     "sentence_id": "hsk5-0627",
     "zh": "他斜着身子看。",
     "pinyin": "tā xié zhe shēn zi kàn",
-    "en": "He looks aslant.",
+    "en": "He is watching with his body tilted to one side.",
     "audio": "audio/hsk5-0627.mp3",
     "hsk_level": 5
   },
@@ -82091,7 +82091,7 @@
     "sentence_id": "hsk5-0899",
     "zh": "餐饮业很发达。",
     "pinyin": "cān yǐn yè hěn fā dá",
-    "en": "The dining industry is developed.",
+    "en": "The food and beverage industry is highly developed.",
     "audio": "audio/hsk5-0899.mp3",
     "hsk_level": 5
   },
@@ -82819,7 +82819,7 @@
     "sentence_id": "hsk5-0411",
     "zh": "他回头看了一眼。",
     "pinyin": "tā huí tóu kàn le yì yǎn",
-    "en": "He looked back once.",
+    "en": "He glanced back.",
     "audio": "audio/hsk5-0411.mp3",
     "hsk_level": 5
   },
