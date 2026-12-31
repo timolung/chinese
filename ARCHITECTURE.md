@@ -87,6 +87,7 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 |---|---|---|---|
 | `data/vocab.json` | `extract-seed.mjs`, then `enrich-vocab.mjs`, `tag-sections.mjs` and the `fix-vocab-*.mjs` scripts | ~11,000 HSK entries (7–9 stored as level 7), 2.5 MB | `useVocab`: everything |
 | `data/sections.json` | hand-curated | theme tags (food, work, etc.) | filters, feed section inference |
+| `data/first-lessons.json` | hand-written | the first 30 lessons: a name and five HSK 1 words each | `src/data/firstLessons.ts`: order and names of lessons |
 | `data/enrichment.json` | `enrich-batch.mjs`, `import-makemeahanzi.mjs`, `import-char-hooks.mjs`, `import-word-hooks.mjs`, `regloss-enrichment.mjs` (repairs junk component glosses) | `{ [vocabId]: Breakdown }`, 2.6 MB | `useEnrichment` (lazy) |
 | `data/char-breakdowns.json` | `import-char-hooks.mjs` | `{ [char]: Breakdown }` for characters that aren't HSK words on their own, 330 KB | character popup (lazy) |
 | `data/char-gloss.json` | `build-char-gloss.mjs` | `{ [char]: { pinyin, english[] } }` for characters that aren't HSK words on their own | character popup (lazy) |
@@ -426,6 +427,8 @@ don't use it.
   A story with questions (`story-quiz`, so far 老街故事) asks them once it is read,
   a missed one again after the others. The ones left are saved with the lesson.
   Neither the story nor its questions can be skipped, and the questions can be redone from the story (`routes/StoryQuestions.tsx`).
+  A new learner starts with 30 set lessons by situation (`data/first-lessons.json`: hello,
+  names, family, food), which `learnOrder` puts before everything else. After them
   `nextFive.ts` picks the next unseen words within the current HSK level,
   preferring the first word's section and then its wider theme; the last lesson of a
   level goes on into the next. Untagged

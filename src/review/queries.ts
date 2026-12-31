@@ -1,5 +1,6 @@
 // Build a review queue from the vocab + progress + chosen mode.
 
+import { firstLessonPlace } from "../data/firstLessons.ts";
 import type { ProgressRow, Vocab } from "../data/types.ts";
 import { isDue, isUnseen } from "./sm2.ts";
 
@@ -42,7 +43,8 @@ function matchesScope(v: Vocab, scope: LearnedScope | undefined): boolean {
   return true;
 }
 
-// Learn-new order: HSK level, then word frequency (most common first).
+// Learn-new order: the words of the set first lessons, then HSK level, then
+// word frequency (most common first).
 // vocab.json is alphabetical within a level (the official list order),
 // which made a session all "b" words. Cached per vocab array.
 const learnOrderCache = new WeakMap<Vocab[], Vocab[]>();
@@ -51,6 +53,7 @@ export function learnOrder(vocab: Vocab[]): Vocab[] {
   if (!out) {
     out = [...vocab].sort(
       (a, b) =>
+        firstLessonPlace(a) - firstLessonPlace(b) ||
         a.hsk_level - b.hsk_level ||
         (a.freq_rank ?? Infinity) - (b.freq_rank ?? Infinity),
     );
