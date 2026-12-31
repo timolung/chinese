@@ -101,7 +101,7 @@ export function Stories() {
   const loading = byReadiness && status === "loading";
 
   return (
-    <div className="space-y-5 pt-4">
+    <div className="space-y-5 pt-5">
       <div>
         <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
           Stories
