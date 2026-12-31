@@ -1,16 +1,19 @@
 // Opens a round of replies, on the Sentences page.
 
 import { Link } from "react-router-dom";
-import { readable, REPLIES } from "./replies.ts";
+import { readable } from "./replies.ts";
 import { useKnown } from "./useKnown.ts";
+import { useReplies } from "./useReplies.ts";
 
 export function ReplyTile() {
-  const n = readable(REPLIES, useKnown()).length;
+  const known = useKnown();
+  const replies = useReplies();
+  const n = replies ? readable(replies, known).length : 0;
   const text = (
     <>
       <span className="block text-sm font-medium text-text">Replies</span>
       <span className="block text-xs text-text-dim">
-        {n ? `Read a question, build the answer. ${n} with your words.` : "Learn a few more words to open these."}
+        {!replies ? "Loading…" : n ? `Read a question, build the answer. ${n} with your words.` : "Learn a few more words to open these."}
       </span>
     </>
   );

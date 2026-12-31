@@ -7,13 +7,14 @@ import { bare, splitSyllables, toneOf } from "../src/select-all/pinyin.ts";
 import { readingsOf, type Data } from "../src/select-all/rounds.ts";
 import { vocab } from "./phone.ts";
 
-type Sentence = { zh: string; en: string; tok: string[] };
+type Sentence = { id: string; zh: string; en: string; tok: string[] };
 const FILES = ["sentence-corpus", "sentences-tatoeba", "sentences-wiktionary", "sentences-adapted", "sentences-first"];
 const sentences: Sentence[] = FILES.flatMap(
   (file) => JSON.parse(readFileSync(`data/${file}.json`, "utf8")).sentences,
 );
 
 const json = (file: string) => JSON.parse(readFileSync(`data/${file}.json`, "utf8"));
+const questions: { for: string; q: Sentence }[] = json("reply-questions").questions;
 const roundData: Data = { readings: json("word-readings"), rare: json("rare-readings"), sets: json("similar-words") };
 
 const button = (page: Page, name: string | RegExp) =>
@@ -48,12 +49,14 @@ export async function answerSentence(page: Page, { advance = true } = {}) {
     const choices = await chinese(main.locator(".grid button"));
     for (const choice of blanksOf(line, choices, await main.innerText()))
       await main.locator(".grid button").nth(choices.indexOf(choice)).click();
-  } else if (/order/i.test(kind)) {
+  } else if (/order|reply/i.test(kind)) {
     const tiles = main.locator("button.zh");
     const words = await chinese(tiles);
     const shown = await main.innerText();
     const fits = sentences.filter((s) => s.tok.every((t) => words.includes(t)));
-    const sentence = fits.find((s) => shown.includes(s.en)) ?? fits.find((s) => s.tok.length === words.length)!;
+    const asked = /reply/i.test(kind) && (await main.locator("p.zh").first().innerText()).replace(/\s/g, "");
+    const replies = questions.filter((r) => r.q.zh === asked).map((r) => r.for);
+    const sentence = asked ? fits.find((s) => replies.includes(s.id))! : fits.find((s) => shown.includes(s.en)) ?? fits.find((s) => s.tok.length === words.length)!;
     if (!sentence) throw new Error(`no sentence for ${words} in: ${shown}`);
     const used = new Set<number>();
     for (const [placed, word] of sentence.tok.entries()) {

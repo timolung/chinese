@@ -7,21 +7,30 @@ import { flushProgressNow } from "../data/useProgress.ts";
 import { useVocab } from "../data/useVocab.ts";
 import { newStreak } from "../feedback/answerSound.ts";
 import { Question } from "../replies/Question.tsx";
-import { makeRound, makeTurn, REPLIES, type Turn } from "../replies/replies.ts";
+import { makeRound, makeTurn, type Reply, type Turn } from "../replies/replies.ts";
 import { ReplyRecap } from "../replies/ReplyRecap.tsx";
 import { loadSeen, markSeen } from "../replies/seen.ts";
 import { useKnown } from "../replies/useKnown.ts";
+import { useReplies } from "../replies/useReplies.ts";
 import { ExerciseShell } from "../sentence-practice/ExerciseShell.tsx";
 import type { Grade, Result } from "../sentence-practice/types.ts";
 import { WordOrder } from "../sentence-practice/WordOrder.tsx";
+import { useSentenceCorpus } from "../sentences/useSentenceCorpus.ts";
 import { LEAVE, useLeaveGuard } from "../ui/leaveGuard.ts";
 import { WordPopup, type WordPopupToken } from "../word-card/WordPopup.tsx";
 
 export function ReplySession() {
+  const replies = useReplies();
+  const corpus = useSentenceCorpus();
+  if (!replies || !corpus) return <p className="text-sm text-text-dim">Loading sentences…</p>;
+  return <Round replies={replies} srcRef={corpus.srcRef} />;
+}
+
+function Round({ replies, srcRef }: { replies: Reply[]; srcRef: string }) {
   const navigate = useNavigate();
   const vocab = useVocab();
   const known = useKnown();
-  const newRound = () => makeRound(REPLIES, known, loadSeen(), Math.random);
+  const newRound = () => makeRound(replies, known, loadSeen(), Math.random);
   const [turns, setTurns] = useState<Turn[]>(newRound);
   const [index, setIndex] = useState(0);
   const [result, setResult] = useState<Result | null>(null);
@@ -82,7 +91,7 @@ export function ReplySession() {
       type="reply"
       retry={item.attempt === 2}
       sentence={reply.a}
-      srcRef=""
+      srcRef={srcRef}
       result={result}
       onNext={onNext}
       onExit={leave}
@@ -95,6 +104,7 @@ export function ReplySession() {
         result={result}
         onAnswer={onAnswer}
         onWordTap={onWordTap}
+        srcRef={srcRef}
         onNext={onNext}
         prompt={(checked) => <Question sentence={reply.q} done={checked} onWordTap={onWordTap} />}
       />

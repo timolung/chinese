@@ -7,7 +7,7 @@ import type { Item, Rng, Tile } from "../sentence-practice/types.ts";
 import type { Sentence } from "../sentences/types.ts";
 
 export type Reply = {
-  from: string; // the story it was taken or adapted from
+  from?: string; // the story it was taken or adapted from
   q: Sentence;
   a: Sentence;
   decoys: string[]; // picked by hand: none of them can make another good reply
