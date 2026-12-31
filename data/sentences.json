@@ -2043,7 +2043,7 @@
     "sentence_id": "hsk6-0058",
     "zh": "奶牛产奶，做成奶粉。",
     "pinyin": "nǎi niú chǎn nǎi zuò chéng nǎi fěn",
-    "en": "Cows give milk, made into powder.",
+    "en": "Dairy cows produce milk, which is made into milk powder.",
     "audio": "audio/hsk6-0058.mp3",
     "hsk_level": 6
   },
@@ -12035,7 +12035,7 @@
     "sentence_id": "hsk3-0275",
     "zh": "有关部门公开了文件。",
     "pinyin": "yǒu guān bù mén gōng kāi le wén jiàn",
-    "en": "The department made the document public.",
+    "en": "The relevant department made the document public.",
     "audio": "audio/hsk3-0275.mp3",
     "hsk_level": 3
   },
@@ -18379,7 +18379,7 @@
     "sentence_id": "ada-hsk4-0241",
     "zh": "用开水泡茶，茶叶很香。",
     "pinyin": "yòng kāi shuǐ pào chá chá yè hěn xiāng",
-    "en": "Brew tea with boiling water—fragrant leaves.",
+    "en": "When you brew tea with boiling water, the leaves smell wonderful.",
     "audio": null,
     "hsk_level": 4
   },
@@ -34304,11 +34304,11 @@
     "hsk_level": 6
   },
   "hsk3-6-003": {
-    "sentence_id": "hsk6-1038",
-    "zh": "别欺负人，别挨打。",
-    "pinyin": "bié qī fu rén bié ái dǎ",
-    "en": "Don't bully, don't get beaten.",
-    "audio": "audio/hsk6-1038.mp3",
+    "sentence_id": "ada-hsk6-1038",
+    "zh": "别欺负人，不然会挨打。",
+    "pinyin": "bié qī fu rén bù rán huì ái dǎ",
+    "en": "Don't bully people, or you'll get beaten up.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-004": {
@@ -34600,11 +34600,11 @@
     "hsk_level": 6
   },
   "hsk3-6-040": {
-    "sentence_id": "hsk6-0984",
-    "zh": "他把门闭上了。",
-    "pinyin": "tā bǎ mén bì shàng le",
-    "en": "He closed the door.",
-    "audio": "audio/hsk6-0984.mp3",
+    "sentence_id": "ada-hsk6-0984",
+    "zh": "他把嘴闭上了。",
+    "pinyin": "tā bǎ zuǐ bì shàng le",
+    "en": "He closed his mouth.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-041": {
@@ -35027,7 +35027,7 @@
     "sentence_id": "hsk6-0465",
     "zh": "从这个层面看，他是对的。",
     "pinyin": "cóng zhè ge céng miàn kàn tā shì duì de",
-    "en": "From this level, he's right.",
+    "en": "Looked at from this angle, he's right.",
     "audio": "audio/hsk6-0465.mp3",
     "hsk_level": 6
   },
@@ -35059,7 +35059,7 @@
     "sentence_id": "hsk6-0552",
     "zh": "这里要拆迁。",
     "pinyin": "zhè lǐ yào chāi qiān",
-    "en": "This place will be demolished and relocated.",
+    "en": "This area will be torn down and its residents relocated.",
     "audio": "audio/hsk6-0552.mp3",
     "hsk_level": 6
   },
@@ -35560,11 +35560,11 @@
     "hsk_level": 6
   },
   "hsk3-6-160": {
-    "sentence_id": "hsk6-0235",
-    "zh": "他买了一串珠宝。",
-    "pinyin": "tā mǎi le yí chuàn zhū bǎo",
-    "en": "He bought a string of jewels.",
-    "audio": "audio/hsk6-0235.mp3",
+    "sentence_id": "ada-hsk6-0235",
+    "zh": "他买了一串珠宝项链。",
+    "pinyin": "tā mǎi le yí chuàn zhū bǎo xiàng liàn",
+    "en": "He bought a jeweled necklace.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-161": {
@@ -35632,18 +35632,18 @@
     "hsk_level": 6
   },
   "hsk3-6-169": {
-    "sentence_id": "hsk6-0752",
-    "zh": "此致，祝好。",
-    "pinyin": "cǐ zhì zhù hǎo",
+    "sentence_id": "ada-hsk6-0752",
+    "zh": "此致敬礼！",
+    "pinyin": "cǐ zhì jìng lǐ",
     "en": "Sincerely, best wishes.",
-    "audio": "audio/hsk6-0752.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-170": {
     "sentence_id": "hsk6-0642",
     "zh": "他去的次数很多。",
     "pinyin": "tā qù de cì shù hěn duō",
-    "en": "He goes many times.",
+    "en": "He goes there very often.",
     "audio": "audio/hsk6-0642.mp3",
     "hsk_level": 6
   },
@@ -36067,7 +36067,7 @@
     "sentence_id": "hsk6-0079",
     "zh": "他做了很多调研。",
     "pinyin": "tā zuò le hěn duō diào yán",
-    "en": "He did much investigation.",
+    "en": "He did a lot of research.",
     "audio": "audio/hsk6-0079.mp3",
     "hsk_level": 6
   },
@@ -36227,7 +36227,7 @@
     "sentence_id": "hsk6-0427",
     "zh": "这个问题有多方面的原因。",
     "pinyin": "zhè ge wèn tí yǒu duō fāng miàn de yuán yīn",
-    "en": "This has many-sided causes.",
+    "en": "This problem has many different causes.",
     "audio": "audio/hsk6-0427.mp3",
     "hsk_level": 6
   },
@@ -36328,27 +36328,27 @@
     "hsk_level": 6
   },
   "hsk3-6-256": {
-    "sentence_id": "hsk6-0177",
-    "zh": "法庭审查了这个官司。",
-    "pinyin": "fǎ tíng shěn chá le zhè ge guān si",
-    "en": "The court reviewed the lawsuit.",
-    "audio": "audio/hsk6-0177.mp3",
+    "sentence_id": "ada-hsk6-0177",
+    "zh": "法庭审查了这场官司的证据。",
+    "pinyin": "fǎ tíng shěn chá le zhè chǎng guān si de zhèng jù",
+    "en": "The court examined the evidence in this lawsuit.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-257": {
     "sentence_id": "hsk6-0082",
     "zh": "他自学了法语和日语。",
     "pinyin": "tā zì xué le fǎ yǔ hé rì yǔ",
-    "en": "He self-taught French and Japanese.",
+    "en": "He taught himself French and Japanese.",
     "audio": "audio/hsk6-0082.mp3",
     "hsk_level": 6
   },
   "hsk3-6-258": {
-    "sentence_id": "hsk6-0791",
-    "zh": "他去了好几番。",
-    "pinyin": "tā qù le hǎo jǐ fān",
+    "sentence_id": "ada-hsk6-0791",
+    "zh": "他几番前往那里。",
+    "pinyin": "tā jǐ fān qián wǎng nà lǐ",
     "en": "He went several times.",
-    "audio": "audio/hsk6-0791.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-259": {
@@ -36387,16 +36387,16 @@
     "sentence_id": "hsk6-0356",
     "zh": "他反问了我一句。",
     "pinyin": "tā fǎn wèn le wǒ yí jù",
-    "en": "He asked me back.",
+    "en": "He asked me a question in return.",
     "audio": "audio/hsk6-0356.mp3",
     "hsk_level": 6
   },
   "hsk3-6-264": {
-    "sentence_id": "hsk6-0354",
-    "zh": "大家反响很好。",
-    "pinyin": "dà jiā fǎn xiǎng hěn hǎo",
+    "sentence_id": "ada-hsk6-0354",
+    "zh": "大家的反响很好。",
+    "pinyin": "dà jiā de fǎn xiǎng hěn hǎo",
     "en": "The response was good.",
-    "audio": "audio/hsk6-0354.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-265": {
@@ -36584,11 +36584,11 @@
     "hsk_level": 6
   },
   "hsk3-6-288": {
-    "sentence_id": "hsk6-0046",
-    "zh": "妇女在家园里种花。",
-    "pinyin": "fù nǚ zài jiā yuán lǐ zhòng huā",
-    "en": "Women plant flowers in the yard.",
-    "audio": "audio/hsk6-0046.mp3",
+    "sentence_id": "ada-hsk6-0046",
+    "zh": "妇女们种花美化家园。",
+    "pinyin": "fù nǚ men zhǒng huā měi huà jiā yuán",
+    "en": "The women plant flowers to beautify their home.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-289": {
@@ -36816,11 +36816,11 @@
     "hsk_level": 6
   },
   "hsk3-6-317": {
-    "sentence_id": "hsk6-0616",
-    "zh": "他更是努力了。",
-    "pinyin": "tā gèng shì nǔ lì le",
-    "en": "He worked even harder.",
-    "audio": "audio/hsk6-0616.mp3",
+    "sentence_id": "ada-hsk6-0616",
+    "zh": "从那以后，他更是加倍努力。",
+    "pinyin": "cóng nà yǐ hòu tā gèng shì jiā bèi nǔ lì",
+    "en": "After that, he worked even harder.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-318": {
@@ -36864,11 +36864,11 @@
     "hsk_level": 6
   },
   "hsk3-6-323": {
-    "sentence_id": "hsk6-0017",
-    "zh": "皇帝、国王、公主都在神话里。",
-    "pinyin": "huáng dì guó wáng gōng zhǔ dōu zài shén huà lǐ",
-    "en": "Emperors, kings, princesses are in myths.",
-    "audio": "audio/hsk6-0017.mp3",
+    "sentence_id": "ada-hsk6-0017",
+    "zh": "神话里常有皇帝、国王和公主。",
+    "pinyin": "shén huà lǐ cháng yǒu huáng dì guó wáng hé gōng zhǔ",
+    "en": "Emperors, kings and princesses often appear in myths.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-324": {
@@ -37112,11 +37112,11 @@
     "hsk_level": 6
   },
   "hsk3-6-354": {
-    "sentence_id": "hsk6-0017",
-    "zh": "皇帝、国王、公主都在神话里。",
-    "pinyin": "huáng dì guó wáng gōng zhǔ dōu zài shén huà lǐ",
-    "en": "Emperors, kings, princesses are in myths.",
-    "audio": "audio/hsk6-0017.mp3",
+    "sentence_id": "ada-hsk6-0017",
+    "zh": "神话里常有皇帝、国王和公主。",
+    "pinyin": "shén huà lǐ cháng yǒu huáng dì guó wáng hé gōng zhǔ",
+    "en": "Emperors, kings and princesses often appear in myths.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-355": {
@@ -37219,7 +37219,7 @@
     "sentence_id": "hsk6-0722",
     "zh": "他好容易才成功。",
     "pinyin": "tā hǎo róng yì cái chéng gōng",
-    "en": "He barely succeeded.",
+    "en": "He succeeded only with great difficulty.",
     "audio": "audio/hsk6-0722.mp3",
     "hsk_level": 6
   },
@@ -37440,11 +37440,11 @@
     "hsk_level": 6
   },
   "hsk3-6-395": {
-    "sentence_id": "hsk6-0254",
-    "zh": "两国首脑会见了。",
-    "pinyin": "liǎng guó shǒu nǎo huì jiàn le",
-    "en": "The two leaders met.",
-    "audio": "audio/hsk6-0254.mp3",
+    "sentence_id": "ada-hsk6-0254",
+    "zh": "两国首脑举行了会见。",
+    "pinyin": "liǎng guó shǒu nǎo jǔ xíng le huì jiàn",
+    "en": "The leaders of the two countries held a meeting.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-396": {
@@ -37475,7 +37475,7 @@
     "sentence_id": "hsk6-0757",
     "zh": "他把两种水混在一起。",
     "pinyin": "tā bǎ liǎng zhǒng shuǐ hùn zài yì qǐ",
-    "en": "He mixed the two waters.",
+    "en": "He mixed the two kinds of water together.",
     "audio": "audio/hsk6-0757.mp3",
     "hsk_level": 6
   },
@@ -37835,7 +37835,7 @@
     "sentence_id": "hsk6-0105",
     "zh": "公司要节能，也要理财。",
     "pinyin": "gōng sī yào jié néng yě yào lǐ cái",
-    "en": "The company saves energy and manages money.",
+    "en": "The company needs to save energy and also manage its money.",
     "audio": "audio/hsk6-0105.mp3",
     "hsk_level": 6
   },
@@ -37896,11 +37896,11 @@
     "hsk_level": 6
   },
   "hsk3-6-452": {
-    "sentence_id": "hsk6-0277",
-    "zh": "我们要借鉴经验。",
-    "pinyin": "wǒ men yào jiè jiàn jīng yàn",
-    "en": "We should learn from experience.",
-    "audio": "audio/hsk6-0277.mp3",
+    "sentence_id": "ada-hsk6-0277",
+    "zh": "我们要借鉴别人的经验。",
+    "pinyin": "wǒ men yào jiè jiàn bié rén de jīng yàn",
+    "en": "We should learn from other people's experience.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-453": {
@@ -37915,7 +37915,7 @@
     "sentence_id": "hsk6-0969",
     "zh": "他有很多金钱。",
     "pinyin": "tā yǒu hěn duō jīn qián",
-    "en": "He has much money.",
+    "en": "He has a lot of money.",
     "audio": "audio/hsk6-0969.mp3",
     "hsk_level": 6
   },
@@ -37947,7 +37947,7 @@
     "sentence_id": "hsk6-0936",
     "zh": "近日天气很好。",
     "pinyin": "jìn rì tiān qì hěn hǎo",
-    "en": "The weather is nice recently.",
+    "en": "The weather has been nice recently.",
     "audio": "audio/hsk6-0936.mp3",
     "hsk_level": 6
   },
@@ -37976,11 +37976,11 @@
     "hsk_level": 6
   },
   "hsk3-6-462": {
-    "sentence_id": "hsk6-0829",
-    "zh": "这个手工艺品很精。",
-    "pinyin": "zhè ge shǒu gōng yì pǐn hěn jīng",
+    "sentence_id": "ada-hsk6-0829",
+    "zh": "这件手工艺品做得很精。",
+    "pinyin": "zhè jiàn shǒu gōng yì pǐn zuò de hěn jīng",
     "en": "This craft is exquisite.",
-    "audio": "audio/hsk6-0829.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-463": {
@@ -38448,11 +38448,11 @@
     "hsk_level": 6
   },
   "hsk3-6-521": {
-    "sentence_id": "hsk6-0911",
-    "zh": "他很赖，什么都不做。",
-    "pinyin": "tā hěn lài shén me dōu bú zuò",
-    "en": "He is lazy and does nothing.",
-    "audio": "audio/hsk6-0911.mp3",
+    "sentence_id": "ada-hsk6-0911",
+    "zh": "他很赖，输了从来不认。",
+    "pinyin": "tā hěn lài shū le cóng lái bú rèn",
+    "en": "He is shameless; he never admits it when he loses.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-522": {
@@ -38539,7 +38539,7 @@
     "sentence_id": "hsk6-0105",
     "zh": "公司要节能，也要理财。",
     "pinyin": "gōng sī yào jié néng yě yào lǐ cái",
-    "en": "The company saves energy and manages money.",
+    "en": "The company needs to save energy and also manage its money.",
     "audio": "audio/hsk6-0105.mp3",
     "hsk_level": 6
   },
@@ -38931,7 +38931,7 @@
     "sentence_id": "hsk6-0656",
     "zh": "他很民主，听大家的意见。",
     "pinyin": "tā hěn mín zhǔ tīng dà jiā de yì jiàn",
-    "en": "He is democratic, heeding all.",
+    "en": "He is democratic and listens to everyone's opinions.",
     "audio": "audio/hsk6-0656.mp3",
     "hsk_level": 6
   },
@@ -39067,7 +39067,7 @@
     "sentence_id": "hsk6-0058",
     "zh": "奶牛产奶，做成奶粉。",
     "pinyin": "nǎi niú chǎn nǎi zuò chéng nǎi fěn",
-    "en": "Cows give milk, made into powder.",
+    "en": "Dairy cows produce milk, which is made into milk powder.",
     "audio": "audio/hsk6-0058.mp3",
     "hsk_level": 6
   },
@@ -39075,7 +39075,7 @@
     "sentence_id": "hsk6-0058",
     "zh": "奶牛产奶，做成奶粉。",
     "pinyin": "nǎi niú chǎn nǎi zuò chéng nǎi fěn",
-    "en": "Cows give milk, made into powder.",
+    "en": "Dairy cows produce milk, which is made into milk powder.",
     "audio": "audio/hsk6-0058.mp3",
     "hsk_level": 6
   },
@@ -39099,7 +39099,7 @@
     "sentence_id": "hsk6-0295",
     "zh": "屋子内外都很干净。",
     "pinyin": "wū zi nèi wài dōu hěn gān jìng",
-    "en": "Inside and out are clean.",
+    "en": "The house is clean inside and out.",
     "audio": "audio/hsk6-0295.mp3",
     "hsk_level": 6
   },
@@ -39275,7 +39275,7 @@
     "sentence_id": "hsk6-0898",
     "zh": "评委评了分。",
     "pinyin": "píng wěi píng le fēn",
-    "en": "The judges scored.",
+    "en": "The judges gave their scores.",
     "audio": "audio/hsk6-0898.mp3",
     "hsk_level": 6
   },
@@ -39296,11 +39296,11 @@
     "hsk_level": 6
   },
   "hsk3-6-627": {
-    "sentence_id": "hsk6-0402",
-    "zh": "山坡是一个大坡。",
-    "pinyin": "shān pō shì yí ge dà pō",
-    "en": "The hillside is a big slope.",
-    "audio": "audio/hsk6-0402.mp3",
+    "sentence_id": "ada-hsk6-0402",
+    "zh": "翻过这个山坡，前面还有一个大坡。",
+    "pinyin": "fān guo zhè ge shān pō qián miàn hái yǒu yí ge dà pō",
+    "en": "Over this hillside, there's another big slope ahead.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-628": {
@@ -39779,7 +39779,7 @@
     "sentence_id": "hsk6-0082",
     "zh": "他自学了法语和日语。",
     "pinyin": "tā zì xué le fǎ yǔ hé rì yǔ",
-    "en": "He self-taught French and Japanese.",
+    "en": "He taught himself French and Japanese.",
     "audio": "audio/hsk6-0082.mp3",
     "hsk_level": 6
   },
@@ -39856,11 +39856,11 @@
     "hsk_level": 6
   },
   "hsk3-6-697": {
-    "sentence_id": "hsk6-1028",
-    "zh": "他参加了赛。",
-    "pinyin": "tā cān jiā le sài",
-    "en": "He joined the contest.",
-    "audio": "audio/hsk6-1028.mp3",
+    "sentence_id": "ada-hsk6-1028",
+    "zh": "他参加了百米赛。",
+    "pinyin": "tā cān jiā le bǎi mǐ sài",
+    "en": "He took part in the 100-meter race.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-698": {
@@ -39904,11 +39904,11 @@
     "hsk_level": 6
   },
   "hsk3-6-703": {
-    "sentence_id": "hsk6-0402",
-    "zh": "山坡是一个大坡。",
-    "pinyin": "shān pō shì yí ge dà pō",
-    "en": "The hillside is a big slope.",
-    "audio": "audio/hsk6-0402.mp3",
+    "sentence_id": "ada-hsk6-0402",
+    "zh": "翻过这个山坡，前面还有一个大坡。",
+    "pinyin": "fān guo zhè ge shān pō qián miàn hái yǒu yí ge dà pō",
+    "en": "Over this hillside, there's another big slope ahead.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-704": {
@@ -40040,11 +40040,11 @@
     "hsk_level": 6
   },
   "hsk3-6-720": {
-    "sentence_id": "hsk6-0177",
-    "zh": "法庭审查了这个官司。",
-    "pinyin": "fǎ tíng shěn chá le zhè ge guān si",
-    "en": "The court reviewed the lawsuit.",
-    "audio": "audio/hsk6-0177.mp3",
+    "sentence_id": "ada-hsk6-0177",
+    "zh": "法庭审查了这场官司的证据。",
+    "pinyin": "fǎ tíng shěn chá le zhè chǎng guān si de zhèng jù",
+    "en": "The court examined the evidence in this lawsuit.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-721": {
@@ -40272,19 +40272,19 @@
     "hsk_level": 6
   },
   "hsk3-6-749": {
-    "sentence_id": "hsk6-0254",
-    "zh": "两国首脑会见了。",
-    "pinyin": "liǎng guó shǒu nǎo huì jiàn le",
-    "en": "The two leaders met.",
-    "audio": "audio/hsk6-0254.mp3",
+    "sentence_id": "ada-hsk6-0254",
+    "zh": "两国首脑举行了会见。",
+    "pinyin": "liǎng guó shǒu nǎo jǔ xíng le huì jiàn",
+    "en": "The leaders of the two countries held a meeting.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-750": {
-    "sentence_id": "hsk6-0006",
-    "zh": "他是公司的股东和首席。",
-    "pinyin": "tā shì gōng sī de gǔ dōng hé shǒu xí",
-    "en": "He is a shareholder and chief.",
-    "audio": "audio/hsk6-0006.mp3",
+    "sentence_id": "ada-hsk6-0006",
+    "zh": "他是公司的股东和首席执行官。",
+    "pinyin": "tā shì gōng sī de gǔ dōng hé shǒu xí zhí xíng guān",
+    "en": "He is a shareholder and the CEO of the company.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-751": {
@@ -40427,7 +40427,7 @@
     "sentence_id": "hsk6-0081",
     "zh": "他有很高的素质。",
     "pinyin": "tā yǒu hěn gāo de sù zhì",
-    "en": "He has high quality.",
+    "en": "He is a person of fine character.",
     "audio": "audio/hsk6-0081.mp3",
     "hsk_level": 6
   },
@@ -40475,7 +40475,7 @@
     "sentence_id": "hsk6-0033",
     "zh": "他做事很踏实。",
     "pinyin": "tā zuò shì hěn tā shi",
-    "en": "He works down-to-earth.",
+    "en": "He is steady and down-to-earth in his work.",
     "audio": "audio/hsk6-0033.mp3",
     "hsk_level": 6
   },
@@ -40491,7 +40491,7 @@
     "sentence_id": "hsk6-0033",
     "zh": "他做事很踏实。",
     "pinyin": "tā zuò shì hěn tā shi",
-    "en": "He works down-to-earth.",
+    "en": "He is steady and down-to-earth in his work.",
     "audio": "audio/hsk6-0033.mp3",
     "hsk_level": 6
   },
@@ -40552,11 +40552,11 @@
     "hsk_level": 6
   },
   "hsk3-6-784": {
-    "sentence_id": "hsk6-0767",
-    "zh": "这个东西很特。",
-    "pinyin": "zhè ge dōng xi hěn tè",
-    "en": "This thing is special.",
-    "audio": "audio/hsk6-0767.mp3",
+    "sentence_id": "ada-hsk6-0767",
+    "zh": "这个东西特贵。",
+    "pinyin": "zhè ge dōng xi tè guì",
+    "en": "This thing is really expensive.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-785": {
@@ -40592,11 +40592,11 @@
     "hsk_level": 6
   },
   "hsk3-6-789": {
-    "sentence_id": "hsk6-0792",
-    "zh": "他腿疼痛。",
-    "pinyin": "tā tuǐ téng tòng",
+    "sentence_id": "ada-hsk6-0792",
+    "zh": "他腿部疼痛。",
+    "pinyin": "tā tuǐ bù téng tòng",
     "en": "His leg is in pain.",
-    "audio": "audio/hsk6-0792.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-790": {
@@ -40699,7 +40699,7 @@
     "sentence_id": "hsk6-0954",
     "zh": "这条通道很长。",
     "pinyin": "zhè tiáo tōng dào hěn cháng",
-    "en": "This passage is narrow.",
+    "en": "This passage is long.",
     "audio": "audio/hsk6-0954.mp3",
     "hsk_level": 6
   },
@@ -40728,11 +40728,11 @@
     "hsk_level": 6
   },
   "hsk3-6-806": {
-    "sentence_id": "hsk6-0952",
-    "zh": "他们靠通讯联系。",
-    "pinyin": "tā men kào tōng xùn lián xì",
-    "en": "They keep in touch through telecommunications.",
-    "audio": "audio/hsk6-0952.mp3",
+    "sentence_id": "ada-hsk6-0952",
+    "zh": "他们靠通讯软件联系。",
+    "pinyin": "tā men kào tōng xùn ruǎn jiàn lián xì",
+    "en": "They keep in touch through messaging apps.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-807": {
@@ -40787,7 +40787,7 @@
     "sentence_id": "hsk6-0433",
     "zh": "他头疼，去看医生。",
     "pinyin": "tā tóu téng qù kàn yī shēng",
-    "en": "He has a headache; sees a doctor.",
+    "en": "He has a headache and is going to see a doctor.",
     "audio": "audio/hsk6-0433.mp3",
     "hsk_level": 6
   },
@@ -40859,7 +40859,7 @@
     "sentence_id": "hsk6-0942",
     "zh": "他去退票。",
     "pinyin": "tā qù tuì piào",
-    "en": "He goes to refund the ticket.",
+    "en": "He goes to return the ticket.",
     "audio": "audio/hsk6-0942.mp3",
     "hsk_level": 6
   },
@@ -40955,7 +40955,7 @@
     "sentence_id": "hsk6-0421",
     "zh": "他在外科看病。",
     "pinyin": "tā zài wài kē kàn bìng",
-    "en": "He sees the surgery department.",
+    "en": "He is seeing a doctor in the surgery department.",
     "audio": "audio/hsk6-0421.mp3",
     "hsk_level": 6
   },
@@ -40992,11 +40992,11 @@
     "hsk_level": 6
   },
   "hsk3-6-839": {
-    "sentence_id": "hsk6-0489",
-    "zh": "这条路弯曲。",
-    "pinyin": "zhè tiáo lù wān qū",
+    "sentence_id": "ada-hsk6-0489",
+    "zh": "这条路很弯曲。",
+    "pinyin": "zhè tiáo lù hěn wān qū",
     "en": "This road is winding.",
-    "audio": "audio/hsk6-0489.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-840": {
@@ -41176,11 +41176,11 @@
     "hsk_level": 6
   },
   "hsk3-6-862": {
-    "sentence_id": "hsk6-0865",
-    "zh": "她跳舞蹈。",
-    "pinyin": "tā tiào wǔ dǎo",
+    "sentence_id": "ada-hsk6-0865",
+    "zh": "她表演舞蹈。",
+    "pinyin": "tā biǎo yǎn wǔ dǎo",
     "en": "She performs dance.",
-    "audio": "audio/hsk6-0865.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-863": {
@@ -41304,11 +41304,11 @@
     "hsk_level": 6
   },
   "hsk3-6-878": {
-    "sentence_id": "hsk6-0386",
-    "zh": "外面有一个响声。",
-    "pinyin": "wài miàn yǒu yí ge xiǎng shēng",
+    "sentence_id": "ada-hsk6-0386",
+    "zh": "外面有一阵响声。",
+    "pinyin": "wài miàn yǒu yí zhèn xiǎng shēng",
     "en": "There's a noise outside.",
-    "audio": "audio/hsk6-0386.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-879": {
@@ -41507,7 +41507,7 @@
     "sentence_id": "hsk6-0275",
     "zh": "做生意要讲信用。",
     "pinyin": "zuò shēng yi yào jiǎng xìn yòng",
-    "en": "Business needs credit.",
+    "en": "In business, you have to keep your word.",
     "audio": "audio/hsk6-0275.mp3",
     "hsk_level": 6
   },
@@ -41528,11 +41528,11 @@
     "hsk_level": 6
   },
   "hsk3-6-906": {
-    "sentence_id": "hsk6-0727",
-    "zh": "水有三种形。",
-    "pinyin": "shuǐ yǒu sān zhǒng xíng",
+    "sentence_id": "ada-hsk6-0727",
+    "zh": "水有三种形态。",
+    "pinyin": "shuǐ yǒu sān zhǒng xíng tài",
     "en": "Water has three forms.",
-    "audio": "audio/hsk6-0727.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-907": {
@@ -41544,11 +41544,11 @@
     "hsk_level": 6
   },
   "hsk3-6-908": {
-    "sentence_id": "hsk6-0022",
-    "zh": "他是这次纠纷的凶手吗？",
-    "pinyin": "tā shì zhè cì jiū fēn de xiōng shǒu ma",
-    "en": "Is he the culprit in this dispute?",
-    "audio": "audio/hsk6-0022.mp3",
+    "sentence_id": "ada-hsk6-0022",
+    "zh": "他是在那次纠纷中杀人的凶手吗？",
+    "pinyin": "tā shì zài nà cì jiū fēn zhōng shā rén de xiōng shǒu ma",
+    "en": "Is he the murderer who killed someone in that dispute?",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-909": {
@@ -41640,18 +41640,18 @@
     "hsk_level": 6
   },
   "hsk3-6-920": {
-    "sentence_id": "hsk6-0347",
-    "zh": "他给大家很大压迫。",
-    "pinyin": "tā gěi dà jiā hěn dà yā pò",
+    "sentence_id": "ada-hsk6-0347",
+    "zh": "他给大家很大的压迫感。",
+    "pinyin": "tā gěi dà jiā hěn dà de yā pò gǎn",
     "en": "He makes everyone feel oppressed.",
-    "audio": "audio/hsk6-0347.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-921": {
     "sentence_id": "hsk6-0696",
     "zh": "节日放烟花。",
     "pinyin": "jié rì fàng yān huā",
-    "en": "Fireworks on the festival.",
+    "en": "People set off fireworks on festivals.",
     "audio": "audio/hsk6-0696.mp3",
     "hsk_level": 6
   },
@@ -41760,11 +41760,11 @@
     "hsk_level": 6
   },
   "hsk3-6-935": {
-    "sentence_id": "hsk6-0887",
-    "zh": "快走，要不然迟到。",
-    "pinyin": "kuài zǒu yào bù rán chí dào",
+    "sentence_id": "ada-hsk6-0887",
+    "zh": "快走，要不然就迟到了。",
+    "pinyin": "kuài zǒu yào bù rán jiù chí dào le",
     "en": "Hurry, or we'll be late.",
-    "audio": "audio/hsk6-0887.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-936": {
@@ -41899,7 +41899,7 @@
     "sentence_id": "hsk6-0206",
     "zh": "他说了一番话。",
     "pinyin": "tā shuō le yì fān huà",
-    "en": "He said a piece.",
+    "en": "He said a few words.",
     "audio": "audio/hsk6-0206.mp3",
     "hsk_level": 6
   },
@@ -41907,7 +41907,7 @@
     "sentence_id": "hsk6-0204",
     "zh": "这两件衣服一模一样。",
     "pinyin": "zhè liǎng jiàn yī fu yì mú yí yàng",
-    "en": "These two clothes are identical.",
+    "en": "These two pieces of clothing are identical.",
     "audio": "audio/hsk6-0204.mp3",
     "hsk_level": 6
   },
@@ -42203,7 +42203,7 @@
     "sentence_id": "hsk6-0619",
     "zh": "你有事吗？",
     "pinyin": "nǐ yǒu shì ma",
-    "en": "Do you have something?",
+    "en": "Do you need something?",
     "audio": "audio/hsk6-0619.mp3",
     "hsk_level": 6
   },
@@ -42248,18 +42248,18 @@
     "hsk_level": 6
   },
   "hsk3-6-996": {
-    "sentence_id": "hsk6-0999",
-    "zh": "下雨他穿雨衣。",
-    "pinyin": "xià yǔ tā chuān yǔ yī",
+    "sentence_id": "ada-hsk6-0999",
+    "zh": "下雨时他穿雨衣。",
+    "pinyin": "xià yǔ shí tā chuān yǔ yī",
     "en": "He wears a raincoat in rain.",
-    "audio": "audio/hsk6-0999.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-997": {
     "sentence_id": "hsk6-1007",
     "zh": "他预约了医生。",
     "pinyin": "tā yù yuē le yī shēng",
-    "en": "He booked a doctor.",
+    "en": "He made an appointment with the doctor.",
     "audio": "audio/hsk6-1007.mp3",
     "hsk_level": 6
   },
@@ -42608,11 +42608,11 @@
     "hsk_level": 6
   },
   "hsk3-6-1041": {
-    "sentence_id": "hsk6-0108",
-    "zh": "股票的账户在银行。",
-    "pinyin": "gǔ piào de zhàng hù zài yín háng",
-    "en": "The stock account is at the bank.",
-    "audio": "audio/hsk6-0108.mp3",
+    "sentence_id": "ada-hsk6-0108",
+    "zh": "他的股票账户是在银行开的。",
+    "pinyin": "tā de gǔ piào zhàng hù shì zài yín háng kāi de",
+    "en": "He opened his stock account at the bank.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-1042": {
@@ -42808,11 +42808,11 @@
     "hsk_level": 6
   },
   "hsk3-6-1066": {
-    "sentence_id": "hsk6-0189",
-    "zh": "他很有职责。",
-    "pinyin": "tā hěn yǒu zhí zé",
+    "sentence_id": "ada-hsk6-0189",
+    "zh": "他的职责很重。",
+    "pinyin": "tā de zhí zé hěn zhòng",
     "en": "He has a lot of responsibility.",
-    "audio": "audio/hsk6-0189.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-1067": {
@@ -42920,19 +42920,19 @@
     "hsk_level": 6
   },
   "hsk3-6-1080": {
-    "sentence_id": "hsk6-1041",
-    "zh": "这个工程在中期。",
-    "pinyin": "zhè ge gōng chéng zài zhōng qī",
+    "sentence_id": "ada-hsk6-1041",
+    "zh": "这个工程正处于中期。",
+    "pinyin": "zhè ge gōng chéng zhèng chǔ yú zhōng qī",
     "en": "This project is at its mid-stage.",
-    "audio": "audio/hsk6-1041.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-1081": {
-    "sentence_id": "hsk6-0233",
-    "zh": "这些商品有中外的。",
-    "pinyin": "zhè xiē shāng pǐn yǒu zhōng wài de",
-    "en": "These goods are Chinese and foreign.",
-    "audio": "audio/hsk6-0233.mp3",
+    "sentence_id": "ada-hsk6-0233",
+    "zh": "这里有中外各种商品。",
+    "pinyin": "zhè lǐ yǒu zhōng wài gè zhǒng shāng pǐn",
+    "en": "There are all kinds of Chinese and foreign goods here.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-1082": {
@@ -42976,11 +42976,11 @@
     "hsk_level": 6
   },
   "hsk3-6-1087": {
-    "sentence_id": "hsk6-0235",
-    "zh": "他买了一串珠宝。",
-    "pinyin": "tā mǎi le yí chuàn zhū bǎo",
-    "en": "He bought a string of jewels.",
-    "audio": "audio/hsk6-0235.mp3",
+    "sentence_id": "ada-hsk6-0235",
+    "zh": "他买了一串珠宝项链。",
+    "pinyin": "tā mǎi le yí chuàn zhū bǎo xiàng liàn",
+    "en": "He bought a jeweled necklace.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-1088": {
@@ -43112,11 +43112,11 @@
     "hsk_level": 6
   },
   "hsk3-6-1104": {
-    "sentence_id": "hsk6-0941",
-    "zh": "警方追究了责任。",
-    "pinyin": "jǐng fāng zhuī jiū le zé rèn",
-    "en": "The police investigated responsibility.",
-    "audio": "audio/hsk6-0941.mp3",
+    "sentence_id": "ada-hsk6-0941",
+    "zh": "警方追究了他的责任。",
+    "pinyin": "jǐng fāng zhuī jiū le tā de zé rèn",
+    "en": "The police held him responsible.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-1105": {
@@ -43155,7 +43155,7 @@
     "sentence_id": "hsk6-0082",
     "zh": "他自学了法语和日语。",
     "pinyin": "tā zì xué le fǎ yǔ hé rì yǔ",
-    "en": "He self-taught French and Japanese.",
+    "en": "He taught himself French and Japanese.",
     "audio": "audio/hsk6-0082.mp3",
     "hsk_level": 6
   },
@@ -43251,7 +43251,7 @@
     "sentence_id": "hsk6-0921",
     "zh": "这足以说明问题。",
     "pinyin": "zhè zú yǐ shuō míng wèn tí",
-    "en": "This is enough to show the point.",
+    "en": "This is enough to prove the point.",
     "audio": "audio/hsk6-0921.mp3",
     "hsk_level": 6
   },
@@ -61088,11 +61088,11 @@
     "hsk_level": 7
   },
   "hsk3-7-2217": {
-    "sentence_id": "hsk7-5574",
-    "zh": "看守一时疏忽，竟把犯人跑了。",
-    "pinyin": "kān shǒu yì shí shū hu jìng bǎ fàn rén pǎo le",
+    "sentence_id": "ada-hsk7-5574",
+    "zh": "看守一时疏忽，竟让犯人跑了。",
+    "pinyin": "kān shǒu yì shí shū hu jìng ràng fàn rén pǎo le",
     "en": "The guard was careless for a moment and actually let the prisoner escape.",
-    "audio": "audio/hsk7-5574.mp3",
+    "audio": null,
     "hsk_level": 7
   },
   "hsk3-7-2218": {
@@ -68451,7 +68451,7 @@
     "sentence_id": "hsk6-0898",
     "zh": "评委评了分。",
     "pinyin": "píng wěi píng le fēn",
-    "en": "The judges scored.",
+    "en": "The judges gave their scores.",
     "audio": "audio/hsk6-0898.mp3",
     "hsk_level": 6
   },
@@ -73736,11 +73736,11 @@
     "hsk_level": 7
   },
   "hsk3-7-3799": {
-    "sentence_id": "hsk7-5574",
-    "zh": "看守一时疏忽，竟把犯人跑了。",
-    "pinyin": "kān shǒu yì shí shū hu jìng bǎ fàn rén pǎo le",
+    "sentence_id": "ada-hsk7-5574",
+    "zh": "看守一时疏忽，竟让犯人跑了。",
+    "pinyin": "kān shǒu yì shí shū hu jìng ràng fàn rén pǎo le",
     "en": "The guard was careless for a moment and actually let the prisoner escape.",
-    "audio": "audio/hsk7-5574.mp3",
+    "audio": null,
     "hsk_level": 7
   },
   "hsk3-7-3800": {

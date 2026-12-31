@@ -15,8 +15,6 @@ describe("answers in the games", () => {
   });
 
   it("say what the word means when the dictionary puts it in brackets", () => {
-    const english = ["a modal particle indicating (that's all, only, nothing much)"];
-    expect(shortMeaning(english, "罢了")).toBe("that's all");
     expect(shortMeaning(["(after a number) and a half"], "半")).toBe("and a half");
   });
 

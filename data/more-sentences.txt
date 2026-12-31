@@ -631,3 +631,66 @@
 结 | 他 把 两 根 绳子 结 在 一起。 | He tied the two ropes together.
 平方 | 这 个 房间 有 二十 平方。 | This room is twenty square meters.
 平方 | 他 的 房子 有 一百 平方。 | His apartment is a hundred square meters.
+# HSK 6 meanings that had no sentence.
+挨 | 我们 两 家 挨 得 很 近。 | Our two homes are right next to each other.
+挨 | 我 家 挨 着 一 家 医院。 | My home is next to a hospital.
+补习 | 他 每 个 周末 都 要 补习 英语。 | He takes extra English lessons every weekend.
+补习 | 考试 以前， 我 补习 了 一 个 月 数学。 | Before the exam, I took extra math lessons for a month.
+不通 | 这 个 句子 读 起来 不通。 | This sentence doesn't make sense when you read it.
+超 | 这 家 的 面条 超 好吃！ | The noodles here are super good!
+炒 | 他 靠 炒 房 赚 了 很 多 钱。 | He made a lot of money speculating in property.
+串 | 她 把 珍珠 串 在 一起。 | She strung the pearls together.
+搭 | 这 条 裤子 搭 白 衬衫 很 好看。 | These pants look good with a white shirt.
+打断 | 他 的 腿 被 人 打断 了。 | Someone broke his leg.
+档 | 这些 手机 分 高、 中、 低 三 档。 | These phones come in three grades: high, middle and low.
+档 | 请 把 风扇 开 到 最 高 档。 | Please turn the fan up to the highest setting.
+服 | 他 正在 监狱 里 服 刑。 | He is serving his sentence in prison.
+负 | 这 场 比赛 我们 队 负 了。 | Our team lost this match.
+负 | 今天 最 低 气温 是 负 五 度。 | Today's low is minus five degrees.
+赶上 | 我 去 北京 的 时候， 正好 赶上 下雪。 | When I went to Beijing, it happened to be snowing.
+高层 | 他 住 在 一 座 高层 住宅 里。 | He lives in a high-rise apartment building.
+公 | 这 是 公 物， 请 大家 爱护。 | This is public property. Please take care of it.
+公 | 你 不 能 把 公 款 当 自己 的 钱 花。 | You can't spend public funds as if they were your own money.
+公 | 这 只 猫 是 公 的 还是 母 的？ | Is this cat male or female?
+混 | 他 不 想 工作， 只 想 混 日子。 | He doesn't want to work. He just wants to drift along.
+解 | 他 解 不 开 这 个 绳子 上 的 扣。 | He can't undo the knot in this rope.
+界 | 这 条 河 是 两 国 的 界。 | This river is the border between the two countries.
+尽 | 我们 想 尽 了 办法， 还是 没有 成功。 | We tried everything we could think of, but still didn't succeed.
+尽 | 他 说 的 尽 是 好话。 | Everything he said was praise.
+净 | 这 袋 米 净 重 五 公斤。 | The net weight of this bag of rice is five kilos.
+绝 | 这 个 办法 真 绝！ | This idea is brilliant!
+绝 | 这 种 动物 已经 绝 种 了。 | This animal is already extinct. | zhè zhǒng dòng wù yǐ jīng jué zhǒng le
+阔 | 他 做 生意 赚 了 钱， 现在 很 阔。 | He made money in business and is quite rich now.
+猛 | 他 猛 地 站 了 起来。 | He suddenly stood up.
+灭 | 秦国 先后 灭 了 六 个 国家。 | The state of Qin wiped out six states one after another.
+名誉 | 他 是 我们 学校 的 名誉 校长。 | He is the honorary president of our school.
+命 | 他 觉得 自己 的 命 不 好。 | He feels that fate has been unkind to him.
+内外 | 这 个 品牌 在 国 内外 都 很 有名。 | This brand is famous both at home and abroad.
+泥 | 奶奶 给 孩子 做 了 土豆 泥。 | Grandma made mashed potatoes for the child.
+炮 | 过年 的 时候， 村 里 到处 都 在 放 炮。 | At New Year, people were setting off firecrackers all over the village.
+茄子 | 大家 看 这里， 一、 二、 三， 茄子！ | Everyone look here. One, two, three, cheese!
+切实 | 我们 要 切实 解决 大家 的 困难。 | We must earnestly work to solve everyone's difficulties.
+清 | 这 座 房子 是 清 朝 的 时候 建 的。 | This house was built in the Qing dynasty.
+上台 | 新 总统 上台 以后， 改变 了 很 多 政策。 | After the new president took office, many policies changed.
+收藏 | 我 收藏 了 这 个 网站。 | I bookmarked this website.
+托 | 她 用 手 托 着 下巴， 看 着 窗 外。 | She rested her chin on her hand and looked out the window.
+拖 | 妈妈 扫 了 地， 我 拖 了 地。 | Mom swept the floor and I mopped it. | mā ma sǎo le dì wǒ tuō le dì
+娃娃 | 她 怀 里 抱 着 一 个 胖 娃娃。 | She is holding a chubby baby in her arms.
+哇 | 你 今天 好 漂亮 哇！ | You look so pretty today! | nǐ jīn tiān hǎo piào liang wa
+哇 | 这 里 的 菜 真 好 哇！ | The food here is really good! | zhè lǐ de cài zhēn hǎo wa
+信用 | 我 想 办 一 张 信用 卡。 | I'd like to apply for a credit card.
+学会 | 他 是 中国 历史 学会 的 会员。 | He is a member of the Chinese Historical Society.
+眼看 | 我 不 能 眼看 着 他 受苦。 | I can't just stand by and watch him suffer.
+用心 | 他 这么 做 是 别 有 用心。 | He has an ulterior motive for doing this.
+园地 | 他们 在 学校 后面 的 园地 里 种 菜。 | They grow vegetables in the garden plot behind the school.
+再说 | 太 晚 了， 再说 我 也 累 了， 我们 回家 吧。 | It's too late, and besides, I'm tired. Let's go home.
+章 | 请 在 这里 盖 一 个 章。 | Please stamp your seal here.
+招 | 我们 公司 正在 招 人。 | Our company is hiring.
+招 | 这 所 学校 今年 招 了 五百 名 学生。 | This school admitted five hundred students this year.
+招 | 桌子 上 的 水果 招 来 了 很 多 虫子。 | The fruit on the table attracted a lot of bugs.
+镇 | 把 啤酒 放 在 冰 水 里 镇 一下儿 再 喝。 | Chill the beer in ice water before you drink it.
+至于 | 他 只是 开玩笑， 你 至于 这么 生气 吗？ | He was only joking. Do you have to get so angry?
+足 | 我们 的 时间 不 足 了。 | We don't have enough time left.
+足 | 他 睡 足 了 觉， 精神 很 好。 | He got enough sleep and is full of energy.
+钻 | 他 在 墙 上 钻 了 一 个 洞。 | He drilled a hole in the wall. | tā zài qiáng shàng zuān le yí ge dòng
+形 | 这 块 石头 是 心 形 的。 | This stone is heart-shaped.
