@@ -4,6 +4,7 @@
 import type { ProgressRow, Vocab } from "../data/types.ts";
 import { inFirstLessons } from "../data/firstLessons.ts";
 import { rankSentences } from "../sentences/rank.ts";
+import { hasRecording } from "../sentences/recording.ts";
 import type { Sentence } from "../sentences/types.ts";
 import { easiest, withinLimit } from "./preferRecorded.ts";
 import { ofOneReading } from "./readings.ts";
@@ -16,6 +17,7 @@ import type { ExerciseType, Rng } from "./types.ts";
 export const MAX_UNKNOWN: Record<ExerciseType, number> = {
   fill: 2,
   order: 1,
+  listen: 1,
   translate: 0,
   read: 1,
 };
@@ -31,6 +33,8 @@ export function fitsType(
       return s.zh.length <= 30;
     case "order":
       return s.tok.length >= 4 && s.tok.length <= 10;
+    case "listen":
+      return hasRecording(s.id) && fitsType(s, "order", wordLevel);
     case "translate":
       return s.zh.length <= 16 && s.lvl <= wordLevel + 1;
   }

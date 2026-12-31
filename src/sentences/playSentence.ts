@@ -18,7 +18,7 @@ const DEDUPE_MS = 600;
 
 let player: HTMLAudioElement | null = null;
 let token = 0; // bumps on every start/stop; stale callbacks check it
-let lastStart = { id: "", at: 0 };
+let lastStart = { id: "", rate: 1, at: 0 };
 let endCurrent: (() => void) | null = null;
 
 function getPlayer(): HTMLAudioElement {
@@ -65,10 +65,11 @@ export function playSentence(
   opts?: SpeakOpts,
 ): void {
   const now = Date.now();
+  const rate = opts?.rate ?? 1;
   // Ignore a duplicate start of the same sentence (double-fired effects,
   // double taps) so it never reads twice.
-  if (lastStart.id === s.id && now - lastStart.at < DEDUPE_MS) return;
-  lastStart = { id: s.id, at: now };
+  if (lastStart.id === s.id && lastStart.rate === rate && now - lastStart.at < DEDUPE_MS) return;
+  lastStart = { id: s.id, rate, at: now };
 
   finish(); // previous sentence's button stops animating
   const my = ++token;
@@ -106,6 +107,7 @@ export function playSentence(
     fallback();
   };
   a.src = audioUrl(srcRef, s.id);
+  a.playbackRate = rate; // a new src sets it back to 1
 
   // Play right away, inside the user's tap, so iOS allows it.
   a.play().catch((e: unknown) => {

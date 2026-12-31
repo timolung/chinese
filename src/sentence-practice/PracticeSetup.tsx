@@ -34,6 +34,7 @@ const TYPES: Array<{ key: TypeChoice; label: string; hint: string }> = [
   { key: "mix", label: "Mix", hint: "by how well you know each word" },
   { key: "fill", label: "Fill-in", hint: "pick the missing word" },
   { key: "order", label: "Word order", hint: "build the sentence, skip decoys" },
+  { key: "listen", label: "Listen", hint: "build the sentence you hear" },
   { key: "translate", label: "Translate", hint: "type the Chinese" },
 ];
 
@@ -118,6 +119,7 @@ export function PracticeSetup() {
               aria-current={type === t.key}
               className={
                 "rounded-lg border px-3 py-2 text-left transition-colors " +
+                (t.key === "mix" ? "col-span-2 " : "") +
                 (type === t.key
                   ? "border-accent-border bg-accent-bg"
                   : "border-border bg-surface hover:border-accent-border")

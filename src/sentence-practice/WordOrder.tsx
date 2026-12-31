@@ -28,11 +28,14 @@ export function WordOrder({
   onWordTap,
   onNext,
   prompt,
+  below,
 }: ExerciseProps & {
-  // Shown in place of the English: the line this sentence replies to.
+  // Shown in place of the English: the line this sentence replies to, or its sound.
   prompt?: (done: boolean) => ReactNode;
+  below?: ReactNode; // under Check, until it is checked
 }) {
   const tiles = item.tiles!;
+  const heard = item.type === "listen";
   const [placed, setPlaced] = useState<number[]>([]);
   // Checked and not the reference order: waiting for a self-grade.
   const [missed, setMissed] = useState(false);
@@ -74,8 +77,8 @@ export function WordOrder({
       return;
     }
     // Another order may be fine too, so only a tile that doesn't belong is
-    // surely wrong.
-    if (placed.some((i) => tiles[i].decoy)) answerSound(false);
+    // surely wrong, unless the order was heard.
+    if (heard || placed.some((i) => tiles[i].decoy)) answerSound(false);
     setMissed(true);
   }
 
@@ -147,7 +150,7 @@ export function WordOrder({
             disabled={used.has(i) || done}
             onClick={() => {
               setPlaced([...placed, i]);
-              autoSpeak("sentenceWords", t.text);
+              if (!heard) autoSpeak("sentenceWords", t.text); // or it could be matched by ear
             }}
             className={
               tileCls +
@@ -163,13 +166,16 @@ export function WordOrder({
         ))}
       </div>
       {!done ? (
-        <button
-          onClick={check}
-          disabled={placed.length === 0}
-          className="w-full rounded-md border border-accent-border bg-accent-bg py-2.5 text-sm font-medium text-accent-fg disabled:opacity-40"
-        >
-          Check
-        </button>
+        <div>
+          <button
+            onClick={check}
+            disabled={placed.length === 0}
+            className="w-full rounded-md border border-accent-border bg-accent-bg py-2.5 text-sm font-medium text-accent-fg disabled:opacity-40"
+          >
+            Check
+          </button>
+          {below}
+        </div>
       ) : null}
       {missed && !result ? (
         <>

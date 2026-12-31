@@ -14,4 +14,6 @@ export type ExerciseProps = {
   onNext?: () => void;
   // Translate and read only: shows a Skip button until the answer is checked.
   onSkip?: () => void;
+  // Listen only: shows a button for when there can be no sound.
+  onCantListen?: () => void;
 };
