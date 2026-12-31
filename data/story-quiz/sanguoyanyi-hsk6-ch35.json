@@ -1,0 +1,5 @@
+[
+  {"q": "赤壁之战以后，曹操去了哪里？", "qEn": "Where did Cao Cao go after Red Cliffs?", "choices": [["北方", "The north"], ["江东", "East of the river"]], "para": 1, "quote": "曹操退回北方，元气大伤"},
+  {"q": "后来天下分成了几个国家？", "qEn": "Into how many states was the land later divided?", "choices": [["三个", "Three"], ["七个", "Seven"]], "para": 5, "quote": "三个国家、三种理念、三代英雄"},
+  {"q": "刘备建立的是哪个政权？", "qEn": "Which state did Liu Bei found?", "choices": [["蜀汉", "Shu Han"], ["魏国", "Wei"]], "para": 5, "quote": "夺取益州，建立蜀汉政权"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "谁教大家射箭？", "qEn": "Who teaches archery?", "choices": [["花荣", "Hua Rong"], ["李逵", "Li Kui"]], "para": 1, "quote": "花荣教射箭"},
+  {"q": "谁喝酒喝得最多？", "qEn": "Who drinks the most?", "choices": [["李逵", "Li Kui"], ["吴用", "Wu Yong"]], "para": 3, "quote": "李逵永远是吃得最多、喝得最猛的那一个"},
+  {"q": "梁山怎么对待过路的普通人？", "qEn": "How does Liangshan treat ordinary travelers?", "choices": [["好酒好菜招待", "With good food and wine"], ["抢他们的钱", "It robs them"]], "para": 7, "quote": "来者是客，好酒好菜招待"}
+]

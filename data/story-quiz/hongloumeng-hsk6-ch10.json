@@ -1,0 +1,5 @@
+[
+  {"q": "凤姐的丈夫是谁？", "qEn": "Who is Xifeng's husband?", "choices": [["贾琏", "Jia Lian"], ["贾珍", "Jia Zhen"]], "para": 1, "quote": "凤姐是贾琏之妻"},
+  {"q": "凤姐去宁国府帮忙办什么？", "qEn": "What did Xifeng help arrange at the Ning mansion?", "choices": [["丧事", "A funeral"], ["婚礼", "A wedding"]], "para": 9, "quote": "贾珍请凤姐帮忙主持丧事"},
+  {"q": "秦可卿在梦里劝凤姐多买什么？", "qEn": "What did Qin Keqing advise Xifeng in the dream to buy?", "choices": [["田地和房子", "Land and houses"], ["衣服和鞋子", "Clothes and shoes"]], "para": 30, "quote": "赶紧在祖茔附近多置些田庄房舍"}
+]

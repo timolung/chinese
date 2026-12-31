@@ -1,0 +1,5 @@
+[
+  {"q": "愚公想把什么铲平？", "qEn": "What does Yugong want to level?", "choices": [["两座大山", "Two big mountains"], ["自己的房子", "His own house"]], "para": 2, "quote": "我想率领你们把山铲平"},
+  {"q": "智叟觉得愚公能成功吗？", "qEn": "Does Zhisou think Yugong can succeed?", "choices": [["不能", "No"], ["能", "Yes"]], "para": 7, "quote": "你也太不自量力了"},
+  {"q": "最后是谁把山背走的？", "qEn": "Who carried the mountains away in the end?", "choices": [["大力神的儿子", "The sons of a mighty god"], ["邻居的儿子", "The neighbor's son"]], "para": 10, "quote": "遂派遣了大力神夸娥氏的两个儿子下凡"}
+]

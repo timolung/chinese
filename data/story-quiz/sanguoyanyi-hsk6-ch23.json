@@ -1,0 +1,5 @@
+[
+  {"q": "东吴的文臣大多想做什么？", "qEn": "What did most of Wu's officials want?", "choices": [["投降曹操", "To surrender to Cao Cao"], ["攻打刘备", "To attack Liu Bei"]], "para": 3, "quote": "这些人大多主张向曹操投降"},
+  {"q": "谁带诸葛亮去东吴？", "qEn": "Who took Zhuge Liang to Eastern Wu?", "choices": [["鲁肃", "Lu Su"], ["张昭", "Zhang Zhao"]], "para": 0, "quote": "诸葛亮随鲁肃渡江东去"},
+  {"q": "这场辩论，谁赢了？", "qEn": "Who won the debate?", "choices": [["诸葛亮", "Zhuge Liang"], ["东吴的文臣", "Wu's officials"]], "para": 14, "quote": "一个人对抗一群人，一张嘴击败了所有的嘴"}
+]

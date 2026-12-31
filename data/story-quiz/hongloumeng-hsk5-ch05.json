@@ -1,0 +1,5 @@
+[
+  {"q": "宝钗身上带着什么？", "qEn": "What does Baochai wear?", "choices": [["金锁", "A gold locket"], ["一把刀", "A knife"]], "para": 22, "quote": "是宝钗身上的一件东西——一把金锁"},
+  {"q": "薛蟠喜欢读书吗？", "qEn": "Does Xue Pan like to study?", "choices": [["不喜欢", "No"], ["很喜欢", "Yes, a lot"]], "para": 4, "quote": "他不读书，不做生意"},
+  {"q": "宝玉心里只有谁？", "qEn": "Who alone is in Baoyu's heart?", "choices": [["黛玉", "Daiyu"], ["宝钗", "Baochai"]], "para": 54, "quote": "你放心。我心里只有你，从来都只有你"}
+]

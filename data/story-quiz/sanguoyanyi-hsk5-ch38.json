@@ -1,5 +1,5 @@
 [
   {"q": "于禁的七军是被什么打败的？", "qEn": "What defeated Yu Jin's seven armies?", "choices": [["大水", "A flood"], ["大火", "A fire"]], "para": 14, "quote": "全部被大水吞噬"},
   {"q": "庞德最后投降了吗？", "qEn": "Did Pang De surrender in the end?", "choices": [["没有投降", "No"], ["投降了", "Yes"]], "para": 19, "quote": "我宁死也不会向你投降"},
-  {"q": "华佗给关羽治手时，关羽在做什么？", "qEn": "What was Guan Yu doing while Hua Tuo treated his arm?", "choices": [["喝酒", "Drinking wine"], ["睡觉", "Sleeping"]], "para": 35, "quote": "他左手端着酒杯，不时饮上一口"}
+  {"q": "华佗给关羽治手时，关羽在做什么？", "qEn": "What was Guan Yu doing while Hua Tuo treated his hand?", "choices": [["喝酒", "Drinking wine"], ["睡觉", "Sleeping"]], "para": 35, "quote": "他左手端着酒杯，不时饮上一口"}
 ]

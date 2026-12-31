@@ -1,0 +1,5 @@
+[
+  {"q": "庞统建议曹操把船怎么样？", "qEn": "What did Pang Tong tell Cao Cao to do with his ships?", "choices": [["用铁索连起来", "Chain them together"], ["全部卖掉", "Sell them all"]], "para": 7, "quote": "何不用铁索将大船首尾相连"},
+  {"q": "曹操的士兵在船上怎么了？", "qEn": "What was wrong with Cao Cao's men on the ships?", "choices": [["晕船", "They were seasick"], ["太高兴了", "They were too happy"]], "para": 5, "quote": "士兵们晕船呕吐"},
+  {"q": "曹操觉得冬天会刮东南风吗？", "qEn": "Did Cao Cao expect a southeast wind in winter?", "choices": [["不会", "No"], ["会", "Yes"]], "para": 12, "quote": "隆冬之际何来东南风"}
+]

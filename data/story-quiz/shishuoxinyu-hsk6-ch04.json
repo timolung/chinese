@@ -1,0 +1,5 @@
+[
+  {"q": "王子猷晚上坐什么去剡溪？", "qEn": "How did Wang Ziyou go to the Shan Stream at night?", "choices": [["船", "By boat"], ["马车", "By carriage"]], "para": 0, "quote": "王子猷月夜泛舟至剡溪"},
+  {"q": "这里说，“任诞”其实是什么？", "qEn": "What is 任诞 (wild behavior) really, says the text?", "choices": [["抵抗", "Resistance"], ["放纵", "Self-indulgence"]], "para": 2, "quote": "任诞，不是放纵，而是抵抗"},
+  {"q": "嵇康死在谁的手里？", "qEn": "At whose hands did Ji Kang die?", "choices": [["司马昭", "Sima Zhao"], ["刘伶", "Liu Ling"]], "para": 2, "quote": "嵇康死于司马昭之手"}
+]

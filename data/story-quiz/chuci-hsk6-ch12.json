@@ -1,0 +1,5 @@
+[
+  {"q": "《九章》一共有几首诗？", "qEn": "How many poems make up the Nine Pieces?", "choices": [["九首", "Nine"], ["一首", "One"]], "para": 0, "quote": "《九章》是九首诗的合称"},
+  {"q": "《橘颂》写的是什么树？", "qEn": "Which tree is \"Ode to the Orange\" about?", "choices": [["橘树", "The orange tree"], ["苹果树", "The apple tree"]], "para": 5, "quote": "橘树生来就适应这片土地"},
+  {"q": "“郢”是什么地方？", "qEn": "What was Ying?", "choices": [["楚国的都城", "The capital of Chu"], ["一座山", "A mountain"]], "para": 16, "quote": "“郢”是楚国的都城"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "敌人正在过河，应该什么时候攻击？", "qEn": "When should you strike an enemy crossing a river?", "choices": [["渡过一半时", "When half are across"], ["刚下水时", "As they enter the water"]], "para": 4, "quote": "等他们渡过一半的时候再发起攻击"},
+  {"q": "士兵拄着武器站着，说明什么？", "qEn": "What does it mean if soldiers lean on their weapons?", "choices": [["他们很饿", "They are hungry"], ["他们很高兴", "They are happy"]], "para": 16, "quote": "士兵拄着武器站立"},
+  {"q": "淝水之战，谁败了？", "qEn": "Who lost the battle of the Fei River?", "choices": [["前秦", "Former Qin"], ["东晋", "Eastern Jin"]], "para": 5, "quote": "又听到有人喊“秦军败了”"}
+]

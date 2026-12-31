@@ -1,0 +1,5 @@
+[
+  {"q": "“正兵”的任务是什么？", "qEn": "What is the job of the \"regular\" troops?", "choices": [["正面迎敌", "To face the enemy head-on"], ["突然袭击", "To strike by surprise"]], "para": 4, "quote": "就是正面迎敌的主力部队"},
+  {"q": "韩信的军队背靠着什么？", "qEn": "What did Han Xin's army have at its back?", "choices": [["河水", "A river"], ["树林", "A forest"]], "para": 9, "quote": "韩信背靠河水列阵"},
+  {"q": "井陉之战，谁赢了？", "qEn": "Who won the battle of Jingxing?", "choices": [["韩信", "Han Xin"], ["赵军", "The Zhao army"]], "para": 12, "quote": "韩信趁机前后夹击，大败赵军"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "《诗经》一共有多少篇诗？", "qEn": "How many poems are in the Book of Songs?", "choices": [["三百零五篇", "305"], ["十五篇", "15"]], "para": 0, "quote": "共三百零五篇"},
+  {"q": "《诗经》按什么分为三部分？", "qEn": "By what is it divided into three parts?", "choices": [["音乐", "Music"], ["作者", "Author"]], "para": 1, "quote": "这些诗按照音乐的不同"},
+  {"q": "孔子对谁说要学习《诗经》？", "qEn": "Whom did Confucius tell to study it?", "choices": [["他的儿子", "His son"], ["他的母亲", "His mother"]], "para": 3, "quote": "他还对自己的儿子说"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "《世说新语》主要写人物的什么？", "qEn": "What does the book focus on in people?", "choices": [["闪光时刻", "Their shining moments"], ["一生的历史", "Their whole life history"]], "para": 1, "quote": "转而聚焦于人物存在的“闪光时刻”"},
+  {"q": "这里说，人的价值看什么？", "qEn": "What shows a person's worth here?", "choices": [["精神品质", "Qualities of spirit"], ["政治角色", "Political role"]], "para": 2, "quote": "而取决于他在日常情境中所展现的精神品质"},
+  {"q": "最重要的意义往往在哪里？", "qEn": "Where is the most important meaning often found?", "choices": [["言语背后", "Behind the words"], ["言语表面", "On the surface of the words"]], "para": 3, "quote": "而在言语背后的沉默与留白"}
+]

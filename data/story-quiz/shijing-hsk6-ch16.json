@@ -1,0 +1,5 @@
+[
+  {"q": "这首诗是哪国军队的战歌？", "qEn": "Which state's army sang this war song?", "choices": [["秦国", "Qin"], ["中国以外的国家", "A country outside China"]], "para": 9, "quote": "这首诗就是秦国军队中的战歌"},
+  {"q": "诗里说，“我和你”一起穿什么？", "qEn": "What do \"you and I\" share in the poem?", "choices": [["战袍", "A war robe"], ["鞋子", "Shoes"]], "para": 5, "quote": "我和你同穿一件战袍"},
+  {"q": "“袍泽”后来用来称呼谁？", "qEn": "Whom did 袍泽 come to mean?", "choices": [["战友", "Fellow soldiers"], ["父母", "Parents"]], "para": 13, "quote": "后来专门用来称呼战友"}
+]
