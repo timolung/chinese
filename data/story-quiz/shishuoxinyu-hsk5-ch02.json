@@ -1,5 +1,5 @@
 [
   {"q": "谢安问大家白雪像什么，那天天气怎么样？", "qEn": "What was the weather when Xie An asked what the snow was like?", "choices": [["下雪", "Snowing"], ["出太阳", "Sunny"]], "para": 1, "quote": "谢安在一个雪天将家人聚在一起"},
   {"q": "谁说雪像柳絮？", "qEn": "Who said the snow was like willow fluff?", "choices": [["谢道韫", "Xie Daoyun"], ["谢朗", "Xie Lang"]], "para": 1, "quote": "侄女谢道韫则说"},
-  {"q": "后来大家觉得谁的回答更好？", "qEn": "Whose answer was thought better?", "choices": [["谢道韫的", "Xie Daoyun's"], ["谢朗的", "Xie Lang's"]], "para": 1, "quote": "后来以谢道韫之答为佳"}
+  {"q": "谢安觉得谁的回答更好？", "qEn": "Whose answer did Xie An think better?", "choices": [["谢道韫的", "Xie Daoyun's"], ["谢朗的", "Xie Lang's"]], "para": 1, "quote": "谢安大笑，后来以谢道韫之答为佳"}
 ]

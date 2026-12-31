@@ -1074,8 +1074,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk5/ch12",
-    "word_count": 321,
-    "out_of_level_pct": 0.1682
+    "word_count": 322,
+    "out_of_level_pct": 0.1677
   },
   {
     "id": "chengyugushi-hsk5-ch13",
@@ -1480,8 +1480,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "chengyugushi/hsk6/ch12",
-    "word_count": 374,
-    "out_of_level_pct": 0.2406
+    "word_count": 373,
+    "out_of_level_pct": 0.2386
   },
   {
     "id": "chengyugushi-hsk6-ch13",
@@ -5666,8 +5666,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "lunyu/hsk4/ch3",
-    "word_count": 93,
-    "out_of_level_pct": 0.1398
+    "word_count": 92,
+    "out_of_level_pct": 0.1413
   },
   {
     "id": "lunyu-hsk4-ch04",
@@ -9810,8 +9810,8 @@
     "section": "adjectives-quality",
     "source": "graded-readers",
     "source_ref": "shijing/hsk5/ch8",
-    "word_count": 766,
-    "out_of_level_pct": 0.2154
+    "word_count": 767,
+    "out_of_level_pct": 0.2125
   },
   {
     "id": "shijing-hsk5-ch09",
@@ -12666,8 +12666,8 @@
     "section": "actions-common",
     "source": "graded-readers",
     "source_ref": "songci/hsk5/ch14",
-    "word_count": 952,
-    "out_of_level_pct": 0.2616
+    "word_count": 961,
+    "out_of_level_pct": 0.2581
   },
   {
     "id": "songci-hsk5-ch15",
@@ -15634,8 +15634,8 @@
     "section": "actions-motion",
     "source": "graded-readers",
     "source_ref": "xiyouji/hsk5/ch1",
-    "word_count": 1770,
-    "out_of_level_pct": 0.2079
+    "word_count": 1771,
+    "out_of_level_pct": 0.2078
   },
   {
     "id": "xiyouji-hsk5-ch02",

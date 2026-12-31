@@ -1,5 +1,5 @@
 [
-  {"q": "关雎在诗经里排在哪里？", "qEn": "Where does \"Crying Ospreys\" stand in the Book of Songs?", "choices": [["第一首", "First"], ["第一百首", "Hundredth"]], "para": 7, "quote": "被放在全书第一首的位置"},
-  {"q": "那位女人在水边做什么？", "qEn": "What was the woman doing by the water?", "choices": [["采摘荇菜", "Picking water plants"], ["洗衣服", "Washing clothes"]], "para": 12, "quote": "那位女子在水边采摘荇菜"},
+  {"q": "《关雎》是《诗经》的第几首？", "qEn": "Which poem in the Book of Songs is \"Crying Ospreys\"?", "choices": [["第一首", "The first"], ["第一百首", "The hundredth"]], "para": 7, "quote": "被放在全书第一首的位置"},
+  {"q": "那位女子在水边做什么？", "qEn": "What was the woman doing by the water?", "choices": [["采摘荇菜", "Picking water plants"], ["洗衣服", "Washing clothes"]], "para": 12, "quote": "那位女子在水边采摘荇菜"},
   {"q": "男人想用什么让她快乐？", "qEn": "How does the man want to make her happy?", "choices": [["好听的音乐", "With beautiful music"], ["很多钱", "With a lot of money"]], "para": 13, "quote": "男子用琴瑟的美妙音乐来亲近她，用钟鼓的庄重乐声来使她快乐"}
 ]

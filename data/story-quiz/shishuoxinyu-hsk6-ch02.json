@@ -1,5 +1,5 @@
 [
   {"q": "《世说新语》的语言怎么样？", "qEn": "What is the language of the book like?", "choices": [["很简洁", "Concise"], ["很复杂", "Complicated"]], "para": 0, "quote": "都压缩到了最简洁的程度"},
   {"q": "王子猷让人种什么？", "qEn": "What did Wang Ziyou have planted?", "choices": [["竹子", "Bamboo"], ["桃树", "Peach trees"]], "para": 1, "quote": "将王徽之对竹的痴迷"},
-  {"q": "那是王子猷自己的房子吗？", "qEn": "Was it Wang Ziyou's own house?", "choices": [["不是，他暂时住", "No, he was staying for a while"], ["是", "Yes"]], "para": 1, "quote": "王子猷尝暂寄人空宅住"}
+  {"q": "王子猷种竹子的地方是他自己的房子吗？", "qEn": "Was the house where Wang Ziyou had bamboo planted his own?", "choices": [["不是，他暂时住", "No, he was staying for a while"], ["是", "Yes"]], "para": 1, "quote": "王子猷尝暂寄人空宅住"}
 ]

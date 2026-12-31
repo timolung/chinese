@@ -1,5 +1,5 @@
 [
   {"q": "苏轼写这首词的时候是什么节日？", "qEn": "On what festival did Su Shi write this?", "choices": [["中秋节", "The Mid-Autumn Festival"], ["春节", "The Spring Festival"]], "para": 6, "quote": "这首词写于公元1076年的中秋之夜"},
   {"q": "苏轼在想念谁？", "qEn": "Whom does Su Shi miss?", "choices": [["弟弟", "His brother"], ["妻子", "His wife"]], "para": 6, "quote": "想到远方的弟弟，思念之情无以排遣"},
-  {"q": "苏轼和他有几年没见面了？", "qEn": "How long had they not met?", "choices": [["七年", "Seven years"], ["一年", "One year"]], "para": 6, "quote": "已经七年未能相见"}
+  {"q": "苏轼和弟弟有几年没见面了？", "qEn": "How long had Su Shi and his brother not met?", "choices": [["七年", "Seven years"], ["一年", "One year"]], "para": 6, "quote": "已经七年未能相见"}
 ]
