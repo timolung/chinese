@@ -10440,11 +10440,11 @@
     "hsk_level": 3
   },
   "hsk3-3-045": {
-    "sentence_id": "hsk3-0528",
-    "zh": "写表格时要写性别。",
-    "pinyin": "xiě biǎo gé shí yào xiě xìng bié",
+    "sentence_id": "ada-hsk3-0528",
+    "zh": "填表格时要写性别。",
+    "pinyin": "tián biǎo gé shí yào xiě xìng bié",
     "en": "Fill in gender on the form.",
-    "audio": "audio/hsk3-0528.mp3",
+    "audio": null,
     "hsk_level": 3
   },
   "hsk3-3-046": {
@@ -10712,11 +10712,11 @@
     "hsk_level": 3
   },
   "hsk3-3-079": {
-    "sentence_id": "hsk3-0407",
-    "zh": "公共场所不能大声吵。",
-    "pinyin": "gōng gòng chǎng suǒ bù néng dà shēng chǎo",
+    "sentence_id": "ada-hsk3-0407",
+    "zh": "公共场所不要太吵。",
+    "pinyin": "gōng gòng chǎng suǒ bú yào tài chǎo",
     "en": "Don't be loud in public places.",
-    "audio": "audio/hsk3-0407.mp3",
+    "audio": null,
     "hsk_level": 3
   },
   "hsk3-3-080": {
@@ -10736,11 +10736,11 @@
     "hsk_level": 3
   },
   "hsk3-3-082": {
-    "sentence_id": "hsk3-0407",
-    "zh": "公共场所不能大声吵。",
-    "pinyin": "gōng gòng chǎng suǒ bù néng dà shēng chǎo",
+    "sentence_id": "ada-hsk3-0407",
+    "zh": "公共场所不要太吵。",
+    "pinyin": "gōng gòng chǎng suǒ bú yào tài chǎo",
     "en": "Don't be loud in public places.",
-    "audio": "audio/hsk3-0407.mp3",
+    "audio": null,
     "hsk_level": 3
   },
   "hsk3-3-083": {
@@ -11232,11 +11232,11 @@
     "hsk_level": 3
   },
   "hsk3-3-144": {
-    "sentence_id": "hsk3-0120",
-    "zh": "桌子下面和底下都很干净。",
-    "pinyin": "zhuō zi xià miàn hé dǐ xia dōu hěn gān jìng",
+    "sentence_id": "ada-hsk3-0120",
+    "zh": "桌子底下很干净。",
+    "pinyin": "zhuō zi dǐ xia hěn gān jìng",
     "en": "Under the table it is clean.",
-    "audio": "audio/hsk3-0120.mp3",
+    "audio": null,
     "hsk_level": 3
   },
   "hsk3-3-145": {
@@ -11323,7 +11323,7 @@
     "sentence_id": "hsk3-0439",
     "zh": "理想是前进的动力。",
     "pinyin": "lǐ xiǎng shì qián jìn de dòng lì",
-    "en": "Ideals are the driving force forward.",
+    "en": "Ideals are the driving force that moves us forward.",
     "audio": "audio/hsk3-0439.mp3",
     "hsk_level": 3
   },
@@ -11416,11 +11416,11 @@
     "hsk_level": 3
   },
   "hsk3-3-167": {
-    "sentence_id": "hsk3-0057",
-    "zh": "我们吃了一顿美食。",
-    "pinyin": "wǒ men chī le yí dùn měi shí",
+    "sentence_id": "ada-hsk3-0057",
+    "zh": "我们吃了一顿美餐。",
+    "pinyin": "wǒ men chī le yí dùn měi cān",
     "en": "We had a delicious meal.",
-    "audio": "audio/hsk3-0057.mp3",
+    "audio": null,
     "hsk_level": 3
   },
   "hsk3-3-168": {
@@ -12232,11 +12232,11 @@
     "hsk_level": 3
   },
   "hsk3-3-269": {
-    "sentence_id": "hsk3-0279",
-    "zh": "游戏的规定很简单。",
-    "pinyin": "yóu xì de guī dìng hěn jiǎn dān",
-    "en": "The rules of the game are simple.",
-    "audio": "audio/hsk3-0279.mp3",
+    "sentence_id": "ada-hsk3-0279",
+    "zh": "学校的规定很简单。",
+    "pinyin": "xué xiào de guī dìng hěn jiǎn dān",
+    "en": "The school's rules are simple.",
+    "audio": null,
     "hsk_level": 3
   },
   "hsk3-3-270": {
@@ -12251,7 +12251,7 @@
     "sentence_id": "hsk3-0131",
     "zh": "他在国内工作，没去国外。",
     "pinyin": "tā zài guó nèi gōng zuò méi qù guó wài",
-    "en": "He works domestically and hasn't gone abroad.",
+    "en": "He works in his home country and hasn't gone abroad.",
     "audio": "audio/hsk3-0131.mp3",
     "hsk_level": 3
   },
@@ -12408,11 +12408,11 @@
     "hsk_level": 3
   },
   "hsk3-3-291": {
-    "sentence_id": "hsk3-0462",
-    "zh": "不注意安全，后果很重大。",
-    "pinyin": "bú zhù yì ān quán hòu guǒ hěn zhòng dà",
-    "en": "Ignore safety and the consequences are serious.",
-    "audio": "audio/hsk3-0462.mp3",
+    "sentence_id": "ada-hsk3-0462",
+    "zh": "不注意安全，可能会造成重大后果。",
+    "pinyin": "bú zhù yì ān quán kě néng huì zào chéng zhòng dà hòu guǒ",
+    "en": "Ignoring safety can have serious consequences.",
+    "audio": null,
     "hsk_level": 3
   },
   "hsk3-3-292": {
@@ -12776,11 +12776,11 @@
     "hsk_level": 3
   },
   "hsk3-3-338": {
-    "sentence_id": "hsk3-0279",
-    "zh": "游戏的规定很简单。",
-    "pinyin": "yóu xì de guī dìng hěn jiǎn dān",
-    "en": "The rules of the game are simple.",
-    "audio": "audio/hsk3-0279.mp3",
+    "sentence_id": "ada-hsk3-0279",
+    "zh": "学校的规定很简单。",
+    "pinyin": "xué xiào de guī dìng hěn jiǎn dān",
+    "en": "The school's rules are simple.",
+    "audio": null,
     "hsk_level": 3
   },
   "hsk3-3-339": {
@@ -12915,7 +12915,7 @@
     "sentence_id": "hsk3-0496",
     "zh": "他就是我们的教练。",
     "pinyin": "tā jiù shì wǒ men de jiào liàn",
-    "en": "He is precisely our coach.",
+    "en": "He is our coach.",
     "audio": "audio/hsk3-0496.mp3",
     "hsk_level": 3
   },
@@ -13651,7 +13651,7 @@
     "sentence_id": "hsk3-0644",
     "zh": "两家电台联合直播。",
     "pinyin": "liǎng jiā diàn tái lián hé zhí bō",
-    "en": "Two stations broadcast jointly.",
+    "en": "Two stations are jointly broadcasting it live.",
     "audio": "audio/hsk3-0644.mp3",
     "hsk_level": 3
   },
@@ -13723,7 +13723,7 @@
     "sentence_id": "hsk3-0347",
     "zh": "一方面要工作，另一方面要休息。",
     "pinyin": "yì fāng miàn yào gōng zuò lìng yì fāng miàn yào xiū xi",
-    "en": "On one hand work, on the other rest.",
+    "en": "On the one hand you need to work; on the other hand you need to rest.",
     "audio": "audio/hsk3-0347.mp3",
     "hsk_level": 3
   },
@@ -13904,11 +13904,11 @@
     "hsk_level": 3
   },
   "hsk3-3-479": {
-    "sentence_id": "hsk3-0057",
-    "zh": "我们吃了一顿美食。",
-    "pinyin": "wǒ men chī le yí dùn měi shí",
+    "sentence_id": "ada-hsk3-0057",
+    "zh": "我们吃了一顿美餐。",
+    "pinyin": "wǒ men chī le yí dùn měi cān",
     "en": "We had a delicious meal.",
-    "audio": "audio/hsk3-0057.mp3",
+    "audio": null,
     "hsk_level": 3
   },
   "hsk3-3-480": {
@@ -14179,7 +14179,7 @@
     "sentence_id": "hsk3-0114",
     "zh": "农民在农村从事农业。",
     "pinyin": "nóng mín zài nóng cūn cóng shì nóng yè",
-    "en": "Farmers do agriculture in the countryside.",
+    "en": "Farmers work in agriculture in the countryside.",
     "audio": "audio/hsk3-0114.mp3",
     "hsk_level": 3
   },
@@ -14907,7 +14907,7 @@
     "sentence_id": "hsk3-0253",
     "zh": "河边有很多石头和沙子。",
     "pinyin": "hé biān yǒu hěn duō shí tou hé shā zi",
-    "en": "There are many stones and sand by the river.",
+    "en": "There are a lot of stones and sand by the river.",
     "audio": "audio/hsk3-0253.mp3",
     "hsk_level": 3
   },
@@ -15147,7 +15147,7 @@
     "sentence_id": "hsk3-0253",
     "zh": "河边有很多石头和沙子。",
     "pinyin": "hé biān yǒu hěn duō shí tou hé shā zi",
-    "en": "There are many stones and sand by the river.",
+    "en": "There are a lot of stones and sand by the river.",
     "audio": "audio/hsk3-0253.mp3",
     "hsk_level": 3
   },
@@ -15320,11 +15320,11 @@
     "hsk_level": 3
   },
   "hsk3-3-656": {
-    "sentence_id": "hsk3-0084",
-    "zh": "试题和题目都不难。",
-    "pinyin": "shì tí hé tí mù dōu bù nán",
-    "en": "The exam questions are not difficult.",
-    "audio": "audio/hsk3-0084.mp3",
+    "sentence_id": "ada-hsk3-0084",
+    "zh": "这份试题的题目都不难。",
+    "pinyin": "zhè fèn shì tí de tí mù dōu bù nán",
+    "en": "The questions on this exam are not difficult.",
+    "audio": null,
     "hsk_level": 3
   },
   "hsk3-3-657": {
@@ -15387,7 +15387,7 @@
     "sentence_id": "hsk3-0201",
     "zh": "我用收音机收听广播。",
     "pinyin": "wǒ yòng shōu yīn jī shōu tīng guǎng bō",
-    "en": "I listen to the radio with a receiver.",
+    "en": "I listen to broadcasts on the radio.",
     "audio": "audio/hsk3-0201.mp3",
     "hsk_level": 3
   },
@@ -15395,7 +15395,7 @@
     "sentence_id": "hsk3-0201",
     "zh": "我用收音机收听广播。",
     "pinyin": "wǒ yòng shōu yīn jī shōu tīng guǎng bō",
-    "en": "I listen to the radio with a receiver.",
+    "en": "I listen to broadcasts on the radio.",
     "audio": "audio/hsk3-0201.mp3",
     "hsk_level": 3
   },
@@ -16208,11 +16208,11 @@
     "hsk_level": 3
   },
   "hsk3-3-767": {
-    "sentence_id": "hsk3-0120",
-    "zh": "桌子下面和底下都很干净。",
-    "pinyin": "zhuō zi xià miàn hé dǐ xia dōu hěn gān jìng",
+    "sentence_id": "ada-hsk3-0120",
+    "zh": "桌子底下很干净。",
+    "pinyin": "zhuō zi dǐ xia hěn gān jìng",
     "en": "Under the table it is clean.",
-    "audio": "audio/hsk3-0120.mp3",
+    "audio": null,
     "hsk_level": 3
   },
   "hsk3-3-768": {
@@ -16504,11 +16504,11 @@
     "hsk_level": 3
   },
   "hsk3-3-804": {
-    "sentence_id": "hsk3-0528",
-    "zh": "写表格时要写性别。",
-    "pinyin": "xiě biǎo gé shí yào xiě xìng bié",
+    "sentence_id": "ada-hsk3-0528",
+    "zh": "填表格时要写性别。",
+    "pinyin": "tián biǎo gé shí yào xiě xìng bié",
     "en": "Fill in gender on the form.",
-    "audio": "audio/hsk3-0528.mp3",
+    "audio": null,
     "hsk_level": 3
   },
   "hsk3-3-805": {
@@ -16563,7 +16563,7 @@
     "sentence_id": "hsk3-0487",
     "zh": "志愿者们宣传环保知识。",
     "pinyin": "zhì yuàn zhě men xuān chuán huán bǎo zhī shi",
-    "en": "Volunteers publicize eco knowledge.",
+    "en": "Volunteers spread knowledge about environmental protection.",
     "audio": "audio/hsk3-0487.mp3",
     "hsk_level": 3
   },
@@ -16723,7 +16723,7 @@
     "sentence_id": "hsk3-0347",
     "zh": "一方面要工作，另一方面要休息。",
     "pinyin": "yì fāng miàn yào gōng zuò lìng yì fāng miàn yào xiū xi",
-    "en": "On one hand work, on the other rest.",
+    "en": "On the one hand you need to work; on the other hand you need to rest.",
     "audio": "audio/hsk3-0347.mp3",
     "hsk_level": 3
   },
@@ -16864,11 +16864,11 @@
     "hsk_level": 3
   },
   "hsk3-3-849": {
-    "sentence_id": "hsk3-0269",
-    "zh": "我收到了一个重要邮件。",
-    "pinyin": "wǒ shōu dào le yí ge zhòng yào yóu jiàn",
+    "sentence_id": "ada-hsk3-0269",
+    "zh": "我收到了一封重要邮件。",
+    "pinyin": "wǒ shōu dào le yì fēng zhòng yào yóu jiàn",
     "en": "I received an important email.",
-    "audio": "audio/hsk3-0269.mp3",
+    "audio": null,
     "hsk_level": 3
   },
   "hsk3-3-850": {
@@ -17171,7 +17171,7 @@
     "sentence_id": "ada-hsk3-0081",
     "zh": "他一天整整忙了十二个小时。",
     "pinyin": "tā yì tiān zhěng zhěng máng le shí èr ge xiǎo shí",
-    "en": "He was busy a full twelve hours all day.",
+    "en": "He was busy for a full twelve hours that day.",
     "audio": null,
     "hsk_level": 3
   },
@@ -17179,7 +17179,7 @@
     "sentence_id": "ada-hsk3-0081",
     "zh": "他一天整整忙了十二个小时。",
     "pinyin": "tā yì tiān zhěng zhěng máng le shí èr ge xiǎo shí",
-    "en": "He was busy a full twelve hours all day.",
+    "en": "He was busy for a full twelve hours that day.",
     "audio": null,
     "hsk_level": 3
   },
@@ -17275,7 +17275,7 @@
     "sentence_id": "hsk3-0644",
     "zh": "两家电台联合直播。",
     "pinyin": "liǎng jiā diàn tái lián hé zhí bō",
-    "en": "Two stations broadcast jointly.",
+    "en": "Two stations are jointly broadcasting it live.",
     "audio": "audio/hsk3-0644.mp3",
     "hsk_level": 3
   },
@@ -17315,7 +17315,7 @@
     "sentence_id": "hsk3-0642",
     "zh": "医生是一种职业。",
     "pinyin": "yī shēng shì yì zhǒng zhí yè",
-    "en": "Doctor is a profession.",
+    "en": "Being a doctor is a profession.",
     "audio": "audio/hsk3-0642.mp3",
     "hsk_level": 3
   },
@@ -17395,7 +17395,7 @@
     "sentence_id": "hsk3-0487",
     "zh": "志愿者们宣传环保知识。",
     "pinyin": "zhì yuàn zhě men xuān chuán huán bǎo zhī shi",
-    "en": "Volunteers publicize eco knowledge.",
+    "en": "Volunteers spread knowledge about environmental protection.",
     "audio": "audio/hsk3-0487.mp3",
     "hsk_level": 3
   },
@@ -17480,11 +17480,11 @@
     "hsk_level": 3
   },
   "hsk3-3-926": {
-    "sentence_id": "hsk3-0462",
-    "zh": "不注意安全，后果很重大。",
-    "pinyin": "bú zhù yì ān quán hòu guǒ hěn zhòng dà",
-    "en": "Ignore safety and the consequences are serious.",
-    "audio": "audio/hsk3-0462.mp3",
+    "sentence_id": "ada-hsk3-0462",
+    "zh": "不注意安全，可能会造成重大后果。",
+    "pinyin": "bú zhù yì ān quán kě néng huì zào chéng zhòng dà hòu guǒ",
+    "en": "Ignoring safety can have serious consequences.",
+    "audio": null,
     "hsk_level": 3
   },
   "hsk3-3-927": {
@@ -18235,7 +18235,7 @@
     "sentence_id": "hsk4-0275",
     "zh": "不管多难，都要坚持。",
     "pinyin": "bù guǎn duō nán dōu yào jiān chí",
-    "en": "However hard, persist.",
+    "en": "No matter how hard it is, you must persist.",
     "audio": "audio/hsk4-0275.mp3",
     "hsk_level": 4
   },
@@ -18499,7 +18499,7 @@
     "sentence_id": "hsk4-0021",
     "zh": "儿童和成人的票价不同。",
     "pinyin": "ér tóng hé chéng rén de piào jià bù tóng",
-    "en": "Tickets differ for children and adults.",
+    "en": "Ticket prices are different for children and adults.",
     "audio": "audio/hsk4-0021.mp3",
     "hsk_level": 4
   },
@@ -19507,7 +19507,7 @@
     "sentence_id": "hsk4-0021",
     "zh": "儿童和成人的票价不同。",
     "pinyin": "ér tóng hé chéng rén de piào jià bù tóng",
-    "en": "Tickets differ for children and adults.",
+    "en": "Ticket prices are different for children and adults.",
     "audio": "audio/hsk4-0021.mp3",
     "hsk_level": 4
   },
@@ -20835,7 +20835,7 @@
     "sentence_id": "hsk4-0261",
     "zh": "他坚持健身，身材很好。",
     "pinyin": "tā jiān chí jiàn shēn shēn cái hěn hǎo",
-    "en": "He works out; great physique.",
+    "en": "He works out regularly and is in great shape.",
     "audio": "audio/hsk4-0261.mp3",
     "hsk_level": 4
   },
@@ -21683,7 +21683,7 @@
     "sentence_id": "hsk4-0580",
     "zh": "这个故事流传了很久。",
     "pinyin": "zhè ge gù shi liú chuán le hěn jiǔ",
-    "en": "This story spread for ages.",
+    "en": "This story has been passed down for a long time.",
     "audio": "audio/hsk4-0580.mp3",
     "hsk_level": 4
   },
@@ -22144,11 +22144,11 @@
     "hsk_level": 4
   },
   "hsk3-4-544": {
-    "sentence_id": "hsk4-0604",
-    "zh": "商店挂了一个新牌。",
-    "pinyin": "shāng diàn guà le yí ge xīn pái",
+    "sentence_id": "ada-hsk4-0604",
+    "zh": "商店挂了一块新牌子。",
+    "pinyin": "shāng diàn guà le yí kuài xīn pái zi",
     "en": "The shop hung a new sign.",
-    "audio": "audio/hsk4-0604.mp3",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-545": {
@@ -22672,11 +22672,11 @@
     "hsk_level": 4
   },
   "hsk3-4-610": {
-    "sentence_id": "hsk4-0072",
-    "zh": "无数的星星在天空闪。",
-    "pinyin": "wú shù de xīng xing zài tiān kōng shǎn",
+    "sentence_id": "ada-hsk4-0072",
+    "zh": "无数的星星在天空中闪烁。",
+    "pinyin": "wú shù de xīng xing zài tiān kōng zhōng shǎn shuò",
     "en": "Countless stars twinkle in the sky.",
-    "audio": "audio/hsk4-0072.mp3",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-611": {
@@ -22787,7 +22787,7 @@
     "sentence_id": "hsk4-0261",
     "zh": "他坚持健身，身材很好。",
     "pinyin": "tā jiān chí jiàn shēn shēn cái hěn hǎo",
-    "en": "He works out; great physique.",
+    "en": "He works out regularly and is in great shape.",
     "audio": "audio/hsk4-0261.mp3",
     "hsk_level": 4
   },
@@ -23363,7 +23363,7 @@
     "sentence_id": "hsk4-0605",
     "zh": "每种动物都有特征。",
     "pinyin": "měi zhǒng dòng wù dōu yǒu tè zhēng",
-    "en": "Every animal has features.",
+    "en": "Every kind of animal has its own features.",
     "audio": "audio/hsk4-0605.mp3",
     "hsk_level": 4
   },
@@ -23896,11 +23896,11 @@
     "hsk_level": 4
   },
   "hsk3-4-763": {
-    "sentence_id": "hsk4-0072",
-    "zh": "无数的星星在天空闪。",
-    "pinyin": "wú shù de xīng xing zài tiān kōng shǎn",
+    "sentence_id": "ada-hsk4-0072",
+    "zh": "无数的星星在天空中闪烁。",
+    "pinyin": "wú shù de xīng xing zài tiān kōng zhōng shǎn shuò",
     "en": "Countless stars twinkle in the sky.",
-    "audio": "audio/hsk4-0072.mp3",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-764": {
@@ -25363,7 +25363,7 @@
     "sentence_id": "hsk4-0075",
     "zh": "这是世界上最长的桥之一。",
     "pinyin": "zhè shì shì jiè shàng zuì cháng de qiáo zhī yī",
-    "en": "One of the longest bridges in the world.",
+    "en": "This is one of the longest bridges in the world.",
     "audio": "audio/hsk4-0075.mp3",
     "hsk_level": 4
   },
@@ -25451,7 +25451,7 @@
     "sentence_id": "hsk4-0226",
     "zh": "商品的种类很多。",
     "pinyin": "shāng pǐn de zhǒng lèi hěn duō",
-    "en": "Many kinds of goods.",
+    "en": "There are many kinds of goods.",
     "audio": "audio/hsk4-0226.mp3",
     "hsk_level": 4
   },
@@ -25507,7 +25507,7 @@
     "sentence_id": "hsk4-0286",
     "zh": "会议的主题是环保。",
     "pinyin": "huì yì de zhǔ tí shì huán bǎo",
-    "en": "The meeting's theme is eco-protection.",
+    "en": "The theme of the meeting is environmental protection.",
     "audio": "audio/hsk4-0286.mp3",
     "hsk_level": 4
   },
@@ -27691,7 +27691,7 @@
     "sentence_id": "hsk5-0240",
     "zh": "今年农业丰收了。",
     "pinyin": "jīn nián nóng yè fēng shōu le",
-    "en": "Agriculture had a good harvest this year.",
+    "en": "Farms had a good harvest this year.",
     "audio": "audio/hsk5-0240.mp3",
     "hsk_level": 5
   },
@@ -27971,7 +27971,7 @@
     "sentence_id": "hsk5-0131",
     "zh": "系统在自动更新。",
     "pinyin": "xì tǒng zài zì dòng gēng xīn",
-    "en": "The system updates automatically.",
+    "en": "The system is updating automatically.",
     "audio": "audio/hsk5-0131.mp3",
     "hsk_level": 5
   },
@@ -28712,11 +28712,11 @@
     "hsk_level": 5
   },
   "hsk3-5-370": {
-    "sentence_id": "hsk5-0274",
-    "zh": "价合理，我就买。",
-    "pinyin": "jià hé lǐ wǒ jiù mǎi",
+    "sentence_id": "ada-hsk5-0274",
+    "zh": "价格合理，我就买。",
+    "pinyin": "jià gé hé lǐ wǒ jiù mǎi",
     "en": "If the price is right, I'll buy.",
-    "audio": "audio/hsk5-0274.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-371": {
@@ -31416,11 +31416,11 @@
     "hsk_level": 5
   },
   "hsk3-5-708": {
-    "sentence_id": "hsk5-0580",
-    "zh": "读者的数目在增。",
-    "pinyin": "dú zhě de shù mù zài zēng",
+    "sentence_id": "ada-hsk5-0580",
+    "zh": "读者的数目在增加。",
+    "pinyin": "dú zhě de shù mù zài zēng jiā",
     "en": "The number of readers is increasing.",
-    "audio": "audio/hsk5-0580.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-709": {
@@ -32163,7 +32163,7 @@
     "sentence_id": "hsk5-0708",
     "zh": "物业管理小区。",
     "pinyin": "wù yè guǎn lǐ xiǎo qū",
-    "en": "Property management runs the area.",
+    "en": "The property management company manages the residential complex.",
     "audio": "audio/hsk5-0708.mp3",
     "hsk_level": 5
   },
@@ -32808,11 +32808,11 @@
     "hsk_level": 5
   },
   "hsk3-5-882": {
-    "sentence_id": "hsk5-0288",
-    "zh": "根据依据来判断。",
-    "pinyin": "gēn jù yī jù lái pàn duàn",
+    "sentence_id": "ada-hsk5-0288",
+    "zh": "要根据证据来判断。",
+    "pinyin": "yào gēn jù zhèng jù lái pàn duàn",
     "en": "Judge by the evidence.",
-    "audio": "audio/hsk5-0288.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-883": {
@@ -33424,11 +33424,11 @@
     "hsk_level": 5
   },
   "hsk3-5-959": {
-    "sentence_id": "hsk5-0580",
-    "zh": "读者的数目在增。",
-    "pinyin": "dú zhě de shù mù zài zēng",
+    "sentence_id": "ada-hsk5-0580",
+    "zh": "读者的数目在增加。",
+    "pinyin": "dú zhě de shù mù zài zēng jiā",
     "en": "The number of readers is increasing.",
-    "audio": "audio/hsk5-0580.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-960": {
@@ -33451,7 +33451,7 @@
     "sentence_id": "hsk5-0428",
     "zh": "读者增多了。",
     "pinyin": "dú zhě zēng duō le",
-    "en": "Readers increased.",
+    "en": "The number of readers has increased.",
     "audio": "audio/hsk5-0428.mp3",
     "hsk_level": 5
   },
@@ -36203,7 +36203,7 @@
     "sentence_id": "hsk6-0457",
     "zh": "公司对外开放。",
     "pinyin": "gōng sī duì wài kāi fàng",
-    "en": "The company opens to outside.",
+    "en": "The company is open to the public.",
     "audio": "audio/hsk6-0457.mp3",
     "hsk_level": 6
   },
@@ -36312,11 +36312,11 @@
     "hsk_level": 6
   },
   "hsk3-6-254": {
-    "sentence_id": "hsk6-0010",
-    "zh": "发言人回应了媒体的议题。",
-    "pinyin": "fā yán rén huí yìng le méi tǐ de yì tí",
-    "en": "The spokesperson responded to the media's topic.",
-    "audio": "audio/hsk6-0010.mp3",
+    "sentence_id": "ada-hsk6-0010",
+    "zh": "发言人回应了媒体的提问。",
+    "pinyin": "fā yán rén huí yìng le méi tǐ de tí wèn",
+    "en": "The spokesperson responded to the media's questions.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-255": {
@@ -37184,11 +37184,11 @@
     "hsk_level": 6
   },
   "hsk3-6-363": {
-    "sentence_id": "hsk6-0167",
-    "zh": "海浪拍打着岸。",
-    "pinyin": "hǎi làng pāi da zhe àn",
+    "sentence_id": "ada-hsk6-0167",
+    "zh": "海浪拍打着海岸。",
+    "pinyin": "hǎi làng pāi da zhe hǎi àn",
     "en": "The waves are beating against the shore.",
-    "audio": "audio/hsk6-0167.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-364": {
@@ -37424,11 +37424,11 @@
     "hsk_level": 6
   },
   "hsk3-6-393": {
-    "sentence_id": "hsk6-0010",
-    "zh": "发言人回应了媒体的议题。",
-    "pinyin": "fā yán rén huí yìng le méi tǐ de yì tí",
-    "en": "The spokesperson responded to the media's topic.",
-    "audio": "audio/hsk6-0010.mp3",
+    "sentence_id": "ada-hsk6-0010",
+    "zh": "发言人回应了媒体的提问。",
+    "pinyin": "fā yán rén huí yìng le méi tǐ de tí wèn",
+    "en": "The spokesperson responded to the media's questions.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-394": {
@@ -38048,11 +38048,11 @@
     "hsk_level": 6
   },
   "hsk3-6-471": {
-    "sentence_id": "hsk6-0062",
-    "zh": "他喝酒水，我喝果汁。",
-    "pinyin": "tā hē jiǔ shuǐ wǒ hē guǒ zhī",
+    "sentence_id": "ada-hsk6-0062",
+    "zh": "他喝酒，我喝果汁。",
+    "pinyin": "tā hē jiǔ wǒ hē guǒ zhī",
     "en": "He drinks alcohol; I drink juice.",
-    "audio": "audio/hsk6-0062.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-472": {
@@ -38491,7 +38491,7 @@
     "sentence_id": "hsk6-0764",
     "zh": "把口袋系牢。",
     "pinyin": "bǎ kǒu dài jì láo",
-    "en": "Tie the rope firmly.",
+    "en": "Tie the bag firmly.",
     "audio": "audio/hsk6-0764.mp3",
     "hsk_level": 6
   },
@@ -39456,11 +39456,11 @@
     "hsk_level": 6
   },
   "hsk3-6-647": {
-    "sentence_id": "hsk6-0490",
-    "zh": "对手实力很强势。",
-    "pinyin": "duì shǒu shí lì hěn qiáng shì",
-    "en": "The rival is dominant.",
-    "audio": "audio/hsk6-0490.mp3",
+    "sentence_id": "ada-hsk6-0490",
+    "zh": "对手实力很强。",
+    "pinyin": "duì shǒu shí lì hěn qiáng",
+    "en": "The opponent is very strong.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-648": {
@@ -41952,11 +41952,11 @@
     "hsk_level": 6
   },
   "hsk3-6-959": {
-    "sentence_id": "hsk6-0010",
-    "zh": "发言人回应了媒体的议题。",
-    "pinyin": "fā yán rén huí yìng le méi tǐ de yì tí",
-    "en": "The spokesperson responded to the media's topic.",
-    "audio": "audio/hsk6-0010.mp3",
+    "sentence_id": "ada-hsk6-0010",
+    "zh": "发言人回应了媒体的提问。",
+    "pinyin": "fā yán rén huí yìng le méi tǐ de tí wèn",
+    "en": "The spokesperson responded to the media's questions.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-960": {
@@ -42112,11 +42112,11 @@
     "hsk_level": 6
   },
   "hsk3-6-979": {
-    "sentence_id": "hsk6-0781",
-    "zh": "这个工具很用得着。",
-    "pinyin": "zhè ge gōng jù hěn yòng de zháo",
+    "sentence_id": "ada-hsk6-0781",
+    "zh": "这个工具很有用。",
+    "pinyin": "zhè ge gōng jù hěn yǒu yòng",
     "en": "This tool is quite useful.",
-    "audio": "audio/hsk6-0781.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-980": {
@@ -42627,7 +42627,7 @@
     "sentence_id": "hsk6-0996",
     "zh": "困难是前进的障碍。",
     "pinyin": "kùn nan shì qián jìn de zhàng ài",
-    "en": "Difficulty is an obstacle.",
+    "en": "Difficulties are an obstacle to progress.",
     "audio": "audio/hsk6-0996.mp3",
     "hsk_level": 6
   },
@@ -43144,11 +43144,11 @@
     "hsk_level": 6
   },
   "hsk3-6-1108": {
-    "sentence_id": "hsk6-0860",
-    "zh": "他有很强的自我。",
-    "pinyin": "tā yǒu hěn qiáng de zì wǒ",
+    "sentence_id": "ada-hsk6-0860",
+    "zh": "他有很强的自我意识。",
+    "pinyin": "tā yǒu hěn qiáng de zì wǒ yì shí",
     "en": "He has a strong sense of self.",
-    "audio": "audio/hsk6-0860.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-1109": {
@@ -43256,11 +43256,11 @@
     "hsk_level": 6
   },
   "hsk3-6-1122": {
-    "sentence_id": "hsk6-0599",
-    "zh": "他属于这个族。",
-    "pinyin": "tā shǔ yú zhè ge zú",
+    "sentence_id": "ada-hsk6-0599",
+    "zh": "他属于这个民族。",
+    "pinyin": "tā shǔ yú zhè ge mín zú",
     "en": "He belongs to this ethnic group.",
-    "audio": "audio/hsk6-0599.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-1123": {
@@ -45640,11 +45640,11 @@
     "hsk_level": 7
   },
   "hsk3-7-286": {
-    "sentence_id": "hsk3-0084",
-    "zh": "试题和题目都不难。",
-    "pinyin": "shì tí hé tí mù dōu bù nán",
-    "en": "The exam questions are not difficult.",
-    "audio": "audio/hsk3-0084.mp3",
+    "sentence_id": "ada-hsk3-0084",
+    "zh": "这份试题的题目都不难。",
+    "pinyin": "zhè fèn shì tí de tí mù dōu bù nán",
+    "en": "The questions on this exam are not difficult.",
+    "audio": null,
     "hsk_level": 3
   },
   "hsk3-7-287": {
@@ -48496,11 +48496,11 @@
     "hsk_level": 7
   },
   "hsk3-7-643": {
-    "sentence_id": "hsk5-0951",
-    "zh": "从早到晚，至今没休息。",
-    "pinyin": "cóng zǎo dào wǎn zhì jīn méi xiū xi",
-    "en": "From dawn to now, no rest.",
-    "audio": "audio/hsk5-0951.mp3",
+    "sentence_id": "ada-hsk5-0951",
+    "zh": "他从早上开始工作，至今没休息。",
+    "pinyin": "tā cóng zǎo shang kāi shǐ gōng zuò zhì jīn méi xiū xi",
+    "en": "He started work in the morning and still hasn't taken a break.",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-7-644": {
@@ -54088,11 +54088,11 @@
     "hsk_level": 7
   },
   "hsk3-7-1342": {
-    "sentence_id": "hsk3-0407",
-    "zh": "公共场所不能大声吵。",
-    "pinyin": "gōng gòng chǎng suǒ bù néng dà shēng chǎo",
+    "sentence_id": "ada-hsk3-0407",
+    "zh": "公共场所不要太吵。",
+    "pinyin": "gōng gòng chǎng suǒ bú yào tài chǎo",
     "en": "Don't be loud in public places.",
-    "audio": "audio/hsk3-0407.mp3",
+    "audio": null,
     "hsk_level": 3
   },
   "hsk3-7-1343": {
@@ -63472,11 +63472,11 @@
     "hsk_level": 7
   },
   "hsk3-7-2515": {
-    "sentence_id": "hsk6-0167",
-    "zh": "海浪拍打着岸。",
-    "pinyin": "hǎi làng pāi da zhe àn",
+    "sentence_id": "ada-hsk6-0167",
+    "zh": "海浪拍打着海岸。",
+    "pinyin": "hǎi làng pāi da zhe hǎi àn",
     "en": "The waves are beating against the shore.",
-    "audio": "audio/hsk6-0167.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-7-2516": {
@@ -64851,7 +64851,7 @@
     "sentence_id": "hsk3-0182",
     "zh": "他的手指流血了，还好伤不重。",
     "pinyin": "tā de shǒu zhǐ liú xuè le hái hǎo shāng bú zhòng",
-    "en": "His finger bled, but luckily the injury is light.",
+    "en": "His finger bled, but luckily the injury wasn't serious.",
     "audio": "audio/hsk3-0182.mp3",
     "hsk_level": 3
   },
@@ -72107,7 +72107,7 @@
     "sentence_id": "hsk7-3506",
     "zh": "入境时携带大量现金需要向海关申报。",
     "pinyin": "rù jìng shí xié dài dà liàng xiàn jīn xū yào xiàng hǎi guān shēn bào",
-    "en": "Carrying a large amount of cash when entering the country must be declared to customs.",
+    "en": "Large amounts of cash must be declared to customs when entering the country.",
     "audio": "audio/hsk7-3506.mp3",
     "hsk_level": 7
   },
@@ -79763,7 +79763,7 @@
     "sentence_id": "hsk5-0708",
     "zh": "物业管理小区。",
     "pinyin": "wù yè guǎn lǐ xiǎo qū",
-    "en": "Property management runs the area.",
+    "en": "The property management company manages the residential complex.",
     "audio": "audio/hsk5-0708.mp3",
     "hsk_level": 5
   },

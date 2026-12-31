@@ -182,7 +182,7 @@
 {"id":"ada-bae9e932e6","zh":"这些试题你都会做吗？","py":"zhè xiē shì tí nǐ dōu huì zuò ma","en":"Can you do all of these exam questions?","lvl":3,"tok":["这些","试题","你","都","会","做","吗"],"g":[],"for":"试题"},
 {"id":"ada-8050d01c1e","zh":"所长今天不在办公室。","py":"suǒ zhǎng jīn tiān bú zài bàn gōng shì","en":"The director isn't in the office today.","lvl":3,"tok":["所长","今天","不","在","办公室"],"g":[],"for":"所长"},
 {"id":"ada-926396bd29","zh":"这件事体现了他的能力。","py":"zhè jiàn shì tǐ xiàn le tā de néng lì","en":"This shows his ability.","lvl":3,"tok":["这","件","事","体现","了","他","的","能力"],"g":[],"for":"体现"},
-{"id":"ada-2dac78c047","zh":"她是学校的跳高第一。","py":"tā shì xué xiào de tiào gāo dì yī","en":"She's the best high jumper in the school.","lvl":3,"tok":["她","是","学校","的","跳高","第","一"],"g":[],"for":"跳高"},
+{"id":"ada-2dac78c047","zh":"她是学校的跳高冠军。","py":"tā shì xué xiào de tiào gāo guàn jūn","en":"She's the best high jumper in the school.","lvl":5,"tok":["她","是","学校","的","跳高","冠军"],"g":[],"for":"跳高"},
 {"id":"ada-303c770e78","zh":"我参加了跳远比赛。","py":"wǒ cān jiā le tiào yuǎn bǐ sài","en":"I took part in the long jump.","lvl":3,"tok":["我","参加","了","跳远","比赛"],"g":[],"for":"跳远"},
 {"id":"ada-205dcce615","zh":"我们要快点儿推进这个计划。","py":"wǒ men yào kuài diǎnr tuī jìn zhè ge jì huà","en":"We need to move this plan along faster.","lvl":3,"tok":["我们","要","快点儿","推进","这","个","计划"],"g":[],"for":"推进"},
 {"id":"ada-7a23606651","zh":"她推开窗户，往外看。","py":"tā tuī kāi chuāng hu wǎng wài kàn","en":"She pushed the window open and looked out.","lvl":4,"tok":["她","推开","窗户","往","外","看"],"g":[],"for":"推开"},
@@ -318,7 +318,7 @@
 {"id":"ada-488d64856c","zh":"按一下这个键就可以了。","py":"àn yí xià zhè ge jiàn jiù kě yǐ le","en":"Just press this key.","lvl":5,"tok":["按","一","下","这","个","键","就","可以","了"],"g":[],"for":"键"},
 {"id":"ada-303645b045","zh":"外面刮着狂风。","py":"wài miàn guā zhe kuáng fēng","en":"A fierce wind is blowing outside.","lvl":6,"tok":["外面","刮","着","狂","风"],"g":[],"for":"狂"},
 {"id":"ada-46488ebeae","zh":"他做生意亏了不少钱。","py":"tā zuò shēng yi kuī le bù shǎo qián","en":"He lost a lot of money in business.","lvl":7,"tok":["他","做生意","亏","了","不少","钱"],"g":[],"for":"亏"},
-{"id":"ada-06d021262e","zh":"我的电脑每天自动杀毒。","py":"wǒ de diàn nǎo měi tiān zì dòng shā dú","en":"My computer scans for viruses every day.","lvl":5,"tok":["我","的","电脑","每","天","自动","杀毒"],"g":[],"for":"杀毒"},
+{"id":"ada-06d021262e","zh":"我的电脑每天自动杀毒。","py":"wǒ de diàn nǎo měi tiān zì dòng shā dú","en":"My computer automatically scans for viruses every day.","lvl":5,"tok":["我","的","电脑","每","天","自动","杀毒"],"g":[],"for":"杀毒"},
 {"id":"ada-80436ff9c0","zh":"这里不可以摄像。","py":"zhè lǐ bù kě yǐ shè xiàng","en":"Filming isn't allowed here.","lvl":5,"tok":["这里","不","可以","摄像"],"g":[],"for":"摄像"},
 {"id":"ada-113c3d77b1","zh":"这家饭馆的菜又好吃又实惠。","py":"zhè jiā fàn guǎn de cài yòu hǎo chī yòu shí huì","en":"The food here is both tasty and good value.","lvl":5,"tok":["这","家","饭馆","的","菜","又","好吃","又","实惠"],"g":[],"for":"实惠"},
 {"id":"ada-21a84ac017","zh":"他的书柜里都是历史书。","py":"tā de shū guì lǐ dōu shì lì shǐ shū","en":"His bookcase is full of history books.","lvl":5,"tok":["他","的","书柜","里","都","是","历史","书"],"g":[],"for":"书柜"},
@@ -406,5 +406,14 @@
 {"id":"ada-ceb7e158ce","zh":"森林里有很多动物。","py":"sēn lín lǐ yǒu hěn duō dòng wù","en":"There are many animals in the forest.","lvl":4,"tok":["森林","里","有","很","多","动物"],"g":[],"for":"森林"},
 {"id":"ada-6bfe1dd00e","zh":"他们在森林里走了很久。","py":"tā men zài sēn lín lǐ zǒu le hěn jiǔ","en":"They walked in the forest for a long time.","lvl":4,"tok":["他们","在","森林","里","走","了","很","久"],"g":[],"for":"森林"},
 {"id":"ada-ec761a64d8","zh":"这次考试没有时间限制。","py":"zhè cì kǎo shì méi yǒu shí jiān xiàn zhì","en":"There is no time limit on this test.","lvl":4,"tok":["这","次","考试","没有","时间","限制"],"g":[],"for":"限制"},
-{"id":"ada-779d64c12e","zh":"她正在准备升学考试。","py":"tā zhèng zài zhǔn bèi shēng xué kǎo shì","en":"She is preparing for the entrance exam to the next school.","lvl":6,"tok":["她","正在","准备","升学","考试"],"g":[],"for":"升学"}
+{"id":"ada-779d64c12e","zh":"她正在准备升学考试。","py":"tā zhèng zài zhǔn bèi shēng xué kǎo shì","en":"She is preparing for the entrance exam to the next school.","lvl":6,"tok":["她","正在","准备","升学","考试"],"g":[],"for":"升学"},
+{"id":"ada-90c79e4846","zh":"我们晚上一起打牌吧。","py":"wǒ men wǎn shang yì qǐ dǎ pái ba","en":"Let's play cards together tonight.","lvl":4,"tok":["我们","晚上","一起","打","牌","吧"],"g":[],"for":"牌"},
+{"id":"ada-3d5e937e75","zh":"这里的酒店分为五个等级。","py":"zhè lǐ de jiǔ diàn fēn wéi wǔ ge děng jí","en":"The hotels here are divided into five grades.","lvl":5,"tok":["这里","的","酒店","分为","五","个","等级"],"g":[],"for":"等级"},
+{"id":"ada-b1d72c28e0","zh":"你这么说有什么依据？","py":"nǐ zhè me shuō yǒu shén me yī jù","en":"What grounds do you have for saying that?","lvl":5,"tok":["你","这么","说","有","什么","依据"],"g":[],"for":"依据"},
+{"id":"ada-e9ce44111a","zh":"我们应该依据事实做决定。","py":"wǒ men yīng gāi yī jù shì shí zuò jué dìng","en":"We should make decisions on the basis of facts.","lvl":5,"tok":["我们","应该","依据","事实","做","决定"],"g":[],"for":"依据"},
+{"id":"ada-c885ae1d29","zh":"这所学校是他爷爷创建的。","py":"zhè suǒ xué xiào shì tā yé ye chuàng jiàn de","en":"This school was founded by his grandfather.","lvl":6,"tok":["这","所","学校","是","他","爷爷","创建","的"],"g":[],"for":"创建"},
+{"id":"ada-d6ebf42a16","zh":"她在工作中很强势。","py":"tā zài gōng zuò zhōng hěn qiáng shì","en":"She is very forceful at work.","lvl":6,"tok":["她","在","工作","中","很","强势"],"g":[],"for":"强势"},
+{"id":"ada-baf21edbf7","zh":"今天会议的议题是环境保护。","py":"jīn tiān huì yì de yì tí shì huán jìng bǎo hù","en":"The topic of today's meeting is environmental protection.","lvl":6,"tok":["今天","会议","的","议题","是","环境","保护"],"g":[],"for":"议题"},
+{"id":"ada-5c0a14b812","zh":"这些东西以后用得着。","py":"zhè xiē dōng xi yǐ hòu yòng dé zhe","en":"These things will come in handy later.","lvl":6,"tok":["这些","东西","以后","用得着"],"g":[],"for":"用得着"},
+{"id":"ada-26844a4a2a","zh":"中国有五十六个民族，汉族人最多。","py":"zhōng guó yǒu wǔ shí liù ge mín zú hàn zú rén zuì duō","en":"China has fifty-six ethnic groups, and the Han are the largest.","lvl":6,"tok":["中国","有","五十六","个","民族","汉","族","人","最","多"],"g":[],"for":"族"}
 ]}

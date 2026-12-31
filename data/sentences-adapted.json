@@ -914,7 +914,7 @@
 {"id":"ada-47f13a291e","zh":"游客源源不断地来到这里。","py":"yóu kè yuán yuán bú duàn de lái dào zhè lǐ","en":"Tourists come here in a steady stream.","lvl":7,"tok":["游客","源源不断","地","来到","这里"],"g":[],"for":"源源不断"},
 {"id":"ada-47f1ceacf1","zh":"裸露的皮肤容易晒伤。","py":"luǒ lù de pí fū róng yì shài shāng","en":"Bare skin burns easily in the sun.","lvl":7,"tok":["裸露","的","皮肤","容易","晒","伤"],"g":[],"for":"裸露"},
 {"id":"ada-480cb7b579","zh":"他买了一瓶茅台送给岳父。","py":"tā mǎi le yì píng máo tái sòng gěi yuè fù","en":"He bought a bottle of Maotai for his father-in-law.","lvl":7,"tok":["他","买","了","一","瓶","茅台","送给","岳父"],"g":[],"for":"茅台"},
-{"id":"ada-4817c608f2","zh":"这只是个案，不代表全部。","py":"zhè zhǐ shì gè àn bú dài biǎo quán bù","en":"This is only a single case and doesn't stand for all.","lvl":7,"tok":["这","只是","个案","不","代表","全部"],"g":[],"for":"个案"},
+{"id":"ada-4817c608f2","zh":"这只是个案，不代表全部。","py":"zhè zhǐ shì gè àn bú dài biǎo quán bù","en":"This is just one case and doesn't represent all of them.","lvl":7,"tok":["这","只是","个案","不","代表","全部"],"g":[],"for":"个案"},
 {"id":"ada-4844132c13","zh":"我们的顾客流失了很多。","py":"wǒ men de gù kè liú shī le hěn duō","en":"We have lost many customers.","lvl":7,"tok":["我们","的","顾客","流失","了","很","多"],"g":[],"for":"流失"},
 {"id":"ada-484fc5aaa1","zh":"这种方法是他首创的。","py":"zhè zhǒng fāng fǎ shì tā shǒu chuàng de","en":"He was the first to use this method.","lvl":7,"tok":["这","种","方法","是","他","首创","的"],"g":[],"for":"首创"},
 {"id":"ada-4865e1b861","zh":"他的坏习惯需要矫正。","py":"tā de huài xí guàn xū yào jiǎo zhèng","en":"His bad habit needs to be corrected.","lvl":7,"tok":["他","的","坏","习惯","需要","矫正"],"g":[],"for":"矫正"},
