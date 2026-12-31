@@ -1,0 +1,5 @@
+[
+  {"q": "农夫为什么着急？", "qEn": "Why was the farmer worried?", "choices": [["秧苗长得太慢", "The seedlings grew too slowly"], ["家里没有水", "There was no water at home"]], "para": 1, "quote": "秧苗的生长速度远远达不到他的期望"},
+  {"q": "农夫把秧苗怎么了？", "qEn": "What did the farmer do to the seedlings?", "choices": [["往上拔", "He pulled them up a little"], ["卖掉了", "He sold them"]], "para": 5, "quote": "把每一棵秧苗都往上拔了一点"},
+  {"q": "最后秧苗怎么样了？", "qEn": "What happened to the seedlings in the end?", "choices": [["都死了", "They all died"], ["长得很好", "They grew well"]], "para": 10, "quote": "所有的秧苗全都枯死了"}
+]

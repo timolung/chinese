@@ -1,0 +1,5 @@
+[
+  {"q": "万喜良被抓去做什么？", "qEn": "What was Wan Xiliang taken away to do?", "choices": [["修长城", "Build the Great Wall"], ["教书", "Teach"]], "para": 10, "quote": "走！修长城去"},
+  {"q": "孟姜女给丈夫带了什么？", "qEn": "What did Meng Jiangnü bring her husband?", "choices": [["棉衣", "Padded clothes"], ["一匹马", "A horse"]], "para": 73, "quote": "我带了棉衣来"},
+  {"q": "孟姜女哭了以后，长城怎么了？", "qEn": "What happened to the Great Wall when she wept?", "choices": [["倒了", "It fell"], ["变高了", "It grew taller"]], "para": 69, "quote": "八百里长城，在这个女人的眼泪面前，轰然倒塌"}
+]

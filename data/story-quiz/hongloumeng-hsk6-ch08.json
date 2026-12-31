@@ -1,5 +1,5 @@
 [
-  {"q": "宝玉对黛玉说了哪两个字的话？", "qEn": "Which short words did Baoyu say to Daiyu?", "choices": [["你放心", "Don't worry"], ["你走吧", "Go away"]], "para": 20, "quote": "宝玉忽然脱口而出两个字：“你放心。”"},
+  {"q": "两人吵得最凶的那次，宝玉对黛玉说了什么？", "qEn": "What did Baoyu say to Daiyu during their worst quarrel?", "choices": [["你放心", "Don't worry"], ["你走吧", "Go away"]], "para": 20, "quote": "宝玉忽然脱口而出两个字：“你放心。”"},
   {"q": "王夫人更喜欢谁做儿媳妇？", "qEn": "Whom did Lady Wang prefer as a daughter-in-law?", "choices": [["宝钗", "Baochai"], ["黛玉", "Daiyu"]], "para": 30, "quote": "她更中意宝钗"},
   {"q": "紫鹃对宝玉说，黛玉要去哪里？", "qEn": "Where did Zijuan tell Baoyu that Daiyu was going?", "choices": [["苏州", "Suzhou"], ["北京", "Beijing"]], "para": 51, "quote": "我们姑娘明年就要回苏州去了"}
 ]

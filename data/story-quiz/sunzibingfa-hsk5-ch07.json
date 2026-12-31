@@ -1,0 +1,5 @@
+[
+  {"q": "“其疾如风”说的是行动怎么样？", "qEn": "What does \"swift as the wind\" say about moving?", "choices": [["像风一样快", "Fast as wind"], ["像山一样稳", "Steady as a mountain"]], "para": 10, "quote": "行动迅速的时候像风一样快"},
+  {"q": "哪国的武田信玄把“风林火山”写在军旗上？", "qEn": "From which country was Takeda Shingen, who put these four words on his flag?", "choices": [["日本", "Japan"], ["美国", "The USA"]], "para": 12, "quote": "日本战国时期著名的武田信玄"},
+  {"q": "应该给敌人留一条退路吗？", "qEn": "Should one leave the enemy a way out?", "choices": [["应该", "Yes"], ["不应该", "No"]], "para": 18, "quote": "要给敌人留一条退路"}
+]

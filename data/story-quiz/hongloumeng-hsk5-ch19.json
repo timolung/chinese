@@ -1,0 +1,5 @@
+[
+  {"q": "红盖头下面是谁的脸？", "qEn": "Whose face was under the red veil?", "choices": [["宝钗的", "Baochai's"], ["黛玉的", "Daiyu's"]], "para": 3, "quote": "那是宝钗的脸"},
+  {"q": "宝玉成亲的那天晚上，黛玉怎么了？", "qEn": "What happened to Daiyu on Baoyu's wedding night?", "choices": [["去世了", "She died"], ["回老家了", "She went home"]], "para": 13, "quote": "黛玉在潇湘馆里永远地闭上了眼睛"},
+  {"q": "凤姐请谁照顾巧姐？", "qEn": "Whom did Xifeng ask to look after Qiaojie?", "choices": [["平儿", "Ping'er"], ["宝玉", "Baoyu"]], "para": 35, "quote": "奶奶放心，我一定照顾好巧姐"}
+]

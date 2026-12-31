@@ -1,0 +1,5 @@
+[
+  {"q": "“有朋自远方来”讲的是什么快乐？", "qEn": "Which joy is 有朋自远方来 about?", "choices": [["友情的快乐", "The joy of friendship"], ["睡觉的快乐", "The joy of sleeping"]], "para": 1, "quote": "分别讲了学习的快乐、友情的快乐"},
+  {"q": "别人不了解自己时，君子会怎么样？", "qEn": "How does a gentleman take not being understood?", "choices": [["心里平静", "He stays calm"], ["非常生气", "He gets very angry"]], "para": 1, "quote": "他即使不被外界认可，也不失去内心的平静"},
+  {"q": "孔子学习是为了名利吗？", "qEn": "Did Confucius learn for fame and gain?", "choices": [["不是，是为了修身", "No, to improve himself"], ["是", "Yes"]], "para": 2, "quote": "他追求的不是学以获取功名利禄，而是学以修身"}
+]

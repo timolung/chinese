@@ -1,0 +1,5 @@
+[
+  {"q": "国王让盲人们摸什么动物？", "qEn": "Which animal did the king let the blind men touch?", "choices": [["大象", "An elephant"], ["老虎", "A tiger"]], "para": 1, "quote": "你们去摸摸这头大象"},
+  {"q": "第一个盲人摸到了大象的什么？", "qEn": "What part did the first blind man touch?", "choices": [["腿", "The leg"], ["耳朵", "The ear"]], "para": 2, "quote": "他的手触碰到了大象粗壮的腿"},
+  {"q": "国王觉得他们说得完全正确吗？", "qEn": "Did the king think they were completely right?", "choices": [["不完全正确", "Not completely"], ["完全正确", "Completely"]], "para": 9, "quote": "但也都不完全正确"}
+]

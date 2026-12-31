@@ -1,0 +1,5 @@
+[
+  {"q": "“己所不欲，勿施于人”是哪本书里的话？", "qEn": "Which book is this saying from?", "choices": [["《论语》", "The Analects"], ["《西游记》", "Journey to the West"]], "para": 0, "quote": "《论语》的核心思想是否仍然有意义"},
+  {"q": "“学而不思则罔”是关于什么的？", "qEn": "What is 学而不思则罔 about?", "choices": [["学习", "Learning"], ["睡觉", "Sleeping"]], "para": 2, "quote": "这是关于学习的永恒真理"},
+  {"q": "《论语》给了一套永恒不变的答案吗？", "qEn": "Do the Analects give a set of eternal answers?", "choices": [["没有，它提出问题", "No, they raise questions"], ["给了", "Yes"]], "para": 3, "quote": "不在于它提供了一套永恒不变的答案"}
+]

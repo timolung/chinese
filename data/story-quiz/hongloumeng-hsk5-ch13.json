@@ -1,0 +1,5 @@
+[
+  {"q": "贾家的收入有什么变化？", "qEn": "How is the Jias' income changing?", "choices": [["越来越少", "Less and less"], ["越来越多", "More and more"]], "para": 5, "quote": "贾家的收入在一年一年地减少"},
+  {"q": "元春在宫里怎么了？", "qEn": "What happened to Yuanchun in the palace?", "choices": [["病了", "She fell ill"], ["结婚了", "She got married"]], "para": 13, "quote": "元春在宫里病了"},
+  {"q": "谁对宝玉说好日子快要结束了？", "qEn": "Who told Baoyu the good days were ending?", "choices": [["黛玉", "Daiyu"], ["宝钗", "Baochai"]], "para": 34, "quote": "黛玉忽然停下脚步，说了一句话：\"你有没有觉得，好日子快要结束了？\""}
+]

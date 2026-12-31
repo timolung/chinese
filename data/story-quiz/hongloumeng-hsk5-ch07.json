@@ -1,0 +1,5 @@
+[
+  {"q": "是谁提出成立诗社的？", "qEn": "Who had the idea of the poetry club?", "choices": [["探春", "Tanchun"], ["宝玉", "Baoyu"]], "para": 4, "quote": "探丫头的主意真好"},
+  {"q": "第一次诗会写的是什么花？", "qEn": "Which flower was the first meeting about?", "choices": [["白海棠", "White begonias"], ["菊花", "Chrysanthemums"]], "para": 23, "quote": "第一次诗会的题目是咏白海棠"},
+  {"q": "黛玉把落花怎么了？", "qEn": "What did Daiyu do with the fallen petals?", "choices": [["埋在土里", "She buried them"], ["扔进河里", "She threw them in a river"]], "para": 57, "quote": "然后她把袋子里的花轻轻地倒进坑里，再用土盖好"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "情报应该靠什么得到？", "qEn": "How should one get intelligence?", "choices": [["靠人", "Through people"], ["靠占卜", "By fortune-telling"]], "para": 3, "quote": "只有通过人——通过间谍——才能得到真实可靠的情报"},
+  {"q": "五种间谍里，哪一种最重要？", "qEn": "Which of the five kinds of spy matters most?", "choices": [["反间", "The turned spy"], ["乡间", "The local spy"]], "para": 9, "quote": "这是五种间谍中最重要的一种"},
+  {"q": "给间谍的钱应该多还是少？", "qEn": "Should spies be paid much or little?", "choices": [["多", "Much"], ["少", "Little"]], "para": 15, "quote": "必须给予足够的报酬和激励"}
+]

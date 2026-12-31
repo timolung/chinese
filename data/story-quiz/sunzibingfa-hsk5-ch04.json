@@ -1,0 +1,5 @@
+[
+  {"q": "我们能控制的只有谁？", "qEn": "Whom alone can we control?", "choices": [["自己", "Ourselves"], ["敌人", "The enemy"]], "para": 3, "quote": "你能控制的只是你自己"},
+  {"q": "防守的时候应该让敌人看到弱点吗？", "qEn": "When defending, should the enemy see your weak points?", "choices": [["不应该", "No"], ["应该", "Yes"]], "para": 8, "quote": "让敌人完全找不到你的弱点"},
+  {"q": "好的医生什么时候发现问题？", "qEn": "When does a good doctor notice the problem?", "choices": [["病刚开始的时候", "When the illness has just begun"], ["病得很严重以后", "Once it is very serious"]], "para": 14, "quote": "而是在病人刚开始生病的时候就发现了问题"}
+]

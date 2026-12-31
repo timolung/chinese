@@ -1,0 +1,5 @@
+[
+  {"q": "这首词写的是哪个节日？", "qEn": "Which festival is this poem about?", "choices": [["元宵节", "The Lantern Festival"], ["春节", "Spring Festival"]], "para": 18, "quote": "上阕倾尽笔力描写元宵之夜的繁华盛景"},
+  {"q": "词人要找的人在哪里？", "qEn": "Where was the person the poet looked for?", "choices": [["灯火暗淡的角落", "In a dim corner"], ["最热闹的地方", "In the busiest place"]], "para": 15, "quote": "而在灯火暗淡的角落里"},
+  {"q": "辛弃疾上过战场吗？", "qEn": "Had Xin Qiji been in battle?", "choices": [["上过", "Yes"], ["没有上过", "No"]], "para": 9, "quote": "更是一位真正在战场上浴血奋战过的英雄"}
+]

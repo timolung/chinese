@@ -1,0 +1,5 @@
+[
+  {"q": "孙悟空在柱子上写了什么？", "qEn": "What did Sun Wukong write on the pillar?", "choices": [["齐天大圣到此一游", "The Great Sage was here"], ["如来佛祖是最强的", "The Buddha is the strongest"]], "para": 15, "quote": "在最中间的柱子上写了八个大字——齐天大圣到此一游"},
+  {"q": "那五根柱子其实是什么？", "qEn": "What were the five pillars really?", "choices": [["如来的手指", "The Buddha's fingers"], ["五棵大树", "Five big trees"]], "para": 26, "quote": "你看到的五根柱子，就是我的五根手指"},
+  {"q": "孙悟空要在山下面多少年？", "qEn": "How many years must Sun Wukong stay under the mountain?", "choices": [["五百年", "Five hundred"], ["五年", "Five"]], "para": 37, "quote": "\"五百年。\" 如来说完"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "小贩给老道士梨了吗？", "qEn": "Did the peddler give the old Daoist a pear?", "choices": [["没有给", "No"], ["给了", "Yes"]], "para": 4, "quote": "要饭去别处"},
+  {"q": "老道士把梨核放在哪里？", "qEn": "Where did the old Daoist put the pear core?", "choices": [["土里", "In the ground"], ["口袋里", "In his pocket"]], "para": 12, "quote": "用手指在地上挖了一个小坑，把梨核放了进去"},
+  {"q": "最后，小贩车上的梨怎么了？", "qEn": "What happened to the peddler's pears in the end?", "choices": [["一个都没有了", "All gone"], ["变得更多了", "There were more"]], "para": 27, "quote": "车上的梨一个都没有了"}
+]
