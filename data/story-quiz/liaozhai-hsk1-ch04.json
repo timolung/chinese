@@ -1,0 +1,5 @@
+[
+  {"q": "老师让他天天做什么？", "qEn": "What did the teacher have him do every day?", "choices": [["去山上砍柴", "Go up the mountain to cut firewood"], ["在家里做饭", "Cook at home"]], "para": 2, "quote": "老师让他天天去山上砍柴"},
+  {"q": "他想学什么？", "qEn": "What did he want to learn?", "choices": [["怎么穿过墙", "How to go through walls"], ["怎么开车", "How to drive"]], "para": 3, "quote": "我想学怎么穿过墙"},
+  {"q": "回到家，他穿过墙了吗？", "qEn": "Back home, did he get through the wall?", "choices": [["没有，头上起了一个大包", "No, he got a big bump on his head"], ["穿过去了", "Yes, he did"]], "para": 6, "quote": "墙没有开，他的头上起了一个大包"}
+]

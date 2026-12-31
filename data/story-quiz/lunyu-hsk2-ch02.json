@@ -1,0 +1,5 @@
+[
+  {"q": "孔子说，好朋友有几种？", "qEn": "How many kinds of good friends are there, according to Confucius?", "choices": [["三种", "Three"], ["十种", "Ten"]], "para": 0, "quote": "有三种好朋友"},
+  {"q": "你错了，第一种好朋友会怎么做？", "qEn": "What does the first kind of good friend do when you are wrong?", "choices": [["告诉你", "Tell you"], ["不告诉你", "Not tell you"]], "para": 1, "quote": "你错了，他会告诉你"},
+  {"q": "朋友做错了，也不听你说，怎么办？", "qEn": "Your friend did wrong and won't listen to you. What should you do?", "choices": [["不要说太多", "Don't say too much"], ["一直说", "Keep on talking"]], "para": 4, "quote": "他不听，就算了，不要说太多"}
+]

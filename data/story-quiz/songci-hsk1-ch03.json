@@ -1,0 +1,5 @@
+[
+  {"q": "那天晚上，街上到处都是什么？", "qEn": "What was everywhere in the streets that evening?", "choices": [["灯", "Lights"], ["水", "Water"]], "para": 0, "quote": "街上到处都是灯"},
+  {"q": "从他身边走过去的女孩儿里，有他要找的人吗？", "qEn": "Was the one he was looking for among the girls walking past?", "choices": [["没有", "No"], ["有", "Yes"]], "para": 2, "quote": "她们都不是他要找的人"},
+  {"q": "最后，她站在哪里？", "qEn": "Where was she standing in the end?", "choices": [["灯最少的地方", "Where there were the fewest lights"], ["灯最多的地方", "Where there were the most lights"]], "para": 4, "quote": "她就在那里，一个人站在灯最少的地方"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "那时候没有什么？", "qEn": "What did not exist back then?", "choices": [["飞机", "Planes"], ["茶", "Tea"]], "para": 2, "quote": "那时候没有火车，也没有飞机"},
+  {"q": "朋友来一次，要走多长时间？", "qEn": "How long did a friend have to travel to visit?", "choices": [["很多天", "Many days"], ["几分钟", "A few minutes"]], "para": 2, "quote": "朋友来一次，要走很多天"},
+  {"q": "朋友到了门口，要做什么？", "qEn": "What should you do when a friend arrives at the door?", "choices": [["请他进来喝茶", "Invite them in for tea"], ["请他回家", "Ask them to go home"]], "para": 3, "quote": "一定要请他进来，坐下喝茶"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "剑掉进水里的时候，船在哪里？", "qEn": "Where was the boat when the sword fell in?", "choices": [["江中间", "In the middle of the river"], ["岸边", "At the bank"]], "para": 0, "quote": "船走到江中间的时候，他一不小心，身上的剑掉进了水里"},
+  {"q": "船上的人让他怎么做？", "qEn": "What did the people on the boat tell him to do?", "choices": [["快跳下去找", "Jump in quickly and look for it"], ["再买一把剑", "Buy another sword"]], "para": 1, "quote": "快跳下去找啊"},
+  {"q": "他找到剑了吗？", "qEn": "Did he find the sword?", "choices": [["没有找到", "No"], ["找到了", "Yes"]], "para": 4, "quote": "找了半天，什么也没找到"}
+]

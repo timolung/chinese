@@ -1,5 +1,5 @@
 [
-  {"q": "大海为什么想学农业？", "qEn": "Why does Dahai want to study farming?", "choices": [["想帮山里的人", "He wants to help the people in the mountains"], ["他学不好电脑", "He isn't good at computers"], ["他喜欢养花", "He likes growing flowers"]], "para": 2},
-  {"q": "那一点点绿最后为什么好了？", "qEn": "Why does the little bit of green get better in the end?", "choices": [["大海让它休息", "Dahai let it rest"], ["大海给了它很多药", "Dahai gave it a lot of medicine"], ["大海换了大杯子", "Dahai changed to a bigger cup"]], "para": 12},
-  {"q": "老师最后告诉他什么？", "qEn": "What does the teacher tell him at the end?", "choices": [["她自己也没有办法", "She didn't know what to do either"], ["她早就知道办法", "She knew what to do long ago"], ["他还要写一份报告", "He has to write another report"]], "para": 19}
+  {"q": "大海为什么想学农业？", "qEn": "Why does Dahai want to study farming?", "choices": [["想帮山里的人", "He wants to help the people in the mountains"], ["他学不好电脑", "He isn't good at computers"]], "para": 2, "quote": "懂农业的人越来越少。我想帮忙"},
+  {"q": "那一点点绿最后为什么好了？", "qEn": "Why does the little bit of green get better in the end?", "choices": [["大海让它休息", "Dahai let it rest"], ["大海给了它很多药", "Dahai gave it a lot of medicine"]], "para": 12, "quote": "他把书拿走，把灯也拿了下来，什么都不做了"},
+  {"q": "农业专业的老师说，她是教什么的？", "qEn": "What does the farming teacher say she teaches?", "choices": [["理论", "Theory"], ["电脑", "Computers"]], "para": 19, "quote": "我是教理论的"}
 ]

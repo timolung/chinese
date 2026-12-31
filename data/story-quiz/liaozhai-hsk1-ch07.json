@@ -1,0 +1,5 @@
+[
+  {"q": "打鱼的人天天晚上在河边做什么？", "qEn": "What did the fisherman do by the river every evening?", "choices": [["喝酒", "Drink wine"], ["唱歌", "Sing"]], "para": 0, "quote": "天天晚上在河边喝酒"},
+  {"q": "王六郎是什么？", "qEn": "What is Wang Liulang?", "choices": [["河里的鬼", "A ghost in the river"], ["打鱼的人", "A fisherman"]], "para": 2, "quote": "我不是人，是河里的鬼"},
+  {"q": "王六郎为什么让那个女人回去？", "qEn": "Why did Wang Liulang let the woman go back?", "choices": [["他看见孩子哭", "He saw the child crying"], ["她给了他很多钱", "She gave him a lot of money"]], "para": 4, "quote": "我看见孩子哭，就让她回去了"}
+]

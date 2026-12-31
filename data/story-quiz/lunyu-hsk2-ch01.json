@@ -1,0 +1,5 @@
+[
+  {"q": "第二件快乐的事是什么？", "qEn": "What is the second happy thing?", "choices": [["有朋友从远方来", "A friend comes from far away"], ["买到便宜的东西", "Buying cheap things"]], "para": 2, "quote": "第二件：有朋友从远方来，不是很快乐吗"},
+  {"q": "哪一件事很难？", "qEn": "Which one is hard?", "choices": [["第三件", "The third"], ["第一件", "The first"]], "para": 4, "quote": "前两件不难，第三件很难"},
+  {"q": "听了孔子的想法，大部分国王做了什么？", "qEn": "What did most kings do after hearing Confucius's ideas?", "choices": [["什么也没做", "Nothing"], ["马上去做了", "They acted on them at once"]], "para": 5, "quote": "大部分国王都说：“您说得很好。”然后，什么也不做"}
+]

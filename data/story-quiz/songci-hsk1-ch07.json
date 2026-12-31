@@ -1,0 +1,5 @@
+[
+  {"q": "北边的国家带走了几个皇帝？", "qEn": "How many emperors did the northern country take away?", "choices": [["两个", "Two"], ["五个", "Five"]], "para": 1, "quote": "还带走了两个皇帝"},
+  {"q": "岳飞站在哪里大叫了一声？", "qEn": "Where did Yue Fei stand when he shouted?", "choices": [["高楼上", "On a high building"], ["水里", "In the water"]], "para": 2, "quote": "他站在高楼上"},
+  {"q": "岳飞那时候多少岁？", "qEn": "How old was Yue Fei then?", "choices": [["三十多岁", "Over thirty"], ["八十多岁", "Over eighty"]], "para": 3, "quote": "他已经三十多岁了"}
+]

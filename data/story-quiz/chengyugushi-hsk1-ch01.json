@@ -1,0 +1,5 @@
+[
+  {"q": "兔子为什么死了？", "qEn": "Why did the rabbit die?", "choices": [["它撞到了树上", "It ran into a tree"], ["它没有东西吃", "It had nothing to eat"]], "para": 1, "quote": "它撞到树上，死了"},
+  {"q": "第二天，这个人做了什么？", "qEn": "What did the man do the next day?", "choices": [["坐在树下等", "Sat under the tree and waited"], ["去地里工作", "Went to work in the field"]], "para": 4, "quote": "第二天，他不工作了，坐在树下等"},
+  {"q": "他又等到兔子了吗？", "qEn": "Did another rabbit come?", "choices": [["一只也没有等到", "Not a single one"], ["等到了很多只", "Many came"]], "para": 5, "quote": "他等了很多天，一只兔子也没等到"}
+]

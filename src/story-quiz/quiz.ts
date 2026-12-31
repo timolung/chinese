@@ -3,9 +3,10 @@
 export type Question = {
   q: string;
   qEn: string;
-  // Chinese and English of each. The first is right; they are shown shuffled.
+  // Two, with the Chinese and English of each. The first is right; they are shown shuffled.
   choices: [string, string][];
   para: number; // the paragraph with the answer, from 0
+  quote: string; // the words in it that prove the answer
 };
 export type Quiz = Question[];
 

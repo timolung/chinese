@@ -1,5 +1,5 @@
 [
-  {"q": "老街为什么要办夜市？", "qEn": "Why does Old Street start a night market?", "choices": [["白天太热，没有客人", "It is too hot in the day and there are no customers"], ["晚上大家都不想睡觉", "Nobody wants to sleep at night"], ["晚上有很多电", "There is a lot of electricity at night"]], "para": 1},
-  {"q": "九点钟，灯为什么都不亮了？", "qEn": "Why do all the lights go out at nine?", "choices": [["用电太多了", "Too much electricity was used"], ["白经理关了灯", "Manager Bai turned them off"], ["忽然下雨了", "It suddenly rained"]], "para": 11},
-  {"q": "电来了，大家为什么喊“关上”？", "qEn": "Why does everyone shout \"Turn it off\" when the power comes back?", "choices": [["他们更喜欢小小的灯", "They like the little lights better"], ["他们想回家睡觉", "They want to go home to sleep"], ["他们怕花太多钱", "They are afraid of spending too much"]], "para": 16}
+  {"q": "老街为什么要办夜市？", "qEn": "Why does Old Street start a night market?", "choices": [["白天太热，没有客人", "It is too hot in the day and there are no customers"], ["晚上大家都不想睡觉", "Nobody wants to sleep at night"]], "para": 0, "quote": "天气热死了。白天，老街上一个客人也没有"},
+  {"q": "九点钟，灯为什么都不亮了？", "qEn": "Why do all the lights go out at nine?", "choices": [["用电太多了", "Too much electricity was used"], ["白经理关了灯", "Manager Bai turned them off"]], "para": 11, "quote": "由于用电太多，没电了"},
+  {"q": "没电以后，客人们离开了吗？", "qEn": "Did the customers leave when the power went out?", "choices": [["没有，还开始唱歌", "No, they even began to sing"], ["都回家了", "Yes, they all went home"]], "para": 15, "quote": "没有一个人离开。有人开始唱歌"}
 ]

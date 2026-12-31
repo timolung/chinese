@@ -1,5 +1,5 @@
 [
-  {"q": "大海为什么做这台电脑？", "qEn": "Why does Dahai build this computer?", "choices": [["他想让高爷爷休息", "He wants Grandpa Gao to rest"], ["他想开一家茶店", "He wants to open a tea shop"], ["他觉得茶太贵", "He thinks tea is too expensive"]], "para": 3},
-  {"q": "小雨为什么更喜欢高爷爷的茶？", "qEn": "Why does Xiaoyu like Grandpa Gao's tea better?", "choices": [["他知道她没睡好", "He knows she didn't sleep well"], ["他的茶不一样", "His tea tastes different"], ["他做得比较快", "He makes it faster"]], "para": 18},
-  {"q": "现在这台电脑做什么？", "qEn": "What does the computer do now?", "choices": [["洗杯子", "Wash cups"], ["做茶", "Make tea"], ["讲故事", "Tell stories"]], "para": 21}
+  {"q": "大海为什么做这台电脑？", "qEn": "Why does Dahai build this computer?", "choices": [["他想让高爷爷休息", "He wants Grandpa Gao to rest"], ["他觉得茶太贵", "He thinks tea is too expensive"]], "para": 3, "quote": "爷爷，您休息，让它做"},
+  {"q": "小雨为什么更喜欢高爷爷的茶？", "qEn": "Why does Xiaoyu like Grandpa Gao's tea better?", "choices": [["他知道她没睡好", "He knows she didn't sleep well"], ["他做得比较快", "He makes it faster"]], "para": 18, "quote": "它不知道我昨天没睡好"},
+  {"q": "现在这台电脑做什么？", "qEn": "What does the computer do now?", "choices": [["洗杯子", "Wash cups"], ["做茶", "Make tea"]], "para": 21, "quote": "另一个才两个月大，洗杯子"}
 ]

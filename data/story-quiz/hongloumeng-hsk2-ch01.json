@@ -1,0 +1,5 @@
+[
+  {"q": "石头为什么天天哭？", "qEn": "Why did the stone cry every day?", "choices": [["觉得自己没有用", "It felt useless"], ["觉得山下太冷", "It felt too cold below the mountain"]], "para": 0, "quote": "为什么别的石头都有用，只有我没有用"},
+  {"q": "和尚说，人间的快乐怎么样？", "qEn": "What did the monk say about happiness in the human world?", "choices": [["时间很短", "It is short"], ["时间很长", "It is long"]], "para": 3, "quote": "人间的快乐，时间都很短"},
+  {"q": "和尚把大石头变成了什么？", "qEn": "What did the monk turn the big stone into?", "choices": [["一块小小的玉", "A tiny piece of jade"], ["一只白色的小鸟", "A little white bird"]], "para": 5, "quote": "和尚把大石头变成了一块小小的玉"}
+]

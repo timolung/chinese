@@ -1,0 +1,5 @@
+[
+  {"q": "老许每天晚上去打鱼，都带着什么？", "qEn": "What did Old Xu bring every evening when he went fishing?", "choices": [["酒", "Wine"], ["茶", "Tea"]], "para": 0, "quote": "每天晚上都带着酒"},
+  {"q": "王六郎以前是怎么死的？", "qEn": "How did Wang Liulang die?", "choices": [["喝醉了，掉进了河里", "He got drunk and fell into the river"], ["生病了", "He was ill"]], "para": 3, "quote": "喝醉了，掉进河里死了"},
+  {"q": "后来，天上让王六郎去做什么？", "qEn": "What did heaven send Wang Liulang to be later?", "choices": [["土地神", "A local earth god"], ["老师", "A teacher"]], "para": 7, "quote": "让我去一个地方当土地神"}
+]

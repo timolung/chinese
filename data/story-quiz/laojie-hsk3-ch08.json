@@ -1,5 +1,5 @@
 [
-  {"q": "老人为什么每天去车站？", "qEn": "Why does the old man go to the station every day?", "choices": [["怕别人也看不清路", "He is afraid others can't see the way either"], ["他在等他太太下班", "He is waiting for his wife to get off work"], ["那是他的工作", "It is his job"]], "para": 6},
-  {"q": "三年了，为什么没人换灯？", "qEn": "Why has nobody changed the lamp in three years?", "choices": [["两个区都说不是自己的", "Both districts say it isn't theirs"], ["新灯太贵了", "A new lamp is too expensive"], ["没有人看见灯已经坏了", "Nobody has seen that it is broken"]], "para": 8},
-  {"q": "新灯亮了，老人为什么还来？", "qEn": "The new lamp works. Why does the old man still come?", "choices": [["他习惯了和大家说晚上好", "He is used to saying good evening to people"], ["新灯又坏了", "The new lamp broke again"], ["记者请他来的", "The reporter asked him to come"]], "para": 18}
+  {"q": "三年前，老人的太太在车站怎么了？", "qEn": "What happened to the old man's wife at the station three years ago?", "choices": [["没看清路，腿坏了", "She couldn't see the way and hurt her leg"], ["上错了车", "She got on the wrong bus"]], "para": 6, "quote": "我太太在这里下车，没看清路，腿坏了"},
+  {"q": "三年了，为什么没人换灯？", "qEn": "Why has nobody changed the lamp in three years?", "choices": [["两个区都说不是自己的", "Both districts say it isn't theirs"], ["没有人看见灯已经坏了", "Nobody has seen that it is broken"]], "para": 8, "quote": "两个区都说，不是自己的"},
+  {"q": "新灯亮了，老人为什么还来？", "qEn": "The new lamp works. Why does the old man still come?", "choices": [["他习惯了和大家说晚上好", "He is used to saying good evening to people"], ["新灯又坏了", "The new lamp broke again"]], "para": 18, "quote": "“习惯了。”老人说，“新灯是很好，可是它不会说晚上好。”"}
 ]

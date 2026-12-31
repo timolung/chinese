@@ -1,5 +1,5 @@
 [
-  {"q": "为什么没有一个部门来帮忙？", "qEn": "Why does no department come to help?", "choices": [["都说是别人的事", "They all say it is someone else's business"], ["他们已经下班了", "They have already finished work"], ["他们晚上不想出门", "They don't want to go out at night"]], "para": 8},
-  {"q": "广告是怎么放下来的？", "qEn": "How did the billboard come down?", "choices": [["老街的人一起放的", "The people of Old Street took it down together"], ["三个部门一起放的", "The three departments took it down together"], ["电脑放的", "The computer took it down"]], "para": 11},
-  {"q": "早上，广告在哪里？", "qEn": "Where is the billboard in the morning?", "choices": [["在地上，孩子坐在上边", "On the ground, with children sitting on it"], ["在交通部门的那辆车上", "On the traffic department's car"], ["在茶店的墙上", "On the wall of the tea shop"]], "para": 19}
+  {"q": "那天晚上，为什么没有一个部门来帮忙？", "qEn": "Why does no department come to help that night?", "choices": [["都说是别人的事", "They all say it is someone else's business"], ["他们已经下班了", "They have already finished work"]], "para": 8, "quote": "环境部门说，这是交通部门的事"},
+  {"q": "广告是怎么放下来的？", "qEn": "How did the billboard come down?", "choices": [["老街的人一起放的", "The people of Old Street took it down together"], ["电脑放的", "The computer took it down"]], "para": 11, "quote": "两个男人爬上墙，拉住广告，慢慢地把它放了下来"},
+  {"q": "早上，广告在哪里？", "qEn": "Where is the billboard in the morning?", "choices": [["在地上，孩子坐在上边", "On the ground, with children sitting on it"], ["在茶店的墙上", "On the wall of the tea shop"]], "para": 19, "quote": "广告上坐着五个孩子，正在吃早饭"}
 ]

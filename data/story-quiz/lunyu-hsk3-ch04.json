@@ -1,0 +1,5 @@
+[
+  {"q": "子路比孔子小几岁？", "qEn": "How many years younger than Confucius was Zilu?", "choices": [["九岁", "Nine"], ["三十岁", "Thirty"]], "para": 1, "quote": "比老师只小九岁"},
+  {"q": "子路的缺点是什么？", "qEn": "What is Zilu's weak point?", "choices": [["太急", "He is too hasty"], ["太安静", "He is too quiet"]], "para": 2, "quote": "子路的缺点是太急"},
+  {"q": "学生问怎么种菜，孔子说自己不如谁？", "qEn": "A student asked how to grow vegetables. Who did Confucius say knew better than he did?", "choices": [["种菜的老人", "The old man who grows vegetables"], ["卖菜的孩子", "The child who sells vegetables"]], "para": 3, "quote": "我不如种菜的老人"}
+]

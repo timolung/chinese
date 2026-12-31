@@ -1,0 +1,5 @@
+[
+  {"q": "小雨收到的碗，下面有什么？", "qEn": "What is on the bottom of the bowl Xiaoyu received?", "choices": [["一条蓝色的小鱼", "A little blue fish"], ["一只红色的小鸟", "A little red bird"]], "para": 0, "quote": "碗的下面有一条蓝色的小鱼"},
+  {"q": "小马做什么工作？", "qEn": "What is Xiao Ma's job?", "choices": [["开出租车", "He drives a taxi"], ["当医生", "He is a doctor"]], "para": 2, "quote": "小马二十岁，开出租车"},
+  {"q": "黄大河是黄爷爷的什么人？", "qEn": "Who is Huang Dahe to Grandpa Huang?", "choices": [["弟弟", "His younger brother"], ["儿子", "His son"]], "para": 19, "quote": "他弟弟，黄大河"}
+]
