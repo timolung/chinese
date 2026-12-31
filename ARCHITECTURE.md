@@ -338,7 +338,8 @@ work to a feature folder.
 "Dictionary" is still called library in the code and URLs. "Not in HSK" shows the
 other 110,000 or so words of CC-CEDICT instead; they have no progress and no page.
 Lessons opens the road of towns, one per lesson, at the lesson to do now. That lesson is itself the
-button that starts it (`town/NowStop.tsx`), and the panda beside it says when flashcards are due.
+button that starts it (`town/NowStop.tsx`), and while flashcards are due it is only an outline:
+`review/ReviewFirst.tsx`, fixed over the foot of the page, is the bright button then.
 The bar at the bottom of a phone (`ui/TabBar.tsx`) has an icon for each group of `ui/pages.ts`: Learn (the road), Practice
 (Review, Sentences, Games, Dictionary), Immerse (Stories, Reels) and Me (Profile, with Settings and sync beside its
 title). The pages of Practice and Immerse are tabs at the top. There is no header on a phone, and no bar either on what

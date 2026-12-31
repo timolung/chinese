@@ -10,6 +10,7 @@ import { resetSkipped } from "../lesson/jump.ts";
 import { useLessons } from "../lesson/lessons.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
 import { LESSON_PATH, useStartLesson } from "../lesson/useStartLesson.ts";
+import { ReviewFirst } from "../review/ReviewFirst.tsx";
 import { useDueCards } from "../review/useDueCards.ts";
 import { RoadStart } from "../town/RoadStart.tsx";
 import { TOWN_RATIO } from "../town/Town.tsx";
@@ -23,6 +24,7 @@ import { LessonTownView } from "./LessonTownView.tsx";
 import { levelName } from "./roadNames.ts";
 
 const PILLS = 60; // the height of the buttons at the top, once scrolled away
+const BELOW = 28; // how far the button of the last part reaches past its town, and a little air
 const covers = (what: string) => document.querySelector<HTMLElement>(what)?.offsetHeight ?? 0; // of the screen
 const PILL = "min-h-11 rounded-full border px-4 text-sm shadow-md";
 
@@ -66,8 +68,7 @@ export function LessonTown() {
     navigate(LESSON_PATH);
   };
 
-  const says = due ? <PandaSays first={`${due.toLocaleString()} ${due === 1 ? "flashcard" : "flashcards"}`} then="to review first" onClick={review} />
-    : isNew && !reloading ? <PandaSays first="Know some Chinese?" then="Test my level" onClick={() => navigate(jumpPath())} />
+  const says = isNew && !due && !reloading ? <PandaSays first="Know some Chinese?" then="Test my level" onClick={() => navigate(jumpPath())} />
     : undefined;
 
   return (
@@ -81,7 +82,7 @@ export function LessonTown() {
               <LessonTownView lesson={l} place={place} now={place === now} starts={starts.get(place)}
                 toCome={place === now + 1 ? "Next lesson" : "Jump here"} onTest={() => navigate(jumpPath(l.id))}
                 onOpen={() => setOpenId(l.id)}
-                stop={place === now ? { label: run ? "Continue" : "Start", name, onStart: act, says } : undefined} />
+                stop={place === now ? { label: run ? "Continue" : "Start", name, onStart: act, says, quiet: due > 0 } : undefined} />
             </div>
           );
         })}
@@ -106,6 +107,7 @@ export function LessonTown() {
           </div>
         </div>
       ) : null}
+      {due ? <ReviewFirst due={due} onStart={review} /> : null}
       {openId ? (
         <BottomSheet label="Lesson" onClose={() => setOpenId(null)}>
           <LessonDetails id={openId} title="font-display text-2xl font-medium"
@@ -144,13 +146,17 @@ function useRoad(count: number, now: number, done: number) {
 
   // How far the page is from showing a town.
   const distance = useCallback((place: number) => {
-    if (place === 0 && now === 0 && done < 3) return -scrollY; // with the start of the road
+    // Not all of a town fits: its lower end shows once the part to do is there. That comes a
+    // part sooner with the flashcards over the foot of the page.
+    const cards = covers("[data-review-first]");
+    const low = done > (cards ? 1 : 2);
+    if (place === 0 && now === 0 && !low) return -scrollY; // with the start of the road
     const { top, height } = box.current!.getBoundingClientRect();
     const town = height / count;
     const start = top + place * town - covers("header");
     if (place !== now) return start - PILLS;
-    // No room for all of it: its lower end, once the part to do is there.
-    return start + (done > 2 ? Math.max(0, town - (innerHeight - covers("header") - covers("nav[aria-label=Main]"))) : 0);
+    const room = innerHeight - covers("header") - covers("nav[aria-label=Main]") - cards;
+    return start + (low ? Math.max(0, town + BELOW - room) : 0);
   }, [count, now, done]);
   // Glides to a town close by, but not past hundreds.
   const show = useCallback((place: number, behavior?: ScrollBehavior) => {
