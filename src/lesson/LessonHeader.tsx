@@ -3,6 +3,7 @@
 // top while a long exercise scrolls down to its answer, or nobody would see what
 // the answer does to the fire.
 
+import { ExitPanda } from "../panda/ExitPanda.tsx";
 import type { Place } from "../settings/places.ts";
 import { SettingsButton } from "../settings/SettingsButton.tsx";
 import { PARTS, progressOf, type Run } from "./engine.ts";
@@ -26,12 +27,14 @@ export function LessonHeader({
   return (
     <div className="sticky top-[var(--header-h)] z-20 -mx-4 mb-0.5 shrink-0 bg-bg px-4 pb-2.5">
       <div className="flex items-center justify-between text-xs text-text-muted">
-        <button
-          onClick={onExit}
-          className="min-h-11 rounded-sm px-2 transition-colors hover:bg-surface-raised hover:text-accent"
-        >
-          ← Exit
-        </button>
+        <ExitPanda>
+          <button
+            onClick={onExit}
+            className="min-h-11 rounded-sm px-2 transition-colors hover:bg-surface-raised hover:text-accent"
+          >
+            ← Exit
+          </button>
+        </ExitPanda>
         <div className="flex items-center gap-2">
           <span>
             Part {part + 1} of {PARTS}

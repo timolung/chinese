@@ -1,4 +1,4 @@
-// Header status indicator for progress sync. Tapping triggers a push
+// How syncing the progress goes, in the header and on Profile. Tapping triggers a push
 // of any pending writes and a pull from the sheet.
 
 import { useEffect, useState } from "react";
@@ -65,7 +65,7 @@ const toneClass = {
   err: "text-[var(--warn)] hover:text-[var(--warn)]",
 };
 
-export function SyncButton() {
+export function SyncButton({ className = "rounded-sm px-2 py-1" }: { className?: string }) {
   const status = useSyncStatus();
   const [now, setNow] = useState(() => Date.now());
 
@@ -86,7 +86,8 @@ export function SyncButton() {
       aria-label={title}
       disabled={status.syncing}
       className={
-        "whitespace-nowrap rounded-sm px-2 py-1 text-xs transition-colors duration-200 disabled:opacity-60 " +
+        className +
+        " whitespace-nowrap text-xs transition-colors duration-200 disabled:opacity-60 " +
         toneClass[tone]
       }
     >

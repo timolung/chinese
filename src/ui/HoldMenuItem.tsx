@@ -8,15 +8,13 @@ type HoldMenuItemProps = {
   item: Page;
   pages: Page[]; // in the dropdown
   current: boolean;
-  variant: "desktop" | "mobile";
-  onNavigate?: () => void;
 };
 
-// A nav entry with two ways into the submenu:
+// An entry of the header on a computer, with two ways into the submenu:
 //   - Tap the chevron → open submenu (does not navigate)
 //   - Press-and-hold anywhere on the item → open submenu
 // A plain tap on the label navigates to the item's route.
-export function HoldMenuItem({ item, pages, current, variant, onNavigate }: HoldMenuItemProps) {
+export function HoldMenuItem({ item, pages, current }: HoldMenuItemProps) {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
@@ -53,7 +51,6 @@ export function HoldMenuItem({ item, pages, current, variant, onNavigate }: Hold
     }
     // Normal tap → navigate.
     setOpen(false);
-    onNavigate?.();
   };
 
   const onChevronClick = (e: React.MouseEvent) => {
@@ -71,7 +68,6 @@ export function HoldMenuItem({ item, pages, current, variant, onNavigate }: Hold
 
   const choose = (to: string) => {
     setOpen(false);
-    onNavigate?.();
     navigate(to);
   };
 
@@ -91,66 +87,6 @@ export function HoldMenuItem({ item, pages, current, variant, onNavigate }: Hold
 
   useEffect(() => () => cancelTimer(), []);
 
-  if (variant === "desktop") {
-    return (
-      <div
-        ref={containerRef}
-        onPointerDown={startHold}
-        onPointerUp={endHold}
-        onPointerLeave={endHold}
-        onPointerCancel={endHold}
-        onContextMenu={(e) => e.preventDefault()}
-        className="relative inline-flex select-none items-center gap-0.5"
-      >
-        <Link
-          to={item.to}
-          onClick={onLabelClick}
-          data-sound="open"
-          aria-current={current ? "page" : undefined}
-          className={
-            "transition-colors duration-200 " +
-            (current ? "text-accent" : "hover:text-accent")
-          }
-        >
-          {item.label}
-        </Link>
-        <button
-          type="button"
-          onClick={onChevronClick}
-          aria-haspopup="menu"
-          aria-expanded={open}
-          aria-label={`Open ${item.label} submenu`}
-          className="rounded p-0.5 text-text-muted transition-colors duration-200 hover:text-accent"
-        >
-          <Chevron />
-        </button>
-        {open ? (
-          <div
-            role="menu"
-            className="dim absolute left-0 top-full z-50 mt-1 min-w-[8rem] overflow-hidden rounded-md border border-border bg-surface shadow-md"
-          >
-            {pages.map((c) => (
-              <button
-                key={c.to}
-                role="menuitem"
-                data-tap="tint"
-                data-sound="open"
-                onClick={() => choose(c.to)}
-                className="block w-full px-3 py-2 text-left text-sm text-text transition-colors hover:bg-surface-raised hover:text-accent"
-              >
-                {c.label}
-              </button>
-            ))}
-          </div>
-        ) : null}
-      </div>
-    );
-  }
-
-  // Mobile. The row is split into a NavLink (navigates on tap) and
-  // a chevron button (opens submenu on tap). Hold anywhere on the row
-  // also opens the submenu.
-  const isFeedActive = location.pathname === item.to;
   return (
     <div
       ref={containerRef}
@@ -159,22 +95,16 @@ export function HoldMenuItem({ item, pages, current, variant, onNavigate }: Hold
       onPointerLeave={endHold}
       onPointerCancel={endHold}
       onContextMenu={(e) => e.preventDefault()}
-      className={
-        "relative flex select-none items-stretch border-t border-border text-sm " +
-        (isFeedActive ? "bg-surface-raised" : "")
-      }
+      className="relative inline-flex select-none items-center gap-0.5"
     >
       <Link
         to={item.to}
         onClick={onLabelClick}
-        data-tap="tint"
         data-sound="open"
         aria-current={current ? "page" : undefined}
         className={
-          "flex-1 px-4 py-3 transition-colors " +
-          (current
-            ? "text-accent"
-            : "text-text hover:bg-surface-raised hover:text-accent")
+          "transition-colors duration-200 " +
+          (current ? "text-accent" : "hover:text-accent")
         }
       >
         {item.label}
@@ -185,14 +115,14 @@ export function HoldMenuItem({ item, pages, current, variant, onNavigate }: Hold
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={`Open ${item.label} submenu`}
-        className="flex items-center px-4 text-text-muted transition-colors hover:bg-surface-raised hover:text-accent"
+        className="rounded p-0.5 text-text-muted transition-colors duration-200 hover:text-accent"
       >
         <Chevron />
       </button>
       {open ? (
         <div
           role="menu"
-          className="dim absolute inset-x-0 top-full z-10 bg-surface"
+          className="dim absolute left-0 top-full z-50 mt-1 min-w-[8rem] overflow-hidden rounded-md border border-border bg-surface shadow-md"
         >
           {pages.map((c) => (
             <button
@@ -201,7 +131,7 @@ export function HoldMenuItem({ item, pages, current, variant, onNavigate }: Hold
               data-tap="tint"
               data-sound="open"
               onClick={() => choose(c.to)}
-              className="block w-full border-t border-border px-4 py-3 pl-10 text-left text-sm text-text transition-colors hover:bg-surface-raised hover:text-accent"
+              className="block w-full px-3 py-2 text-left text-sm text-text transition-colors hover:bg-surface-raised hover:text-accent"
             >
               {c.label}
             </button>

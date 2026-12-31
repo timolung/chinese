@@ -9,6 +9,7 @@ import {
   updateProgress,
   useProgress,
 } from "../data/useProgress.ts";
+import { ExitPanda } from "../panda/ExitPanda.tsx";
 import { isComplete, missedThisSession, useSession } from "../review/session.ts";
 import { applyRating, type Rating } from "../review/sm2.ts";
 import { waitsFor } from "../review/waits.ts";
@@ -93,13 +94,15 @@ export function ReviewSession() {
     <div className="session-viewport flex flex-col pt-3">
       <div className="mb-3 space-y-2">
         <div className="flex items-center justify-between gap-3 text-xs text-text-muted">
-          <button
-            onClick={exit}
-            className="inline-flex min-h-11 items-center rounded-sm px-2 text-text-muted transition-colors hover:bg-surface-raised hover:text-accent"
-            aria-label="Exit session"
-          >
-            ← Exit
-          </button>
+          <ExitPanda>
+            <button
+              onClick={exit}
+              className="inline-flex min-h-11 items-center rounded-sm px-2 text-text-muted transition-colors hover:bg-surface-raised hover:text-accent"
+              aria-label="Exit session"
+            >
+              ← Exit
+            </button>
+          </ExitPanda>
           <span>
             {index + 1} / {queue.length}
             {correctRate !== null ? ` · ${correctRate}% correct` : ""}

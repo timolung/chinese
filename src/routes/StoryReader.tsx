@@ -185,7 +185,7 @@ export function StoryReader() {
         <Link
           to="/stories"
           state={LEAVE}
-          className="text-sm text-text-muted transition-colors hover:text-accent"
+          className="-my-3 inline-flex min-h-11 items-center text-sm text-text-muted transition-colors hover:text-accent"
         >
           ← Stories
         </Link>

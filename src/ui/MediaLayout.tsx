@@ -4,13 +4,13 @@
 import type { CSSProperties } from "react";
 import { PageFade } from "../tap/PageFade.tsx";
 import { GroupTabs } from "./GroupTabs.tsx";
-import { MEDIA_PAGES } from "./pages.ts";
+import { IMMERSE_PAGES } from "./pages.ts";
 
 export function MediaLayout() {
   return (
     <div className="-mt-5" style={{ "--media-tabs": "3rem" } as CSSProperties}>
       <div className="h-[var(--media-tabs)]">
-        <GroupTabs pages={MEDIA_PAGES} />
+        <GroupTabs pages={IMMERSE_PAGES} />
       </div>
       <PageFade />
     </div>

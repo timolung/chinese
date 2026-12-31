@@ -22,6 +22,7 @@ import { QuestionCard } from "../lookalikes/QuestionCard.tsx";
 import { Recap } from "../lookalikes/Recap.tsx";
 import { answer, earnedSince, hasEnded, isOver, isRight, livesLeft, MISS_MS, msEarned, msLeft, msTaken, next, paceOf, prizeOf, prizeWon, rightCount, startRound, type Deck } from "../lookalikes/round.ts";
 import { useDeck } from "../lookalikes/useDeck.ts";
+import { ExitPanda } from "../panda/ExitPanda.tsx";
 import { BackLink } from "../ui/BackLink.tsx";
 
 // To see that it was right; the clock stops. A touch longer when it earned
@@ -113,7 +114,7 @@ function Session({ deck }: { deck: Deck }) {
       {earnedLabel}
       <div className="session-viewport streak-room pb-thumb space-y-3 overflow-y-auto pt-3 sm:space-y-5">
         <div className="flex items-center justify-between gap-3">
-          <BackLink to="/review/games" label="Games" />
+          <ExitPanda><BackLink to="/review/games" label="Games" /></ExitPanda>
           <span className="text-sm tabular-nums text-text-muted">
             {question.retry ? "Again · " : ""}
             {rightCount(round)} right

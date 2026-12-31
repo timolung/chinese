@@ -36,8 +36,8 @@ test("a word tapped in a story opens its card, and can be starred", async ({ clo
 test("settings are kept after a reload", async ({ phone }) => {
   const page = await phone();
   const open = async () => {
-    await page.getByLabel("Open menu").click();
-    await page.getByText("Settings", { exact: true }).filter({ visible: true }).click();
+    await page.getByRole("link", { name: "Me", exact: true }).click();
+    await page.getByRole("button", { name: "Settings" }).click();
   };
   await open();
   await page.getByRole("button", { name: "Light" }).click();
@@ -96,9 +96,9 @@ test("switching profile in the middle of a session mixes nothing up", async ({ c
 
   await page.getByText("Due today").click();
   await rateCard(page, "Good");
-  await page.getByRole("button", { name: "Open menu" }).click();
-  await page.getByRole("link", { name: "Profile", exact: true }).click();
+  await page.goBack();
   await page.getByRole("alertdialog").getByRole("button", { name: "Leave" }).click();
+  await page.getByRole("link", { name: "Me", exact: true }).click();
   await page.getByRole("button", { name: "Switch profile" }).click();
   await page.getByRole("button", { name: "Shay" }).click();
   await page.getByPlaceholder("Password").fill("test");

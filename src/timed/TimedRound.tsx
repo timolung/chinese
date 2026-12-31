@@ -15,6 +15,7 @@ import { speakAnswer } from "../games/sound.tsx";
 import { inARow } from "../games/streak/inARow.ts";
 import { Streak } from "../games/streak/Streak.tsx";
 import { useGameMusic } from "../games/useGameMusic.ts";
+import { ExitPanda } from "../panda/ExitPanda.tsx";
 import { FallingWord, type FallHandle } from "./FallingWord.tsx";
 import { answer, earnedSince, fallMs, goalOf, hasWon, isOver, isRight, livesLeft, meaningOf, nextDrop, paceOf, prizeOf, prizeWon, rightCount, type Game } from "./game.ts";
 
@@ -116,7 +117,7 @@ export function TimedRound({
       {ending}
       <div className="session-viewport streak-room pb-thumb flex flex-col gap-3 overflow-y-auto pt-3">
         <div className="flex items-center justify-between gap-3 text-sm">
-          {leave}
+          <ExitPanda>{leave}</ExitPanda>
           <span className="tabular-nums text-text-muted">
             {rightCount(game)} / {goalOf(game)}
           </span>

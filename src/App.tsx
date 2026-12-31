@@ -72,6 +72,7 @@ const router = createHashRouter(
         <Route element={<LearnLayout />}>
           <Route path="/review" element={<Review />} />
           <Route path="/review/sentences" element={<SentencePractice />} />
+          <Route path="/review/games" element={<Games />} />
           <Route path="/library" element={<Library />} />
           <Route path="/library/grammar" element={<GrammarLibrary />} />
         </Route>
@@ -82,7 +83,6 @@ const router = createHashRouter(
         <Route element={<PageFade />}>
           <Route path="/review/lessons" element={<LessonTown />} />
           <Route path="/review/lessons/more" element={<Lessons />} />
-          <Route path="/review/games" element={<Games />} />
           <Route path="/review/session" element={<ReviewSession />} />
           <Route
             path="/review/sentences/session"

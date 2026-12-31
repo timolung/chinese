@@ -138,7 +138,7 @@ export function StorySummary() {
       <button
         type="button"
         onClick={() => navigate("/stories")}
-        className="text-sm text-text-muted transition-colors hover:text-accent"
+        className="-my-3 min-h-11 text-sm text-text-muted transition-colors hover:text-accent"
       >
         ← Back to stories
       </button>
