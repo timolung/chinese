@@ -15,19 +15,21 @@ export function SentenceReveal({
   onWordTap,
   asked,
   right = false,
+  still = false,
 }: {
   sentence: Sentence;
   srcRef: string;
   onWordTap?: (word: string) => void;
   asked?: Map<number, boolean>; // the words that were blank, by place in `tok`: filled in right?
   right?: boolean; // the sentence was built right
+  still?: boolean; // don't scroll to it
 }) {
   const revealRef = useRef<HTMLDivElement>(null);
   const isVocab = useIsVocab();
   // The page may have been scrolled down to the choices.
   useEffect(() => {
-    revealRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, []);
+    if (!still) revealRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [still]);
   let tokIndex = -1;
   return (
     <div ref={revealRef} className="scroll-mt-4 scroll-mb-32 space-y-2">

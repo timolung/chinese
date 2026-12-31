@@ -5,6 +5,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 import { shortMeaning } from "../src/games/meaning.ts";
 import { bare, splitSyllables, toneOf } from "../src/select-all/pinyin.ts";
 import { readingsOf, type Data } from "../src/select-all/rounds.ts";
+import { patternIn } from "../src/sentences/patterns.ts";
 import { hasRecording } from "../src/sentences/recording.ts";
 import { vocab } from "./phone.ts";
 
@@ -139,11 +140,19 @@ export async function answerRound(page: Page, right = true) {
 // Picks what the word means in the sentence on screen.
 export async function answerMeaning(page: Page) {
   const main = page.locator("main");
-  const word = /does (\p{Script=Han}+)/u.exec(await main.locator("h1").innerText())![1];
+  const word = /does (.+) mean/.exec(await main.locator("h1").innerText())![1];
   const [line] = await chinese(main.locator("p.zh").first());
-  const ids = sentences.filter((s) => s.zh.replace(/\s/g, "") === line).map((s) => s.id);
-  const meaning = roundData.meanings[word].find((m) => m.s.some((id) => ids.includes(id)))!;
-  await button(page, meaning.en[0]).click();
+  const its = sentences.filter((s) => s.zh.replace(/\s/g, "") === line);
+  const pattern = patternIn(its[0]); // the grammar question, if it is about one
+  const meaning = roundData.meanings[word]?.find((m) => its.some((s) => m.s.includes(s.id)));
+  await button(page, pattern?.zh === word ? pattern.en : meaning!.en[0]).click();
+}
+
+// Picks the sentence in the right order.
+export async function answerGrammar(page: Page) {
+  const choices = page.locator("main .grid button");
+  const all = await choices.allInnerTexts();
+  await choices.nth(all.findIndex((c) => sentences.some((s) => s.tok.join("") === c.trim()))).click();
 }
 
 // Picks the tones of the word on screen.

@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { answerMeaning, answerRound, answerSentence, answerTones, rateCard } from "./answers.ts";
+import { answerGrammar, answerMeaning, answerRound, answerSentence, answerTones, rateCard } from "./answers.ts";
 import type { Page } from "@playwright/test";
 import type { Vocab } from "../src/data/types.ts";
 import { MAX_REVIEWS } from "../src/lesson/mixedReview.ts";
@@ -113,14 +113,20 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
   const tones = main.getByRole("heading", { name: /^Which tones?\?$/ });
   const meaning = main.getByRole("heading", { name: /mean here\?$/ });
   const round = main.getByRole("heading", { name: /^Tap every/ });
+  const back = main.getByRole("heading", { name: /^A word you know/ });
+  const grammar = main.getByRole("heading", { name: "Which one is right?" });
   const next = page.getByRole("button", { name: "Next", exact: true });
   let row = 0; // right in a row, cards and sentences
   let checks = 0;
   const starts: string[] = [];
   for (let step = 0; step < 130; step++) {
-    await expect(card.or(exercise).or(tones).or(meaning).or(round).or(onward).or(done).first()).toBeVisible();
+    await expect(card.or(exercise).or(tones).or(meaning).or(round).or(back).or(grammar).or(onward).or(done).first()).toBeVisible();
     if (await done.isVisible()) break;
-    if (await tones.or(meaning).or(round).isVisible()) {
+    if (await back.isVisible()) {
+      await next.click();
+      continue;
+    }
+    if (await tones.or(meaning).or(round).or(grammar).isVisible()) {
       checks++;
       if (await tones.isVisible()) {
         const word = main.locator("p.zh").first().getByRole("button");
@@ -132,6 +138,7 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
         }
       }
       else if (await meaning.isVisible()) await answerMeaning(page);
+      else if (await grammar.isVisible()) await answerGrammar(page);
       else await answerRound(page);
       if (++row >= 5) await expect(main.locator(".fire-count")).toHaveText(`${row} in a row`);
       await next.click();

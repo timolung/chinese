@@ -4,7 +4,7 @@
 // exercises). Each result is saved as soon as it is graded, so closing the
 // app never loses one; the graded exercise stays up until Next.
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { recordActivity } from "../data/activity.ts";
 import {
@@ -46,11 +46,15 @@ import { waitsFor } from "../review/waits.ts";
 import { useBuildCtx } from "../sentence-practice/useBuildCtx.ts";
 import type { Vocab } from "../data/types.ts";
 import type { Item } from "../sentence-practice/types.ts";
+import { usePicked } from "../ui/usePicked.ts";
 import { LEAVE, useLeaveGuard } from "../ui/leaveGuard.ts";
 import { stopSentence } from "../sentences/playSentence.ts";
 import type { Place } from "../settings/places.ts";
 import { useRoundData } from "../select-all/useRoundData.ts";
+import { useGrammarQuestions } from "../grammar-question/useGrammarQuestions.ts";
 import { lessonCheck, type LessonCheck } from "./lessonCheck.ts";
+import { lessonExtra, type LessonExtra } from "./lessonExtra.ts";
+import { LessonExtraStep } from "./LessonExtraStep.tsx";
 import { LessonCheckStep } from "./LessonCheckStep.tsx";
 import { hasOtherFill, stageItem } from "./lessonItem.ts";
 import { lessonStageItem } from "./lessonReply.ts";
@@ -72,12 +76,14 @@ export function LessonSession() {
   // The run as it was before the answer on screen, which is already saved.
   const [answered, setAnswered] = useState<Run | null>(null);
   // Picked once per turn, so a sync doesn't swap the exercise on screen.
-  const picked = useRef<{ key: string; item: Item | null }>(null);
-  const pickedCard = useRef<{ key: string; card: Vocab | null }>(null);
+  const pickReview = usePicked<Item>();
+  const pickCard = usePicked<Vocab>();
   const [quietPart, setQuietPart] = useState(""); // no listening until the next part
   const roundData = useRoundData();
   const questions = useQuestions();
-  const pickedCheck = useRef<{ key: string; item: LessonCheck | null }>(null);
+  const pickCheck = usePicked<LessonCheck>();
+  const grammar = useGrammarQuestions();
+  const pickExtra = usePicked<LessonExtra>();
 
   useEffect(newStreak, [activeId]);
 
@@ -146,9 +152,9 @@ export function LessonSession() {
   // Before the stop between two parts and before the story, too.
   if (roundData) {
     const key = `${lessonId}:${run.turn}:check${run.checks?.length}`;
-    if (pickedCheck.current?.key !== key)
-      pickedCheck.current = { key, item: lessonCheck(run, ctx.vocab, ctx.vocabById, ctx.progress, roundData, ctx.rng, ctx) };
-    const { item } = pickedCheck.current;
+    const item = pickCheck(key, () =>
+      lessonCheck(run, ctx.vocab, ctx.vocabById, ctx.progress, roundData, ctx.rng, ctx),
+    );
     if (item)
       return (
         <LessonCheckStep
@@ -215,11 +221,32 @@ export function LessonSession() {
     );
 
   const peers = run.words.flatMap((w) => ctx.vocabById.get(w.id) ?? []);
+  if (!opening && roundData && grammar) {
+    const key = `${lessonId}:${run.turn}:extra${run.cards?.length}:${run.reviews?.length}`;
+    const item = pickExtra(key, () => lessonExtra(ctx, run, roundData, grammar));
+    if (item) {
+      const go = (next: Run) => {
+        if (useLessonRuns.getState().runs[lessonId]?.run === run) save(lessonId, { run: next });
+      };
+      return (
+        <LessonExtraStep
+          key={key}
+          item={item}
+          run={run}
+          srcRef={ctx.corpus.srcRef}
+          header={header()}
+          onAnswer={(next) => {
+            setAnswered(run);
+            go(next);
+          }}
+          onNext={(next) => (next ? go(next) : setAnswered(null))}
+        />
+      );
+    }
+  }
   if (!opening && cardDue(run)) {
     const key = `${lessonId}:${run.turn}:card`;
-    if (pickedCard.current?.key !== key)
-      pickedCard.current = { key, card: lessonCard(ctx, run, peers) };
-    const { card } = pickedCard.current;
+    const card = pickCard(key, () => lessonCard(ctx, run, peers));
     if (card) {
       const { id } = card;
       const like = lookalikeIn(peers, card);
@@ -244,9 +271,7 @@ export function LessonSession() {
   }
   if (!opening && reviewDue(run)) {
     const key = `${lessonId}:${run.turn}:review`;
-    if (picked.current?.key !== key)
-      picked.current = { key, item: lessonReviewItem(ctx, run, peers) };
-    const { item } = picked.current;
+    const item = pickReview(key, () => lessonReviewItem(ctx, run, peers));
     // Nothing known yet to review: carry on with the lesson.
     if (item) {
       const done = (outcome?: Outcome) => {

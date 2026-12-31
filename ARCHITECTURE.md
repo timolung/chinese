@@ -469,6 +469,11 @@ don't use it.
   "Lesson from a photo" reads simplified Chinese from the camera or photo
   library with a local OCR worker. Learners can edit or paste text and select
   1–14 words. Only the selected vocabulary IDs are saved.
+- Two things take the place of a mixed-in review, once per lesson each (`lesson/extras.ts`, picked in
+  `routes/lessonExtra.ts`). A known word comes back for a meaning of a higher HSK level once that level is reached
+  (花: flower, at HSK 2 also to spend; `routes/lessonBack.ts`): shown in part 1, asked from part 2, never twice (the row
+  `extras`). And one grammar question (`src/grammar-question/`): what a pattern means, or which of three word orders is
+  right. Its sentences are listed in `data/grammar-questions.json`, picked by hand; all their words must be known.
 - **Jumping ahead** (`routes/JumpTest.tsx`): the road shows every lesson to come. Tapping a lesson to come offers to do just that lesson, or to
   jump there by a test on the words before it (`placement/jumpTest.ts`). "Test my level" finds an HSK level instead
   (`placement/levelTest.ts`). A jump (`lesson/jump.ts`) marks the lessons before as complete and their words as learned, with

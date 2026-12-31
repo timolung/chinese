@@ -53,6 +53,8 @@ export type Run = {
   reviews?: { id: string; turn: number }[];
   cards?: { id: string; turn: number }[];
   checks?: Check[]; // done
+  back?: { id: string; meaning: string; shown: string; asked?: true }; // extras.ts
+  grammar?: string; // its question asked
   part?: number;
   plan?: number; // how many parts it was begun with; missing for three (parts.ts)
   partFour?: PartFour;

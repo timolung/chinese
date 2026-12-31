@@ -1,4 +1,4 @@
-// "What does 花 mean here?" for a lesson word with more than one meaning: a
+// "What does 花 mean here?" for a word with more than one meaning: a
 // sentence that uses one of them, and that meaning among its others and some of
 // other words. Pure.
 
@@ -13,7 +13,16 @@ export type MeaningQuestion = { sentence: Sentence; right: string; choices: stri
 
 const CHOICES = 4;
 
-export function meaningQuestion(ctx: BuildCtx, pool: Vocab[], data: Data, word: Vocab, rand: Rand): MeaningQuestion | null {
+// back: a word that came back for this meaning, and the sentence shown with it. Mostly asks
+// about that one, but not always, or the answer would be known.
+export function meaningQuestion(
+  ctx: BuildCtx,
+  pool: Vocab[],
+  data: Data,
+  word: Vocab,
+  rand: Rand,
+  back?: { meaning: string; shown?: string },
+): MeaningQuestion | null {
   const w = word.simplified;
   const meanings = ctx.meanings?.(w) ?? [];
   if (meanings.length < 2) return null;
@@ -26,10 +35,15 @@ export function meaningQuestion(ctx: BuildCtx, pool: Vocab[], data: Data, word: 
           fitsType(s, "read", word.hsk_level) &&
           unknownCount(s, w, ctx.progress, ctx.vocabByHeadword) <= MAX_UNKNOWN.fill,
       );
-  const asked = meanings.map((m) => ({ right: m.en[0], from: sentencesOf(m.s) })).filter((m) => m.from.length > 0);
+  const notShown = (all: Sentence[]) => {
+    const other = all.filter((s) => s.id !== back?.shown);
+    return other.length > 0 ? other : all;
+  };
+  const asked = meanings.map((m) => ({ right: m.en[0], from: notShown(sentencesOf(m.s)) })).filter((m) => m.from.length > 0);
   // With sentences for one meaning only, the answer would always be the same.
-  if (asked.length < 2) return null;
-  const { right, from } = asked[Math.floor(rand() * asked.length)];
+  if (asked.length < (back ? 1 : 2)) return null;
+  const its = rand() < 0.75 ? asked.find((m) => m.right === back?.meaning) : undefined;
+  const { right, from } = its ?? asked[Math.floor(rand() * asked.length)];
   const own = meanings.map((m) => m.en[0]);
   const others = otherMeanings(pool, data, rand, word, Math.max(0, CHOICES - own.length));
   return { sentence: from[Math.floor(rand() * from.length)], right, choices: shuffle([...own, ...others], rand) };
