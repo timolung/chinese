@@ -1,5 +1,5 @@
 [
   {"q": "黛玉把自己的诗稿怎么了？", "qEn": "What did Daiyu do with her poems?", "choices": [["烧了", "She burned them"], ["送给了宝玉", "She gave them to Baoyu"]], "para": 33, "quote": "诗稿烧完以后，黛玉又让紫鹃拿来了"},
   {"q": "一直陪着黛玉的是谁？", "qEn": "Who stayed with Daiyu all along?", "choices": [["紫鹃", "Zijuan"], ["宝钗", "Baochai"]], "para": 39, "quote": "而在潇湘馆里，只有黛玉和紫鹃两个人"},
-  {"q": "黛玉走的那天晚上，贾家那边在做什么？", "qEn": "What was the Jia family doing the night Daiyu died?", "choices": [["结婚", "Holding a wedding"], ["搬家", "Moving house"]], "para": 38, "quote": "所有人都在庆祝——宝二爷终于成亲了"}
+  {"q": "黛玉走的那天晚上，贾家那边怎么样？", "qEn": "What was it like at the Jias' the night Daiyu died?", "choices": [["很热闹", "Lively"], ["很安静", "Quiet"]], "para": 38, "quote": "贾家那边热热闹闹的"}
 ]
