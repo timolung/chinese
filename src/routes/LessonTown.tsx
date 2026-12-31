@@ -22,6 +22,8 @@ import { lessonRoad, lessonsBefore, partsDone, roadLevels, skippedFrom } from ".
 import { LessonTownView } from "./LessonTownView.tsx";
 import { levelName } from "./roadNames.ts";
 
+const PILLS = 60; // the height of the buttons at the top, once scrolled away
+const covers = (what: string) => document.querySelector<HTMLElement>(what)?.offsetHeight ?? 0; // of the screen
 const PILL = "min-h-11 rounded-full border px-4 text-sm shadow-md";
 
 export function LessonTown() {
@@ -90,7 +92,7 @@ export function LessonTown() {
         ) : null}
       </div>
       {away ? (
-        <div className="pb-thumb pointer-events-none fixed inset-x-0 bottom-0 z-10">
+        <div className="pointer-events-none fixed inset-x-0 top-[calc(var(--header-h)+0.75rem)] z-10">
           <div className="mx-auto flex max-w-md px-4 [&>button]:pointer-events-auto">
             {up ? (
               <button type="button" onClick={() => show(up.at)} className={`${PILL} border-border bg-surface text-text`}>
@@ -145,10 +147,10 @@ function useRoad(count: number, now: number, done: number) {
     if (place === 0 && now === 0 && done < 3) return -scrollY; // with the start of the road
     const { top, height } = box.current!.getBoundingClientRect();
     const town = height / count;
-    const header = document.querySelector("header")?.offsetHeight ?? 0;
-    const missing = town - (innerHeight - header);
+    const start = top + place * town - covers("header");
+    if (place !== now) return start - PILLS;
     // No room for all of it: its lower end, once the part to do is there.
-    return top + place * town - header + (place === now && done > 2 ? Math.max(0, missing) : 0);
+    return start + (done > 2 ? Math.max(0, town - (innerHeight - covers("header") - covers("nav[aria-label=Main]"))) : 0);
   }, [count, now, done]);
   // Glides to a town close by, but not past hundreds.
   const show = useCallback((place: number, behavior?: ScrollBehavior) => {
@@ -166,7 +168,7 @@ function useRoad(count: number, now: number, done: number) {
       setMiddle(Math.max(0, Math.min(count - 1, Math.floor(((innerHeight / 2 - top) / height) * count))));
       const [from, to] = [Math.max(0, first - 2), Math.min(count, first + 5)];
       setNear((old) => (old[0] === from && old[1] === to ? old : [from, to]));
-      const below = top + ((now + 1) / count) * height <= (document.querySelector("header")?.offsetHeight ?? 0);
+      const below = top + ((now + 1) / count) * height <= covers("header");
       setPast(below);
       setAway(below || distance(now) > (height / count) * 0.7);
     };

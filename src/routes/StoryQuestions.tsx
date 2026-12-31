@@ -9,6 +9,7 @@ import { answerSound, newStreak } from "../feedback/answerSound.ts";
 import { afterQuestion } from "../lesson/fire.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
 import { useLessonStory } from "../lesson/useLessonStory.ts";
+import { ExitPanda } from "../panda/ExitPanda.tsx";
 import { PandaCheer } from "../panda/PandaCheer.tsx";
 import { rawParagraphs } from "../stories/rawText.ts";
 import type { Story } from "../stories/types.ts";
@@ -60,7 +61,7 @@ function Questions({ story, quiz }: { story: Story; quiz: Quiz }) {
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between text-sm text-text-muted">
-        <BackLink to={`/stories/${story.id}`} label="Story" />
+        <ExitPanda><BackLink to={`/stories/${story.id}`} label="Story" /></ExitPanda>
         <span>{left.length} left</span>
       </div>
       <QuestionView

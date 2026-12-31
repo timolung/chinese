@@ -14,6 +14,7 @@ import { presetReadStories } from "../stories/storyFilters.ts";
 import { ChangeUsername } from "../leaderboard/ChangeUsername.tsx";
 import { Membership } from "../leaderboard/Membership.tsx";
 import { KnownGrowthSparkline } from "../stories/KnownGrowthSparkline.tsx";
+import { PageButtons } from "../profile/PageButtons.tsx";
 import { ProgressStats } from "../profile/ProgressStats.tsx";
 import { ActivityChart } from "../profile/ActivityChart.tsx";
 import { ResetProgress } from "../profile/ResetProgress.tsx";
@@ -40,10 +41,11 @@ export function Profile() {
 
   return (
     <div className="space-y-6">
-      <div>
+      <div className="flex items-center justify-between gap-3">
         <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
           Profile
         </h1>
+        <PageButtons />
       </div>
 
       <section className="space-y-3 rounded-lg border border-border bg-surface p-4">

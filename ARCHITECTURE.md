@@ -325,8 +325,12 @@ work to a feature folder.
 other 110,000 or so words of CC-CEDICT instead; they have no progress and no page.
 Lessons opens the road of towns, one per lesson, at the lesson to do now. That lesson is itself the
 button that starts it (`town/NowStop.tsx`), and the panda beside it says when flashcards are due.
-The menu (`ui/MainMenu.tsx`) has the groups of `ui/pages.ts`: Home, Review (opens Flashcards; Sentences and Dictionary in
-its dropdown), Games (Leaderboard), Media (opens Stories; Reels), Profile, then Settings. Review and Media have their pages as tabs too. Past lessons
+The bar at the bottom of a phone (`ui/TabBar.tsx`) has an icon for each group of `ui/pages.ts`: Learn (the road), Practice
+(Review, Sentences, Games, Dictionary), Immerse (Stories, Reels) and Me (Profile, with Settings and sync beside its
+title). The pages of Practice and Immerse are tabs at the top. There is no header on a phone, and no bar either on what
+`isFull` lists (a lesson, cards, a game, one story), which have a way out of their own at the top, with the panda beside
+it (`panda/ExitPanda.tsx`). A computer has the same groups in the header instead (`ui/Layout.tsx`). `--header-h` and
+`--bar-h` (`index.css`) say how much of the screen they take, 0 where they aren't. Past lessons
 (`/review/lessons/more`) opens from Profile, a lesson from a photo or with known words from Flashcards.
 The old `/feed` and Saved gallery URLs redirect to `/reels`.
 
@@ -346,7 +350,7 @@ and several folders use helpers from `review`.
 
 ### Leaving a page by accident
 
-`ui/leaveGuard.ts` asks "Are you sure?" before the logo, menu or
+`ui/leaveGuard.ts` asks "Are you sure?" before the header or the
 browser back leaves a flashcard session, sentence round, lesson or story
 that is under way. A page opts in with `useLeaveGuard(message)`; buttons
 meant to leave navigate with the state `LEAVE`. Pages with nothing to lose
@@ -502,7 +506,7 @@ don't use it.
   Games page.
   `GameEnd` plays a sound when a game ends and shows "Game over" (out of lives)
   or "Completed" (time is up, or everything right) in the empty part of the
-  header. Render it first in a fragment both in the game and in its results, so
+  header, or at the top of a phone. Render it first in a fragment both in the game and in its results, so
   the message carries over from one to the other.
 - **Stories** (`stories`): split into words in the browser with
   `cedict.json`. Over 4,000 characters, a story opens in parts
@@ -536,7 +540,7 @@ don't use it.
   never for flashcard ratings or Missed / Close / Got it. A silent phone stays
   silent until a word has been read aloud. "Sound effects" turns the sounds
   off, in Settings, during practice and on the Games page.
-- **Panda** (`panda`): the one in the header reacts to the same answers as the
+- **Panda** (`panda`): the one in the header, or beside Exit on a phone, reacts to the same answers as the
   sounds: a nod and a smile, or a startled face. The fifth right one in a row
   drops its ears, and the outline between them, onto its eyes as sunglasses,
   which stay on until a miss.
@@ -564,7 +568,7 @@ don't use it.
   | `pick` | tabs, switches in Settings | a tick, for a switch up when it turns on and down when off (from `aria-checked`) |
 
   Keep it that way: the more often something is tapped, the less it should do.
-  The Review pages share a frame (`ui/LearnLayout.tsx`) that holds their tabs, and Stories
+  The Practice pages share a frame (`ui/LearnLayout.tsx`) that holds their tabs, and Stories
   and Reels another (`ui/MediaLayout.tsx`), so the highlight can slide. Other pages fade in (`PageFade.tsx`, opacity only, as a
   transform would move the bars fixed to the bottom). Popups get `.dim` and
   `.rise` (`index.css`) and close at once. `Rings.tsx` is for rare moments: a new
@@ -689,22 +693,21 @@ Key client-side pieces (in `src/data/`):
 Profile (`src/profile/` + `routes/Profile.tsx`): streak and total
 tiles, Perfect and Great lesson counts, game records, 30-day activity chart, the stories growth chart, a once-a-day
 `StreakBanner` (mounted in `App.tsx`), and Switch profile,
-which opens the login popup. The page is in the menu.
+which opens the login popup.
 Tapping or dragging across either chart picks a day and shows its
 amounts: `src/ui/DayChart.tsx`, which the story summary's growth chart
 uses too.
 
 Login UI (`src/login/`): `LoginGate` (mounted in `App.tsx`) shows the
-`LoginModal` until logged in, and it can't be closed. The header avatar opens
-the same popup over the current page, where it can, and so does "Switch
-profile" on `/profile`: you stay logged in, with no password asked, until
+`LoginModal` until logged in, and it can't be closed. "Switch profile" on `/profile` opens
+the same popup over the page: you stay logged in, with no password asked, until
 someone else has logged in. Named profiles → URLs
 live in `src/login/profiles.ts`. `/profile` shows the active profile
 and logs out with `leaveAccount.ts` (flush → reset progress cache → clear
 auth). Switching in the popup does that too, then reloads the page, as a
 session may be under way with the other account's words. Settings is
 a popup (`src/settings/SettingsModal.tsx`), not a route, so opening it
-never unmounts a session. From the menu it lists everything. Flashcards,
+never unmounts a session. From Profile or the header it lists everything. Flashcards,
 sentence practice, lessons and the story reader also have a
 `SettingsButton` at the end of their top row, which shows only what affects
 that screen. To give another screen one, list its settings in

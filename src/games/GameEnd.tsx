@@ -1,5 +1,5 @@
 // When a game ends: a sound, and a small message that slides down over the empty
-// part of the header, so it covers nothing of the game or its results.
+// part of the header, or on a phone over the way out, so it covers nothing of the question or the results.
 //
 // Keep it mounted from the game into the results, or the message starts over.
 
@@ -37,7 +37,7 @@ export function GameEnd({
   return (
     <div
       role="status"
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 mx-auto flex h-[var(--header-h)] max-w-3xl items-center justify-center md:justify-start md:pl-28"
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 mx-auto flex h-15 max-w-3xl items-center justify-center md:justify-start md:pl-28"
     >
       {shown ? (
         <span

@@ -147,7 +147,6 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
         await expect(streak).toHaveText(`${row} in a row`);
         await expect(streak).toHaveAttribute("data-stage", String(Math.min(4, row / 5)));
         await expect(streak).toBeInViewport();
-        await expect.poll(async () => (await streak.boundingBox())!.y).toBeGreaterThan(60); // under the site's header
         await next.click();
       } else await answerSentence(page);
     } else {

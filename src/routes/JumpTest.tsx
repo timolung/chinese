@@ -12,6 +12,7 @@ import { LivesLeft } from "../games/LivesLeft.tsx";
 import { useLessons } from "../lesson/lessons.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
 import { useStartLesson } from "../lesson/useStartLesson.ts";
+import { ExitPanda } from "../panda/ExitPanda.tsx";
 import { shuffled } from "../placement/choices.ts";
 import { jumpPassed, jumpQuestions, livesAfter } from "../placement/jumpTest.ts";
 import { JumpResult } from "../placement/JumpResult.tsx";
@@ -60,7 +61,7 @@ function Page({ aside, done, children }: { aside: ReactNode; done: number; child
   return (
     <div className="mx-auto max-w-md">
       <div className="flex items-center justify-between text-sm text-text-muted">
-        <BackLink to={LESSONS_PATH} label="Exit" historyLabel="Exit" />
+        <ExitPanda><BackLink to={LESSONS_PATH} label="Exit" historyLabel="Exit" /></ExitPanda>
         {aside}
       </div>
       <div className="mt-1 h-1 overflow-hidden rounded-full bg-border">

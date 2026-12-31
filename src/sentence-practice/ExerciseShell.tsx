@@ -1,6 +1,7 @@
 // Frame around one exercise: progress, exit, post-answer reveal, Next.
 
 import { useEffect, type ReactNode } from "react";
+import { ExitPanda } from "../panda/ExitPanda.tsx";
 import type { Sentence } from "../sentences/types.ts";
 import type { Result } from "./types.ts";
 import { SentenceReveal } from "./SentenceReveal.tsx";
@@ -60,15 +61,17 @@ export function ExerciseShell({
       {header ?? (
         <div className="space-y-2">
           <div className="flex items-center justify-between text-xs text-text-muted">
-            <button
-              onClick={() => {
-                stopSentence();
-                onExit();
-              }}
-              className="rounded-sm px-2 py-1 hover:bg-surface-raised hover:text-accent"
-            >
-              ← Exit
-            </button>
+            <ExitPanda>
+              <button
+                onClick={() => {
+                  stopSentence();
+                  onExit();
+                }}
+                className="-my-2 min-h-11 rounded-sm px-2 hover:bg-surface-raised hover:text-accent"
+              >
+                ← Exit
+              </button>
+            </ExitPanda>
             <div className="flex items-center gap-2">
               <span>
                 {position} / {total}

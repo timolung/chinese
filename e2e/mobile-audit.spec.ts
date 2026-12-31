@@ -6,6 +6,7 @@ for (const width of [320, 393]) {
       cloud.add(...learned(vocab.slice(0, 300)));
       const page = await phone("/review/games", { "theme.v1": theme });
       await page.setViewportSize({ width, height: width === 320 ? 568 : 852 });
+      await page.reload(); // or what is fixed to the bottom stays where it was
       const checkWidth = async () =>
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       const viewport = page.locator(".session-viewport");
@@ -66,9 +67,10 @@ for (const width of [320, 393]) {
       await page.goto("./#/review/lessons");
       await expect(page.getByRole("button", { name: "Start lesson" })).toBeInViewport({ ratio: 0.95 });
       await checkWidth();
-      await page.getByRole("button", { name: "Open menu" }).click();
-      await expect(page.getByRole("navigation", { name: "Menu" }).getByRole("button", { name: "Settings" })).toBeInViewport({ ratio: 0.95 });
-      await checkWidth();
+      for (const tab of await page.getByRole("navigation", { name: "Main" }).getByRole("link").all()) {
+        await expect(tab).toBeInViewport({ ratio: 0.95 });
+        expect((await tab.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      }
       await page.goto("./#/review");
       await page.getByRole("button", { name: /photo/i }).click();
       const camera = (await page.getByRole("button", { name: "Take photo" }).boundingBox())!;

@@ -61,8 +61,21 @@ body,
   height: 100%;
 }
 
+/* The header is only on a computer, the bar at the bottom only on a phone, and not on every page. */
 :root {
-  --header-h: 3.75rem;
+  --header-h: 0px;
+  --bar-h: 0px;
+}
+.has-bar {
+  --bar-h: calc(4.25rem + env(safe-area-inset-bottom));
+}
+@media (width >= 48rem) {
+  :root {
+    --header-h: 3.75rem;
+  }
+  .has-bar {
+    --bar-h: 0px;
+  }
 }
 
 body {
