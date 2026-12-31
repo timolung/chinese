@@ -8,13 +8,12 @@ import { flushProgressNow, useProgress } from "../data/useProgress.ts";
 import { useVocab, vocabById, wordId } from "../data/useVocab.ts";
 import { jumpOver } from "../lesson/jump.ts";
 import { wordIdsOf } from "../lesson/lessonRows.ts";
-import { LivesLeft } from "../games/LivesLeft.tsx";
 import { useLessons } from "../lesson/lessons.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
 import { useStartLesson } from "../lesson/useStartLesson.ts";
 import { ExitPanda } from "../panda/ExitPanda.tsx";
 import { shuffled } from "../placement/choices.ts";
-import { jumpPassed, jumpQuestions, livesAfter } from "../placement/jumpTest.ts";
+import { jumpPassed, jumpQuestions } from "../placement/jumpTest.ts";
 import { JumpResult } from "../placement/JumpResult.tsx";
 import { levelStep, PER_LEVEL, TOP } from "../placement/levelTest.ts";
 import { spread } from "../placement/spread.ts";
@@ -57,7 +56,8 @@ function jump(lessons: RoadLesson[], answers: Answer[]) {
   void flushProgressNow();
 }
 
-function Page({ aside, done, children }: { aside: ReactNode; done: number; children: ReactNode }) {
+// Never shows how it is going: the answers aren't marked either.
+function Page({ aside, done, children }: { aside?: ReactNode; done: number; children: ReactNode }) {
   return (
     <div className="mx-auto max-w-md">
       <div className="flex items-center justify-between text-sm text-text-muted">
@@ -97,14 +97,14 @@ function ToLesson({ id, onAgain }: { id: string; onAgain: () => void }) {
       </JumpResult>
     ) : (
       <JumpResult title="Not yet" missed={missedIn(answers)} note="You missed:"
-        main={{ label: "Try again", act: onAgain }} side={{ label: "Do just this lesson", act: begin }}>
-        You ran out of lives, so you can't jump here yet. Try again with other words, or do just this lesson now.
+        main={{ label: "Try again", act: onAgain }} side={{ label: "Back to lessons", act: back }}>
+        You missed too many to jump here yet. You can try again whenever you like.
       </JumpResult>
     );
   }
   const word = asked[answers.length];
   return (
-    <Page aside={<LivesLeft left={livesAfter(answers.map((a) => a.right))} />} done={answers.length / asked.length}>
+    <Page done={answers.length / asked.length}>
       <WordQuestion key={word.id} word={word} vocab={vocab} onAnswer={(right) => {
         const all = [...answers, { word, right }];
         setAnswers(all);

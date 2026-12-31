@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import type { Vocab } from "../data/types.ts";
 import { choicesFor, meaningOf } from "./choices.ts";
-import { jumpPassed, jumpQuestions, livesAfter } from "./jumpTest.ts";
+import { jumpPassed, jumpQuestions } from "./jumpTest.ts";
 import { levelStep, PER_LEVEL } from "./levelTest.ts";
 import { spread } from "./spread.ts";
 
@@ -41,10 +41,9 @@ it("two misses of eight still pass a level, a third doesn't", () => {
   expect(levelStep([false, true, true, false, true, true, true, false])).toEqual({ level: 2, nth: 0 });
 });
 
-it("a jump test has three lives: the third miss ends it", () => {
+it("the third miss ends a jump test", () => {
   expect([5, 10, 45, 900].map(jumpQuestions)).toEqual([5, 10, 20, 20]);
   const answers = (right: number, missed: number) => [...Array(missed).fill(false), ...Array(right).fill(true)];
-  expect([0, 1, 2, 3].map((missed) => livesAfter(answers(4, missed)))).toEqual([3, 2, 1, 0]);
   expect(jumpPassed(answers(17, 2), 20)).toBe(null);
   expect(jumpPassed(answers(18, 2), 20)).toBe(true);
   expect(jumpPassed(answers(0, 3), 20)).toBe(false);
