@@ -1,0 +1,5 @@
+[
+  {"q": "大军回去的时候是什么季节？", "qEn": "What season was it when the army went home?", "choices": [["冬天", "Winter"], ["夏天", "Summer"]], "para": 2, "quote": "等到打完仗回去的时候，已经是冬天了"},
+  {"q": "大军为什么找不到路？", "qEn": "Why couldn't the army find the way?", "choices": [["雪覆盖了道路", "Snow covered the roads"], ["河水太大了", "The river was too high"]], "para": 2, "quote": "整个大地被厚厚的白雪覆盖，原来的道路全都不见了"},
+  {"q": "最后，谁带他们找到了路？", "qEn": "Who led them to the road in the end?", "choices": [["老马", "Old horses"], ["当地的农民", "Local farmers"]], "para": 8, "quote": "老马真的带他们找到了回去的路"}
+]

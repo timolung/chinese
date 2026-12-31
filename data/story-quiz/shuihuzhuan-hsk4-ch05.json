@@ -1,0 +1,5 @@
+[
+  {"q": "镇关西是卖什么的？", "qEn": "What does Zhen Guanxi sell?", "choices": [["肉", "Meat"], ["酒", "Wine"]], "para": 7, "quote": "镇关西是这个地方卖肉的大老板"},
+  {"q": "鲁达打了镇关西几拳？", "qEn": "How many times did Lu Da punch Zhen Guanxi?", "choices": [["三拳", "Three times"], ["十拳", "Ten times"]], "para": 25, "quote": "三拳就把镇关西打死了"},
+  {"q": "鲁智深把什么拔了出来？", "qEn": "What did Lu Zhishen pull up?", "choices": [["一棵大柳树", "A big willow tree"], ["一张桌子", "A table"]], "para": 39, "quote": "那棵巨大的柳树，居然被他从地里连根拔了出来"}
+]

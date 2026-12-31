@@ -1,0 +1,5 @@
+[
+  {"q": "谁想接受招安？", "qEn": "Who wanted to accept the court's amnesty?", "choices": [["宋江", "Song Jiang"], ["李逵", "Li Kui"]], "para": 1, "quote": "宋江心中始终有一个执念——招安"},
+  {"q": "武松支持招安吗？", "qEn": "Did Wu Song support it?", "choices": [["不支持", "No"], ["支持", "Yes"]], "para": 6, "quote": "跟他们合作，最后吃亏的还是我们"},
+  {"q": "梁山最后接受招安了吗？", "qEn": "Did Liangshan accept in the end?", "choices": [["接受了", "Yes"], ["没有接受", "No"]], "para": 9, "quote": "梁山接受了招安"}
+]

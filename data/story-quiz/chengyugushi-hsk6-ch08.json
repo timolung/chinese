@@ -1,0 +1,5 @@
+[
+  {"q": "孙敬把绳子的一端绑在哪里？", "qEn": "Where did Sun Jing tie one end of the rope?", "choices": [["头发上", "To his hair"], ["脚上", "To his foot"]], "para": 3, "quote": "将一端牢牢地绑在自己的发髻上"},
+  {"q": "苏秦第一次游历各国，成功了吗？", "qEn": "Did Su Qin succeed the first time he toured the states?", "choices": [["没有成功", "No"], ["成功了", "Yes"]], "para": 7, "quote": "没有一个国君愿意采纳他的主张"},
+  {"q": "苏秦困的时候用什么刺自己？", "qEn": "What did Su Qin prick himself with when sleepy?", "choices": [["锥子", "An awl"], ["筷子", "A chopstick"]], "para": 10, "quote": "他便拿起放在身旁的锥子"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "天上本来有几个太阳？", "qEn": "How many suns were there at first?", "choices": [["十个", "Ten"], ["两个", "Two"]], "para": 0, "quote": "上古年代，天上有十个太阳"},
+  {"q": "嫦娥为什么把药全吃了？", "qEn": "Why did Chang'e swallow all the medicine?", "choices": [["不想让逢蒙得到", "To keep it from Pangmeng"], ["想当神仙", "To become an immortal"]], "para": 45, "quote": "如果让逢蒙这样的人获得了不死之身"},
+  {"q": "嫦娥最后飞到了哪里？", "qEn": "Where did Chang'e fly in the end?", "choices": [["月亮上", "The moon"], ["太阳上", "The sun"]], "para": 60, "quote": "嫦娥飞到了月亮上"}
+]

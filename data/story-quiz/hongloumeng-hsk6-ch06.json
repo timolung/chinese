@@ -1,0 +1,5 @@
+[
+  {"q": "是谁提出要成立诗社的？", "qEn": "Who proposed the poetry club?", "choices": [["探春", "Tanchun"], ["贾母", "Grandmother Jia"]], "para": 9, "quote": "探春率先开口：“我今日请大家来"},
+  {"q": "谁当诗社的社长？", "qEn": "Who became head of the club?", "choices": [["李纨", "Li Wan"], ["宝玉", "Baoyu"]], "para": 11, "quote": "我来当社长，负责评诗"},
+  {"q": "咏白海棠，李纨评谁的诗第一？", "qEn": "Whose begonia poem did Li Wan rank first?", "choices": [["宝钗的", "Baochai's"], ["黛玉的", "Daiyu's"]], "para": 25, "quote": "李纨评为第一"}
+]

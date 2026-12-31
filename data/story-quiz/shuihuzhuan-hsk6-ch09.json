@@ -1,0 +1,5 @@
+[
+  {"q": "人们叫宋江什么？", "qEn": "What do people call Song Jiang?", "choices": [["及时雨", "Timely Rain"], ["大老虎", "Big Tiger"]], "para": 7, "quote": "人们送给他一个绰号——“及时雨”"},
+  {"q": "宋江连夜去给谁报信？", "qEn": "Whom did Song Jiang hurry through the night to warn?", "choices": [["晁盖", "Chao Gai"], ["阎婆惜", "Yan Poxi"]], "para": 10, "quote": "他冒着巨大的风险连夜赶到晁盖那里通风报信"},
+  {"q": "谁在刑场上救了宋江？", "qEn": "Who saved Song Jiang at the execution ground?", "choices": [["梁山好汉", "The heroes of Liangshan"], ["朝廷的士兵", "The court's soldiers"]], "para": 13, "quote": "梁山好汉们杀入了法场，救出了宋江"}
+]

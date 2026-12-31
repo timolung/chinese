@@ -1,0 +1,5 @@
+[
+  {"q": "先到战场的一方怎么样？", "qEn": "How is the side that arrives first?", "choices": [["占据主动", "In control"], ["很被动", "On the back foot"]], "para": 4, "quote": "先到达战场从容等待敌人到来的一方占据主动"},
+  {"q": "想让敌人来，应该用什么？", "qEn": "How do you get the enemy to come to you?", "choices": [["用利益引诱", "Tempt them with gain"], ["用威胁阻止", "Stop them with threats"]], "para": 6, "quote": "想让敌人来，就用利益引诱他"},
+  {"q": "孙子把用兵比作什么？", "qEn": "To what does Sunzi compare using troops?", "choices": [["水", "Water"], ["石头", "Stone"]], "para": 24, "quote": "用兵之道就像水流一样"}
+]

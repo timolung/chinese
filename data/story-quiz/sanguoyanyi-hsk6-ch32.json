@@ -1,0 +1,5 @@
+[
+  {"q": "黄盖的船上装的是什么？", "qEn": "What was on Huang Gai's ships?", "choices": [["引火的东西", "Things to start a fire"], ["粮食", "Grain"]], "para": 3, "quote": "满载硫磺、膏油、干柴、芦苇"},
+  {"q": "曹操的船为什么分不开？", "qEn": "Why couldn't Cao Cao's ships separate?", "choices": [["被铁索锁住了", "They were chained together"], ["江水太浅了", "The river was too shallow"]], "para": 14, "quote": "所有战船被铁索锁死，无法分离"},
+  {"q": "这一战，谁输了？", "qEn": "Who lost this battle?", "choices": [["曹操", "Cao Cao"], ["周瑜", "Zhou Yu"]], "para": 22, "quote": "曹操的大军在火攻面前彻底丧失了组织和抵抗能力"}
+]

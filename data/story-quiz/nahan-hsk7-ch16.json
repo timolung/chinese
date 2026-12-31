@@ -1,0 +1,5 @@
+[
+  {"q": "阿Q用什么把辫子盘在头顶上？", "qEn": "What did Ah Q use to pin up his queue?", "choices": [["竹筷", "A bamboo chopstick"], ["红色的布", "A red cloth"]], "para": 4, "quote": "他用一支竹筷将辫子盘在头顶上"},
+  {"q": "阿Q去找谁，想参加革命？", "qEn": "Whom did Ah Q go to see about joining the revolution?", "choices": [["假洋鬼子", "The Fake Foreign Devil"], ["举人老爷", "The provincial scholar"]], "para": 8, "quote": "他除却赶紧去和假洋鬼子商量之外，再没有别的道路了"},
+  {"q": "那天夜里，谁家被抢了？", "qEn": "Whose house was robbed that night?", "choices": [["赵家", "The Zhaos'"], ["钱家", "The Qians'"]], "para": 27, "quote": "赵家遭抢了"}
+]

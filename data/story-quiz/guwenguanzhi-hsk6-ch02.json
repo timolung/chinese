@@ -1,0 +1,5 @@
+[
+  {"q": "《桃花源记》跟着谁的脚步展开？", "qEn": "Whose steps does the story follow?", "choices": [["渔人", "A fisherman"], ["皇帝", "An emperor"]], "para": 1, "quote": "跟随一个“渔人”的脚步展开"},
+  {"q": "故事发生在什么地方？", "qEn": "Where is the story set?", "choices": [["武陵", "Wuling"], ["长安", "Chang'an"]], "para": 1, "quote": "地点有名称（武陵）"},
+  {"q": "后来还能找到桃花源的路吗？", "qEn": "Could the way there be found again later?", "choices": [["找不到了", "No"], ["能找到", "Yes"]], "para": 2, "quote": "文章接近结尾处的“遂迷，不复得路”"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "方腊占据的是什么地方？", "qEn": "Which region did Fang La hold?", "choices": [["江南", "Jiangnan (the south)"], ["东北", "The northeast"]], "para": 2, "quote": "他占据了地势险要的江南一带"},
+  {"q": "张顺是在哪里牺牲的？", "qEn": "Where did Zhang Shun die?", "choices": [["水里", "In the water"], ["山上", "On a mountain"]], "para": 7, "quote": "壮烈牺牲于水中"},
+  {"q": "最后，方腊怎么样了？", "qEn": "What became of Fang La in the end?", "choices": [["被消灭了", "He was destroyed"], ["当了皇帝", "He became emperor"]], "para": 14, "quote": "方腊最终被消灭了"}
+]

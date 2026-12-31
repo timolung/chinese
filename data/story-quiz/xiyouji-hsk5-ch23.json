@@ -1,0 +1,5 @@
+[
+  {"q": "唐僧和八戒喝了子母河的水以后怎么了？", "qEn": "What happened to Tang Seng and Bajie after drinking from the river?", "choices": [["怀孕了", "They became pregnant"], ["睡着了", "They fell asleep"]], "para": 16, "quote": "没错，你们怀孕了"},
+  {"q": "女王想让唐僧做什么？", "qEn": "What did the queen want Tang Seng to do?", "choices": [["留下来", "Stay"], ["快点儿走", "Leave quickly"]], "para": 36, "quote": "如果您留下来，我可以把整个国家都交给您"},
+  {"q": "昴日星官是用什么打败蝎子精的？", "qEn": "How did the star god beat the scorpion spirit?", "choices": [["叫声", "His crow"], ["金箍棒", "The golden staff"]], "para": 61, "quote": "昴日星官又叫了一声"}
+]

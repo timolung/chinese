@@ -1,0 +1,5 @@
+[
+  {"q": "《静夜思》是谁写的？", "qEn": "Who wrote \"Quiet Night Thoughts\"?", "choices": [["李白", "Li Bai"], ["杜甫", "Du Fu"]], "para": 5, "quote": "李白此时正在扬州一带"},
+  {"q": "诗人以为地上的月光是什么？", "qEn": "What did the poet take the moonlight for?", "choices": [["霜", "Frost"], ["水果", "Fruit"]], "para": 11, "quote": "将月光误认为秋霜"},
+  {"q": "诗人低下头，想的是什么？", "qEn": "What does the poet think of as he bows his head?", "choices": [["故乡", "His hometown"], ["皇帝", "The emperor"]], "para": 9, "quote": "抬头望月，低头思乡"}
+]

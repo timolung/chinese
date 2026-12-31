@@ -1,0 +1,5 @@
+[
+  {"q": "新时间里，一天有几个小时？", "qEn": "How many hours were in a day under the new time?", "choices": [["十个", "Ten"], ["二十四个", "Twenty-four"]], "para": 6, "quote": "一天只有十个小时，一个小时有一百分钟"},
+  {"q": "用新日历时，工人要干几天活儿才能休息一整天？", "qEn": "Under the new calendar, how many days did workers work before a full day off?", "choices": [["九天", "Nine"], ["六天", "Six"]], "para": 10, "quote": "现在则要干九天，才能休息一整天"},
+  {"q": "那时留下来的新尺子叫什么？", "qEn": "What is the new unit of length that stayed called?", "choices": [["米", "The meter"], ["公斤", "The kilogram"]], "para": 12, "quote": "同一条法律却留下了新的尺子，即“米”"}
+]

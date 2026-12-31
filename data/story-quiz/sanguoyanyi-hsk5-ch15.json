@@ -1,0 +1,5 @@
+[
+  {"q": "谁追上了刘备？", "qEn": "Who caught up with Liu Bei?", "choices": [["曹操的骑兵", "Cao Cao's cavalry"], ["赵云的骑兵", "Zhao Yun's cavalry"]], "para": 0, "quote": "曹操的虎豹骑终于追上了刘备的队"},
+  {"q": "刘备的家人怎么了？", "qEn": "What happened to Liu Bei's family?", "choices": [["和他失散了", "They were separated from him"], ["一直在他身边", "They stayed by his side"]], "para": 3, "quote": "刘备也和家人失散了"},
+  {"q": "刘备相信赵云投降了吗？", "qEn": "Did Liu Bei believe Zhao Yun had surrendered?", "choices": [["不相信", "No"], ["相信", "Yes"]], "para": 7, "quote": "子龙是我的生死兄弟，他绝不会不忠我"}
+]

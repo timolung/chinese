@@ -1,0 +1,5 @@
+[
+  {"q": "诗人登上了什么地方？", "qEn": "What did the poet climb?", "choices": [["鹳雀楼", "Stork Tower"], ["长城", "The Great Wall"]], "para": 7, "quote": "诗人登上了鹳雀楼的最高处"},
+  {"q": "诗里写的是哪条河？", "qEn": "Which river is in the poem?", "choices": [["黄河", "The Yellow River"], ["长江", "The Yangtze"]], "para": 11, "quote": "第二句\"黄河入海流\""},
+  {"q": "要看得更远，应该怎么做？", "qEn": "What must one do to see farther?", "choices": [["再上一层楼", "Climb one more floor"], ["往下走", "Go down"]], "para": 9, "quote": "再登上一层楼"}
+]

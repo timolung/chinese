@@ -1,0 +1,5 @@
+[
+  {"q": "女娃是谁的女儿？", "qEn": "Whose daughter is Nüwa (女娃)?", "choices": [["炎帝的", "The Flame Emperor's"], ["东海龙王的", "The Dragon King's"]], "para": 2, "quote": "炎帝有一个女儿，名叫女娃"},
+  {"q": "女娃死后变成了什么？", "qEn": "What did Nüwa (女娃) become after she died?", "choices": [["一只小鸟", "A small bird"], ["一条鱼", "A fish"]], "para": 27, "quote": "精卫鸟就是女娃"},
+  {"q": "精卫往海里扔什么？", "qEn": "What does Jingwei drop into the sea?", "choices": [["石子和树枝", "Stones and twigs"], ["米饭和水果", "Rice and fruit"]], "para": 31, "quote": "让石子或者树枝落入大海之中"}
+]

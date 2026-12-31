@@ -1,0 +1,5 @@
+[
+  {"q": "谁来劝关羽投降？", "qEn": "Who came to talk Guan Yu into surrendering?", "choices": [["张辽", "Zhang Liao"], ["张飞", "Zhang Fei"]], "para": 9, "quote": "曹操派张辽前来劝降"},
+  {"q": "曹操送的礼物里，关羽最高兴收到什么？", "qEn": "Which of Cao Cao's gifts made Guan Yu happiest?", "choices": [["赤兔马", "The horse Red Hare"], ["金银", "Gold and silver"]], "para": 38, "quote": "关羽接过赤兔马，竟然双膝跪地"},
+  {"q": "关羽为什么喜欢那匹马？", "qEn": "Why was Guan Yu glad to have that horse?", "choices": [["可以快点儿见到刘备", "He could reach Liu Bei sooner"], ["可以卖很多钱", "It could be sold for a lot"]], "para": 41, "quote": "骑此马一日便可与皇叔相见"}
+]

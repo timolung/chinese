@@ -1,0 +1,5 @@
+[
+  {"q": "官渡之战，谁的兵更多？", "qEn": "Who had more troops at Guandu?", "choices": [["袁绍", "Yuan Shao"], ["曹操", "Cao Cao"]], "para": 2, "quote": "以区区十分之一的兵力"},
+  {"q": "曹操带兵去乌巢烧了什么？", "qEn": "What did Cao Cao burn at Wuchao?", "choices": [["粮草", "Grain and fodder"], ["船", "Ships"]], "para": 30, "quote": "数万石粮草在熊熊大火中化为灰烬"},
+  {"q": "曹操怎么处理那些写给袁绍的信？", "qEn": "What did Cao Cao do with the letters written to Yuan Shao?", "choices": [["全部烧了", "Burned them all"], ["一封一封地看", "Read them one by one"]], "para": 47, "quote": "竟下令当众烧毁，一封也不拆看"}
+]

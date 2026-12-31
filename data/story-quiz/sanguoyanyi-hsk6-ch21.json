@@ -1,0 +1,5 @@
+[
+  {"q": "张飞站在哪里挡住曹军？", "qEn": "Where did Zhang Fei stand to stop Cao's army?", "choices": [["桥头", "At a bridge"], ["船上", "On a boat"]], "para": 7, "quote": "横矛立于桥头"},
+  {"q": "张飞一共吼了几声？", "qEn": "How many times did Zhang Fei roar?", "choices": [["三声", "Three"], ["一声", "Once"]], "para": 20, "quote": "发出了第三声——也是最恐怖的一声暴喝"},
+  {"q": "曹军最后怎么样了？", "qEn": "What did Cao's army do in the end?", "choices": [["逃走了", "They fled"], ["打过了桥", "They took the bridge"]], "para": 23, "quote": "争先恐后地向北逃走"}
+]

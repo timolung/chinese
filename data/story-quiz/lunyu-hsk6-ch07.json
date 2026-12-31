@@ -1,0 +1,5 @@
+[
+  {"q": "谁认为人性本善？", "qEn": "Who held that human nature is good?", "choices": [["孟子", "Mencius"], ["荀子", "Xunzi"]], "para": 0, "quote": "孟子发展了仁学，强调人性本善"},
+  {"q": "儒学是在什么时候成为官学的？", "qEn": "When did Confucianism become the official learning?", "choices": [["汉代", "The Han dynasty"], ["近代", "Modern times"]], "para": 1, "quote": "汉代儒学被立为官学"},
+  {"q": "“五四”运动对儒学是什么态度？", "qEn": "What was the May Fourth Movement's attitude to Confucianism?", "choices": [["批判", "Critical"], ["支持", "Supportive"]], "para": 2, "quote": "儒学遭遇了“五四”运动的猛烈批判"}
+]

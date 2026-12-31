@@ -1,0 +1,5 @@
+[
+  {"q": "作者知道阿Q姓什么吗？", "qEn": "Does the author know Ah Q's surname?", "choices": [["不知道", "No"], ["知道", "Yes"]], "para": 2, "quote": "而我并不知道阿Q姓什么"},
+  {"q": "阿Q说自己和谁是本家？", "qEn": "To whom did Ah Q say he was related?", "choices": [["赵太爷", "Mr. Zhao"], ["孔子", "Confucius"]], "para": 2, "quote": "因为他和赵太爷原来是本家"},
+  {"q": "赵太爷听了以后怎么样？", "qEn": "How did Mr. Zhao take it?", "choices": [["打了阿Q", "He slapped Ah Q"], ["请阿Q喝酒", "He bought Ah Q a drink"]], "para": 6, "quote": "赵太爷跳过去，给了他一个嘴巴"}
+]

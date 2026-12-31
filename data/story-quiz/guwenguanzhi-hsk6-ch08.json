@@ -1,0 +1,5 @@
+[
+  {"q": "这篇文章讨论哪两种文体？", "qEn": "Which two styles does this discuss?", "choices": [["骈文和古文", "Parallel prose and classical prose"], ["小说和日记", "Novels and diaries"]], "para": 0, "quote": "骈文与古文之争，表面上是一场文体之争"},
+  {"q": "韩愈觉得陈腐的套话应该怎么办？", "qEn": "What should be done with stale phrases, says Han Yu?", "choices": [["去掉", "Drop them"], ["多用", "Use them more"]], "para": 2, "quote": "只要是陈腐的套话，就必须去掉"},
+  {"q": "这场争论结束了吗？", "qEn": "Is the debate over?", "choices": [["没有结束", "No"], ["早就结束了", "Yes, long ago"]], "para": 3, "quote": "这场争论从未真正结束"}
+]

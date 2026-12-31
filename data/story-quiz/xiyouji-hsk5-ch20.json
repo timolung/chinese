@@ -1,0 +1,5 @@
+[
+  {"q": "车迟国的和尚过得怎么样？", "qEn": "How did the monks of Chechi live?", "choices": [["很苦", "A hard life"], ["很舒服", "A comfortable life"]], "para": 7, "quote": "所有的和尚都被抓起来当苦力"},
+  {"q": "孙悟空给三个道士喝的“圣水”是什么？", "qEn": "What was the \"holy water\" given to the three Daoists?", "choices": [["尿", "Urine"], ["茶", "Tea"]], "para": 44, "quote": "那是俺老孙的尿"},
+  {"q": "虎力大仙原来是什么动物？", "qEn": "What animal was the Tiger-Strength Immortal?", "choices": [["老虎", "A tiger"], ["猴子", "A monkey"]], "para": 81, "quote": "而是一只巨大的老虎的身体"}
+]

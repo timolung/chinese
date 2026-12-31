@@ -1,0 +1,5 @@
+[
+  {"q": "张仪答应给楚国多少里土地？", "qEn": "How much land did Zhang Yi promise Chu?", "choices": [["六百里", "600 li"], ["六里", "6 li"]], "para": 3, "quote": "秦国就送给楚国六百里土地"},
+  {"q": "屈原劝怀王去秦国吗？", "qEn": "Did Qu Yuan advise King Huai to go to Qin?", "choices": [["劝他不要去", "He advised against it"], ["劝他快去", "He urged him to go"]], "para": 4, "quote": "不可相信，还是不去的好"},
+  {"q": "百姓为什么把米饭投进江里？", "qEn": "Why did people throw rice into the river?", "choices": [["怕鱼虾伤害屈原", "So fish wouldn't harm Qu Yuan"], ["想抓很多鱼", "To catch many fish"]], "para": 7, "quote": "他们怕鱼虾伤害他的身体，就把米饭投进江中"}
+]

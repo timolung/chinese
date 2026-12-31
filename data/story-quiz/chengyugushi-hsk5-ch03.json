@@ -1,0 +1,5 @@
+[
+  {"q": "音乐家给谁弹琴？", "qEn": "For whom does the musician play?", "choices": [["一头牛", "An ox"], ["一匹马", "A horse"]], "para": 3, "quote": "他在牛的面前坐了下来"},
+  {"q": "牛听了以后怎么样？", "qEn": "How did the ox react to the music?", "choices": [["继续吃草", "It went on eating grass"], ["高兴地跳舞", "It danced for joy"]], "para": 5, "quote": "它低着头，继续嚼着嘴里的草"},
+  {"q": "音乐家换了一首欢快的曲子，牛喜欢吗？", "qEn": "He changed to a cheerful tune. Did the ox care?", "choices": [["没有反应", "No reaction"], ["非常喜欢", "It loved it"]], "para": 7, "quote": "牛还是无动于衷"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "周瑜和诸葛亮想用什么办法打败曹操？", "qEn": "How did Zhou Yu and Zhuge Liang want to beat Cao Cao?", "choices": [["用火", "With fire"], ["用水", "With water"]], "para": 0, "quote": "不约而同地想到了同一个战术——火打"},
+  {"q": "黄盖为什么被打？", "qEn": "Why was Huang Gai beaten?", "choices": [["这是一个计划", "It was a plan"], ["他偷了粮草", "He stole supplies"]], "para": 3, "quote": "两人秘密商量了整整一夜"},
+  {"q": "曹操相信黄盖了吗？", "qEn": "Did Cao Cao believe Huang Gai?", "choices": [["相信了", "Yes"], ["没有相信", "No"]], "para": 12, "quote": "曹操相信了黄盖的投降是真的"}
+]

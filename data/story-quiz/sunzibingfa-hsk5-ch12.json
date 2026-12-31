@@ -1,0 +1,5 @@
+[
+  {"q": "这一章主要讲哪种攻击？", "qEn": "Which kind of attack is this chapter about?", "choices": [["火攻", "Attack by fire"], ["水攻", "Attack by water"]], "para": 1, "quote": "孙子专门用了一个篇章来讨论火攻"},
+  {"q": "什么样的天气适合火攻？", "qEn": "What weather suits a fire attack?", "choices": [["干燥的", "Dry"], ["潮湿的", "Wet"]], "para": 10, "quote": "首先，天气必须干燥"},
+  {"q": "国家的领导可以因为愤怒发动战争吗？", "qEn": "May a ruler start a war out of anger?", "choices": [["不可以", "No"], ["可以", "Yes"]], "para": 18, "quote": "国家的最高领导不能因为愤怒就发动战争"}
+]

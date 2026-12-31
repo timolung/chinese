@@ -1,0 +1,5 @@
+[
+  {"q": "谁建立了晋朝？", "qEn": "Who founded the Jin dynasty?", "choices": [["司马炎", "Sima Yan"], ["司马昭", "Sima Zhao"]], "para": 20, "quote": "司马炎统一了天下，建立了晋朝"},
+  {"q": "三国里，最后灭亡的是哪一国？", "qEn": "Which of the Three Kingdoms fell last?", "choices": [["东吴", "Wu"], ["曹魏", "Wei"]], "para": 2, "quote": "如今只剩下了偏安江东的东吴"},
+  {"q": "孙皓最后怎么样了？", "qEn": "What did Sun Hao do in the end?", "choices": [["出城投降", "Came out and surrendered"], ["打败了晋军", "Defeated the Jin army"]], "para": 7, "quote": "率太子及文武百官出城投降"}
+]

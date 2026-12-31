@@ -1,0 +1,5 @@
+[
+  {"q": "武大郎是做什么的？", "qEn": "What does Wu Dalang do for a living?", "choices": [["做烧饼的", "He makes flatbread"], ["看病的", "He is a doctor"]], "para": 1, "quote": "做烧饼为生"},
+  {"q": "武大郎是怎么死的？", "qEn": "How did Wu Dalang die?", "choices": [["被毒死的", "He was poisoned"], ["从楼上跳下去的", "He jumped from a building"]], "para": 5, "quote": "用毒药毒死了武大郎"},
+  {"q": "武松杀了西门庆以后，去了哪里？", "qEn": "Where did Wu Song go after killing Ximen Qing?", "choices": [["官府", "To the authorities"], ["学校", "To a school"]], "para": 13, "quote": "自己去官府投案自首"}
+]

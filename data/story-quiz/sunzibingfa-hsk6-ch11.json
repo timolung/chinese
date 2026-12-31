@@ -1,0 +1,5 @@
+[
+  {"q": "在“散地”，士兵容易想什么？", "qEn": "On \"scattering ground\", what do soldiers think of?", "choices": [["逃回家", "Running home"], ["多要钱", "Asking for more money"]], "para": 2, "quote": "士兵容易想着逃回家去"},
+  {"q": "项羽让士兵把船怎么了？", "qEn": "What did Xiang Yu have done to the boats?", "choices": [["凿穿沉到河里", "Holed and sunk"], ["卖给赵国", "Sold to Zhao"]], "para": 18, "quote": "下令把所有的渡船都凿穿沉入河底"},
+  {"q": "楚军最后打赢秦军了吗？", "qEn": "Did the Chu army beat Qin in the end?", "choices": [["打赢了", "Yes"], ["打输了", "No"]], "para": 20, "quote": "楚军大败秦军"}
+]

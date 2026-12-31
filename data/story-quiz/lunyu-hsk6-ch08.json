@@ -1,0 +1,5 @@
+[
+  {"q": "这里说，《论语》的语言怎么样？", "qEn": "What is the language of the Analects like, says the text?", "choices": [["很简洁", "Concise"], ["很复杂", "Complicated"]], "para": 1, "quote": "其语言极为凝练"},
+  {"q": "孔子给不同弟子的回答一样吗？", "qEn": "Did Confucius give different students the same answer?", "choices": [["不一样", "No"], ["一样", "Yes"]], "para": 2, "quote": "孔子针对不同弟子给出不同的回答"},
+  {"q": "《论语》到现在大约有多少年了？", "qEn": "About how old is the Analects?", "choices": [["两千五百年", "2,500 years"], ["五百年", "500 years"]], "para": 3, "quote": "两千五百年的时光"}
+]

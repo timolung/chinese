@@ -1,0 +1,5 @@
+[
+  {"q": "刘备说，得到诸葛亮就像什么？", "qEn": "What did Liu Bei compare having Zhuge Liang to?", "choices": [["鱼得到了水", "A fish having water"], ["鸟飞上了天", "A bird taking to the sky"]], "para": 0, "quote": "就像鱼得到了水一样啊"},
+  {"q": "诸葛亮那时候多大？", "qEn": "How old was Zhuge Liang then?", "choices": [["二十七岁", "Twenty-seven"], ["六十岁", "Sixty"]], "para": 0, "quote": "这位年仅二十七岁的年轻人"},
+  {"q": "关羽和张飞心里服气吗？", "qEn": "Were Guan Yu and Zhang Fei convinced?", "choices": [["不服气", "No"], ["很服气", "Yes, fully"]], "para": 5, "quote": "但心里并不服气"}
+]

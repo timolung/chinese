@@ -1,0 +1,5 @@
+[
+  {"q": "叶公喜欢什么？", "qEn": "What was Lord Ye fond of?", "choices": [["龙", "Dragons"], ["马", "Horses"]], "para": 1, "quote": "他对龙简直到了痴迷的程度"},
+  {"q": "真龙来了，叶公怎么样？", "qEn": "What did Lord Ye do when a real dragon came?", "choices": [["吓得逃跑了", "He ran away in fear"], ["请它喝酒", "He offered it wine"]], "para": 12, "quote": "跌跌撞撞地逃出了府门"},
+  {"q": "叶公真的爱龙吗？", "qEn": "Did Lord Ye truly love dragons?", "choices": [["不是真的爱", "Not truly"], ["真的爱", "Yes, truly"]], "para": 14, "quote": "叶公从头到尾爱的就不是真正的龙"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "农夫把秧苗怎么了？", "qEn": "What did the farmer do to the seedlings?", "choices": [["往上拔了一点儿", "Pulled them up a little"], ["剪短了一点儿", "Cut them a little shorter"]], "para": 6, "quote": "一棵一棵地把秧苗往上拔"},
+  {"q": "谁跑到田里去看？", "qEn": "Who ran to the field to look?", "choices": [["他的儿子", "His son"], ["他的妻子", "His wife"]], "para": 11, "quote": "他的儿子听了，觉得事情有些蹊跷"},
+  {"q": "秧苗最后怎么样了？", "qEn": "What became of the seedlings?", "choices": [["枯萎了", "They withered"], ["长高了", "They grew tall"]], "para": 12, "quote": "满地的秧苗全都枯萎了"}
+]

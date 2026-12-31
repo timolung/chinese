@@ -1,0 +1,5 @@
+[
+  {"q": "美猴王出海是为了学什么？", "qEn": "What did the Monkey King go to sea to learn?", "choices": [["长生不老", "How to live forever"], ["唱歌跳舞", "Singing and dancing"]], "para": 2, "quote": "我此去学了长生不老之术"},
+  {"q": "“孙悟空”这个名字是谁取的？", "qEn": "Who gave Sun Wukong his name?", "choices": [["菩提祖师", "Master Puti"], ["樵夫", "The woodcutter"]], "para": 54, "quote": "孙悟空拜入菩提祖师门下"},
+  {"q": "祖师打他三下是什么意思？", "qEn": "What did the master's three taps mean?", "choices": [["三更时来", "Come at the third watch"], ["三年后来", "Come in three years"]], "para": 82, "quote": "是叫他三更时分来"}
+]

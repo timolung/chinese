@@ -1,0 +1,5 @@
+[
+  {"q": "公明仪给什么动物弹琴？", "qEn": "For which animal did Gongming Yi play?", "choices": [["牛", "An ox"], ["马", "A horse"]], "para": 1, "quote": "他看到路边有一头黄牛"},
+  {"q": "那头牛听了琴以后怎么样？", "qEn": "How did the ox react to the music?", "choices": [["没有反应", "It did not react"], ["跳起舞来", "It danced"]], "para": 6, "quote": "牛还是毫无反应"},
+  {"q": "公明仪后来觉得问题在谁？", "qEn": "Whose fault did Gongming Yi later think it was?", "choices": [["自己", "His own"], ["牛", "The ox's"]], "para": 9, "quote": "他意识到问题不在于牛，而在于自己"}
+]

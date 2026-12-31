@@ -1,0 +1,5 @@
+[
+  {"q": "比丘国的鹅笼里关着什么？", "qEn": "What was in the goose cages of Biqiu?", "choices": [["小孩子", "Children"], ["小狗", "Puppies"]], "para": 4, "quote": "笼子里关着一个小孩子"},
+  {"q": "玉兔精变成了谁？", "qEn": "Whom did the Jade Rabbit turn into?", "choices": [["公主", "A princess"], ["女王", "A queen"]], "para": 29, "quote": "自己变化成公主的模样住进了皇宫"},
+  {"q": "灵感大王原来是什么？", "qEn": "What was the Great King of Miraculous Power really?", "choices": [["金鱼", "A goldfish"], ["老虎", "A tiger"]], "para": 42, "quote": "它是观音菩萨莲花池中养了多年的金鱼"}
+]

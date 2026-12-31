@@ -1,0 +1,5 @@
+[
+  {"q": "柳永考试顺利吗？", "qEn": "Did Liu Yong do well in the exams?", "choices": [["很不顺利", "No, badly"], ["一次就考上了", "He passed at once"]], "para": 14, "quote": "他多次参加进士考试，均名落孙山"},
+  {"q": "这首词写的是什么？", "qEn": "What is this poem about?", "choices": [["离别", "Parting"], ["重逢", "Meeting again"]], "para": 20, "quote": "描写离别的最高杰作"},
+  {"q": "柳永写这首词时离开了哪里？", "qEn": "What was Liu Yong leaving when he wrote this?", "choices": [["京城", "The capital"], ["小山村", "A small mountain village"]], "para": 18, "quote": "不得不离开繁华的京城"}
+]

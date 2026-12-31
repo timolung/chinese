@@ -1,0 +1,5 @@
+[
+  {"q": "黛玉把诗稿怎么了？", "qEn": "What did Daiyu do with her poems?", "choices": [["烧了", "She burned them"], ["送给了宝玉", "She gave them to Baoyu"]], "para": 14, "quote": "一张一张地投入火盆之中"},
+  {"q": "黛玉去世的那天，宝玉在做什么？", "qEn": "What was Baoyu doing the day Daiyu died?", "choices": [["结婚", "Getting married"], ["考试", "Taking an exam"]], "para": 32, "quote": "她知道那是宝玉成亲的声音"},
+  {"q": "后来紫鹃去了哪里？", "qEn": "Where did Zijuan go afterwards?", "choices": [["栊翠庵", "The Longcui convent"], ["宝玉家", "Baoyu's home"]], "para": 68, "quote": "最后她去了栊翠庵"}
+]

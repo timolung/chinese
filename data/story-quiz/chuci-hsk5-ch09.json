@@ -1,0 +1,5 @@
+[
+  {"q": "《湘君》里，等待的人等到湘君了吗？", "qEn": "In \"Xiang Jun\", did the one waiting get to meet him?", "choices": [["没有等到", "No"], ["等到了", "Yes"]], "para": 7, "quote": "她望了又望，湘君没有来"},
+  {"q": "《湘夫人》里写的是什么季节？", "qEn": "Which season is in \"Xiang Furen\"?", "choices": [["秋天", "Autumn"], ["夏天", "Summer"]], "para": 17, "quote": "秋风轻和地吹动"},
+  {"q": "山鬼的衣服是用什么做的？", "qEn": "What are the mountain spirit's clothes made of?", "choices": [["植物", "Plants"], ["纸", "Paper"]], "para": 30, "quote": "她的衣服是植物做的"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "黄盖的船上装的是什么？", "qEn": "What was on Huang Gai's ships?", "choices": [["干草和火油", "Dry grass and oil"], ["粮食", "Grain"]], "para": 1, "quote": "黄盖率领二十条装满了干草、硫磺、火油的战船"},
+  {"q": "曹操的战船为什么不能散开？", "qEn": "Why couldn't Cao Cao's ships spread out?", "choices": [["用铁链连着", "They were chained together"], ["没有士兵", "There were no soldiers"]], "para": 9, "quote": "铁链使得船只无法散开"},
+  {"q": "这次战争，哪边败了？", "qEn": "Which side lost this battle?", "choices": [["曹操", "Cao Cao"], ["东吴", "Eastern Wu"]], "para": 18, "quote": "曹操八十三万大军几乎全军覆没"}
+]

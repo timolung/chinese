@@ -1,0 +1,5 @@
+[
+  {"q": "黛玉把落花怎么了？", "qEn": "What did Daiyu do with the fallen flowers?", "choices": [["埋在土里", "She buried them"], ["放进水里", "She put them in water"]], "para": 10, "quote": "然后把布袋中的落花轻轻放进去，用土覆好"},
+  {"q": "谁在树后面听到黛玉念诗？", "qEn": "Who heard Daiyu's poem from behind a tree?", "choices": [["宝玉", "Baoyu"], ["紫鹃", "Zijuan"]], "para": 40, "quote": "宝玉在树后哭了很久"},
+  {"q": "黛玉葬花时让别人陪吗？", "qEn": "Did Daiyu let others join her?", "choices": [["不让", "No"], ["让", "Yes"]], "para": 45, "quote": "她不让别人陪"}
+]

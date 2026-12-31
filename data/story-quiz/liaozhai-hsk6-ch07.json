@@ -1,0 +1,5 @@
+[
+  {"q": "许渔翁打鱼时先把酒洒给谁？", "qEn": "To whom does Old Xu first pour wine when fishing?", "choices": [["河里的鬼神", "The spirits in the river"], ["他的邻居", "His neighbors"]], "para": 1, "quote": "该对河里的鬼神客气些"},
+  {"q": "王六郎其实是什么？", "qEn": "What is Wang Liulang really?", "choices": [["鬼", "A ghost"], ["老虎", "A tiger"]], "para": 15, "quote": "我是溺死在这条河里的鬼"},
+  {"q": "王六郎最后成了什么？", "qEn": "What did Wang Liulang become in the end?", "choices": [["土地神", "A local god"], ["大官", "A high official"]], "para": 49, "quote": "封我做了招远县邬镇的土地神"}
+]

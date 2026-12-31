@@ -1,0 +1,5 @@
+[
+  {"q": "后羿射落了几个太阳？", "qEn": "How many suns did Hou Yi shoot down?", "choices": [["九个", "Nine"], ["一个", "One"]], "para": 6, "quote": "他这一生射落了九个太阳"},
+  {"q": "嫦娥最后去了哪里？", "qEn": "Where did Chang'e end up?", "choices": [["月亮上", "On the moon"], ["海里", "In the sea"]], "para": 5, "quote": "嫦娥飞升到了月亮上"},
+  {"q": "每年什么时候人们在月光下团聚？", "qEn": "When do people gather under the moon each year?", "choices": [["中秋", "Mid-Autumn"], ["春节", "Spring Festival"]], "para": 10, "quote": "每年中秋——当数以亿计的中国人在月光下团聚"}
+]

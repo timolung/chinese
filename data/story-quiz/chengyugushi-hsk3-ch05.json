@@ -1,0 +1,5 @@
+[
+  {"q": "勾践在吴国给夫差做什么？", "qEn": "What did Goujian do for Fuchai in Wu?", "choices": [["养马", "He looked after horses"], ["做饭", "He cooked"]], "para": 1, "quote": "给夫差养马"},
+  {"q": "回国以后，勾践睡在哪里？", "qEn": "Where did Goujian sleep after going home?", "choices": [["柴草上", "On firewood and straw"], ["软软的床上", "On a soft bed"]], "para": 3, "quote": "睡在柴草上"},
+  {"q": "最后，哪个国家赢了？", "qEn": "Which state won in the end?", "choices": [["越国", "Yue"], ["吴国", "Wu"]], "para": 6, "quote": "勾践打进了吴国的都城"}
+]

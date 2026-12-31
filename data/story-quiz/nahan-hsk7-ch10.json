@@ -1,0 +1,5 @@
+[
+  {"q": "阿Q住在哪里？", "qEn": "Where does Ah Q live?", "choices": [["土谷祠", "The Tutelary God's Temple"], ["赵太爷家", "Mr. Zhao's house"]], "para": 2, "quote": "阿Q没有家，住在未庄的土谷祠里"},
+  {"q": "阿Q靠什么生活？", "qEn": "How does Ah Q make a living?", "choices": [["做短工", "Odd jobs"], ["教书", "Teaching"]], "para": 2, "quote": "只给人家做短工"},
+  {"q": "阿Q赢来的一堆洋钱后来怎么了？", "qEn": "What happened to the pile of silver Ah Q won?", "choices": [["不见了", "It was gone"], ["买了房子", "He bought a house"]], "para": 25, "quote": "知道他的一堆洋钱不见了"}
+]

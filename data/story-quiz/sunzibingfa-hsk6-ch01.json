@@ -1,0 +1,5 @@
+[
+  {"q": "孙武是哪国人？", "qEn": "Which state was Sun Wu from?", "choices": [["齐国", "Qi"], ["赵国", "Zhao"]], "para": 3, "quote": "孙武出生于齐国的一个贵族家庭"},
+  {"q": "“五事”里的“天”指的是什么？", "qEn": "What does \"heaven\" mean among the five factors?", "choices": [["天时，比如气候", "Timing, such as climate"], ["将军的勇气", "The general's courage"]], "para": 18, "quote": "天就是天时，包括气候"},
+  {"q": "孙子觉得开战以前要做什么？", "qEn": "What should one do before a war, says Sunzi?", "choices": [["好好分析和计划", "Analyze and plan well"], ["马上进攻", "Attack at once"]], "para": 61, "quote": "对各种条件分析得越充分、计划做得越详尽，取胜的可能性就越大"}
+]

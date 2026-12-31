@@ -1,0 +1,5 @@
+[
+  {"q": "杨志没钱了，卖什么？", "qEn": "What did Yang Zhi sell when he had no money?", "choices": [["宝刀", "His fine sword"], ["马", "His horse"]], "para": 3, "quote": "杨志拿出了祖传的宝刀来卖"},
+  {"q": "杨志杀了谁？", "qEn": "Whom did Yang Zhi kill?", "choices": [["牛二", "Niu Er"], ["吴用", "Wu Yong"]], "para": 5, "quote": "一刀结果了牛二"},
+  {"q": "杨志护送的生辰纲怎么了？", "qEn": "What happened to the birthday gifts Yang Zhi was guarding?", "choices": [["被抢了", "They were taken"], ["安全送到了", "They arrived safely"]], "para": 8, "quote": "杨志还是中了计，生辰纲被夺"}
+]

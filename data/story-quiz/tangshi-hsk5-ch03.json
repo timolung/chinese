@@ -1,0 +1,5 @@
+[
+  {"q": "诗人早上醒来，听到了什么？", "qEn": "What did the poet hear when he woke?", "choices": [["鸟叫", "Birds"], ["哭声", "Crying"]], "para": 11, "quote": "第二句写听觉——到处是鸟叫"},
+  {"q": "前一天夜里天气怎么样？", "qEn": "What was the weather like the night before?", "choices": [["有风有雨", "Wind and rain"], ["下大雪", "Heavy snow"]], "para": 8, "quote": "夜里曾被一阵风雨声惊醒"},
+  {"q": "诗的最后问什么落了多少？", "qEn": "What does the last line ask about the fall of?", "choices": [["花", "Flowers"], ["雪", "Snow"]], "para": 11, "quote": "第四句是想象——花落了多少"}
+]

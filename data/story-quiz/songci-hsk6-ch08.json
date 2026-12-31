@@ -1,0 +1,5 @@
+[
+  {"q": "岳飞的母亲在他背上刺了什么？", "qEn": "What did Yue Fei's mother tattoo on his back?", "choices": [["四个字", "Four characters"], ["一条龙", "A dragon"]], "para": 14, "quote": "在他背上刺下了“精忠报国”四个大字"},
+  {"q": "皇帝命令岳飞做什么？", "qEn": "What did the emperor order Yue Fei to do?", "choices": [["回朝", "Return to court"], ["继续北伐", "Keep marching north"]], "para": 17, "quote": "连下十二道金牌命令岳飞班师回朝"},
+  {"q": "岳飞去世时多大？", "qEn": "How old was Yue Fei when he died?", "choices": [["三十九岁", "Thirty-nine"], ["八十岁", "Eighty"]], "para": 18, "quote": "岳飞遇害时年仅三十九岁"}
+]

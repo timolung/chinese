@@ -1,0 +1,5 @@
+[
+  {"q": "羊是从哪里出去的？", "qEn": "How did the sheep get out?", "choices": [["围栏的洞", "Through a hole in the fence"], ["打开的大门", "Through the open gate"]], "para": 2, "quote": "那只丢失的羊显然是从这个洞钻出去的"},
+  {"q": "牧人一共丢了几只羊？", "qEn": "How many sheep did the herdsman lose in all?", "choices": [["两只", "Two"], ["十只", "Ten"]], "para": 9, "quote": "虽然前后损失了两只羊"},
+  {"q": "修好羊圈以后，羊还丢过吗？", "qEn": "After the pen was fixed, were any more sheep lost?", "choices": [["再没有丢过", "No, never again"], ["又丢了很多", "Yes, many more"]], "para": 9, "quote": "他的羊再也没有丢过"}
+]

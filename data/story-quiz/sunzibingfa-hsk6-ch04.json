@@ -1,0 +1,5 @@
+[
+  {"q": "善于作战的人首先要做到什么？", "qEn": "What does a skilled fighter make sure of first?", "choices": [["自己不被战胜", "Not being beaten"], ["马上打败敌人", "Beating the enemy at once"]], "para": 3, "quote": "首先使自己处于不可战胜的地位"},
+  {"q": "力量不够的时候应该怎么做？", "qEn": "What should one do when not strong enough?", "choices": [["防守", "Defend"], ["进攻", "Attack"]], "para": 11, "quote": "防守是因为己方的力量暂时不够"},
+  {"q": "孙子觉得真正善战的人赢得怎么样？", "qEn": "How does a truly skilled fighter win, says Sunzi?", "choices": [["很轻松", "With ease"], ["很困难", "With difficulty"]], "para": 24, "quote": "因为他赢得太轻松了"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "梁山好汉一共有多少个？", "qEn": "How many Liangshan heroes are there?", "choices": [["一百零八个", "A hundred and eight"], ["十八个", "Eighteen"]], "para": 2, "quote": "一百零八个来自不同背景的人汇聚在一起"},
+  {"q": "宋江希望好汉们得到谁的认可？", "qEn": "Whose recognition did Song Jiang want for the heroes?", "choices": [["朝廷", "The court"], ["外国人", "Foreigners"]], "para": 3, "quote": "宋江的理想是让好汉们获得朝廷的认可"},
+  {"q": "武松是为谁报仇？", "qEn": "Whom was Wu Song avenging?", "choices": [["哥哥", "His brother"], ["老师", "His teacher"]], "para": 1, "quote": "武松是为兄报仇"}
+]

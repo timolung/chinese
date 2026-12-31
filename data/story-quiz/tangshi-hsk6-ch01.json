@@ -1,0 +1,5 @@
+[
+  {"q": "唐代的考试要考写诗吗？", "qEn": "Did Tang exams test poetry writing?", "choices": [["要考", "Yes"], ["不考", "No"]], "para": 1, "quote": "唐代的科举考试要考写诗"},
+  {"q": "绝句有几句？", "qEn": "How many lines does a jueju have?", "choices": [["四句", "Four"], ["八句", "Eight"]], "para": 2, "quote": "四句的叫“绝句”"},
+  {"q": "本书选了多少首诗？", "qEn": "How many poems are in this book?", "choices": [["十首", "Ten"], ["三百首", "Three hundred"]], "para": 2, "quote": "本书所选的十首诗，全部都是绝句"}
+]

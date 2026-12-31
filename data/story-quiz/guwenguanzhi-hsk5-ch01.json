@@ -1,0 +1,5 @@
+[
+  {"q": "韩愈和柳宗元提倡哪种文章？", "qEn": "Which kind of writing did Han Yu and Liu Zongyuan promote?", "choices": [["古文", "Classical prose (guwen)"], ["骈文", "Parallel prose"]], "para": 1, "quote": "他们发起\"古文运动\""},
+  {"q": "韩愈觉得骈文的内容怎么样？", "qEn": "What did Han Yu think of the content of parallel prose?", "choices": [["往往空洞", "Often empty"], ["非常真实", "Very truthful"]], "para": 1, "quote": "骈文过于形式化，内容往往空洞"},
+  {"q": "《古文观止》选了多少篇文章？", "qEn": "How many pieces are in the Guwen Guanzhi?", "choices": [["222篇", "222"], ["三篇", "Three"]], "para": 2, "quote": "《古文观止》所选的222篇文章"}
+]

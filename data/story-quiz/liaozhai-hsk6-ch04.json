@@ -1,0 +1,5 @@
+[
+  {"q": "王生上山以后每天做什么？", "qEn": "What did Wang do every day on the mountain?", "choices": [["打柴", "Cut firewood"], ["读书", "Read books"]], "para": 8, "quote": "命他随其他弟子上山打柴"},
+  {"q": "王生想学什么法术？", "qEn": "Which magic did Wang want to learn?", "choices": [["穿墙", "Walking through walls"], ["飞上天", "Flying"]], "para": 36, "quote": "道士教了他穿墙的口诀"},
+  {"q": "回家以后，王生穿过墙了吗？", "qEn": "Did Wang get through the wall at home?", "choices": [["没有，撞了头", "No, he hit his head"], ["穿过去了", "Yes"]], "para": 45, "quote": "他的脑袋结结实实地撞在了坚硬的砖墙上"}
+]

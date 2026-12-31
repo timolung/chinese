@@ -1,0 +1,5 @@
+[
+  {"q": "凤姐去宁国府帮忙办什么事？", "qEn": "What did Xifeng help arrange at the Ning mansion?", "choices": [["丧事", "A funeral"], ["婚礼", "A wedding"]], "para": 7, "quote": "宁国府那边的秦可卿去世了，需要办丧事"},
+  {"q": "迟到的人受到惩罚了吗？", "qEn": "Was the man who came late punished?", "choices": [["受到了", "Yes"], ["没有", "No"]], "para": 14, "quote": "迟到的罚。打二十板子"},
+  {"q": "凤姐把尤二姐接到哪里住？", "qEn": "Where did Xifeng bring You Erjie to live?", "choices": [["贾家", "The Jia house"], ["宾馆", "A hotel"]], "para": 29, "quote": "亲自去把尤二姐接到了贾家来住"}
+]

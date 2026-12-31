@@ -1,0 +1,5 @@
+[
+  {"q": "小云试了几次才打开门？", "qEn": "How many tries did it take Xiaoyun to open the door?", "choices": [["三次", "Three"], ["一次", "One"]], "para": 4, "quote": "只有三次机会"},
+  {"q": "是什么帮小云找到了那五个字？", "qEn": "What helped Xiaoyun find the five characters?", "choices": [["字的边上特别亮", "Their edges were shiny"], ["爷爷写了一封信", "Grandpa left a letter"]], "para": 12, "quote": "有五个字的边上特别亮"},
+  {"q": "高百年给皇帝作过什么？", "qEn": "What did Gao Bainian make for the emperor?", "choices": [["会唱歌的木鸟", "A singing wooden bird"], ["会说话的狗", "A talking dog"]], "para": 17, "quote": "我作过一只会唱歌的木鸟"}
+]

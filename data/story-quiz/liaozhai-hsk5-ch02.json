@@ -1,0 +1,5 @@
+[
+  {"q": "宁采臣晚上住在哪里？", "qEn": "Where did Ning Caichen spend the night?", "choices": [["旧寺庙里", "In an old temple"], ["朋友家里", "At a friend's home"]], "para": 1, "quote": "最后在城北发现了一座破旧的寺庙"},
+  {"q": "小倩把金子给宁采臣，他收了吗？", "qEn": "Did Ning Caichen take the gold from Xiaoqian?", "choices": [["没有收", "No"], ["收了", "Yes"]], "para": 11, "quote": "宁采臣看了一眼那块金子，然后把它推了回去"},
+  {"q": "最后，宁采臣和谁结婚了？", "qEn": "Whom did Ning Caichen marry in the end?", "choices": [["小倩", "Xiaoqian"], ["燕赤霞的女儿", "Yan Chixia's daughter"]], "para": 41, "quote": "宁采臣的母亲亲自做主，为他们举办了婚礼"}
+]

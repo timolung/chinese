@@ -1,0 +1,5 @@
+[
+  {"q": "牛郎和织女一年见几次面？", "qEn": "How often do Niulang and Zhinü meet?", "choices": [["一次", "Once a year"], ["每天", "Every day"]], "para": 13, "quote": "让他们相会一次"},
+  {"q": "谁给牛郎织女搭桥？", "qEn": "Who builds the bridge for them?", "choices": [["喜鹊", "Magpies"], ["老虎", "Tigers"]], "para": 13, "quote": "喜鹊在银河上搭桥"},
+  {"q": "秦观觉得真正的爱情要天天见面吗？", "qEn": "Must true lovers meet every day, says Qin Guan?", "choices": [["不必", "No need"], ["必须", "Yes, they must"]], "para": 15, "quote": "真正的爱情的衡量标准不是见面的频率"}
+]
