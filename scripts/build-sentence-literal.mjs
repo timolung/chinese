@@ -21,6 +21,7 @@ const CORPUS = [
   "sentences-wiktionary.json",
   "sentences-adapted.json",
   "sentences-first.json",
+  "sentences-more.json",
 ];
 // Short glosses where vocab.json's first sense reads badly in a sentence:
 // { word: gloss }, or "word:reading" for one reading of it.

@@ -1,0 +1,103 @@
+# Sentences for words that had too few, for import-more-sentences.mjs.
+# word | the sentence, with a space between words | English [| pinyin, if ours is wrong]
+# A number after the word: the sentence is Tatoeba's, with that id.
+请进 | 请进， 我 在家。 | Come in, I'm home.
+请进 | 老师， 请进， 请 喝 茶。 | Please come in, teacher. Have some tea.
+请进 | 请进， 我 妈妈 也 在家。 | Please come in. My mom is home too.
+上边 | 桌子 上边 有 一 本 书。 | There's a book on the table.
+上边 | 你 的 手机 在 书 上边。 | Your phone is on top of the book.
+上边 | 上边 的 字 我 不 认识。 | I don't know the characters at the top.
+一下儿 | 我 想 休息 一下儿。 | I'd like to rest for a bit.
+一下儿 | 请 你 看 一下儿。 | Please take a look.
+一下儿 | 我 去 问 一下儿 老师。 | I'll go and ask the teacher.
+有的 | 学生 有的 来 了， 有的 没 来。 | Some of the students came, and some didn't.
+有的 | 他 的 书 有的 很 贵。 | Some of his books are expensive.
+画儿 | 墙 上 有 一 张 画儿。 | There's a picture on the wall.
+画儿 | 你 这 张 画儿 真 好看。 | This picture of yours is really nice.
+老是 | 你 怎么 老是 不 吃 早饭？ | Why do you never eat breakfast?
+老是 | 他 老是 看 手机。 | He's always looking at his phone.
+那时候 | 那时候 我 还 小。 | I was still little then.
+那时候 | 那时候 我们 没有 手机。 | We had no cell phones back then.
+挺好 | 这 个 地方 挺好 的。 | This place is pretty good.
+挺好 | 他 对 我 挺好 的。 | He's pretty good to me.
+笑话儿 | 你 给 我们 讲 个 笑话儿 吧。 | Tell us a joke.
+笑话儿 | 这 个 笑话儿 我 听 过。 | I've heard this joke before.
+有空儿 | 你 明天 有空儿 吗？ | Are you free tomorrow?
+有空儿 | 我 有空儿 就 去 看 你。 | I'll come and see you when I'm free.
+报到 | 新 同学 明天 来 学校 报到。 | The new students come to school to register tomorrow.
+报到 | 请 先 到 一 楼 报到。 | Please check in on the first floor first.
+场所 | 学校 是 学习 的 场所。 | A school is a place for studying.
+场所 | 这儿 不 是 休息 的 场所。 | This isn't a place for resting.
+场所 | 医院 不 是 吸烟 的 场所。 | A hospital is no place for smoking.
+后年 | 我 弟弟 后年 上 大学。 | My younger brother starts college the year after next.
+后年 | 后年 我 就 三十 岁 了。 | I'll be thirty the year after next.
+二手 | 他 买 了 一 辆 二手 车。 | He bought a second-hand car.
+二手 | 这 本 书 是 二手 的。 | This book is second-hand.
+二手 | 我 不 想 买 二手 手机。 | I don't want to buy a used phone.
+…分之… | 三 分之 二 的 人 同意 了。 | Two thirds of the people agreed.
+…分之… | 四 分之 三 的 学生 来 了。 | Three quarters of the students came.
+名牌儿 | 他 只 买 名牌儿 衣服。 | He only buys brand-name clothes.
+名牌儿 | 这 双 鞋 是 名牌儿 的。 | These shoes are a famous brand.
+耕 | 这 块 地 还 没 耕。 | This field hasn't been plowed yet.
+耕 | 春天 到 了， 该 耕 地 了。 | Spring is here. It's time to plow the land. | chūn tiān dào le gāi gēng dì le
+耕 | 农民 在 用 牛 耕 田。 | The farmer is plowing the field with an ox.
+微信 | 我 给 你 发 微信。 | I'll message you on WeChat.
+微信 12818194 | 能 加 你 微信 吗？ | Can I add you on WeChat?
+系列 | 我 喜欢 这 个 系列 的 电影。 | I like this series of movies.
+系列 | 这 是 一 个 新 系列。 | This is a new series.
+系列 | 这 个 系列 一共 有 五 本 书。 | There are five books in this series.
+有劲儿 | 我 今天 特别 有劲儿。 | I have lots of energy today.
+有劲儿 | 吃 饱 了 才 有劲儿。 | You only have energy when you've eaten your fill.
+岸上 | 我们 坐 在 岸上 看 船。 | We sat on the shore watching the boats.
+岸上 | 他 从 水 里 回到 了 岸上。 | He came out of the water and back onto the shore.
+大于 | 这 个 数字 大于 一 百。 | This number is greater than one hundred.
+大于 | 二 十 大于 十 五。 | Twenty is greater than fifteen.
+得了 | 得了， 别 说 了。 | All right, stop talking. | dé le bié shuō le
+得了 | 得了， 我们 走 吧。 | All right, let's go. | dé le wǒ men zǒu ba
+得了 | 得了 吧， 我 不 相信。 | Oh, come on, I don't believe it. | dé le ba wǒ bù xiāng xìn
+胡同儿 | 这 条 胡同儿 很 长。 | This alley is very long.
+胡同儿 | 老 北京 有 很 多 胡同儿。 | Old Beijing has many alleys.
+快活 | 孩子 们 玩儿 得 很 快活。 | The children are having a happy time.
+快活 | 他 心里 很 快活。 | He feels very happy.
+完了 | 完了， 我 忘 带 手机 了！ | Oh no, I forgot my phone!
+完了 | 完了， 我们 要 迟到 了！ | Oh no, we're going to be late!
+微博 | 我 每 天 都 看 微博。 | I read Weibo every day.
+微博 | 她 刚 发 了 一 条 微博。 | She just posted on Weibo.
+一句话 | 一句话， 我 不 同意。 | In a word, I don't agree.
+自杀 | 自杀 不 能 解决 问题。 | Suicide doesn't solve problems.
+自杀 | 预防 自杀 是 大家 的 事。 | Preventing suicide is everyone's concern.
+自杀 | 警察 说 他 不 是 自杀。 | The police say it wasn't suicide.
+佛 | 她 奶奶 信 佛。 | Her grandmother is a Buddhist.
+佛 | 山 上 有 一 座 大 佛。 | There's a big Buddha on the mountain.
+佛 | 他 从小 就 信 佛。 | He has been a Buddhist since he was little.
+护 | 妈妈 总是 护 着 弟弟。 | Mom always takes my younger brother's side.
+护 | 你 别 护 着 他。 | Don't take his side.
+护 | 他 用 手 护 着 头。 | He protected his head with his hands.
+商城 | 我们 去 商城 买 东西 吧。 | Let's go shopping at the mall.
+商城 | 这 家 商城 很 大。 | This mall is very big.
+踏 | 他 踏 着 雪 回 了 家。 | He walked home through the snow.
+踏 | 请 不要 踏 草地。 | Please don't step on the grass.
+踏 | 他 一 脚 踏 进 了 水 里。 | He stepped right into the water.
+洋 | 他 爱 喝 洋 酒。 | He likes foreign liquor.
+洋 | 年轻 人 喜欢 过 洋 节。 | Young people like to celebrate foreign holidays. | nián qīng rén xǐ huan guò yáng jié
+洋 | 她 起 了 一 个 洋 名字。 | She gave herself a foreign name.
+要好 | 她 跟 同事 很 要好。 | She's good friends with her coworkers.
+要好 | 他们 从小 就 很 要好。 | They've been close friends since they were little.
+自在 | 在 自己 家里 最 自在。 | You feel most at ease in your own home.
+自在 | 他 觉得 很 不 自在。 | He feels very uncomfortable.
+注 | 这 本 书 的 注 很 详细。 | The notes in this book are very detailed.
+注 | 看 不 懂 的 时候， 可以 看 注。 | When you don't understand, you can read the notes.
+注 | 这 句 话 下边 有 注。 | There's a note under this sentence.
+扬 | 他 把 头 一 扬， 走 了。 | He tossed his head and left.
+扬 | 风 一 吹， 沙子 都 扬 起来 了。 | When the wind blew, the sand flew up.
+扬 | 她 扬 了 扬 手里 的 信。 | She waved the letter in her hand.
+独 | 他 独 爱 这 幅 画。 | This painting is the only one he loves.
+独 | 大家 都 来 了， 独 缺 他。 | Everyone is here except him.
+不耻下问 | 他 不耻下问， 常常 向 学生 请教。 | He isn't too proud to ask those below him, and often asks his students for advice.
+不耻下问 | 老师 告诉 我们 要 不耻下问。 | The teacher told us not to be ashamed to ask those below us.
+亲身 | 这 是 他 亲身 经历 的 事。 | This is something he went through himself.
+亲身 | 我 想 亲身 体验 一下。 | I'd like to experience it for myself.
+攻 | 他们 攻 了 三 天 才 进 城。 | They attacked for three days before they got into the city.
+攻 | 这 支 球队 会 攻 也 会 守。 | This team can attack and defend.
+自理 | 他 的 生活 已经 不 能 自理。 | He can no longer take care of himself.
+自理 | 这 次 旅行 的 费用 自理。 | You pay your own costs on this trip.

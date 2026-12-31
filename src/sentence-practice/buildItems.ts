@@ -3,6 +3,7 @@
 import type { ProgressRow, Vocab } from "../data/types.ts";
 import { isUnseen } from "../review/sm2.ts";
 import type { Corpus } from "../sentences/corpusStore.ts";
+import { inText } from "../sentences/inText.ts";
 import type { Sentence } from "../sentences/types.ts";
 import { pickDecoys } from "./decoys.ts";
 import { chooseBlanks } from "./blanks.ts";
@@ -75,9 +76,10 @@ export function makeItem(
   // The lesson's words. With them, wrong choices are harder to tell apart.
   peers?: Vocab[],
 ): Item | null {
-  const v = ctx.vocabById.get(wordId);
-  if (!v) return null;
-  const candidates = ctx.corpus.byWord.get(v.simplified) ?? [];
+  const listed = ctx.vocabById.get(wordId);
+  if (!listed) return null;
+  const v = { ...listed, simplified: inText(listed.simplified) };
+  const candidates = ctx.corpus.byWord.get(listed.simplified) ?? [];
   const known = (w: Vocab) => !isUnseen(ctx.progress[w.id]);
   // With few words met, a lesson on HSK 1 words only offers those, even if that makes for fewer
   // or easier choices.

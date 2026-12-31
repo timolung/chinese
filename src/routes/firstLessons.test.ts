@@ -16,7 +16,7 @@ const lessons: { name: string; words: string[] }[] = read("first-lessons");
 const easy: Sentence[] = read("sentences-first").sentences;
 const sentences: Sentence[] = [
   ...read("sentence-corpus").sentences, ...read("sentences-tatoeba").sentences,
-  ...read("sentences-wiktionary").sentences, ...read("sentences-adapted").sentences, ...easy,
+  ...read("sentences-wiktionary").sentences, ...read("sentences-adapted").sentences, ...read("sentences-more").sentences, ...easy,
 ];
 const byWord = new Map<string, Sentence[]>();
 for (const s of sentences)

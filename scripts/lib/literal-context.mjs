@@ -56,6 +56,10 @@ export function contextGloss(tok, i, pos) {
       if (ahead(/^(电影|电视|电视剧|比赛|节目|演出|表演|戏|足球|烟花)$/)) return "watch";
       if (ahead(/^(病|医生|大夫)$/)) return "see (doctor)";
       return null;
+    case "信":
+      return ahead(/^(佛|教)$/) ? "believe in" : null;
+    case "节":
+      return prev === "洋" ? "holiday" : null;
     case "花":
       if (ahead(/^(钱|时间|元|块|块钱|小时|工夫|高价)$/) || (/^(了|掉|不)$/.test(next) && !/^(的|朵|束|种|献)$/.test(prev)))
         return "spend";
