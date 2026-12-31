@@ -7,7 +7,6 @@ import { useEnrichmentEntry } from "../data/useEnrichment.ts";
 import { CardActions } from "../ui/CardActions.tsx";
 import { BottomSheet } from "../ui/BottomSheet.tsx";
 import { WordHeader } from "../ui/WordHeader.tsx";
-import { WordGlosses } from "../ui/WordGlosses.tsx";
 import { vocabMeta } from "../ui/vocabMeta.ts";
 import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
 import { SentencesEntry } from "../sentences/SentencesEntry.tsx";
@@ -16,6 +15,8 @@ import { SimilarWordsPanel } from "../similar-words/SimilarWordsPanel.tsx";
 import { WordStats } from "../ui/WordStats.tsx";
 import { SentenceListPanel } from "../sentences/SentenceListPanel.tsx";
 import { OtherReadings } from "./OtherReadings.tsx";
+import { Meanings } from "./Meanings.tsx";
+import { MeaningsTag } from "./MeaningsTag.tsx";
 import { ReadingsTag } from "./ReadingsTag.tsx";
 
 // Structural subset of video's CaptionToken, so this folder doesn't
@@ -85,11 +86,11 @@ export function WordPopup({ token, onClose, initialView, dismissOnContentTap }: 
               text={token.text}
               pinyin={pinyin}
               pos={v?.pos}
-              tags={<ReadingsTag word={token.text} />}
+              tags={<><ReadingsTag word={token.text} /><MeaningsTag word={token.text} /></>}
               meta={meta}
               size="md"
             />
-            <WordGlosses english={english} size="md" />
+            <Meanings word={token.text} english={english} size="md" />
             <OtherReadings word={token.text} size="md" />
             {v && <CardActions id={v.id} />}
             {v && (

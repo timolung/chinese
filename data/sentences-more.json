@@ -404,5 +404,6 @@
 {"id":"ada-1d64e1b24d","zh":"今年的总量比去年大。","py":"jīn nián de zǒng liàng bǐ qù nián dà","en":"This year's total is larger than last year's.","lvl":6,"tok":["今年","的","总量","比","去年","大"],"g":[],"for":"总量"},
 {"id":"ada-39f566401c","zh":"他睡了足有十个小时。","py":"tā shuì le zú yǒu shí ge xiǎo shí","en":"He slept for a full ten hours.","lvl":6,"tok":["他","睡","了","足","有","十","个","小时"],"g":[],"for":"足"},
 {"id":"ada-a010e19cb7","zh":"你是什么族？","py":"nǐ shì shén me zú","en":"What ethnic group are you from?","lvl":6,"tok":["你","是","什么","族"],"g":[],"for":"族"},
-{"id":"ada-6600c6b6f6","zh":"下午有一个学生座谈会。","py":"xià wǔ yǒu yí ge xué shēng zuò tán huì","en":"There's a student discussion meeting this afternoon.","lvl":6,"tok":["下午","有","一","个","学生","座谈会"],"g":[],"for":"座谈会"}
+{"id":"ada-6600c6b6f6","zh":"下午有一个学生座谈会。","py":"xià wǔ yǒu yí ge xué shēng zuò tán huì","en":"There's a student discussion meeting this afternoon.","lvl":6,"tok":["下午","有","一","个","学生","座谈会"],"g":[],"for":"座谈会"},
+{"id":"ada-90362eead1","zh":"我保你没事儿。","py":"wǒ bǎo nǐ méi shìr","en":"I guarantee you'll be fine.","lvl":3,"tok":["我","保","你","没事儿"],"g":[],"for":"保"}
 ]}

@@ -2,7 +2,7 @@
 // Word-by-word literal English glosses for every example sentence, so
 // Translate can show "if · you · have · time …" under a loose English
 // translation. Local, free. For each word, the first of: measure word after
-// a number; lib/literal-context.mjs (meaning set by neighbours);
+// a number; lib/literal-context.mjs (meaning set by neighbours); data/word-meanings.json;
 // data/literal-glosses.json; data/vocab.json; CC-CEDICT. Reading-aware via the sentence's pinyin.
 //   node scripts/build-sentence-literal.mjs
 // Writes data/sentence-literal.json: { [sentenceId]: string[] } with
@@ -63,6 +63,7 @@ const MAX = 24;
 const samePinyin = (a, b) =>
   a.toLowerCase().replace(/[\s'’-]/g, "") === b.toLowerCase().replace(/[\s'’-]/g, "");
 
+const MEANINGS = JSON.parse(readFileSync(join(REPO_ROOT, "data", "word-meanings.json"), "utf8"));
 const vocab = new Map(); // word → its entries
 for (const v of JSON.parse(readFileSync(join(REPO_ROOT, "data", "vocab.json"), "utf8")))
   vocab.set(v.simplified, [...(vocab.get(v.simplified) ?? []), v]);
@@ -72,13 +73,18 @@ function vocabGloss(word, reading) {
   const e = entries.find((v) => reading && samePinyin(v.pinyin, reading)) ?? entries[0];
   if (!e) return "";
   if (/^(general |polite )?(measure word|classifier)/i.test(e.english[0])) return "(measure)";
-  const senses = e.english
+  const senses = (MEANINGS[word]?.[0].en ?? e.english)
     .flatMap((g) => g.split(/;\s*/))
     .map(tidy)
     .map((g) => g.replace(/^be (?=\w+$)/, ""))
     .filter((g) => g && !HAN.test(g));
   return senses.find((g) => g.length <= MAX) ?? "";
 }
+
+// data/word-meanings.json: which sentences use a meaning that isn't the word's main one.
+const other = new Map();
+for (const [word, meanings] of Object.entries(MEANINGS))
+  for (const m of meanings.slice(1)) for (const id of m.s) other.set(`${id} ${word}`, tidy(m.en[0]) || m.en[0]);
 
 function gloss(cedict, word, reading) {
   const reviewed = GLOSSES[`${word}:${reading?.toLowerCase()}`] ?? GLOSSES[word];
@@ -127,6 +133,7 @@ for (const s of sentences) {
     const g =
       measureGloss(cedict, t, rd?.[i] || null, s.tok[i - 1]) ??
       contextGloss(s.tok, i, (w) => vocab.get(w)?.[0].pos) ??
+      other.get(`${s.id} ${t}`) ??
       gloss(cedict, t, rd?.[i] || null);
     if (!g) empty++;
     return g;

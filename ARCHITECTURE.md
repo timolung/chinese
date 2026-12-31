@@ -93,6 +93,7 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/char-gloss.json` | `build-char-gloss.mjs` | `{ [char]: { pinyin, english[] } }` for characters that aren't HSK words on their own | character popup (lazy) |
 | `data/char-readings.json` | `build-char-readings.mjs` | `{ [char]: Reading[] }` for characters read more than one way | character popup (lazy) |
 | `data/word-readings.json` | hand-written | `{ [word]: { pinyin, english[] }[] }`: the other readings of 188 words that have more than one (地 dì, also de); the usual one is in `vocab.json` | `src/word-card` under the meanings, dictionary search (lazy) |
+| `data/word-meanings.json`, `data/word-labels.json` | `import-word-meanings.mjs` | `{ [word]: { en[], hsk, s[] }[] }`: the meanings of a word apart from each other, the main one first, with the level that teaches each and sentences that use it; and its label, `english[0]` in `vocab.json`. HSK 1 so far. `word-pos.json` (part of speech) and `word-meaning-examples.json` (sentences) are its hand-written corrections. Checked by `src/word-card/wordMeanings.test.ts` | `src/word-card` (lazy), `build-sentence-literal.mjs` |
 | `data/sentences.json` | `import-sentences.mjs` | one example sentence per word, 3.2 MB | `ExamplePanel` |
 | `data/sentence-corpus.json` | `import-sentence-corpus.mjs` | 9,931 tokenized sentences, 2.8 MB | `src/sentences`, sentence practice, lessons |
 | `data/sentences-tatoeba.json` | `import-tatoeba.mjs` | 9,216 more in the same form, for HSK 3–9 words that had too few; no recordings, no grammar tags, 2.1 MB | loaded with the corpus by `src/sentences/corpusStore.ts` |
@@ -154,6 +155,7 @@ correct a wrong meaning or reading, followed by rerunning the script:
 | `data/tatoeba-english.json` | `import-tatoeba.mjs` | `{ id: English }` for good sentences by native speakers that Tatoeba has no English for; written with Claude |
 | `data/wiktionary-edits.json` | `import-wiktionary.mjs` | `{ sentence: null }` leaves out a bad one, `{ sentence: { en, py } }` corrects it |
 | `data/sentence-cuts.json` | `fix-sentence-cuts.mjs` | `{ id: its words }` for sentences that had a word in two pieces (报 到); run it after any script that writes a sentence file |
+| `data/sentence-edits.json` | `fix-sentences.mjs` | `{ id: { zh?, en?, py? } }`: corrected sentences; a recorded one with other Chinese becomes `ada-<id>`, without the recording. Run it after any script that writes a sentence file, then `build-sentence-literal.mjs` |
 | `data/tatoeba-first.json` | `import-first-sentences.mjs` | `{ id: English or null }`, the sentences for the first lessons, all read; English only where Tatoeba's doesn't fit |
 | `data/tatoeba-rejects.json` | `import-tatoeba.mjs` | ids of bad sentences to leave out (names, wrong word splits, English that doesn't match) |
 | `data/literal-glosses.json` | `build-sentence-literal.mjs` | short meaning of a word inside a sentence |

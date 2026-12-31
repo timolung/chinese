@@ -5,12 +5,13 @@ import { useEnrichment } from "../data/useEnrichment.ts";
 import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDrillDown.tsx";
 import { ExampleWithPopup } from "../word-card/ExampleWithPopup.tsx";
 import { OtherReadings } from "../word-card/OtherReadings.tsx";
+import { Meanings } from "../word-card/Meanings.tsx";
+import { MeaningsTag } from "../word-card/MeaningsTag.tsx";
 import { ReadingsTag } from "../word-card/ReadingsTag.tsx";
 import { SentencesButton } from "../word-card/SentencesButton.tsx";
 import { SimilarWordsWithPopup } from "../word-card/SimilarWordsWithPopup.tsx";
 import { CardActions } from "../ui/CardActions.tsx";
 import { WordHeader } from "../ui/WordHeader.tsx";
-import { WordGlosses } from "../ui/WordGlosses.tsx";
 import { WordStats } from "../ui/WordStats.tsx";
 import { vocabMeta } from "../ui/vocabMeta.ts";
 
@@ -22,12 +23,12 @@ export function CardDetail({ card }: { card: Vocab }) {
         text={card.simplified}
         pinyin={card.pinyin}
         pos={card.pos}
-        tags={<ReadingsTag word={card.simplified} />}
+        tags={<><ReadingsTag word={card.simplified} /><MeaningsTag word={card.simplified} /></>}
         meta={vocabMeta(card)}
         size="lg"
         showGlyph={false}
       />
-      <WordGlosses english={card.english} size="lg" />
+      <Meanings word={card.simplified} english={card.english} size="lg" />
       <OtherReadings word={card.simplified} />
       <CardActions id={card.id} />
       <BreakdownWithDrillDown

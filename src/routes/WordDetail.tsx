@@ -5,9 +5,10 @@ import { BreakdownWithDrillDown } from "../breakdown-drilldown/BreakdownWithDril
 import { ExamplePanel } from "../ui/ExamplePanel.tsx";
 import { CardActions } from "../ui/CardActions.tsx";
 import { BackLink } from "../ui/BackLink.tsx";
+import { Meanings } from "../word-card/Meanings.tsx";
+import { MeaningsTag } from "../word-card/MeaningsTag.tsx";
 import { ReadingsTag } from "../word-card/ReadingsTag.tsx";
 import { WordHeader } from "../ui/WordHeader.tsx";
-import { WordGlosses } from "../ui/WordGlosses.tsx";
 import { vocabMeta } from "../ui/vocabMeta.ts";
 import { WordSentences } from "../sentences/WordSentences.tsx";
 import { OtherReadings } from "../word-card/OtherReadings.tsx";
@@ -49,11 +50,11 @@ export function WordDetail() {
         text={v.simplified}
         pinyin={v.pinyin}
         pos={v.pos}
-        tags={<ReadingsTag word={v.simplified} />}
+        tags={<><ReadingsTag word={v.simplified} /><MeaningsTag word={v.simplified} /></>}
         meta={vocabMeta(v) + (reloading ? " · syncing…" : "")}
         size="lg"
       />
-      <WordGlosses english={v.english} size="lg" />
+      <Meanings word={v.simplified} english={v.english} size="lg" />
       <OtherReadings word={v.simplified} />
       <CardActions id={v.id} />
       <BreakdownWithDrillDown

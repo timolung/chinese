@@ -1,3 +1,4 @@
+import { shortMeaning } from "../src/games/meaning.ts";
 import { answerRound, rightChoice } from "./answers.ts";
 import { expect, learned, test, vocab } from "./phone.ts";
 
@@ -8,11 +9,12 @@ const GAMES = [
 
 for (const language of ["english", "chinese"])
   test(`Look-alikes keeps the selected words around the blanks with ${language} answers`, async ({ cloud, phone }) => {
+    const label = (word: string) => shortMeaning(vocab.find((v) => v.simplified === word)!.english, word);
     // Includes a shared target (请), no look-alikes (书), and a word-only meaning (挣扎).
     const examples = [
-      ["请", "请", "please"], ["会计", "会", "to reckon accounts"], ["男朋友", "朋", "friend"],
-      ["十字路口", "路", "road"], ["妈妈", "妈", "ma"],
-      ["请假", "请", "please"], ["书", "书", "book"], ["挣扎", "挣", "to struggle"],
+      ["请", "请", label("请")], ["会计", "会", "to reckon accounts"], ["男朋友", "朋", "friend"],
+      ["十字路口", "路", label("路")], ["妈妈", "妈", "ma"],
+      ["请假", "请", label("请")], ["书", "书", label("书")], ["挣扎", "挣", "to struggle"],
     ];
     const words = vocab.filter((v) => examples.some(([word]) => word === v.simplified));
     cloud.add(...learned(words, { starred: true }), ...learned([vocab[0]]));

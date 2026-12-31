@@ -4,7 +4,7 @@
 
 import { useState, type ReactNode } from "react";
 import { answerSound } from "../feedback/answerSound.ts";
-import { HintButton, nextHint, shortGloss, type HintLevel } from "./HintButton.tsx";
+import { HintButton, nextHint, glossIn, type HintLevel } from "./HintButton.tsx";
 import { useDragReorder } from "./useDragReorder.ts";
 import { autoSpeak } from "../speech/autoSpeak.ts";
 import { isCorrectOrder } from "./grading.ts";
@@ -61,7 +61,7 @@ export function WordOrder({
     const t = tiles[i];
     const v = hint > 0 && t.text !== item.word ? unfamiliar(t.text) : null;
     return v ? (
-      <Annotated fit pinyin={v.pinyin} gloss={hint === 2 ? shortGloss(v) : undefined}>
+      <Annotated fit pinyin={v.pinyin} gloss={hint === 2 ? glossIn(sentence, literal, v) : undefined}>
         {t.text}
       </Annotated>
     ) : (
