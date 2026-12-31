@@ -48,9 +48,12 @@ const TREES: Record<Kind, [typeof palm, typeof palm]> = (() => {
 function road(layout: number, fx: Mirror): string {
   const at = ([x, y]: Point) => `${fx(x).toFixed(1)} ${y.toFixed(1)}`;
   const parts = roadOf(layout);
-  const d = `M${at(parts[0].from)}` + parts.map(({ c1, c2, to }) => `C${at(c1)} ${at(c2)} ${at(to)}`).join("");
-  const line = (color: string, w: number) => `<path d="${d}" fill="none" stroke="var(--${color})" stroke-width="${w}"/>`;
-  return line("stone", 20) + line("road-c", 16);
+  const [x, y] = parts[0].from;
+  const d = parts.map(({ c1, c2, to }) => `C${at(c1)} ${at(c2)} ${at(to)}`).join("");
+  const line = (color: string, w: number, top: number) =>
+    `<path d="M${at([x, top])}${d}" fill="none" stroke="var(--${color})" stroke-width="${w}"/>`;
+  // Its edge starts a little lower, or it shows as a line across where two towns join.
+  return line("stone", 20, y + 1.5) + line("road-c", 16, y);
 }
 
 export function land(kind: Kind, layout: number, flip: boolean): string {
