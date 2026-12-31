@@ -1,3 +1,4 @@
+import type { Sentence } from "../sentences/types.ts";
 import type { ReviewMode } from "../review/queries.ts";
 
 // translate: English → Chinese. read: Chinese → English, lessons only so far.
@@ -18,6 +19,7 @@ export type Item = {
   // target's index is always included; a second known word may be too.
   blanks?: number[];
   tiles?: Tile[]; // order: shuffled real + decoy tiles
+  question?: Sentence; // order, in lessons: the line this one replies to
 };
 
 // correct: auto-correct or "Got it"; close: self-graded "Close";

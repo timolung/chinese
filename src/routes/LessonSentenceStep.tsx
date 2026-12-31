@@ -5,7 +5,9 @@ import type { Outcome } from "../lesson/engine.ts";
 import { tokenPinyin } from "../lesson/tokenPinyin.ts";
 import { WordHelp, type HelpWord } from "../lesson/WordHelp.tsx";
 import type { BuildCtx } from "../sentence-practice/buildItems.ts";
+import { Question } from "../replies/Question.tsx";
 import { ExerciseShell } from "../sentence-practice/ExerciseShell.tsx";
+import type { ExerciseProps } from "../sentence-practice/exerciseProps.ts";
 import { EXERCISE, showsOwnAnswer } from "../sentence-practice/exercises.ts";
 import { shortGloss } from "../sentence-practice/HintButton.tsx";
 import type { Grade, Item, Result } from "../sentence-practice/types.ts";
@@ -13,6 +15,7 @@ import type { FullCtx } from "../sentence-practice/useBuildCtx.ts";
 import { useLiteral } from "../sentence-practice/useLiteral.ts";
 import { useUnfamiliar } from "../sentence-practice/useUnfamiliar.ts";
 import type { Sentence } from "../sentences/types.ts";
+import { WordOrder } from "../sentence-practice/WordOrder.tsx";
 import { WordPopup, type WordPopupToken } from "../word-card/WordPopup.tsx";
 
 const OUTCOME: Record<Grade, Outcome> = {
@@ -85,6 +88,7 @@ export function LessonSentenceStep({
       </>
     );
 
+  const { question } = item;
   const Exercise = EXERCISE[item.type];
   const { srcRef } = ctx.corpus;
   const next = () => {
@@ -92,13 +96,28 @@ export function LessonSentenceStep({
   };
   const onWordTap = (word: string) =>
     setPopup({ text: word, vocab_id: ctx.vocabByHeadword.get(word)?.id ?? null });
+  const exercise: ExerciseProps = {
+    item,
+    sentence,
+    result,
+    onAnswer: (grade, picked) => {
+      if (answered.current) return;
+      answered.current = true;
+      setResult({ item, grade, picked });
+      onAnswer(OUTCOME[grade], { sentenceId: item.sentenceId });
+    },
+    onWordTap,
+    srcRef,
+    onNext: next,
+    onSkip,
+  };
 
   return (
     <ExerciseShell
       header={header}
       position={turn}
       total={0}
-      type={item.type}
+      type={question ? "reply" : item.type}
       retry={false}
       sentence={sentence}
       srcRef={srcRef}
@@ -109,21 +128,14 @@ export function LessonSentenceStep({
       showReveal={!showsOwnAnswer(item.type)}
     >
       {showsOwnAnswer(item.type) ? <WordHelp words={help} /> : null}
-      <Exercise
-        item={item}
-        sentence={sentence}
-        result={result}
-        onAnswer={(grade, picked) => {
-          if (answered.current) return;
-          answered.current = true;
-          setResult({ item, grade, picked });
-          onAnswer(OUTCOME[grade], { sentenceId: item.sentenceId });
-        }}
-        onWordTap={onWordTap}
-        srcRef={srcRef}
-        onNext={next}
-        onSkip={onSkip}
-      />
+      {question ? (
+        <WordOrder
+          {...exercise}
+          prompt={(checked) => <Question sentence={question} done={checked} onWordTap={onWordTap} />}
+        />
+      ) : (
+        <Exercise {...exercise} />
+      )}
       {popup ? (
         <WordPopup token={popup} onClose={() => setPopup(null)} />
       ) : null}
