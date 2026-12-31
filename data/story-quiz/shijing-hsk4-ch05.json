@@ -1,5 +1,5 @@
 [
-  {"q": "诗里把不好的人比做什么？", "qEn": "What does the poem compare the bad people to?", "choices": [["一只大老鼠", "A big rat"], ["一只大狗", "A big dog"]], "para": 8, "quote": "诗里把那些不好的人比做一只大老鼠"},
-  {"q": "百姓为“大老鼠”工作了几年？", "qEn": "How many years had the people worked for the \"big rat\"?", "choices": [["三年", "Three"], ["三十年", "Thirty"]], "para": 8, "quote": "我们为你工作了三年"},
-  {"q": "百姓要去哪里？", "qEn": "Where do the people want to go?", "choices": [["一个快乐的地方", "A happy place"], ["大老鼠的家里", "The big rat's home"]], "para": 8, "quote": "我们要去一个快乐的地方"}
+  {"q": "诗人把贪婪的统治者比作什么？", "qEn": "To what does the poet compare the greedy rulers?", "choices": [["一只大老鼠", "A big rat"], ["一只大狗", "A big dog"]], "para": 7, "quote": "诗人把贪婪的统治者比作一只大老鼠"},
+  {"q": "百姓为“大老鼠”工作了几年？", "qEn": "How many years had the people worked for the \"big rat\"?", "choices": [["三年", "Three"], ["三十年", "Thirty"]], "para": 7, "quote": "我们为你工作了三年"},
+  {"q": "百姓要去哪里？", "qEn": "Where do the people want to go?", "choices": [["一个快乐的地方", "A happy place"], ["大老鼠的家里", "The big rat's home"]], "para": 7, "quote": "去一个快乐的地方"}
 ]

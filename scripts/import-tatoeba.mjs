@@ -12,21 +12,16 @@
 // replaced, so what's left has all been read.
 // data/tatoeba-english.json: { id: English } for good sentences Tatoeba has no
 // English for, written with Claude. All of these are added.
-//
-// The downloads are kept in ~/.cache/tatoeba; delete it to get newer ones.
 
-import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
+import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fits, hanOnly, laterWords, splitRule, tidy } from "./lib/pick-sentences.mjs";
 import { sentencePinyin } from "./lib/sentence-pinyin.mjs";
+import { rows } from "./lib/tatoeba.mjs";
 import { levelOf, vocabWords, words } from "./lib/vocab-words.mjs";
 
 const DATA = join(dirname(dirname(fileURLToPath(import.meta.url))), "data");
-const CACHE = join(homedir(), ".cache", "tatoeba");
-const EXPORTS = "https://downloads.tatoeba.org/exports/per_language";
 
 const PER_WORD = 8; // two times through a lesson
 const LEVELS = [3, 4, 5, 6, 7]; // add one once its sentences can be read through
@@ -40,22 +35,6 @@ const ALSO_GOOD = new Set([
 ]);
 
 const readJson = (name) => JSON.parse(readFileSync(join(DATA, name), "utf8"));
-
-async function rows(lang, name) {
-  const path = join(CACHE, name);
-  if (!existsSync(path)) {
-    console.log(`Downloading ${name} ...`);
-    const res = await fetch(`${EXPORTS}/${lang}/${name}`);
-    if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
-    mkdirSync(CACHE, { recursive: true });
-    writeFileSync(path, Buffer.from(await res.arrayBuffer()));
-  }
-  return execFileSync("bzcat", [path], { maxBuffer: 2 ** 30 })
-    .toString()
-    .split("\n")
-    .filter(Boolean)
-    .map((line) => line.split("\t"));
-}
 
 // Loan words and names spelled with vocab characters.
 const NOT_WORDS = /撒油那啦|罗马/;

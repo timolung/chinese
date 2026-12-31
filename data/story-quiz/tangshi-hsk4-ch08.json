@@ -1,0 +1,5 @@
+[
+  {"q": "诗里的老人在做什么？", "qEn": "What is the old man in the poem doing?", "choices": [["钓鱼", "Fishing"], ["画画", "Painting"]], "para": 10, "quote": "一个人默默地在冰冷的江面上钓鱼"},
+  {"q": "诗里的天气怎么样？", "qEn": "What is the weather like in the poem?", "choices": [["下大雪", "Heavy snow"], ["下大雨", "Heavy rain"]], "para": 8, "quote": "一场大雪覆盖了整个世界"},
+  {"q": "天空中有鸟吗？", "qEn": "Are there birds in the sky?", "choices": [["一只也没有", "Not one"], ["有很多", "Many"]], "para": 8, "quote": "千座山上没有一只飞鸟"}
+]

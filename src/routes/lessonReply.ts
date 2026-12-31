@@ -2,6 +2,7 @@
 // order. Only where one of the word's sentences has a question the learner can read; a redo of
 // the lesson starts from another word.
 
+import { inFirstLessons } from "../data/firstLessons.ts";
 import type { Vocab } from "../data/types.ts";
 import type { Run, Stage, WordRun } from "../lesson/engine.ts";
 import type { Questions } from "../replies/questionStore.ts";
@@ -11,13 +12,15 @@ import type { Item } from "../sentence-practice/types.ts";
 import { isChineseFirst, stageItem } from "./lessonItem.ts";
 
 export const REPLIES_PER_LESSON = 2;
-const MAX_UNKNOWN = 2; // unfamiliar words, in the question and in the reply
+const MAX_UNKNOWN = 2; // unfamiliar words, in the question and in the reply; none in the first lessons
 
 const textOf = (ctx: BuildCtx, id: string) => ctx.vocabById.get(id)?.simplified ?? "";
 
 // The word's sentences that can be a reply.
 function repliesTo(ctx: BuildCtx, id: string, questions: Questions, known: Known) {
-  const readable = (tok: string[]) => new Set(tok.filter((w) => !known(w))).size <= MAX_UNKNOWN;
+  const v = ctx.vocabById.get(id);
+  const most = v && inFirstLessons(v) ? 0 : MAX_UNKNOWN;
+  const readable = (tok: string[]) => new Set(tok.filter((w) => !known(w))).size <= most;
   return (ctx.corpus.byWord.get(textOf(ctx, id)) ?? []).filter((s) => {
     const question = questions.get(s.id);
     return question && readable(question.q.tok) && readable(s.tok);

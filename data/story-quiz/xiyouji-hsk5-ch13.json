@@ -1,5 +1,5 @@
 [
   {"q": "猪妖原来在天上是什么？", "qEn": "What was the pig demon in heaven?", "choices": [["天蓬元帅", "Marshal Tianpeng"], ["齐天大圣", "The Great Sage"]], "para": 29, "quote": "我原来是天上的天蓬元帅"},
   {"q": "孙悟空变成了谁，坐在房间里等？", "qEn": "Whom did Sun Wukong turn into to wait in the room?", "choices": [["翠兰", "Cuilan"], ["高员外", "Squire Gao"]], "para": 18, "quote": "它变成了翠兰的模样"},
-  {"q": "唐僧让猪八戒跟着他吗？", "qEn": "Did Tang Seng let Zhu Bajie follow him?", "choices": [["让", "Yes"], ["不让", "No"]], "para": 62, "quote": "我就收你为徒"}
+  {"q": "唐僧让猪八戒跟着他吗？", "qEn": "Did Tang Seng let Zhu Bajie follow him?", "choices": [["让", "Yes"], ["不让", "No"]], "para": 62, "quote": "贫僧就收你为徒"}
 ]

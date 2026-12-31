@@ -1,0 +1,5 @@
+[
+  {"q": "诗人是被什么叫醒的？", "qEn": "What woke the poet?", "choices": [["鸟叫声", "Birdsong"], ["闹钟", "An alarm clock"]], "para": 7, "quote": "而是被窗外的鸟叫声自然地唤醒了"},
+  {"q": "昨天夜里天气怎么样？", "qEn": "What was the weather like in the night?", "choices": [["有风有雨", "Wind and rain"], ["下雪", "Snow"]], "para": 9, "quote": "他隐隐约约听到了风吹雨打的声音"},
+  {"q": "诗人担心什么？", "qEn": "What does the poet worry about?", "choices": [["花落了", "The fallen flowers"], ["鸟飞走了", "The birds flying off"]], "para": 9, "quote": "一定把院子里的花打落了不少吧"}
+]

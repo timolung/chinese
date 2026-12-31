@@ -1,5 +1,5 @@
 [
-  {"q": "“魏晋风度”影响了谁的理想人格？", "qEn": "Whose ideal of character did the \"Wei-Jin style\" shape?", "choices": [["中国文人", "Chinese scholars"], ["外国商人", "Foreign merchants"]], "para": 1, "quote": "\"魏晋风度\"成为此后一千七百年间中国文人理想人格的重要参考"},
-  {"q": "这里说，“风流”是坏的意思吗？", "qEn": "Is 风流 a bad word here?", "choices": [["不是", "No"], ["是", "Yes"]], "para": 2, "quote": "这个词不是坏的意思"},
-  {"q": "《世说新语》影响了文人的什么？", "qEn": "What did the book influence in scholars?", "choices": [["说话风格", "Their way of talking"], ["吃饭习惯", "Their eating habits"]], "para": 3, "quote": "深刻影响了中国文人的交往方式和说话风格"}
+  {"q": "“魏晋风度”影响了谁的理想人格？", "qEn": "Whose ideal of character did the \"Wei-Jin style\" shape?", "choices": [["中国文人", "Chinese scholars"], ["外国商人", "Foreign merchants"]], "para": 1, "quote": "\"魏晋风度\"成为此后一千七百年间中国文人理想人格的重要参照"},
+  {"q": "这里说，“风流”是指什么？", "qEn": "What does 风流 mean, says the text?", "choices": [["人格魅力", "Charm of character"], ["很大的风", "A strong wind"]], "para": 2, "quote": "而是指一种才华、气度、洒脱的综合人格魅力"},
+  {"q": "《世说新语》影响了文人的什么？", "qEn": "What did the book influence in scholars?", "choices": [["说话风格", "Their way of talking"], ["吃饭习惯", "Their eating habits"]], "para": 3, "quote": "深刻影响了中国文人的交往方式和话语风格"}
 ]

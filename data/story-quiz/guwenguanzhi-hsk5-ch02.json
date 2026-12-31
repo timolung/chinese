@@ -1,5 +1,5 @@
 [
-  {"q": "《桃花源记》是谁写的？", "qEn": "Who wrote \"The Peach Blossom Spring\"?", "choices": [["陶渊明", "Tao Yuanming"], ["没有人知道", "Nobody knows"]], "para": 0, "quote": "《桃花源记》是陶渊明归田文学的代表作"},
-  {"q": "陶渊明做官的路顺利吗？", "qEn": "Did Tao Yuanming's career as an official go well?", "choices": [["很不顺", "No, badly"], ["很顺利", "Yes, very"]], "para": 2, "quote": "做官的路很不顺"},
-  {"q": "陶渊明最后选择了什么？", "qEn": "What did Tao Yuanming choose in the end?", "choices": [["归田", "Going back to the farm"], ["做大官", "Becoming a high official"]], "para": 2, "quote": "最终选择归田"}
+  {"q": "《桃花源记》是谁写的？", "qEn": "Who wrote \"The Peach Blossom Spring\"?", "choices": [["陶渊明", "Tao Yuanming"], ["没有人知道", "Nobody knows"]], "para": 0, "quote": "《桃花源记》是陶渊明隐逸文学的代表作"},
+  {"q": "陶渊明做官做得顺利吗？", "qEn": "Did Tao Yuanming's career as an official go well?", "choices": [["不顺利", "No, badly"], ["很顺利", "Yes, very"]], "para": 2, "quote": "仕途蹉跎"},
+  {"q": "陶渊明最后选择了什么？", "qEn": "What did Tao Yuanming choose in the end?", "choices": [["归隐", "Withdrawing from public life"], ["做大官", "Becoming a high official"]], "para": 2, "quote": "最终选择归隐"}
 ]

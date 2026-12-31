@@ -1,5 +1,5 @@
 [
-  {"q": "他到了以后，女孩马上出来了吗？", "qEn": "Did the girl come out as soon as he arrived?", "choices": [["没有，他到处找她", "No, he looked for her everywhere"], ["马上出来了", "Yes, at once"]], "para": 8, "quote": "我到了，可是她不出来。我到处找她"},
-  {"q": "她出来以后，送给他的东西是什么颜色的？", "qEn": "What colour was the thing she gave him when she came out?", "choices": [["红色的", "Red"], ["黑色的", "Black"]], "para": 9, "quote": "还送了我一个红色的东西"},
-  {"q": "她还从外面带回来了什么？", "qEn": "What else did she bring back from outside?", "choices": [["一种草", "A kind of grass"], ["一只小狗", "A little dog"]], "para": 10, "quote": "她还从外面带回来一种草送给我"}
+  {"q": "他到了以后，女孩马上出来了吗？", "qEn": "Did the girl come out as soon as he arrived?", "choices": [["没有，他到处找她", "No, he looked for her everywhere"], ["马上出来了", "Yes, at once"]], "para": 7, "quote": "我到了，可是她藏起来不出来。我到处找她"},
+  {"q": "她出来以后，送给他的东西是什么颜色的？", "qEn": "What colour was the thing she gave him when she came out?", "choices": [["红色的", "Red"], ["黑色的", "Black"]], "para": 8, "quote": "还送了我一根红色的管子"},
+  {"q": "她还从外面带回来了什么？", "qEn": "What else did she bring back from outside?", "choices": [["一根草", "A blade of grass"], ["一只小狗", "A little dog"]], "para": 9, "quote": "她还从外面带回来一根嫩草送给我"}
 ]

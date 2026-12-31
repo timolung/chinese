@@ -16,7 +16,7 @@ const read = (f: string) => JSON.parse(readFileSync(`data/${f}.json`, "utf8"));
 const vocab: Vocab[] = read("vocab");
 const list: ReplyQuestion[] = read("reply-questions").questions;
 const questions = byReply(list);
-const sentences: Sentence[] = ["sentence-corpus", "sentences-tatoeba", "sentences-wiktionary", "sentences-adapted"]
+const sentences: Sentence[] = ["sentence-corpus", "sentences-tatoeba", "sentences-wiktionary", "sentences-adapted", "sentences-first"]
   .flatMap((f) => read(f).sentences);
 const byWord = new Map<string, Sentence[]>();
 for (const s of sentences) for (const t of new Set(s.tok)) byWord.set(t, [...(byWord.get(t) ?? []), s]);
@@ -90,4 +90,21 @@ it("word order as before without questions, or with none the learner can read", 
   const tok = vocab.filter((v) => v.hsk_level === 7).slice(0, 3).map((v) => v.simplified);
   const hard = byReply(list.map((r) => ({ ...r, q: { ...r.q, tok } })));
   expect(replyPlan(ctx, run, hard).size).toBe(0);
+});
+
+it("in the first lessons a reply has only words met so far", () => {
+  const first: { words: string[] }[] = read("first-lessons");
+  const met: Record<string, ProgressRow> = {};
+  let replies = 0;
+  for (const { words } of first) {
+    const ids = words.map((w) => ctx.vocabByHeadword.get(w)!.id);
+    for (const id of ids) met[id] = markLearned(null, id);
+    const known = new Set(Object.keys(met).map((id) => ctx.vocabById.get(id)!.simplified));
+    for (const s of [...replyPlan({ ...ctx, progress: met }, startRun(ids), questions).values()].flat()) {
+      replies++;
+      const strange = [...questions.get(s)!.q.tok, ...byId.get(s)!.tok].filter((w) => levels.has(w) && !known.has(w));
+      expect(strange, s).toEqual([]);
+    }
+  }
+  expect(replies).toBeGreaterThan(0);
 });

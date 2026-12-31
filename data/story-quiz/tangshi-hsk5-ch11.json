@@ -1,5 +1,5 @@
 [
-  {"q": "这首诗写的瀑布在哪里？", "qEn": "Where is the waterfall in this poem?", "choices": [["庐山", "Mount Lu"], ["长城", "The Great Wall"]], "para": 6, "quote": "庐山瀑布是庐山最非常好看的景致之一"},
+  {"q": "这首诗写的瀑布在哪里？", "qEn": "Where is the waterfall in this poem?", "choices": [["庐山", "Mount Lu"], ["长城", "The Great Wall"]], "para": 6, "quote": "庐山瀑布是庐山最壮观的景致之一"},
   {"q": "李白把瀑布比作什么？", "qEn": "What does Li Bai compare the waterfall to?", "choices": [["银河", "The Milky Way"], ["大海", "The sea"]], "para": 13, "quote": "诗人将瀑布比作银河从天上落下"},
-  {"q": "云烟在阳光下是什么颜色？", "qEn": "What color is the mist in the sunlight?", "choices": [["紫色", "Purple"], ["黑色", "Black"]], "para": 8, "quote": "那紫色的云烟在阳光下像隐像现"}
+  {"q": "云烟在阳光下是什么颜色？", "qEn": "What color is the mist in the sunlight?", "choices": [["紫色", "Purple"], ["黑色", "Black"]], "para": 8, "quote": "那紫色的云烟在阳光下若隐若现"}
 ]

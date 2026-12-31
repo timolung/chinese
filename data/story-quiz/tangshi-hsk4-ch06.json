@@ -1,5 +1,5 @@
 [
-  {"q": "红豆生长在哪里？", "qEn": "Where do red beans grow?", "choices": [["南方", "In the south"], ["北方", "In the north"]], "para": 7, "quote": "在很远的南方，温暖湿好的土地上"},
+  {"q": "红豆生长在哪里？", "qEn": "Where do red beans grow?", "choices": [["南方", "In the south"], ["北方", "In the north"]], "para": 7, "quote": "在遥远的南方，温暖湿润的土地上"},
   {"q": "诗人希望朋友做什么？", "qEn": "What does the poet hope his friend will do?", "choices": [["多采一些红豆", "Pick plenty of red beans"], ["多写一些诗", "Write more poems"]], "para": 9, "quote": "诗人轻轻地对朋友说：希望你多采一些红豆吧"},
   {"q": "红豆代表什么？", "qEn": "What do red beans stand for?", "choices": [["想念", "Longing"], ["生气", "Anger"]], "para": 9, "quote": "红豆最能代表一个人对另一个人的思念"}
 ]

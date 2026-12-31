@@ -1,0 +1,5 @@
+[
+  {"q": "塞翁最好的马怎么了？", "qEn": "What happened to the old man's best horse?", "choices": [["跑了", "It ran away"], ["病了", "It fell ill"]], "para": 1, "quote": "他家里那匹最好的马不知怎么跑了"},
+  {"q": "儿子骑马的时候怎么了？", "qEn": "What happened to the son while riding?", "choices": [["腿摔断了", "He broke his leg"], ["马丢了", "He lost the horse"]], "para": 9, "quote": "一条腿被摔断了"},
+  {"q": "儿子去打仗了吗？", "qEn": "Did the son go to war?", "choices": [["没有", "No"], ["去了", "Yes"]], "para": 13, "quote": "塞翁的儿子因为腿断了，不能当兵"}
+]

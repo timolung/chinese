@@ -1,0 +1,5 @@
+[
+  {"q": "宝儿是单四嫂子的什么人？", "qEn": "Who is Bao'er to Fourth Shan's wife?", "choices": [["儿子", "Her son"], ["弟弟", "Her brother"]], "para": 3, "quote": "养活他自己和他三岁的儿子"},
+  {"q": "单四嫂子靠什么生活？", "qEn": "How does she make a living?", "choices": [["纺棉纱", "Spinning cotton"], ["卖酒", "Selling wine"]], "para": 3, "quote": "专靠着自己的一双手纺出棉纱来"},
+  {"q": "宝儿的病最后好了吗？", "qEn": "Did Bao'er get well in the end?", "choices": [["没有，他死了", "No, he died"], ["好了", "Yes"]], "para": 43, "quote": "他现在知道他的宝儿确乎死了"}
+]

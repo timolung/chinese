@@ -1,0 +1,5 @@
+[
+  {"q": "手帕上的红色是什么？", "qEn": "What is the red on the handkerchief?", "choices": [["血", "Blood"], ["花", "Flowers"]], "para": 4, "quote": "手帕上会出现几点红色——那是血"},
+  {"q": "宝钗给黛玉带来了什么？", "qEn": "What did Baochai bring Daiyu?", "choices": [["燕窝", "Bird's nest"], ["衣服", "Clothes"]], "para": 9, "quote": "她带了一些燕窝来"},
+  {"q": "王夫人心里选定了谁？", "qEn": "Whom had Lady Wang chosen?", "choices": [["宝钗", "Baochai"], ["黛玉", "Daiyu"]], "para": 45, "quote": "而王夫人的心里，早就选定了宝钗"}
+]

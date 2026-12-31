@@ -1,5 +1,5 @@
 [
   {"q": "除了《楚辞》，中国文学最古老的源头还有什么？", "qEn": "Besides the Chuci, what is the other oldest source of Chinese literature?", "choices": [["《诗经》", "The Book of Songs"], ["《红楼梦》", "Dream of the Red Chamber"]], "para": 0, "quote": "中国文学有两个最古老的源头，一个是《诗经》，一个是《楚辞》"},
-  {"q": "《楚辞》是在哪里出现的？", "qEn": "Where did the Chuci arise?", "choices": [["南方", "In the south"], ["北方", "In the north"]], "para": 2, "quote": "《楚辞》则出生于南方的长江流域"},
+  {"q": "《楚辞》是在哪里出现的？", "qEn": "Where did the Chuci arise?", "choices": [["南方", "In the south"], ["北方", "In the north"]], "para": 2, "quote": "《楚辞》则诞生于南方的长江流域"},
   {"q": "楚辞里用得很多的是哪个字？", "qEn": "Which character is used a great deal in the Chuci?", "choices": [["兮", "兮"], ["了", "了"]], "para": 4, "quote": "最明显的就是\"兮\"字的大量使用"}
 ]
