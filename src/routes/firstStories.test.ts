@@ -35,6 +35,10 @@ it("have English for every paragraph", () => {
 });
 
 it("close their own lesson, with nothing learned yet", () => {
+  lessons.forEach(({ words }, i) => {
+    const counts = storyWords[idOf(i)];
+    expect(words.filter((w) => !counts[byWord.get(w)!.id]), idOf(i)).toEqual([]);
+  });
   const picked = lessons.map(({ words }, i) => {
     const pctOf = (id: string) => scoreStory(chars.get(id)!, isFirstStory(id) ? taught(i) : new Set())?.pct ?? 0;
     const pool = readableStories(index, pctOf);
