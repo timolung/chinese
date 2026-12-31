@@ -1,0 +1,5 @@
+[
+  {"q": "黛玉得的是什么病？", "qEn": "What illness did Daiyu have?", "choices": [["肺病", "A lung illness"], ["眼病", "An eye illness"]], "para": 1, "quote": "她的肺病已经到了很严重的地步"},
+  {"q": "一直照顾黛玉的人是谁？", "qEn": "Who took care of Daiyu?", "choices": [["紫鹃", "Zijuan"], ["王夫人", "Lady Wang"]], "para": 27, "quote": "紫鹃跪在床边给她捶背"},
+  {"q": "宝琴给黛玉讲了什么？", "qEn": "What did Baoqin tell Daiyu about?", "choices": [["旅途见闻", "Her travels"], ["怎么做饭", "How to cook"]], "para": 52, "quote": "给她讲些旅途见闻"}
+]

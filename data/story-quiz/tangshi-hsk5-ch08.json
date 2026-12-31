@@ -1,0 +1,5 @@
+[
+  {"q": "《清明》这首诗是谁写的？", "qEn": "Who wrote the poem \"Qingming\"?", "choices": [["杜牧", "Du Mu"], ["李商隐", "Li Shangyin"]], "para": 5, "quote": "杜牧此诗写的大约是"},
+  {"q": "清明节那天，天气怎么样？", "qEn": "What was the weather like on Qingming?", "choices": [["下着小雨", "Light rain"], ["下着大雪", "Heavy snow"]], "para": 7, "quote": "天空中落着细密的春雨"},
+  {"q": "行人问牧童哪里有什么？", "qEn": "What did the traveler ask the herd boy about?", "choices": [["卖酒的店", "A place selling wine"], ["过河的船", "A boat across the river"]], "para": 9, "quote": "请问哪里有卖酒的店家"}
+]

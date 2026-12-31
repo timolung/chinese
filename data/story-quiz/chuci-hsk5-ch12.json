@@ -1,0 +1,5 @@
+[
+  {"q": "《渔父》里，和屈原说话的人是谁？", "qEn": "Who talks with Qu Yuan in \"The Fisherman\"?", "choices": [["渔父", "The fisherman"], ["楚怀王", "King Huai of Chu"]], "para": 14, "quote": "屈原和渔父的对话提出了"},
+  {"q": "《橘颂》赞美的是什么树？", "qEn": "Which tree does \"Ode to the Orange\" praise?", "choices": [["橘树", "The orange tree"], ["桃树", "The peach tree"]], "para": 20, "quote": "屈原赞美橘树生在南方"},
+  {"q": "《九章》一共有几篇诗歌？", "qEn": "How many poems are in the \"Nine Pieces\"?", "choices": [["九篇", "Nine"], ["三篇", "Three"]], "para": 17, "quote": "《九章》是屈原在不同时期创作的九篇诗歌"}
+]

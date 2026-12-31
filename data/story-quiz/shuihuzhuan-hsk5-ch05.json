@@ -1,0 +1,5 @@
+[
+  {"q": "林冲在沧州看管什么？", "qEn": "What did Lin Chong guard in Cangzhou?", "choices": [["草料场", "The fodder yard"], ["图书馆", "A library"]], "para": 0, "quote": "被安排去看管草料场"},
+  {"q": "林冲住的小屋子怎么了？", "qEn": "What happened to Lin Chong's hut?", "choices": [["被大雪压塌了", "The snow crushed it"], ["被人买走了", "Someone bought it"]], "para": 8, "quote": "发现他住的小屋子已经被大雪压塌了"},
+  {"q": "林冲在哪里听到了陆谦的话？", "qEn": "Where was Lin Chong when he heard Lu Qian talk?", "choices": [["山神庙", "In the mountain god's temple"], ["酒店", "In a wine shop"]], "para": 9, "quote": "林冲只好到附近的山神庙去避雪"}
+]

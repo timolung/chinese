@@ -1,0 +1,5 @@
+[
+  {"q": "白老师在土里发现了什么？", "qEn": "What did Teacher Bai find in the soil?", "choices": [["盐", "Salt"], ["糖", "Sugar"]], "para": 5, "quote": "有人把盐放进了土里"},
+  {"q": "小石是跟着谁长大的？", "qEn": "Who raised Xiaoshi?", "choices": [["奶奶", "His grandmother"], ["叔叔", "His uncle"]], "para": 22, "quote": "我是跟着奶奶长大的"},
+  {"q": "小石的父母在哪里工作？", "qEn": "Where do Xiaoshi's parents work?", "choices": [["南方的工厂", "In a factory in the south"], ["乡里的学校", "At the village school"]], "para": 22, "quote": "在南方，在一家工厂劳动"}
+]

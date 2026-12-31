@@ -1,0 +1,5 @@
+[
+  {"q": "晴雯带病给宝玉补了什么？", "qEn": "What did Qingwen mend for Baoyu while ill?", "choices": [["一件衣服", "A coat"], ["一把扇子", "A fan"]], "para": 11, "quote": "宝玉有一件极其珍贵的雀金裘"},
+  {"q": "谁把晴雯赶出了贾府？", "qEn": "Who drove Qingwen out of the Jia house?", "choices": [["王夫人", "Lady Wang"], ["贾母", "Grandmother Jia"]], "para": 23, "quote": "王夫人下了一道命令——把晴雯撵出贾府"},
+  {"q": "晴雯剪下什么送给宝玉？", "qEn": "What did Qingwen cut off to give Baoyu?", "choices": [["指甲", "Her fingernails"], ["头发", "Her hair"]], "para": 33, "quote": "剪下自己两根长长的指甲"}
+]

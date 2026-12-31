@@ -1,0 +1,5 @@
+[
+  {"q": "唐僧为什么生孙悟空的气？", "qEn": "Why was Tang Seng angry with Sun Wukong?", "choices": [["他打死了强盗", "He killed robbers"], ["他偷吃了水果", "He stole fruit"]], "para": 3, "quote": "金箍棒一挥——打死了两个"},
+  {"q": "那只假猴子是谁？", "qEn": "Who was the fake monkey?", "choices": [["六耳猕猴", "The Six-Eared Macaque"], ["牛魔王", "The Bull Demon King"]], "para": 49, "quote": "你——是六耳猕猴"},
+  {"q": "是谁分出了真假？", "qEn": "Who told the real one from the fake?", "choices": [["如来", "The Buddha"], ["唐僧", "Tang Seng"]], "para": 49, "quote": "如来目光如电，看着右边那个猴子"}
+]

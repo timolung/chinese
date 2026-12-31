@@ -1,0 +1,5 @@
+[
+  {"q": "“挂形”的地形怎么样？", "qEn": "What is \"hanging\" terrain like?", "choices": [["容易去，很难回来", "Easy to go, hard to return"], ["很难去，容易回来", "Hard to go, easy to return"]], "para": 3, "quote": "容易去但很难回来的地形"},
+  {"q": "孙子觉得军队失败主要是谁的问题？", "qEn": "Whose problem is an army's defeat, says Sunzi?", "choices": [["领导", "The leaders'"], ["士兵", "The soldiers'"]], "para": 16, "quote": "都是由于领导层面的问题导致的"},
+  {"q": "国君不懂军事却来指挥，结果会怎么样？", "qEn": "What if a ruler who knows no strategy takes command?", "choices": [["将士会怀疑", "The troops start to doubt"], ["将士会更有信心", "The troops grow more confident"]], "para": 24, "quote": "这会让将士产生怀疑"}
+]

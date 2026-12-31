@@ -1,0 +1,5 @@
+[
+  {"q": "孙敬用绳子绑住自己的什么？", "qEn": "What did Sun Jing tie with a rope?", "choices": [["头发", "His hair"], ["手", "His hands"]], "para": 3, "quote": "一头绑在自己的头发上"},
+  {"q": "苏秦困了的时候做什么？", "qEn": "What did Su Qin do when he got sleepy?", "choices": [["用锥子刺大腿", "Pricked his thigh"], ["喝茶", "Drank tea"]], "para": 9, "quote": "狠狠地刺一下自己的大腿"},
+  {"q": "后来苏秦说服了几个国家？", "qEn": "How many states did Su Qin win over?", "choices": [["六个", "Six"], ["一个", "One"]], "para": 10, "quote": "他成功地说服了六个国家的国王联合起来"}
+]

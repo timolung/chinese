@@ -1,0 +1,5 @@
+[
+  {"q": "李清照她们坐什么回去？", "qEn": "How were Li Qingzhao and her friends going home?", "choices": [["小船", "By small boat"], ["火车", "By train"]], "para": 8, "quote": "她们坐着小船往回划"},
+  {"q": "她们不小心划进了什么地方？", "qEn": "Where did they row by mistake?", "choices": [["花丛里", "Among the flowers"], ["大海里", "Into the sea"]], "para": 8, "quote": "船一不小心就划进了花丛的深处"},
+  {"q": "最后，什么飞起来了？", "qEn": "What flew up at the end?", "choices": [["白色的鸟", "White birds"], ["黑色的虫子", "Black insects"]], "para": 9, "quote": "一大群白色的鸥鸟和鹭鸟从水面上飞起来"}
+]

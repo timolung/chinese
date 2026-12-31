@@ -1,0 +1,5 @@
+[
+  {"q": "孙子觉得打仗应该快还是慢？", "qEn": "Should war be fast or slow, says Sunzi?", "choices": [["快", "Fast"], ["慢", "Slow"]], "para": 9, "quote": "用兵作战最看重的是迅速取得胜利"},
+  {"q": "军队的粮食应该从哪里来？", "qEn": "Where should an army's grain come from?", "choices": [["敌国", "The enemy's land"], ["海里", "The sea"]], "para": 22, "quote": "但粮食要从敌国获取"},
+  {"q": "拿破仑打俄国，结果怎么样？", "qEn": "How did Napoleon's war on Russia end?", "choices": [["被迫撤退", "He had to retreat"], ["打赢了", "He won"]], "para": 18, "quote": "最终，拿破仑被迫撤退"}
+]

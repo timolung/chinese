@@ -1,0 +1,5 @@
+[
+  {"q": "那个人的什么东西掉进了江里？", "qEn": "What did the man drop into the river?", "choices": [["宝剑", "His sword"], ["钱包", "His wallet"]], "para": 2, "quote": "手上的宝剑脱手而出"},
+  {"q": "他在哪里刻了记号？", "qEn": "Where did he carve a mark?", "choices": [["船上", "On the boat"], ["树上", "On a tree"]], "para": 4, "quote": "不紧不慢地在船舷上刻了一道深深的痕迹"},
+  {"q": "他最后找到剑了吗？", "qEn": "Did he find the sword in the end?", "choices": [["没有找到", "No"], ["找到了", "Yes"]], "para": 9, "quote": "自然什么也没有找到"}
+]

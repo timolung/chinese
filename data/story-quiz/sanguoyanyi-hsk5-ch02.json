@@ -1,0 +1,5 @@
+[
+  {"q": "刘备、关羽、张飞在哪里结拜？", "qEn": "Where did Liu Bei, Guan Yu and Zhang Fei become sworn brothers?", "choices": [["桃园", "In a peach garden"], ["酒馆", "In a tavern"]], "para": 24, "quote": "我们何不在桃园中焚香结拜"},
+  {"q": "三个人中谁是大哥？", "qEn": "Who is the eldest of the three?", "choices": [["刘备", "Liu Bei"], ["张飞", "Zhang Fei"]], "para": 29, "quote": "刘备年纪最大，为大哥"},
+  {"q": "刘备和母亲以前靠什么生活？", "qEn": "How did Liu Bei and his mother make a living?", "choices": [["编草鞋和草席", "Weaving straw shoes and mats"], ["卖酒", "Selling wine"]], "para": 1, "quote": "不得不靠编织草鞋和草席来换取微薄的收入"}
+]

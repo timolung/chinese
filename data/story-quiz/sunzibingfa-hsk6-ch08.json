@@ -1,0 +1,5 @@
+[
+  {"q": "这里的“九”是什么意思？", "qEn": "What does \"nine\" mean here?", "choices": [["多种", "Many kinds"], ["正好九个", "Exactly nine"]], "para": 1, "quote": "而是表示“多种”的意思"},
+  {"q": "将军什么时候可以不服从国君的命令？", "qEn": "When may a general disobey the ruler?", "choices": [["命令会导致灾难时", "When the order means disaster"], ["自己不高兴时", "When he is unhappy"]], "para": 7, "quote": "当执行命令明显会导致灾难的时候"},
+  {"q": "孙子列举了将军的几种性格弱点？", "qEn": "How many weaknesses of generals does Sunzi list?", "choices": [["五种", "Five"], ["十种", "Ten"]], "para": 14, "quote": "孙子列举了将军的五种性格弱点"}
+]

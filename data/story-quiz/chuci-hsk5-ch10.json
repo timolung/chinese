@@ -1,0 +1,5 @@
+[
+  {"q": "《国殇》写的是谁？", "qEn": "Whom is \"Hymn to the Fallen\" about?", "choices": [["战死的士兵", "Soldiers who died in battle"], ["等爱人的女子", "A woman waiting for her love"]], "para": 10, "quote": "那些战死的士兵"},
+  {"q": "东君是什么神？", "qEn": "What god is Dongjun?", "choices": [["太阳神", "The sun god"], ["黄河之神", "The god of the Yellow River"]], "para": 23, "quote": "东君是太阳神"},
+  {"q": "诗里的战士回来了吗？", "qEn": "Did the warriors in the poem return?", "choices": [["没有回来", "No"], ["都回来了", "Yes, all of them"]], "para": 10, "quote": "出去了就没有回来"}
+]

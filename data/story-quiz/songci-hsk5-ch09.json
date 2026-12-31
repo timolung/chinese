@@ -1,0 +1,5 @@
+[
+  {"q": "是谁让陆游和前妻分开的？", "qEn": "Who made Lu You and his first wife part?", "choices": [["陆游的母亲", "Lu You's mother"], ["陆游的朋友", "Lu You's friend"]], "para": 7, "quote": "陆游的母亲觉得前妻让儿子沉迷于温温之乡"},
+  {"q": "多年以后，他们在哪里又见面了？", "qEn": "Where did they meet again years later?", "choices": [["花园里", "In a garden"], ["火车站", "At a train station"]], "para": 7, "quote": "陆游独自在绍兴的沈园游览，意外地遇到了前妻"},
+  {"q": "陆游把这首词写在哪里？", "qEn": "Where did Lu You write this poem?", "choices": [["墙上", "On a wall"], ["扇子上", "On a fan"]], "para": 7, "quote": "在花园的墙壁上题写了这首《钗头凤》"}
+]

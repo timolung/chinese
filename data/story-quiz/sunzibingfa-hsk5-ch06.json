@@ -1,0 +1,5 @@
+[
+  {"q": "先到战场的一方怎么样？", "qEn": "How is the side that reaches the battlefield first?", "choices": [["从容", "At ease"], ["疲劳", "Tired"]], "para": 2, "quote": "先到达战场等待敌人的一方会从容不迫"},
+  {"q": "应该攻击敌人的什么地方？", "qEn": "Where should one attack the enemy?", "choices": [["防守薄弱的地方", "Where the defense is weak"], ["防守最强的地方", "Where the defense is strongest"]], "para": 8, "quote": "是攻击敌人没有防守或者防守薄弱的地方"},
+  {"q": "孙子用什么来比喻用兵？", "qEn": "To what does Sunzi compare the use of troops?", "choices": [["水", "Water"], ["花", "Flowers"]], "para": 17, "quote": "孙子最后用水来比喻用兵的最高境界"}
+]

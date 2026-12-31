@@ -22,13 +22,21 @@ export type StoryPick = { story: StoryMeta; wordIds: string[] };
 
 export const MIN_READABLE = 90; // percent
 
+// Pages of a book that aren't a story: discussion questions, contents, a table.
+const NOT_A_STORY = new Set([
+  "xiyouji-hsk3-ch19",
+  "chuci-hsk5-ch01",
+  "tangshi-hsk5-ch01",
+  "tangshi-hsk5-ch12",
+]);
+
 // The stories readable enough to choose from. pctOf: how much of a story the
 // learner can read.
 export function readableStories(
   stories: StoryMeta[],
   pctOf: (storyId: string) => number,
 ): StoryMeta[] {
-  return stories.filter((s) => pctOf(s.id) >= MIN_READABLE);
+  return stories.filter((s) => !NOT_A_STORY.has(s.id) && pctOf(s.id) >= MIN_READABLE);
 }
 
 // About how many parts the story opens in (src/stories/storyParts.ts cuts by

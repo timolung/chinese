@@ -1,0 +1,5 @@
+[
+  {"q": "孔子觉得语言应该华丽吗？", "qEn": "Should language be ornate, says Confucius?", "choices": [["不需要", "No need"], ["越华丽越好", "The more the better"]], "para": 1, "quote": "言辞能够表达意思就够了"},
+  {"q": "孔子喜欢用花言巧语的人吗？", "qEn": "Did Confucius like smooth talkers?", "choices": [["不喜欢", "No"], ["很喜欢", "Yes, very much"]], "para": 1, "quote": "与他对“巧言令色”者的厌恶是一致的"},
+  {"q": "《论语》里的许多句子用了多少字？", "qEn": "How many characters do many lines of the Analects use?", "choices": [["很少的字", "Very few"], ["非常多的字", "Very many"]], "para": 2, "quote": "以极少的字达到了极大的意义密度"}
+]

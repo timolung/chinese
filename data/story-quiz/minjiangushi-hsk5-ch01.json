@@ -1,0 +1,5 @@
+[
+  {"q": "哥哥嫂子分给牛郎什么？", "qEn": "What did his brother and sister-in-law give Niulang?", "choices": [["一头老牛", "An old ox"], ["一座房子", "A house"]], "para": 3, "quote": "只给了牛郎一头老牛"},
+  {"q": "织女在天上做什么工作？", "qEn": "What was Zhinü's work in heaven?", "choices": [["织云锦", "Weaving cloud brocade"], ["种花", "Growing flowers"]], "para": 35, "quote": "她的工作是织云锦"},
+  {"q": "每年七月初七，谁给他们搭桥？", "qEn": "Who builds them a bridge every year on the seventh of the seventh month?", "choices": [["喜鹊", "Magpies"], ["老牛", "The old ox"]], "para": 73, "quote": "用它们的身体搭成了一座桥"}
+]

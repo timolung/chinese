@@ -426,7 +426,7 @@ don't use it.
   the most of the lesson's words among those at least 90% readable by
   `coverage`, so it can change as you learn more. With none that readable,
   the lesson finishes without one.
-  A story with questions (`story-quiz`, so far 老街故事 and those that HSK 1 to 4 lessons pick) asks them once it is read,
+  A story with questions (`story-quiz`, so far 老街故事 and those that HSK 1 to 6 lessons pick) asks them once it is read,
   a missed one again after the others. The ones left are saved with the lesson.
   Neither the story nor its questions can be skipped, and the questions can be redone from the story (`routes/StoryQuestions.tsx`).
   A new learner starts with 30 set lessons by situation (`data/first-lessons.json`: hello,

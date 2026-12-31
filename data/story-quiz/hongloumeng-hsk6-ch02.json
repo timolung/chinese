@@ -1,0 +1,5 @@
+[
+  {"q": "家里谁最护着宝玉？", "qEn": "Who protected Baoyu most at home?", "choices": [["贾母", "Grandmother Jia"], ["贾政", "Jia Zheng"]], "para": 13, "quote": "最护着宝玉的人是贾母"},
+  {"q": "抓周的时候，宝玉抓了什么？", "qEn": "What did Baoyu grab on his first birthday?", "choices": [["胭脂水粉", "Rouge and powder"], ["笔墨", "Brush and ink"]], "para": 41, "quote": "一把抓住了桌上的一盒胭脂水粉"},
+  {"q": "宝玉对丫鬟们怎么样？", "qEn": "How did Baoyu treat the maids?", "choices": [["像姐妹一样", "Like sisters"], ["经常打骂", "He often beat them"]], "para": 20, "quote": "但宝玉却把丫鬟们当做姐妹一般看待"}
+]

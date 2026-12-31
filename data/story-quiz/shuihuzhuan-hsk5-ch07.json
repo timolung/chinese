@@ -1,0 +1,5 @@
+[
+  {"q": "武松一共喝了多少碗酒？", "qEn": "How many bowls of wine did Wu Song drink?", "choices": [["十八碗", "Eighteen"], ["三碗", "Three"]], "para": 7, "quote": "武松一共喝了十八碗"},
+  {"q": "武松是怎么打死老虎的？", "qEn": "How did Wu Song kill the tiger?", "choices": [["用拳头", "With his fists"], ["用火", "With fire"]], "para": 26, "quote": "在武松的拳头下一动不动了"},
+  {"q": "武松要去看望谁？", "qEn": "Whom was Wu Song going to visit?", "choices": [["哥哥", "His brother"], ["老师", "His teacher"]], "para": 1, "quote": "武松要去阳谷县看望哥哥"}
+]

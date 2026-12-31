@@ -1,0 +1,5 @@
+[
+  {"q": "十二生肖里，谁排第一？", "qEn": "Which animal is first in the zodiac?", "choices": [["老鼠", "The rat"], ["龙", "The dragon"]], "para": 24, "quote": "老鼠第一。牛第二"},
+  {"q": "老鼠叫猫起床了吗？", "qEn": "Did the rat wake the cat?", "choices": [["没有叫", "No"], ["叫了", "Yes"]], "para": 12, "quote": "不叫猫了"},
+  {"q": "龙在路上为人间做了什么？", "qEn": "What did the dragon do for people on the way?", "choices": [["下雨", "It made rain"], ["唱歌", "It sang"]], "para": 28, "quote": "龙停了下来，为人间降了一场大雨"}
+]

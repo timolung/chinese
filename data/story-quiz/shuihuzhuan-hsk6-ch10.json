@@ -1,0 +1,5 @@
+[
+  {"q": "李逵作战时手里拿什么？", "qEn": "What does Li Kui hold in battle?", "choices": [["两把斧头", "Two axes"], ["两把扇子", "Two fans"]], "para": 1, "quote": "作战时手持两把大板斧"},
+  {"q": "李逵下山去接谁？", "qEn": "Whom did Li Kui go down the mountain to fetch?", "choices": [["母亲", "His mother"], ["妻子", "His wife"]], "para": 8, "quote": "下山去接她到梁山过好日子"},
+  {"q": "李逵杀了几只老虎？", "qEn": "How many tigers did Li Kui kill?", "choices": [["四只", "Four"], ["一只", "One"]], "para": 14, "quote": "他杀了四只老虎"}
+]

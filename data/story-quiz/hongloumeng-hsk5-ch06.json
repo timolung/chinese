@@ -1,0 +1,5 @@
+[
+  {"q": "贾家为了迎接谁建了大花园？", "qEn": "For whose visit did the Jias build the great garden?", "choices": [["元春", "Yuanchun"], ["皇帝", "The emperor"]], "para": 3, "quote": "为了迎接元春的到来，贾家决定做一件大事"},
+  {"q": "黛玉住的地方种满了什么？", "qEn": "What grows all around where Daiyu lives?", "choices": [["竹子", "Bamboo"], ["桃花", "Peach blossoms"]], "para": 45, "quote": "黛玉的潇湘馆周围种满了竹子"},
+  {"q": "宝钗的房间是什么样子的？", "qEn": "What is Baochai's room like?", "choices": [["很简单", "Very plain"], ["很华丽", "Very fancy"]], "para": 46, "quote": "她的房间布置得简简单单的"}
+]

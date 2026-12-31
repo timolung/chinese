@@ -1,0 +1,5 @@
+[
+  {"q": "兔子是怎么死的？", "qEn": "How did the rabbit die?", "choices": [["撞在树桩上", "It ran into a stump"], ["被狗咬了", "A dog bit it"]], "para": 1, "quote": "竟然一头撞在了那个树桩上"},
+  {"q": "从第二天起，农夫每天做什么？", "qEn": "What did the farmer do every day after that?", "choices": [["坐着等兔子", "Sat waiting for a rabbit"], ["去别的地方找兔子", "Looked for rabbits elsewhere"]], "para": 4, "quote": "他每天清晨就搬一个凳子坐到树桩旁边"},
+  {"q": "后来他又等到兔子了吗？", "qEn": "Did another rabbit ever come?", "choices": [["没有", "No"], ["等到了", "Yes"]], "para": 5, "quote": "但再也没有兔子来"}
+]

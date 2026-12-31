@@ -1,0 +1,5 @@
+[
+  {"q": "吴用以前是做什么的？", "qEn": "What was Wu Yong before?", "choices": [["老师", "A teacher"], ["商人", "A merchant"]], "para": 1, "quote": "吴用原是一个乡村教书先生"},
+  {"q": "晁盖等人假扮成卖什么的？", "qEn": "What did Chao Gai's men pretend to sell?", "choices": [["枣子", "Dates"], ["衣服", "Clothes"]], "para": 9, "quote": "几个推着车子贩卖枣子的商人"},
+  {"q": "药放在哪一桶酒里？", "qEn": "Which bucket of wine was drugged?", "choices": [["第二桶", "The second"], ["第一桶", "The first"]], "para": 14, "quote": "有人已经偷偷地在第二桶酒里放了蒙汗药"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "贾谊把他写的文章投进了哪里？", "qEn": "Where did Jia Yi throw what he had written?", "choices": [["江里", "Into the river"], ["火里", "Into the fire"]], "para": 1, "quote": "投进江水里祭奠他"},
+  {"q": "端午节是农历哪一天？", "qEn": "Which lunar date is the Dragon Boat Festival?", "choices": [["五月初五", "The fifth of the fifth month"], ["八月十五", "The fifteenth of the eighth month"]], "para": 5, "quote": "每年农历五月初五"},
+  {"q": "鲁迅称赞的是哪本书？", "qEn": "Which book did Lu Xun praise?", "choices": [["《史记》", "Records of the Historian"], ["《九歌》", "The Nine Songs"]], "para": 2, "quote": "后来鲁迅称赞《史记》"}
+]

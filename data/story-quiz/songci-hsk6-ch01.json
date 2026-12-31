@@ -1,0 +1,5 @@
+[
+  {"q": "词的每一句都一样长吗？", "qEn": "Are all lines of a ci the same length?", "choices": [["不一样长", "No"], ["一样长", "Yes"]], "para": 0, "quote": "词的每一句长度不固定"},
+  {"q": "苏轼是哪一派的代表？", "qEn": "Which school does Su Shi represent?", "choices": [["豪放派", "The bold school"], ["婉约派", "The delicate school"]], "para": 2, "quote": "一是以苏轼和辛弃疾为代表的“豪放派”"},
+  {"q": "这本书选了多少首宋词？", "qEn": "How many Song ci does this book include?", "choices": [["十六首", "Sixteen"], ["六十首", "Sixty"]], "para": 5, "quote": "本书选取了十六首最具代表性的宋词名作"}
+]

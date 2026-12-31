@@ -1,0 +1,5 @@
+[
+  {"q": "这一部分是屈原什么时候写的？", "qEn": "When did Qu Yuan write this part?", "choices": [["被流放以后", "After he was banished"], ["小时候", "As a child"]], "para": 7, "quote": "这一部分写于他被流放之后"},
+  {"q": "“虽九死其犹未悔”是什么意思？", "qEn": "What does 虽九死其犹未悔 mean?", "choices": [["死九次也不后悔", "No regret even after nine deaths"], ["死一次就会后悔", "Regret after one death"]], "para": 12, "quote": "即使为此死上九次也不会后悔"},
+  {"q": "诗里的“众女”指的是谁？", "qEn": "Who are \"the many women\" in the poem?", "choices": [["奸臣", "The wicked officials"], ["楚怀王", "King Huai of Chu"]], "para": 13, "quote": "这里的\"众女\"指的是那些奸臣"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "大家怎么决定走还是不走？", "qEn": "How did people decide whether to leave?", "choices": [["投票", "By a vote"], ["听副市长的", "By the vice mayor's order"]], "para": 13, "quote": "我们投票吧"},
+  {"q": "投票的结果是什么？", "qEn": "What was the result of the vote?", "choices": [["不走", "To stay"], ["走", "To leave"]], "para": 26, "quote": "不愿意走的，三千零八十六票"},
+  {"q": "投票以后，小云和爷爷去了哪里？", "qEn": "Where did Xiaoyun and Grandpa go after the vote?", "choices": [["机关楼", "The tower"], ["医院", "The hospital"]], "para": 32, "quote": "看着黑暗里的机关楼"}
+]

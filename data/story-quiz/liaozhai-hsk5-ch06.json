@@ -1,0 +1,5 @@
+[
+  {"q": "朱尔旦请谁喝酒？", "qEn": "Whom did Zhu Erdan invite to drink?", "choices": [["陆判官", "Judge Lu"], ["吴小姐", "Miss Wu"]], "para": 14, "quote": "朱尔旦和阴间的陆判官成了酒友"},
+  {"q": "陆判官给朱尔旦换了什么？", "qEn": "What did Judge Lu replace in Zhu Erdan?", "choices": [["心", "His heart"], ["手", "His hands"]], "para": 23, "quote": "把一颗晶莹剔透的新心脏放进了朱尔旦的胸腔"},
+  {"q": "朱尔旦的妻子早上发现了什么？", "qEn": "What did Zhu's wife find in the morning?", "choices": [["自己的脸变了", "Her face had changed"], ["家里没有镜子", "There was no mirror at home"]], "para": 30, "quote": "她看到镜子里的脸——一张完全陌生的"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "陈士成在榜上找到自己的名字了吗？", "qEn": "Did Chen Shicheng find his name on the list?", "choices": [["没有", "No"], ["找到了", "Yes"]], "para": 0, "quote": "陈士成在榜上终于没有见"},
+  {"q": "陈士成在家里挖地，想找什么？", "qEn": "What was Chen Shicheng digging for at home?", "choices": [["银子", "Silver"], ["水", "Water"]], "para": 18, "quote": "祖宗埋着无数的银子"},
+  {"q": "最后，人们在哪里发现了一个死人？", "qEn": "Where was a dead man found in the end?", "choices": [["湖里", "In a lake"], ["山里", "In the mountains"]], "para": 37, "quote": "有人在离西门十五里的万流湖里看见一个浮尸"}
+]

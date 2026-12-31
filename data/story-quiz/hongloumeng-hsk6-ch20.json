@@ -1,0 +1,5 @@
+[
+  {"q": "石头的表面刻满了什么？", "qEn": "What covered the surface of the stone?", "choices": [["文字", "Writing"], ["花", "Flowers"]], "para": 3, "quote": "它的表面刻满了密密麻麻的文字"},
+  {"q": "谁把石头上的文字抄了下来？", "qEn": "Who copied down the words on the stone?", "choices": [["空空道人", "The Taoist Kongkong"], ["贾宝玉", "Jia Baoyu"]], "para": 17, "quote": "一个被称为空空道人的修行人路过了青埂峰"},
+  {"q": "《红楼梦》的作者曹雪芹是什么时候的人？", "qEn": "When did Cao Xueqin, the author of Dream of the Red Chamber, live?", "choices": [["清代", "Qing dynasty"], ["现代", "Modern times"]], "para": 25, "quote": "是清代作家曹雪芹"}
+]

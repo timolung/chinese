@@ -1,0 +1,5 @@
+[
+  {"q": "孙悟空要借什么去灭火？", "qEn": "What did Sun Wukong want to borrow to put out the fire?", "choices": [["芭蕉扇", "The banana-leaf fan"], ["金箍棒", "The golden staff"]], "para": 25, "quote": "想见铁扇公主，借一下芭蕉扇"},
+  {"q": "第二次借扇时，孙悟空到了哪里？", "qEn": "Where did Sun Wukong get to on his second try?", "choices": [["铁扇公主的肚子里", "Inside the princess's belly"], ["玉帝的桌子上", "On the Jade Emperor's table"]], "para": 43, "quote": "孙悟空就这样跟着茶水一起进了她的肚子"},
+  {"q": "铁扇公主第一次给他的扇子是真的吗？", "qEn": "Was the first fan the princess gave him real?", "choices": [["是假的", "No, a fake"], ["是真的", "Yes"]], "para": 58, "quote": "那把扇子是假的"}
+]

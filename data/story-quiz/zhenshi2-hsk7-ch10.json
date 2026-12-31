@@ -1,0 +1,5 @@
+[
+  {"q": "哪种水果治好了坏血病？", "qEn": "Which fruit cured scurvy?", "choices": [["橘子", "Oranges"], ["苹果", "Apples"]], "para": 11, "quote": "第五组每天吃两个橘子、一个柠檬"},
+  {"q": "林德选了多少个水手来试？", "qEn": "How many sailors did Lind choose?", "choices": [["十二个", "Twelve"], ["一百个", "A hundred"]], "para": 11, "quote": "他选了十二个水手"},
+  {"q": "安森出去的时候带了一千九百人，死了多少？", "qEn": "Of Anson's 1,900 men, how many died?", "choices": [["大约一千四百个", "About 1,400"], ["只有几个", "Only a few"]], "para": 8, "quote": "死了大约一千四百个"}
+]

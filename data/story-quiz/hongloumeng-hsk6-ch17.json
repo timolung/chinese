@@ -1,0 +1,5 @@
+[
+  {"q": "贾家决定让宝玉娶谁？", "qEn": "Whom did the Jias decide Baoyu would marry?", "choices": [["宝钗", "Baochai"], ["黛玉", "Daiyu"]], "para": 1, "quote": "新娘是薛宝钗"},
+  {"q": "宝玉丢了什么？", "qEn": "What did Baoyu lose?", "choices": [["通灵宝玉", "His magic jade"], ["一本书", "A book"]], "para": 11, "quote": "他的通灵宝玉在某一天莫名其妙地丢失了"},
+  {"q": "“调包”的计策是谁提出来的？", "qEn": "Who came up with the switching plan?", "choices": [["凤姐", "Xifeng"], ["贾政", "Jia Zheng"]], "para": 67, "quote": "凤姐才提出了调包计"}
+]

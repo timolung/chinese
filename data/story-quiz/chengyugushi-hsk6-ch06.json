@@ -1,0 +1,5 @@
+[
+  {"q": "项羽让士兵把船怎么了？", "qEn": "What did Xiang Yu have done to the boats?", "choices": [["沉到河里", "Sunk in the river"], ["卖给别人", "Sold"]], "para": 4, "quote": "将所有渡河的船只全部凿穿沉入河底"},
+  {"q": "每个士兵可以带几天的干粮？", "qEn": "How many days of food could each soldier carry?", "choices": [["三天", "Three"], ["三十天", "Thirty"]], "para": 4, "quote": "每个士兵只准携带三日的干粮"},
+  {"q": "最后，秦军怎么样了？", "qEn": "What happened to the Qin army?", "choices": [["被打败了", "It was defeated"], ["打赢了", "It won"]], "para": 9, "quote": "秦军被打得溃不成军"}
+]

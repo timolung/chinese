@@ -1,0 +1,5 @@
+[
+  {"q": "司马懿觉得诸葛亮最大的弱点是什么？", "qEn": "What did Sima Yi see as Zhuge Liang's greatest weakness?", "choices": [["粮草补给", "Supplies"], ["军事才能", "Military talent"]], "para": 10, "quote": "诸葛亮的最大弱点不在军事才能，而在后勤补给"},
+  {"q": "诸葛亮发明了什么来运粮草？", "qEn": "What did Zhuge Liang invent to carry grain?", "choices": [["木牛流马", "Wooden oxen and gliding horses"], ["大船", "Big ships"]], "para": 14, "quote": "发明了一种前所未有的运输工具——木牛流马"},
+  {"q": "两军在渭水边对峙时，谁一直不出来打？", "qEn": "When the armies faced off by the Wei River, who refused to fight?", "choices": [["司马懿", "Sima Yi"], ["诸葛亮", "Zhuge Liang"]], "para": 18, "quote": "司马懿在初战失利后立刻收缩防线"}
+]

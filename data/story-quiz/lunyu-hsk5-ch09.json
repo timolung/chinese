@@ -1,0 +1,5 @@
+[
+  {"q": "孔子说自己多大知天命？", "qEn": "At what age did Confucius say he knew heaven's will?", "choices": [["五十岁", "Fifty"], ["二十岁", "Twenty"]], "para": 0, "quote": "五十而知天命"},
+  {"q": "孔子觉得知天命以后还要努力吗？", "qEn": "Does one still have to try after knowing heaven's will?", "choices": [["要尽力", "Yes, do all one can"], ["不用努力", "No need to"]], "para": 2, "quote": "但人必须竭尽所能"},
+  {"q": "孔子停止过追求道德理想吗？", "qEn": "Did Confucius ever stop pursuing his moral ideal?", "choices": [["从来没有", "Never"], ["早就停止了", "Yes, early on"]], "para": 4, "quote": "他从未停止对道德理想的追求"}
+]

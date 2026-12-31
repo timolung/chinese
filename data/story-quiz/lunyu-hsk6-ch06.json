@@ -1,0 +1,5 @@
+[
+  {"q": "孔子听了音乐以后，三个月不知道什么？", "qEn": "After hearing the music, what did Confucius not notice for three months?", "choices": [["肉的味道", "The taste of meat"], ["时间", "The time"]], "para": 1, "quote": "三月不知肉味"},
+  {"q": "颜渊去世时，孔子怎么样？", "qEn": "How was Confucius when Yan Yuan died?", "choices": [["非常伤心", "Heartbroken"], ["很平静", "Calm"]], "para": 1, "quote": "弟子颜渊去世，他悲恸欲绝"},
+  {"q": "孔子批评了哪个不用功的弟子？", "qEn": "Which lazy student did Confucius scold?", "choices": [["宰予", "Zai Yu"], ["颜渊", "Yan Yuan"]], "para": 1, "quote": "他也会对不用功的宰予大加训斥"}
+]

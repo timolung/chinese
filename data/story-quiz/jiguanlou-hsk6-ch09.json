@@ -1,0 +1,5 @@
+[
+  {"q": "小云在机关楼里修什么？", "qEn": "What did Xiaoyun fix in the tower?", "choices": [["一个木盒", "A wooden box"], ["一扇窗户", "A window"]], "para": 18, "quote": "小云把最后一点儿木头削掉，吹了吹，把木盒放回洞里"},
+  {"q": "钟响了以后，大家去了哪里？", "qEn": "Where did everyone go when the bell rang?", "choices": [["山上", "Up the mountain"], ["海边", "To the sea"]], "para": 22, "quote": "快出来！往山上走"},
+  {"q": "最后，地动了吗？", "qEn": "Did the earth shake in the end?", "choices": [["动了", "Yes"], ["没有动", "No"]], "para": 32, "quote": "地动了。"}
+]

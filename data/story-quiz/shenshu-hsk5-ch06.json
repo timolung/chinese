@@ -1,0 +1,5 @@
+[
+  {"q": "夜里提着桶来到树下的是谁？", "qEn": "Who came to the tree at night with a bucket?", "choices": [["打扫的老人", "The old man who cleans"], ["高经理", "Manager Gao"]], "para": 6, "quote": "是旅馆里那位打扫的老人"},
+  {"q": "老人往土里倒的是什么？", "qEn": "What did the old man pour on the soil?", "choices": [["干净的水", "Clean water"], ["盐水", "Salt water"]], "para": 10, "quote": "不是盐水。是干净的水"},
+  {"q": "那三章小说是谁写的？", "qEn": "Who wrote the three chapters?", "choices": [["打扫的老人", "The old man who cleans"], ["白老师", "Teacher Bai"]], "para": 13, "quote": "那三章小说，也是您写的"}
+]

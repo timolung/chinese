@@ -1,0 +1,5 @@
+[
+  {"q": "朝廷派梁山好汉去打谁？", "qEn": "Whom did the court send the Liangshan heroes to fight?", "choices": [["方腊", "Fang La"], ["张顺", "Zhang Shun"]], "para": 1, "quote": "最重要的一次是征讨方腊"},
+  {"q": "武松在战斗中失去了什么？", "qEn": "What did Wu Song lose in battle?", "choices": [["一条胳膊", "An arm"], ["一条腿", "A leg"]], "para": 6, "quote": "武松在一次战斗中失去了一条胳膊"},
+  {"q": "活着回来的好汉有多少？", "qEn": "How many heroes came back alive?", "choices": [["三十多个", "Thirty-odd"], ["一百零八个", "A hundred and eight"]], "para": 10, "quote": "活着回来的只剩下了三十多个人"}
+]

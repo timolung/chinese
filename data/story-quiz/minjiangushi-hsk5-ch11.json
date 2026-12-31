@@ -1,0 +1,5 @@
+[
+  {"q": "鲧用什么方法治水？", "qEn": "How did Gun fight the flood?", "choices": [["筑堤坝", "By building dams"], ["挖河道", "By digging channels"]], "para": 5, "quote": "哪里有洪水就在哪里筑堤坝"},
+  {"q": "大禹治水用了多少年？", "qEn": "How many years did Yu work on the flood?", "choices": [["十三年", "Thirteen"], ["三年", "Three"]], "para": 19, "quote": "大禹花了整整十三年来完成它"},
+  {"q": "大禹经过家门口时，进去了吗？", "qEn": "Did Yu go in when he passed his home?", "choices": [["没有进去", "No"], ["进去了", "Yes"]], "para": 26, "quote": "三过家门而不入。"}
+]

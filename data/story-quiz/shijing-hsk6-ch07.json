@@ -1,0 +1,5 @@
+[
+  {"q": "诗里，对方送了木瓜，“我”送什么？", "qEn": "In the poem, what do I give in return for a quince?", "choices": [["美玉", "Fine jade"], ["一匹马", "A horse"]], "para": 5, "quote": "你把木瓜送给我，我拿美玉回赠你"},
+  {"q": "“我”希望两个人怎么样？", "qEn": "What do I hope for the two of us?", "choices": [["永远相好", "To be close forever"], ["以后不见面", "Never to meet again"]], "para": 10, "quote": "诗人想要的恰恰不是“互不相欠”，而是“永以为好”"},
+  {"q": "成语“投桃报李”是从《木瓜》来的吗？", "qEn": "Does the idiom 投桃报李 come from this poem?", "choices": [["不是，是从《抑》来的", "No, from the poem \"Yi\""], ["是", "Yes"]], "para": 13, "quote": "《大雅》里有一首诗叫《抑》"}
+]

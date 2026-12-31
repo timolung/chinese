@@ -1,0 +1,5 @@
+[
+  {"q": "道士想向乡下人要什么？", "qEn": "What did the Taoist ask the countryman for?", "choices": [["一只梨", "A pear"], ["一碗水", "A bowl of water"]], "para": 3, "quote": "可否布施一只梨给贫道解渴"},
+  {"q": "道士把梨核种下去以后怎么了？", "qEn": "What happened after the Taoist planted the pear core?", "choices": [["长出了一棵梨树", "A pear tree grew"], ["什么也没长出来", "Nothing grew"]], "para": 25, "quote": "整棵梨树此时已经有两丈多高"},
+  {"q": "最后，乡下人车上的梨还在吗？", "qEn": "Were the pears still on the cart in the end?", "choices": [["都没有了", "No, all gone"], ["都还在", "Yes, all there"]], "para": 36, "quote": "一车梨，一只不剩"}
+]

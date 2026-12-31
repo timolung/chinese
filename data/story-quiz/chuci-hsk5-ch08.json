@@ -1,0 +1,5 @@
+[
+  {"q": "《九歌》一共有多少篇？", "qEn": "How many pieces are in the \"Nine Songs\"?", "choices": [["十一篇", "Eleven"], ["九篇", "Nine"]], "para": 1, "quote": "实际上包含十一篇作品"},
+  {"q": "东君是什么神？", "qEn": "What god is Dongjun?", "choices": [["太阳神", "The sun god"], ["黄河之神", "The god of the Yellow River"]], "para": 2, "quote": "祭祀太阳神"},
+  {"q": "《九歌》表演的时候有音乐吗？", "qEn": "Was there music when the \"Nine Songs\" were performed?", "choices": [["有", "Yes"], ["没有", "No"]], "para": 12, "quote": "《九歌》原本就是配合音乐和跳舞的歌词"}
+]

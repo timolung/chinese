@@ -1,0 +1,5 @@
+[
+  {"q": "写这首词时，李清照的丈夫还在吗？", "qEn": "Was Li Qingzhao's husband still alive then?", "choices": [["已经去世了", "No, he had died"], ["还在她身边", "Yes, at her side"]], "para": 15, "quote": "此时她已经失去了丈夫赵明诚"},
+  {"q": "这首词写的是哪个季节？", "qEn": "Which season is this poem about?", "choices": [["秋天", "Autumn"], ["春天", "Spring"]], "para": 16, "quote": "深秋的某一天"},
+  {"q": "词人一个人在窗边等什么？", "qEn": "What is she waiting for at the window?", "choices": [["天黑", "For dark"], ["下雪", "For snow"]], "para": 24, "quote": "一个人守着窗户，等待着天黑"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "李白写这首诗的时候住在哪里？", "qEn": "Where was Li Bai staying when he wrote this?", "choices": [["扬州的旅店", "An inn in Yangzhou"], ["四川的家里", "At home in Sichuan"]], "para": 7, "quote": "独自住在扬州的旅店里"},
+  {"q": "诗人以为地上的月光是什么？", "qEn": "What did the poet take the moonlight for?", "choices": [["霜", "Frost"], ["水", "Water"]], "para": 4, "quote": "我还以为是地上结了一层霜"},
+  {"q": "诗人低下头时想起了什么？", "qEn": "What did he think of when he lowered his head?", "choices": [["故乡", "His hometown"], ["工作", "His work"]], "para": 4, "quote": "低下头去，想起了远方的故乡"}
+]

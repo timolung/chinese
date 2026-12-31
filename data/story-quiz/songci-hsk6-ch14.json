@@ -1,0 +1,5 @@
+[
+  {"q": "辛弃疾写这首词时多大？", "qEn": "How old was Xin Qiji when he wrote this?", "choices": [["六十五岁", "Sixty-five"], ["二十五岁", "Twenty-five"]], "para": 15, "quote": "辛弃疾已经六十五岁"},
+  {"q": "廉颇当着使者的面做了什么？", "qEn": "What did Lian Po do in front of the envoy?", "choices": [["吃了很多", "Ate a great deal"], ["唱了一首歌", "Sang a song"]], "para": 19, "quote": "当着使者的面吃了一斗米、十斤肉"},
+  {"q": "后来朝廷北伐，结果怎么样？", "qEn": "How did the court's northern campaign end?", "choices": [["大败", "A great defeat"], ["大胜", "A great victory"]], "para": 20, "quote": "仓促发动了北伐，结果大败"}
+]

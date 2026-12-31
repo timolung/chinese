@@ -1,0 +1,5 @@
+[
+  {"q": "有人拿着葫芦叫你，你答应了会怎么样？", "qEn": "If someone holding the gourd calls you and you answer, what happens?", "choices": [["被吸进去", "You are sucked in"], ["变成猴子", "You turn into a monkey"]], "para": 5, "quote": "便会被吸入其中，顷刻化为脓水"},
+  {"q": "孙悟空骗小妖说他的葫芦能装什么？", "qEn": "What did Sun Wukong say his gourd could hold?", "choices": [["天", "The sky"], ["大海", "The sea"]], "para": 33, "quote": "我的葫芦——可以装天"},
+  {"q": "金角和银角是谁的童子？", "qEn": "Whose servant boys are Golden Horn and Silver Horn?", "choices": [["太上老君的", "Taishang Laojun's"], ["观音的", "Guanyin's"]], "para": 3, "quote": "他们原是太上老君身边看守金银炼丹炉的两个童子"}
+]

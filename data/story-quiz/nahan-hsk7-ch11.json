@@ -1,0 +1,5 @@
+[
+  {"q": "阿Q和王胡一起捉什么？", "qEn": "What were Ah Q and Wang Hu catching?", "choices": [["虱子", "Lice"], ["老鼠", "Mice"]], "para": 4, "quote": "看见王胡在那里赤着膊捉虱子"},
+  {"q": "阿Q和王胡打架，谁赢了？", "qEn": "Who won the fight, Ah Q or Wang Hu?", "choices": [["王胡", "Wang Hu"], ["阿Q", "Ah Q"]], "para": 15, "quote": "又用力的一推，至于阿Q跌出六尺多远"},
+  {"q": "阿Q叫谁“假洋鬼子”？", "qEn": "Whom did Ah Q call the \"Fake Foreign Devil\"?", "choices": [["钱太爷的大儿子", "Mr. Qian's eldest son"], ["酒店的老板", "The wine shop owner"]], "para": 18, "quote": "偏称他“假洋鬼子”"}
+]

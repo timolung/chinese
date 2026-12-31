@@ -1,0 +1,5 @@
+[
+  {"q": "宋江的外号叫什么？", "qEn": "What is Song Jiang's nickname?", "choices": [["及时雨", "Timely Rain"], ["黑旋风", "Black Whirlwind"]], "para": 0, "quote": "宋江外号叫“及时雨”"},
+  {"q": "李逵拿了宋江的钱以后怎么了？", "qEn": "What happened with the money Li Kui took?", "choices": [["输光了", "He lost it all"], ["买了书", "He bought books"]], "para": 3, "quote": "没想到两把就输光了"},
+  {"q": "在水里打，谁赢了？", "qEn": "Who won the fight in the water?", "choices": [["张顺", "Zhang Shun"], ["李逵", "Li Kui"]], "para": 6, "quote": "李逵喝了一肚子江水"}
+]

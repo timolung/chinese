@@ -1,0 +1,5 @@
+[
+  {"q": "哪位词人在月下追问宇宙？", "qEn": "Which poet asked about the universe under the moon?", "choices": [["苏轼", "Su Shi"], ["柳永", "Liu Yong"]], "para": 1, "quote": "苏轼在月下追问宇宙的真相"},
+  {"q": "陆游把悔恨写在了几个字里？", "qEn": "Into how many characters did Lu You put his regret?", "choices": [["六个", "Six"], ["一百个", "A hundred"]], "para": 1, "quote": "陆游把一生的悔恨浓缩在了六个字中"},
+  {"q": "词牌对字数有要求吗？", "qEn": "Does a tune pattern set the number of characters?", "choices": [["有", "Yes"], ["没有", "No"]], "para": 4, "quote": "每一个词牌都有固定的字数"}
+]
