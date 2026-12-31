@@ -92,7 +92,7 @@ export function PracticeSetup() {
           <select
             value={deckKey.startsWith("section:") ? deckKey : ""}
             onChange={(e) => e.target.value && setDeckKey(e.target.value as DeckKey)}
-            className={pill(deckKey.startsWith("section:")) + " bg-transparent"}
+            className={pill(deckKey.startsWith("section:"))}
           >
             <option value="">Section…</option>
             {sections.map((s) => (

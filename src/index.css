@@ -138,11 +138,11 @@ html:has(.session-viewport, .login-dialog) body {
   font-feature-settings: "ss01" on;
 }
 
-/* Keyboard focus ring — on-brand sage, visible only for tab users. */
+/* Keyboard focus ring, on-brand sage. A tapped <select> gets it too. It follows the
+   element's own corners: a radius here would change the shape of what is focused. */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 /* Header panda roll — tap it and it spins a full turn in place. */
