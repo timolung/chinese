@@ -84,7 +84,7 @@ export function Town({ look, signs, up, now = false, later = false, isNew = fals
           return (
             <g key={i} onClick={onBuilding && (() => onBuilding(i))} className={onBuilding && "cursor-pointer"}>
               {i === peek && i < up ? <Peek building={building} x={x} y={y} /> : null}
-              {plan && stop ? <Disc building={building} x={x} y={y} /> : null}
+              {plan && stop ? <Disc building={building} x={x} y={y} quiet={stop.quiet} /> : null}
               <g className={plan ? "town-plan" : isNew && i === up - 1 ? "town-up" : undefined}
                 style={{ transformOrigin: `${x}px ${y}px` }}
                 dangerouslySetInnerHTML={{
