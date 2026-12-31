@@ -5,7 +5,7 @@ import type { Vocab } from "../data/types.ts";
 import { grammarQuestion, type GrammarData, type GrammarQuestion } from "../grammar-question/pick.ts";
 import type { Run } from "../lesson/engine.ts";
 import { extraDue } from "../lesson/extras.ts";
-import { askedGrammarIds, shownMeanings } from "../lesson/extrasStore.ts";
+import { askedGrammarIds } from "../data/extrasStore.ts";
 import { studied, type Data } from "../select-all/rounds.ts";
 import type { BuildCtx } from "../sentence-practice/buildItems.ts";
 import { unknownCount } from "../sentences/rank.ts";
@@ -22,13 +22,13 @@ export function lessonExtra(ctx: BuildCtx, run: Run, data: Data, grammar: Gramma
   const { progress, rng } = ctx;
   const due = extraDue(run);
   if (due === "back") {
-    const back = wordBack(ctx, run, shownMeanings(progress));
+    const back = wordBack(ctx, run);
     return back && { kind: "back", back };
   }
   if (due === "askBack") {
-    const { id, meaning, shown } = run.back!;
+    const { id, meaning, shown, used = [] } = run.back!;
     const word = ctx.vocabById.get(id);
-    const question = word && meaningQuestion(ctx, studied(ctx.vocab, progress), data, word, rng, { meaning, shown });
+    const question = word && meaningQuestion(ctx, studied(ctx.vocab, progress), data, word, rng, { meaning, not: [shown, ...used] });
     if (question) return { kind: "askBack", word, question };
   }
   if (due === "askBack" || due === "grammar") {

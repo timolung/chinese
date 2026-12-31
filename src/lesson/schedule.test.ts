@@ -110,10 +110,10 @@ describe("words to review tomorrow", () => {
   });
 
   it("include any that ran out of tries", () => {
-    // Right, then close, over and over: no miss, and it never gets through part 3.
+    // Close, over and over: no miss, and it never gets through part 3.
     let run = startRun(["w"]);
     for (let i = 0; i < 3 + MAX_TRIES; i++)
-      run = step(run, { outcome: i > 2 && i % 2 === 1 ? "partial" : "correct" }, () => true);
+      run = step(run, { outcome: i > 2 ? "partial" : "correct" }, () => true);
     expect(run.words[0]).toMatchObject({ misses: 0, stuck: true });
     expect(reviewTomorrow(run.words[0], "partial")).toBe(true);
   });

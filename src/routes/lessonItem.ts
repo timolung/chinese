@@ -1,5 +1,5 @@
 // An exercise for a lesson word, and which sentence it uses:
-//   1. the sentence just missed, once more; after that, other ones
+//   1. the sentence just missed, once more; after that, other ones of the same meaning
 //   2. one it hasn't had in this lesson or earlier times through it, then
 //      the one from an earlier time it had longest ago, if easy enough
 //   3. any it hasn't had in this lesson, then the one it had longest ago
@@ -18,7 +18,7 @@ const EASY = 3;
 
 export function lessonItem(
   ctx: BuildCtx,
-  word: Pick<WordRun, "id" | "used" | "seen" | "retry">,
+  word: Pick<WordRun, "id" | "used" | "seen" | "retry" | "missed">,
   type: ExerciseType,
   peers?: Vocab[], // the lesson's words, to mix into the choices
 ): Item | null {
@@ -28,6 +28,11 @@ export function lessonItem(
 
   const missed = retry && ctx.corpus.byId.get(retry);
   const text = ctx.vocabById.get(id)?.simplified;
+  const same = word.missed && text && !retry && sameMeaning(ctx, text, word.missed);
+  if (same) {
+    const item = lessonItem(same, { ...word, missed: undefined }, type, peers);
+    if (item) return item;
+  }
   if (missed && text) {
     const item = make([], Infinity, onlySentence(ctx, text, missed));
     if (item) return item;
@@ -42,6 +47,20 @@ export function lessonItem(
     if (item) return item;
   }
   return null;
+}
+
+// The context with only the word's sentences that use it as this one does; null if it has one meaning.
+function sameMeaning(ctx: BuildCtx, text: string, sentence: string): BuildCtx | null {
+  const meanings = ctx.meanings?.(text) ?? [];
+  if (meanings.length < 2) return null;
+  // One not sorted by meaning counts as the main one.
+  const of = (id: string) => meanings.find((m) => m.s.includes(id)) ?? meanings[0];
+  const some = (ctx.corpus.byWord.get(text) ?? []).filter((s) => of(s.id) === of(sentence));
+  return {
+    ...ctx,
+    corpus: { ...ctx.corpus, byWord: new Map(ctx.corpus.byWord).set(text, some) },
+    meanings: (w) => (w === text ? [of(sentence)] : (ctx.meanings?.(w) ?? [])),
+  };
 }
 
 // Whether the word has a sentence to fill in besides this one.

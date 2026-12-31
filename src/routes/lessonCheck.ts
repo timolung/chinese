@@ -32,20 +32,32 @@ export function lessonCheck(
   const pool = [...vocab.filter((v) => inLesson.has(v.id)), ...studied(vocab, progress)];
   for (const check of due) {
     const word = vocabById.get(check.id);
-    if (!word) continue;
-    if (check.kind !== "tone") {
-      const make = check.kind === "sound" ? soundRound : meaningRound;
-      const round = make(pool, data, rand, NONE, word);
-      if (round) return { check, round };
-      continue;
-    }
-    // More than one way to say it: which ones, instead of the tone of one.
-    const round = readingRound(pool, data, rand, NONE, word);
-    if (round) return { check, round };
-    const meaning = ctx && meaningQuestion(ctx, pool, data, word, rand);
-    if (meaning) return { check, round: null, word, meaning };
-    const syllables = splitSyllables(word.pinyin, [...word.simplified].length);
-    if (syllables) return { check, round: null, word, syllables };
+    const item = word && makeCheck(check, word, pool, data, rand, ctx);
+    if (item) return item;
   }
   return null;
+}
+
+// about: the meaning and sentence to ask about again.
+export function makeCheck(
+  check: Check,
+  word: Vocab,
+  pool: Vocab[],
+  data: Data,
+  rand: Rand,
+  ctx?: BuildCtx,
+  about?: { meaning: string; only: string },
+): LessonCheck | null {
+  if (check.kind !== "tone") {
+    const make = check.kind === "sound" ? soundRound : meaningRound;
+    const round = make(pool, data, rand, NONE, word);
+    return round && { check, round };
+  }
+  // More than one way to say it: which ones, instead of the tone of one.
+  const round = readingRound(pool, data, rand, NONE, word);
+  if (round) return { check, round };
+  const meaning = ctx && meaningQuestion(ctx, pool, data, word, rand, about);
+  if (meaning) return { check, round: null, word, meaning };
+  const syllables = splitSyllables(word.pinyin, [...word.simplified].length);
+  return syllables && { check, round: null, word, syllables };
 }

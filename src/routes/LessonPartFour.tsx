@@ -10,6 +10,7 @@ import { gameRecord } from "../games/scores.ts";
 import type { Run } from "../lesson/engine.ts";
 import { afterQuestion } from "../lesson/fire.ts";
 import { FlashStep } from "../lesson/FlashStep.tsx";
+import { missed } from "../lesson/redo.ts";
 import { cardDone, otherWords, scoreToReach } from "../lesson/partFour.ts";
 import { applyExtraRating, extraRating, OUTCOME } from "../lesson/schedule.ts";
 import { MixUpStep } from "../mix-ups/MixUpStep.tsx";
@@ -28,12 +29,14 @@ export function LessonPartFour({
   run,
   ctx,
   header,
+  redo,
   onRun,
   onDone,
 }: {
   run: Run;
   ctx: BuildCtx;
   header: (place?: Place) => ReactNode;
+  redo: ReactNode; // what was missed, after the cards; null when there is nothing
   onRun: (next: Run) => void;
   onDone: () => void;
 }) {
@@ -60,7 +63,8 @@ export function LessonPartFour({
           setAnswered(pair);
           answerMixUp(pair, right);
           recordActivity("drill");
-          onRun(cardDone(run, first!, right ? "correct" : "miss"));
+          const next = cardDone(run, first!, right ? "correct" : "miss");
+          onRun(right ? next : missed(next, { kind: "pair", pair: pairId(pair) }));
         }}
         onNext={() => setAnswered(null)}
       />
@@ -79,12 +83,15 @@ export function LessonPartFour({
           onRate={(rating) => {
             updateProgress(id, (prev) => applyExtraRating(prev, id, rating));
             recordActivity("card");
-            onRun(cardDone(run, id, OUTCOME[rating]));
+            const next = cardDone(run, id, OUTCOME[rating]);
+            onRun(rating === "again" ? missed(next, { kind: "card", id }) : next);
           }}
         />
       </div>
     );
   }
+
+  if (redo) return redo;
 
   const mine = run.words.flatMap((w) => vocabById.get(w.id) ?? []);
   const others = otherWords(run, vocab, progress);

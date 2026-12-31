@@ -22,6 +22,7 @@ export type BuildCtx = {
   progress: Record<string, ProgressRow>;
   rng: Rng;
   meanings?: (word: string) => WordMeaning[]; // those to practice
+  coming?: (word: string) => WordMeaning[]; // locked still, of a level that was reached
 };
 
 const BEGINNER = 200; // words met: the first lessons have 150

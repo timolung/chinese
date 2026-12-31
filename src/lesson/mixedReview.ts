@@ -19,7 +19,8 @@ export function cardDue(run: Run): boolean {
     run.turn - (cards.at(-1)?.turn ?? 0) >= CARD_GAP &&
     run.reviews?.at(-1)?.turn !== run.turn && // never two in a row
     next !== null &&
-    STAGES[next.stage] === "flash"
+    STAGES[next.stage] === "flash" &&
+    !next.returnTo // back for a look, after a miss
   );
 }
 

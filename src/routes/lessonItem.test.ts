@@ -118,7 +118,7 @@ describe("which way round an exercise goes", () => {
     expect(ask({ ...word, translateMisses: 0 }).type).toBe("translate");
   });
 
-  it("asks a missed sentence once more, as a fill-in, then climbs back on others", () => {
+  it("asks a missed sentence once more after the flashcard, then another one", () => {
     const v = vocab.find((x) => (byWord.get(x.simplified) ?? []).length > 10)!;
     let run: Run = { ...startRun([v.id]), part: 2 };
     run = { ...run, words: [{ ...run.words[0], stage: 3, shown: 3 }] };
@@ -131,12 +131,23 @@ describe("which way round an exercise goes", () => {
       run = grade(run, { outcome, sentenceId: item.sentenceId }, () => true);
       return item;
     };
+    const flashcard = () => (run = grade(run, { outcome: "correct" }, () => true));
     const missed = answer("miss");
-    expect(answer("correct")).toMatchObject({ sentenceId: missed.sentenceId, type: "fill" });
-    const built = answer("correct");
-    expect(built.type).toBe("order");
-    const last = answer("correct");
-    expect(new Set([missed, built, last].map((x) => x.sentenceId)).size).toBe(3);
+    flashcard();
+    expect(answer("miss").sentenceId).toBe(missed.sentenceId);
+    flashcard();
+    expect(answer("correct").sentenceId).not.toBe(missed.sentenceId);
     expect(run.words[0].state).toBe("done");
+  });
+
+  it("keeps to the meaning that was missed", () => {
+    const v = vocab.find((x) => (byWord.get(x.simplified) ?? []).length > 10)!;
+    const ids = byWord.get(v.simplified)!.map((s) => s.id);
+    const meanings = [ids.slice(3), ids.slice(0, 3)].map((s, i) => ({ en: [String(i)], hsk: 1, s }));
+    const two = { ...ctx, meanings: (w: string) => (w === v.simplified ? meanings : []) };
+    for (let i = 0; i < 20; i++) {
+      const next = lessonItem(two, { id: v.id, used: [ids[0]], missed: ids[0] }, "fill")!;
+      expect(ids.slice(1, 3)).toContain(next.sentenceId);
+    }
   });
 });

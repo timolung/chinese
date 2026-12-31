@@ -229,13 +229,8 @@ test("a close and a missed translation come back in the same part", async ({ clo
     await press(rating);
   };
   await grade("Close");
-  await isAt(/order|reply|hear/i);
-  await answerSentence(page);
   await grade("Missed");
-  await isAt(/blank/i);
-  await answerSentence(page);
-  await isAt(/order|reply|hear/i);
-  await answerSentence(page);
+  await rateCard(page, "Good");
   await isAt(/^Translate/);
   for (const next of ["Start part 4", "Skip", "Read story"]) {
     const button = page.getByRole("button", { name: next, exact: true });

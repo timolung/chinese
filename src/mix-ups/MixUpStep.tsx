@@ -21,12 +21,14 @@ export function MixUpStep({
   pair,
   ctx,
   header,
+  again = false,
   onAnswer,
   onNext,
 }: {
   pair: Pair; // as it was before the answer
   ctx: BuildCtx;
   header: ReactNode;
+  again?: boolean; // once more, which isn't saved with the pair
   onAnswer: (right: boolean) => void;
   onNext: () => void;
 }) {
@@ -122,7 +124,7 @@ export function MixUpStep({
           );
         })}
       </div>
-      <DaysRight before={pair.n} right={picked === null ? null : picked === a} />
+      {again ? null : <DaysRight before={pair.n} right={picked === null ? null : picked === a} />}
       <BottomBar>
         <button type="button" disabled={!picked} onClick={onNext} className={PRIMARY_BUTTON + " disabled:opacity-40"}>
           Next

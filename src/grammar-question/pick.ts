@@ -46,13 +46,14 @@ export function grammarQuestion(
   known: (s: Sentence) => boolean, // all its words
   asked: Set<string>, // sentence ids, lately
   rand: () => number,
+  only?: string, // the sentence to ask about again
 ): GrammarQuestion | null {
   const pick = <T,>(all: T[]): T => all[Math.floor(rand() * all.length)];
   const shuffled = <T,>(all: T[]): T[] =>
     all.map((x) => [rand(), x] as const).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
   const usable = (id: string) => {
     const s = byId.get(id);
-    return s && !asked.has(id) && known(s) ? s : null;
+    return s && (only ? id === only : !asked.has(id) && known(s)) ? s : null;
   };
   const patterns = data.pattern.filter(usable);
   const orders = data.order.filter((o) => usable(o.s));

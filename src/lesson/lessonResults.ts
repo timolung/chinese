@@ -30,7 +30,7 @@ function awardOf({ words }: Run): Award | null {
 export function resultsOf(run: Run): LessonResults {
   return {
     exercises:
-      run.turn + (run.reviews?.length ?? 0) + (run.cards?.length ?? 0) + (run.partFour?.done ?? 0),
+      run.turn + (run.reviews?.length ?? 0) + (run.cards?.length ?? 0) + (run.partFour?.done ?? 0) + (run.redone ?? 0),
     words: run.words.map((w) => ({
       id: w.id,
       misses: w.misses,

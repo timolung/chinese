@@ -13,8 +13,8 @@ type Saved = { pairs?: Pair[] };
 const change = (to: (pairs: Pair[]) => Pair[]) =>
   changeData<Saved>(ID, (saved) => ({ pairs: to(saved?.pairs ?? []) }));
 
-const pairsIn = (progress: Progress): Pair[] => readData<Saved>(progress[ID])?.pairs ?? [];
-export const duePairs = (progress: Progress): Pair[] => dueOn(pairsIn(progress), localDateKey());
+export const allPairs = (progress: Progress): Pair[] => readData<Saved>(progress[ID])?.pairs ?? [];
+export const duePairs = (progress: Progress): Pair[] => dueOn(allPairs(progress), localDateKey());
 
 export function noteMixUps(mixUps: MixUp[]): void {
   if (mixUps.length > 0) change((pairs) => noted(pairs, mixUps, localDateKey()));
@@ -25,5 +25,5 @@ export const answerMixUp = (pair: Pair, right: boolean): void =>
 
 export function useMixUps(): { all: Pair[]; due: Pair[] } {
   const { data } = useProgress();
-  return useMemo(() => ({ all: pairsIn(data), due: duePairs(data) }), [data]);
+  return useMemo(() => ({ all: allPairs(data), due: duePairs(data) }), [data]);
 }

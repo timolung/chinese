@@ -35,8 +35,6 @@ import { PartDone } from "../lesson/PartDone.tsx";
 import { toNextPart } from "../lesson/partFour.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
 import {
-  applyExtraRating,
-  extraRating,
   OUTCOME,
   reviewTomorrow,
   scheduleRating,
@@ -60,8 +58,13 @@ import { hasOtherFill, stageItem } from "./lessonItem.ts";
 import { lessonStageItem } from "./lessonReply.ts";
 import { lessonCard, lessonReviewItem, lookalikeIn } from "./lessonReviewItem.ts";
 import { duePairs } from "../mix-ups/store.ts";
+import { saveMeaning } from "../data/extrasStore.ts";
+import { meaningHad } from "../lesson/extras.ts";
+import { missed } from "../lesson/redo.ts";
+import { useLessonRedo } from "./useLessonRedo.tsx";
 import { withMixUps } from "./lessonMixUps.ts";
 import { useQuestions } from "../replies/questionStore.ts";
+import { LessonMixedCard } from "./LessonMixedCard.tsx";
 import { LessonPartFour } from "./LessonPartFour.tsx";
 import { LessonSentenceStep } from "./LessonSentenceStep.tsx";
 import { LessonStoryStep } from "./LessonStoryStep.tsx";
@@ -84,12 +87,13 @@ export function LessonSession() {
   const pickCheck = usePicked<LessonCheck>();
   const grammar = useGrammarQuestions();
   const pickExtra = usePicked<LessonExtra>();
+  const redoOf = useLessonRedo();
 
   useEffect(newStreak, [activeId]);
 
   const going = !finished && activeId ? runs[activeId]?.run : undefined;
   useLeaveGuard(
-    going && going.turn > 0 && (openingWord(going) || nextWord(going) || (going.partFour && !atStory(going)))
+    going && going.turn > 0 && (openingWord(going) || nextWord(going) || going.redo?.length || (going.partFour && !atStory(going)))
       ? "Your lesson is saved. You can carry on with it later from Lessons."
       : null,
   );
@@ -164,16 +168,23 @@ export function LessonSession() {
           onAnswer={(right) => {
             if (useLessonRuns.getState().runs[lessonId]?.run !== run) return;
             setAnswered(run);
-            save(lessonId, { run: addCheck(run, item.check, right) });
+            const { id, kind: check } = item.check;
+            const about = !item.round && item.meaning;
+            const again = about ? { meaning: about.right, sentence: about.sentence.id } : {};
+            const next = addCheck(run, item.check, right);
+            save(lessonId, { run: right ? next : missed(next, { kind: "check", id, check, ...again }) });
           }}
           onNext={() => setAnswered(null)}
         />
       );
   }
 
+  const redoStep = word ? null : redoOf(ctx, lessonId, run, header, setAnswered);
+
   if (run.partFour && !atStory(run))
     return (
       <LessonPartFour
+        redo={redoStep}
         run={run}
         ctx={ctx}
         header={header}
@@ -185,9 +196,16 @@ export function LessonSession() {
       />
     );
 
+  if (redoStep) return redoStep;
+
   if (!word && !atStory(run)) {
     const next = withMixUps(toNextPart(run, ctx.vocab, ctx.progress), duePairs(ctx.progress));
-    const nextPart = () => save(lessonId, { run: next });
+    const nextPart = () => {
+      const back = meaningHad(run);
+      const its = back && ctx.vocabById.get(back.id);
+      if (its) saveMeaning(`${its.simplified}|${back.meaning}`);
+      save(lessonId, { run: next });
+    };
     return (
       <PartDone
         run={run}
@@ -249,23 +267,18 @@ export function LessonSession() {
     const card = pickCard(key, () => lessonCard(ctx, run, peers));
     if (card) {
       const { id } = card;
-      const like = lookalikeIn(peers, card);
       return (
-        <div className="session-viewport flex flex-col pt-3">
-          {header("flashcards")}
-          <FlashStep
-            key={key}
-            card={card}
-            note={`Not in this lesson${like ? `. Looks like ${like.simplified}` : ""}`}
-            waits={waitsFor(getProgress(id), id, (r) => extraRating(getProgress(id), r))}
-            onRate={(rating) => {
-              if (useLessonRuns.getState().runs[lessonId]?.run !== run) return;
-              updateProgress(id, (prev) => applyExtraRating(prev, id, rating));
-              recordActivity("card");
-              save(lessonId, { run: addCard(run, id, OUTCOME[rating]) });
-            }}
-          />
-        </div>
+        <LessonMixedCard
+          key={key}
+          card={card}
+          like={lookalikeIn(peers, card)?.simplified}
+          header={header("flashcards")}
+          onRated={(rating) => {
+            const next = addCard(run, id, OUTCOME[rating]);
+            save(lessonId, { run: rating === "again" ? missed(next, { kind: "card", id }) : next });
+          }}
+          saved={() => useLessonRuns.getState().runs[lessonId]?.run !== run}
+        />
       );
     }
   }
@@ -276,7 +289,9 @@ export function LessonSession() {
     if (item) {
       const done = (outcome?: Outcome) => {
         if (useLessonRuns.getState().runs[lessonId]?.run !== run) return;
-        save(lessonId, { run: addReview(run, item.wordId, outcome) });
+        const next = addReview(run, item.wordId, outcome);
+        const { wordId: id, sentenceId: sentence, type } = item;
+        save(lessonId, { run: outcome === "miss" ? missed(next, { kind: "sentence", id, sentence, type }) : next });
       };
       return (
         <LessonSentenceStep

@@ -79,28 +79,25 @@ describe("climbing", () => {
 
 describe("falling back", () => {
   const c = "correct";
-  it("goes back two stages after a wrong sentence, never below flashcard", () => {
+  it("shows the flashcard after a wrong sentence, then the same kind of exercise again", () => {
     expect(stageOf(solo([c, "miss"]), "a")).toBe("flash");
+    expect(stageOf(solo([c, "miss", c]), "a")).toBe("fill");
     expect(stageOf(solo([c, c, "miss"]), "a")).toBe("flash");
-    expect(stageOf(solo([c, c, c, "miss"]), "a")).toBe("fill");
-    expect(stageOf(solo([c, "miss", "miss", "miss"]), "a")).toBe("flash");
+    expect(stageOf(solo([c, c, "miss", c]), "a")).toBe("order");
+    expect(stageOf(solo([c, c, c, "miss", c]), "a")).toBe("translate");
+    // Never further back, however often it goes wrong.
+    expect(stageOf(solo([c, c, c, "miss", "miss", c, "miss", c]), "a")).toBe("translate");
+    expect(word(solo([c, c, c, "miss", c, c]), "a")).toMatchObject({ state: "done", misses: 1, translateMisses: 1 });
   });
 
-  it("goes back one stage after a close one", () => {
-    expect(stageOf(solo([c, c, c, "partial"]), "a")).toBe("order");
-    expect(stageOf(solo([c, c, c, "partial", c, "partial"]), "a")).toBe("order");
+  it("asks the same again after a close one, without the flashcard", () => {
+    expect(stageOf(solo([c, c, c, "partial"]), "a")).toBe("translate");
     expect(word(solo([c, c, c, "partial"]), "a").misses).toBe(0);
   });
 
-  it("needs one right at each stage on the way back up", () => {
-    const missed = [c, c, c, "miss"] as Outcome[];
-    expect(stageOf(solo([...missed, c]), "a")).toBe("order");
-    expect(stageOf(solo([...missed, c, c]), "a")).toBe("translate");
-    expect(word(solo([...missed, c, c, c]), "a")).toMatchObject({
-      state: "done",
-      misses: 1,
-      translateMisses: 1,
-    });
+  it("goes on with the exercise that was missed if the part ends before", () => {
+    const r = startNextPart(startNextPart(solo([c, c, "miss"])));
+    expect(stageOf(r, "a")).toBe("order");
   });
 
   it("does not hold the first flashcard against a word", () => {
@@ -259,7 +256,7 @@ describe("parts", () => {
     let r = startNextPart(play(startNextPart(play(five(), () => "correct")), () => "correct"));
     const missed = nextWord(r)!.id;
     r = grade(r, { outcome: "miss" }, all);
-    expect(stageOf(r, missed)).toBe("fill");
+    expect(stageOf(r, missed)).toBe("flash");
     expect(partNumber(r)).toBe(3);
     r = play(r, () => "correct");
     expect(word(r, missed).state).toBe("done");

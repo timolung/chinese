@@ -7,8 +7,8 @@ import { markLearned } from "../review/sm2.ts";
 import type { BuildCtx } from "../sentence-practice/buildItems.ts";
 import { seeded } from "../sentence-practice/rng.ts";
 import type { Sentence } from "../sentences/types.ts";
-import { taughtMeanings } from "../word-card/taughtMeanings.ts";
-import { backKey, wordBack } from "./lessonBack.ts";
+import { splitMeanings } from "../word-card/meaningsHad.ts";
+import { wordBack } from "./lessonBack.ts";
 import { meaningQuestion } from "./lessonMeaning.ts";
 
 const read = (f: string) => JSON.parse(readFileSync(`data/${f}.json`, "utf8"));
@@ -19,21 +19,28 @@ const sentences: Sentence[] = FILES.flatMap((f) => read(f).sentences);
 const progress: Record<string, ProgressRow> = {};
 for (const v of vocab) if (v.hsk_level <= 2) progress[v.id] = markLearned(null, v.id);
 
-const ctx = (level: number): BuildCtx => ({
-  corpus: { byWord: new Map(), byId: new Map(sentences.map((s) => [s.id, s])) },
-  vocab,
-  vocabById: new Map(vocab.map((v) => [v.id, v])),
-  vocabByHeadword: new Map(vocab.map((v) => [v.simplified, v])),
-  progress,
-  rng: seeded(1),
-  meanings: (w) => taughtMeanings(meanings[w], level),
-});
+const lowest = new Map<string, number>();
+for (const v of vocab) lowest.set(v.simplified, Math.min(lowest.get(v.simplified) ?? 9, v.hsk_level));
+
+const ctx = (level: number, had = new Set<string>()): BuildCtx => {
+  const split = (w: string) => splitMeanings(w, meanings[w], lowest.get(w) ?? 1, had);
+  return {
+    corpus: { byWord: new Map(), byId: new Map(sentences.map((s) => [s.id, s])) },
+    vocab,
+    vocabById: new Map(vocab.map((v) => [v.id, v])),
+    vocabByHeadword: new Map(vocab.map((v) => [v.simplified, v])),
+    progress,
+    rng: seeded(1),
+    meanings: (w) => split(w).open,
+    coming: (w) => split(w).locked.filter((m) => m.hsk <= level),
+  };
+};
 const run = startRun([vocab.find((v) => v.hsk_level === 3)!.id]);
 
-function allBack(level: number) {
-  const shown = new Set<string>();
+function allBack(level: number, r = run) {
+  const had = new Set<string>();
   const all = [];
-  for (let back; (back = wordBack(ctx(level), run, shown)); shown.add(backKey(back.word.simplified, back.meaning))) all.push(back);
+  for (let back; (back = wordBack(ctx(level, had), r)); had.add(`${back.word.simplified}|${back.meaning}`)) all.push(back);
   return all;
 }
 
@@ -48,18 +55,17 @@ describe("a word that comes back", () => {
 
   it("isn't one of the lesson's words", () => {
     const flower = vocab.find((v) => v.simplified === "花")!;
-    const shown = new Set<string>();
-    for (let back; (back = wordBack(ctx(2), startRun([flower.id]), shown)); shown.add(backKey(back.word.simplified, back.meaning)))
-      expect(back.word.simplified).not.toBe("花");
+    expect(allBack(2, startRun([flower.id])).map((b) => b.word.simplified)).not.toContain("花");
   });
 
-  it("can be asked about afterwards", () => {
+  it("is only asked about its new meaning, with another sentence if there is one", () => {
     const pool = vocab.filter((v) => v.hsk_level <= 2);
     const data = { readings: {}, rare: {}, sets: [], meanings } as never;
-    const none = allBack(2).filter(
-      ({ word, meaning, sentence }) =>
-        !meaningQuestion(ctx(2), pool, data, word, seeded(1), { meaning, shown: sentence.id })?.choices.includes(meaning),
-    );
-    expect(none.map((b) => b.word.simplified)).toEqual([]);
+    for (const { word, meaning, sentence } of allBack(6)) {
+      const q = meaningQuestion(ctx(6), pool, data, word, seeded(1), { meaning, not: [sentence.id] });
+      expect(q?.right).toBe(meaning);
+      const again = meaningQuestion(ctx(6), pool, data, word, seeded(1), { meaning, only: q!.sentence.id });
+      expect(again?.sentence.id).toBe(q!.sentence.id);
+    }
   });
 });

@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { grade, nextWord, startNextPart, startRun } from "./engine.ts";
-import { askedBack, askedGrammar, extraDue, showBack } from "./extras.ts";
+import { askedBack, askedGrammar, extraDue, meaningHad, showBack } from "./extras.ts";
 import { addCard, addReview, cardDue, reviewDue } from "./mixedReview.ts";
 
 // A whole lesson: how many other questions it has, and where the extras come.
@@ -17,7 +17,7 @@ function play(withExtras: boolean) {
       due === "back"
         ? showBack(run, { id: "花", meaning: "to spend", shown: "s1" })
         : due === "askBack"
-          ? askedBack(run, true)
+          ? askedBack(run, "s", true)
           : due === "grammar"
             ? askedGrammar(run, "s2", true)
             : cardDue(run)
@@ -31,8 +31,9 @@ function play(withExtras: boolean) {
 
 it("each comes once: the word in part 1, the questions after it", () => {
   const { at, run } = play(true);
-  expect(at.map((x) => x.split(" ")[0])).toEqual(["back", "askBack", "grammar"]);
+  expect(at.map((x) => x.split(" ")[0])).toEqual(["back", "askBack", "grammar", "askBack"]);
   expect(at[0]).toBe("back 0");
-  expect(Number(at[1].split(" ")[1])).toBeGreaterThan(0);
+  expect([at[1], at[3]]).toEqual(["askBack 1", "askBack 2"]);
+  expect(meaningHad(run)?.meaning).toBe("to spend");
   expect(run.cards!.length + run.reviews!.length).toBeLessThanOrEqual(play(false).mixed + 1);
 });

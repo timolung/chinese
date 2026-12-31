@@ -1,6 +1,6 @@
 // A word the learner knows that comes back for another meaning, one taught at a higher HSK
 // level than the word itself: 花 is "flower" at HSK 1 and also "to spend" at HSK 2. The
-// lowest level first, each once. Pure.
+// lowest level first, each once: from then on it is one of the word's meanings (meaningsHad.ts). Pure.
 
 import type { Vocab } from "../data/types.ts";
 import type { Run } from "../lesson/engine.ts";
@@ -12,9 +12,7 @@ import type { Sentence } from "../sentences/types.ts";
 
 export type Back = { word: Vocab; known: string; meaning: string; level: number; sentence: Sentence };
 
-export const backKey = (word: string, meaning: string) => `${word}|${meaning}`;
-
-export function wordBack(ctx: BuildCtx, run: Run, shown: Set<string>): Back | null {
+export function wordBack(ctx: BuildCtx, run: Run): Back | null {
   const inLesson = new Set(run.words.map((w) => ctx.vocabById.get(w.id)?.simplified));
   const lowest = new Map<string, Vocab>();
   for (const v of ctx.vocab)
@@ -23,15 +21,12 @@ export function wordBack(ctx: BuildCtx, run: Run, shown: Set<string>): Back | nu
   const due = [...lowest.values()]
     .filter((v) => !inLesson.has(v.simplified) && !isUnseen(ctx.progress[v.id]))
     .flatMap((word) => {
-      // Only those of a level the learner has reached.
-      const [main, ...others] = ctx.meanings?.(word.simplified) ?? [];
-      return others
-        .filter((m) => m.hsk > word.hsk_level && !shown.has(backKey(word.simplified, m.en[0])))
-        .map((m) => ({ word, known: main.en[0], meaning: m.en[0], all: m.en.join("; "), level: m.hsk, s: m.s }));
+      const [main] = ctx.meanings?.(word.simplified) ?? [];
+      return (ctx.coming?.(word.simplified) ?? []).map((m) => ({ word, known: main.en[0], meaning: m.en[0], level: m.hsk, s: m.s }));
     })
     .sort((a, b) => a.level - b.level);
 
-  for (const { s, all: _, ...rest } of due) {
+  for (const { s, ...rest } of due) {
     const w = rest.word.simplified;
     const unknown = (x: Sentence) => unknownCount(x, w, ctx.progress, ctx.vocabByHeadword);
     const [sentence] = s

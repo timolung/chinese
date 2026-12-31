@@ -427,10 +427,12 @@ don't use it.
   (`landing.ts`). Getting to 10 throws sparks, 15 streaks of light and 20 stardust
   (`src/fire/burst.ts`, once, over the whole screen; games too). The sounds and panda have a separate streak that leaves out
   self-grades and resets when the lesson opens. A word that
-  misses two sentences or runs out of tries is due tomorrow (`schedule.ts`). A wrong
-  sentence puts its word back two steps and a close one back one, inside the
-  current part, with one right answer needed at each on the way up. The missed
-  sentence comes back once, then others are used. After eight exercises in a part a
+  misses two sentences or runs out of tries is due tomorrow (`schedule.ts`). After a wrong
+  sentence comes the word's flashcard, then the same kind of exercise again; after a close
+  translation, just another translation. The missed
+  sentence comes back once, then others with the same meaning are used. Anything else missed in a part (a quick
+  check, the grammar question, a mixed-in card or sentence, a mixed-up pair) is asked once more
+  at its end (`redo.ts`, `routes/useLessonRedo.tsx`; in part 4 before the timed round). After eight exercises in a part a
   word rests until the next, and the recap says it needs more practice. A word
   rated Again on its first flashcard gets two fill-ins, if it has two
   sentences. Redoing a lesson
@@ -471,8 +473,9 @@ don't use it.
   1–14 words. Only the selected vocabulary IDs are saved.
 - Two things take the place of a mixed-in review, once per lesson each (`lesson/extras.ts`, picked in
   `routes/lessonExtra.ts`). A known word comes back for a meaning of a higher HSK level once that level is reached
-  (花: flower, at HSK 2 also to spend; `routes/lessonBack.ts`): shown in part 1, asked from part 2, never twice (the row
-  `extras`). And one grammar question (`src/grammar-question/`): what a pattern means, or which of three word orders is
+  (花: flower, at HSK 2 also to spend; `routes/lessonBack.ts`): shown in part 1, asked in parts 2 and 3, never twice (the row
+  `extras`). Until that lesson is through part 3 the meaning is locked: no lesson, practice or game uses a sentence of it
+  (`word-card/meaningsHad.ts`). A meaning that gets another wording keeps its place through `data/later-meanings.json`. And one grammar question (`src/grammar-question/`): what a pattern means, or which of three word orders is
   right. Its sentences are listed in `data/grammar-questions.json`, picked by hand; all their words must be known.
 - **Jumping ahead** (`routes/JumpTest.tsx`): the road shows every lesson to come. Tapping a lesson to come offers to do just that lesson, or to
   jump there by a test on the words before it (`placement/jumpTest.ts`). "Test my level" finds an HSK level instead

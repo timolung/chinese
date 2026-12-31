@@ -6,10 +6,10 @@ import { answerSound } from "../feedback/answerSound.ts";
 import { GrammarCheck } from "../grammar-question/GrammarCheck.tsx";
 import type { Run } from "../lesson/engine.ts";
 import { askedBack, askedGrammar, showBack } from "../lesson/extras.ts";
-import { saveGrammar, saveMeaning } from "../lesson/extrasStore.ts";
+import { saveGrammar } from "../data/extrasStore.ts";
+import { missed } from "../lesson/redo.ts";
 import { WordBack } from "../lesson/WordBack.tsx";
 import { MeaningCheck } from "../select-all/MeaningCheck.tsx";
-import { backKey } from "./lessonBack.ts";
 import type { LessonExtra } from "./lessonExtra.ts";
 
 export function LessonExtraStep({
@@ -44,7 +44,6 @@ export function LessonExtraStep({
           srcRef={srcRef}
           onNext={() => {
             const { word, meaning, sentence } = item.back;
-            saveMeaning(backKey(word.simplified, meaning));
             onNext(showBack(run, { id: word.id, meaning, shown: sentence.id }));
           }}
         />
@@ -52,7 +51,11 @@ export function LessonExtraStep({
         <MeaningCheck
           word={item.word}
           {...item.question}
-          onAnswer={(right) => answered(right, askedBack(run, right))}
+          onAnswer={(right) => {
+            const { sentence, right: meaning } = item.question;
+            const next = askedBack(run, sentence.id, right);
+            answered(right, right ? next : missed(next, { kind: "back", id: item.word.id, meaning, sentence: sentence.id }));
+          }}
           onNext={() => onNext()}
         />
       ) : (
@@ -60,8 +63,10 @@ export function LessonExtraStep({
           {...item.question}
           srcRef={srcRef}
           onAnswer={(right) => {
-            saveGrammar(item.question.sentence.id);
-            answered(right, askedGrammar(run, item.question.sentence.id, right));
+            const sentence = item.question.sentence.id;
+            saveGrammar(sentence);
+            const next = askedGrammar(run, sentence, right);
+            answered(right, right ? next : missed(next, { kind: "grammar", sentence }));
           }}
           onNext={() => onNext()}
         />
