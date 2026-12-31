@@ -3,15 +3,19 @@
 import { PLACES, type Place, type SettingKey } from "./places.ts";
 import { SettingRow } from "./SettingRow.tsx";
 import { openSettings } from "./settingsOpen.ts";
-import { setShowFrontHints, useReviewPrefs } from "./useReviewPrefs.ts";
+import { setShowFrontHints, setWordHints, useReviewPrefs } from "./useReviewPrefs.ts";
 import { setSoundOn, useSoundPrefs } from "./useSoundPref.ts";
 
 export function PlaceSettings({ place }: { place: Place }) {
   const sounds = useSoundPrefs();
-  const { showFrontHints } = useReviewPrefs();
-  const isOn = (key: SettingKey) => (key === "frontHints" ? showFrontHints : sounds[key]);
-  const change = (key: SettingKey, on: boolean) =>
-    key === "frontHints" ? setShowFrontHints(on) : setSoundOn(key, on);
+  const { showFrontHints, wordHints } = useReviewPrefs();
+  const isOn = (key: SettingKey) =>
+    key === "frontHints" ? showFrontHints : key === "wordHints" ? wordHints : sounds[key];
+  const change = (key: SettingKey, on: boolean) => {
+    if (key === "frontHints") setShowFrontHints(on);
+    else if (key === "wordHints") setWordHints(on);
+    else setSoundOn(key, on);
+  };
   return (
     <>
       <section className="space-y-3 rounded-lg border border-border bg-surface p-4">

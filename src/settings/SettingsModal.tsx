@@ -9,6 +9,7 @@ import { closeSettings, useSettingsOpen, useSettingsPlace } from "./settingsOpen
 import { SoundSetting } from "./SoundSetting.tsx";
 import { FrontHintsSetting } from "./FrontHintsSetting.tsx";
 import { ThemeSetting } from "./ThemeSetting.tsx";
+import { WordHintsSetting } from "./WordHintsSetting.tsx";
 
 export function SettingsModal() {
   const open = useSettingsOpen();
@@ -54,6 +55,7 @@ export function SettingsModal() {
             <ThemeSetting />
             <SoundSetting />
             <FrontHintsSetting />
+            <WordHintsSetting />
           </>
         )}
       </div>

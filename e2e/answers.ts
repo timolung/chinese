@@ -1,7 +1,7 @@
 // Finds the right answer to what is on screen, in the app's own data.
 
 import { readFileSync } from "node:fs";
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import { shortMeaning } from "../src/games/meaning.ts";
 import { bare, splitSyllables, toneOf } from "../src/select-all/pinyin.ts";
 import { readingsOf, type Data } from "../src/select-all/rounds.ts";
@@ -28,19 +28,29 @@ export async function rateCard(page: Page, rating: "Again" | "Hard" | "Good" | "
   await button(page, new RegExp(`^${rating}`)).click();
 }
 
+// The Chinese of each, without the pinyin and meaning on new words.
+const chinese = (all: Locator) =>
+  all.evaluateAll((els) =>
+    els.map((el) => {
+      const copy = el.cloneNode(true) as Element;
+      copy.querySelectorAll("[data-hinted] > span").forEach((hint) => hint.remove());
+      return copy.textContent!.replace(/\s/g, "");
+    }),
+  );
+
 // Answers the sentence exercise on screen, right, and goes on to the next.
 export async function answerSentence(page: Page, { advance = true } = {}) {
   const main = page.locator("main");
   const kind = await main.locator("h1").innerText();
   if (/blank/i.test(kind)) {
     if (await button(page, "Show English").isVisible()) await button(page, "Show English").click();
-    const line = (await main.locator("p.zh").first().innerText()).replace(/\s/g, "");
-    const choices = await main.locator(".grid button").allInnerTexts();
+    const [line] = await chinese(main.locator("p.zh").first());
+    const choices = await chinese(main.locator(".grid button"));
     for (const choice of blanksOf(line, choices, await main.innerText()))
-      await main.locator(".grid").getByText(choice, { exact: true }).click();
+      await main.locator(".grid button").nth(choices.indexOf(choice)).click();
   } else if (/order/i.test(kind)) {
     const tiles = main.locator("button.zh");
-    const words = await tiles.allInnerTexts();
+    const words = await chinese(tiles);
     const shown = await main.innerText();
     const fits = sentences.filter((s) => s.tok.every((t) => words.includes(t)));
     const sentence = fits.find((s) => shown.includes(s.en)) ?? fits.find((s) => s.tok.length === words.length)!;

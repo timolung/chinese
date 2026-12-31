@@ -4,7 +4,7 @@
 import type { SoundKind } from "./useSoundPref.ts";
 
 export type Place = "flashcards" | "sentences" | "story";
-export type SettingKey = SoundKind | "frontHints";
+export type SettingKey = SoundKind | "frontHints" | "wordHints";
 
 export const PLACES: Record<Place, { title: string; settings: Array<[SettingKey, string]> }> = {
   flashcards: {
@@ -18,6 +18,7 @@ export const PLACES: Record<Place, { title: string; settings: Array<[SettingKey,
   sentences: {
     title: "Sentence settings",
     settings: [
+      ["wordHints", "Show hints on new words"],
       ["effects", "Sounds for right and wrong"],
       ["practiceAnswers", "Say the answer"],
       ["sentenceWords", "Say words you tap or place"],
