@@ -42,8 +42,8 @@ export function LessonDetails({ id, title, before = 0, onReset }: {
     <>
       {before ? (
         <p className="text-sm text-text-muted">
-          Jump here by passing a short test with three lives, and {before === 1 ? "the lesson" : `the ${before} lessons`} before
-          this one will count as done. Or do just this one now.
+          Jump here by passing a short test, where three misses end it, and {before === 1 ? "the lesson" : `the ${before} lessons`}{" "}
+          before this one will count as done. Or do just this one now.
         </p>
       ) : null}
       <div className="flex flex-wrap gap-2">
