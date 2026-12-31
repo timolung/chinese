@@ -2,9 +2,12 @@
 
 export type Question = {
   q: string;
-  qEn: string;
-  // Two, with the Chinese and English of each. The first is right; they are shown shuffled.
-  choices: [string, string][];
+  // Left out when the question is asked in English, for the first lessons: they
+  // don't have the words to ask one in Chinese.
+  qEn?: string;
+  // Two, with the Chinese and English of each, or one of them if asked in English.
+  // The first is right; they are shown shuffled.
+  choices: [string, string?][];
   para: number; // the paragraph with the answer, from 0
   quote: string; // the words in it that prove the answer
 };

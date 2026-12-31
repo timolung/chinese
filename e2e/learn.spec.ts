@@ -282,7 +282,7 @@ test("a lesson's story ends with questions, and a missed one comes again", async
   await expect(other.page.getByText("2 left", { exact: true })).toBeVisible();
   await other.answer(2, true);
   await other.press("Show English");
-  await expect(other.page.getByText(questions[0].qEn)).toBeVisible();
+  await expect(other.page.getByText(questions[0].qEn!)).toBeVisible();
   await other.press(new RegExp(`^${questions[0].choices[0][0]}`));
   await other.press("Next");
   await expect(other.page.getByRole("heading", { name: "Story understood" })).toBeVisible();

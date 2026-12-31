@@ -16,7 +16,7 @@ const read = (f: string) => JSON.parse(readFileSync(`data/${f}.json`, "utf8"));
 const vocab: Vocab[] = read("vocab");
 const list: ReplyQuestion[] = read("reply-questions").questions;
 const questions = byReply(list);
-const sentences: Sentence[] = ["sentence-corpus", "sentences-tatoeba", "sentences-wiktionary", "sentences-adapted", "sentences-first"]
+const sentences: Sentence[] = ["sentence-corpus", "sentences-tatoeba", "sentences-wiktionary", "sentences-adapted", "sentences-first", "sentences-more"]
   .flatMap((f) => read(f).sentences);
 const byWord = new Map<string, Sentence[]>();
 for (const s of sentences) for (const t of new Set(s.tok)) byWord.set(t, [...(byWord.get(t) ?? []), s]);

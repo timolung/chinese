@@ -1,0 +1,5 @@
+[
+  {"q": "Which one is “Hello!”?", "choices": [["你好！"], ["我很好。"]], "para": 0, "quote": "你好！"},
+  {"q": "What does 你好吗？ mean?", "choices": [["How are you?"], ["Thank you!"]], "para": 2, "quote": "你好吗？"},
+  {"q": "Someone asks: 你好吗？ What can you answer?", "choices": [["我很好。"], ["你好！"]], "para": 3, "quote": "我很好。"}
+]

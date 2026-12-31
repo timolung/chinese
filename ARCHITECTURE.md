@@ -99,6 +99,7 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/sentences-wiktionary.json` | `import-wiktionary.mjs` | 412 more, for HSK 5–9 words still short; no recordings | as above |
 | `data/sentences-adapted.json` | `import-adapted-sentences.mjs` | 2,429 more, a second sentence for HSK 5–9 words that had one, written around a real use of the word (`for`); no recordings, 600 KB | as above |
 | `data/sentences-first.json` | `import-first-sentences.mjs` | 480 easy ones for the first lessons, made only of their words; no recordings, 80 KB | as above |
+| `data/sentences-more.json` | `import-more-sentences.mjs`, from `data/more-sentences.txt` (hand-written) | 406 more, for words that had none or, up to HSK 6, only one; no recordings | as above |
 | `data/replies.json` | written by hand from story dialogue (`from`) | 40 questions with a reply, and the words that don't belong in it | `src/replies` |
 | `data/reply-questions.json` | `import-reply-questions.mjs`, from lines written by hand | a question for one of the app's sentences (`for`), so it can be built as a reply, and the words that don't belong in it | lessons (`src/routes/lessonReply.ts`), `src/replies` |
 | `data/grammar-points.json` | `import-sentence-corpus.mjs` | 70 grammar points for HSK 1–2 with sentence counts | grammar browser |
@@ -111,7 +112,7 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/story-english/<id>.json` | `story-english.mjs` | `{ [paragraph]: English }`, for some stories so far; written with Claude | `src/story-english` (lazy) |
 | `data/stories.index.json` | `rebuild-stories-index.mjs` | index of all stories | story list, lessons |
 | `data/story-chars.json` | `rebuild-stories-index.mjs` | `{ [storyId]: "的12一5人" }` character counts, 1.2 MB | `src/coverage` "% readable" (lazy) |
-| `data/story-quiz/<id>.json` | written with Claude | three questions about a story with their English and two choices each, the first right; `quote` is the text that proves the answer. Only facts the story states, checked by a second reader who didn't know the answers | `src/story-quiz` (lazy) |
+| `data/story-quiz/<id>.json` | written with Claude | three questions about a story with their English and two choices each, the first right; `quote` is the text that proves the answer. Only facts the story states, checked by a second reader who didn't know the answers (not those of 你好，好好). Without `qEn` it is asked in English, for the first four lessons | `src/story-quiz` (lazy) |
 | `data/story-words.json` | `rebuild-stories-index.mjs` | words in each story, 3.3 MB | picks a lesson's closing story |
 | `data/cedict.json` | `build-cedict.mjs` | 11 MB dictionary, **gitignored**, built per deploy | `StoryReader` word lookup |
 | `data/feed.json` | `refresh-feed.mjs` | ~50 recent videos (anything under 14 days old is kept past the cap) | `/reels` |
@@ -152,6 +153,7 @@ correct a wrong meaning or reading, followed by rerunning the script:
 | `data/sentences-overrides.json` | `import-sentences.mjs` | example sentence overrides |
 | `data/tatoeba-english.json` | `import-tatoeba.mjs` | `{ id: English }` for good sentences by native speakers that Tatoeba has no English for; written with Claude |
 | `data/wiktionary-edits.json` | `import-wiktionary.mjs` | `{ sentence: null }` leaves out a bad one, `{ sentence: { en, py } }` corrects it |
+| `data/sentence-cuts.json` | `fix-sentence-cuts.mjs` | `{ id: its words }` for sentences that had a word in two pieces (报 到); run it after any script that writes a sentence file |
 | `data/tatoeba-first.json` | `import-first-sentences.mjs` | `{ id: English or null }`, the sentences for the first lessons, all read; English only where Tatoeba's doesn't fit |
 | `data/tatoeba-rejects.json` | `import-tatoeba.mjs` | ids of bad sentences to leave out (names, wrong word splits, English that doesn't match) |
 | `data/literal-glosses.json` | `build-sentence-literal.mjs` | short meaning of a word inside a sentence |

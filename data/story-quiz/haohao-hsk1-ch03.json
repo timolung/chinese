@@ -1,0 +1,5 @@
+[
+  {"q": "What does 他是好人 mean?", "choices": [["He's a good person."], ["He's not well."]], "para": 3, "quote": "他是好人。"},
+  {"q": "Is she well?", "choices": [["她不好。"], ["她很好。"]], "para": 5, "quote": "她不好。"},
+  {"q": "Which one means “It's me!”?", "choices": [["是我！"], ["是你吗？"]], "para": 1, "quote": "是我！"}
+]

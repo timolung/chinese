@@ -9,7 +9,7 @@ import { hasRecording } from "../src/sentences/recording.ts";
 import { vocab } from "./phone.ts";
 
 type Sentence = { id: string; zh: string; en: string; tok: string[] };
-const FILES = ["sentence-corpus", "sentences-tatoeba", "sentences-wiktionary", "sentences-adapted", "sentences-first"];
+const FILES = ["sentence-corpus", "sentences-tatoeba", "sentences-wiktionary", "sentences-adapted", "sentences-first", "sentences-more"];
 const sentences: Sentence[] = FILES.flatMap(
   (file) => JSON.parse(readFileSync(`data/${file}.json`, "utf8")).sentences,
 );
