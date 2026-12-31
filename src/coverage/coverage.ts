@@ -5,10 +5,6 @@
 // data/story-chars.json: { storyId: "的12一5人" }, count left out when 1.
 export type StoryChars = Record<string, string>;
 
-// 你好，好好 closes the first lessons, when nothing is learned yet: each chapter has
-// only words met by then, so for these a word met counts.
-export const isFirstStory = (id: string): boolean => id.startsWith("haohao-");
-
 export type CharCounts = { chars: string[]; counts: number[]; total: number };
 
 export type Score = {

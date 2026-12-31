@@ -1,0 +1,5 @@
+[
+  {"q": "刘备请谁出山辅助他？", "qEn": "Whom does Liu Bei ask to come and help him?", "choices": [["诸葛亮", "Zhuge Liang"], ["赵云", "Zhao Yun"]], "para": 1, "quote": "终于请得卧龙先生诸葛亮出山辅助"},
+  {"q": "关羽和张飞相信诸葛亮的本事吗？", "qEn": "Do Guan Yu and Zhang Fei believe in Zhuge Liang's ability?", "choices": [["不相信", "No"], ["很相信", "Yes, very much"]], "para": 3, "quote": "我看那诸葛亮不过是个夸夸其谈之辈"},
+  {"q": "刘备把什么交给了诸葛亮？", "qEn": "What does Liu Bei give Zhuge Liang?", "choices": [["佩剑与印信", "his sword and seal"], ["一把扇子", "a fan"]], "para": 5, "quote": "他将自己的佩剑与印信亲手交予孔明"}
+]

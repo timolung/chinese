@@ -1,0 +1,5 @@
+[
+  {"q": "万喜良为什么离开家？", "qEn": "Why does Wan Xiliang leave home?", "choices": [["官府的人带他去修墙", "Officials take him to build the wall"], ["他想去北方旅游", "He wants to travel in the north"]], "para": 3, "quote": "官府的人就来了，把万喜良带走了"},
+  {"q": "孟姜女去北方的时候，带了什么？", "qEn": "What does Meng Jiangnü take north?", "choices": [["很多暖和的衣服", "a lot of warm clothes"], ["很多好吃的东西", "a lot of good food"]], "para": 7, "quote": "她一个人背着衣服，走上了去北方的路"},
+  {"q": "孟姜女哭了以后，长城怎么了？", "qEn": "What happens to the Great Wall after Meng Jiangnü cries?", "choices": [["塌了", "It collapses"], ["变高了", "It gets taller"]], "para": 18, "quote": "八百里的长城，在孟姜女的眼泪面前，塌了下来"}
+]

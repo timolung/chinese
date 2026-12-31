@@ -1,8 +1,9 @@
 // 你好，好好 (data/stories/haohao-…): one story for each of the set first lessons.
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { isFirstStory, parseCounts, scoreStory } from "../coverage/coverage.ts";
+import { parseCounts, scoreStory } from "../coverage/coverage.ts";
 import { collapseRepeats } from "../data/duplicateWords.ts";
+import { isFirstStory } from "../data/firstLessons.ts";
 import type { Vocab } from "../data/types.ts";
 import { pickStory, readableStories } from "../lesson/pickStory.ts";
 
@@ -45,4 +46,11 @@ it("close their own lesson, with nothing learned yet", () => {
     return pickStory(words.map((w) => byWord.get(w)!), pool, storyWords)?.story.id;
   });
   expect(picked).toEqual(lessons.map((_, i) => idOf(i)));
+});
+
+it("don't come back in a later lesson with none of its words", () => {
+  const later = vocab.filter((v) => v.hsk_level === 3).slice(0, 5);
+  const book = index.filter((s: { id: string }) => isFirstStory(s.id));
+  expect(book).toHaveLength(lessons.length);
+  expect(pickStory(later, book, storyWords)).toBeNull();
 });

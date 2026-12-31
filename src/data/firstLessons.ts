@@ -16,3 +16,7 @@ export const inFirstLessons = (v: Vocab): boolean => places.has(v.simplified);
 
 // Only for exactly the five words of one of them.
 export const firstLessonName = (words: string[]): string | undefined => names.get(key(words));
+
+// 你好，好好, the stories that close the first lessons, when nothing is learned yet. Each
+// has only words met by then, so for these a word met counts as readable.
+export const isFirstStory = (id: string): boolean => id.startsWith("haohao-");

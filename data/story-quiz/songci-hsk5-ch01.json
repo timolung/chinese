@@ -1,0 +1,5 @@
+[
+  {"q": "词最早是用来做什么的？", "qEn": "What were ci first used for?", "choices": [["配合音乐演唱", "to be sung to music"], ["写历史", "to write history"]], "para": 0, "quote": "是配合音乐来演唱的歌词"},
+  {"q": "诗和词的句子有什么不同？", "qEn": "How do the lines of shi and ci differ?", "choices": [["词的句子有长有短", "Lines of ci vary in length"], ["词的句子都一样长", "Lines of ci are all the same length"]], "para": 1, "quote": "而词的句子有长有短"},
+  {"q": "这本书选了多少首词？", "qEn": "How many ci does this book include?", "choices": [["十五首", "fifteen"], ["五十首", "fifty"]], "para": 3, "quote": "本书选取了十五首最具代表性的宋词名篇"}
+]

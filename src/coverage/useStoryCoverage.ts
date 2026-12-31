@@ -1,8 +1,9 @@
 // Readability scores for the current user, recomputed as words are learned.
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { isFirstStory } from "../data/firstLessons.ts";
 import { useKnownCharacters, useMetCharacters } from "../data/knownCharacters.ts";
-import { isFirstStory, scoreStory, type CharCounts, type Score } from "./coverage.ts";
+import { scoreStory, type CharCounts, type Score } from "./coverage.ts";
 import { loadStoryChars } from "./storyCharsStore.ts";
 
 export function useStoryCoverage(): {

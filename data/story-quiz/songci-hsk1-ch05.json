@@ -1,0 +1,5 @@
+[
+  {"q": "李煜以前是什么人？", "qEn": "What was Li Yu before?", "choices": [["国王", "a king"], ["医生", "a doctor"]], "para": 1, "quote": "李煜以前是一个国王"},
+  {"q": "他现在住在哪儿？", "qEn": "Where does he live now?", "choices": [["北边的小楼里", "in a small building in the north"], ["以前的家里", "in his old home"]], "para": 1, "quote": "他被带到北边，住在一座小楼里"},
+  {"q": "他为什么不喜欢花和月亮？", "qEn": "Why doesn't he like the flowers and the moon?", "choices": [["看见了会想起以前的家", "They remind him of his old home"], ["花和月亮不好看", "They aren't pretty"]], "para": 2, "quote": "一看见，就想起以前的家"}
+]
