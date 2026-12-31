@@ -98,6 +98,7 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/sentences-tatoeba.json` | `import-tatoeba.mjs` | 9,216 more in the same form, for HSK 3–9 words that had too few; no recordings, no grammar tags, 2.1 MB | loaded with the corpus by `src/sentences/corpusStore.ts` |
 | `data/sentences-wiktionary.json` | `import-wiktionary.mjs` | 412 more, for HSK 5–9 words still short; no recordings | as above |
 | `data/sentences-adapted.json` | `import-adapted-sentences.mjs` | 2,429 more, a second sentence for HSK 5–9 words that had one, written around a real use of the word (`for`); no recordings, 600 KB | as above |
+| `data/replies.json` | written by hand from story dialogue (`from`) | 40 questions with a reply, and the words that don't belong in it | `src/replies` |
 | `data/grammar-points.json` | `import-sentence-corpus.mjs` | 70 grammar points for HSK 1–2 with sentence counts | grammar browser |
 | `data/grammar-notes.json` | `import-grammar-notes.mjs` | 421 grammar points for HSK 3–9, each with a note and the ids of up to 40 sentences, 170 KB | grammar browser (lazy) |
 | `data/sentence-literal.json` | `build-sentence-literal.mjs` | `{ [sentenceId]: gloss per tok }`, 1.6 MB | sentence practice, lessons (lazy) |
@@ -314,6 +315,7 @@ work to a feature folder.
 | `/review`, `/review/session` | Words in Learn, flashcards | `review` |
 | `/review/lessons`, `…/more`, `…/photo`, `…/session`, `…/jump/:lessonId?`, `…/summary/:lessonId` | lessons as towns, and photo text | `town`, `lesson` |
 | `/review/sentences`, `…/session` | sentence practice | `sentence-practice` |
+| `/review/sentences/replies/session` | build the reply to a line | `replies`, `sentence-practice` |
 | `/review/games`, `…/timed`, `…/lookalikes`, `…/select-all` | games | `games`, `timed`, `lookalikes`, `select-all` |
 | `/library`, `/library/grammar` | Dictionary, the last tab in Learn | `library`, `sentences` |
 | `/word/:id`, `/words/:bucket` | one word; a list of words | `word-card`, `similar-words`, `wordlist` |
@@ -462,6 +464,10 @@ don't use it.
   unless that is turned off in Settings (`wordHints`); then a Hint button shows them.
   The English of a fill-in always starts hidden. `useSpreadHints.ts` adds space only
   where hints would overlap.
+- **Replies** (`replies`): a question, and tiles to build its reply, with a tile or two that don't
+  belong. It is word order (`sentence-practice/WordOrder.tsx`) with the question in place of the English.
+  Not tied to a deck: only pairs with at most two words not met yet, longest not seen first
+  (seen on this device). A miss comes back once at the end.
 - **Games**: `games` holds what they share (word filter, answer
   language, sound, short meanings, three lives). `timed`, `lookalikes`
   and `select-all` are the games. They never change word progress. Answers in English are the

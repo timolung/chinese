@@ -2,7 +2,7 @@
 // The right order grades itself (Next); otherwise the answer shows with a
 // bottom bar to self-grade, and a grade moves on.
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { answerSound } from "../feedback/answerSound.ts";
 import { HintButton, nextHint, shortGloss, type HintLevel } from "./HintButton.tsx";
 import { useDragReorder } from "./useDragReorder.ts";
@@ -27,7 +27,11 @@ export function WordOrder({
   srcRef,
   onWordTap,
   onNext,
-}: ExerciseProps) {
+  prompt,
+}: ExerciseProps & {
+  // Shown in place of the English: the line this sentence replies to.
+  prompt?: (done: boolean) => ReactNode;
+}) {
   const tiles = item.tiles!;
   const [placed, setPlaced] = useState<number[]>([]);
   // Checked and not the reference order: waiting for a self-grade.
@@ -87,9 +91,14 @@ export function WordOrder({
 
   return (
     <div className="space-y-5">
+      {prompt?.(done)}
       <div className="flex items-start justify-between gap-3">
         {/* With decoys the meaning is needed to know which tiles belong. */}
-        {tiles.some((t) => t.decoy) ? (
+        {prompt ? (
+          <p className="text-base text-text-muted">
+            Use {sentence.tok.length} of the {tiles.length} words.
+          </p>
+        ) : tiles.some((t) => t.decoy) ? (
           <div className="space-y-1">
             <p className="font-display text-xl text-text">{sentence.en}</p>
             <LiteralToggle glosses={literal} />
