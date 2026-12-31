@@ -25,8 +25,8 @@ export function Tap({
   onWordTap?: (word: string) => void;
   isVocab: (word: string) => boolean;
   className?: string;
-  // Dotted underline marks the word as tappable; off where another
-  // underline is already drawn (e.g. the fill-in blank).
+  // Dotted underline marks the word as tappable. In a question not answered
+  // yet only new words have it (useUnfamiliar); the others open all the same.
   underline?: boolean;
   children?: ReactNode;
 }) {

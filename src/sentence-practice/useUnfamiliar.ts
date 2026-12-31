@@ -1,5 +1,6 @@
 // (word) → Vocab if the learner doesn't know it yet (not learned/learning),
-// else null. Used for the hints on tiles and choices.
+// else null. Used for the hints on tiles and
+// choices, and the dotted line under new words of a question.
 
 import { useMemo } from "react";
 import { useProgress } from "../data/useProgress.ts";

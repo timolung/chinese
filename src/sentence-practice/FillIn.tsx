@@ -126,7 +126,7 @@ export function FillIn({ item, sentence, result, onAnswer, onWordTap }: Exercise
             );
           }
           // The gap keeps the dotted lines of two words apart.
-          return <Tap key={i} word={seg.text} onWordTap={onWordTap} isVocab={isVocab} className="mx-0.5" />;
+          return <Tap key={i} word={seg.text} onWordTap={onWordTap} isVocab={isVocab} underline={!!result || !!unfamiliar(seg.text)} className="mx-0.5" />;
         })}
       </p>
 

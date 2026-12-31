@@ -8,6 +8,7 @@ import { shortMeaning } from "../games/meaning.ts";
 import type { BuildCtx } from "../sentence-practice/buildItems.ts";
 import { shuffle } from "../sentence-practice/rng.ts";
 import { Tap, useIsVocab } from "../sentence-practice/Tap.tsx";
+import { useUnfamiliar } from "../sentence-practice/useUnfamiliar.ts";
 import { segmentSentence } from "../sentences/segments.ts";
 import { BottomBar, PRIMARY_BUTTON } from "../ui/BottomBar.tsx";
 import type { WordPopupToken } from "../word-card/WordPopup.tsx";
@@ -36,6 +37,7 @@ export function MixUpStep({
   const [popup, setPopup] = useState<WordPopupToken | null>(null);
   const { lookup } = useCharBreakdown();
   const isVocab = useIsVocab();
+  const unfamiliar = useUnfamiliar();
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -67,7 +69,7 @@ export function MixUpStep({
                 const after = all[i + 1]?.kind === "plain" ? all[i + 1].text : "";
                 return (
                   <span key={i} className="whitespace-nowrap">
-                    {seg.text === w ? withGap : <Tap word={seg.text} onWordTap={open} isVocab={isVocab} />}
+                    {seg.text === w ? withGap : <Tap word={seg.text} onWordTap={open} isVocab={isVocab} underline={!!picked || !!unfamiliar(seg.text)} />}
                     {after}
                   </span>
                 );

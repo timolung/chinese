@@ -484,6 +484,7 @@ don't use it.
   Choices of a fill-in and tiles of word order that weren't met yet have their pinyin and a
   short meaning, as a tap picks them, unless that is turned off in Settings (`wordHints`); then
   a Hint button shows them. The words of a fill-in's sentence have none: a tap opens their card.
+  Until a question is answered (also a reply or a mix-up) only new words have the dotted line.
   The English of a fill-in always starts hidden.
 - **Replies** (`replies`): a question, and tiles to build its reply, with a tile or two that don't
   belong. It is word order (`sentence-practice/WordOrder.tsx`) with the question in place of the English.

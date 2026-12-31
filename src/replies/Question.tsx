@@ -5,6 +5,7 @@ import { SentencePlayButton } from "../sentences/SentencePlayButton.tsx";
 import { segmentSentence } from "../sentences/segments.ts";
 import type { Sentence } from "../sentences/types.ts";
 import { Tap, useIsVocab } from "../sentence-practice/Tap.tsx";
+import { useUnfamiliar } from "../sentence-practice/useUnfamiliar.ts";
 
 export function Question({
   sentence,
@@ -16,13 +17,14 @@ export function Question({
   onWordTap: (word: string) => void;
 }) {
   const isVocab = useIsVocab();
+  const unfamiliar = useUnfamiliar();
   return (
     <div className="space-y-1">
       <div className="flex items-start justify-between gap-3">
         <p className="zh text-2xl text-text">
           {segmentSentence(sentence).map((seg, i) =>
             seg.kind === "token" ? (
-              <Tap key={i} word={seg.text} onWordTap={onWordTap} isVocab={isVocab} />
+              <Tap key={i} word={seg.text} onWordTap={onWordTap} isVocab={isVocab} underline={done || !!unfamiliar(seg.text)} />
             ) : (
               <span key={i}>{seg.text}</span>
             ),
