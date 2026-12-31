@@ -84,7 +84,9 @@ export function WordOrder({
 
   // Self-grade: record and move on in one tap.
   function grade(g: Grade) {
-    onAnswer(g);
+    const texts = placed.map((i) => tiles[i].text);
+    const wrong = placed.filter((i) => tiles[i].decoy).map((i) => tiles[i].text);
+    onAnswer(g, texts.includes(item.word) ? undefined : wrong.join("|"));
     stopSentence();
     onNext?.();
   }

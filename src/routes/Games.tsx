@@ -5,6 +5,7 @@ import { GameSettings } from "../games/GameSettings.tsx";
 import { useGameFilter } from "../games/useGameFilter.ts";
 import { GamesLeaderboards } from "../leaderboard/GamesLeaderboards.tsx";
 import { LookalikeTile } from "../lookalikes/LookalikeTile.tsx";
+import { MixUpTile } from "../mix-ups/MixUpTile.tsx";
 import { SelectAllTile } from "../select-all/SelectAllTile.tsx";
 import { TimedTile } from "../timed/TimedTile.tsx";
 
@@ -26,6 +27,7 @@ export function Games() {
         <TimedTile words={words} />
         <LookalikeTile words={words} />
         <SelectAllTile words={words} />
+        <MixUpTile />
       </section>
       <GamesLeaderboards />
     </div>

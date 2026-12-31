@@ -55,6 +55,8 @@ import { LessonCheckStep } from "./LessonCheckStep.tsx";
 import { hasOtherFill, stageItem } from "./lessonItem.ts";
 import { lessonStageItem } from "./lessonReply.ts";
 import { lessonCard, lessonReviewItem, lookalikeIn } from "./lessonReviewItem.ts";
+import { duePairs } from "../mix-ups/store.ts";
+import { withMixUps } from "./lessonMixUps.ts";
 import { useQuestions } from "../replies/questionStore.ts";
 import { LessonPartFour } from "./LessonPartFour.tsx";
 import { LessonSentenceStep } from "./LessonSentenceStep.tsx";
@@ -167,8 +169,7 @@ export function LessonSession() {
     return (
       <LessonPartFour
         run={run}
-        vocab={ctx.vocab}
-        vocabById={ctx.vocabById}
+        ctx={ctx}
         header={header}
         onRun={(next) => save(lessonId, { run: next })}
         onDone={() => {
@@ -179,7 +180,7 @@ export function LessonSession() {
     );
 
   if (!word && !atStory(run)) {
-    const next = toNextPart(run, ctx.vocab, ctx.progress);
+    const next = withMixUps(toNextPart(run, ctx.vocab, ctx.progress), duePairs(ctx.progress));
     const nextPart = () => save(lessonId, { run: next });
     return (
       <PartDone

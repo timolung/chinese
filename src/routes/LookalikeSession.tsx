@@ -2,7 +2,7 @@
 // time is up? The round lives only on this page, and results never touch
 // flashcard scheduling.
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { recordActivity } from "../data/activity.ts";
 import { useProgress } from "../data/useProgress.ts";
@@ -22,6 +22,8 @@ import { QuestionCard } from "../lookalikes/QuestionCard.tsx";
 import { Recap } from "../lookalikes/Recap.tsx";
 import { answer, earnedSince, hasEnded, isOver, isRight, livesLeft, MISS_MS, msEarned, msLeft, msTaken, next, paceOf, prizeOf, prizeWon, rightCount, startRound, type Deck } from "../lookalikes/round.ts";
 import { useDeck } from "../lookalikes/useDeck.ts";
+import { alike } from "../mix-ups/pairs.ts";
+import { noteMixUps } from "../mix-ups/store.ts";
 import { ExitPanda } from "../panda/ExitPanda.tsx";
 import { BackLink } from "../ui/BackLink.tsx";
 
@@ -44,6 +46,7 @@ function Session({ deck }: { deck: Deck }) {
   const [before, setBefore] = useState(() => gameRecord(progress, "lookalikes").score); // to beat
   const shownAt = useRef(0); // when the question appeared
   const { earnedLabel, showEarned } = useEarnedLabel();
+  const words = useMemo(() => new Map(deck.vocab.map((v) => [v.simplified, v])), [deck.vocab]);
   const question = round?.questions[round.index];
   const last = round?.answers[round.index] ?? null; // the answer to it
   const picked = last?.picked ?? null;
@@ -137,6 +140,8 @@ function Session({ deck }: { deck: Deck }) {
           meaning={deck.meaning}
           onPick={(choice, button) => {
             recordActivity("drill");
+            const { word, answer: a } = question;
+            if (alike(a, choice, words)) noteMixUps([{ w: word.simplified, a, b: choice }]);
             const answered = answer(round, choice, performance.now() - shownAt.current, deck);
             const earned = earnedSince(round, answered);
             speakAnswer(question.word.simplified, choice === question.answer, !deck.meaning, hasEnded(answered), earned);

@@ -5,6 +5,8 @@ import type { Outcome } from "../lesson/engine.ts";
 import { tokenPinyin } from "../lesson/tokenPinyin.ts";
 import { WordHelp, type HelpWord } from "../lesson/WordHelp.tsx";
 import type { BuildCtx } from "../sentence-practice/buildItems.ts";
+import { mixUpsIn } from "../mix-ups/pairs.ts";
+import { noteMixUps } from "../mix-ups/store.ts";
 import { Question } from "../replies/Question.tsx";
 import { ExerciseShell } from "../sentence-practice/ExerciseShell.tsx";
 import type { ExerciseProps } from "../sentence-practice/exerciseProps.ts";
@@ -113,6 +115,7 @@ export function LessonSentenceStep({
       if (answered.current) return;
       answered.current = true;
       setResult({ item, grade, picked });
+      noteMixUps(mixUpsIn(item, sentence, picked, ctx.vocabByHeadword));
       onAnswer(OUTCOME[grade], { sentenceId: item.sentenceId });
     },
     onWordTap,
