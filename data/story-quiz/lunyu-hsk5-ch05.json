@@ -1,0 +1,5 @@
+[
+  {"q": "孔子觉得应该用什么治国？", "qEn": "What should a state be ruled with, says Confucius?", "choices": [["道德", "Virtue"], ["钱", "Money"]], "para": 0, "quote": "以德治国，君主如同北极星"},
+  {"q": "领导者自身端正，事情会怎么样？", "qEn": "What happens if the leader himself is upright?", "choices": [["会做好", "Things get done well"], ["会做坏", "Things go badly"]], "para": 1, "quote": "不需要命令，事情就会做好"},
+  {"q": "孔子说治国要先做什么？", "qEn": "What comes first in ruling, says Confucius?", "choices": [["让人民富裕", "Making people well off"], ["让人民读书", "Making people study"]], "para": 2, "quote": "先使人民富裕，再对他们进行道德教育"}
+]

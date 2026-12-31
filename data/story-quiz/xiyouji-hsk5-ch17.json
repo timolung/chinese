@@ -1,5 +1,5 @@
 [
   {"q": "金角和银角有几件宝贝？", "qEn": "How many treasures do Golden Horn and Silver Horn have?", "choices": [["五件", "Five"], ["一百件", "A hundred"]], "para": 16, "quote": "而是它们手上的五件宝贝"},
-  {"q": "别人叫你的名字，你一答应就会怎么样？", "qEn": "What happens if you answer when your name is called?", "choices": [["被吸进葫芦里", "You are sucked into the gourd"], ["变成一只老虎", "You turn into a tiger"]], "para": 17, "quote": "就会被吸进葫芦里"},
+  {"q": "妖怪拿着葫芦叫你，你一答应就会怎么样？", "qEn": "The demon holds the gourd and calls you. What happens if you answer?", "choices": [["被吸进葫芦里", "You are sucked into the gourd"], ["变成一只老虎", "You turn into a tiger"]], "para": 17, "quote": "就会被吸进葫芦里"},
   {"q": "那些宝贝原来是谁的？", "qEn": "Whose treasures were they?", "choices": [["太上老君的", "Taishang Laojun's"], ["唐僧的", "Tang Seng's"]], "para": 97, "quote": "那五件宝贝也都是我的"}
 ]

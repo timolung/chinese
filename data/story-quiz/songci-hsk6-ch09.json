@@ -1,0 +1,5 @@
+[
+  {"q": "谁强行拆散了陆游和唐琬？", "qEn": "Who forced Lu You and Tang Wan apart?", "choices": [["陆游的母亲", "Lu You's mother"], ["赵士程", "Zhao Shicheng"]], "para": 14, "quote": "陆游的母亲认为唐琬使儿子荒废了学业"},
+  {"q": "陆游在哪里又遇到了唐琬？", "qEn": "Where did Lu You meet Tang Wan again?", "choices": [["沈园", "The Shen Garden"], ["军队里", "In the army"]], "para": 17, "quote": "陆游独自游览绍兴的沈园"},
+  {"q": "这首词里，“错”和“莫”各写了几次？", "qEn": "How many times each are 错 and 莫 written?", "choices": [["三次", "Three"], ["一次", "Once"]], "para": 20, "quote": "三个“错”字层层叠加"}
+]

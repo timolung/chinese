@@ -1,5 +1,5 @@
 [
-  {"q": "那个妖怪长着什么动物的头？", "qEn": "What animal's head did the monster have?", "choices": [["猪", "A pig's"], ["马", "A horse's"]], "para": 1, "quote": "那个妖怪长着猪头"},
+  {"q": "高老庄的妖怪长着什么动物的头？", "qEn": "What animal's head did the monster at Gao Village have?", "choices": [["猪", "A pig's"], ["马", "A horse's"]], "para": 1, "quote": "那个妖怪长着猪头"},
   {"q": "沙和尚以前在哪里？", "qEn": "Where was Sha the Monk before?", "choices": [["河里", "In a river"], ["山上", "On a mountain"]], "para": 45, "quote": "他在流沙河里等了好几年了"},
   {"q": "唐僧的白马以前是什么？", "qEn": "What was Tang Seng's white horse before?", "choices": [["小白龙", "A little white dragon"], ["一只猴子", "A monkey"]], "para": 55, "quote": "小白龙变成了一匹白马"}
 ]

@@ -1,0 +1,5 @@
+[
+  {"q": "女娲用石头做什么？", "qEn": "What did Nüwa use the stones for?", "choices": [["补天", "To mend the sky"], ["建房子", "To build a house"]], "para": 3, "quote": "一块一块地把天补好了"},
+  {"q": "和尚把大石头变成了什么？", "qEn": "What did the monk turn the big stone into?", "choices": [["一块玉", "A piece of jade"], ["一只鸟", "A bird"]], "para": 21, "quote": "那块大石头就变成了一块小小的玉"},
+  {"q": "仙草想用什么还给他？", "qEn": "What did the magic grass want to repay him with?", "choices": [["眼泪", "Tears"], ["钱", "Money"]], "para": 28, "quote": "我就用眼泪来还他"}
+]

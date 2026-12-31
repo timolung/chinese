@@ -1,0 +1,5 @@
+[
+  {"q": "毛遂在平原君门下几年了？", "qEn": "How long had Mao Sui been with Lord Pingyuan?", "choices": [["三年", "Three years"], ["三十年", "Thirty years"]], "para": 5, "quote": "先生在我这里已经三年了"},
+  {"q": "平原君去楚国是为了什么？", "qEn": "Why did Lord Pingyuan go to Chu?", "choices": [["请楚王出兵", "To ask for troops"], ["买粮食", "To buy grain"]], "para": 0, "quote": "请求楚王出兵相救"},
+  {"q": "楚王最后同意联合了吗？", "qEn": "Did the king of Chu agree to join in the end?", "choices": [["同意了", "Yes"], ["没有同意", "No"]], "para": 13, "quote": "两国就在大殿上订下了盟约"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "关羽为什么要离开曹操？", "qEn": "Why did Guan Yu leave Cao Cao?", "choices": [["去找刘备", "To find Liu Bei"], ["要回家种地", "To go home and farm"]], "para": 0, "quote": "终于，关羽得到了刘备的消息"},
+  {"q": "关羽一路上过了几道关？", "qEn": "How many passes did Guan Yu get through?", "choices": [["五道", "Five"], ["一道", "One"]], "para": 10, "quote": "需要经过曹操势力范围内的五道关隘"},
+  {"q": "在古城，谁一开始不相信关羽？", "qEn": "Who did not trust Guan Yu at first in Gucheng?", "choices": [["张飞", "Zhang Fei"], ["刘备", "Liu Bei"]], "para": 40, "quote": "张飞根本不听解释"}
+]

@@ -1,0 +1,5 @@
+[
+  {"q": "为什么小云一走，碗里的水就不清了？", "qEn": "Why did the water go cloudy whenever Xiaoyun walked?", "choices": [["地板会动", "The floor moves"], ["有人加了土", "Someone added dirt"]], "para": 6, "quote": "只要有人走，碗就会动"},
+  {"q": "碗底下写的是什么字？", "qEn": "What character was at the bottom of the bowl?", "choices": [["坐", "坐 (sit)"], ["走", "走 (walk)"]], "para": 24, "quote": "碗底下的那个字，是“坐”"},
+  {"q": "小云在楼梯上看到了什么？", "qEn": "What did Xiaoyun see on the stairs?", "choices": [["爷爷的眼镜", "Grandpa's glasses"], ["皇帝的剑", "The emperor's sword"]], "para": 29, "quote": "是爷爷的眼镜"}
+]

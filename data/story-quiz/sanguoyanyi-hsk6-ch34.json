@@ -1,0 +1,5 @@
+[
+  {"q": "关羽把曹操怎么了？", "qEn": "What did Guan Yu do with Cao Cao?", "choices": [["放走了", "Let him go"], ["杀了", "Killed him"]], "para": 4, "quote": "诸葛亮从一开始就知道关羽会放走曹操"},
+  {"q": "关羽放走曹操，诸葛亮想到了吗？", "qEn": "Had Zhuge Liang expected Guan Yu to let Cao Cao go?", "choices": [["早就想到了", "Yes, all along"], ["完全没想到", "Not at all"]], "para": 3, "quote": "这一切，都在他的预料之中"},
+  {"q": "关羽因为这件事被杀了吗？", "qEn": "Was Guan Yu put to death for it?", "choices": [["没有", "No"], ["被杀了", "Yes"]], "para": 2, "quote": "便答应让关羽将功折罪"}
+]

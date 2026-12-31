@@ -1,5 +1,5 @@
 [
   {"q": "孙子把地形分为几种？", "qEn": "How many kinds of terrain does Sunzi name?", "choices": [["六种", "Six"], ["两种", "Two"]], "para": 1, "quote": "孙子把战场上常见的地形分为六种"},
   {"q": "如果先到了险要的高地，应该占据哪里？", "qEn": "If you reach steep high ground first, where should you be?", "choices": [["最高处", "At the highest point"], ["最低处", "At the lowest point"]], "para": 6, "quote": "一定要占据最高处"},
-  {"q": "这六种失败的根源在谁身上？", "qEn": "Whose fault are the six kinds of failure?", "choices": [["领导者", "The leader's"], ["天气", "The weather's"]], "para": 16, "quote": "这六种失败的根源都在于领导者的能力不足"}
+  {"q": "这六种失败的根源在谁身上？", "qEn": "Whose fault are the six kinds of failure?", "choices": [["领导者", "The leader's"], ["敌人", "The enemy's"]], "para": 16, "quote": "这六种失败的根源都在于领导者的能力不足"}
 ]

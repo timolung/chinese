@@ -1,0 +1,5 @@
+[
+  {"q": "将军的计划可以变化吗？", "qEn": "May a general change his plans?", "choices": [["应该随时调整", "Yes, whenever needed"], ["绝对不能变", "No, never"]], "para": 2, "quote": "将军必须具备根据实际情况随时调整计划的能力"},
+  {"q": "聪明的人思考问题时会考虑什么？", "qEn": "What do wise people consider?", "choices": [["好处和坏处", "Both good and bad sides"], ["只有好处", "Only the good side"]], "para": 11, "quote": "一定同时考虑有利和有害两个方面"},
+  {"q": "孙子说将军可能有几种性格弱点？", "qEn": "How many character weaknesses may a general have, says Sunzi?", "choices": [["五种", "Five"], ["一种", "One"]], "para": 15, "quote": "孙子还指出了将军可能具有的五种性格弱点"}
+]
