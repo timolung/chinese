@@ -17856,11 +17856,11 @@
     "hsk_level": 4
   },
   "hsk3-4-007": {
-    "sentence_id": "hsk4-0425",
-    "zh": "门上安了一个新灯。",
-    "pinyin": "mén shàng ān le yí ge xīn dēng",
+    "sentence_id": "ada-hsk4-0425",
+    "zh": "门上安了一盏新灯。",
+    "pinyin": "mén shàng ān le yì zhǎn xīn dēng",
     "en": "A new lamp was installed over the door.",
-    "audio": "audio/hsk4-0425.mp3",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-008": {
@@ -17931,7 +17931,7 @@
     "sentence_id": "hsk4-0520",
     "zh": "他终于摆脱了压力。",
     "pinyin": "tā zhōng yú bǎi tuō le yā lì",
-    "en": "He finally shook off his worries.",
+    "en": "He finally got rid of the pressure.",
     "audio": "audio/hsk4-0520.mp3",
     "hsk_level": 4
   },
@@ -18376,11 +18376,11 @@
     "hsk_level": 4
   },
   "hsk3-4-072": {
-    "sentence_id": "hsk4-0241",
-    "zh": "用开水做茶，茶叶很香。",
-    "pinyin": "yòng kāi shuǐ zuò chá chá yè hěn xiāng",
+    "sentence_id": "ada-hsk4-0241",
+    "zh": "用开水泡茶，茶叶很香。",
+    "pinyin": "yòng kāi shuǐ pào chá chá yè hěn xiāng",
     "en": "Brew tea with boiling water—fragrant leaves.",
-    "audio": "audio/hsk4-0241.mp3",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-073": {
@@ -19011,7 +19011,7 @@
     "sentence_id": "hsk4-0414",
     "zh": "小区里有大型活动。",
     "pinyin": "xiǎo qū lǐ yǒu dà xíng huó dòng",
-    "en": "A big event in the neighborhood.",
+    "en": "There's a big event in the neighborhood.",
     "audio": "audio/hsk4-0414.mp3",
     "hsk_level": 4
   },
@@ -19056,11 +19056,11 @@
     "hsk_level": 4
   },
   "hsk3-4-157": {
-    "sentence_id": "hsk4-0264",
-    "zh": "他戴着一个眼镜。",
-    "pinyin": "tā dài zhe yí ge yǎn jìng",
+    "sentence_id": "ada-hsk4-0264",
+    "zh": "他戴着一副眼镜。",
+    "pinyin": "tā dài zhe yí fù yǎn jìng",
     "en": "He wears glasses.",
-    "audio": "audio/hsk4-0264.mp3",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-158": {
@@ -19755,7 +19755,7 @@
     "sentence_id": "hsk4-0305",
     "zh": "这里风景优美。",
     "pinyin": "zhè lǐ fēng jǐng yōu měi",
-    "en": "The scenery here is graceful.",
+    "en": "The scenery here is beautiful.",
     "audio": "audio/hsk4-0305.mp3",
     "hsk_level": 4
   },
@@ -20480,11 +20480,11 @@
     "hsk_level": 4
   },
   "hsk3-4-336": {
-    "sentence_id": "hsk4-0219",
-    "zh": "汇率变了，外汇要注意风险。",
-    "pinyin": "huì lǜ biàn le wài huì yào zhù yì fēng xiǎn",
-    "en": "Rates changed—mind forex risk.",
-    "audio": "audio/hsk4-0219.mp3",
+    "sentence_id": "ada-hsk4-0219",
+    "zh": "汇率变了，换外汇要注意风险。",
+    "pinyin": "huì lǜ biàn le huàn wài huì yào zhù yì fēng xiǎn",
+    "en": "Exchange rates have changed, so mind the risk when buying foreign currency.",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-337": {
@@ -20664,11 +20664,11 @@
     "hsk_level": 4
   },
   "hsk3-4-359": {
-    "sentence_id": "hsk4-0701",
-    "zh": "历史上记载了这件事。",
-    "pinyin": "lì shǐ shàng jì zǎi le zhè jiàn shì",
+    "sentence_id": "ada-hsk4-0701",
+    "zh": "史书上记载了这件事。",
+    "pinyin": "shǐ shū shàng jì zǎi le zhè jiàn shì",
     "en": "History records this event.",
-    "audio": "audio/hsk4-0701.mp3",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-360": {
@@ -21307,7 +21307,7 @@
     "sentence_id": "hsk4-0223",
     "zh": "发票在我的口袋里。",
     "pinyin": "fā piào zài wǒ de kǒu dài lǐ",
-    "en": "Put the receipt in your pocket.",
+    "en": "The receipt is in my pocket.",
     "audio": "audio/hsk4-0223.mp3",
     "hsk_level": 4
   },
@@ -21584,11 +21584,11 @@
     "hsk_level": 4
   },
   "hsk3-4-474": {
-    "sentence_id": "hsk4-0749",
-    "zh": "请测量一下重量和量。",
-    "pinyin": "qǐng cè liáng yí xià zhòng liàng hé liàng",
-    "en": "Measure the weight and amount.",
-    "audio": "audio/hsk4-0749.mp3",
+    "sentence_id": "ada-hsk4-0749",
+    "zh": "请测量一下重量和体积。",
+    "pinyin": "qǐng cè liáng yí xià zhòng liàng hé tǐ jī",
+    "en": "Please measure the weight and volume.",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-475": {
@@ -21811,7 +21811,7 @@
     "sentence_id": "hsk4-0786",
     "zh": "他一个人在外地，没法儿照顾家。",
     "pinyin": "tā yí ge rén zài wài dì méi fǎr zhào gù jiā",
-    "en": "Alone away, he can't care for family.",
+    "en": "He lives away from home on his own, so he can't take care of his family.",
     "audio": "audio/hsk4-0786.mp3",
     "hsk_level": 4
   },
@@ -21931,7 +21931,7 @@
     "sentence_id": "hsk4-0517",
     "zh": "他描述了当时的情景。",
     "pinyin": "tā miáo shù le dāng shí de qíng jǐng",
-    "en": "He described the scene then.",
+    "en": "He described the scene at the time.",
     "audio": "audio/hsk4-0517.mp3",
     "hsk_level": 4
   },
@@ -22032,11 +22032,11 @@
     "hsk_level": 3
   },
   "hsk3-4-530": {
-    "sentence_id": "hsk4-0020",
-    "zh": "男士和女士们，晚上好！",
-    "pinyin": "nán shì hé nǚ shì men wǎn shang hǎo",
+    "sentence_id": "ada-hsk4-0020",
+    "zh": "男士们、女士们，晚上好！",
+    "pinyin": "nán shì men nǚ shì men wǎn shang hǎo",
     "en": "Ladies and gentlemen, good evening!",
-    "audio": "audio/hsk4-0020.mp3",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-531": {
@@ -22083,7 +22083,7 @@
     "sentence_id": "hsk4-0337",
     "zh": "他在内科看病。",
     "pinyin": "tā zài nèi kē kàn bìng",
-    "en": "He sees internal medicine.",
+    "en": "He is seeing a doctor in internal medicine.",
     "audio": "audio/hsk4-0337.mp3",
     "hsk_level": 4
   },
@@ -22112,11 +22112,11 @@
     "hsk_level": 4
   },
   "hsk3-4-540": {
-    "sentence_id": "hsk4-0020",
-    "zh": "男士和女士们，晚上好！",
-    "pinyin": "nán shì hé nǚ shì men wǎn shang hǎo",
+    "sentence_id": "ada-hsk4-0020",
+    "zh": "男士们、女士们，晚上好！",
+    "pinyin": "nán shì men nǚ shì men wǎn shang hǎo",
     "en": "Ladies and gentlemen, good evening!",
-    "audio": "audio/hsk4-0020.mp3",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-541": {
@@ -22264,11 +22264,11 @@
     "hsk_level": 4
   },
   "hsk3-4-559": {
-    "sentence_id": "hsk4-0733",
-    "zh": "情况很迫切。",
-    "pinyin": "qíng kuàng hěn pò qiè",
-    "en": "The situation is urgent.",
-    "audio": "audio/hsk4-0733.mp3",
+    "sentence_id": "ada-hsk4-0733",
+    "zh": "需求很迫切。",
+    "pinyin": "xū qiú hěn pò qiè",
+    "en": "The need is urgent.",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-560": {
@@ -22720,11 +22720,11 @@
     "hsk_level": 4
   },
   "hsk3-4-616": {
-    "sentence_id": "hsk4-0795",
-    "zh": "老师赏给他一个奖。",
-    "pinyin": "lǎo shī shǎng gěi tā yí ge jiǎng",
-    "en": "The teacher awarded him a prize.",
-    "audio": "audio/hsk4-0795.mp3",
+    "sentence_id": "ada-hsk4-0795",
+    "zh": "国王赏给他一匹马。",
+    "pinyin": "guó wáng shǎng gěi tā yì pǐ mǎ",
+    "en": "The king rewarded him with a horse.",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-617": {
@@ -22920,11 +22920,11 @@
     "hsk_level": 4
   },
   "hsk3-4-641": {
-    "sentence_id": "hsk4-0018",
-    "zh": "战士和士兵们很英勇。",
-    "pinyin": "zhàn shì hé shì bīng men hěn yīng yǒng",
+    "sentence_id": "ada-hsk4-0018",
+    "zh": "战士们很英勇。",
+    "pinyin": "zhàn shì men hěn yīng yǒng",
     "en": "The soldiers are heroic.",
-    "audio": "audio/hsk4-0018.mp3",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-642": {
@@ -23083,7 +23083,7 @@
     "sentence_id": "hsk4-0598",
     "zh": "他的技术很熟练。",
     "pinyin": "tā de jì shù hěn shú liàn",
-    "en": "His skills are proficient.",
+    "en": "He is very skilled.",
     "audio": "audio/hsk4-0598.mp3",
     "hsk_level": 4
   },
@@ -23283,7 +23283,7 @@
     "sentence_id": "hsk4-0025",
     "zh": "孙子和孙女照顾着爷爷。",
     "pinyin": "sūn zi hé sūn nǚ zhào gù zhe yé ye",
-    "en": "The grandchildren keep grandpa company.",
+    "en": "The grandchildren are taking care of Grandpa.",
     "audio": "audio/hsk4-0025.mp3",
     "hsk_level": 4
   },
@@ -23291,7 +23291,7 @@
     "sentence_id": "hsk4-0025",
     "zh": "孙子和孙女照顾着爷爷。",
     "pinyin": "sūn zi hé sūn nǚ zhào gù zhe yé ye",
-    "en": "The grandchildren keep grandpa company.",
+    "en": "The grandchildren are taking care of Grandpa.",
     "audio": "audio/hsk4-0025.mp3",
     "hsk_level": 4
   },
@@ -23664,11 +23664,11 @@
     "hsk_level": 4
   },
   "hsk3-4-734": {
-    "sentence_id": "hsk4-0219",
-    "zh": "汇率变了，外汇要注意风险。",
-    "pinyin": "huì lǜ biàn le wài huì yào zhù yì fēng xiǎn",
-    "en": "Rates changed—mind forex risk.",
-    "audio": "audio/hsk4-0219.mp3",
+    "sentence_id": "ada-hsk4-0219",
+    "zh": "汇率变了，换外汇要注意风险。",
+    "pinyin": "huì lǜ biàn le huàn wài huì yào zhù yì fēng xiǎn",
+    "en": "Exchange rates have changed, so mind the risk when buying foreign currency.",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-735": {
@@ -23883,7 +23883,7 @@
     "sentence_id": "hsk4-0533",
     "zh": "一个人在家很无聊。",
     "pinyin": "yí ge rén zài jiā hěn wú liáo",
-    "en": "Home alone is boring.",
+    "en": "Being home alone is boring.",
     "audio": "audio/hsk4-0533.mp3",
     "hsk_level": 4
   },
@@ -24040,11 +24040,11 @@
     "hsk_level": 2
   },
   "hsk3-4-781": {
-    "sentence_id": "hsk4-0250",
-    "zh": "天气预报说气温下降。",
-    "pinyin": "tiān qì yù bào shuō qì wēn xià jiàng",
-    "en": "Forecast says temperatures will fall.",
-    "audio": "audio/hsk4-0250.mp3",
+    "sentence_id": "ada-hsk4-0250",
+    "zh": "天气预报说气温会下降。",
+    "pinyin": "tiān qì yù bào shuō qì wēn huì xià jiàng",
+    "en": "The forecast says temperatures will fall.",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-782": {
@@ -24120,11 +24120,11 @@
     "hsk_level": 4
   },
   "hsk3-4-791": {
-    "sentence_id": "hsk4-0760",
-    "zh": "这里限制车辆。",
-    "pinyin": "zhè lǐ xiàn zhì chē liàng",
+    "sentence_id": "ada-hsk4-0760",
+    "zh": "这里限制车辆通行。",
+    "pinyin": "zhè lǐ xiàn zhì chē liàng tōng xíng",
     "en": "Vehicle access is restricted here.",
-    "audio": "audio/hsk4-0760.mp3",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-792": {
@@ -24200,11 +24200,11 @@
     "hsk_level": 4
   },
   "hsk3-4-801": {
-    "sentence_id": "hsk4-0586",
-    "zh": "食物帮助消化。",
-    "pinyin": "shí wù bāng zhù xiāo huà",
-    "en": "Food aids digestion.",
-    "audio": "audio/hsk4-0586.mp3",
+    "sentence_id": "ada-hsk4-0586",
+    "zh": "这种食物有助于消化。",
+    "pinyin": "zhè zhǒng shí wù yǒu zhù yú xiāo huà",
+    "en": "This food aids digestion.",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-802": {
@@ -24560,11 +24560,11 @@
     "hsk_level": 4
   },
   "hsk3-4-846": {
-    "sentence_id": "hsk4-0264",
-    "zh": "他戴着一个眼镜。",
-    "pinyin": "tā dài zhe yí ge yǎn jìng",
+    "sentence_id": "ada-hsk4-0264",
+    "zh": "他戴着一副眼镜。",
+    "pinyin": "tā dài zhe yí fù yǎn jìng",
     "en": "He wears glasses.",
-    "audio": "audio/hsk4-0264.mp3",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-847": {
@@ -24720,11 +24720,11 @@
     "hsk_level": 4
   },
   "hsk3-4-866": {
-    "sentence_id": "hsk4-0640",
-    "zh": "他用手机移动支付。",
-    "pinyin": "tā yòng shǒu jī yí dòng zhī fù",
+    "sentence_id": "ada-hsk4-0640",
+    "zh": "他用移动支付买东西。",
+    "pinyin": "tā yòng yí dòng zhī fù mǎi dōng xi",
     "en": "He pays via mobile.",
-    "audio": "audio/hsk4-0640.mp3",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-867": {
@@ -24840,11 +24840,11 @@
     "hsk_level": 4
   },
   "hsk3-4-881": {
-    "sentence_id": "hsk4-0018",
-    "zh": "战士和士兵们很英勇。",
-    "pinyin": "zhàn shì hé shì bīng men hěn yīng yǒng",
+    "sentence_id": "ada-hsk4-0018",
+    "zh": "战士们很英勇。",
+    "pinyin": "zhàn shì men hěn yīng yǒng",
     "en": "The soldiers are heroic.",
-    "audio": "audio/hsk4-0018.mp3",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-882": {
@@ -24907,7 +24907,7 @@
     "sentence_id": "hsk4-0305",
     "zh": "这里风景优美。",
     "pinyin": "zhè lǐ fēng jǐng yōu měi",
-    "en": "The scenery here is graceful.",
+    "en": "The scenery here is beautiful.",
     "audio": "audio/hsk4-0305.mp3",
     "hsk_level": 4
   },
@@ -25075,7 +25075,7 @@
     "sentence_id": "hsk4-0655",
     "zh": "我们约会去看电影。",
     "pinyin": "wǒ men yuē huì qù kàn diàn yǐng",
-    "en": "We date to watch a movie.",
+    "en": "We're going on a date to see a movie.",
     "audio": "audio/hsk4-0655.mp3",
     "hsk_level": 4
   },
@@ -25488,11 +25488,11 @@
     "hsk_level": 4
   },
   "hsk3-4-962": {
-    "sentence_id": "hsk4-0736",
-    "zh": "天气逐步变热。",
-    "pinyin": "tiān qì zhú bù biàn rè",
+    "sentence_id": "ada-hsk4-0736",
+    "zh": "气温逐步升高。",
+    "pinyin": "qì wēn zhú bù shēng gāo",
     "en": "It's gradually warming.",
-    "audio": "audio/hsk4-0736.mp3",
+    "audio": null,
     "hsk_level": 4
   },
   "hsk3-4-963": {
@@ -25747,7 +25747,7 @@
     "sentence_id": "hsk4-0314",
     "zh": "作为学生，要好好学习。",
     "pinyin": "zuò wéi xué shēng yào hǎo hǎo xué xí",
-    "en": "As students, study hard.",
+    "en": "As a student, you should study hard.",
     "audio": "audio/hsk4-0314.mp3",
     "hsk_level": 4
   },
@@ -26299,7 +26299,7 @@
     "sentence_id": "hsk5-0866",
     "zh": "疼的部位在腰。",
     "pinyin": "téng de bù wèi zài yāo",
-    "en": "The sore spot is the waist.",
+    "en": "The sore spot is the lower back.",
     "audio": "audio/hsk5-0866.mp3",
     "hsk_level": 5
   },
@@ -28936,11 +28936,11 @@
     "hsk_level": 5
   },
   "hsk3-5-398": {
-    "sentence_id": "hsk5-0815",
-    "zh": "他解除了大家的疑问。",
-    "pinyin": "tā jiě chú le dà jiā de yí wèn",
+    "sentence_id": "ada-hsk5-0815",
+    "zh": "他消除了大家的疑问。",
+    "pinyin": "tā xiāo chú le dà jiā de yí wèn",
     "en": "He cleared everyone's doubts.",
-    "audio": "audio/hsk5-0815.mp3",
+    "audio": null,
     "hsk_level": 5
   },
   "hsk3-5-399": {
@@ -28963,7 +28963,7 @@
     "sentence_id": "hsk5-0463",
     "zh": "这是第三届运动会。",
     "pinyin": "zhè shì dì sān jiè yùn dòng huì",
-    "en": "This is the third games.",
+    "en": "This is the third sports meet.",
     "audio": "audio/hsk5-0463.mp3",
     "hsk_level": 5
   },
@@ -30131,7 +30131,7 @@
     "sentence_id": "hsk5-0541",
     "zh": "天冷，他披了件外套。",
     "pinyin": "tiān lěng tā pī le jiàn wài tào",
-    "en": "It's cold; he draped on a coat.",
+    "en": "It's cold, so he threw on a coat.",
     "audio": "audio/hsk5-0541.mp3",
     "hsk_level": 5
   },
@@ -31379,7 +31379,7 @@
     "sentence_id": "hsk5-0850",
     "zh": "工厂输出了很多产品。",
     "pinyin": "gōng chǎng shū chū le hěn duō chǎn pǐn",
-    "en": "The factory output many products.",
+    "en": "The factory turned out many products.",
     "audio": "audio/hsk5-0850.mp3",
     "hsk_level": 5
   },
@@ -32027,7 +32027,7 @@
     "sentence_id": "hsk5-0418",
     "zh": "大家围绕主题讨论。",
     "pinyin": "dà jiā wéi rào zhǔ tí tǎo lùn",
-    "en": "Everyone discussed around the theme.",
+    "en": "Everyone held a discussion around the theme.",
     "audio": "audio/hsk5-0418.mp3",
     "hsk_level": 5
   },
@@ -33379,7 +33379,7 @@
     "sentence_id": "hsk5-0419",
     "zh": "这个价格把运费包括在内。",
     "pinyin": "zhè ge jià gé bǎ yùn fèi bāo kuò zài nèi",
-    "en": "The fee includes tax.",
+    "en": "The price includes shipping.",
     "audio": "audio/hsk5-0419.mp3",
     "hsk_level": 5
   },
@@ -35672,11 +35672,11 @@
     "hsk_level": 6
   },
   "hsk3-6-174": {
-    "sentence_id": "hsk6-0147",
-    "zh": "洪水冲了村庄。",
-    "pinyin": "hóng shuǐ chōng le cūn zhuāng",
-    "en": "The flood swept the village.",
-    "audio": "audio/hsk6-0147.mp3",
+    "sentence_id": "ada-hsk6-0147",
+    "zh": "洪水冲进了村庄。",
+    "pinyin": "hóng shuǐ chōng jìn le cūn zhuāng",
+    "en": "The flood swept into the village.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-175": {
@@ -36744,11 +36744,11 @@
     "hsk_level": 6
   },
   "hsk3-6-308": {
-    "sentence_id": "hsk6-1014",
-    "zh": "登山到了高峰。",
-    "pinyin": "dēng shān dào le gāo fēng",
-    "en": "The climb reached the peak.",
-    "audio": "audio/hsk6-1014.mp3",
+    "sentence_id": "ada-hsk6-1014",
+    "zh": "我们登山登到了山顶。",
+    "pinyin": "wǒ men dēng shān dēng dào le shān dǐng",
+    "en": "We climbed to the top of the mountain.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-309": {
@@ -37320,11 +37320,11 @@
     "hsk_level": 6
   },
   "hsk3-6-380": {
-    "sentence_id": "hsk6-0147",
-    "zh": "洪水冲了村庄。",
-    "pinyin": "hóng shuǐ chōng le cūn zhuāng",
-    "en": "The flood swept the village.",
-    "audio": "audio/hsk6-0147.mp3",
+    "sentence_id": "ada-hsk6-0147",
+    "zh": "洪水冲进了村庄。",
+    "pinyin": "hóng shuǐ chōng jìn le cūn zhuāng",
+    "en": "The flood swept into the village.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-381": {
@@ -37592,11 +37592,11 @@
     "hsk_level": 6
   },
   "hsk3-6-414": {
-    "sentence_id": "hsk6-0998",
-    "zh": "他买了一集光盘。",
-    "pinyin": "tā mǎi le yì jí guāng pán",
+    "sentence_id": "ada-hsk6-0998",
+    "zh": "他买了一套光盘。",
+    "pinyin": "tā mǎi le yí tào guāng pán",
     "en": "He bought a disc set.",
-    "audio": "audio/hsk6-0998.mp3",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-415": {
@@ -40763,7 +40763,7 @@
     "sentence_id": "hsk6-0718",
     "zh": "他们同期毕业。",
     "pinyin": "tā men tóng qī bì yè",
-    "en": "They graduated the same period.",
+    "en": "They graduated at the same time.",
     "audio": "audio/hsk6-0718.mp3",
     "hsk_level": 6
   },
@@ -42475,7 +42475,7 @@
     "sentence_id": "hsk6-0410",
     "zh": "投资能增值。",
     "pinyin": "tóu zī néng zēng zhí",
-    "en": "Investment can appreciate.",
+    "en": "Investments can grow in value.",
     "audio": "audio/hsk6-0410.mp3",
     "hsk_level": 6
   },
@@ -42488,11 +42488,11 @@
     "hsk_level": 6
   },
   "hsk3-6-1026": {
-    "sentence_id": "hsk6-0089",
-    "zh": "这门学问很扎实。",
-    "pinyin": "zhè mén xué wèn hěn zhā shi",
-    "en": "This knowledge is solid.",
-    "audio": "audio/hsk6-0089.mp3",
+    "sentence_id": "ada-hsk6-0089",
+    "zh": "他的学问很扎实。",
+    "pinyin": "tā de xué wèn hěn zhā shi",
+    "en": "His learning is solid.",
+    "audio": null,
     "hsk_level": 6
   },
   "hsk3-6-1027": {
@@ -42699,7 +42699,7 @@
     "sentence_id": "hsk6-0593",
     "zh": "公司整顿了纪律。",
     "pinyin": "gōng sī zhěng dùn le jì lǜ",
-    "en": "The company rectified discipline.",
+    "en": "The company tightened up discipline.",
     "audio": "audio/hsk6-0593.mp3",
     "hsk_level": 6
   },
@@ -70235,7 +70235,7 @@
     "sentence_id": "hsk7-3285",
     "zh": "经过治疗，他的病情已经趋于稳定。",
     "pinyin": "jīng guò zhì liáo tā de bìng qíng yǐ jīng qū yú wěn dìng",
-    "en": "After treatment, his condition has tended to stabilize.",
+    "en": "After treatment, his condition is stabilizing.",
     "audio": "audio/hsk7-3285.mp3",
     "hsk_level": 7
   },

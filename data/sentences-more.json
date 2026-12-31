@@ -197,7 +197,7 @@
 {"id":"ada-99c7d3248e","zh":"他写了一个专题报告。","py":"tā xiě le yí ge zhuān tí bào gào","en":"He wrote a report on a special topic.","lvl":3,"tok":["他","写","了","一","个","专题","报告"],"g":[],"for":"专题"},
 {"id":"ada-ba77294de9","zh":"孩子们自觉地排队。","py":"hái zi men zì jué de pái duì","en":"The children lined up without being told.","lvl":3,"tok":["孩子","们","自觉","地","排队"],"g":[],"for":"自觉"},
 {"id":"ada-3e7aa0aa6d","zh":"他是一位爱国诗人。","py":"tā shì yí wèi ài guó shī rén","en":"He was a patriotic poet.","lvl":4,"tok":["他","是","一","位","爱国","诗人"],"g":[],"for":"爱国"},
-{"id":"tat-2138624","zh":"要爱护小动物！","py":"yào ài hù xiǎo dòng wù","en":"Don't mistreat small animals!","lvl":4,"tok":["要","爱护","小","动物"],"g":[],"for":"爱护"},
+{"id":"tat-2138624","zh":"要爱护小动物！","py":"yào ài hù xiǎo dòng wù","en":"Take good care of small animals!","lvl":4,"tok":["要","爱护","小","动物"],"g":[],"for":"爱护"},
 {"id":"ada-7dc9510811","zh":"他们被安置在学校里。","py":"tā men bèi ān zhì zài xué xiào lǐ","en":"They were housed in the school.","lvl":4,"tok":["他们","被","安置","在","学校","里"],"g":[],"for":"安置"},
 {"id":"ada-1594744228","zh":"我妈妈在百货商店工作。","py":"wǒ mā ma zài bǎi huò shāng diàn gōng zuò","en":"My mom works in a department store.","lvl":4,"tok":["我","妈妈","在","百货","商店","工作"],"g":[],"for":"百货"},
 {"id":"ada-8d4081b5a2","zh":"小狗的尾巴不停地摆动。","py":"xiǎo gǒu de wěi ba bù tíng de bǎi dòng","en":"The puppy's tail keeps wagging.","lvl":5,"tok":["小","狗","的","尾巴","不停","地","摆动"],"g":[],"for":"摆动"},
