@@ -18,6 +18,7 @@ import { GrammarLibrary } from "./routes/GrammarLibrary.tsx";
 import { SentencePractice } from "./routes/SentencePractice.tsx";
 import { SelectAllGame } from "./routes/SelectAllGame.tsx";
 import { SentencePracticeSession } from "./routes/SentencePracticeSession.tsx";
+import { ReplySession } from "./routes/ReplySession.tsx";
 import { PhotoLesson } from "./routes/PhotoLesson.tsx";
 import { Lessons } from "./routes/Lessons.tsx";
 import { LessonTown } from "./routes/LessonTown.tsx";
@@ -88,6 +89,7 @@ const router = createHashRouter(
             path="/review/sentences/session"
             element={<SentencePracticeSession />}
           />
+          <Route path="/review/sentences/replies/session" element={<ReplySession />} />
           <Route path="/review/lessons/town/:town" element={<Navigate to={LESSONS_PATH} replace />} />
           <Route path="/review/lessons/photo" element={<PhotoLesson />} />
           <Route path="/review/lessons/session" element={<LessonSession />} />

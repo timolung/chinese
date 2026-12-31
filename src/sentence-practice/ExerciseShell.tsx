@@ -13,6 +13,7 @@ const TITLE = {
   order: "Put the words in order",
   translate: "Translate into Chinese",
   read: "Translate into English",
+  reply: "Build the reply",
 };
 
 export function ExerciseShell({

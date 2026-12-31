@@ -1,5 +1,6 @@
 // Review → Sentences tab: practice setup.
 
+import { ReplyTile } from "../replies/ReplyTile.tsx";
 import { PracticeSetup } from "../sentence-practice/PracticeSetup.tsx";
 
 export function SentencePractice() {
@@ -14,6 +15,7 @@ export function SentencePractice() {
           flashcard schedule.
         </p>
       </div>
+      <ReplyTile />
       <PracticeSetup />
     </div>
   );
