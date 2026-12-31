@@ -324,6 +324,7 @@ work to a feature folder.
 | `/review/lessons`, `…/more`, `…/photo`, `…/session`, `…/jump/:lessonId?`, `…/summary/:lessonId` | lessons as towns, and photo text | `town`, `lesson` |
 | `/review/sentences`, `…/session` | sentence practice | `sentence-practice` |
 | `/review/sentences/replies/session` | build the reply to a line | `replies`, `sentence-practice` |
+| `/review/games/mix-ups` | the pairs mixed up before | `mix-ups` |
 | `/review/games`, `…/timed`, `…/lookalikes`, `…/select-all` | games | `games`, `timed`, `lookalikes`, `select-all` |
 | `/library`, `/library/grammar` | Dictionary, the last tab in Learn | `library`, `sentences` |
 | `/word/:id`, `/words/:bucket` | one word; a list of words | `word-card`, `similar-words`, `wordlist` |
@@ -482,6 +483,11 @@ don't use it.
   belong. It is word order (`sentence-practice/WordOrder.tsx`) with the question in place of the English.
   Not tied to a deck: only pairs with at most two words not met yet, longest not seen first
   (seen on this device). A miss comes back once at the end.
+- **Mix-ups** (`mix-ups`): a wrong answer that looks or sounds like the right one, in Look-alikes, a fill-in or a
+  sentence built from tiles, is saved as a pair (the row `mixups`, the latest 60). It is asked again from the next day, in
+  a sentence with only those two to choose from, at most once a day, and is done after three days right with no miss in
+  between. Up to three take the place of a card each in part 4 of a lesson (`routes/lessonMixUps.ts`), and Games has a
+  tile for them from four pairs on. Never changes a word's schedule.
 - **Games**: `games` holds what they share (word filter, answer
   language, sound, short meanings, three lives). `timed`, `lookalikes`
   and `select-all` are the games. They never change word progress. Answers in English are the

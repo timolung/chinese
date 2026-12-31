@@ -6,6 +6,8 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { newStreak } from "../feedback/answerSound.ts";
 import { useSentenceSize } from "../review/sizeSetting.ts";
 import { WordPopup, type WordPopupToken } from "../word-card/WordPopup.tsx";
+import { mixUpsIn } from "../mix-ups/pairs.ts";
+import { noteMixUps } from "../mix-ups/store.ts";
 import { requeueItems } from "../sentence-practice/buildItems.ts";
 import { buildDeck } from "../sentence-practice/deck.ts";
 import { ExerciseShell } from "../sentence-practice/ExerciseShell.tsx";
@@ -106,6 +108,7 @@ export function SentencePracticeSession() {
 
   function onAnswer(grade: Grade, picked?: string) {
     recordActivity("sentence");
+    noteMixUps(mixUpsIn(item, sentence!, picked, ctx!.vocabByHeadword));
     session.answer(
       grade,
       picked,

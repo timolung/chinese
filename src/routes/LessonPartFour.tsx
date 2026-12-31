@@ -1,9 +1,8 @@
-// Part 4 of a lesson: flashcards of other words, then a round of Timed. Skipping
+// Part 4 of a lesson: flashcards of other words and pairs mixed up before, then a round of Timed. Skipping
 // the round, or losing it, changes nothing about the lesson.
 
 import { useState, type ReactNode } from "react";
 import { recordActivity } from "../data/activity.ts";
-import type { Vocab } from "../data/types.ts";
 import { getProgress, updateProgress, useProgress } from "../data/useProgress.ts";
 import { wakeAudio } from "../feedback/audio.ts";
 import { getAnswerIn } from "../games/answerIn.tsx";
@@ -13,35 +12,60 @@ import { afterQuestion } from "../lesson/fire.ts";
 import { FlashStep } from "../lesson/FlashStep.tsx";
 import { cardDone, otherWords, scoreToReach } from "../lesson/partFour.ts";
 import { applyExtraRating, extraRating, OUTCOME } from "../lesson/schedule.ts";
+import { MixUpStep } from "../mix-ups/MixUpStep.tsx";
+import { pairId, type Pair } from "../mix-ups/pairs.ts";
+import { answerMixUp, useMixUps } from "../mix-ups/store.ts";
 import { waitsFor } from "../review/waits.ts";
+import type { BuildCtx } from "../sentence-practice/buildItems.ts";
 import type { Place } from "../settings/places.ts";
 import { hasWon, MIN_WORDS, startRound } from "../timed/game.ts";
 import { Review } from "../timed/Review.tsx";
 import { TimedRound } from "../timed/TimedRound.tsx";
+import { mixUpAt } from "./lessonMixUps.ts";
 import { BottomBar, PRIMARY_BUTTON, SECONDARY_BUTTON } from "../ui/BottomBar.tsx";
 
 export function LessonPartFour({
   run,
-  vocab,
-  vocabById,
+  ctx,
   header,
   onRun,
   onDone,
 }: {
   run: Run;
-  vocab: Vocab[];
-  vocabById: Map<string, Vocab>;
+  ctx: BuildCtx;
   header: (place?: Place) => ReactNode;
   onRun: (next: Run) => void;
   onDone: () => void;
 }) {
+  const { vocab, vocabById } = ctx;
   const { data: progress } = useProgress();
+  const { due } = useMixUps();
+  // A mix-up answered but still on screen: it is already saved and off the list.
+  const [answered, setAnswered] = useState<Pair | null>(null);
   const [playing, setPlaying] = useState(false);
   // Stays the same while playing, as every answer can raise the best.
   const [goal] = useState(() => scoreToReach(gameRecord(progress, "timed").score));
 
-  // A word no longer in the dictionary is passed over.
-  const card = run.partFour!.left.flatMap((id) => vocabById.get(id) ?? [])[0];
+  // A word no longer in the dictionary, or a pair asked elsewhere today, is passed over.
+  const first = run.partFour!.left.find((id) => vocabById.has(id) || mixUpAt(id, due));
+  const pair = answered ?? (first && mixUpAt(first, due));
+  if (pair)
+    return (
+      <MixUpStep
+        key={pairId(pair)}
+        pair={pair}
+        ctx={ctx}
+        header={header()}
+        onAnswer={(right) => {
+          setAnswered(pair);
+          answerMixUp(pair, right);
+          recordActivity("drill");
+          onRun(cardDone(run, first!, right ? "correct" : "miss"));
+        }}
+        onNext={() => setAnswered(null)}
+      />
+    );
+  const card = first && vocabById.get(first);
   if (card) {
     const { id } = card;
     return (

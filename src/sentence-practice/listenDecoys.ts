@@ -7,11 +7,8 @@ import type { Vocab } from "../data/types.ts";
 import type { Sentence } from "../sentences/types.ts";
 import { FUNCTION_POS, glossWords, looksLike } from "./distractors.ts";
 import { sample } from "./rng.ts";
+import { said, toneless } from "./sounds.ts";
 import type { Rng } from "./types.ts";
-
-const TONES = /[\u0300\u0301\u0304\u030c]/g;
-const said = (v: Vocab) => v.pinyin.toLowerCase().normalize("NFD").replace(/[^\p{L}\p{M}]/gu, "");
-const toneless = (v: Vocab) => said(v).replace(TONES, "");
 
 export function listenDecoys(args: {
   decoys: string[]; // as picked for word order

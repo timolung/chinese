@@ -27,7 +27,8 @@ export type Item = {
 // wrong: auto-wrong or "Missed".
 export type Grade = "correct" | "close" | "wrong";
 
-// picked: the chosen word (fill: per blank, joined with "|").
+// picked: the chosen word (fill: per blank, joined with "|"; order, listen: the wrong
+// tiles used when the word itself was left out).
 export type Result = { item: Item; grade: Grade; picked?: string };
 
 export type Deck = { mode: ReviewMode; type: TypeChoice };
