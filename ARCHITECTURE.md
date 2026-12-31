@@ -444,6 +444,8 @@ don't use it.
   a wait that never comes due. Each row carries the time of the jump in `data`, so skipped lessons are known: "Reset progress to here"
   on one puts it and the skipped ones after it back, and leaves what was really done. A lesson under way is then set aside until it is opened again. "Jump to HSK n" shows once the lesson to do now
   is scrolled out of sight and goes to where that level starts, which has a button for the test.
+- **The start of the road** (`town/RoadStart.tsx`): a panda hiking up to the sign, above the first town and not one of
+  the places on the road. An account at its first lesson opens at the top of the page, to see it.
 - **The end of the road** (`town/RoadEnd.tsx`, `routes/JourneyEnd.tsx`): a palace after the last lesson, in gray lines until
   every lesson is done. Then the congratulations show, once on all devices (the row `road:end`), and again when it is tapped.
 - **Sentence practice** (`sentence-practice`): fill-in, word order,

@@ -215,6 +215,7 @@
 .town {
   --lantern: #d8402f;
   --lantern-trim: #e8b54a;
+  --on-sign: #33211a;
 }
 :root[data-theme="light"] .town {
   --lantern: #cf3324;
@@ -283,6 +284,15 @@
   transform-box: fill-box;
   transform-origin: center;
 }
+/* The panda hiking up to the start of the road. */
+.town-hiker,
+.town-leg {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.town-leg {
+  transform-origin: center top;
+}
 /* A finished part puts its building up. */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes town-ring {
@@ -291,6 +301,20 @@
   }
   .town-ring {
     animation: town-ring 2.4s ease-out infinite;
+  }
+  @keyframes town-hike {
+    from, to { transform: rotate(3deg); }
+    50% { transform: translateY(-2px) rotate(6deg); }
+  }
+  .town-hiker {
+    animation: town-hike 0.6s ease-in-out infinite;
+  }
+  @keyframes town-step {
+    from, to { transform: rotate(-24deg); }
+    50% { transform: translateY(-2px) rotate(24deg); }
+  }
+  .town-leg {
+    animation: town-step 1.2s ease-in-out infinite;
   }
   @keyframes town-up {
     from { transform: scaleY(0.15); opacity: 0.2; }

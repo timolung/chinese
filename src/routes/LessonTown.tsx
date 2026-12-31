@@ -11,6 +11,7 @@ import { useLessons } from "../lesson/lessons.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
 import { LESSON_PATH, useStartLesson } from "../lesson/useStartLesson.ts";
 import { useDueCards } from "../review/useDueCards.ts";
+import { RoadStart } from "../town/RoadStart.tsx";
 import { TOWN_RATIO } from "../town/Town.tsx";
 import { BottomSheet } from "../ui/BottomSheet.tsx";
 import { LESSONS_PATH } from "../ui/lessonNavigation.ts";
@@ -69,6 +70,7 @@ export function LessonTown() {
 
   return (
     <div className="mx-auto max-w-md">
+      <div className="-mx-4 -mt-6 sm:mx-0"><RoadStart /></div>
       <div ref={box} className="relative -mx-4 sm:mx-0" style={{ aspectRatio: `1 / ${places * TOWN_RATIO}` }}>
         {road.slice(near[0], near[1]).map((l, i) => {
           const place = near[0] + i;
@@ -140,6 +142,7 @@ function useRoad(count: number, now: number, done: number) {
 
   // How far the page is from showing a town.
   const distance = useCallback((place: number) => {
+    if (place === 0 && now === 0 && done < 3) return -scrollY; // with the start of the road
     const { top, height } = box.current!.getBoundingClientRect();
     const town = height / count;
     const header = document.querySelector("header")?.offsetHeight ?? 0;
