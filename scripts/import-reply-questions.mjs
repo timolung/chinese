@@ -24,10 +24,14 @@ const read = (name) => JSON.parse(readFileSync(join(DATA, name), "utf8")).senten
 
 const corpus = read("sentence-corpus.json");
 const sentences = new Map(
-  [corpus, ...["tatoeba", "wiktionary", "adapted"].map((n) => read(`sentences-${n}.json`))].flat().map((s) => [s.id, s]),
+  [corpus, ...["tatoeba", "wiktionary", "adapted", "first"].map((n) => read(`sentences-${n}.json`))].flat().map((s) => [s.id, s]),
 );
 const maySplit = await splitRule(corpus);
 const toPinyin = sentencePinyin();
+
+// 哪儿 is one syllable, nǎr; 儿子 and 女儿 aren't.
+const erhua = (zh) => (hanOnly(zh).match(/[哪那这点]儿(?![子女])/g) ?? []).length;
+const joinEr = (zh, py) => (erhua(zh) ? py.replace(/(diǎn|nà|nǎ|zhè) [ée]r(?! (zi|nǚ))/g, "$1r") : py);
 
 const byReply = new Map();
 if (existsSync(OUT)) for (const r of JSON.parse(readFileSync(OUT, "utf8")).questions) byReply.set(r.for, r);
@@ -42,7 +46,7 @@ function check(reply, zh, en, tok, decoys, py) {
   if (unknown.length) return `not in the word list: ${unknown.join(" ")}`;
   if (decoys.length < 1 || decoys.length > 3) return "one to three wrong tiles";
   if (new Set(decoys).size < decoys.length || decoys.some((d) => reply.tok.includes(d))) return "a wrong tile is there twice";
-  if (py.split(" ").length !== hanOnly(zh).length) return `pinyin: ${py}`;
+  if (py.split(" ").length !== hanOnly(zh).length - erhua(zh)) return `pinyin: ${py}`;
   return null;
 }
 
@@ -56,9 +60,9 @@ for (const file of process.argv.slice(2))
       continue;
     }
     const reply = sentences.get(id);
-    const tok = vocabWords(zh, maySplit);
+    const tok = vocabWords(zh.replace(/哪国人/g, "哪 国 人"), maySplit);
     const decoys = wrong.split(/\s+/).filter(Boolean);
-    const py = own ?? toPinyin(zh, tok);
+    const py = own ?? joinEr(zh, toPinyin(zh, tok));
     const problem = check(reply, zh, en, tok, decoys, py);
     if (problem) {
       console.error(`${id}: ${problem}: ${zh}`);

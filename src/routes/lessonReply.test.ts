@@ -48,7 +48,8 @@ it("every question has a sentence that fits, and wrong tiles that aren't in it",
     expect(a, reply).toBeDefined();
     expect(a.tok.length, reply).toBeGreaterThanOrEqual(4);
     expect(a.tok.length, reply).toBeLessThanOrEqual(10);
-    expect(q.py.split(" ").length, reply).toBe(q.zh.replace(/[^\p{Script=Han}]/gu, "").length);
+    const syllables = q.zh.replace(/[^\p{Script=Han}]/gu, "").replace(/([哪那这点])儿(?![子女])/g, "$1"); // nǎr
+    expect(q.py.split(" ").length, reply).toBe(syllables.length);
     expect(decoys.length, reply).toBeGreaterThan(0);
     expect(decoys.filter((d) => a.tok.includes(d)), reply).toEqual([]);
     expect([...q.tok, ...decoys].filter((w) => !levels.has(w)), reply).toEqual([]);
@@ -95,16 +96,17 @@ it("word order as before without questions, or with none the learner can read", 
 it("in the first lessons a reply has only words met so far", () => {
   const first: { words: string[] }[] = read("first-lessons");
   const met: Record<string, ProgressRow> = {};
-  let replies = 0;
-  for (const { words } of first) {
+  const without: number[] = [];
+  for (const [i, { words }] of first.entries()) {
     const ids = words.map((w) => ctx.vocabByHeadword.get(w)!.id);
     for (const id of ids) met[id] = markLearned(null, id);
     const known = new Set(Object.keys(met).map((id) => ctx.vocabById.get(id)!.simplified));
-    for (const s of [...replyPlan({ ...ctx, progress: met }, startRun(ids), questions).values()].flat()) {
-      replies++;
+    const replies = [...replyPlan({ ...ctx, progress: met }, startRun(ids), questions).values()].flat();
+    if (!replies.length) without.push(i + 1);
+    for (const s of replies) {
       const strange = [...questions.get(s)!.q.tok, ...byId.get(s)!.tok].filter((w) => levels.has(w) && !known.has(w));
       expect(strange, s).toEqual([]);
     }
   }
-  expect(replies).toBeGreaterThan(0);
+  expect(without).toEqual([1, 3, 4]); // too few words yet for a sentence of four
 });
