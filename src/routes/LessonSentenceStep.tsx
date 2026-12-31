@@ -20,6 +20,7 @@ import { stopSentence } from "../sentences/playSentence.ts";
 import type { Sentence } from "../sentences/types.ts";
 import { WordOrder } from "../sentence-practice/WordOrder.tsx";
 import { WordPopup, type WordPopupToken } from "../word-card/WordPopup.tsx";
+import type { Asked } from "./lessonAnswer.ts";
 import { otherMissed, outcomeOf } from "./lessonBlanks.ts";
 
 const HAN = /\p{Script=Han}/u;
@@ -42,9 +43,6 @@ function useHelp(sentence: Sentence | undefined, ctx: BuildCtx, target: string):
   });
   return [...out.values()];
 }
-
-// others: words of other blanks that were filled in wrong.
-export type Asked = { sentenceId: string; type: Item["type"]; reply: boolean; others: string[] };
 
 export function LessonSentenceStep({
   ctx,

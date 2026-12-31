@@ -101,6 +101,19 @@ function blanksOf(line: string, choices: string[], shown: string): string[] {
   throw new Error(`no sentence for ${line}`);
 }
 
+// Fills in the blanks on screen with wrong words, and goes on to the next.
+export async function missFillIn(page: Page) {
+  const main = page.locator("main");
+  if (await button(page, "Show English").isVisible()) await button(page, "Show English").click();
+  const [line] = await chinese(main.locator("p.zh").first());
+  const all = main.locator(".grid button");
+  const choices = await chinese(all);
+  const right = blanksOf(line, choices, await main.innerText());
+  const wrong = choices.filter((c) => !right.includes(c)).slice(0, right.length);
+  for (const choice of wrong) await all.nth(choices.indexOf(choice)).click();
+  await button(page, "Next").click();
+}
+
 // Which button is right in a game.
 export async function rightChoice(page: Page, game: "timed" | "lookalikes"): Promise<string> {
   const main = page.locator("main");

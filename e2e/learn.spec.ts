@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { answerGrammar, answerMeaning, answerRound, answerSentence, answerTones, rateCard } from "./answers.ts";
+import { answerGrammar, answerMeaning, answerRound, answerSentence, answerTones, missFillIn, rateCard } from "./answers.ts";
 import type { Page } from "@playwright/test";
 import type { Vocab } from "../src/data/types.ts";
 import { MAX_REVIEWS } from "../src/lesson/mixedReview.ts";
@@ -173,10 +173,12 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
   await expect.poll(() => cloud.find("lesson:")?.last_reviewed).toBeTruthy();
 });
 
-test("a wrong fill-in puts the fire out", async ({ cloud, phone }) => {
+test("a wrong fill-in puts the fire out, brings its flashcard and comes back until right", async ({ cloud, phone }) => {
   const ids = learnOrder(vocab).filter((v) => v.hsk_level > 2).slice(0, 5).map((v) => v.id);
-  const word = (id: string) => ({ id, stage: 1, credit: 0, recoverTo: 0, shown: 1, last: -1, misses: 0, lapsed: false, state: "active", used: [] });
-  const run = { turn: 5, fire: { row: 16, best: 16 }, words: ids.map(word), checks: [], reviews: [], cards: [] };
+  const word = (id: string) => ({ id, stage: 1, credit: 0, shown: 1, last: -1, misses: 0, lapsed: false, state: "active", used: [] });
+  // As many sentences of other words as a lesson mixes in, so only its own come up.
+  const reviews = hsk(1).slice(0, MAX_REVIEWS).map(({ id }) => ({ id, turn: 5 }));
+  const run = { turn: 5, plan: 5, fire: { row: 16, best: 16 }, words: ids.map(word), checks: [], reviews, cards: [] };
   cloud.add(...learned([...hsk(1), ...hsk(2)]), {
     id: `lesson:${ids}`, status: "new", due: "2026-12-20T10:00:00.000Z", updated_at: "2026-12-20T11:00:00.000Z",
     data: JSON.stringify({ run, at: 1 }),
@@ -185,14 +187,39 @@ test("a wrong fill-in puts the fire out", async ({ cloud, phone }) => {
   await page.getByRole("button", { name: /^Continue part 1/ }).click();
   const streak = page.locator(".fire-count");
   await expect(streak).toHaveText("16 in a row");
-  const right = page.locator("main .animate-right");
-  const choices = page.locator("main .grid button");
-  await choices.first().waitFor();
-  // Choices until the blanks are full; some are wrong unless luck has it.
-  for (let i = (await choices.count()) - 1; i >= 0 && !(await page.getByRole("button", { name: "Next", exact: true }).isVisible()); i--)
-    await choices.nth(i).click();
-  if (await right.count()) await expect(streak).toHaveText("17 in a row");
-  else await expect(streak.filter({ hasText: /^1[67] / })).toHaveCount(0); // out, or five less if some blanks were right
+  const main = page.locator("main");
+  const blank = main.getByRole("heading", { name: /blank/ });
+  await blank.waitFor();
+  await missFillIn(page);
+  await expect(streak.filter({ hasText: /^1[1-7] / })).toHaveCount(0);
+
+  const card = page.getByText("Tap the card to reveal.");
+  const check = main.getByRole("heading", { name: /^Which tones?\?$|mean here\?$|^Tap every/ });
+  const stop = page.getByRole("button", { name: "Start part 2" });
+  const again = page.getByText("Once more, from earlier in this part");
+  let cards = 0;
+  let fillIns = 0;
+  let redos = 0;
+  for (let step = 0; step < 30; step++) {
+    await expect(card.or(blank).or(check).or(stop).first()).toBeVisible();
+    if (await stop.isVisible()) break;
+    if (await card.isVisible()) {
+      cards++;
+      await rateCard(page, "Good");
+    } else if (await check.isVisible()) {
+      const title = await check.innerText();
+      await (/tone/.test(title) ? answerTones : /mean here/.test(title) ? answerMeaning : answerRound)(page);
+      await page.getByRole("button", { name: "Next", exact: true }).click();
+    } else if (await again.isVisible()) {
+      if (redos++) await answerSentence(page);
+      else await missFillIn(page);
+    } else {
+      fillIns++;
+      await answerSentence(page);
+    }
+  }
+  await expect(stop).toBeVisible();
+  expect({ cards, fillIns, redos }).toEqual({ cards: 1, fillIns: 5, redos: 2 }); // four words, and a new one for the missed word
 });
 
 test("a close and a missed translation come back until right in the same part", async ({ cloud, phone }) => {
