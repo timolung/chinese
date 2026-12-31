@@ -1,0 +1,5 @@
+[
+  {"q": "N先生讲的主要是什么的事？", "qEn": "What does Mr. N mainly talk about?", "choices": [["头发", "Hair"], ["衣服", "Clothes"]], "para": 15, "quote": "头发是我们中国人的宝贝和冤家"},
+  {"q": "N出国留学以后剪掉了什么？", "qEn": "What did N cut off when he went abroad to study?", "choices": [["辫子", "His queue"], ["胡子", "His beard"]], "para": 22, "quote": "我出去留学，便剪掉了辫子"},
+  {"q": "N回国以后，在上海买了什么？", "qEn": "What did N buy in Shanghai when he came back?", "choices": [["一条假辫子", "A false queue"], ["一顶帽子", "A hat"]], "para": 24, "quote": "我一到上海，便买定一条假辫子"}
+]

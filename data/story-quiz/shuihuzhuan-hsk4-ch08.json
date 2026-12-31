@@ -1,0 +1,5 @@
+[
+  {"q": "吴用最厉害的是什么？", "qEn": "What is Wu Yong's greatest strength?", "choices": [["脑子", "His brain"], ["拳头", "His fists"]], "para": 0, "quote": "但是他的脑子比谁都厉害"},
+  {"q": "那天天气怎么样？", "qEn": "What was the weather like that day?", "choices": [["很热", "Very hot"], ["很冷", "Very cold"]], "para": 11, "quote": "那天天气非常非常热"},
+  {"q": "杨志和士兵们喝了酒以后怎么了？", "qEn": "What happened after Yang Zhi and his men drank the wine?", "choices": [["都睡着了", "They all fell asleep"], ["都跑了", "They all ran away"]], "para": 24, "quote": "一个个都倒在了地上，睡着了"}
+]

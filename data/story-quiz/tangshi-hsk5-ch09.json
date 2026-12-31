@@ -1,0 +1,5 @@
+[
+  {"q": "诗里的老人在哪里？", "qEn": "Where is the old man in the poem?", "choices": [["船上", "On a boat"], ["山上", "On a mountain"]], "para": 9, "quote": "船上坐着一位老人"},
+  {"q": "诗里能看到飞鸟吗？", "qEn": "Are there birds to be seen in the poem?", "choices": [["看不到", "No"], ["能看到很多", "Yes, many"]], "para": 7, "quote": "天空中看不到一只飞鸟的影子"},
+  {"q": "柳宗元在永州住了几年？", "qEn": "How many years did Liu Zongyuan spend in Yongzhou?", "choices": [["十年", "Ten"], ["一年", "One"]], "para": 5, "quote": "柳宗元在此度过了十年"}
+]

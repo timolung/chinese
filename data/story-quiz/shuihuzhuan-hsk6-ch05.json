@@ -1,0 +1,5 @@
+[
+  {"q": "鲁达几拳打死了郑屠？", "qEn": "How many punches did Lu Da need to kill Zheng Tu?", "choices": [["三拳", "Three"], ["十拳", "Ten"]], "para": 10, "quote": "三拳就解决了一个横行乡里多年的恶霸"},
+  {"q": "鲁达后来出家做了什么？", "qEn": "What did Lu Da become afterwards?", "choices": [["和尚", "A monk"], ["老师", "A teacher"]], "para": 11, "quote": "出家做了和尚，法号“智深”"},
+  {"q": "鲁智深把什么连根拔了起来？", "qEn": "What did Lu Zhishen pull up by the roots?", "choices": [["一棵大树", "A big tree"], ["一座房子", "A house"]], "para": 15, "quote": "整棵大树连根而起"}
+]

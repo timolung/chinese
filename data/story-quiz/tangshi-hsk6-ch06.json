@@ -1,0 +1,5 @@
+[
+  {"q": "李白早上离开了哪里？", "qEn": "Which place did Li Bai leave in the morning?", "choices": [["白帝城", "Baidi City"], ["江陵", "Jiangling"]], "para": 4, "quote": "我告别了高高耸立在彩云之间的白帝城"},
+  {"q": "路上，李白听到两岸什么动物在叫？", "qEn": "Which animals did Li Bai hear on both banks?", "choices": [["猴子", "Monkeys"], ["老虎", "Tigers"]], "para": 4, "quote": "两岸猿猴的叫声"},
+  {"q": "李白写这首诗时心情怎么样？", "qEn": "How did Li Bai feel when he wrote this?", "choices": [["很高兴，他自由了", "Happy, he was free"], ["很难过，他要坐牢", "Sad, he was going to prison"]], "para": 7, "quote": "朝廷大赦天下，他自由了"}
+]

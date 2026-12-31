@@ -1,0 +1,5 @@
+[
+  {"q": "苏轼写这首词时在哪里？", "qEn": "Where was Su Shi when he wrote this?", "choices": [["黄州", "Huangzhou"], ["四川", "Sichuan"]], "para": 15, "quote": "苏轼贬谪黄州期间"},
+  {"q": "词里写的英雄是谁？", "qEn": "Which hero is the poem about?", "choices": [["周瑜", "Zhou Yu"], ["关羽", "Guan Yu"]], "para": 21, "quote": "下阕将周瑜的英武形象"},
+  {"q": "苏轼去的地方是真正的赤壁战场吗？", "qEn": "Was the place Su Shi visited the real Red Cliffs battlefield?", "choices": [["历史学家说不是", "Historians say no"], ["历史学家说是", "Historians say yes"]], "para": 16, "quote": "虽然历史学家普遍认为这并非三国赤壁之战的实际发生地"}
+]

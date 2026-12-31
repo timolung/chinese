@@ -1,0 +1,5 @@
+[
+  {"q": "诗里写的那天，天气怎么样？", "qEn": "What was the weather like in the poem?", "choices": [["下雨", "Rainy"], ["下雪", "Snowy"]], "para": 4, "quote": "细雨纷纷扬扬地下个不停"},
+  {"q": "诗人问孩子哪里有什么？", "qEn": "What did the poet ask the boy the way to?", "choices": [["酒店", "A wine shop"], ["医院", "A hospital"]], "para": 4, "quote": "请问哪里有酒店呢"},
+  {"q": "孩子是怎么回答的？", "qEn": "How did the boy answer?", "choices": [["用手一指", "He pointed"], ["唱了一首歌", "He sang a song"]], "para": 11, "quote": "牧童没有说话，只是用手一指"}
+]

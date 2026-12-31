@@ -1,0 +1,5 @@
+[
+  {"q": "红孩儿的父亲是谁？", "qEn": "Who is Red Boy's father?", "choices": [["牛魔王", "The Bull Demon King"], ["孙悟空", "Sun Wukong"]], "para": 5, "quote": "他是牛魔王与铁扇公主之子"},
+  {"q": "龙王下的雨把火浇灭了吗？", "qEn": "Did the Dragon Kings' rain put out the fire?", "choices": [["没有，火更大了", "No, it burned harder"], ["浇灭了", "Yes"]], "para": 39, "quote": "竟在暴雨中越烧越旺"},
+  {"q": "最后谁收服了红孩儿？", "qEn": "Who subdued Red Boy in the end?", "choices": [["观音菩萨", "Guanyin"], ["四海龙王", "The four Dragon Kings"]], "para": 58, "quote": "观音为他摩顶受戒"}
+]

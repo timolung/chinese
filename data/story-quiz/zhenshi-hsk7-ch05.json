@@ -1,0 +1,5 @@
+[
+  {"q": "五位大臣出国去找什么？", "qEn": "What did the five ministers go abroad to find?", "choices": [["宪法", "A constitution"], ["炸弹", "Bombs"]], "para": 0, "quote": "他们要去找一样中国没有的东西：宪法"},
+  {"q": "火车上的炸弹炸死了谁？", "qEn": "Whom did the bomb on the train kill?", "choices": [["带炸弹的年轻人", "The young man who brought it"], ["五位大臣", "The five ministers"]], "para": 3, "quote": "年轻人当场死亡，几位大臣受了伤"},
+  {"q": "他们从国外买了什么回来？", "qEn": "What did they buy abroad and send back?", "choices": [["很多动物", "Many animals"], ["很多火车", "Many trains"]], "para": 9, "quote": "竟买了许多动物，从大象到猴子都有"}
+]
