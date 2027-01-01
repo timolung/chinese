@@ -1,4 +1,4 @@
-// The progress bar of a lesson, and the fire on it. Without a fire it is only the
+// The progress bar of a part of a lesson, and the fire on it. Without a fire it is only the
 // sage bar, and nothing runs. All of it moves when the spark of an answer lands.
 
 import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
@@ -12,6 +12,7 @@ const animation = new FireAnimation();
 const landing = new Landing();
 const TEXT = ["", "text-[var(--fire-text)]", "text-[var(--fire-text)]", "text-[var(--beam-text)]", "text-[var(--star-text)]"];
 
+// lessonId: with the part, so that a new one starts empty instead of running back.
 export function FireBar({ lessonId, fire, progress }: { lessonId: string; fire?: SavedFire; progress: number }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const count = useRef<HTMLSpanElement>(null);

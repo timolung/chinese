@@ -6,13 +6,17 @@ five words with nothing missed.
 | Part | Flashcards | Exercise per word | Quick check per word |
 |---|---|---|---|
 | 1 Learn | 5 | Fill-in | Tones; or its readings or meanings, if it has several |
-| 2 Build | 5 | Build a sentence | Other words that sound the same |
+| 2 Build | | Build a sentence | Other words that sound the same |
 | 3 Use | 5, English on the front | Translate | Words close in meaning |
 | 4 Play | up to 10, of other words | A round of Timed, can be skipped | |
 | 5 Story | 5, English on the front | A story and its questions, can't be skipped | |
 
-- **Flashcards come first**, before the part's exercises or story. From part 2 on, Again adds two more looks and
+- **Flashcards come first**, before the part's exercises or story. From part 3 on, Again adds two more looks and
   Hard one.
+- **Part 2 has no cards of the lesson's words.** With the Chinese on the front they only repeated part 1, and the words are
+  read in its sentences and in Review anyway. Later cards ask for more: recalling the Chinese.
+- **The bar at the top is the part, not the lesson**: it starts empty and is full at the part's end. Something missed makes
+  the part a step longer. Words mixed in and quick checks don't move it.
 - **English on the front** in parts 3 and 5 (`isRecall` in `opening.ts`): the word is met and read first, then recalled.
   That is harder than reading it, so these cards never change when its flashcard is due. A miss does shorten its
   wait ([words.md](words.md)). Flipped, it names other words already met with the same main meaning and word type

@@ -50,7 +50,7 @@ it("counts every kind of sentence alike, in the lesson and mixed in", () => {
 it("counts every kind of card: Good and Easy add one, Hard holds, Again puts it out", () => {
   const word = { ...startRun(["a"]).words[0], shown: 1 };
   const run: Run = { ...startRun(["a"]), words: [word], fire: { row: 12, best: 12 }, partFour: { left: ["b"], done: 0 } };
-  const opened = { ...openNextPart(run), fire: run.fire };
+  const opened = { ...openNextPart({ ...run, part: 1 }), fire: run.fire };
   const row = (r: Run) => fireOf(r.fire).row;
   for (const [rating, after] of [["again", 0], ["hard", 12], ["good", 13], ["easy", 13]] as const) {
     const outcome = OUTCOME[rating];

@@ -31,11 +31,11 @@ describe.each(Object.keys(learners))("a learner who %s", (name) => {
     return { ids: lessons[n], before, ...playLesson(lessons[n], before, rng, learners[name](rng)) };
   });
 
-  it("sees every word on a card in each part, and gets it right in each exercise", () => {
+  it("sees every word on a card in parts 1 and 3, and gets it right in each exercise", () => {
     for (const { ids, steps } of played)
       for (const id of ids) {
         const its = steps.filter((s) => s.own && s.id === id);
-        for (const part of [0, 1, 2]) expect(its.some((s) => s.part === part && s.kind === "card" && isRight(s))).toBe(true);
+        for (const part of [0, 2]) expect(its.some((s) => s.part === part && s.kind === "card" && isRight(s))).toBe(true);
         for (const exercise of ["fill", "order", "translate"])
           expect(its.some((s) => stage(s) === exercise && isRight(s)), `${id} ${exercise}`).toBe(true);
       }

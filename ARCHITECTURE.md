@@ -398,8 +398,8 @@ don't use it.
   building, translating, a review with a game, then a story. One row and one run
   hold the whole lesson, and only
   that counts as completed or gets an award; a part is just `run.part`, with
-  a stop after it (`PartDone.tsx`). A lesson begun when there were three parts
-  is moved over when read (`toFiveParts`). Parts 2, 3 and 5 open with a flashcard of
+  a stop after it (`PartDone.tsx`), where the next building in its town goes on, like on the road. A lesson begun when there were three parts
+  is moved over when read (`toFiveParts`). Parts 3 and 5 open with a flashcard of
   each word (`opening.ts`); Again and Hard add two or one repeat cards
   respectively, and Again on the last of them another. Part 4 (`partFour.ts`, `routes/LessonPartFour.tsx`) has up to ten
   flashcards of other words learned or being learned, then
@@ -506,6 +506,8 @@ don't use it.
   a Hint button shows them. In a fill-in they are lines under the choices with every meaning, and a tap opens
   the card (`NewWords.tsx`). The words of its sentence have none: a tap opens their card.
   Until a question is answered (also a reply or a mix-up) only new words have the dotted line.
+  Tiles can be dragged as well as tapped (`WordTiles.tsx`, `useWordDrag.ts`): the word follows the finger, a gap shows where it
+  would land (`dropSlot.ts`), and let go below the sentence it goes back.
   The English of a fill-in always starts hidden.
   Once answered, the sentence with its sound, pinyin and English takes the place of the question (`SentenceReveal.tsx`),
   so nothing has to be scrolled to; typed ones keep the question. Right below, also in lessons, a line says what a pattern means whose words don't tell (什么都 = everything, `sentences/patterns.ts`,

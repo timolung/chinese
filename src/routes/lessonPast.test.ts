@@ -93,7 +93,7 @@ it("a lesson word's answer counts at its first card in a part, and not right aft
   expect(isFirstAsk(run, { ...word, shown: 1 })).toBe(false);
   expect(isFirstAsk(run, { ...word, stage: 1, shown: 1 })).toBe(true);
   expect(isFirstAsk(run, { ...word, stage: 1, shown: 2, missed: "s1" })).toBe(false);
-  let part = openNextPart(run);
+  let part = openNextPart({ ...run, part: 1 });
   for (let i = 0; i < 5; i++) {
     expect(isFirstAsk(part, word)).toBe(true);
     part = gradeOpening(part, "again");

@@ -33,7 +33,7 @@ import { addCard, addReview, cardDue, reviewDue } from "../lesson/mixedReview.ts
 import { gradeOpening, isRecall, openingWord } from "../lesson/opening.ts";
 import { PartDone } from "../lesson/PartDone.tsx";
 import { toNextPart } from "../lesson/partFour.ts";
-import { isReplay, lessonOf } from "../lesson/replay.ts";
+import { isReplay } from "../lesson/replay.ts";
 import { useLessonRuns } from "../lesson/runStore.ts";
 import {
   OUTCOME,
@@ -224,7 +224,6 @@ export function LessonSession() {
     return (
       <PartDone
         run={run}
-        town={<div className={TOWN}><OneLessonTown id={lessonOf(lessonId)} board={false} /></div>}
         vocabById={ctx.vocabById}
         onStop={endReplay}
       />
@@ -242,7 +241,12 @@ export function LessonSession() {
       <PartDone
         run={run}
         next={next.part! + 1}
-        town={<div className={TOWN}><OneLessonTown id={lessonId} now isNew board={false} /></div>}
+        town={
+          <div className={TOWN}>
+            <OneLessonTown id={lessonId} now isNew board={false}
+              stop={{ label: "Continue", name: `Continue with part ${next.part! + 1}`, onStart: nextPart }} />
+          </div>
+        }
         vocabById={ctx.vocabById}
         onNext={nextPart}
         onStop={() => {

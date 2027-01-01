@@ -102,7 +102,7 @@ function Board({ lesson: { words }, status, award, look, tone, words: ink, onOpe
 }
 
 // The town of a saved lesson, away from the road.
-export function OneLessonTown({ id, ...view }: { id: string; now?: boolean; isNew?: boolean; board?: boolean }) {
+export function OneLessonTown({ id, ...view }: { id: string; now?: boolean; isNew?: boolean; board?: boolean; stop?: Omit<Stop, "hint"> }) {
   const lessons = useLessons();
   const { runs } = useLessonRuns();
   const begun = useMemo(() => begunLessons(lessons, runs), [lessons, runs]);

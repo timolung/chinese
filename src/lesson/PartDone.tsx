@@ -26,7 +26,7 @@ export function PartDone({
 }: {
   run: Run;
   next?: number; // the part to start, from 1; none after a part done again
-  town: ReactNode; // with the building of this part
+  town?: ReactNode; // with the building of this part, and the next one to go on from; none without a next
   vocabById: Map<string, Vocab>;
   onStop: () => void;
   onNext?: () => void;

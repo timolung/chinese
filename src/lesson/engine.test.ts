@@ -204,7 +204,6 @@ describe("whole lessons", () => {
         s === "flash" || (id.charCodeAt(0) * 7 + STAGES.indexOf(s) + seed) % 5 > 0;
       let r = five();
       let shown = 1; // the part in the header
-      let bar = 0;
       const check = () => {
         expect(partNumber(r)).toBeGreaterThanOrEqual(shown);
         shown = partNumber(r);
@@ -223,8 +222,7 @@ describe("whole lessons", () => {
           check();
         }
         expect(r.turn - before).toBeLessThanOrEqual(PER_PART);
-        expect(progressOf(r)).toBeGreaterThanOrEqual(bar);
-        bar = progressOf(r);
+        expect(progressOf(r)).toBe(1);
         r = openNextPart(r);
         check();
       }
@@ -255,14 +253,14 @@ describe("parts", () => {
       r = play(r, () => "correct");
       expect(r.turn).toBe(turns);
       expect(wordsThrough(r)).toBe(5);
-      expect(progressOf(r)).toBeCloseTo((i + 1) / PARTS);
+      expect(progressOf(r)).toBe(1);
       expect(partNumber(r)).toBe(i + 2); // at the stop, the next one
       r = startNextPart(r);
+      expect(progressOf(r)).toBe(0);
       expect(partNumber(r)).toBe(i + 2);
     }
     expect(atStory(r)).toBe(false);
     expect(atStory(startNextPart(r))).toBe(true);
-    expect(progressOf(startNextPart(r))).toBeCloseTo(0.8);
   });
 
   it("practise a missed word without going back themselves", () => {

@@ -6,7 +6,6 @@
 import { useState, type ReactNode } from "react";
 import { answerSound } from "../feedback/answerSound.ts";
 import { HintButton, nextHint, glossIn, type HintLevel } from "./HintButton.tsx";
-import { useDragReorder } from "./useDragReorder.ts";
 import { autoSpeak } from "../speech/autoSpeak.ts";
 import { isCorrectOrder } from "./grading.ts";
 import type { ExerciseProps } from "./exerciseProps.ts";
@@ -19,6 +18,7 @@ import { SentenceReveal } from "./SentenceReveal.tsx";
 import type { Grade } from "./types.ts";
 import { LiteralToggle } from "./LiteralToggle.tsx";
 import { useLiteral } from "./useLiteral.ts";
+import { WordTiles } from "./WordTiles.tsx";
 
 export function WordOrder({
   item,
@@ -41,11 +41,6 @@ export function WordOrder({
   // Checked and not the reference order: waiting for a self-grade.
   const [missed, setMissed] = useState(false);
   const done = missed || !!result;
-  const used = new Set(placed);
-  // Tap a placed tile to return it; drag it to reorder.
-  const { container, tile, dragging } = useDragReorder(placed, setPlaced, (pos) =>
-    setPlaced(placed.filter((_, p) => p !== pos)),
-  );
   const literal = useLiteral(sentence.id);
   const unfamiliar = useUnfamiliar();
   const { wordHints } = useReviewPrefs();
@@ -92,9 +87,6 @@ export function WordOrder({
     onNext?.();
   }
 
-  const tileCls =
-    "zh inline-flex h-[4.75rem] items-center justify-center rounded-md border px-3 text-2xl transition-[colors,transform] disabled:cursor-default select-none [-webkit-touch-callout:none]";
-
   return (
     <div className="space-y-5">
       {prompt?.(done)}
@@ -128,57 +120,18 @@ export function WordOrder({
           )}
         </div>
       )}
-      {/* Built right, it is the sentence above. */}
-      {done && !missed ? null : (
-        <div
-          className={
-            "flex min-h-[5.75rem] flex-wrap gap-2 rounded-lg border border-dashed p-2 " +
-            (done ? "border-[var(--warn)]" : "border-border")
-          }
-          {...(done ? {} : container)}
-        >
-          {placed.map((i, pos) => (
-            <button
-              key={i}
-              disabled={done}
-              {...tile(pos)}
-              data-tap="none"
-              className={
-                tileCls +
-                " touch-none select-none [-webkit-touch-callout:none]" +
-                (dragging === pos ? " scale-110 shadow-md" : "") +
-                (done && tiles[i].decoy
-                  ? " animate-wrong border-[var(--warn)]/60 text-[var(--warn)] line-through"
-                  : " border-accent-border bg-accent-bg")
-              }
-            >
-              {label(i)}
-            </button>
-          ))}
-        </div>
-      )}
-      {done ? null : (
-        <div className="flex flex-wrap gap-2">
-          {tiles.map((t, i) => (
-            <button
-              key={i}
-              disabled={used.has(i)}
-              onClick={() => {
-                setPlaced([...placed, i]);
-                if (!heard) autoSpeak("sentenceWords", t.text); // or it could be matched by ear
-              }}
-              className={
-                tileCls +
-                (used.has(i)
-                  ? " border-border text-transparent"
-                  : " border-border bg-surface hover:border-accent-border")
-              }
-            >
-              {label(i)}
-            </button>
-          ))}
-        </div>
-      )}
+      <WordTiles
+        count={tiles.length}
+        label={label}
+        placed={placed}
+        onPlace={setPlaced}
+        onAdd={(i) => {
+          if (!heard) autoSpeak("sentenceWords", tiles[i].text); // or it could be matched by ear
+        }}
+        done={done}
+        shown={!done || missed} // built right, it is the sentence above
+        isDecoy={(i) => !!tiles[i].decoy}
+      />
       {!done ? (
         <div>
           <button

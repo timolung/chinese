@@ -279,28 +279,20 @@ export function skipTranslate(run: Run): Run {
   return replace(run, { ...w, state: "done", translateOff: true }, run.turn);
 }
 
-// How far a word is through the current part, from 0 to 1. Its opening card is as
-// much as an exercise.
-function throughPart(run: Run, w: WordRun): number {
-  const from = PART_ENDS[partOf(run) - 1] ?? 0;
-  const done = w.state === "active" ? Math.max(0, (w.returnTo ?? w.stage) - from) : partEnd(run) - from;
-  if (partOf(run) === 0) return Math.min(1, done / partEnd(run));
-  const card = run.opening?.includes(w.id) ? 0 : 1;
-  return (card + Math.min(done, partEnd(run) - from)) / (1 + partEnd(run) - from);
-}
-
-// 0–1 for the progress bar, a fifth for each part. Goes down when a word drops
-// back, but never into the part before.
+// 0–1 for the progress bar: how far the part is, not the lesson. What was missed is asked again at
+// its end, so each of those makes the part a step longer, and the bar goes back a little.
 export function progressOf(run: Run): number {
   const { partFour, opening } = run;
-  const through = atStory(run)
-    ? opening // its cards, then the story
-      ? 1 - (new Set(opening).size + 1) / (run.words.length + 1)
-      : 0
-    : partFour
-      ? partFour.done / (partFour.done + partFour.left.length + 1) // 1: the game
-      : partOf(run) < REVIEW_PART
-        ? run.words.reduce((n, w) => n + throughPart(run, w), 0) / (run.words.length || 1)
-        : 0;
-  return (Math.min(partOf(run), STORY_PART) + through) / PARTS;
+  const again = run.redo?.length ?? 0;
+  // Its cards, then the story.
+  if (atStory(run)) return opening ? 1 - (new Set(opening).size + 1) / (run.words.length + 1) : 0;
+  if (partFour) return partFour.done / (partFour.done + partFour.left.length + again + 1); // 1: the game
+  const from = PART_ENDS[partOf(run) - 1] ?? 0;
+  const climb = Math.max(0, partEnd(run) - from);
+  const card = opening ? 1 : 0; // the one a part opens with is as much as an exercise
+  const done = run.words.reduce((n, w) => {
+    const climbed = w.state === "active" ? (w.returnTo ?? w.stage) - from : climb;
+    return n + (opening?.includes(w.id) ? 0 : card) + Math.max(0, Math.min(climb, climbed));
+  }, 0);
+  return done / (run.words.length * (card + climb) + again || 1);
 }

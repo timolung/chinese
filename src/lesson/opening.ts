@@ -1,15 +1,15 @@
-// Part 1 already introduces each word with a flashcard. Parts 2, 3 and 5 open with one of each, a
-// short queue in the saved run, independent of each word's sentence stage. In parts 3 and 5 they have
-// the English on the front.
+// Part 1 introduces each word with a flashcard. Parts 3 and 5 open with one of each with the English
+// on the front, a short queue in the saved run, independent of each word's sentence stage. Part 2 goes
+// straight to its sentences; one begun when it had cards, the Chinese on the front, still finishes them.
 import type { Rating } from "../review/sm2.ts";
 import { startNextPart, type Run } from "./engine.ts";
 import { afterCard } from "./fire.ts";
-import { REVIEW_PART, USE_PART } from "./parts.ts";
+import { STORY_PART, USE_PART } from "./parts.ts";
 import { OUTCOME } from "./schedule.ts";
 
 export function openNextPart(run: Run): Run {
   const next = startNextPart(run);
-  if (next.part === REVIEW_PART) return next; // it has those of other words
+  if (next.part !== USE_PART && next.part !== STORY_PART) return { ...next, opening: undefined, firstPass: undefined };
   const opening = next.words.map((w) => w.id);
   return { ...next, opening, firstPass: opening.length };
 }

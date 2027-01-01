@@ -1,4 +1,4 @@
-// Top row of a lesson: exit, the part, and a bar for the whole lesson. Never
+// Top row of a lesson: exit, the part, and a bar for how far the part is. Never
 // names the words, since one of them is usually the answer on screen. Stays at the
 // top while a long exercise scrolls down to its answer, or nobody would see what
 // the answer does to the fire.
@@ -44,7 +44,7 @@ export function LessonHeader({
         </div>
       </div>
       <div className="mt-4">
-        <FireBar lessonId={lessonId} fire={live.fire} progress={progressOf(live)} />
+        <FireBar lessonId={`${lessonId}:${part}`} fire={live.fire} progress={progressOf(live)} />
       </div>
     </div>
   );
