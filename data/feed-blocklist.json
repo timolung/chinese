@@ -1618,5 +1618,203 @@
     "first_seen": "2026-12-31T16:00:27.882Z",
     "reason": "no-zh-transcript",
     "last_attempt": "2026-12-31T16:00:27.882Z"
+  },
+  "hk-gDbTZzew": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:24:02.163Z",
+    "reason": "too-long",
+    "last_attempt": "2027-01-01T16:24:02.163Z"
+  },
+  "wWac9BJ1sfg": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:24:02.164Z",
+    "reason": "too-long",
+    "last_attempt": "2027-01-01T16:24:02.164Z"
+  },
+  "7Q9adLYTXmA": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:24:08.188Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:24:08.188Z"
+  },
+  "l4fHGV0rGno": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:24:15.333Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:24:15.333Z"
+  },
+  "cHnrC2GlDa8": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:24:20.625Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:24:20.625Z"
+  },
+  "aNItJeEBtAM": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:24:25.372Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:24:25.372Z"
+  },
+  "7AOEfM40_l8": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:24:34.604Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:24:34.604Z"
+  },
+  "X4D1Ne8c1cE": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:24:39.674Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:24:39.674Z"
+  },
+  "rM8nEMJtUCA": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:24:44.656Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:24:44.656Z"
+  },
+  "Jo_WAF6w8-w": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:24:47.601Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:24:47.601Z"
+  },
+  "_0-3zTGlThM": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:24:50.099Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:24:50.099Z"
+  },
+  "inzfX9OPv98": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:24:55.235Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:24:55.235Z"
+  },
+  "EZ8LRyE6b-8": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:25:05.861Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:25:05.861Z"
+  },
+  "HLQKKEiWmWc": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:25:19.089Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:25:19.089Z"
+  },
+  "M6R5sVrYhgM": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:25:21.808Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:25:21.808Z"
+  },
+  "nR0xYIMUHFI": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:25:43.491Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:25:43.491Z"
+  },
+  "ZJYP7zW23yY": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:25:47.114Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:25:47.114Z"
+  },
+  "q_ACxTqwA8Y": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:25:50.091Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:25:50.091Z"
+  },
+  "TGXhq5CJzvc": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:25:53.148Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:25:53.148Z"
+  },
+  "jlmppSDgBDE": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:25:57.096Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:25:57.096Z"
+  },
+  "j_XjZ7vaqx8": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:26:00.820Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:26:00.820Z"
+  },
+  "HLsDmp_jnUs": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:26:03.679Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:26:03.679Z"
+  },
+  "95K3ZsNHMIM": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:26:06.583Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:26:06.583Z"
+  },
+  "3MbfOqmRw1M": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:26:11.419Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:26:11.419Z"
+  },
+  "njZjE60k_Qk": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:26:18.139Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:26:18.139Z"
+  },
+  "m7Z4n9T7L1Y": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:26:20.946Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:26:20.946Z"
+  },
+  "mnIRaf6nEnQ": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:26:23.450Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:26:23.450Z"
+  },
+  "U7rmDonMdZI": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:26:29.078Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:26:29.078Z"
+  },
+  "dURs_xGn5aY": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:26:34.101Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:26:34.101Z"
+  },
+  "9xIyDl0EYBI": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:26:45.120Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:26:45.120Z"
+  },
+  "9swFCdIUNpc": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:26:47.964Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:26:47.964Z"
+  },
+  "8Njqkkw3PhQ": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:26:55.162Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:26:55.162Z"
+  },
+  "bUa5anAHBUI": {
+    "attempts": 3,
+    "first_seen": "2027-01-01T16:26:59.882Z",
+    "reason": "no-zh-transcript",
+    "last_attempt": "2027-01-01T16:26:59.882Z"
   }
 }
