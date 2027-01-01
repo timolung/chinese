@@ -614,6 +614,7 @@ don't use it.
   | `none` | what is dragged | nothing |
 
   The drop and the tint are sage, and clay on a clay background (`index.css`, `tap/clay.test.ts`).
+  In the town of a perfect lesson the drop is gold, of a great one silver (`LessonTownView.tsx`).
 
   | `data-sound` | For | Sound |
   |---|---|---|

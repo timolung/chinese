@@ -15,6 +15,8 @@ import { Town } from "../town/Town.tsx";
 import { begunLessons, partsDone, type RoadLesson } from "./lessonRoad.ts";
 
 const LANTERNS = { great: 1, perfect: 3 };
+const AWARDS = { great: "Great lesson", perfect: "Perfect lesson" };
+const DROPS = { great: "[--drop:var(--silver-2)]", perfect: "[--drop:var(--gold-halo)]" }; // of a tap anywhere in its town
 const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 
 export function LessonTownView({ lesson: l, place, now = false, toCome = "", starts, isNew = false, board = true, onOpen, onPart, stop, onTest }: {
@@ -35,18 +37,18 @@ export function LessonTownView({ lesson: l, place, now = false, toCome = "", sta
   const finished = !!l.lesson && !l.part;
   const later = !now && !finished && !l.part;
   const award = l.part ? null : l.lesson?.results?.award;
-  return (
+  const town = (
     <Town look={look} signs={PART_NAMES} up={up} now={now} later={later} isNew={isNew} lanternsEach={award ? LANTERNS[award] : 0}
       onBuilding={onPart}
       stop={stop && up < PARTS ? { ...stop, hint: `${PART_NAMES[up]}, ${up + 1} of ${PARTS}` } : undefined}>
       {board ? (
         <Board lesson={l} onOpen={onOpen} award={award}
-          status={now || l.part ? `Part ${up + 1} of ${PARTS}` : l.lesson ? `Done · ${day(l.lesson.completed!)}` : starts ? `${starts} starts here` : toCome}
+          status={now || l.part ? `Part ${up + 1} of ${PARTS}` : l.lesson ? `${award ? AWARDS[award] : "Done"} · ${day(l.lesson.completed!)}` : starts ? `${starts} starts here` : toCome}
           look={award ? `sign-metal ${award === "perfect" ? "gold" : "silver"}`
             : now ? "border-[2.5px] border-[var(--mark)] bg-surface [--drop:var(--drop-clay)]"
             : finished ? "border-[2.5px] border-[var(--mark-sage)] bg-surface"
             : later ? "border border-dashed border-border-hover bg-surface" : "border border-accent-border bg-surface"}
-          tone={now ? "font-semibold text-highlight" : finished ? "text-accent" : "text-text-muted"}
+          tone={now ? "font-semibold text-highlight" : award ? "font-semibold text-[var(--metal-text)]" : finished ? "text-accent" : "text-text-muted"}
           words={later ? "text-text-muted" : "text-text"} />
       ) : null}
       {starts && later ? (
@@ -57,6 +59,7 @@ export function LessonTownView({ lesson: l, place, now = false, toCome = "", sta
       ) : null}
     </Town>
   );
+  return award ? <div className={`contents ${DROPS[award]}`}>{town}</div> : town;
 }
 
 function Board({ lesson: { words }, status, award, look, tone, words: ink, onOpen }: {
