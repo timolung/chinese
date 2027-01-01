@@ -44,6 +44,7 @@ export function LessonTownView({ lesson: l, place, now = false, toCome = "", sta
           status={now || l.part ? `Part ${up + 1} of ${PARTS}` : l.lesson ? `Done · ${day(l.lesson.completed!)}` : starts ? `${starts} starts here` : toCome}
           look={award ? `sign-metal ${award === "perfect" ? "gold" : "silver"}`
             : now ? "border-[2.5px] border-[var(--mark)] bg-surface [--drop:var(--drop-clay)]"
+            : finished ? "border-[2.5px] border-[var(--mark-sage)] bg-surface"
             : later ? "border border-dashed border-border-hover bg-surface" : "border border-accent-border bg-surface"}
           tone={now ? "font-semibold text-highlight" : finished ? "text-accent" : "text-text-muted"}
           words={later ? "text-text-muted" : "text-text"} />
