@@ -17,6 +17,7 @@ import { begunLessons, partsDone, type RoadLesson } from "./lessonRoad.ts";
 const LANTERNS = { great: 1, perfect: 3 };
 const AWARDS = { great: "Great lesson", perfect: "Perfect lesson" };
 const DROPS = { great: "[--drop:var(--silver-2)]", perfect: "[--drop:var(--gold-halo)]" }; // of a tap anywhere in its town
+const TAPS = { great: "shine", perfect: "glint" }; // on the board
 const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 
 export function LessonTownView({ lesson: l, place, now = false, toCome = "", starts, isNew = false, board = true, onOpen, onPart, stop, onTest }: {
@@ -90,12 +91,12 @@ function Board({ lesson: { words }, status, award, look, tone, words: ink, onOpe
   return (
     <div className="absolute! inset-x-[4%] top-[5%]">
       {onOpen ? (
-        <button type="button" onClick={onOpen} data-tap="drop" className={box}>{content}</button>
+        <button type="button" onClick={onOpen} data-tap={award ? TAPS[award] : "drop"} className={`relative ${box}`}>{content}</button>
       ) : (
         <div className={box}>{content}</div>
       )}
       {/* Beside the button, as it reaches past it and a drop is cut off at the edge. */}
-      {award ? <AwardPanda fire={award === "perfect"} className="pointer-events-none absolute! -right-2 -top-6 w-11" /> : null}
+      {award ? <AwardPanda fire={award === "perfect"} className="tap-star pointer-events-none absolute! -right-2 -top-6 w-11" /> : null}
     </div>
   );
 }

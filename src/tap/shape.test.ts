@@ -17,4 +17,5 @@ it("covers the box from wherever it was touched", () => {
 it("draws a circle and a pill by their outline", () => {
   expect(roundPath({ x: 0, y: 0, width: 20, height: 20 })).toMatch(/^M10 0h0a10 10 /);
   expect(roundPath({ x: 5, y: 2, width: 60, height: 20 })).toMatch(/^M15 2h40a10 10 /);
+  expect(roundPath({ x: 0, y: 0, width: 60, height: 20 }, 4)).toMatch(/^M4 0h52a4 4 /);
 });

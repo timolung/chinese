@@ -39,8 +39,8 @@ export function StartButton({ building, x, y, at, label, hint, name, onStart, qu
   const r = radius(building);
   const cy = y - UP;
   return (
-    <button type="button" onClick={onStart} aria-label={name} data-tap="shine"
-      className="absolute z-1 aspect-square -translate-1/2 rounded-full"
+    <button type="button" onClick={onStart} aria-label={name} data-tap="glint"
+      className="[--drop:var(--drop-clay)] absolute z-1 aspect-square -translate-1/2 rounded-full"
       style={{ ...at(x, cy), width: `${((2 * r) / WIDTH) * 100}%` }}>
       <svg viewBox={`${x - r} ${cy - r} ${2 * r} ${2 * r}`} aria-hidden="true" className="absolute inset-0 size-full overflow-visible">
         <ellipse cx={x} cy={y + r - 24} rx={r} ry="10" fill="var(--cast)" />

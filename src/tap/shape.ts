@@ -11,9 +11,9 @@ export const dropSize = (x: number, y: number, width: number, height: number): n
 
 export type Box = { x: number; y: number; width: number; height: number };
 
-// A circle or a pill, as an SVG path.
-export function roundPath({ x, y, width, height }: Box): string {
-  const r = Math.min(width, height) / 2;
+// As an SVG path: a circle or a pill, or with smaller corners.
+export function roundPath({ x, y, width, height }: Box, corner = Infinity): string {
+  const r = Math.min(width / 2, height / 2, corner);
   const arc = `a${r} ${r} 0 0 1`;
   const [w, h] = [width - 2 * r, height - 2 * r];
   return `M${x + r} ${y}h${w}${arc} ${r} ${r}v${h}${arc} ${-r} ${r}h${-w}${arc} ${-r} ${-r}v${-h}${arc} ${r} ${-r}Z`;

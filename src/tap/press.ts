@@ -9,7 +9,8 @@
 //   shape what has no box of its own, a drawing: it shrinks and flashes in its outline
 //   none  nothing, for what is dragged
 //         data-shape is its id, as a button lies over it, and the flash is the .tap-flash in it
-//   shine the lesson to do now: a shine and a star (shine.ts)
+//   shine a great lesson: a band of light (shine.ts)
+//   glint the lesson to do now and a perfect one: the same, and a star
 // data-sound says what it sounds like; without one it is silent.
 //   open  going somewhere
 //   pick  a tab or a switch
@@ -28,8 +29,9 @@ const DROP_OPACITY = 0.32;
 const FADE = [{ opacity: DROP_OPACITY }, { opacity: DROP_OPACITY, offset: 0.4 }, { opacity: 0 }];
 // A tile opens no sooner than this after the finger lands, so its drop is seen.
 const DROP_SEEN_MS = 120;
-const SHINE_SEEN_MS = 240; // until the star is out
-const SEEN_MS: Record<string, number> = { drop: DROP_SEEN_MS, shape: DROP_SEEN_MS, shine: SHINE_SEEN_MS };
+const SHINE_SEEN_MS = 180;
+const GLINT_SEEN_MS = 240; // until the star is out
+const SEEN_MS: Record<string, number> = { drop: DROP_SEEN_MS, shape: DROP_SEEN_MS, shine: SHINE_SEEN_MS, glint: GLINT_SEEN_MS };
 
 const TAPPABLE = "button, a[href], summary, [role=button], [data-tap]";
 
@@ -49,7 +51,7 @@ function onDown(e: PointerEvent): void {
   const kind = el?.dataset.tap;
   if (!el || kind === "none") return;
   if (kind === "shape") return pressShape(document.getElementById(el.dataset.shape!)!);
-  if (kind === "shine") return void running.push(...shine(el));
+  if (kind === "shine" || kind === "glint") return void running.push(...shine(el, kind === "glint"));
   // Links within a line of text can't shrink.
   if (kind === "tint" || kind === "card" || getComputedStyle(el).display === "inline") {
     const pseudoElement = kind === "card" ? "::after" : undefined;

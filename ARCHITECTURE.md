@@ -608,7 +608,8 @@ don't use it.
   | (none) | buttons, chips, tabs, answers | shrinks and springs back |
   | `drop` | tiles that open something | also a drop from the finger; the page opens no sooner than 0.12 s after the touch, so it is seen |
   | `shape` | a drawing: a building of a lesson town | shrinks and flashes in its own outline (`.tap-flash`); `data-shape` is its id, as a button lies over it |
-  | `shine` | the lesson to do now, nothing else | its circle and pill shrink as one; a white and clay band sweeps over and a star flares (`shine.ts`); opens no sooner than 0.24 s after the touch |
+  | `shine` | the banner of a great lesson | shrinks and a band of white and its color sweeps over (`shine.ts`); opens no sooner than 0.18 s after the touch |
+  | `glint` | the lesson to do now, its circle and pill as one, and the banner of a perfect lesson | the same, and a star flares: on the shades of the panda, if there is one; 0.24 s |
   | `tint` | words in a text, rows in a list | a tint, nothing moves |
   | `card` | a link stretched over its card with `::after` | a tint on the card |
   | `none` | what is dragged | nothing |
