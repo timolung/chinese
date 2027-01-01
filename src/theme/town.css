@@ -284,6 +284,13 @@
 .town-outline [fill="var(--cast)"] {
   display: none;
 }
+/* The same shape again in front, all sage, for a tap on it. */
+.town-flash * {
+  stroke: var(--drop);
+}
+.town-flash :not([fill="none"]) {
+  fill: var(--drop);
+}
 /* With .gold or .silver, which set the metal. */
 .sign-metal {
   border: 2.5px solid transparent;

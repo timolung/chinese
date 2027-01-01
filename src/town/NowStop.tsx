@@ -38,10 +38,15 @@ export function Disc({ building, x, y, quiet }: { building: string; x: number; y
   );
 }
 
-export function StartButton({ label, hint, name, onStart, quiet }: Stop) {
+// Over the disc and its building when either the disc or the button is tapped.
+export function DiscFlash({ building, x, y }: { building: string; x: number; y: number }) {
+  return <circle cx={x} cy={y - 19} r={radius(building) + 4} fill="var(--drop-clay)" className="tap-flash" />;
+}
+
+export function StartButton({ label, hint, name, onStart, quiet, shape }: Stop & { shape: string }) {
   return (
-    <button type="button" onClick={onStart} aria-label={name} data-tap="drop"
-      className={`min-h-12 min-w-29 rounded-full px-3.5 py-1 text-center leading-tight ${quiet ? "border border-border-hover bg-surface text-text" : "border-2 border-[var(--on-stop)] bg-[var(--stop)] text-[var(--on-stop)] shadow-md"}`}>
+    <button type="button" onClick={onStart} aria-label={name} data-tap="drop" data-shape={shape}
+      className={`min-h-12 min-w-29 rounded-full px-3.5 py-1 text-center leading-tight ${quiet ? "border border-border-hover bg-surface text-text [--drop:var(--drop-clay)]" : "border-2 border-[var(--on-stop)] bg-[var(--stop)] text-[var(--on-stop)] shadow-md"}`}>
       <span className="block font-semibold">{label}</span>
       <span className="block text-xs whitespace-nowrap">{hint}</span>
     </button>

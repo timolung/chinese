@@ -1,14 +1,14 @@
 // The town of one lesson: a building with a sign for each of its parts, beside a road that
 // runs on into the next town. The board with the words is up to the caller.
 
-import { useMemo, type ReactNode } from "react";
+import { useId, useMemo, type ReactNode } from "react";
 import { MOVES } from "../panda/moves.ts";
 import { Panda } from "../panda/Panda.tsx";
 import { Peek, Swimmer } from "./HiddenPandas.tsx";
 import { A, build, L, widthOf } from "./kit.ts";
 import { land } from "./land.ts";
 import { alongRoad, HEIGHT, LAYOUTS, WIDTH } from "./layouts.ts";
-import { Disc, pandaAt, sideFor, Speech, StartButton, type Stop } from "./NowStop.tsx";
+import { Disc, DiscFlash, pandaAt, sideFor, Speech, StartButton, type Stop } from "./NowStop.tsx";
 import type { Look } from "./route.ts";
 
 export const TOWN_RATIO = HEIGHT / WIDTH;
@@ -57,6 +57,7 @@ export function Town({ look, signs, up, now = false, later = false, isNew = fals
   stop?: Stop; // makes the part to do now a button that stands out
   children?: ReactNode; // the board
 }) {
+  const id = useId(); // with the number of a building, for its taps
   const { kind, layout, flip, buildings, peek } = look;
   const finished = up === buildings.length;
   const ground = useMemo(() => land(kind, layout, flip), [kind, layout, flip]);
@@ -82,7 +83,8 @@ export function Town({ look, signs, up, now = false, later = false, isNew = fals
           const { x, y } = spots[i];
           const plan = now && i === up;
           return (
-            <g key={i} onClick={plan ? stop?.onStart : undefined} className={plan && stop ? "cursor-pointer" : undefined}>
+            <g key={i} id={id + i} onClick={plan ? stop?.onStart : undefined} data-tap={plan && stop ? "shape" : undefined}
+              className={plan && stop ? "cursor-pointer" : undefined} style={{ transformOrigin: `${x}px ${plan ? y - 19 : y}px` }}>
               {i === peek && i < up ? <Peek building={building} x={x} y={y} /> : null}
               {plan && stop ? <Disc building={building} x={x} y={y} quiet={stop.quiet} /> : null}
               {onBuilding && i < up ? (
@@ -95,6 +97,10 @@ export function Town({ look, signs, up, now = false, later = false, isNew = fals
                     (lanternsEach ? lanterns(building, x, y, lanternsEach) : ""),
                 }}
               />
+              {onBuilding && i < up ? (
+                <g className="town-outline town-flash tap-flash" dangerouslySetInnerHTML={{ __html: build(building, x, y, 4) }} />
+              ) : null}
+              {plan && stop ? <DiscFlash building={building} x={x} y={y} /> : null}
             </g>
           );
         })}
@@ -104,7 +110,7 @@ export function Town({ look, signs, up, now = false, later = false, isNew = fals
         const { x, y } = spots[i];
         const width = Math.max(64, widthOf(buildings[i]) + 12);
         return (
-          <button key={name} type="button" aria-label={`${name}, done`} onClick={() => onBuilding(i)} data-tap="drop"
+          <button key={name} type="button" aria-label={`${name}, done`} onClick={() => onBuilding(i)} data-tap="shape" data-shape={id + i}
             className="absolute! -translate-x-1/2 -translate-y-full rounded-lg"
             style={{ ...at(x, y + 28), width: `${(width / WIDTH) * 100}%`, height: `${(88 / (HEIGHT - top)) * 100}%` }} />
         );
@@ -115,7 +121,7 @@ export function Town({ look, signs, up, now = false, later = false, isNew = fals
         if (plan && stop)
           return (
             <span key={name} style={at(x, y + 7)} className="absolute z-1 -translate-x-1/2">
-              <StartButton {...stop} />
+              <StartButton {...stop} shape={id + up} />
             </span>
           );
         return (

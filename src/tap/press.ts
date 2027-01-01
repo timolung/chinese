@@ -6,7 +6,10 @@
 //   drop  a tile that opens something: also a drop from the finger
 //   tint  words in a text, rows in a list: a tint, nothing moves
 //   card  a link stretched over its card with ::after: a tint on that
+//   shape what has no box of its own, a drawing: it shrinks and flashes in its outline
 //   none  nothing, for what is dragged
+// data-shape is the id of the drawing, if it is not the tapped thing itself. The
+// flash is the .tap-flash in it. A drop can have one that goes along with it.
 // data-sound says what it sounds like; without one it is silent.
 //   open  going somewhere
 //   pick  a tab or a switch
@@ -21,6 +24,7 @@ const PRESS_MS = 150;
 const TINT_MS = 220;
 const DROP_MS = 300;
 const DROP_OPACITY = 0.32;
+const FADE = [{ opacity: DROP_OPACITY }, { opacity: DROP_OPACITY, offset: 0.4 }, { opacity: 0 }];
 // A tile opens no sooner than this after the finger lands, so its drop is seen.
 const DROP_SEEN_MS = 120;
 
@@ -41,6 +45,8 @@ function onDown(e: PointerEvent): void {
   const el = tappable(e);
   const kind = el?.dataset.tap;
   if (!el || kind === "none") return;
+  if (kind === "shape" || el.dataset.shape) pressShape(document.getElementById(el.dataset.shape ?? "") ?? el);
+  if (kind === "shape") return;
   // Links within a line of text can't shrink.
   if (kind === "tint" || kind === "card" || getComputedStyle(el).display === "inline") {
     const pseudoElement = kind === "card" ? "::after" : undefined;
@@ -51,10 +57,20 @@ function onDown(e: PointerEvent): void {
   if (lessMotion()) return;
   const box = el.getBoundingClientRect();
   // `scale`, not `transform`: an answer pops and shakes with that one.
-  animate(el, [{ scale: 1 }, { scale: shrinkTo(box.width), offset: 0.33 }, { scale: 1 }], {
+  shrink(el, box.width);
+  if (kind === "drop") drop(el, e.clientX - box.left, e.clientY - box.top, box);
+}
+
+function shrink(el: HTMLElement, width: number): void {
+  animate(el, [{ scale: 1 }, { scale: shrinkTo(width), offset: 0.33 }, { scale: 1 }], {
     duration: PRESS_MS,
   });
-  if (kind === "drop") drop(el, e.clientX - box.left, e.clientY - box.top, box);
+}
+
+function pressShape(shape: HTMLElement): void {
+  const flash = shape.querySelector<HTMLElement>(".tap-flash");
+  if (flash) animate(flash, FADE, { duration: DROP_MS, easing: "linear" });
+  if (!lessMotion()) shrink(shape, shape.getBoundingClientRect().width);
 }
 
 function animate(el: HTMLElement, frames: Keyframe[], options: KeyframeAnimationOptions): void {
@@ -72,7 +88,7 @@ function drop(el: HTMLElement, x: number, y: number, box: DOMRect): void {
     ...shared,
     easing: "cubic-bezier(0.22, 1, 0.36, 1)",
   });
-  animate(el, [{ opacity: DROP_OPACITY }, { opacity: DROP_OPACITY, offset: 0.4 }, { opacity: 0 }], {
+  animate(el, FADE, {
     ...shared,
     easing: "linear",
   });
@@ -87,7 +103,7 @@ function onCancel(): void {
 function onClick(e: MouseEvent): void {
   const el = tappable(e);
   if (!el || !e.isTrusted) return; // ours, from below
-  const opens = el.dataset.tap === "drop";
+  const opens = el.dataset.tap === "drop" || el.dataset.tap === "shape";
   if (opens && opening) return stop(e); // a second tap while it opens
   const sound = el.dataset.sound;
   if (sound) tapSound(sound === "open" ? "open" : pickSound(el));
@@ -99,7 +115,7 @@ function onClick(e: MouseEvent): void {
   opening = true;
   setTimeout(() => {
     opening = false;
-    el.click();
+    el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); // a drawing has no click()
   }, wait);
 }
 

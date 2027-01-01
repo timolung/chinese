@@ -207,6 +207,12 @@ html:has(.session-viewport, .login-dialog) body {
   pointer-events: none;
 }
 
+/* The flash of a drawing (data-tap="shape"). */
+.tap-flash {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* On clay it is clay, on all else sage. By background, so a new clay tile needs nothing. */
 .bg-highlight-bg,
 [class*="bg-[var(--highlight)]"] {

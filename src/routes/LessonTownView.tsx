@@ -43,7 +43,7 @@ export function LessonTownView({ lesson: l, place, now = false, toCome = "", sta
         <Board lesson={l} onOpen={onOpen} award={award}
           status={now || l.part ? `Part ${up + 1} of ${PARTS}` : l.lesson ? `Done · ${day(l.lesson.completed!)}` : starts ? `${starts} starts here` : toCome}
           look={award ? `sign-metal ${award === "perfect" ? "gold" : "silver"}`
-            : now ? "border-[2.5px] border-[var(--mark)] bg-surface"
+            : now ? "border-[2.5px] border-[var(--mark)] bg-surface [--drop:var(--drop-clay)]"
             : later ? "border border-dashed border-border-hover bg-surface" : "border border-accent-border bg-surface"}
           tone={now ? "font-semibold text-highlight" : finished ? "text-accent" : "text-text-muted"}
           words={later ? "text-text-muted" : "text-text"} />
@@ -80,14 +80,19 @@ function Board({ lesson: { words }, status, award, look, tone, words: ink, onOpe
         </span>
         {more > 0 ? <span className="self-center text-xs text-text-muted">+{more}</span> : null}
       </span>
-      {award ? <AwardPanda fire={award === "perfect"} className="absolute! -right-2 -top-6 w-11" /> : null}
     </>
   );
-  const box = `absolute! inset-x-[4%] top-[5%] block rounded-lg px-3 py-1 text-left ${look}`;
-  return onOpen ? (
-    <button type="button" onClick={onOpen} className={box}>{content}</button>
-  ) : (
-    <div className={box}>{content}</div>
+  const box = `block w-full rounded-lg px-3 py-1 text-left ${look}`;
+  return (
+    <div className="absolute! inset-x-[4%] top-[5%]">
+      {onOpen ? (
+        <button type="button" onClick={onOpen} data-tap="drop" className={box}>{content}</button>
+      ) : (
+        <div className={box}>{content}</div>
+      )}
+      {/* Beside the button, as it reaches past it and a drop is cut off at the edge. */}
+      {award ? <AwardPanda fire={award === "perfect"} className="pointer-events-none absolute! -right-2 -top-6 w-11" /> : null}
+    </div>
   );
 }
 

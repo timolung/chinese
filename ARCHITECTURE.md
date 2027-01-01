@@ -607,6 +607,7 @@ don't use it.
   |---|---|---|
   | (none) | buttons, chips, tabs, answers | shrinks and springs back |
   | `drop` | tiles that open something | also a drop from the finger; the page opens no sooner than 0.12 s after the touch, so it is seen |
+  | `shape` | a drawing: a building of a lesson town | shrinks and flashes in its own outline (`.tap-flash`); `data-shape` is its id if a button lies over it |
   | `tint` | words in a text, rows in a list | a tint, nothing moves |
   | `card` | a link stretched over its card with `::after` | a tint on the card |
   | `none` | what is dragged | nothing |
