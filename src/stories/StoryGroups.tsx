@@ -1,10 +1,11 @@
 // The gallery's list of story cards, under one heading per group.
 
 import type { ReactNode } from "react";
-import type { StoryGroup } from "./groupStories.ts";
 import { StoryCard } from "./StoryCard.tsx";
 import { StoryCardMenu } from "./StoryCardMenu.tsx";
 import type { Place } from "./storyPlaces.ts";
+import { firstOf, type StoryGroup } from "./groupStories.ts";
+import { useBatches } from "./useBatches.ts";
 
 export function StoryGroups({
   groups,
@@ -17,7 +18,8 @@ export function StoryGroups({
   places: Map<string, Place>;
   badgeFor: (id: string) => ReactNode;
 }) {
-  return groups.map((g) => (
+  const { limit, endRef } = useBatches(groups.reduce((n, g) => n + g.entries.length, 0));
+  const list = firstOf(groups, limit).map((g) => (
     <section key={g.key} className="space-y-2">
       <header className="flex items-baseline justify-between gap-3">
         <h2 className="truncate font-display text-base font-medium text-text">
@@ -39,4 +41,10 @@ export function StoryGroups({
       </ul>
     </section>
   ));
+  return (
+    <>
+      {list}
+      <div ref={endRef} />
+    </>
+  );
 }

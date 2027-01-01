@@ -55,3 +55,13 @@ export function groupByBook(entries: StoryIndexEntry[]): StoryGroup[] {
       entries: list.sort((a, b) => a.hsk_level - b.hsk_level || byRef(a, b)),
     }));
 }
+
+// The first `limit` stories, in their groups. A group with none of them is left out.
+export function firstOf(groups: StoryGroup[], limit: number): StoryGroup[] {
+  let left = limit;
+  return groups.flatMap((g) => {
+    const entries = g.entries.slice(0, left);
+    left -= entries.length;
+    return entries.length > 0 ? [{ ...g, entries }] : [];
+  });
+}

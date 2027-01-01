@@ -17,6 +17,10 @@ function setRead(storyId: string, read: boolean) {
   }));
 }
 
+// For where the story is known to be read. Each useStoriesRead goes through all progress, too slow to
+// do in every card of a list.
+export const markStoryUnread = (storyId: string) => setRead(storyId, false);
+
 export function useStoriesRead() {
   const { data: progress } = useProgress();
   const read = useMemo(() => {

@@ -7,7 +7,7 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { resetPlace } from "./readingRow.ts";
-import { useStoriesRead } from "./useStoriesRead.ts";
+import { markStoryUnread } from "./useStoriesRead.ts";
 
 type Props = {
   storyId: string;
@@ -17,7 +17,6 @@ type Props = {
 };
 
 export function StoryCardMenu({ storyId, read, hasPlace, children }: Props) {
-  const { markUnread } = useStoriesRead();
   const [open, setOpen] = useState(false);
 
   if (!read && !hasPlace) return <>{children}</>;
@@ -66,7 +65,7 @@ export function StoryCardMenu({ storyId, read, hasPlace, children }: Props) {
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    markUnread(storyId);
+                    markStoryUnread(storyId);
                     setOpen(false);
                   }}
                   data-tap="tint"
