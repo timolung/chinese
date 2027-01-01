@@ -3,9 +3,10 @@
 
 import type { Vocab } from "../data/types.ts";
 import { grammarQuestion, type GrammarData, type GrammarQuestion } from "../grammar-question/pick.ts";
+import { introFor, type GrammarIntro } from "../grammar-question/intro.ts";
 import type { Run } from "../lesson/engine.ts";
 import { extraDue } from "../lesson/extras.ts";
-import { askedGrammarIds } from "../data/extrasStore.ts";
+import { askedGrammarIds, explainedPoints } from "../data/extrasStore.ts";
 import { studied, type Data } from "../select-all/rounds.ts";
 import type { BuildCtx } from "../sentence-practice/buildItems.ts";
 import { unknownCount } from "../sentences/rank.ts";
@@ -16,7 +17,7 @@ import { meaningQuestion, type MeaningQuestion } from "./lessonMeaning.ts";
 export type LessonExtra =
   | { kind: "back"; back: Back }
   | { kind: "askBack"; word: Vocab; question: MeaningQuestion }
-  | { kind: "grammar"; question: GrammarQuestion };
+  | { kind: "grammar"; question: GrammarQuestion; intro: GrammarIntro | null };
 
 export function lessonExtra(ctx: BuildCtx, run: Run, data: Data, grammar: GrammarData): LessonExtra | null {
   const { progress, rng } = ctx;
@@ -35,7 +36,8 @@ export function lessonExtra(ctx: BuildCtx, run: Run, data: Data, grammar: Gramma
     if (run.grammar) return null;
     const known = (s: Sentence) => unknownCount(s, null, progress, ctx.vocabByHeadword) === 0;
     const question = grammarQuestion(grammar, ctx.corpus.byId, known, askedGrammarIds(progress), rng);
-    return question && { kind: "grammar", question };
+    if (!question) return null;
+    return { kind: "grammar", question, intro: introFor(question, grammar, ctx.corpus.byId, known, explainedPoints(progress)) };
   }
   return null;
 }

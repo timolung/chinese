@@ -7,6 +7,8 @@ import { SentenceReveal } from "../sentence-practice/SentenceReveal.tsx";
 import { PRIMARY_BUTTON } from "../ui/BottomBar.tsx";
 import type { WordPopupToken } from "../word-card/WordPopup.tsx";
 import { WordPopupOverlay } from "../word-card/WordPopupOverlay.tsx";
+import type { GrammarIntro } from "./intro.ts";
+import { NewGrammar } from "./NewGrammar.tsx";
 import type { GrammarQuestion } from "./pick.ts";
 
 export function GrammarCheck({
@@ -15,10 +17,11 @@ export function GrammarCheck({
   choices,
   pattern,
   why,
+  intro,
   srcRef,
   onAnswer,
   onNext,
-}: GrammarQuestion & { srcRef: string; onAnswer: (right: boolean) => void; onNext: () => void }) {
+}: GrammarQuestion & { intro?: GrammarIntro | null; srcRef: string; onAnswer: (right: boolean) => void; onNext: () => void }) {
   const [picked, setPicked] = useState<string | null>(null);
   const [popup, setPopup] = useState<WordPopupToken | null>(null);
   const done = picked !== null;
@@ -31,6 +34,7 @@ export function GrammarCheck({
         </button>
       }
     >
+      {intro ? <NewGrammar {...intro} /> : null}
       <h1 className="font-display text-2xl font-medium leading-snug tracking-tight">
         {pattern ? (
           <>
@@ -52,7 +56,7 @@ export function GrammarCheck({
       ) : (
         <p className="text-lg text-text-muted">{sentence.en}</p>
       )}
-      {done && why ? (
+      {done && why && !intro ? (
         <p className="rounded-lg border border-border px-3 py-2 text-base text-text-muted">{why}</p>
       ) : null}
       <div className="grid gap-2">

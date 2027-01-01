@@ -6,7 +6,7 @@ import { answerSound } from "../feedback/answerSound.ts";
 import { GrammarCheck } from "../grammar-question/GrammarCheck.tsx";
 import type { Run } from "../lesson/engine.ts";
 import { askedBack, askedGrammar, showBack } from "../lesson/extras.ts";
-import { saveGrammar } from "../data/extrasStore.ts";
+import { saveGrammar, savePoint } from "../data/extrasStore.ts";
 import { missed } from "../lesson/redo.ts";
 import { WordBack } from "../lesson/WordBack.tsx";
 import { MeaningCheck } from "../select-all/MeaningCheck.tsx";
@@ -61,10 +61,12 @@ export function LessonExtraStep({
       ) : (
         <GrammarCheck
           {...item.question}
+          intro={item.intro}
           srcRef={srcRef}
           onAnswer={(right) => {
             const sentence = item.question.sentence.id;
             saveGrammar(sentence);
+            if (item.intro) savePoint(item.intro.point);
             const next = askedGrammar(run, sentence, right);
             answered(right, right ? next : missed(next, { kind: "grammar", sentence }));
           }}
