@@ -64,8 +64,8 @@ function splitDef(def) {
 }
 
 // Preserve derived fields from a prior vocab.json. `section` comes from
-// tag-sections.mjs (Claude Haiku, costs money). `pos`, `classifier`,
-// and `freq_rank` come from enrich-vocab.mjs (free but a separate run).
+// tag-sections.mjs (Claude Haiku, costs money). `pos` and `classifier`
+// come from enrich-vocab.mjs, `freq_rank` from spoken-frequency.mjs (free but separate runs).
 // Anything we don't recognize is also carried through so nothing is lost
 // to a fresh extraction.
 const CORE_FIELDS = new Set([

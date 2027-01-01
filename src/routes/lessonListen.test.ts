@@ -20,7 +20,7 @@ const sentences: Sentence[] = ["sentence-corpus", "sentences-tatoeba"].flatMap((
 const byWord = new Map<string, Sentence[]>();
 for (const s of sentences) for (const t of new Set(s.tok)) byWord.set(t, [...(byWord.get(t) ?? []), s]);
 const lessons = themedLessons(learnOrder(vocab), 200);
-const LESSON = 180; // with the ones before it learned
+const LESSON = 181; // with the ones before it learned; its words have more than one recording
 const progress: Record<string, ProgressRow> = {};
 for (const id of lessons.slice(0, LESSON).flat()) progress[id] = markLearned(null, id);
 const ctx: BuildCtx = {

@@ -6,6 +6,7 @@ A lesson has **five new words**.
    food. The most common words (了, 是, 在) are poor ones to begin with. A word already known is made
    up for by the next one on the list.
 2. **After them, by HSK level**, and within a level the most common first (`learnOrder`).
+   Common means when people talk: its rank in film and TV subtitles. Written text puts 发展 long before 谢谢.
 3. **Grouped by topic** (`src/lesson/themes.ts`): the next unseen word leads. The other four are from its
    section, then its wider theme, then the rest of the level. The last lesson of a level goes on into
    the next.

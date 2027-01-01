@@ -2,7 +2,6 @@
 // Enrich data/vocab.json with:
 //   - pos            short part-of-speech tag (n, v, adj, adv, m, ...)
 //   - classifier     preferred measure word (from TSV's CL: marker)
-//   - freq_rank      rank in jieba's frequency dict (1 = most common)
 // And clean up the english field: strip inline POS/CL markers, fall back
 // to CC-CEDICT when the TSV gloss was only a POS marker (e.g. "m.[standard]").
 //
@@ -208,27 +207,10 @@ for (const [levelStr, file] of Object.entries(LEVEL_FILES)) {
   }
 }
 
-// Build jieba frequency ranking.
-const freqLines = fs
-  .readFileSync(JIEBA_DICT, "utf8")
-  .split(/\r?\n/)
-  .filter(Boolean);
-const freqPairs = [];
-for (const line of freqLines) {
-  const [word, freqStr] = line.split(/\s+/);
-  const f = Number(freqStr);
-  if (!word || !Number.isFinite(f)) continue;
-  freqPairs.push([word, f]);
-}
-freqPairs.sort((a, b) => b[1] - a[1]);
-const freqRank = new Map();
-for (let i = 0; i < freqPairs.length; i++) freqRank.set(freqPairs[i][0], i + 1);
-
 // --- enrich ----------------------------------------------------------------
 
 let withPos = 0;
 let withClassifier = 0;
-let withFreq = 0;
 let backfilledFromCedict = 0;
 let appliedOverrides = 0;
 
@@ -317,13 +299,6 @@ for (const v of vocab) {
   } else {
     delete v.classifier;
   }
-  const rank = freqRank.get(v.simplified);
-  if (rank) {
-    v.freq_rank = rank;
-    withFreq += 1;
-  } else {
-    delete v.freq_rank;
-  }
 }
 
 fs.writeFileSync(VOCAB, JSON.stringify(vocab, null, 2) + "\n");
@@ -331,6 +306,5 @@ fs.writeFileSync(VOCAB, JSON.stringify(vocab, null, 2) + "\n");
 console.log(`Enriched ${vocab.length} entries`);
 console.log(`  with pos:        ${withPos}`);
 console.log(`  with classifier: ${withClassifier}`);
-console.log(`  with freq_rank:  ${withFreq}`);
 console.log(`  cedict backfill: ${backfilledFromCedict}`);
 console.log(`  manual override: ${appliedOverrides}`);
