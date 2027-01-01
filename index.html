@@ -41,7 +41,8 @@
         @media (prefers-reduced-motion: no-preference) {
           .wait-shades { animation: wait-lift 0.35s 1.4s ease-in-out backwards; }
           .wait-shades + .wait-shades { animation-name: wait-lift-right; }
-          .wait-frame { animation: wait-out 0.15s 1.4s both; }
+          .wait-bridge { animation: wait-lift-bridge 0.35s 1.4s ease-in-out backwards; }
+          .wait-arm { animation: wait-lift-arm 0.35s 1.4s ease-in-out backwards; }
           .wait-paper { animation: wait-rise 0.3s 1.8s ease-out backwards; }
           .wait-line { animation: wait-line-1 3.2s 2.2s infinite backwards; }
           .wait-line + .wait-line { animation-name: wait-line-2; }
@@ -50,7 +51,13 @@
         }
         @keyframes wait-lift { from { transform: translate(3.2px, 16px); } }
         @keyframes wait-lift-right { from { transform: translate(-3.2px, 16px); } }
-        @keyframes wait-out { from { opacity: 1; } }
+        /* Up, the bridge and the arms are part of the line around the head (framePath in src/panda/shape.ts). */
+        .wait-bridge { transform-origin: 32px 0; }
+        .wait-arm { transform-origin: 11.45px 24.55px; }
+        @keyframes wait-lift-bridge { from { transform: translate(0, 16.1px) scaleX(0.395); stroke-width: 2.4; } }
+        @keyframes wait-lift-arm {
+          from { transform: translate(-0.7px, 5.45px) rotate(75deg) scale(0.74); stroke-width: 3.2; }
+        }
         @keyframes wait-rise { from { opacity: 0; transform: translate(0, 8px); } }
         @keyframes wait-line-1 {
           0% { stroke-dashoffset: 1; }
@@ -84,7 +91,11 @@
           <circle cx="42.6" cy="33.6" r="2.5" fill="#fbf7ef" />
           <ellipse cx="32" cy="42" rx="3.2" ry="2.3" />
           <path d="M32 44Q29 48 26 46M32 44Q35 48 38 46" fill="none" stroke="#1a1613" stroke-width="1.6" />
-          <path class="wait-frame" opacity="0" d="M28.6 30.2Q32 27 35.4 30.2M11.6 30.2L9.9 29.8M52.4 30.2L54.1 29.8" fill="none" stroke="#1a1613" stroke-width="2.4" />
+          <g fill="none" stroke="#1a1613" stroke-width="1.6">
+            <path class="wait-bridge" d="M23.4 14.1Q32 10.9 40.6 14.1" />
+            <path class="wait-arm" d="M12 23.5L10.9 25.6" />
+            <g transform="translate(64) scale(-1 1)"><path class="wait-arm" d="M12 23.5L10.9 25.6" /></g>
+          </g>
           <ellipse class="wait-shades" cx="17" cy="16" rx="8.5" ry="9" stroke="#fbf7ef" stroke-width="1.8" />
           <ellipse class="wait-shades" cx="47" cy="16" rx="8.5" ry="9" stroke="#fbf7ef" stroke-width="1.8" />
           <g class="wait-paper">
