@@ -2,20 +2,9 @@ import { useMemo, useState } from "react";
 import { useVocab } from "../data/useVocab.ts";
 import { autoSpeak } from "../speech/autoSpeak.ts";
 import { segmentSentence } from "../sentences/segments.ts";
-import sentencesJson from "../../data/sentences.json";
 import { SentencePlayButton } from "../sentences/SentencePlayButton.tsx";
 import { useSentenceCorpus } from "../sentences/useSentenceCorpus.ts";
-
-type SentenceEntry = {
-  sentence_id: string;
-  zh: string;
-  pinyin: string;
-  en: string;
-  audio: string | null;
-  hsk_level: number;
-};
-
-const sentences = sentencesJson as Record<string, SentenceEntry>;
+import { useExampleSentences } from "./exampleSentences.ts";
 
 export function ExamplePanel({
   wordId,
@@ -26,7 +15,8 @@ export function ExamplePanel({
   // without it the sentence is plain text.
   onTokenTap?: (word: string) => void;
 }) {
-  const s = sentences[wordId];
+  const sentences = useExampleSentences();
+  const s = sentences?.[wordId];
   const vocab = useVocab();
   const headwords = useMemo(
     () => new Set(vocab.map((v) => v.simplified)),
@@ -42,7 +32,7 @@ export function ExamplePanel({
   if (!s) {
     return (
       <div className="rounded-lg border border-border bg-surface p-4 text-sm text-text-dim">
-        (example pending)
+        {sentences ? "(example pending)" : "Loading example…"}
       </div>
     );
   }

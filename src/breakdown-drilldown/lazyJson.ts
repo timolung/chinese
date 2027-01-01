@@ -1,9 +1,9 @@
 // A hook for a static JSON file that is fetched once, on first use.
-// Returns null until it has loaded.
+// Returns null until it has loaded. `.load()` fetches it ahead of time.
 
 import { useEffect, useState } from "react";
 
-export function lazyJson<T>(url: string): () => T | null {
+export function lazyJson<T>(url: string): (() => T | null) & { load: () => Promise<T> } {
   let ready: T | null = null;
   let loading: Promise<T> | null = null;
 
@@ -21,11 +21,12 @@ export function lazyJson<T>(url: string): () => T | null {
     return loading;
   }
 
-  return function useLazyJson() {
+  function useLazyJson() {
     const [data, setData] = useState(ready);
     useEffect(() => {
       if (!data) load().then(setData, () => {});
     }, [data]);
     return data;
-  };
+  }
+  return Object.assign(useLazyJson, { load });
 }

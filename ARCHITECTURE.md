@@ -81,6 +81,10 @@ cross-device state through Apps Script to a Google Sheet.
 
 ## Static data files
 
+The word list, the story index and React are files of their own (`manualChunks` in `vite.config.ts`), so an
+update that leaves them alone downloads only the app's code. Until the app is there, after 0.8 s, `index.html`
+shows a loading screen, with its own copies of `--bg`, `--text-muted` and the panda of `src/panda`.
+
 Shipped to the browser. "Lazy" = fetched the first time it's needed.
 
 | File | Produced by | Size / shape | Read by |
@@ -94,7 +98,7 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 | `data/char-readings.json` | `build-char-readings.mjs` | `{ [char]: Reading[] }` for characters read more than one way | character popup (lazy) |
 | `data/word-readings.json` | hand-written | `{ [word]: { pinyin, english[] }[] }`: the other readings of 188 words that have more than one (地 dì, also de); the usual one is in `vocab.json` | `src/word-card` under the meanings, dictionary search (lazy) |
 | `data/word-meanings.json`, `data/word-labels.json` | `import-word-meanings.mjs` | `{ [word]: { en[], hsk, s[] }[] }`: the meanings of a word apart from each other, the main one first, with the level that teaches each and sentences that use it; and its label, `english[0]` in `vocab.json`. HSK 1 to 6 so far. `word-pos.json` (part of speech) and `word-meaning-examples.json` (sentences) are its hand-written corrections. Checked by `src/word-card/wordMeanings.test.ts` | `src/word-card` (lazy), `build-sentence-literal.mjs` |
-| `data/sentences.json` | `import-sentences.mjs` | one example sentence per word, 3.2 MB | `ExamplePanel` |
+| `data/sentences.json` | `import-sentences.mjs` | one example sentence per word, 3.2 MB | `ExamplePanel` (lazy, fetched ahead after the corpus by `src/ui/exampleSentences.ts`) |
 | `data/sentence-corpus.json` | `import-sentence-corpus.mjs` | 9,931 tokenized sentences, 2.8 MB | `src/sentences`, sentence practice, lessons |
 | `data/sentences-tatoeba.json` | `import-tatoeba.mjs` | 9,216 more in the same form, for HSK 3–9 words that had too few; no recordings, no grammar tags, 2.1 MB | loaded with the corpus by `src/sentences/corpusStore.ts` |
 | `data/sentences-wiktionary.json` | `import-wiktionary.mjs` | 412 more, for HSK 5–9 words still short; no recordings | as above |
