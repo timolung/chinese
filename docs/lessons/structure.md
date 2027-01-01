@@ -53,5 +53,11 @@ The cards, and the words in Timed after the lesson's own, are the ones furthest 
 The goal in Timed is half your best, from 10 to 30. Losing or skipping it changes nothing, and it sets no record, as its
 words are picked for what you need. Games have the same chances for everyone.
 
-The story is one that is at least 90% readable and has the most of the lesson's words. Between equals: the closest level,
-then the largest share of words past their wait. Without one the lesson ends there.
+The story is picked in this order:
+
+1. Not one of the last 20 lessons' stories, unless there is no other (row `extras`).
+2. Of those at least 95% readable, the one with the most of the lesson's words, if it has any.
+3. Otherwise the same among all that are at least 90% readable.
+
+Between equals: the closest level, then the largest share of words past their wait. One already opened from the lesson
+stays. Without one the lesson ends there.

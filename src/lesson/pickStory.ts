@@ -22,6 +22,7 @@ export type StoryWords = Record<string, Record<string, number>>;
 export type StoryPick = { story: StoryMeta; wordIds: string[] };
 
 export const MIN_READABLE = 90; // percent
+const EASY = 95; // and those readable this well come first
 
 // Pages of a book that aren't a story: discussion questions, contents, a table.
 const NOT_A_STORY = new Set([
@@ -95,4 +96,28 @@ export function pickStory(
       a.story.id.localeCompare(b.story.id),
   );
   return { story: best.story, wordIds: best.wordIds };
+}
+
+// The one to offer: not one of the last lessons, unless there is no other, and an easy one if
+// it has a word of the lesson.
+export function chooseStory(
+  words: Vocab[],
+  stories: StoryMeta[],
+  storyWords: StoryWords,
+  { pctOf, lately, openedId, isWaiting }: {
+    pctOf: (storyId: string) => number;
+    lately: string[]; // the stories of the last lessons
+    openedId?: string; // opened from this lesson before: offered again
+    isWaiting?: (wordId: string) => boolean;
+  },
+): StoryPick | null {
+  const readable = readableStories(stories, pctOf);
+  const pick = (pool: StoryMeta[]) => pickStory(words, pool, storyWords, isWaiting);
+  const opened = readable.filter((s) => s.id === openedId);
+  if (opened.length) return pick(opened);
+  const best = (pool: StoryMeta[]) => {
+    const easy = pick(pool.filter((s) => pctOf(s.id) >= EASY));
+    return easy?.wordIds.length ? easy : pick(pool);
+  };
+  return best(readable.filter((s) => !lately.includes(s.id))) ?? best(readable);
 }

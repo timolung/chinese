@@ -5,10 +5,9 @@ import { useEffect, useState } from "react";
 import storiesIndex from "../../data/stories.index.json";
 import type { Vocab } from "../data/types.ts";
 import {
+  chooseStory,
   MIN_READABLE,
   partsIn,
-  pickStory,
-  readableStories,
   type StoryMeta,
   type StoryPick,
   type StoryWords,
@@ -27,6 +26,7 @@ export function StoryStep({
   words,
   readability,
   openedId,
+  lately,
   isWaiting,
   onRead,
   onNone,
@@ -35,6 +35,7 @@ export function StoryStep({
   readability: Readability;
   isWaiting: (wordId: string) => boolean; // a past word that should come back
   openedId?: string; // opened from here before: offered again if readable
+  lately: () => string[]; // the closing stories of the last lessons
   onRead: (storyId: string) => void;
   onNone: () => void; // none is readable: finish the lesson without one
 }) {
@@ -59,10 +60,8 @@ export function StoryStep({
   const { status, pctOf } = readability;
   useEffect(() => {
     if (pick || !storyWords || status !== "ready") return;
-    const pool = readableStories(stories, pctOf);
-    const opened = pool.filter((s) => s.id === openedId);
-    setPick(pickStory(words, opened.length > 0 ? opened : pool, storyWords, isWaiting));
-  }, [pick, storyWords, status, pctOf, openedId, words, isWaiting]);
+    setPick(chooseStory(words, stories, storyWords, { pctOf, lately: lately(), openedId, isWaiting }));
+  }, [pick, storyWords, status, pctOf, openedId, lately, words, isWaiting]);
 
   if (failed || status === "failed")
     return (

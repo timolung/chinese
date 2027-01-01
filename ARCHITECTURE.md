@@ -447,8 +447,8 @@ don't use it.
   rest by how common they are (`sentence-practice/readings.ts`). For one with several meanings, a third
   use another than the main one (`meaningsInUse.ts`), if it is taught up to the level you have reached
   (`data/reachedLevel.ts`, `word-card/taughtMeanings.ts`). The closing story (`pickStory.ts`) has
-  the most of the lesson's words among those at least 90% readable by
-  `coverage`, so it can change as you learn more. With none that readable,
+  the most of the lesson's words among those at least 95% readable by `coverage`, or 90% if none of those
+  has any, so it can change as you learn more. Those of the last 20 lessons (row `extras`) are left out. With none that readable,
   the lesson finishes without one.
   A story with questions (`story-quiz`, so far 老街故事 and those that HSK 1 to 6 lessons pick) asks them once it is read,
   a missed one again after the others. The ones left are saved with the lesson.

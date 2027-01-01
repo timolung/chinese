@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Vocab } from "../data/types.ts";
-import { partsIn, pickStory, readableStories, type StoryMeta } from "./pickStory.ts";
+import { chooseStory, partsIn, pickStory, readableStories, type StoryMeta } from "./pickStory.ts";
 
 const W = (id: string, hsk_level: Vocab["hsk_level"] = 2, section = "food"): Vocab => ({
   id,
@@ -106,5 +106,43 @@ describe("readableStories", () => {
   it("keeps none when none is, so there is no story to pick", () => {
     expect(at({ hard: 20, edge: 89, easy: 60 })).toEqual([]);
     expect(pick([], {})).toBeNull();
+  });
+});
+
+describe("chooseStory", () => {
+  const stories = [St("best"), St("next"), St("plain")];
+  const counts = { best: { a: 1, b: 1, c: 1 }, next: { a: 1 }, plain: { x: 1 } };
+  const choose = (pct: Record<string, number>, lately: string[] = [], openedId?: string) =>
+    chooseStory(words, stories, counts, { pctOf: (id) => pct[id] ?? 0, lately, openedId })?.story.id;
+  const all = { best: 100, next: 100, plain: 100 };
+
+  it("leaves out the stories of the last lessons", () => {
+    expect(choose(all)).toBe("best");
+    expect(choose(all, ["best"])).toBe("next");
+    expect(choose(all, ["best", "next"])).toBe("plain");
+  });
+
+  it("repeats one if all of them were read lately", () => {
+    expect(choose(all, ["best", "next", "plain"])).toBe("best");
+  });
+
+  it("prefers one at least 95% readable with fewer lesson words", () => {
+    expect(choose({ best: 94, next: 95 })).toBe("next");
+    expect(choose({ best: 95, next: 95 })).toBe("best");
+  });
+
+  it("takes a harder one if no easy one has a lesson word", () => {
+    expect(choose({ best: 90, next: 92, plain: 100 })).toBe("best");
+    expect(choose({ best: 89, next: 92, plain: 100 })).toBe("next");
+    expect(choose({ plain: 100 })).toBe("plain");
+  });
+
+  it("stays with the one already opened, also if it was read lately or is harder", () => {
+    expect(choose({ ...all, next: 90 }, ["next"], "next")).toBe("next");
+    expect(choose({ ...all, next: 80 }, [], "next")).toBe("best");
+  });
+
+  it("offers none when none is readable", () => {
+    expect(choose({ best: 89 })).toBeUndefined();
   });
 });

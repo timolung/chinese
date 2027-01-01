@@ -126,6 +126,22 @@ describe("lessons in progress", () => {
     expect(completed()).toMatchObject([{ id: A, results: { award: "perfect" } }]);
   });
 
+  it("remember the closing stories of the last 20, over a reload", async () => {
+    const app = await boot();
+    const { finishLesson } = await import("./finishLesson.ts");
+    for (let i = 0; i < 22; i++) {
+      const id = `lesson:w${i}`;
+      app.s().open(id);
+      app.s().save(id, { storyId: `story${i}` });
+      finishLesson(id, app.s().runs[id].run);
+    }
+    const again = await boot();
+    const { lastStoryIds } = await import("../data/extrasStore.ts");
+    const ids = lastStoryIds(again.progress.getAllProgress());
+    expect(ids).toHaveLength(20);
+    expect([ids[0], ids[19]]).toEqual(["story2", "story21"]);
+  });
+
   it("begun when there were three parts go on from where they were", async () => {
     const app = await boot();
     const load = (old: Partial<Run>, stages: number[]) => {
