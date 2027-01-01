@@ -6,6 +6,7 @@ import { useState, useEffect } from "react";
 import { SpeakButton } from "../speech/SpeakButton.tsx";
 import { useReviewPrefs } from "../settings/useReviewPrefs.ts";
 import type { Vocab } from "../data/types.ts";
+import { AlsoRight } from "./AlsoRight.tsx";
 import { EnglishFront } from "./EnglishFront.tsx";
 
 type Props = {
@@ -29,8 +30,8 @@ export function ReviewCard({ card, flipped, english = false, onFlip }: Props) {
       data-flashcard
       onClick={() => !flipped && onFlip()}
       className={
-        "flex flex-1 flex-col rounded-lg border border-border bg-surface p-5 transition-colors duration-200 " +
-        (flipped ? "min-h-28 shrink-0" : "min-h-48 cursor-pointer select-none hover:border-accent-border")
+        "flex grow shrink-0 basis-auto flex-col rounded-lg border border-border bg-surface p-5 transition-colors duration-200 " +
+        (flipped ? "min-h-28" : "min-h-48 cursor-pointer select-none hover:border-accent-border")
       }
     >
       <div className="flex flex-1 flex-col items-center justify-center gap-4">
@@ -41,6 +42,7 @@ export function ReviewCard({ card, flipped, english = false, onFlip }: Props) {
             {card.simplified}
           </div>
         )}
+        {english && flipped ? <AlsoRight card={card} /> : null}
         {hints ? (
           <div
             className={

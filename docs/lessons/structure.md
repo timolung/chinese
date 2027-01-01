@@ -15,7 +15,8 @@ five words with nothing missed.
   Hard one.
 - **English on the front** in parts 3 and 5 (`isRecall` in `opening.ts`): the word is met and read first, then recalled.
   That is harder than reading it, so these cards never change when its flashcard is due. A miss does shorten its
-  wait ([words.md](words.md)). The setting "English on the front" is only for Review.
+  wait ([words.md](words.md)). Flipped, it names other words already met with the same main meaning and word type
+  ("Also right: 一块儿", `src/review/sameMeaning.ts`), since those are right answers too. The setting "English on the front" is only for Review.
 - **Fill-in**: every other one hides its English. A word not known at first sight gets **two**, on different
   sentences.
 - **Build**: two words of a lesson build the reply to a question (`lessonReply.ts`), the others a sentence they hear
