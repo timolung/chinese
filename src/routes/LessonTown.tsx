@@ -25,6 +25,7 @@ import { LessonTownView } from "./LessonTownView.tsx";
 import { RoadFoot } from "./RoadFoot.tsx";
 import { levelName } from "./roadNames.ts";
 
+const MANY_DUE = 50; // flashcards: from here on the panda holds a stop sign
 const AIR = 12; // over a town that is gone to
 const BELOW = 28; // how far the button of the last part reaches past its town, and a little air
 const covers = (what: string) => document.querySelector<HTMLElement>(what)?.offsetHeight ?? 0; // of the screen
@@ -70,7 +71,9 @@ export function LessonTown() {
     navigate(LESSON_PATH);
   };
 
+  const halt = due >= MANY_DUE;
   const says = isNew && !due && !reloading ? <PandaSays first="Know some Chinese?" then="Test my level" onClick={() => navigate(jumpPath())} />
+    : halt ? <PandaSays first="Review your" then={`${due.toLocaleString()} cards first!`} onClick={review} />
     : undefined;
 
   return (
@@ -84,7 +87,7 @@ export function LessonTown() {
               <LessonTownView lesson={l} place={place} now={place === now} starts={starts.get(place)}
                 toCome={place === now + 1 ? "Next lesson" : "Jump here"} onTest={() => navigate(jumpPath(l.id))}
                 onOpen={() => setOpenId(l.id)} onPart={(part) => setOpenPart({ id: l.id, part })}
-                stop={place === now ? { label: run ? "Continue" : "Start", name, onStart: act, says, quiet: due > 0 } : undefined} />
+                stop={place === now ? { label: run ? "Continue" : "Start", name, onStart: act, says, halt, quiet: due > 0 } : undefined} />
             </div>
           );
         })}

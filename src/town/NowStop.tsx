@@ -13,6 +13,7 @@ export type Stop = {
   onStart: () => void;
   says?: ReactNode; // in the panda's speech bubble
   quiet?: boolean;
+  halt?: boolean; // the panda holds a stop sign
 };
 
 const radius = (building: string) => Math.max(50, widthOf(building) / 2 + 6);

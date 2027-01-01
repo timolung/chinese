@@ -9,6 +9,7 @@ import { A, build, L, widthOf } from "./kit.ts";
 import { land } from "./land.ts";
 import { alongRoad, HEIGHT, LAYOUTS, WIDTH } from "./layouts.ts";
 import { pandaAt, sideFor, Speech, StartButton, type Stop } from "./NowStop.tsx";
+import { StopSign } from "./StopSign.tsx";
 import type { Look } from "./route.ts";
 
 export const TOWN_RATIO = HEIGHT / WIDTH;
@@ -139,6 +140,7 @@ export function Town({ look, signs, up, now = false, later = false, isNew = fals
         <span className="pointer-events-none absolute z-1 w-[10.5%] -translate-x-1/2 -translate-y-full"
           style={at(spots[up].x + (stop ? pandaAt(buildings[up]) : 66) * side, spots[up].y + 6)}>
           <Panda pose={isNew ? MOVES.yes(200) : MOVES.rest()} />
+          {stop?.halt ? <span className={`absolute -bottom-[6%] w-[62%] ${side > 0 ? "left-[82%]" : "right-[82%]"}`}><StopSign /></span> : null}
           {stop?.says ? <Speech side={side}>{stop.says}</Speech> : null}
         </span>
       ) : null}
