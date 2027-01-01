@@ -20,8 +20,11 @@ import { stopSentence } from "../sentences/playSentence.ts";
 import type { Sentence } from "../sentences/types.ts";
 import { WordOrder } from "../sentence-practice/WordOrder.tsx";
 import { WordPopup, type WordPopupToken } from "../word-card/WordPopup.tsx";
+import { noteRead } from "../past-words/reading.ts";
+import type { WordAnswer } from "../past-words/store.ts";
 import type { Asked } from "./lessonAnswer.ts";
 import { otherMissed, outcomeOf } from "./lessonBlanks.ts";
+import { answersIn, readIn } from "./lessonPast.ts";
 
 const HAN = /\p{Script=Han}/u;
 
@@ -59,7 +62,7 @@ export function LessonSentenceStep({
   build: () => Item | null;
   turn: number;
   header: ReactNode;
-  onAnswer: (outcome: Outcome, from: Asked) => void;
+  onAnswer: (outcome: Outcome, from: Asked, answers: WordAnswer[]) => void;
   onNext: () => void;
   onSkip: () => void; // translate only
   onCantListen?: () => void; // for the exercises after this one
@@ -76,6 +79,7 @@ export function LessonSentenceStep({
   const [result, setResult] = useState<Result | null>(null);
   // Translate answers and moves on in one tap, before state updates land.
   const answered = useRef(false);
+  const tapped = useRef(new Set<string>());
   const [popup, setPopup] = useState<WordPopupToken | null>(null);
   const sentence = item ? ctx.corpus.byId.get(item.sentenceId) : undefined;
   const help = useHelp(sentence, ctx, item?.word ?? "");
@@ -100,10 +104,14 @@ export function LessonSentenceStep({
   const Exercise = EXERCISE[item.type];
   const { srcRef } = ctx.corpus;
   const next = () => {
-    if (answered.current) onNext();
+    if (!answered.current) return;
+    noteRead(readIn(ctx, item, sentence.tok, tapped.current));
+    onNext();
   };
-  const onWordTap = (word: string) =>
+  const onWordTap = (word: string) => {
+    tapped.current.add(word);
     setPopup({ text: word, vocab_id: ctx.vocabByHeadword.get(word)?.id ?? null });
+  };
   const exercise: ExerciseProps = {
     item,
     sentence,
@@ -113,12 +121,13 @@ export function LessonSentenceStep({
       answered.current = true;
       setResult({ item, grade, picked });
       noteMixUps(mixUpsIn(item, sentence, picked, ctx.vocabByHeadword));
-      onAnswer(outcomeOf(item.type, grade), {
+      const from = {
         sentenceId: item.sentenceId,
         type: item.type,
         reply: !!question,
         others: otherMissed(item, sentence.tok, picked),
-      });
+      };
+      onAnswer(outcomeOf(item.type, grade), from, answersIn(ctx, item, sentence.tok, grade, picked));
     },
     onWordTap,
     srcRef,

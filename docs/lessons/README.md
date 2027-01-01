@@ -26,5 +26,6 @@ the same commit. How the code is laid out is in [ARCHITECTURE.md](../../ARCHITEC
 - `src/routes/lessonWhole.test.ts` plays parts 1 to 3 of whole lessons on the real words, with learners who miss
   nothing, a quarter, half, or everything once. Every word must end up right in each exercise.
 - `src/routes/lessonsOverTime.test.ts` plays a lesson a day: words are new once, then due within days.
-- Both use `lessonPlayer.fixture.ts`, which follows the order of `LessonSession.tsx`. Change them together.
+- `src/routes/pastWordsTenADay.test.ts` and `pastWordsOneADay.test.ts` check that words of earlier lessons come back in time.
+- The first two use `lessonPlayer.fixture.ts`, which follows the order of `LessonSession.tsx`. Change them together.
 - `e2e/learn.spec.ts` does lessons in the browser: a full one, a missed fill-in, translations and story questions.

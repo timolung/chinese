@@ -10,6 +10,7 @@ import {
   useProgress,
 } from "../data/useProgress.ts";
 import { ExitPanda } from "../panda/ExitPanda.tsx";
+import { withAnswer } from "../past-words/store.ts";
 import { isComplete, missedThisSession, useSession } from "../review/session.ts";
 import { applyRating, type Rating } from "../review/sm2.ts";
 import { waitsFor } from "../review/waits.ts";
@@ -73,7 +74,7 @@ export function ReviewSession() {
   const missed = missedThisSession(session, currentId);
   const apply = missed ? countRating : practice ? applyPracticeRating : applyRating;
   function rate(rating: Rating) {
-    updateProgress(currentId, (prev) => apply(prev, currentId, rating));
+    updateProgress(currentId, (prev) => withAnswer(prev, apply(prev, currentId, rating), rating !== "again", { again: missed }));
     session.recordRating(rating);
     recordActivity("card");
     session.advance();

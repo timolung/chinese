@@ -31,6 +31,11 @@ const learnedLine = (p: Progress, today = TODAY) => deriveGrowthPoints(p, today)
 const newLine = (p: Progress, today = TODAY) => deriveGrowthPoints(p, today).map((x) => x.newWords);
 
 describe("deriveGrowthPoints", () => {
+  it("keeps a word that was jumped over on its day when its row is saved again", () => {
+    const jumped = { status: "learned", updated_at: noon("2026-12-22"), data: JSON.stringify({ jump: Date.parse(noon("2026-12-20")), past: {} }) } as const;
+    assert.deepEqual(learnedLine(progress(jumped)), [0, 1, 1, 1]);
+  });
+
   it("has a point for every day, from the one before the first word to today", () => {
     const pts = deriveGrowthPoints(progress(learned("2026-12-19"), learned("2026-12-21")), TODAY);
     assert.deepEqual(pts.map((p) => p.day), [

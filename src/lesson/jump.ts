@@ -6,12 +6,18 @@
 import { readData } from "../data/rowData.ts";
 import type { Progress, ProgressRow } from "../data/types.ts";
 import { batchProgress, getAllProgress, updateProgress } from "../data/useProgress.ts";
+import type { Past } from "../past-words/wait.ts";
 import { createInitial, DONE_AFTER, GRAD_REPS, resetToNew } from "../review/sm2.ts";
 import { wordId } from "../data/useVocab.ts";
 import { completedRow, isMarked, newLessonRow, wordIdsOf, type Lesson } from "./lessonRows.ts";
 
 const WAIT = DONE_AFTER + 1;
-const jumpOf = (row: ProgressRow | null | undefined) => readData<{ jump?: number }>(row)?.jump;
+type WordData = { jump?: number; past?: Past }; // past: src/past-words
+const jumpOf = (row: ProgressRow | null | undefined) => readData<WordData>(row)?.jump;
+const pastIn = (row: ProgressRow | null) => {
+  const past = readData<WordData>(row)?.past;
+  return past ? { past } : null;
+};
 const wordsOf = (lessonId: string) => wordIdsOf(lessonId).map(wordId);
 
 // Also by its words: opening a skipped lesson replaces its own `data`.
@@ -32,7 +38,7 @@ export function jumpedWord(prev: ProgressRow | null, id: string, jump: number): 
     interval_days: WAIT,
     reps: GRAD_REPS,
     due: new Date(jump + WAIT * 86_400_000).toISOString(),
-    data: JSON.stringify({ jump }),
+    data: JSON.stringify({ jump, ...pastIn(prev) }),
   };
 }
 
@@ -61,11 +67,14 @@ export function resetRows(progress: Progress, lessonIds: string[], now: number):
       const row = progress[w];
       const jump = jumpOf(row);
       if (jump === undefined) return [];
-      const untouched = row.status === "learned" && (Date.parse(row.last_reviewed) || 0) < jump;
+      const past = pastIn(row);
+      const kept = past ? JSON.stringify(past) : "";
+      const answered = Math.max(Date.parse(row.last_reviewed) || 0, past?.past.t ?? 0);
+      const untouched = row.status === "learned" && answered < jump;
       return [
-        !untouched ? { ...row, data: "" }
+        !untouched ? { ...row, data: kept }
         : row.review_count === 0 ? { ...resetToNew(row, w), data: "" }
-        : { ...row, status: "learning", interval_days: 1, reps: 1, due: new Date(now).toISOString(), data: "" },
+        : { ...row, status: "learning", interval_days: 1, reps: 1, due: new Date(now).toISOString(), data: kept },
       ];
     }),
     { ...progress[id], due: new Date(now + i).toISOString(), last_reviewed: "", data: "" },

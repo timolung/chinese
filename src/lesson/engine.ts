@@ -54,8 +54,9 @@ export type Run = {
   turn: number;
   fire?: SavedFire;
   words: WordRun[];
-  reviews?: { id: string; turn: number }[];
-  cards?: { id: string; turn: number }[];
+  // hard: missed often lately, when it was picked (past-words/order.ts).
+  reviews?: { id: string; turn: number; hard?: true }[];
+  cards?: { id: string; turn: number; hard?: true }[];
   checks?: Check[]; // done
   back?: { id: string; meaning: string; shown: string; asked?: number | true; used?: string[] }; // extras.ts
   grammar?: string; // its question asked

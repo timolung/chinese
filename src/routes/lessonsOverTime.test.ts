@@ -14,7 +14,7 @@ describe("over many lessons, one a day", () => {
   for (let day = 0; day < DAYS; day++) {
     const now = new Date(Date.now() + day * 86_400_000);
     const [ids] = pathLessons(vocab, progress, new Set(), 1);
-    const played = playLesson(ids, progress, rng, () => (rng() < 0.2 ? "miss" : "correct"), now);
+    const played = playLesson(ids, progress, rng, () => (rng() < 0.2 ? "miss" : "correct"), now, { partFour: true });
     progress = played.progress;
     days.push({ ids, steps: played.steps, after: progress, now });
   }

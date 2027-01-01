@@ -43,5 +43,9 @@ by hand for HSK 1 to 6 (`data/grammar-questions.json`), and all their words must
 
 ## Part 4 and the story
 
-The goal in Timed is half your best, from 10 to 30. Losing or skipping it changes nothing. The story is one that is at
-least 90% readable and has the most of the lesson's words. Without one the lesson ends there.
+The cards, and the words in Timed after the lesson's own, are the ones furthest past their wait ([words.md](words.md)).
+The goal in Timed is half your best, from 10 to 30. Losing or skipping it changes nothing, and it sets no record, as its
+words are picked for what you need. Games have the same chances for everyone.
+
+The story is one that is at least 90% readable and has the most of the lesson's words. Between equals: the closest level,
+then the largest share of words past their wait. Without one the lesson ends there.

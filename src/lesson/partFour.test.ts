@@ -16,23 +16,20 @@ const progressOf = (learned: number, learning = 0): Progress =>
 const run: Run = startNextPart(startNextPart(startRun(lesson)));
 
 describe("part 4", () => {
-  it("has ten other words, those being learned several times as often", () => {
-    const progress = progressOf(200, 20);
-    const learning = new Set(vocab.slice(205, 225).map((v) => v.id));
-    const seen = { learning: 0, learned: 0 };
-    let s = 1;
-    const rng = () => (s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32;
-    for (let i = 0; i < 300; i++) {
-      const next = toNextPart(run, vocab, progress, rng);
-      expect(next.part).toBe(3);
-      const { left } = next.partFour!;
-      expect(new Set(left).size).toBe(CARDS);
-      for (const id of left) {
-        expect(lesson).not.toContain(id);
-        seen[learning.has(id) ? "learning" : "learned"]++;
-      }
-    }
-    expect(seen.learning / 20 / (seen.learned / 200)).toBeGreaterThan(3);
+  it("has the ten other words furthest past their wait", () => {
+    const progress = progressOf(200);
+    const ago = (days: number, r = "111") => JSON.stringify({ past: { w: 1, r, t: Date.now() - days * 86_400_000 } });
+    const first = vocab.slice(50, 60).map((v) => v.id);
+    for (const id of first) progress[id] = { ...progress[id], last_reviewed: "", data: ago(9) };
+    const { left } = toNextPart(run, vocab, progress).partFour!;
+    expect(new Set(left)).toEqual(new Set(first));
+    for (const id of left) expect(lesson).not.toContain(id);
+
+    // Of those missed often lately, three at most.
+    for (const id of first.slice(0, 8)) progress[id] = { ...progress[id], data: ago(20, "000") };
+    const some = toNextPart(run, vocab, progress).partFour!.left;
+    expect(some).toHaveLength(CARDS);
+    expect(some.filter((id) => first.slice(0, 8).includes(id))).toHaveLength(3);
   });
 
   it("has fewer when fewer are known, and is left out when none are", () => {

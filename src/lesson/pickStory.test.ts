@@ -58,6 +58,17 @@ describe("pickStory", () => {
     ).toBe("short");
   });
 
+  it("breaks a tie by the share of past words that should come back, before uses and length", () => {
+    const waiting = (id: string) => id.startsWith("old");
+    const counts = { some: { a: 9, old1: 1, x: 1 }, more: { a: 1, old2: 1, old3: 1 }, long: { a: 9, old1: 1, old2: 1, old3: 1, x: 1, y: 1, z: 1 } };
+    const choose = (stories: StoryMeta[]) => pickStory(words, stories, counts, waiting)?.story.id;
+    expect(choose([St("some"), St("more")])).toBe("more");
+    expect(choose([St("long"), St("more")])).toBe("more");
+    // The level and the lesson's own words come first.
+    expect(choose([St("some"), St("more", { hsk_level: 4 })])).toBe("some");
+    expect(pickStory(words, [St("two"), St("more")], { ...counts, two: { a: 1, b: 1 } }, waiting)?.story.id).toBe("two");
+  });
+
   it("falls back to the words' section at the closest level", () => {
     const got = pick(
       [

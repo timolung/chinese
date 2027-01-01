@@ -23,6 +23,10 @@ export type BuildCtx = {
   rng: Rng;
   meanings?: (word: string) => WordMeaning[]; // those to practice
   coming?: (word: string) => WordMeaning[]; // locked still, of a level that was reached
+  // Only in lessons: how far a word is through its wait to come back, from 1 on over it
+  // (src/past-words). Between equally easy sentences the one with more of those words is used, and
+  // one of them is the second blank.
+  waiting?: (word: string) => number;
 };
 
 const BEGINNER = 200; // words met: the first lessons have 150
@@ -102,6 +106,7 @@ export function makeItem(
       rng: ctx.rng,
       maxUnknown,
       meanings: ctx.meanings?.(listed.simplified),
+      waiting: ctx.waiting,
     });
     if (!s) continue;
     const item: Item = {
@@ -118,6 +123,7 @@ export function makeItem(
         progress: ctx.progress,
         vocabByHeadword: ctx.vocabByHeadword,
         rng: ctx.rng,
+        waiting: ctx.waiting,
       });
       const answers = blanks.map((i) => ctx.vocabByHeadword.get(s.tok[i]) ?? v);
       // 1 blank: 3 distractors (4 choices). 2 blanks: 2 each (6 choices).

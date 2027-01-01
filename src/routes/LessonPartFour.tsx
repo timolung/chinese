@@ -16,6 +16,9 @@ import { applyExtraRating, extraRating, OUTCOME } from "../lesson/schedule.ts";
 import { MixUpStep } from "../mix-ups/MixUpStep.tsx";
 import { pairId, type Pair } from "../mix-ups/pairs.ts";
 import { answerMixUp, useMixUps } from "../mix-ups/store.ts";
+import { inOrder } from "../past-words/order.ts";
+import { noteRead } from "../past-words/reading.ts";
+import { withAnswer } from "../past-words/store.ts";
 import { waitsFor } from "../review/waits.ts";
 import type { BuildCtx } from "../sentence-practice/buildItems.ts";
 import type { Place } from "../settings/places.ts";
@@ -48,7 +51,7 @@ export function LessonPartFour({
   // A mix-up answered but still on screen: it is already saved and off the list.
   const [answered, setAnswered] = useState<Pair | null>(null);
   const [playing, setPlaying] = useState(false);
-  // Stays the same while playing, as every answer can raise the best.
+  // Stays the same while playing, as a sync can bring another best.
   const [goal] = useState(() => scoreToReach(gameRecord(progress, "timed").score));
 
   // A word no longer in the dictionary, or a pair asked elsewhere today, is passed over.
@@ -83,7 +86,7 @@ export function LessonPartFour({
           note="Not in this lesson"
           waits={waitsFor(getProgress(id), id, (r) => extraRating(getProgress(id), r))}
           onRate={(rating) => {
-            updateProgress(id, (prev) => applyExtraRating(prev, id, rating));
+            updateProgress(id, (prev) => withAnswer(prev, applyExtraRating(prev, id, rating), rating !== "again"));
             recordActivity("card");
             const next = cardDone(run, id, OUTCOME[rating]);
             onRun(rating === "again" ? missed(next, { kind: "card", id }) : next);
@@ -97,6 +100,7 @@ export function LessonPartFour({
 
   const mine = run.words.flatMap((w) => vocabById.get(w.id) ?? []);
   const others = otherWords(run, vocab, progress);
+  const byWait = () => inOrder(others, progress, Math.random);
   const canPlay = mine.length + others.length >= MIN_WORDS;
   const button = (label: string, onClick: () => void, className: string) => (
     <button type="button" onClick={onClick} className={className}>
@@ -106,11 +110,16 @@ export function LessonPartFour({
   if (playing)
     return (
       <TimedRound
-        start={() => startRound(mine, others, goal, vocab, progress, getAnswerIn("english"))}
+        start={() => startRound(mine, byWait(), goal, vocab, progress, getAnswerIn("english"))}
         leave={button("Skip", onDone, "min-h-11 rounded-sm px-2 text-text-muted hover:text-accent")}
         tooFew={null}
-        // A miss costs a life there, and not the fire too.
-        onRight={() => onRun({ ...run, fire: afterQuestion(run.fire, true) })}
+        records={false}
+        // A miss costs a life there, and not the fire too. It may only have been too slow, and a right
+        // one a guess, so the word counts as read.
+        onRight={(word) => {
+          noteRead([word.id]);
+          onRun({ ...run, fire: afterQuestion(run.fire, true) });
+        }}
         end={({ game, newHigh, again }) => (
           <Review
             answers={game.answers}

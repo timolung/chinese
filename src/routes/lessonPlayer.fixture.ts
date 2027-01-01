@@ -2,20 +2,23 @@
 // sentences, answering as told. It asks for things in the order LessonSession does.
 
 import { readFileSync } from "node:fs";
-import type { Progress, Vocab } from "../data/types.ts";
+import type { Progress, ProgressRow, Vocab } from "../data/types.ts";
 import { atStory, grade, nextWord, skipStage, STAGES, startRun, type Outcome, type Run } from "../lesson/engine.ts";
 import { addCard, addReview, cardDue, reviewDue } from "../lesson/mixedReview.ts";
 import { gradeOpening, openingWord } from "../lesson/opening.ts";
-import { toNextPart } from "../lesson/partFour.ts";
+import { cardDone, toNextPart } from "../lesson/partFour.ts";
 import { missed, redone, redoNow, type Redo } from "../lesson/redo.ts";
 import { applyExtraRating, reviewTomorrow, scheduleRating } from "../lesson/schedule.ts";
 import { byReply, type ReplyQuestion } from "../replies/questionStore.ts";
-import { applyRating, dueByTomorrow } from "../review/sm2.ts";
+import { isHard } from "../past-words/order.ts";
+import { readRows, withAnswer, type WordAnswer } from "../past-words/store.ts";
+import { applyRating, createInitial, dueByTomorrow } from "../review/sm2.ts";
 import type { BuildCtx } from "../sentence-practice/buildItems.ts";
 import type { Item } from "../sentence-practice/types.ts";
 import type { Sentence } from "../sentences/types.ts";
 import type { WordMeaning } from "../word-card/useWordMeanings.ts";
 import { afterSentenceAnswer, availableIn } from "./lessonAnswer.ts";
+import { answersIn, isFirstAsk, readIn, withWaiting } from "./lessonPast.ts";
 import { lessonRedo } from "./lessonRedo.ts";
 import { lessonStageItem } from "./lessonReply.ts";
 import { lessonCard, lessonReviewItem } from "./lessonReviewItem.ts";
@@ -41,11 +44,18 @@ export const contextOf = (progress: Progress, rng: () => number): BuildCtx => ({
 export type Step = { part: number; kind: "card" | Item["type"]; id: string; sentence?: string; outcome: Outcome; own: boolean; redo?: true };
 export type Answer = (step: Omit<Step, "outcome">, before: Step[]) => Outcome;
 
+// Part 4, up to its game, is played too if asked for.
 const MOST = 400; // steps; more is a lesson that doesn't end
 
-export function playLesson(ids: string[], before: Progress, rng: () => number, answer: Answer, now = new Date()) {
+export function playLesson(ids: string[], before: Progress, rng: () => number, answer: Answer, now = new Date(), { partFour = false } = {}) {
   const progress = { ...before };
-  const ctx = contextOf(progress, rng);
+  let ctx = contextOf(progress, rng);
+  const at = now.getTime();
+  const read = new Map<string, number>();
+  const saveReads = () => {
+    for (const row of readRows(read, (id) => progress[id])) progress[row.id] = row;
+    read.clear();
+  };
   const peers = ids.map((id) => ctx.vocabById.get(id)!);
   const steps: Step[] = [];
   let run: Run = startRun(ids);
@@ -60,6 +70,18 @@ export function playLesson(ids: string[], before: Progress, rng: () => number, a
     if (progress[id] && reviewTomorrow(run.words.find((w) => w.id === id)!, outcome)) progress[id] = dueByTomorrow(progress[id], now);
   };
 
+  const rate = (id: string, row: ProgressRow, right: boolean, again = false) => {
+    progress[id] = withAnswer(progress[id], row, right, { again, now: at });
+  };
+  // Of two blanks only the word's own can be wrong here.
+  const sentence = (item: Item, outcome: Outcome, first = true) => {
+    const { tok } = ctx.corpus.byId.get(item.sentenceId)!;
+    const filled = (item.blanks ?? []).map((i) => (tok[i] === item.word && outcome === "miss" ? "" : tok[i])).join("|");
+    const answers: WordAnswer[] = answersIn(ctx, item, tok, outcome === "miss" ? "wrong" : "correct", filled);
+    for (const { id, right } of first ? answers : answers.slice(1)) if (progress[id]) rate(id, progress[id], right);
+    for (const id of readIn(ctx, item, tok, new Set())) read.set(id, at);
+  };
+
   const again = (redo: Redo) => {
     const from = { data: {} as never, grammar: {} as never, pairs: [], questions, canListen: true };
     const shown = lessonRedo(ctx, { ...run, redo: [redo] }, from)?.show;
@@ -72,7 +94,16 @@ export function playLesson(ids: string[], before: Progress, rng: () => number, a
     if (redo.kind === "sentence" && outcome !== "correct" && own) tomorrow(redo.id, "miss");
   };
 
-  while (!atStory(run) && !run.partFour) {
+  while (!atStory(run)) {
+    ctx = withWaiting(contextOf(progress, rng), at);
+    if (run.partFour) {
+      const [id] = run.partFour.left;
+      if (!partFour || !id) break;
+      const outcome = ask({ part: 3, kind: "card", id, own: false });
+      rate(id, applyExtraRating(progress[id], id, outcome === "miss" ? "again" : "good"), outcome !== "miss");
+      run = cardDone(run, id, outcome);
+      continue;
+    }
     const part = run.part ?? 0;
     const redo = redoNow(run)[0];
     if (redo) {
@@ -82,6 +113,7 @@ export function playLesson(ids: string[], before: Progress, rng: () => number, a
     const opening = openingWord(run);
     const word = opening ?? nextWord(run);
     if (!word) {
+      saveReads();
       run = toNextPart(run, vocab, progress, rng);
       continue;
     }
@@ -90,19 +122,20 @@ export function playLesson(ids: string[], before: Progress, rng: () => number, a
       if (card) {
         const { id } = card;
         const outcome = ask({ part, kind: "card", id, own: false });
-        run = addCard(run, id, outcome);
+        run = addCard(run, id, outcome, isHard(progress[id]));
         if (outcome === "miss") run = missed(run, { kind: "card", id });
-        progress[id] = applyExtraRating(progress[id], id, outcome === "miss" ? "again" : "good");
+        rate(id, applyExtraRating(progress[id], id, outcome === "miss" ? "again" : "good"), outcome !== "miss");
         continue;
       }
     }
     if (!opening && reviewDue(run)) {
       const item = lessonReviewItem(ctx, run, peers);
       if (item) {
-        const { wordId: id, sentenceId: sentence, type } = item;
-        const outcome = ask({ part, kind: type, id, sentence, own: false });
-        run = addReview(run, id, outcome);
-        if (outcome !== "correct") run = missed(run, { kind: "sentence", id, sentence, type });
+        const { wordId: id, sentenceId, type } = item;
+        const outcome = ask({ part, kind: type, id, sentence: sentenceId, own: false });
+        run = addReview(run, id, outcome, isHard(progress[id]));
+        sentence(item, outcome);
+        if (outcome !== "correct") run = missed(run, { kind: "sentence", id, sentence: sentenceId, type });
         continue;
       }
     }
@@ -112,7 +145,8 @@ export function playLesson(ids: string[], before: Progress, rng: () => number, a
       const outcome = ask({ part, kind: "card", id, own: true });
       const rating = outcome === "miss" ? "again" : outcome === "partial" ? "hard" : "good";
       const write = scheduleRating(word, progress[id] ?? null, outcome, rating, now);
-      if (write) progress[id] = applyRating(progress[id] ?? null, id, write, now);
+      const row = write ? applyRating(progress[id] ?? null, id, write, now) : (progress[id] ?? createInitial(id));
+      rate(id, row, outcome !== "miss", !isFirstAsk(run, word));
       run = opening ? gradeOpening(run, rating) : grade(run, { outcome, lapsed: write === "again" }, availableIn(ctx));
       tomorrow(id, outcome);
       continue;
@@ -124,8 +158,10 @@ export function playLesson(ids: string[], before: Progress, rng: () => number, a
     }
     const { type, sentenceId } = item;
     const outcome = ask({ part, kind: type, id, sentence: sentenceId, own: true });
+    sentence(item, outcome, isFirstAsk(run, word));
     run = afterSentenceAnswer(ctx, run, word, outcome, { sentenceId, type, reply: !!item.question, others: [] });
     tomorrow(id, outcome);
   }
+  saveReads();
   return { run, steps, progress };
 }

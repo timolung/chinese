@@ -52,10 +52,13 @@ function commonest(values: Array<string | undefined>): string | undefined {
   return [...n].sort((a, b) => b[1] - a[1])[0]?.[0];
 }
 
+const shareOf = (ids: string[], is: (id: string) => boolean) => (ids.length ? ids.filter(is).length / ids.length : 0);
+
 export function pickStory(
   words: Vocab[],
   stories: StoryMeta[],
   storyWords: StoryWords,
+  isWaiting: (wordId: string) => boolean = () => false, // past words that should come back
 ): StoryPick | null {
   if (stories.length === 0 || words.length === 0) return null;
   const level = words.reduce((n, w) => n + w.hsk_level, 0) / words.length;
@@ -68,6 +71,8 @@ export function pickStory(
       wordIds,
       uses: wordIds.reduce((n, id) => n + counts[id], 0),
       distance: Math.abs(story.hsk_level - level),
+      // The share of its words, not how many, or the longest story would nearly always win.
+      waiting: shareOf(Object.keys(counts).filter((id) => counts[id] >= enough), isWaiting),
     };
   });
   // The first stories are always readable and the shortest, so without this they
@@ -84,6 +89,7 @@ export function pickStory(
     (a, b) =>
       b.wordIds.length - a.wordIds.length ||
       a.distance - b.distance ||
+      b.waiting - a.waiting ||
       b.uses - a.uses ||
       a.story.word_count - b.story.word_count ||
       a.story.id.localeCompare(b.story.id),

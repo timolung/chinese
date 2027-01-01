@@ -6,6 +6,7 @@
 // was learned no longer shows as new.
 
 import { addDays, localDateKey } from "../data/streak.ts";
+import { readData } from "../data/rowData.ts";
 import type { Progress, ProgressRow } from "../data/types.ts";
 
 export type GrowthPoint = { day: string; learned: number; newWords: number };
@@ -15,7 +16,13 @@ function dayOf(iso: string | undefined): string | null {
   return Number.isNaN(d.getTime()) ? null : localDateKey(d);
 }
 
-const learnedDay = (row: ProgressRow) => dayOf(row.last_reviewed) ?? dayOf(row.updated_at);
+// A word jumped over has no review, and its row can be saved again later for something else.
+const jumpDay = (row: ProgressRow) => {
+  const jump = readData<{ jump?: number }>(row)?.jump;
+  return jump ? localDateKey(new Date(jump)) : null;
+};
+
+const learnedDay = (row: ProgressRow) => dayOf(row.last_reviewed) ?? jumpDay(row) ?? dayOf(row.updated_at);
 
 const firstSeenDay = (row: ProgressRow) =>
   [row.story_last_seen, row.last_reviewed, row.updated_at]

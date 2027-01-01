@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { answerGrammar, answerMeaning, answerRound, answerSentence, answerTones, missFillIn, rateCard } from "./answers.ts";
+import { answerGrammar, answerMeaning, answerRound, answerSentence, answerTones, missFillIn, rateCard, rightChoice } from "./answers.ts";
 import type { Page } from "@playwright/test";
 import type { Vocab } from "../src/data/types.ts";
 import { MAX_REVIEWS } from "../src/lesson/mixedReview.ts";
@@ -162,6 +162,14 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
       const name = await onward.first().innerText();
       starts.push(name);
       if (name === "Read story") row += await readStory(page);
+      else if (name === "Skip") {
+        await page.getByRole("button", { name: "Start", exact: true }).click();
+        await expect(page.getByText(/^0 \/ \d+$/)).toBeVisible();
+        await main.getByRole("button", { name: await rightChoice(page, "timed"), exact: true }).first().click();
+        await expect(page.getByText(/^1 \/ \d+$/)).toBeVisible();
+        row++;
+        await onward.first().click();
+      }
       else await onward.first().click();
     }
   }
@@ -171,6 +179,10 @@ test("a lesson runs from the first card to the recap", async ({ cloud, phone }) 
   await expect(main.getByText(`${row} right in a row, your best so far.`)).toBeVisible();
   await expect.poll(() => cloud.row("streak:lesson")?.correct_count).toBe(row);
   await expect.poll(() => cloud.find("lesson:")?.last_reviewed).toBeTruthy();
+  // What was asked is saved for when to ask it again, and the lesson's game sets no record.
+  const five = cloud.find("lesson:")!.id.toString().slice("lesson:".length).split(",");
+  for (const id of five) expect(cloud.row(id)?.data).toContain("past");
+  expect(cloud.row("game:timed")).toBeUndefined();
 });
 
 test("a wrong fill-in puts the fire out, brings its flashcard and comes back until right", async ({ cloud, phone }) => {

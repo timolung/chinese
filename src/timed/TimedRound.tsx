@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { recordActivity } from "../data/activity.ts";
+import type { Vocab } from "../data/types.ts";
 import { useProgress } from "../data/useProgress.ts";
 import { newStreak } from "../feedback/answerSound.ts";
 import { wakeAudio } from "../feedback/audio.ts";
@@ -31,12 +32,14 @@ export function TimedRound({
   end,
   tooFew,
   onRight,
+  records = true,
 }: {
   start: () => Game | null; // null = too few words
   leave: ReactNode; // top left, while playing
   end: (ended: Ended) => ReactNode;
   tooFew: ReactNode;
-  onRight?: () => void; // after each right answer
+  onRight?: (word: Vocab) => void; // after each right answer
+  records?: boolean; // false in a lesson, where the words are picked for what the learner needs
 }) {
   const { data: progress } = useProgress();
   const [game, setGame] = useState(start);
@@ -79,7 +82,7 @@ export function TimedRound({
         {ending}
         {end({
           game,
-          newHigh: isNewHigh(rightCount(game), before),
+          newHigh: records && isNewHigh(rightCount(game), before),
           again: () => {
             wakeAudio();
             setGame(start());
@@ -104,7 +107,8 @@ export function TimedRound({
     speakAnswer(word.simplified, picked === right, false, isOver(answered), earned);
     if (earned && button) showEarned(earned, button);
     setGame(answered);
-    if (picked === right) onRight?.();
+    if (picked === right) onRight?.(word);
+    if (!records) return;
     const score = rightCount(answered);
     const asked = answered.answers.map((a) => a.word);
     const ms = totalMs(answered.answers);

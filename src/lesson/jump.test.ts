@@ -72,6 +72,19 @@ it("puts back only the lessons from there on, and the path goes on with the same
   expect(pathLessons(vocab, back, new Set(), 3)).toEqual(lessons.slice(1, 4).map((l) => l.words));
 });
 
+it("the waits of past words are kept, but for words that are new again", () => {
+  const [answered, learning, before, untouched] = lessons[0].words;
+  const past = (t: number) => JSON.stringify({ past: { w: 3, r: "101", t } });
+  let after = jump(save({}, [learning, before].map((w) => ({ ...applyRating(null, w, "again", new Date(NOW - 9e7)), data: past(NOW - 9e7) }))));
+  expect(JSON.parse(after[learning].data!)).toEqual({ jump: NOW, ...JSON.parse(past(NOW - 9e7)) });
+  // In a sentence of a later lesson, so its flashcard has no review.
+  after = save(after, [{ ...after[answered], data: JSON.stringify({ jump: NOW, ...JSON.parse(past(NOW + 1000)) }) }]);
+  const back = reset(after, 0);
+  expect(back[answered]).toMatchObject({ status: "learned", data: past(NOW + 1000) });
+  expect(back[learning]).toMatchObject({ status: "learning", data: past(NOW - 9e7) });
+  expect(back[untouched]).toMatchObject({ status: "new", data: "" });
+});
+
 it("a lesson put back can be jumped over again", () => {
   const again = jump(reset(jump(), 0));
   for (const l of lessons.slice(0, 2)) expect(wasJumped(again, l.id)).toBe(true);

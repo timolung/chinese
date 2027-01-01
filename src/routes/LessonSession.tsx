@@ -4,7 +4,7 @@
 // exercises). Each result is saved as soon as it is graded, so closing the
 // app never loses one; the graded exercise stays up until Next.
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { recordActivity } from "../data/activity.ts";
 import {
@@ -39,7 +39,10 @@ import {
   OUTCOME,
   scheduleRating,
 } from "../lesson/schedule.ts";
-import { applyRating, type Rating } from "../review/sm2.ts";
+import { isHard } from "../past-words/order.ts";
+import { useSaveReads } from "../past-words/reading.ts";
+import { saveAnswers, withAnswer, type WordAnswer } from "../past-words/store.ts";
+import { applyRating, createInitial, type Rating } from "../review/sm2.ts";
 import { waitsFor } from "../review/waits.ts";
 import { useBuildCtx } from "../sentence-practice/useBuildCtx.ts";
 import type { Vocab } from "../data/types.ts";
@@ -65,6 +68,7 @@ import { useLessonRedo } from "./useLessonRedo.tsx";
 import { withMixUps } from "./lessonMixUps.ts";
 import { useQuestions } from "../replies/questionStore.ts";
 import { LessonMixedCard } from "./LessonMixedCard.tsx";
+import { isFirstAsk, withWaiting } from "./lessonPast.ts";
 import { LessonPartFour } from "./LessonPartFour.tsx";
 import { LessonSentenceStep } from "./LessonSentenceStep.tsx";
 import { LessonStoryStep } from "./LessonStoryStep.tsx";
@@ -75,7 +79,8 @@ const TOWN = "mx-auto max-w-md overflow-hidden rounded-lg";
 export function LessonSession() {
   const navigate = useNavigate();
   const { activeId, runs, finished, save } = useLessonRuns();
-  const ctx = useBuildCtx();
+  const built = useBuildCtx();
+  const ctx = useMemo(() => built && withWaiting(built), [built]);
   // The run as it was before the answer on screen, which is already saved.
   const [answered, setAnswered] = useState<Run | null>(null);
   // Picked once per turn, so a sync doesn't swap the exercise on screen.
@@ -90,6 +95,7 @@ export function LessonSession() {
   const redoOf = useLessonRedo();
 
   useEffect(newStreak, [activeId]);
+  useSaveReads(`${activeId}:${activeId && runs[activeId]?.run.part}`);
 
   const going = !finished && activeId ? runs[activeId]?.run : undefined;
   useLeaveGuard(
@@ -125,7 +131,7 @@ export function LessonSession() {
   const word = opening ?? nextWord(run);
   const available = availableIn(ctx);
 
-  function commit(outcome: Outcome, from: { rating: Rating } | Asked) {
+  function commit(outcome: Outcome, from: { rating: Rating } | Asked, answers: WordAnswer[] = []) {
     // Ignore a second tap on an exercise that is already saved.
     if (!ctx || !word || useLessonRuns.getState().runs[lessonId]?.run !== run) return;
     const rating = "rating" in from ? from.rating : undefined;
@@ -133,7 +139,12 @@ export function LessonSession() {
     // Not word.id: an older lesson can hold the id of a repeated word.
     const id = ctx.vocabById.get(word.id)?.id ?? word.id;
     const write = scheduleRating(word, getProgress(id), outcome, rating);
-    if (write) updateProgress(id, (prev) => applyRating(prev, id, write));
+    const again = !isFirstAsk(run, word);
+    if (rating)
+      updateProgress(id, (prev) =>
+        withAnswer(prev, write ? applyRating(prev, id, write) : (prev ?? createInitial(id)), outcome !== "miss", { again }),
+      );
+    else saveAnswers(again ? answers.slice(1) : answers);
     recordActivity(rating ? "card" : "sentence");
     const next = asked
       ? afterSentenceAnswer(ctx, run, word, outcome, asked)
@@ -294,7 +305,7 @@ export function LessonSession() {
           like={lookalikeIn(peers, card)?.simplified}
           header={header("flashcards")}
           onRated={(rating) => {
-            const next = addCard(run, id, OUTCOME[rating]);
+            const next = addCard(run, id, OUTCOME[rating], isHard(ctx.progress[id]));
             save(lessonId, { run: rating === "again" ? missed(next, { kind: "card", id }) : next });
           }}
           saved={() => useLessonRuns.getState().runs[lessonId]?.run !== run}
@@ -309,7 +320,7 @@ export function LessonSession() {
     if (item) {
       const done = (outcome?: Outcome) => {
         if (useLessonRuns.getState().runs[lessonId]?.run !== run) return;
-        const next = addReview(run, item.wordId, outcome);
+        const next = addReview(run, item.wordId, outcome, isHard(ctx.progress[item.wordId]));
         const { wordId: id, sentenceId: sentence, type } = item;
         save(lessonId, { run: outcome && outcome !== "correct" ? missed(next, { kind: "sentence", id, sentence, type }) : next });
       };
@@ -320,9 +331,10 @@ export function LessonSession() {
           build={() => item}
           turn={run.turn}
           header={header("sentences")}
-          onAnswer={(outcome) => {
+          onAnswer={(outcome, _, answers) => {
             setAnswered(run);
             recordActivity("sentence");
+            saveAnswers(answers);
             done(outcome);
           }}
           onNext={() => setAnswered(null)}
@@ -359,9 +371,9 @@ export function LessonSession() {
       }
       turn={run.turn}
       header={header("sentences")}
-      onAnswer={(outcome, from) => {
+      onAnswer={(outcome, from, answers) => {
         setAnswered(run);
-        commit(outcome, from);
+        commit(outcome, from, answers);
       }}
       onNext={() => setAnswered(null)}
       onSkip={() => {

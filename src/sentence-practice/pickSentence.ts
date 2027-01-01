@@ -3,7 +3,7 @@
 
 import type { ProgressRow, Vocab } from "../data/types.ts";
 import { inFirstLessons } from "../data/firstLessons.ts";
-import { rankSentences } from "../sentences/rank.ts";
+import { rankSentences, type RankedSentence } from "../sentences/rank.ts";
 import { hasRecording } from "../sentences/recording.ts";
 import type { Sentence } from "../sentences/types.ts";
 import { easiest, withinLimit } from "./preferRecorded.ts";
@@ -42,6 +42,17 @@ export function fitsType(
   }
 }
 
+// Any of them, but of those just as easy the one whose other words are furthest past their wait.
+function pickWaiting(pool: RankedSentence[], { word, waiting, rng }: { word: string; waiting?: (word: string) => number; rng: Rng }): Sentence {
+  const any = pickOne(pool, rng);
+  if (!waiting) return any.sentence;
+  const over = ({ sentence }: RankedSentence) =>
+    [...new Set(sentence.tok)].reduce((n, t) => n + (t !== word && waiting(t) >= 1 ? waiting(t) : 0), 0);
+  const equal = pool.filter((r) => r.unknown === any.unknown).map((r) => ({ r, n: over(r) }));
+  const most = Math.max(...equal.map(({ n }) => n));
+  return pickOne(equal.filter(({ n }) => n === most), rng).r.sentence;
+}
+
 export function pickSentence(args: {
   candidates: Sentence[];
   word: string;
@@ -58,6 +69,7 @@ export function pickSentence(args: {
   // time.
   maxUnknown?: number;
   meanings?: WordMeaning[]; // those to practice
+  waiting?: (word: string) => number; // see BuildCtx
 }): Sentence | null {
   const { candidates, word, wordLevel, type, exclude, rng, meanings = [] } = args;
   const ok = candidates.filter(
@@ -68,9 +80,9 @@ export function pickSentence(args: {
   const limit = args.maxUnknown ?? MAX_UNKNOWN[type];
   if (ranked[0].unknown > limit) return null;
   const some = ranked.filter((r) => r.unknown <= limit);
-  if (args.maxUnknown === undefined) return pickOne(withinLimit(ofOneMeaning(some, meanings, rng), limit), rng).sentence;
+  if (args.maxUnknown === undefined) return pickWaiting(withinLimit(ofOneMeaning(some, meanings, rng), limit), args);
   const v = args.vocabByHeadword.get(word);
   const pinyin = v?.pinyin ?? "";
   const pool = ofOneMeaning(ofOneReading(some, candidates, word, pinyin, rng), meanings, rng);
-  return pickOne(easiest(pool, limit, !!v && inFirstLessons(v)), rng).sentence;
+  return pickWaiting(easiest(pool, limit, !!v && inFirstLessons(v)), args);
 }

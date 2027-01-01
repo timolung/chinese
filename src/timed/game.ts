@@ -106,7 +106,8 @@ export function startGame(
   };
 }
 
-// A round to a score, with some words among the first ten to fall. null: too few.
+// A round to a score, with some words among the first ten to fall and the others in the order given.
+// null: too few.
 export const SOON = 10;
 export function startRound(
   soon: Vocab[],
@@ -119,11 +120,9 @@ export function startRound(
 ): Game | null {
   const game = startGame([...soon, ...others], vocab, progress, answerIn, rng);
   if (!game) return null;
-  const order = [game.drop.word, ...game.queue];
-  const rest = order.filter((w) => !soon.includes(w));
   const ahead = Math.max(0, SOON - soon.length);
-  const [first, ...queue] = [...shuffle([...soon, ...rest.slice(0, ahead)], rng), ...rest.slice(ahead)];
-  return { ...game, queue, drop: makeDrop(first, game, rng), goal: Math.min(goal, order.length) };
+  const [first, ...queue] = [...shuffle([...soon, ...others.slice(0, ahead)], rng), ...others.slice(ahead)];
+  return { ...game, queue, drop: makeDrop(first, game, rng), goal: Math.min(goal, game.words.length) };
 }
 
 export const isRight = (a: Answer) => a.picked === a.right;

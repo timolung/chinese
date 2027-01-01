@@ -6,6 +6,7 @@ import type { Vocab } from "../data/types.ts";
 import { getProgress, updateProgress } from "../data/useProgress.ts";
 import { FlashStep } from "../lesson/FlashStep.tsx";
 import { applyExtraRating, extraRating } from "../lesson/schedule.ts";
+import { withAnswer } from "../past-words/store.ts";
 import type { Rating } from "../review/sm2.ts";
 import { waitsFor } from "../review/waits.ts";
 
@@ -32,7 +33,7 @@ export function LessonMixedCard({
         waits={waitsFor(getProgress(id), id, (r) => extraRating(getProgress(id), r))}
         onRate={(rating) => {
           if (saved()) return;
-          updateProgress(id, (prev) => applyExtraRating(prev, id, rating));
+          updateProgress(id, (prev) => withAnswer(prev, applyExtraRating(prev, id, rating), rating !== "again"));
           recordActivity("card");
           onRated(rating);
         }}

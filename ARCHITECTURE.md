@@ -385,6 +385,10 @@ don't use it.
   180 days is done (`isDone`): no longer due, but still learned, and still in games,
   stories and lessons. That takes about six Good in a row, never a Hard. "Again", or
   going badly in a lesson, brings it back.
+- **Words of earlier lessons** (`past-words`; the rules are in [docs/lessons/words.md](docs/lessons/words.md)): each
+  word has a wait of its own, apart from SM-2, that decides when it comes back in a lesson. `wait.ts` is the formula,
+  `order.ts` who comes first, `store.ts` keeps it in the word row's `data`, and `reading.ts` gathers the words read
+  and saves them at the end of a part. Flashcard sessions record their answers, too. Practice and games don't.
 - **Lessons** (`lesson`; the rules and reasons are in [docs/lessons](docs/lessons/README.md)): usually five words, each climbing flashcard → fill-in
   → build the sentence → translate, in five parts (`parts.ts`): up to fill-in,
   building, translating, a review with a game, then a story. One row and one run
@@ -394,9 +398,9 @@ don't use it.
   is moved over when read (`toFiveParts`). Parts 2 and 3 open with a flashcard of
   each word (`opening.ts`); Again and Hard add two or one repeat cards
   respectively, and Again on the last of them another. Part 4 (`partFour.ts`, `routes/LessonPartFour.tsx`) has up to ten
-  flashcards of other words learned or being learned, picked at random by need, then
+  flashcards of other words learned or being learned, then
   a round of Timed (`timed/TimedRound.tsx`, shared with Games) up to half your best
-  score. The round can be skipped, and neither affects the award.
+  score. The round can be skipped and sets no records, and neither affects the award.
   Every other last step translates into
   English instead of Chinese, and every other fill-in hides its English
   (`stageItem`). `engine.ts` is a pure reducer. An
@@ -719,7 +723,8 @@ The sheet:
   `profile:name` and `profile:stats` are what a leaderboard member shows.
   The optional `data` column holds JSON on `lesson:`, `reading:`, `game:` and
   `profile:` rows (`src/data/rowData.ts`). Without it, those stay on the
-  device, and the leaderboard refuses you.
+  device, and the leaderboard refuses you. A word's row has `{"jump": ms}` there if it was skipped ahead
+  over, and `past`: `w` its wait in days, `r` its last six answers, `t` and `s` when it was last answered and read.
 
 While the sheet is loading, saving waits for it, and changes made meanwhile
 are applied again on top of any newer row. If it can't be loaded, saving goes

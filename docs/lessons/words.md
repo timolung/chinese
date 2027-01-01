@@ -30,6 +30,25 @@ New meanings in the data join by themselves.
 
 ## Words from outside the lesson
 
-Mixed in so it isn't always the same five (`src/lesson/mixedReview.ts`, `src/routes/lessonReviewItem.ts`). Picked at
-random, more often those being learned and those missed more. For cards, and every second sentence, ones that look
-like a lesson word come first.
+Mixed in so it isn't always the same five, and so words of earlier lessons come back before they are forgotten
+(`src/lesson/mixedReview.ts`, `src/routes/lessonReviewItem.ts`, `src/past-words/`).
+
+**Each word has its own wait**, in days, apart from the flashcard schedule:
+
+- It starts at 1 day for a word being learned, and at the flashcard's wait for one already learned.
+- **Right**: 1.3 to 3 times the days since the last answer, more the better the last six answers went (newer ones count
+  more). Always right is about 1, 3, 9, 27 and 81 days, and 180 at most.
+- **Wrong**: a third, from 1 to 3 days.
+- **Read** in a story, in another word's sentence, or right in the lesson's Timed: the days before it count half. A word
+  tapped in the sentence doesn't count as read.
+- Only the first answer counts, not being asked again after a miss. "Due today" never changes by this.
+
+**The word the most times over its wait comes first.** A common word goes up to 10% ahead, a rare one 10% back. Then:
+
+- Words less than 60% right lately get at most 1 of the 5 cards, 2 of the 8 sentences and 3 of the 10 cards in
+  part 4, while there are others. Without that they take every place.
+- For cards, and every second sentence, one that looks like a lesson word goes first once its wait is over.
+- Words still waiting come up in the lesson's Timed, as the second blank of a fill-in, and decide between equally good
+  sentences and stories.
+
+The numbers are in `wait.ts` and `order.ts`. Sentence practice and Games don't use them.

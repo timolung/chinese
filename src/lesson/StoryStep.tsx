@@ -27,11 +27,13 @@ export function StoryStep({
   words,
   readability,
   openedId,
+  isWaiting,
   onRead,
   onNone,
 }: {
   words: Vocab[];
   readability: Readability;
+  isWaiting: (wordId: string) => boolean; // a past word that should come back
   openedId?: string; // opened from here before: offered again if readable
   onRead: (storyId: string) => void;
   onNone: () => void; // none is readable: finish the lesson without one
@@ -59,8 +61,8 @@ export function StoryStep({
     if (pick || !storyWords || status !== "ready") return;
     const pool = readableStories(stories, pctOf);
     const opened = pool.filter((s) => s.id === openedId);
-    setPick(pickStory(words, opened.length > 0 ? opened : pool, storyWords));
-  }, [pick, storyWords, status, pctOf, openedId, words]);
+    setPick(pickStory(words, opened.length > 0 ? opened : pool, storyWords, isWaiting));
+  }, [pick, storyWords, status, pctOf, openedId, words, isWaiting]);
 
   if (failed || status === "failed")
     return (

@@ -181,6 +181,13 @@ describe("a round with a score to reach", () => {
     expect(places.size).toBe(SOON);
   });
 
+  it("has the other words in the order given", () => {
+    const game = startRound(mine, others, 12, vocab, {}, "english", seeded(5))!;
+    const rest = [game.drop.word, ...game.queue].filter((w) => !mine.includes(w));
+    expect(new Set(rest.slice(0, 5))).toEqual(new Set(others.slice(0, 5)));
+    expect(rest.slice(5)).toEqual(others.slice(5));
+  });
+
   it("is won at the score, not at every word", () => {
     let game = startRound(mine, others, 10, vocab, {}, "english", seeded(3))!;
     for (let i = 1; i <= 10; i++) {

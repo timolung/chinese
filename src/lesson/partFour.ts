@@ -1,9 +1,9 @@
 // Part 4: flashcards of other words, then a round of Timed with a score to reach.
-// The words are ones learned or being learned, picked like the mixed-in reviews:
-// more often those being learned and those missed more.
+// The words are ones learned or being learned, those furthest past their wait first
+// (src/past-words). One asked earlier in the lesson has only just begun to wait.
 
 import type { Progress, Vocab } from "../data/types.ts";
-import { needWeight, weightedShuffle } from "../review/need.ts";
+import { HARD_IN_PART_FOUR, inOrder, limitHard } from "../past-words/order.ts";
 import { isUnseen } from "../review/sm2.ts";
 import type { Outcome, Run } from "./engine.ts";
 import { afterCard } from "./fire.ts";
@@ -32,12 +32,8 @@ export function toNextPart(
 ): Run {
   const next = openNextPart(run);
   if (next.part !== REVIEW_PART) return next;
-  const order = weightedShuffle(
-    otherWords(run, vocab, progress),
-    (v) => needWeight(progress[v.id]),
-    rng,
-  );
-  const left = order.slice(0, CARDS).map((v) => v.id);
+  const order = inOrder(otherWords(run, vocab, progress), progress, rng);
+  const left = limitHard(order, progress, HARD_IN_PART_FOUR).slice(0, CARDS).map((v) => v.id);
   return left.length > 0 ? { ...next, partFour: { left, done: 0 } } : openNextPart(next);
 }
 

@@ -24,8 +24,9 @@ export function cardDue(run: Run): boolean {
   );
 }
 
-export function addCard(run: Run, wordId: string, outcome: Outcome): Run {
-  return { ...run, fire: afterCard(run.fire, outcome), cards: [...(run.cards ?? []), { id: wordId, turn: run.turn }] };
+// hard, here and below: see engine.ts.
+export function addCard(run: Run, wordId: string, outcome: Outcome, hard = false): Run {
+  return { ...run, fire: afterCard(run.fire, outcome), cards: [...(run.cards ?? []), { id: wordId, turn: run.turn, ...(hard ? { hard } : {}) }] };
 }
 
 export const MAX_GAP = 3; // lesson exercises between two reviews: 1 to this
@@ -53,10 +54,10 @@ export function reviewDue(run: Run): boolean {
   );
 }
 
-export function addReview(run: Run, wordId: string, outcome?: Outcome): Run {
+export function addReview(run: Run, wordId: string, outcome?: Outcome, hard = false): Run {
   return {
     ...run,
     ...(outcome ? { fire: afterSentence(run.fire, outcome) } : {}),
-    reviews: [...(run.reviews ?? []), { id: wordId, turn: run.turn }],
+    reviews: [...(run.reviews ?? []), { id: wordId, turn: run.turn, ...(hard ? { hard } : {}) }],
   };
 }

@@ -8,6 +8,7 @@ import { GrammarCheck } from "../grammar-question/GrammarCheck.tsx";
 import { FlashStep } from "../lesson/FlashStep.tsx";
 import { applyExtraRating, extraRating } from "../lesson/schedule.ts";
 import { MixUpStep } from "../mix-ups/MixUpStep.tsx";
+import { withAnswer } from "../past-words/store.ts";
 import { waitsFor } from "../review/waits.ts";
 import { MeaningCheck } from "../select-all/MeaningCheck.tsx";
 import type { FullCtx } from "../sentence-practice/useBuildCtx.ts";
@@ -88,7 +89,7 @@ export function LessonRedoStep({
           waits={waitsFor(getProgress(show.card.id), show.card.id, (r) => extraRating(getProgress(show.card.id), r))}
           onRate={(rating) => {
             const { id } = show.card;
-            updateProgress(id, (prev) => applyExtraRating(prev, id, rating));
+            updateProgress(id, (prev) => withAnswer(prev, applyExtraRating(prev, id, rating), rating !== "again", { again: true }));
             recordActivity("card");
             onAnswer(rating !== "again");
             onNext();

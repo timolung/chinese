@@ -9,13 +9,14 @@ export const MIN_TOKENS_FOR_SECOND_BLANK = 6;
 export const SECOND_BLANK_CHANCE = 0.5;
 
 // Target's first occurrence, plus (sometimes) one other word the learner
-// already knows that occurs exactly once in the sentence.
+// already knows that occurs exactly once in the sentence: in a lesson, the one that has waited longest.
 export function chooseBlanks(args: {
   sentence: Sentence;
   target: string;
   progress: Record<string, ProgressRow>;
   vocabByHeadword: Map<string, Vocab>;
   rng: Rng;
+  waiting?: (word: string) => number; // see BuildCtx
 }): number[] {
   const { sentence, target, progress, vocabByHeadword, rng } = args;
   const tok = sentence.tok;
@@ -33,7 +34,10 @@ export function chooseBlanks(args: {
       return st === "learned" || st === "learning";
     });
   if (eligible.length === 0) return [first];
-  const second = eligible[Math.floor(rng() * eligible.length)].i;
+  const { waiting } = args;
+  const most = waiting && Math.max(...eligible.map(({ t }) => waiting(t)));
+  const best = waiting ? eligible.filter(({ t }) => waiting(t) === most) : eligible;
+  const second = best[Math.floor(rng() * best.length)].i;
   return [first, second].sort((a, b) => a - b);
 }
 

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { ProgressRow, Vocab } from "../data/types.ts";
 import { startNextPart, startRun } from "../lesson/engine.ts";
 import { addCard, addReview } from "../lesson/mixedReview.ts";
-import { needWeight } from "../review/need.ts";
+import { isHard } from "../past-words/order.ts";
 import { createInitial, markLearned } from "../review/sm2.ts";
 import { makeItem, type BuildCtx } from "../sentence-practice/buildItems.ts";
 import { looksLike } from "../sentence-practice/distractors.ts";
@@ -42,6 +42,11 @@ const row = (status: "learning" | "learned", misses: number): ProgressRow => ({
   correct_count: 20 - misses,
   due: "2999-01-01T00:00:00Z",
 });
+// Last answered so many days ago, with a wait of a day.
+const since = (days: number, r = "111"): ProgressRow => ({
+  ...row("learning", 0),
+  data: JSON.stringify({ past: { w: 1, r, t: Date.now() - days * 86_400_000 } }),
+});
 const run = startRun(lesson.map((v) => v.id));
 
 describe("review sentences in a lesson", () => {
@@ -69,23 +74,33 @@ describe("review sentences in a lesson", () => {
     }
   });
 
-  it("favour words being learned, then often missed, then the rest", () => {
-    const weights = [
-      needWeight(row("learning", 10)),
-      needWeight(row("learned", 10)),
-      needWeight(row("learned", 0)),
-    ];
-    expect(weights).toEqual([30, 6, 1]);
-    expect(needWeight({ ...row("learned", 0), due: "2020-01-01T00:00:00Z" })).toBe(2);
-
-    // 5 being learned among 95 learned: about 58% of the weight.
+  it("are on the word furthest past its wait that has an easy enough sentence", () => {
     const p = { ...progress };
-    const weak = known.slice(0, 5).map((v) => v.id);
-    for (const id of weak) p[id] = row("learning", 10);
-    let hits = 0;
-    for (let seed = 1; seed <= 200; seed++)
-      if (weak.includes(lessonReviewItem(ctx(seed * 7919, p), run, lesson)!.wordId)) hits++;
-    expect(hits / 200).toBeGreaterThan(0.35);
+    const waiting = known.slice(40, 46).map((v) => v.id);
+    waiting.forEach((id, i) => (p[id] = since(20 - i)));
+    const first = lessonReviewItem(ctx(1, p), run, lesson)!.wordId;
+    expect(waiting).toContain(first);
+    for (let seed = 2; seed <= 10; seed++) expect(lessonReviewItem(ctx(seed, p), run, lesson)!.wordId).toBe(first);
+    // Just answered: the next one's turn.
+    expect(waiting).toContain(lessonReviewItem(ctx(1, { ...p, [first]: since(0) }), run, lesson)!.wordId);
+    expect(lessonReviewItem(ctx(1, { ...p, [first]: since(0) }), run, lesson)!.wordId).not.toBe(first);
+  });
+
+  it("are at most twice on words missed often lately, while there are others", () => {
+    const p = { ...progress };
+    for (const v of known.slice(0, 40)) p[v.id] = since(20, "000");
+    const picks = (from: typeof p) => {
+      let r = run;
+      for (let i = 0; i < 8; i++) {
+        const item = lessonReviewItem(ctx(i, from), r, lesson);
+        if (item) r = addReview(r, item.wordId, undefined, isHard(from[item.wordId]));
+      }
+      return r.reviews!;
+    };
+    expect(picks(p).filter((w) => w.hard)).toHaveLength(2);
+    expect(picks(p)).toHaveLength(8);
+    const only = Object.fromEntries(known.map((v) => [v.id, since(20, "000")]));
+    expect(picks(only)).toHaveLength(8);
   });
 
   it("are only fill-ins in part 1, and any exercise in part 2", () => {
@@ -156,7 +171,7 @@ describe("look-alikes", () => {
 });
 
 describe("extra flashcards in a lesson", () => {
-  const p = Object.fromEntries(vocab.slice(0, 1500).map((v) => [v.id, markLearned(null, v.id)]));
+  const p = Object.fromEntries(vocab.slice(0, 1500).map((v) => [v.id, since(3)]));
 
   it("are known words that look like a lesson word, never the same twice", () => {
     let r = run;
@@ -174,6 +189,11 @@ describe("extra flashcards in a lesson", () => {
     const only = { [other.id]: markLearned(null, other.id) };
     expect(lessonCard(ctx(1, only), run, lesson)?.id).toBe(other.id);
     expect(lessonCard(ctx(1, {}), run, lesson)).toBeNull();
+  });
+
+  it("don't go ahead of others before their wait is over", () => {
+    const early = Object.fromEntries(Object.entries(p).map(([id, r]) => [id, lookalikeIn(lesson, vocab.find((v) => v.id === id)!) ? since(0.9) : r]));
+    expect(lookalikeIn(lesson, lessonCard(ctx(1, early), run, lesson)!)).toBeUndefined();
   });
 
   it("lead every second sentence too", () => {
