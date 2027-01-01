@@ -8,7 +8,7 @@ import { Peek, Swimmer } from "./HiddenPandas.tsx";
 import { A, build, L, widthOf } from "./kit.ts";
 import { land } from "./land.ts";
 import { alongRoad, HEIGHT, LAYOUTS, WIDTH } from "./layouts.ts";
-import { Disc, DiscFlash, pandaAt, sideFor, Speech, StartButton, type Stop } from "./NowStop.tsx";
+import { pandaAt, sideFor, Speech, StartButton, type Stop } from "./NowStop.tsx";
 import type { Look } from "./route.ts";
 
 export const TOWN_RATIO = HEIGHT / WIDTH;
@@ -82,11 +82,10 @@ export function Town({ look, signs, up, now = false, later = false, isNew = fals
         {buildings.map((building, i) => {
           const { x, y } = spots[i];
           const plan = now && i === up;
+          if (plan && stop) return null; // drawn in its button
           return (
-            <g key={i} id={id + i} onClick={plan ? stop?.onStart : undefined} data-tap={plan && stop ? "shape" : undefined}
-              className={plan && stop ? "cursor-pointer" : undefined} style={{ transformOrigin: `${x}px ${plan ? y - 19 : y}px` }}>
+            <g key={i} id={id + i} style={{ transformOrigin: `${x}px ${y}px` }}>
               {i === peek && i < up ? <Peek building={building} x={x} y={y} /> : null}
-              {plan && stop ? <Disc building={building} x={x} y={y} quiet={stop.quiet} /> : null}
               {onBuilding && i < up ? (
                 <g className="town-outline" dangerouslySetInnerHTML={{ __html: build(building, x, y, 4) }} />
               ) : null}
@@ -100,7 +99,6 @@ export function Town({ look, signs, up, now = false, later = false, isNew = fals
               {onBuilding && i < up ? (
                 <g className="town-outline town-flash tap-flash" dangerouslySetInnerHTML={{ __html: build(building, x, y, 4) }} />
               ) : null}
-              {plan && stop ? <DiscFlash building={building} x={x} y={y} /> : null}
             </g>
           );
         })}
@@ -118,12 +116,7 @@ export function Town({ look, signs, up, now = false, later = false, isNew = fals
       {signs.map((name, i) => {
         const { x, y } = spots[i];
         const plan = now && i === up;
-        if (plan && stop)
-          return (
-            <span key={name} style={at(x, y + 7)} className="absolute z-1 -translate-x-1/2">
-              <StartButton {...stop} shape={id + up} />
-            </span>
-          );
+        if (plan && stop) return <StartButton key={name} {...stop} building={buildings[i]} x={x} y={y} at={at} />;
         return (
           <span key={name} style={at(x, y + 7)}
             className={`pointer-events-none absolute -translate-x-1/2 rounded-md bg-surface px-2 text-xs leading-5 ${

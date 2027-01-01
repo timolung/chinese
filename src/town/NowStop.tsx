@@ -1,9 +1,9 @@
 // The part to do now, made the most obvious thing in its town: a white disc with a pulsing ring
-// behind the building, the button that starts it in place of the building's sign, and a panda that
-// may have something to say. Quiet, it is an outline that keeps still: something else comes first.
+// behind the building and a pill in place of its sign, together one button, and a panda that may
+// have something to say. Quiet, it is an outline that keeps still: something else comes first.
 
-import type { ReactNode } from "react";
-import { widthOf } from "./kit.ts";
+import type { CSSProperties, ReactNode } from "react";
+import { build, widthOf } from "./kit.ts";
 import { WIDTH } from "./layouts.ts";
 
 export type Stop = {
@@ -26,29 +26,35 @@ export const sideFor = (x: number, road: number, speaks: boolean): number => {
 export const pandaFrom = (r: number) => r + 15; // from the middle of the building to the middle of the panda
 export const pandaAt = (building: string) => pandaFrom(radius(building));
 
-export function Disc({ building, x, y, quiet }: { building: string; x: number; y: number; quiet?: boolean }) {
+const UP = 19; // from the base of the building to the middle of the disc
+const SIGN = 7; // from the base down to the button
+
+// One button: the disc with the plan of the building, and the pill with its name below.
+export function StartButton({ building, x, y, at, label, hint, name, onStart, quiet }: Stop & {
+  building: string;
+  x: number;
+  y: number;
+  at: (x: number, y: number) => CSSProperties;
+}) {
   const r = radius(building);
+  const cy = y - UP;
   return (
-    <>
-      <ellipse cx={x} cy={y + r - 24} rx={r} ry="10" fill="var(--cast)" />
-      {quiet ? null : <circle cx={x} cy={y - 19} r={r} className="town-ring" fill="none" stroke="var(--stop)" strokeWidth="4" />}
-      <circle cx={x} cy={y - 19} r={r} fill="var(--surface)" stroke={quiet ? "var(--border-hover)" : "var(--stop)"} strokeWidth={quiet ? 2 : 5} />
-      {quiet ? null : <circle cx={x} cy={y - 19} r={r + 3.5} fill="none" stroke="var(--on-stop)" strokeWidth="2.5" />}
-    </>
-  );
-}
-
-// Over the disc and its building when either the disc or the button is tapped.
-export function DiscFlash({ building, x, y }: { building: string; x: number; y: number }) {
-  return <circle cx={x} cy={y - 19} r={radius(building) + 4} fill="var(--drop-clay)" className="tap-flash" />;
-}
-
-export function StartButton({ label, hint, name, onStart, quiet, shape }: Stop & { shape: string }) {
-  return (
-    <button type="button" onClick={onStart} aria-label={name} data-tap="drop" data-shape={shape}
-      className={`min-h-12 min-w-29 rounded-full px-3.5 py-1 text-center leading-tight ${quiet ? "border border-border-hover bg-surface text-text [--drop:var(--drop-clay)]" : "border-2 border-[var(--on-stop)] bg-[var(--stop)] text-[var(--on-stop)] shadow-md"}`}>
-      <span className="block font-semibold">{label}</span>
-      <span className="block text-xs whitespace-nowrap">{hint}</span>
+    <button type="button" onClick={onStart} aria-label={name} data-tap="shine"
+      className="absolute z-1 aspect-square -translate-1/2 rounded-full"
+      style={{ ...at(x, cy), width: `${((2 * r) / WIDTH) * 100}%` }}>
+      <svg viewBox={`${x - r} ${cy - r} ${2 * r} ${2 * r}`} aria-hidden="true" className="absolute inset-0 size-full overflow-visible">
+        <ellipse cx={x} cy={y + r - 24} rx={r} ry="10" fill="var(--cast)" />
+        {quiet ? null : <circle cx={x} cy={cy} r={r} className="town-ring" fill="none" stroke="var(--stop)" strokeWidth="4" />}
+        <circle cx={x} cy={cy} r={r} fill="var(--surface)" stroke={quiet ? "var(--border-hover)" : "var(--stop)"} strokeWidth={quiet ? 2 : 5} />
+        {quiet ? null : <circle cx={x} cy={cy} r={r + 3.5} fill="none" stroke="var(--on-stop)" strokeWidth="2.5" />}
+        <g className="town-plan" dangerouslySetInnerHTML={{ __html: build(building, x, y, 3) }} />
+        <circle cx={x} cy={cy} r={r + (quiet ? 1 : 4.75)} fill="none" className="tap-part" />
+      </svg>
+      <span style={{ top: `${((r + UP + SIGN) / (2 * r)) * 100}%` }}
+        className={`tap-part absolute left-1/2 flex min-h-12 min-w-29 -translate-x-1/2 flex-col justify-center rounded-full px-3.5 py-1 text-center leading-tight ${quiet ? "border border-border-hover bg-surface text-text" : "border-2 border-[var(--on-stop)] bg-[var(--stop)] text-[var(--on-stop)] shadow-md"}`}>
+        <span className="block font-semibold">{label}</span>
+        <span className="block text-xs whitespace-nowrap">{hint}</span>
+      </span>
     </button>
   );
 }

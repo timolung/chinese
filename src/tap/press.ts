@@ -8,8 +8,8 @@
 //   card  a link stretched over its card with ::after: a tint on that
 //   shape what has no box of its own, a drawing: it shrinks and flashes in its outline
 //   none  nothing, for what is dragged
-// data-shape is the id of the drawing, if it is not the tapped thing itself. The
-// flash is the .tap-flash in it. A drop can have one that goes along with it.
+//         data-shape is its id, as a button lies over it, and the flash is the .tap-flash in it
+//   shine the lesson to do now: a shine and a star (shine.ts)
 // data-sound says what it sounds like; without one it is silent.
 //   open  going somewhere
 //   pick  a tab or a switch
@@ -18,6 +18,7 @@ import { getSoundOn } from "../settings/useSoundPref.ts";
 import { playNote, withAudio } from "../feedback/audio.ts";
 import { lessMotion } from "./lessMotion.ts";
 import { dropSize, shrinkTo } from "./shape.ts";
+import { shine } from "./shine.ts";
 import { TAP_NOTES, type TapSound } from "./tapNotes.ts";
 
 const PRESS_MS = 150;
@@ -27,6 +28,8 @@ const DROP_OPACITY = 0.32;
 const FADE = [{ opacity: DROP_OPACITY }, { opacity: DROP_OPACITY, offset: 0.4 }, { opacity: 0 }];
 // A tile opens no sooner than this after the finger lands, so its drop is seen.
 const DROP_SEEN_MS = 120;
+const SHINE_SEEN_MS = 240; // until the star is out
+const SEEN_MS: Record<string, number> = { drop: DROP_SEEN_MS, shape: DROP_SEEN_MS, shine: SHINE_SEEN_MS };
 
 const TAPPABLE = "button, a[href], summary, [role=button], [data-tap]";
 
@@ -45,8 +48,8 @@ function onDown(e: PointerEvent): void {
   const el = tappable(e);
   const kind = el?.dataset.tap;
   if (!el || kind === "none") return;
-  if (kind === "shape" || el.dataset.shape) pressShape(document.getElementById(el.dataset.shape ?? "") ?? el);
-  if (kind === "shape") return;
+  if (kind === "shape") return pressShape(document.getElementById(el.dataset.shape!)!);
+  if (kind === "shine") return void running.push(...shine(el));
   // Links within a line of text can't shrink.
   if (kind === "tint" || kind === "card" || getComputedStyle(el).display === "inline") {
     const pseudoElement = kind === "card" ? "::after" : undefined;
@@ -103,19 +106,19 @@ function onCancel(): void {
 function onClick(e: MouseEvent): void {
   const el = tappable(e);
   if (!el || !e.isTrusted) return; // ours, from below
-  const opens = el.dataset.tap === "drop" || el.dataset.tap === "shape";
-  if (opens && opening) return stop(e); // a second tap while it opens
+  const seen = SEEN_MS[el.dataset.tap ?? ""];
+  if (seen && opening) return stop(e); // a second tap while it opens
   const sound = el.dataset.sound;
   if (sound) tapSound(sound === "open" ? "open" : pickSound(el));
 
-  const wait = DROP_SEEN_MS - (performance.now() - downAt);
+  const wait = (seen ?? 0) - (performance.now() - downAt);
   const newTab = e.metaKey || e.ctrlKey || e.shiftKey;
-  if (!opens || wait <= 0 || newTab || lessMotion()) return;
+  if (wait <= 0 || newTab || lessMotion()) return;
   stop(e);
   opening = true;
   setTimeout(() => {
     opening = false;
-    el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); // a drawing has no click()
+    el.click();
   }, wait);
 }
 
