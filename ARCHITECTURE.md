@@ -680,6 +680,10 @@ sequenceDiagram
   App->>App: merge with pending writes by updated_at
 ```
 
+On the device, rows are kept in localStorage in a packed form (`data/packRow.ts`), as a browser on an
+iPhone has only about 5 MB for it. Everything finished, with five years of activity, is about 3.7 MB. A new
+field of a row goes at the end of `FIELDS` there. The sheet has plain columns.
+
 Enrichment (word breakdowns: meaning/sound components, memory hooks)
 is not in the sheet: it's static `data/enrichment.json`
 (`{ [vocabId]: Breakdown }`), written by `scripts/enrich-batch.mjs` /

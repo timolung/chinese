@@ -17,12 +17,15 @@ import {
   WriteUnauthorizedError,
 } from "./sync.ts";
 import { isLoggedIn, reloadIfSwitchedElsewhere, subscribeAuth } from "./auth.ts";
-import { asciiJson } from "./asciiJson.ts";
 import { mergeRepeats } from "./duplicateWords.ts";
+import { packRows, unpackRows } from "./packRow.ts";
 import { sameAs } from "./useVocab.ts";
 
-const CACHE_KEY = "progress_cache_v1";
-const PENDING_KEY = "progress_pending_v1";
+const CACHE_KEY = "progress_cache_v2"; // packed (packRow.ts)
+const PENDING_KEY = "progress_pending_v2";
+// Before rows were packed. Other names, so an older version still open never reads packed rows.
+const OLD_CACHE_KEY = "progress_cache_v1";
+const OLD_PENDING_KEY = "progress_pending_v1";
 const FLUSH_DELAY_MS = 1500;
 const FLUSH_CHUNK = 200;
 const STALE_RECONCILE_MS = 60_000;
@@ -45,13 +48,13 @@ function notify() {
   for (const s of subs) s();
 }
 
-function loadLocal(): Record<string, ProgressRow> {
+// null if there is none, or it can't be read.
+function load(key: string, read = unpackRows): Record<string, ProgressRow> | null {
   try {
-    const raw = localStorage.getItem(CACHE_KEY);
-    if (!raw) return {};
-    return JSON.parse(raw) as Record<string, ProgressRow>;
+    const raw = localStorage.getItem(key);
+    return raw ? read(raw) : null;
   } catch {
-    return {};
+    return null;
   }
 }
 
@@ -61,7 +64,7 @@ let storageFull = false;
 function store(key: string, rows: Record<string, ProgressRow>) {
   if (reloadIfSwitchedElsewhere()) return true;
   try {
-    localStorage.setItem(key, asciiJson(rows));
+    localStorage.setItem(key, packRows(rows));
     return true;
   } catch {
     return false;
@@ -72,19 +75,10 @@ function saveLocal(data: Record<string, ProgressRow>) {
   storageFull = !store(CACHE_KEY, data);
 }
 
-function loadPending(): Map<string, ProgressRow> {
-  try {
-    const raw = localStorage.getItem(PENDING_KEY);
-    if (!raw) return new Map();
-    const obj = JSON.parse(raw) as Record<string, ProgressRow>;
-    return new Map(Object.entries(obj));
-  } catch {
-    return new Map();
-  }
-}
-
-function savePending() {
-  if (!store(PENDING_KEY, Object.fromEntries(pendingWrites))) storageFull = true;
+function savePending(): boolean {
+  const saved = store(PENDING_KEY, Object.fromEntries(pendingWrites));
+  if (!saved) storageFull = true;
+  return saved;
 }
 
 const normalizeRow = normalizeProgressRow;
@@ -412,13 +406,26 @@ if (typeof window !== "undefined") {
 // access) so we never lose a pending write that outlived a page close.
 function initCache() {
   if (cache !== null) return;
-  cache = loadLocal();
-  pendingWrites = loadPending();
+  const oldPending = load(OLD_PENDING_KEY, JSON.parse);
+  const oldCache = load(OLD_CACHE_KEY, JSON.parse);
+  cache = load(CACHE_KEY) ?? oldCache ?? {};
+  pendingWrites = new Map(Object.entries(load(PENDING_KEY) ?? {}));
+  for (const [id, row] of Object.entries(oldPending ?? {}))
+    if (!pendingWrites.has(id) || savedAt(row) > savedAt(pendingWrites.get(id))) pendingWrites.set(id, row);
   // Pending writes override cache so UI shows latest intent on reload.
   for (const [id, row] of pendingWrites)
     if (isErased(row)) delete cache[id];
     else cache[id] = row;
+  if (oldPending || oldCache) replaceOld();
   if (pendingWrites.size > 0) scheduleFlush();
+}
+
+// What isn't in the sheet yet goes first. The old copy makes room for the new one: both may not fit.
+function replaceOld() {
+  if (!savePending()) return;
+  localStorage.removeItem(OLD_PENDING_KEY);
+  localStorage.removeItem(OLD_CACHE_KEY);
+  saveLocal(cache!);
 }
 
 export function useProgress(): {
@@ -556,8 +563,7 @@ export function resetProgressCache(): void {
   lastReconcileAt = 0;
   lastError = null;
   try {
-    localStorage.removeItem(CACHE_KEY);
-    localStorage.removeItem(PENDING_KEY);
+    for (const key of [CACHE_KEY, PENDING_KEY, OLD_CACHE_KEY, OLD_PENDING_KEY]) localStorage.removeItem(key);
   } catch {
     /* ignore */
   }

@@ -2,6 +2,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { normalizeProgressRow } from "./normalizeProgressRow.ts";
+import { packRows } from "./packRow.ts";
 import type { ProgressRow } from "./types.ts";
 
 const GET_MS = 3000;
@@ -193,10 +194,10 @@ describe("syncing progress", () => {
     card(app);
     expect(reload).not.toHaveBeenCalled();
     localStorage.setItem("auth.v1", '{"profile":"shay","url":"https://other.test","password":"p"}');
-    localStorage.removeItem("progress_cache_v1");
+    localStorage.removeItem("progress_cache_v2");
     card(app);
     expect(reload).toHaveBeenCalled();
-    expect(localStorage.getItem("progress_cache_v1")).toBeNull();
+    expect(localStorage.getItem("progress_cache_v2")).toBeNull();
   });
 });
 
@@ -221,7 +222,7 @@ describe("erasing progress", () => {
     expect(reloaded.getAllProgress()).toEqual({});
     expect(sheet.a).toMatchObject({ status: "erased", data: "", cards_done: 0 });
 
-    localStorage.setItem("progress_cache_v1", JSON.stringify({ a: word("a") })); // another device, behind
+    localStorage.setItem("progress_cache_v2", packRows({ a: word("a") })); // another device, behind
     const other = await boot();
     void other.pullProgress();
     await settle();
@@ -242,12 +243,61 @@ describe("erasing progress", () => {
 
   it("a change made on a device that hasn't loaded the reset yet starts from nothing too", async () => {
     sheet = { "day:x": { ...word("day:x"), status: "erased" as never, cards_done: 0, updated_at: "2026-02-01T00:00:00.000Z" } };
-    localStorage.setItem("progress_cache_v1", JSON.stringify({ "day:x": word("day:x", { cards_done: 5 }) }));
+    localStorage.setItem("progress_cache_v2", packRows({ "day:x": word("day:x", { cards_done: 5 }) }));
     const app = await boot();
     void app.pullProgress();
     await vi.advanceTimersByTimeAsync(100);
     card(app);
     await settle();
     expect(count(app)).toBe(1);
+  });
+});
+
+describe("progress saved before rows were packed", () => {
+  const word = (id: string, more: Partial<ProgressRow> = {}) => normalizeProgressRow({ id, status: "learned", ...more });
+  const old = (key: string, rows: ProgressRow[]) =>
+    localStorage.setItem(`progress_${key}_v1`, JSON.stringify(Object.fromEntries(rows.map((r) => [r.id, r]))));
+
+  it("is all still there, with what wasn't sent yet, and the old copy goes", async () => {
+    online = false;
+    const a = word("a", { updated_at: "2026-01-01T00:00:00.000Z", data: '{"meanings":["爱好|hobby"]}' });
+    const [unsent, undated] = [word("b", { updated_at: "2026-01-02T00:00:00.000Z" }), word("c")];
+    old("cache", [a]);
+    old("pending", [unsent, undated]);
+    for (const app of [await boot(), await boot()]) {
+      expect(app.getAllProgress()).toEqual({ a, b: unsent, c: undated });
+      expect(app.hasPendingWrites()).toBe(true);
+      expect(localStorage.getItem("progress_cache_v1")).toBeNull();
+      expect(localStorage.getItem("progress_pending_v1")).toBeNull();
+    }
+    online = true;
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(Object.keys(sheet).sort()).toEqual(["b", "c"]);
+  });
+
+  it("from an older version open at the same time only adds what it hasn't sent", async () => {
+    online = false;
+    const app = await boot();
+    app.updateProgress("a", () => word("a", { reps: 2 }));
+    old("cache", [word("a", { reps: 1 })]);
+    old("pending", [word("a", { reps: 1, updated_at: "2026-01-01T00:00:00.000Z" }), word("b")]);
+    const again = await boot();
+    expect(again.getProgress("a")?.reps).toBe(2);
+    expect(again.getProgress("b")?.status).toBe("learned");
+  });
+
+  it("stays as it was while the packed one can't be saved", async () => {
+    online = false;
+    old("cache", [word("a")]);
+    old("pending", [word("b")]);
+    const { setItem } = localStorage;
+    localStorage.setItem = (key, value) => {
+      if (key.startsWith("progress_")) throw new Error("full");
+      setItem(key, value);
+    };
+    const app = await boot();
+    expect(Object.keys(app.getAllProgress())).toEqual(["a", "b"]);
+    expect(localStorage.getItem("progress_pending_v1")).not.toBeNull();
+    expect(localStorage.getItem("progress_cache_v1")).not.toBeNull();
   });
 });
