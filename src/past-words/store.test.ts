@@ -9,6 +9,7 @@ const row = (over: Partial<ProgressRow> = {}): ProgressRow => ({
   ...createInitial("w"),
   status: "learned",
   interval_days: 45,
+  due: new Date(T).toISOString(),
   last_reviewed: new Date(T).toISOString(),
   ...over,
 });
