@@ -26,7 +26,7 @@ const button = (page: Page, name: string | RegExp) =>
 export async function rateCard(page: Page, rating: "Again" | "Hard" | "Good" | "Easy") {
   const turn = page.getByText("Tap the card to reveal.");
   await turn.waitFor(); // or this taps a word on the page before
-  await page.locator("main .zh").first().click();
+  await page.locator("[data-flashcard]").click();
   await expect(turn).toBeHidden();
   await button(page, new RegExp(`^${rating}`)).click();
 }
@@ -154,7 +154,7 @@ export async function answerRound(page: Page, right = true) {
 export async function answerMeaning(page: Page) {
   const main = page.locator("main");
   const word = /does (.+) mean/.exec(await main.locator("h1").innerText())![1];
-  const [line] = await chinese(main.locator("p.zh").first());
+  const [line] = await chinese(main.locator("p.zh:not(section p)").first());
   const its = sentences.filter((s) => s.zh.replace(/\s/g, "") === line);
   const pattern = patternIn(its[0]); // the grammar question, if it is about one
   const meaning = roundData.meanings[word]?.find((m) => its.some((s) => m.s.includes(s.id)));

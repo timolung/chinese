@@ -12,7 +12,7 @@ import {
 import { ExitPanda } from "../panda/ExitPanda.tsx";
 import { withAnswer } from "../past-words/store.ts";
 import { isComplete, missedThisSession, useSession } from "../review/session.ts";
-import { applyRating, type Rating } from "../review/sm2.ts";
+import { applyRating, isUnseen, type Rating } from "../review/sm2.ts";
 import { waitsFor } from "../review/waits.ts";
 import {
   applyPracticeRating,
@@ -27,6 +27,7 @@ import { SessionRecap } from "../review/SessionRecap.tsx";
 import { NEW_BATCH } from "../review/sizeSetting.ts";
 import { createLesson } from "../lesson/lessons.ts";
 import { useNextFive } from "../lesson/useNextFive.ts";
+import { useReviewPrefs } from "../settings/useReviewPrefs.ts";
 import { SettingsButton } from "../settings/SettingsButton.tsx";
 import { useLeaveGuard } from "../ui/leaveGuard.ts";
 import { autoSpeak } from "../speech/autoSpeak.ts";
@@ -46,6 +47,7 @@ export function ReviewSession() {
 
   const session = useSession();
   const { queue, index, flipped } = session;
+  const { englishFront } = useReviewPrefs();
 
   useEffect(() => {
     if (queue.length === 0) navigate(home, { replace: true });
@@ -113,7 +115,7 @@ export function ReviewSession() {
               </span>
             ) : null}
           </span>
-          <SettingsButton place="flashcards" />
+          <SettingsButton place="review" />
         </div>
         <div className="h-1 w-full overflow-hidden rounded-full bg-border">
           <div
@@ -127,6 +129,7 @@ export function ReviewSession() {
         <ReviewCard
           card={card}
           flipped={flipped}
+          english={englishFront && !isUnseen(progressRows[currentId])} // a new word is met in Chinese
           onFlip={() => {
             session.flip();
             autoSpeak("flashcards", card.simplified);

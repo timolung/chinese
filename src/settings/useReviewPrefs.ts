@@ -13,11 +13,15 @@ export type ReviewPrefs = {
   // When true, new words in sentence exercises always have their pinyin
   // and a short meaning. When false, a Hint button shows them.
   wordHints: boolean;
+  // When true, flashcards in Review have the English on the front. Lessons
+  // have their own rule (src/lesson/opening.ts).
+  englishFront: boolean;
 };
 
 const defaults: ReviewPrefs = {
   showFrontHints: true,
   wordHints: true,
+  englishFront: false,
 };
 
 let state: ReviewPrefs | null = null;
@@ -35,6 +39,7 @@ export function load(): ReviewPrefs {
           : defaults.showFrontHints,
       wordHints:
         typeof parsed.wordHints === "boolean" ? parsed.wordHints : defaults.wordHints,
+      englishFront: parsed.englishFront === true,
     };
   } catch {
     return { ...defaults };
@@ -66,6 +71,7 @@ function change(part: Partial<ReviewPrefs>) {
 }
 
 export const setShowFrontHints = (value: boolean): void => change({ showFrontHints: value });
+export const setEnglishFront = (value: boolean): void => change({ englishFront: value });
 export const setWordHints = (value: boolean): void => change({ wordHints: value });
 
 export function useReviewPrefs(): ReviewPrefs {

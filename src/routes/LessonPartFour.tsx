@@ -130,7 +130,7 @@ export function LessonPartFour({
             onBack={onDone}
             buttons={
               hasWon(game) ? (
-                button(alone ? "Back to lessons" : "Go on to the story", onDone, PRIMARY_BUTTON)
+                button(alone ? "Back to lessons" : "Go on", onDone, PRIMARY_BUTTON)
               ) : (
                 <>
                   {button(alone ? "Back to lessons" : "Go on without it", onDone, SECONDARY_BUTTON)}
@@ -165,7 +165,7 @@ export function LessonPartFour({
             }, PRIMARY_BUTTON)}
           </>
         ) : (
-          button(alone ? "Back to lessons" : "Go on to the story", onDone, PRIMARY_BUTTON)
+          button(alone ? "Back to lessons" : "Go on", onDone, PRIMARY_BUTTON)
         )}
       </BottomBar>
     </>

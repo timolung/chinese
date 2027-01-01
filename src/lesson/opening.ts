@@ -1,14 +1,15 @@
-// Part 1 already introduces each word with a flashcard. Parts 2 and 3 keep a
-// short queue in the saved run, independent of each word's sentence stage.
+// Part 1 already introduces each word with a flashcard. Parts 2, 3 and 5 open with one of each, a
+// short queue in the saved run, independent of each word's sentence stage. In parts 3 and 5 they have
+// the English on the front.
 import type { Rating } from "../review/sm2.ts";
 import { startNextPart, type Run } from "./engine.ts";
 import { afterCard } from "./fire.ts";
-import { REVIEW_PART } from "./parts.ts";
+import { REVIEW_PART, USE_PART } from "./parts.ts";
 import { OUTCOME } from "./schedule.ts";
 
 export function openNextPart(run: Run): Run {
   const next = startNextPart(run);
-  if (next.part! >= REVIEW_PART) return next;
+  if (next.part === REVIEW_PART) return next; // it has those of other words
   const opening = next.words.map((w) => w.id);
   return { ...next, opening, firstPass: opening.length };
 }
@@ -16,6 +17,10 @@ export function openNextPart(run: Run): Run {
 export function openingWord(run: Run) {
   return run.words.find((w) => w.id === run.opening?.[0]);
 }
+
+// The card to do now has the English on the front. Recalling the Chinese is harder than reading it,
+// so these leave the word's flashcard schedule alone.
+export const isRecall = (run: Run): boolean => !!openingWord(run) && run.part! >= USE_PART;
 
 export function gradeOpening(run: Run, rating: Rating | null): Run {
   const w = openingWord(run);
@@ -34,7 +39,7 @@ export function gradeOpening(run: Run, rating: Rating | null): Run {
     shown: w.shown + 1,
     tries,
     misses: w.misses + Number(missed),
-    lapsed: w.lapsed || missed,
+    lapsed: w.lapsed || (missed && !isRecall(run)),
   };
   return {
     ...run,

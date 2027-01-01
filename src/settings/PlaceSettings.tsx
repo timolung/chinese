@@ -3,17 +3,18 @@
 import { PLACES, type Place, type SettingKey } from "./places.ts";
 import { SettingRow } from "./SettingRow.tsx";
 import { openSettings } from "./settingsOpen.ts";
-import { setShowFrontHints, setWordHints, useReviewPrefs } from "./useReviewPrefs.ts";
+import { setEnglishFront, setShowFrontHints, setWordHints, useReviewPrefs } from "./useReviewPrefs.ts";
 import { setSoundOn, useSoundPrefs } from "./useSoundPref.ts";
 
 export function PlaceSettings({ place }: { place: Place }) {
   const sounds = useSoundPrefs();
-  const { showFrontHints, wordHints } = useReviewPrefs();
+  const { showFrontHints, wordHints, englishFront } = useReviewPrefs();
   const isOn = (key: SettingKey) =>
-    key === "frontHints" ? showFrontHints : key === "wordHints" ? wordHints : sounds[key];
+    key === "frontHints" ? showFrontHints : key === "wordHints" ? wordHints : key === "englishFront" ? englishFront : sounds[key];
   const change = (key: SettingKey, on: boolean) => {
     if (key === "frontHints") setShowFrontHints(on);
     else if (key === "wordHints") setWordHints(on);
+    else if (key === "englishFront") setEnglishFront(on);
     else setSoundOn(key, on);
   };
   return (

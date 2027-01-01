@@ -1,5 +1,5 @@
 // Runs the current lesson: three parts of exercises, a review with a game, then
-// its story, then the recap. Its town shows at the stops between parts and at the end.
+// its flashcards and story, then the recap. Its town shows at the stops between parts and at the end.
 // Connects src/lesson (what comes next) to sentence practice (the
 // exercises). Each result is saved as soon as it is graded, so closing the
 // app never loses one; the graded exercise stays up until Next.
@@ -30,7 +30,7 @@ import { FlashStep } from "../lesson/FlashStep.tsx";
 import { LessonHeader } from "../lesson/LessonHeader.tsx";
 import { LessonRecap } from "../lesson/LessonRecap.tsx";
 import { addCard, addReview, cardDue, reviewDue } from "../lesson/mixedReview.ts";
-import { gradeOpening, openingWord } from "../lesson/opening.ts";
+import { gradeOpening, isRecall, openingWord } from "../lesson/opening.ts";
 import { PartDone } from "../lesson/PartDone.tsx";
 import { toNextPart } from "../lesson/partFour.ts";
 import { isReplay, lessonOf } from "../lesson/replay.ts";
@@ -128,6 +128,7 @@ export function LessonSession() {
     navigate("/review/lessons", { state: LEAVE });
   };
   const opening = openingWord(run);
+  const recall = isRecall(run);
   const word = opening ?? nextWord(run);
   const available = availableIn(ctx);
 
@@ -138,7 +139,7 @@ export function LessonSession() {
     const asked = "rating" in from ? undefined : from;
     // Not word.id: an older lesson can hold the id of a repeated word.
     const id = ctx.vocabById.get(word.id)?.id ?? word.id;
-    const write = scheduleRating(word, getProgress(id), outcome, rating);
+    const write = recall ? null : scheduleRating(word, getProgress(id), outcome, rating);
     const again = !isFirstAsk(run, word);
     if (rating)
       updateProgress(id, (prev) =>
@@ -152,7 +153,7 @@ export function LessonSession() {
         ? gradeOpening(run, rating)
         : grade(run, { outcome, lapsed: write === "again" }, available);
     save(lessonId, { run: next });
-    bringBack(next, word.id, id, outcome);
+    if (!recall) bringBack(next, word.id, id, outcome);
     if (!openingWord(next) && !nextWord(next)) void flushProgressNow();
   }
 
@@ -355,8 +356,9 @@ export function LessonSession() {
         <FlashStep
           key={key}
           card={card}
+          english={recall}
           waits={waitsFor(getProgress(card.id), card.id, (r) =>
-            scheduleRating(word, getProgress(card.id), OUTCOME[r], r),
+            recall ? null : scheduleRating(word, getProgress(card.id), OUTCOME[r], r),
           )}
           onRate={(rating) => commit(OUTCOME[rating], { rating })}
         />

@@ -49,7 +49,7 @@ export function LessonTown() {
   const goToEnd = useCallback(() => show(places - 1), [show, places]);
   const run = current?.part ? runs[current.id].run : undefined;
   const name = !run ? "Start lesson"
-    : atStory(run) ? "Read the story" : `Continue part ${current!.part} of ${PARTS}`;
+    : atStory(run) && !run.opening?.length ? "Read the story" : `Continue part ${current!.part} of ${PARTS}`;
   const toCome = levels.filter((l) => l.left);
   const starts = new Map(toCome.slice(1).map((l) => [l.at, levelName(l.level)]));
   const seen = vocabById().get(road[middle]?.words[0])?.hsk_level;

@@ -7,6 +7,7 @@ import { PLACES } from "./places.ts";
 import { PlaceSettings } from "./PlaceSettings.tsx";
 import { closeSettings, useSettingsOpen, useSettingsPlace } from "./settingsOpen.ts";
 import { SoundSetting } from "./SoundSetting.tsx";
+import { EnglishFrontSetting } from "./EnglishFrontSetting.tsx";
 import { FrontHintsSetting } from "./FrontHintsSetting.tsx";
 import { ThemeSetting } from "./ThemeSetting.tsx";
 import { WordHintsSetting } from "./WordHintsSetting.tsx";
@@ -54,6 +55,7 @@ export function SettingsModal() {
           <>
             <ThemeSetting />
             <SoundSetting />
+            <EnglishFrontSetting />
             <FrontHintsSetting />
             <WordHintsSetting />
           </>

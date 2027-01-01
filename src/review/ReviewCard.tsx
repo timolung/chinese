@@ -6,15 +6,19 @@ import { useState, useEffect } from "react";
 import { SpeakButton } from "../speech/SpeakButton.tsx";
 import { useReviewPrefs } from "../settings/useReviewPrefs.ts";
 import type { Vocab } from "../data/types.ts";
+import { EnglishFront } from "./EnglishFront.tsx";
 
 type Props = {
   card: Vocab;
   flipped: boolean;
+  english?: boolean; // on the front; the character comes with the back
   onFlip: () => void;
 };
 
-export function ReviewCard({ card, flipped, onFlip }: Props) {
+export function ReviewCard({ card, flipped, english = false, onFlip }: Props) {
   const { showFrontHints } = useReviewPrefs();
+  const front = english && !flipped;
+  const hints = showFrontHints && !flipped && !english;
   const [peek, setPeek] = useState(false);
   useEffect(() => {
     setPeek(false);
@@ -22,6 +26,7 @@ export function ReviewCard({ card, flipped, onFlip }: Props) {
 
   return (
     <div
+      data-flashcard
       onClick={() => !flipped && onFlip()}
       className={
         "flex flex-1 flex-col rounded-lg border border-border bg-surface p-5 transition-colors duration-200 " +
@@ -29,10 +34,14 @@ export function ReviewCard({ card, flipped, onFlip }: Props) {
       }
     >
       <div className="flex flex-1 flex-col items-center justify-center gap-4">
-        <div className="zh break-all text-center text-[clamp(2.75rem,15vw,4.5rem)] leading-none text-text">
-          {card.simplified}
-        </div>
-        {!flipped && showFrontHints ? (
+        {front ? (
+          <EnglishFront card={card} />
+        ) : (
+          <div className="zh break-all text-center text-[clamp(2.75rem,15vw,4.5rem)] leading-none text-text">
+            {card.simplified}
+          </div>
+        )}
+        {hints ? (
           <div
             className={
               "font-pinyin text-xl transition-opacity duration-200 " +
@@ -44,7 +53,7 @@ export function ReviewCard({ card, flipped, onFlip }: Props) {
           </div>
         ) : null}
       </div>
-      {!flipped && showFrontHints ? (
+      {hints ? (
         <div className="flex items-center justify-center gap-2">
           <SpeakButton text={card.simplified} size="lg" />
           <button

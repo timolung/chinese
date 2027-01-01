@@ -10,10 +10,19 @@ describe("hints on new words", () => {
     saved(null);
     expect(load().wordHints).toBe(true);
     saved('{"showFrontHints":false}');
-    expect(load()).toEqual({ showFrontHints: false, wordHints: true });
+    expect(load()).toEqual({ showFrontHints: false, wordHints: true, englishFront: false });
   });
   it("stay off once turned off", () => {
     saved('{"showFrontHints":true,"wordHints":false}');
     expect(load().wordHints).toBe(false);
+  });
+});
+
+describe("English on the front", () => {
+  it("is off until turned on", () => {
+    saved('{"showFrontHints":true,"wordHints":true}');
+    expect(load().englishFront).toBe(false);
+    saved('{"englishFront":true}');
+    expect(load().englishFront).toBe(true);
   });
 });

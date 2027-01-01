@@ -139,7 +139,7 @@ export function nextWord(run: Run): WordRun | null {
   );
 }
 
-// Only the story is left.
+// In the last part: its flashcards, if any are left, then the story.
 export const atStory = (run: Run): boolean => partOf(run) >= STORY_PART;
 
 // At the stop after a part with exercises.
@@ -292,11 +292,15 @@ function throughPart(run: Run, w: WordRun): number {
 // 0–1 for the progress bar, a fifth for each part. Goes down when a word drops
 // back, but never into the part before.
 export function progressOf(run: Run): number {
-  const { partFour } = run;
-  const through = partFour
-    ? partFour.done / (partFour.done + partFour.left.length + 1) // 1: the game
-    : partOf(run) < REVIEW_PART
-      ? run.words.reduce((n, w) => n + throughPart(run, w), 0) / (run.words.length || 1)
-      : 0;
-  return (Math.min(partOf(run), STORY_PART) + (atStory(run) ? 0 : through)) / PARTS;
+  const { partFour, opening } = run;
+  const through = atStory(run)
+    ? opening // its cards, then the story
+      ? 1 - (new Set(opening).size + 1) / (run.words.length + 1)
+      : 0
+    : partFour
+      ? partFour.done / (partFour.done + partFour.left.length + 1) // 1: the game
+      : partOf(run) < REVIEW_PART
+        ? run.words.reduce((n, w) => n + throughPart(run, w), 0) / (run.words.length || 1)
+        : 0;
+  return (Math.min(partOf(run), STORY_PART) + through) / PARTS;
 }

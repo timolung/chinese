@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
-import { grade, nextWord, startRun, type Run } from "./engine.ts";
-import { gradeOpening, openingWord, openNextPart } from "./opening.ts";
+import { atStory, grade, nextWord, progressOf, startRun, type Run } from "./engine.ts";
+import { gradeOpening, isRecall, openingWord, openNextPart } from "./opening.ts";
 
 const all = () => true;
 const play = (run: Run): Run => {
@@ -9,15 +9,32 @@ const play = (run: Run): Run => {
 };
 const partTwo = () => openNextPart(play(startRun(["a", "b"])));
 
-it("starts parts 2 and 3 with a card for each word, and nothing after them", () => {
+it("starts parts 2, 3 and 5 with a card for each word, with the English on the front in 3 and 5", () => {
   let run = partTwo();
-  for (const part of [1, 2]) {
-    expect(run).toMatchObject({ part, opening: ["a", "b"] });
-    while (openingWord(run)) run = gradeOpening(run, "good");
-    run = openNextPart(play(run));
+  for (const [part, recall] of [[1, false], [2, true], [3, null], [4, true]] as const) {
+    expect(run.part).toBe(part);
+    if (recall === null) expect(openingWord(run)).toBeUndefined(); // it has those of other words
+    else {
+      expect(run.opening).toEqual(["a", "b"]);
+      while (openingWord(run)) {
+        expect(isRecall(run)).toBe(recall);
+        run = gradeOpening(run, "good");
+      }
+    }
+    if (part < 4) run = openNextPart(play(run));
   }
-  expect(run.part).toBe(3);
-  expect(openingWord(run)).toBeUndefined();
+  expect(atStory(run)).toBe(true);
+  expect(isRecall(run)).toBe(false);
+});
+
+it("moves the bar on with the cards before the story", () => {
+  let run: Run = { ...partTwo(), part: 4 };
+  const bar = [progressOf(run)];
+  while (openingWord(run)) bar.push(progressOf((run = gradeOpening(run, "good"))));
+  expect(bar[0]).toBeCloseTo(0.8);
+  expect(bar).toEqual(bar.toSorted((a, b) => a - b));
+  expect(new Set(bar).size).toBe(3);
+  expect(bar.at(-1)).toBeLessThan(1);
 });
 
 it("resumes at the next card, without moving the words", () => {

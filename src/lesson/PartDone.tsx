@@ -11,9 +11,9 @@ import { WordResults } from "./WordResults.tsx";
 
 const NEXT: Record<number, string> = {
   2: "Next, build sentences with them.",
-  3: "Next, translate sentences with them.",
+  3: "Next, recall them from the English and translate sentences.",
   4: "Next, a few cards of other words you know, then a quick game.",
-  5: "Next, read a story with them.",
+  5: "Next, recall them from the English and read a story.",
 };
 
 export function PartDone({

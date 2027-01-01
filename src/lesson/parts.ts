@@ -5,6 +5,7 @@ import type { Run } from "./engine.ts";
 export const PART_NAMES = ["Learn", "Build", "Use", "Play", "Story"];
 
 // Indexes into them: the first three are exercises on the lesson's words.
+export const USE_PART = 2;
 export const REVIEW_PART = 3;
 export const STORY_PART = 4;
 

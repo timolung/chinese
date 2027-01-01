@@ -3,18 +3,18 @@
 
 import type { SoundKind } from "./useSoundPref.ts";
 
-export type Place = "flashcards" | "sentences" | "story";
-export type SettingKey = SoundKind | "frontHints" | "wordHints";
+export type Place = "review" | "flashcards" | "sentences" | "story";
+export type SettingKey = SoundKind | "frontHints" | "wordHints" | "englishFront";
+
+const FLASHCARDS: Array<[SettingKey, string]> = [
+  ["flashcards", "Say the word when you flip"],
+  ["frontHints", "Sound and pinyin buttons on the front"],
+  ["sentenceWords", "Say words you tap in the example"],
+];
 
 export const PLACES: Record<Place, { title: string; settings: Array<[SettingKey, string]> }> = {
-  flashcards: {
-    title: "Flashcard settings",
-    settings: [
-      ["flashcards", "Say the word when you flip"],
-      ["frontHints", "Sound and pinyin buttons on the front"],
-      ["sentenceWords", "Say words you tap in the example"],
-    ],
-  },
+  review: { title: "Flashcard settings", settings: [["englishFront", "English on the front"], ...FLASHCARDS] },
+  flashcards: { title: "Flashcard settings", settings: FLASHCARDS }, // in a lesson
   sentences: {
     title: "Sentence settings",
     settings: [

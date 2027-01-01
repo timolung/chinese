@@ -7,12 +7,15 @@ five words with nothing missed.
 |---|---|---|---|
 | 1 Learn | 5 | Fill-in | Tones; or its readings or meanings, if it has several |
 | 2 Build | 5 | Build a sentence | Other words that sound the same |
-| 3 Use | 5 | Translate | Words close in meaning |
+| 3 Use | 5, English on the front | Translate | Words close in meaning |
 | 4 Play | up to 10, of other words | A round of Timed, can be skipped | |
-| 5 Story | | A story and its questions, can't be skipped | |
+| 5 Story | 5, English on the front | A story and its questions, can't be skipped | |
 
-- **Flashcards come first**, before the part's exercises. In parts 2 and 3, Again adds two more looks and
+- **Flashcards come first**, before the part's exercises or story. From part 2 on, Again adds two more looks and
   Hard one.
+- **English on the front** in parts 3 and 5 (`isRecall` in `opening.ts`): the word is met and read first, then recalled.
+  That is harder than reading it, so these cards never change when its flashcard is due. A miss does shorten its
+  wait ([words.md](words.md)). The setting "English on the front" is only for Review.
 - **Fill-in**: every other one hides its English. A word not known at first sight gets **two**, on different
   sentences.
 - **Build**: two words of a lesson build the reply to a question (`lessonReply.ts`), the others a sentence they hear
@@ -40,6 +43,9 @@ halfway, it can be carried on with until the app closes.
 
 The grammar question asks what a pattern means or which of three orders is right. Its sentences are picked
 by hand for HSK 1 to 6 (`data/grammar-questions.json`), and all their words must be known.
+
+The **first** question about a grammar point has a short explanation above it, with an example from another sentence
+(`src/grammar-question/intro.ts`). After that, only the question. Asked again after a miss, it comes without.
 
 ## Part 4 and the story
 

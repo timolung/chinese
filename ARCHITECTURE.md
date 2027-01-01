@@ -85,7 +85,7 @@ Shipped to the browser. "Lazy" = fetched the first time it's needed.
 
 | File | Produced by | Size / shape | Read by |
 |---|---|---|---|
-| `data/vocab.json` | `extract-seed.mjs`, then `enrich-vocab.mjs`, `tag-sections.mjs` and the `fix-vocab-*.mjs` scripts | ~11,000 HSK entries (7–9 stored as level 7), 2.5 MB | `useVocab`: everything |
+| `data/vocab.json` | `extract-seed.mjs`, then `enrich-vocab.mjs`, `spoken-frequency.mjs` (`freq_rank`, from film subtitles), `tag-sections.mjs` and the `fix-vocab-*.mjs` scripts | ~11,000 HSK entries (7–9 stored as level 7), 2.5 MB | `useVocab`: everything |
 | `data/sections.json` | hand-curated | theme tags (food, work, etc.) | filters, feed section inference |
 | `data/first-lessons.json` | hand-written | the first 30 lessons: a name and five HSK 1 words each | `src/data/firstLessons.ts`: order and names of lessons |
 | `data/enrichment.json` | `enrich-batch.mjs`, `import-makemeahanzi.mjs`, `import-char-hooks.mjs`, `import-word-hooks.mjs`, `regloss-enrichment.mjs` (repairs junk component glosses) | `{ [vocabId]: Breakdown }`, 2.6 MB | `useEnrichment` (lazy) |
@@ -395,7 +395,7 @@ don't use it.
   hold the whole lesson, and only
   that counts as completed or gets an award; a part is just `run.part`, with
   a stop after it (`PartDone.tsx`). A lesson begun when there were three parts
-  is moved over when read (`toFiveParts`). Parts 2 and 3 open with a flashcard of
+  is moved over when read (`toFiveParts`). Parts 2, 3 and 5 open with a flashcard of
   each word (`opening.ts`); Again and Hard add two or one repeat cards
   respectively, and Again on the last of them another. Part 4 (`partFour.ts`, `routes/LessonPartFour.tsx`) has up to ten
   flashcards of other words learned or being learned, then
@@ -478,7 +478,7 @@ don't use it.
   (花: flower, at HSK 2 also to spend; `routes/lessonBack.ts`): shown in part 1, asked in parts 2 and 3, never twice (the row
   `extras`). Until that lesson is through part 3 the meaning is locked: no lesson, practice or game uses a sentence of it
   (`word-card/meaningsHad.ts`). A meaning that gets another wording keeps its place through `data/later-meanings.json`. And one grammar question (`src/grammar-question/`): what a pattern means, or which of three word orders is
-  right. Its sentences are listed in `data/grammar-questions.json`, picked by hand; all their words must be known.
+  right. Its sentences are listed in `data/grammar-questions.json`, picked by hand; all their words must be known. The first about each point explains it (`intro.ts`; those explained are `points` in the `extras` row).
 - **Jumping ahead** (`routes/JumpTest.tsx`): the road shows every lesson to come. Tapping a lesson to come offers to do just that lesson, or to
   jump there by a test on the words before it (`placement/jumpTest.ts`). "Test my level" finds an HSK level instead
   (`placement/levelTest.ts`). A jump (`lesson/jump.ts`) marks the lessons before as complete and their words as learned, with

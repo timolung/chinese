@@ -12,11 +12,13 @@ import { autoSpeak } from "../speech/autoSpeak.ts";
 export function FlashStep({
   card,
   note,
+  english,
   waits,
   onRate,
 }: {
   card: Vocab;
   note?: string; // under the card, once flipped
+  english?: boolean; // on the front
   waits: Waits;
   onRate: (rating: Rating) => void;
 }) {
@@ -30,6 +32,7 @@ export function FlashStep({
         <ReviewCard
           card={card}
           flipped={flipped}
+          english={english}
           onFlip={() => {
             setFlipped(true);
             autoSpeak("flashcards", card.simplified);

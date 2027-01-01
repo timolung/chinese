@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import type { Progress, ProgressRow, Vocab } from "../data/types.ts";
 import { atStory, grade, nextWord, skipStage, STAGES, startRun, type Outcome, type Run } from "../lesson/engine.ts";
 import { addCard, addReview, cardDue, reviewDue } from "../lesson/mixedReview.ts";
-import { gradeOpening, openingWord } from "../lesson/opening.ts";
+import { gradeOpening, isRecall, openingWord } from "../lesson/opening.ts";
 import { cardDone, toNextPart } from "../lesson/partFour.ts";
 import { missed, redone, redoNow, type Redo } from "../lesson/redo.ts";
 import { applyExtraRating, reviewTomorrow, scheduleRating } from "../lesson/schedule.ts";
@@ -94,9 +94,9 @@ export function playLesson(ids: string[], before: Progress, rng: () => number, a
     if (redo.kind === "sentence" && outcome !== "correct" && own) tomorrow(redo.id, "miss");
   };
 
-  while (!atStory(run)) {
+  while (!atStory(run) || openingWord(run)) {
     ctx = withWaiting(contextOf(progress, rng), at);
-    if (run.partFour) {
+    if (run.partFour && !atStory(run)) {
       const [id] = run.partFour.left;
       if (!partFour || !id) break;
       const outcome = ask({ part: 3, kind: "card", id, own: false });
@@ -144,11 +144,12 @@ export function playLesson(ids: string[], before: Progress, rng: () => number, a
     if (stage === "flash") {
       const outcome = ask({ part, kind: "card", id, own: true });
       const rating = outcome === "miss" ? "again" : outcome === "partial" ? "hard" : "good";
-      const write = scheduleRating(word, progress[id] ?? null, outcome, rating, now);
+      const write = isRecall(run) ? null : scheduleRating(word, progress[id] ?? null, outcome, rating, now);
       const row = write ? applyRating(progress[id] ?? null, id, write, now) : (progress[id] ?? createInitial(id));
       rate(id, row, outcome !== "miss", !isFirstAsk(run, word));
+      const recall = isRecall(run);
       run = opening ? gradeOpening(run, rating) : grade(run, { outcome, lapsed: write === "again" }, availableIn(ctx));
-      tomorrow(id, outcome);
+      if (!recall) tomorrow(id, outcome);
       continue;
     }
     const item = lessonStageItem(ctx, run, word, stage, questions, peers);
