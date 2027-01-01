@@ -17,6 +17,7 @@ import {
   WriteUnauthorizedError,
 } from "./sync.ts";
 import { isLoggedIn, reloadIfSwitchedElsewhere, subscribeAuth } from "./auth.ts";
+import { asciiJson } from "./asciiJson.ts";
 import { mergeRepeats } from "./duplicateWords.ts";
 import { sameAs } from "./useVocab.ts";
 
@@ -60,7 +61,7 @@ let storageFull = false;
 function store(key: string, rows: Record<string, ProgressRow>) {
   if (reloadIfSwitchedElsewhere()) return true;
   try {
-    localStorage.setItem(key, JSON.stringify(rows));
+    localStorage.setItem(key, asciiJson(rows));
     return true;
   } catch {
     return false;
