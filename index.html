@@ -7,10 +7,6 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,100..900,0..100;1,9..144,100..900,0..100&family=Inter:wght@100..900&display=swap"
-      rel="stylesheet"
-    />
     <title>HSK</title>
     <meta name="theme-color" content="#0f0d0a" />
     <script>
@@ -28,7 +24,91 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Only seen when opening is slow. React replaces all of it, the style too. The panda puts its
+           shades back up as ears and writes until the app is there. Nothing of the app is loaded yet,
+           so these are copies: --bg and --text-muted, and the panda of src/panda. -->
+      <style>
+        html { background: #0f0d0a; --wait-text: #b5ac9e; }
+        html[data-theme="light"] { background: #faf8f4; --wait-text: #5a4f42; }
+        .wait {
+          position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+          justify-content: center; gap: 12px; color: var(--wait-text); font: 15px system-ui, sans-serif;
+          animation: wait-in 0.2s 0.8s both;
+        }
+        .wait-line { stroke-dasharray: 1; }
+        @keyframes wait-in { from { opacity: 0; } }
+        @media (prefers-reduced-motion: no-preference) {
+          .wait-shades { animation: wait-lift 0.35s 1.4s ease-in-out backwards; }
+          .wait-shades + .wait-shades { animation-name: wait-lift-right; }
+          .wait-frame { animation: wait-out 0.15s 1.4s both; }
+          .wait-paper { animation: wait-rise 0.3s 1.8s ease-out backwards; }
+          .wait-line { animation: wait-line-1 3.2s 2.2s infinite backwards; }
+          .wait-line + .wait-line { animation-name: wait-line-2; }
+          .wait-pencil { animation: wait-write 3.2s 2.2s infinite backwards; }
+          .wait-pencil g { animation: wait-wiggle 0.16s 2.2s infinite alternate; }
+        }
+        @keyframes wait-lift { from { transform: translate(3.2px, 16px); } }
+        @keyframes wait-lift-right { from { transform: translate(-3.2px, 16px); } }
+        @keyframes wait-out { from { opacity: 1; } }
+        @keyframes wait-rise { from { opacity: 0; transform: translate(0, 8px); } }
+        @keyframes wait-line-1 {
+          0% { stroke-dashoffset: 1; }
+          38%, 88% { stroke-dashoffset: 0; opacity: 1; }
+          96%, 100% { stroke-dashoffset: 0; opacity: 0; }
+        }
+        @keyframes wait-line-2 {
+          0%, 44% { stroke-dashoffset: 1; }
+          80%, 88% { stroke-dashoffset: 0; opacity: 1; }
+          96%, 100% { stroke-dashoffset: 0; opacity: 0; }
+        }
+        @keyframes wait-write {
+          0%, 100% { transform: translate(-18px, -5px); }
+          38% { transform: translate(0, -5px); }
+          44% { transform: translate(-18px, 0); }
+          80%, 88% { transform: none; }
+        }
+        @keyframes wait-wiggle { to { transform: translate(0, -0.8px); } }
+      </style>
+      <div class="wait" role="status">
+        <svg viewBox="0 2 64 74" width="128" height="148" aria-hidden="true" fill="#1a1613" stroke-linecap="round">
+          <g stroke="#fbf7ef" stroke-width="1.8">
+            <ellipse cx="17" cy="16" rx="8.5" ry="9" />
+            <ellipse cx="47" cy="16" rx="8.5" ry="9" />
+            <path d="M17.6 15.6h0M46.4 15.6h0" stroke="#f0a49a" stroke-width="9.6" />
+          </g>
+          <ellipse cx="32" cy="34" rx="23" ry="21.5" fill="#fbf7ef" stroke="#1a1613" stroke-width="1.6" />
+          <ellipse cx="20" cy="32" rx="7" ry="8" transform="rotate(-20 20 32)" />
+          <ellipse cx="44" cy="32" rx="7" ry="8" transform="rotate(20 44 32)" />
+          <circle cx="22.6" cy="33.6" r="2.5" fill="#fbf7ef" />
+          <circle cx="42.6" cy="33.6" r="2.5" fill="#fbf7ef" />
+          <ellipse cx="32" cy="42" rx="3.2" ry="2.3" />
+          <path d="M32 44Q29 48 26 46M32 44Q35 48 38 46" fill="none" stroke="#1a1613" stroke-width="1.6" />
+          <path class="wait-frame" opacity="0" d="M28.6 30.2Q32 27 35.4 30.2M11.6 30.2L9.9 29.8M52.4 30.2L54.1 29.8" fill="none" stroke="#1a1613" stroke-width="2.4" />
+          <ellipse class="wait-shades" cx="17" cy="16" rx="8.5" ry="9" stroke="#fbf7ef" stroke-width="1.8" />
+          <ellipse class="wait-shades" cx="47" cy="16" rx="8.5" ry="9" stroke="#fbf7ef" stroke-width="1.8" />
+          <g class="wait-paper">
+            <path d="M15 54H45L48 74H12Z" fill="#fbf7ef" stroke="#1a1613" stroke-width="1.6" stroke-linejoin="round" />
+            <g fill="none" stroke="#4b674a" stroke-width="1.6">
+              <path class="wait-line" pathLength="1" d="M21 62H39" />
+              <path class="wait-line" pathLength="1" d="M21 67H39" />
+            </g>
+            <ellipse cx="13" cy="66" rx="4.6" ry="4" stroke="#fbf7ef" stroke-width="1.2" />
+            <g class="wait-pencil"><g>
+              <path d="M39 67L40.3 63.2L49.3 52.5L52 54.7L43 65.4Z" fill="#de9969" stroke="#1a1613" stroke-width="1" stroke-linejoin="round" />
+              <path d="M39 67L39.7 65L40.8 65.9Z" />
+              <ellipse cx="48.5" cy="62" rx="4.8" ry="4.2" stroke="#fbf7ef" stroke-width="1.2" />
+            </g></g>
+          </g>
+        </svg>
+        Loading…
+      </div>
+    </div>
+    <!-- Here and not in the head, where it would hold back the loading screen. The app waits for it. -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,100..900,0..100;1,9..144,100..900,0..100&family=Inter:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
