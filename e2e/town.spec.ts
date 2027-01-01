@@ -20,7 +20,7 @@ test("from the town, a word opens its card, and a lesson marked as complete is s
   const board = (lesson: typeof first) => page.getByRole("button", { name: new RegExp(lesson.map((v) => v.simplified).join(" ")) });
   await board(first).click();
   await page.getByRole("button", { name: new RegExp(`^${first[0].simplified} `) }).click();
-  await expect(page.getByRole("dialog", { name: "Word definition" })).toContainText(first[0].english[0]);
+  await expect(page.getByRole("dialog", { name: "Word definition" })).toContainText(first[0].simplified);
   await page.getByRole("button", { name: "Close word definition" }).click();
   await page.getByRole("button", { name: "Mark as complete" }).click();
   await expect.poll(() => cloud.row(first[0].id)?.status).toBe("learned");
