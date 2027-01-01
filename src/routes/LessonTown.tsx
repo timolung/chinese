@@ -1,7 +1,7 @@
 // The Lessons tab: one road through the towns of all lessons, a town each. Opens at the lesson
 // to do now, with finished ones above and every one to come below.
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useProgress } from "../data/useProgress.ts";
 import { useVocab, vocabById } from "../data/useVocab.ts";
@@ -72,9 +72,11 @@ export function LessonTown() {
   };
 
   const halt = due >= MANY_DUE;
-  const says = isNew && !due && !reloading ? <PandaSays first="Know some Chinese?" then="Test my level" onClick={() => navigate(jumpPath())} />
-    : halt ? <PandaSays first="Review your" then={`${due.toLocaleString()} cards first!`} onClick={review} />
-    : undefined;
+  const says = isNew && !due && !reloading ? (
+    <PandaSays onClick={() => navigate(jumpPath())}><b className={MARKED}>Know some Chinese?</b><br />Test my level</PandaSays>
+  ) : halt ? (
+    <PandaSays onClick={review}>Review your<br /><b className={MARKED}>{due.toLocaleString()} cards</b> first!</PandaSays>
+  ) : undefined;
 
   return (
     <div className="mx-auto max-w-md">
@@ -121,12 +123,12 @@ export function LessonTown() {
 }
 
 // What the panda by the lesson to do now says, and where a tap on it leads.
-function PandaSays({ first, then, onClick }: { first: string; then: string; onClick: () => void }) {
+const MARKED = "font-semibold text-highlight"; // what matters in it
+function PandaSays({ children, onClick }: { children: ReactNode; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} data-tap="drop"
       className="pointer-events-auto min-h-11 rounded-lg border border-highlight-border bg-surface px-3 py-1 text-left text-xs leading-snug whitespace-nowrap text-text shadow-md">
-      <span className="block font-semibold text-highlight">{first}</span>
-      {then} ›
+      {children} ›
     </button>
   );
 }
