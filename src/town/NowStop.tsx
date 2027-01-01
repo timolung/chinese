@@ -13,7 +13,7 @@ export type Stop = {
   onStart: () => void;
   says?: ReactNode; // in the panda's speech bubble
   quiet?: boolean;
-  halt?: boolean; // the panda holds a stop sign
+  halt?: boolean; // the panda holds a stop sign and the part is gray, but can still be tapped
 };
 
 const radius = (building: string) => Math.max(50, widthOf(building) / 2 + 6);
@@ -31,7 +31,7 @@ const UP = 19; // from the base of the building to the middle of the disc
 const SIGN = 7; // from the base down to the button
 
 // One button: the disc with the plan of the building, and the pill with its name below.
-export function StartButton({ building, x, y, at, label, hint, name, onStart, quiet }: Stop & {
+export function StartButton({ building, x, y, at, label, hint, name, onStart, quiet, halt }: Stop & {
   building: string;
   x: number;
   y: number;
@@ -41,18 +41,18 @@ export function StartButton({ building, x, y, at, label, hint, name, onStart, qu
   const cy = y - UP;
   return (
     <button type="button" onClick={onStart} aria-label={name} data-tap="glint"
-      className="[--drop:var(--drop-clay)] absolute z-1 aspect-square -translate-1/2 rounded-full"
+      className={`absolute z-1 aspect-square -translate-1/2 rounded-full [--drop:var(--drop-clay)] ${halt ? "[--mark:var(--text-dim)]" : ""}`}
       style={{ ...at(x, cy), width: `${((2 * r) / WIDTH) * 100}%` }}>
       <svg viewBox={`${x - r} ${cy - r} ${2 * r} ${2 * r}`} aria-hidden="true" className="absolute inset-0 size-full overflow-visible">
         <ellipse cx={x} cy={y + r - 24} rx={r} ry="10" fill="var(--cast)" />
         {quiet ? null : <circle cx={x} cy={cy} r={r} className="town-ring" fill="none" stroke="var(--stop)" strokeWidth="4" />}
-        <circle cx={x} cy={cy} r={r} fill="var(--surface)" stroke={quiet ? "var(--border-hover)" : "var(--stop)"} strokeWidth={quiet ? 2 : 5} />
+        <circle cx={x} cy={cy} r={r} fill={halt ? "var(--surface-raised)" : "var(--surface)"} stroke={quiet ? "var(--border-hover)" : "var(--stop)"} strokeWidth={quiet ? 2 : 5} />
         {quiet ? null : <circle cx={x} cy={cy} r={r + 3.5} fill="none" stroke="var(--on-stop)" strokeWidth="2.5" />}
         <g className="town-plan" dangerouslySetInnerHTML={{ __html: build(building, x, y, 3) }} />
         <circle cx={x} cy={cy} r={r + (quiet ? 1 : 4.75)} fill="none" className="tap-part" />
       </svg>
       <span style={{ top: `${((r + UP + SIGN) / (2 * r)) * 100}%` }}
-        className={`tap-part absolute left-1/2 flex min-h-12 min-w-29 -translate-x-1/2 flex-col justify-center rounded-full px-3.5 py-1 text-center leading-tight ${quiet ? "border border-border-hover bg-surface text-text" : "border-2 border-[var(--on-stop)] bg-[var(--stop)] text-[var(--on-stop)] shadow-md"}`}>
+        className={`tap-part absolute left-1/2 flex min-h-12 min-w-29 -translate-x-1/2 flex-col justify-center rounded-full px-3.5 py-1 text-center leading-tight ${halt ? "border border-border-hover bg-surface-raised text-text-muted" : quiet ? "border border-border-hover bg-surface text-text" : "border-2 border-[var(--on-stop)] bg-[var(--stop)] text-[var(--on-stop)] shadow-md"}`}>
         <span className="block font-semibold">{label}</span>
         <span className="block text-xs whitespace-nowrap">{hint}</span>
       </span>
